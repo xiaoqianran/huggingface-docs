@@ -10,17 +10,23 @@
 
 您只需点击几下即可在 Spaces 上部署面板：
 
-  
+[⟦T2⟧](https://huggingface.co/new-space?template=Panel-Org/panel-template)
 
 您需要定义几个关键参数：所有者（您的个人帐户或组织）、空间名称和可见性。如果您打算执行计算密集型深度学习模型，请考虑升级到 GPU 以提高性能。 
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-panel.png)
 
 创建空间后，它将以“正在构建”状态开始，一旦您的空间准备就绪，该状态将更改为“正在运行”。 
 
 ## ⚡️ 你会看到什么？当您的空间构建并准备就绪时，您将看到此图像分类面板应用程序，它可以让您获取随机图像并在其上运行 OpenAI CLIP 分类器模型。查看我们的 [blog post](https://blog.holoviz.org/building_an_interactive_ml_dashboard_in_panel.html) 了解此应用程序的演练。 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-panel-demo.gif)
+
 ## 🛠️ 如何定制和制作自己的应用程序？
 
 空间模板将填充一些文件来启动您的应用程序： 
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-panel-files.png)
 
 三个文件很重要：
 
@@ -43,5 +49,5 @@ Dockerfile 包含一系列命令，Docker 将执行这些命令来构建和启�
 - [LinkedIn](https://www.linkedin.com/company/panel-org)
 - [GitHub](https://github.com/holoviz/panel)
 
-### 配置
-https://huggingface.co/docs/hub/jobs-configuration.md
+### 虎斑在空间
+https://huggingface.co/docs/hub/spaces-sdks-docker-tabby.md

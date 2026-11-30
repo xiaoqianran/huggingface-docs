@@ -2,15 +2,15 @@
 
 # 空间变更日志
 
-## [2026-03-18] - 受保护空间可见性
+## [2026-03-18] - Protected Spaces visibility
 
 - 除了公共和私人空间之外，空间现在还支持**受保护的**可见性选项。在空间设置中，可见性现在通过具有三个选项的下拉菜单设置，而不是简单的公共/私人切换。
 - [PRO](https://huggingface.co/pro) 和 [Team & Enterprise](https://huggingface.co/enterprise) 计划提供受保护的可见性。
 - 受保护的空间在 Hub 上保留其源代码的私密性，而应用程序仍然可以通过其嵌入 URL 或 [custom domain](./spaces-custom-domain) 公开访问。
 - 这对于托管网站而不发布源代码特别有用。
-- 在[Spaces Overview](./spaces-overview#space-visibility)阅读更多内容。
+- Read more in the [Spaces Overview](./spaces-overview#space-visibility).
 
-## [2025-04-30] - 弃用 Streamlit SDK
+## [2025-04-30] - Deprecate Streamlit SDK
 
 - Streamlit 不再作为默认内置 SDK 选项提供。 Streamlit 应用程序现在使用 Docker 模板创建。
 
@@ -121,5 +121,5 @@
 
 ## [2021-08-01] - 提供原始日志- 添加空间存储库中原始日志（构建和容器）的链接（具有空间写入权限的用户可以查看）
 
-### 音频数据集
-https://huggingface.co/docs/hub/datasets-audio.md
+### 空间概述
+https://huggingface.co/docs/hub/spaces-overview.md

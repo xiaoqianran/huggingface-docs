@@ -115,7 +115,7 @@ configs:
 
 ## 数据目录
 
-您可以使用 `data_dir` 来指向目录，而不是使用 `data_files` 列出单个文件。该目录内的文件会根据文件扩展名自动解析。当您的数据组织在子目录中时，这特别有用：
+您可以使用 `data_dir` 来指向目录，而不是使用 `data_files` 列出单个文件。该目录内的文件会根据文件扩展名自动解析。当您的数据组织在子目录中时，这尤其有用：
 
 例如，在这种情况下，您可以简单地使用`data_dir`，因为每个子集的数据都位于其自己的目录中：
 
@@ -140,7 +140,7 @@ configs:
 ---
 ```
 
-设置 `data_dir` 时，构建器将解析相对于该目录的文件。如果目录包含与默认拆分命名模式匹配的文件（例如 `train.csv`、`test.csv`），则会自动分配拆分，无需显式 `data_files`。您还可以将 `data_dir` 与 `data_files` 结合使用以获得更多控制：
+当设置 `data_dir` 时，构建器将解析相对于该目录的文件。如果目录包含与默认拆分命名模式匹配的文件（例如 `train.csv`、`test.csv`），则会自动分配拆分，无需显式 `data_files`。您还可以将 `data_dir` 与 `data_files` 结合使用以获得更多控制：
 
 ```yaml
 ---
@@ -175,5 +175,5 @@ configs:
 
 请参阅[specific builders' documentation](/docs/datasets/package_reference/builder_classes)查看它们有哪些参数。
 
-### 在抱脸处使用🤗 `transformers`
-https://huggingface.co/docs/hub/transformers.md
+### 音频数据集
+https://huggingface.co/docs/hub/datasets-audio.md

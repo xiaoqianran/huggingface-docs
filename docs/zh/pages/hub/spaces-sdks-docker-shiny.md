@@ -17,7 +17,7 @@ Shiny for Python 非常适合 Hugging Face 应用程序，因为它与其他 Hug
 要开始部署空间，请单击此按钮选择您的硬件并指定您需要公共空间还是私有空间。
 空间模板将填充一些文件以启动您的应用程序。
 
-  
+[⟦T4⟧](https://huggingface.co/new-space?template=posit/shiny-for-python-template)
 
 _应用程序.py_
 
@@ -40,7 +40,7 @@ __需求.txt__空间将自动安装requirements.txt 文件中列出的依赖项�
 要部署 R Shiny Space，请单击此按钮并填写空间元数据。 
 这将使用您开始使用所需的所有文件填充空间。
 
-  
+[⟦T5⟧](https://huggingface.co/new-space?template=posit/shiny-for-r-template)
 
 _app.R_
 该文件包含所有应用程序逻辑。如果您愿意，可以将此文件分成 `ui.R` 和 `server.R`。
@@ -55,5 +55,5 @@ Dockerfile 基于 [rocker shiny](https://hub.docker.com/r/rocker/shiny) 镜像�
 
 - 其次，目前您必须使用[httpuv](https://github.com/rstudio/httpuv)的开发版本，它解决了Hugging Face上应用程序超时的问题。
 
-### 模型卡指南
-https://huggingface.co/docs/hub/model-card-guidebook.md
+### 空间上的 ZenML
+https://huggingface.co/docs/hub/spaces-sdks-docker-zenml.md

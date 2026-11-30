@@ -14,5 +14,5 @@
 - [How to handle URL parameters in Spaces](./spaces-handle-url-parameters)
 - [How to get user status and plan in Spaces](./spaces-get-user-plan)
 
-### 集线器本地缓存
-https://huggingface.co/docs/hub/local-cache.md
+### 在空间中使用 OpenCV
+https://huggingface.co/docs/hub/spaces-using-opencv.md

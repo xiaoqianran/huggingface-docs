@@ -19,6 +19,8 @@ def call_inference(prompt: str) -> str:
 
 为了防止出现此问题，我们会在您每次推送时运行 [TruffleHog](https://trufflesecurity.com/trufflehog)。 TruffleHog 扫描硬编码的秘密，我们将在检测到后向您发送一封电子邮件。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/token-leak-email-example.png)
+
 您只会收到经过验证的机密的电子邮件，这些机密已被确认可用于针对其各自提供商的身份验证。但请注意，未经验证的秘密不一定是无害或无效的：验证可能会因技术原因（例如网络错误）而失败。
 
 TruffleHog 可以验证跨多个服务工作的秘密，它不仅限于 Hugging Face 令牌。
@@ -27,5 +29,5 @@ TruffleHog 可以验证跨多个服务工作的秘密，它不仅限于 Hugging 
 
 如果泄露的秘密是 Hugging Face 访问令牌，您可以立即使其失效 - 包括不属于您的令牌 - 请参阅[Revoking a leaked token](./security-tokens#revoking-a-leaked-token)。要从存储库及其历史记录中删除机密，请参阅[Removing Sensitive Data](./security-removing-sensitive-data)。
 
-### 空间变更日志
-https://huggingface.co/docs/hub/spaces-changelog.md
+### 保护人工智能
+https://huggingface.co/docs/hub/security-protectai.md

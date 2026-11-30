@@ -6,9 +6,7 @@
 
 以下是作为静态空间托管的 [MegaScience](https://huggingface.co/datasets/MegaScience/MegaScience) 数据集的 [example atlas](https://huggingface.co/spaces/davanstrien/megascience)：
 
-  
-    
-  
+[⟦T10⟧](https://huggingface.co/spaces/davanstrien/megascience)
 
 ## 主要特点
 
@@ -168,5 +166,5 @@ widget
 - [Interactive Demo](https://apple.github.io/embedding-atlas/app/)
 - [Command Line Reference](https://apple.github.io/embedding-atlas/tool.html)
 
-### 在拥抱脸部使用 ESPnet
-https://huggingface.co/docs/hub/espnet.md
+### 芬尼克
+https://huggingface.co/docs/hub/datasets-fenic.md

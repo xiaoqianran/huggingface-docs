@@ -18,5 +18,5 @@ pinned: false
 
 有关其他设置，请参阅[Reference](./spaces-config-reference)部分。
 
-### 职位概述
-https://huggingface.co/docs/hub/jobs-overview.md
+### 使用空格作为组织卡
+https://huggingface.co/docs/hub/spaces-organization-cards.md

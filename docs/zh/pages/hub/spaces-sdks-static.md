@@ -37,5 +37,5 @@ Spaces 还可以为您的应用程序容纳自定义 HTML，而不是使用 Stre
 
 * [Static Variables](https://huggingface.co/spaces/huggingfacejs/static-variables)
 
-### 使用🤗数据集
-https://huggingface.co/docs/hub/datasets-usage.md
+### 嵌入您的空间
+https://huggingface.co/docs/hub/spaces-embed.md

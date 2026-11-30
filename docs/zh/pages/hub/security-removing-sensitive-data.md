@@ -10,10 +10,10 @@
 > [!警告]
 > 如果文件包含机密（令牌、API 密钥、密码），请首先撤销或轮换它，并将其视为已泄露：CDN 缓存的副本或用户下载的副本可能比删除后的寿命更长。对于拥抱脸部令牌，请参阅[Revoking a leaked token](./security-tokens#revoking-a-leaked-token)。
 
-＃＃ 概述|行动|删除 |叶子|
+＃＃ 概述|行动|删除|叶子|
 |---|---|---|
 |删除新提交中的文件 |最新版本的文件 |所有以前的提交，因此本身还不够 |
-| [List Large Files](#lfs-and-xet-files) → 使用“重写历史记录”删除 |文件内容（立即）及其来自所有分支、标签和 PR 引用的指针 |旧提交包含文件路径、sha256 和大小，[until cleanup](#when-old-commits-disappear) |
+| [List Large Files](#lfs-and-xet-files) → 使用“重写历史记录”删除|文件内容（立即）及其来自所有分支、标签和 PR 引用的指针 |旧提交包含文件路径、sha256 和大小，[until cleanup](#when-old-commits-disappear) |
 | [⟦T5⟧](#regular-git-files) + 强力推 |来自每个分支的文件和您推送的标签 |您不推送的参考文献，历史记录由拉取请求固定 |
 | [⟦T6⟧](#regular-git-files) |一枝的历史|由拉取请求固定的其他分支、标签、历史记录 |
 | [Delete the pull request](#pull-requests) |公关裁判，仅发布其保留的历史|那段历史，[until cleanup](#when-old-commits-disappear)|
@@ -80,5 +80,5 @@ api.delete_tag(repo_id="<namespace>/<repo>", tag="v1.0")
 
 - 您需要保证返回 404 的旧提交 URL
 - 您需要缓存的下载无效
-- 您需要重置派生副本，例如 Data Studio Parquet 转换 (`refs/convert/*`) 或 Space 构建### GGUF 与 llama.cpp 的用法
-https://huggingface.co/docs/hub/gguf-llamacpp.md
+- 您需要重置派生副本，例如 Data Studio Parquet 转换 (`refs/convert/*`) 或 Space 构建### 恶意软件扫描
+https://huggingface.co/docs/hub/security-malware.md

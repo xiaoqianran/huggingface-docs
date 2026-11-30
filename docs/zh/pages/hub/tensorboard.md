@@ -8,6 +8,8 @@ TensorBoard 提供了用于跟踪和可视化指标以及可视化模型的工�
 
 Hub 上有超过 52k 的存储库有 TensorBoard 痕迹。您可以通过[models page](https://huggingface.co/models?filter=tensorboard)左侧的过滤找到它们。例如，如果您转到 [aubmindlab/bert-base-arabertv02](https://huggingface.co/aubmindlab/bert-base-arabertv02) 存储库，则会有一个 **Metrics** 选项卡。如果选择它，您将查看 TensorBoard 实例。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-tensorflow.png)
+
 ## 添加您的 TensorBoard 轨迹
 
 Hub 自动检测 TensorBoard 痕迹（例如 `tfevents`）。将 TensorBoard 文件推送到 Hub 后，它们将自动启动一个实例。
@@ -16,5 +18,5 @@ Hub 自动检测 TensorBoard 痕迹（例如 `tfevents`）。将 TensorBoard 文
 
 * TensorBoard [documentation](https://www.tensorflow.org/tensorboard)。
 
-### 访问基准排行榜数据
-https://huggingface.co/docs/hub/leaderboard-data-guide.md
+### 蒂姆
+https://huggingface.co/docs/hub/timm.md

@@ -3,11 +3,11 @@
 # 用户配置 (SCIM)
 
 > [!警告]
-> 此功能是 Enterprise 和 Enterprise Plus 计划的一部分。
+> 此功能是 [Enterprise](https://huggingface.co/enterprise) 和 [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) 计划的一部分。
 
 SCIM（跨域身份管理系统）是自动化用户配置的标准。它允许您将身份提供商 (IdP) 连接到 Hugging Face 以管理组织的成员。
 
-SCIM 的工作方式有所不同，具体取决于您的 SSO 模型。详细比较请参见[SSO overview](./enterprise-sso#user-provisioning-scim)。
+SCIM 的工作方式有所不同，具体取决于您的 SSO 模型。详细对比请参见[SSO overview](./enterprise-sso#user-provisioning-scim)。
 
 ## 基本 SSO：基于邀请的配置
 
@@ -32,8 +32,7 @@ SCIM 的工作方式有所不同，具体取决于您的 SSO 模型。详细比�
 
 您将找到 **SCIM 租户 URL** 和用于生成 **SCIM 令牌**的按钮。您将需要这两个来配置您的 IdP。 SCIM 令牌是一个秘密，应安全地存储在 IdP 的配置中。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso/scim-settings.png)
 
 在 IdP 中启用 SCIM 后，配置的用户将显示在组织设置的 **用户管理** 选项卡中，配置的组将显示在 **SCIM** 选项卡中。
 
@@ -76,7 +75,7 @@ Hugging Face SCIM 端点支持以下用户属性：|属性 |描述 |基本单点
 | --- | --- | --- | --- |
 | `userName` |拥抱脸用户名|只读 |读/写 |
 | `name.givenName` |名字 |只读|读/写|
-| `name.familyName` |姓氏 |只读 |读/写 |
+| `name.familyName` |姓氏 |只读|读/写 |
 | `emails[type eq "work"].value` |电子邮件地址 |只读 |读/写|
 | `externalId` | IdP 分配的标识符 |读/写 |读/写 |
 | `active` |用户是否为活跃会员 |读/写 |读/写 |
@@ -104,5 +103,5 @@ Hugging Face SCIM 端点支持以下用户属性：|属性 |描述 |基本单点
 - [How to configure SCIM with Microsoft Entra ID](./security-sso-entra-id-scim)
 - [How to configure SCIM with Okta](./security-sso-okta-scim)
 
-### 如何使用 Microsoft Entra ID (Azure AD) 配置 SAML SSO
-https://huggingface.co/docs/hub/security-sso-azure-saml.md
+### 配置指南
+https://huggingface.co/docs/hub/security-sso-configuration-guides.md

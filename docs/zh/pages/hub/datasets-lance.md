@@ -4,6 +4,8 @@
 
 [Lance](https://lance.org) 是一种面向 AI 的开放式多模式 Lakehouse 表格式。您可以使用 Hugging Face 路径 (`hf://`) 访问 Hub 上的 Lance 数据集。这使您可以扫描和搜索 Hugging Face Hub 上的大型数据集，而无需在本地复制整个数据集。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/hf_x_lance.png)
+
 ## 开始使用
 
 首先，pip install `pylance` 和 `pyarrow`：
@@ -16,7 +18,7 @@ pip install pylance pyarrow
 
 - 针对 ML/AI 工作负载进行了优化：Lance 是一种现代柱状格式，专为快速随机访问而设计，而不影响扫描性能，使其可用于搜索、分析、培训、特征工程和更多用例。
 - 多模式资产在 Lance 中以字节或二进制对象（“[blobs as files](https://lance.org/guide/blob/)”）的形式与嵌入和传统标量数据一起存储 - 这使得通过 Hub 更容易管理、共享和分发大型数据集。
-- 索引是一等公民（格式本身本身）：Lance 配备了快速、磁盘上、可扩展的 [vector](https://lance.org/quickstart/vector-search) 和 FTS 索引，它们位于 Hub 上的数据集旁边，因此您不仅可以共享数据，还可以共享嵌入和索引，而无需用户重新计算它们。- 灵活的架构和 [data evolution](https://lance.org/guide/data_evolution) 让您可以增量添加新功能/列（审核标签、嵌入等）**无需**需要重写整个表。
+- 索引是一等公民（格式本身本身）：Lance 提供快速、磁盘上、可扩展的 [vector](https://lance.org/quickstart/vector-search) 和 FTS 索引，它们位于 Hub 上的数据集旁边，因此您不仅可以共享数据，还可以共享嵌入和索引，而无需用户重新计算它们。- 灵活的架构和 [data evolution](https://lance.org/guide/data_evolution) 让您可以增量添加新功能/列（审核标签、嵌入等）**无需**需要重写整个表。
 
 ## 将所有数据存储在一个地方
 
@@ -46,7 +48,7 @@ for row in ds.take(3):
 > 流式传输对于简单标量元数据采样速度很快，但对于嵌入或大型多模式资产则不那么快。要处理大型数据集，建议扫描元数据，识别所需的子集，并在本地下载数据集的该部分，以避免面临 Hub 速率限制：
 > `hf download lance-format/laion-1m --repo-type dataset --local-dir ./laion`
 
-## 使用 `lance.dataset` 从集线器进行流式传输您还可以使用 `hf://` 路径说明符扫描存储在 Hugging Face Hub 上的 Lance 数据集。这将扫描远程数据集，而不需要您将其下载到本地。使用 Lance `dataset` API，可以非常简单地设置限制、过滤器和预测以仅获取您需要的数据。
+## 使用 `lance.dataset` 从集线器进行流式传输您还可以使用 `hf://` 路径说明符扫描存储在 Hugging Face Hub 上的 Lance 数据集。这会扫描远程数据集，而不需要您将其下载到本地。使用 Lance `dataset` API，可以非常简单地设置限制、过滤器和预测以仅获取您需要的数据。
 
 ```python
 import lance
@@ -240,7 +242,7 @@ tensor = decoder[0]  # uint8 tensor of shape [C, H, W]
 
 有关高效解码视频的更多功能，请参阅[torchcodec docs](https://meta-pytorch.org/torchcodec/stable/generated/torchcodec.decoders.VideoDecoder.html)。
 
-此外，您还可以查看[Lance documentation](https://lance.org/examples/python/clip_training/)，了解更多将图像数据加载到`torchvision`以训练您自己的图像模型的示例。
+此外，您还可以查看[Lance documentation](https://lance.org/examples/python/clip_training/)以获取更多将图像数据加载到`torchvision`中以训练您自己的图像模型的示例。
 
 ## 探索更多 Lance 数据集Lance 是一种开放格式，原生支持多模式 blob 以及传统表格数据。
 通过 Hugging Face Hub 集成，您可以轻松处理图像、音频、视频、文本、嵌入和
@@ -250,5 +252,5 @@ tensor = decoder[0]  # uint8 tensor of shape [C, H, W]
 并与社区中的其他人分享您自己的 Lance 数据集！
 您可以访问[lance.org](https://lance.org/integrations/huggingface/)获取更多代码片段和示例。
 
-### 抱脸登录
-https://huggingface.co/docs/hub/oauth.md
+### 熊猫
+https://huggingface.co/docs/hub/datasets-pandas.md

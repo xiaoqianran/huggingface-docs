@@ -58,7 +58,7 @@ dataset.to_hub(repo_id="<repo_id>")
 ```
 
 #### 有或没有记录
-    
+
 上面的示例将数据集的 `Settings` 和记录推送到集线器。如果您只想推送数据集的配置，可以将`with_records`参数设置为`False`。如果您只对特定数据集模板感兴趣或者想要更改数据集设置和/或记录，这非常有用。
 
 ```python
@@ -103,5 +103,5 @@ dataset.log(hf_dataset)
 - [🚀 Argilla Docs](https://argilla-io.github.io/argilla/)
 - [🚀 Argilla Docs - import export guides](https://argilla-io.github.io/argilla/latest/how_to_guides/import_export/)
 
-### 使用 TensorBoard
-https://huggingface.co/docs/hub/tensorboard.md
+### 愚蠢
+https://huggingface.co/docs/hub/datasets-daft.md

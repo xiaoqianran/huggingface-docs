@@ -3,12 +3,11 @@
 # 用户管理
 
 > [!警告]
-> 此功能是团队和企业计划的一部分。
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 启用了 SSO 的组织可以使用以下功能。有关每种模式的详细信息，请参阅 [Basic SSO](./security-sso-basic) 和 [Managed SSO](./enterprise-advanced-sso)。
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso/sso-settings-users.png)
 
 ## 会话超时
 
@@ -34,10 +33,10 @@
 
   从 IdP 属性值到 Hugging Face 组织中分配的角色的映射。
 
-  可用角色有 `admin`、`write`、`contributor` 和 `read`。更多详情请参见[roles documentation](./organizations-security#access-control-in-organizations)。> [!警告]
-> 您必须在配置中映射至少一个 `admin` 角色。
+  可用角色有 `admin`、`write`、`contributor` 和 `read`。更多详情请参见[roles documentation](./organizations-security#access-control-in-organizations)。
 
-如果 IdP 响应中的属性包含与多个映射匹配的多个值（例如组列表），则为用户分配**最高特权的匹配角色**。角色层次结构（从最低权限到最高权限）为 `read` < ⟦T9⟧ < ⟦T10⟧ < ⟦T11⟧.
+> [!警告]
+> 您必须在配置中映射至少一个 `admin` 角色。如果 IdP 响应中的属性包含与多个映射匹配的多个值（例如组列表），则为用户分配**最高特权的匹配角色**。角色层次结构（从最低权限到最高权限）为 `read` < ⟦T9⟧ < ⟦T10⟧ < ⟦T11⟧.
 
 If there is no match, the role is determined as follows:
 
@@ -53,8 +52,7 @@ If there is no match, the role is determined as follows:
 
 启用后，资源组映射允许您根据身份提供商提供的数据动态地将成员分配到组织中的[resource groups](./enterprise-resource-groups)。
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/resource-group-mapping.png)
 
 - **IdP 属性路径**
 
@@ -85,10 +83,10 @@ If there is no match, the role is determined as follows:
 - **邀请他们加入组织**：在组织设置的 **成员** 页面上，发送邀请时选中 **外部协作者**。
 - **转换现有成员**：在**成员**页面上，打开成员的菜单并选择**转换为外部协作者**。使用 **转换为成员** 将其切换回来。如果您的组织使用 SSO，他们随后需要通过它登录才能保留访问权限。你也可以这样做[via the API](./programmatic-user-access-control#change-member-account-type-via-api)。- **共享资源组或存储库**：组织管理员和资源组管理员在 [external invitations](./security-resource-groups#external-invitations) 开启时，可以邀请外部人员直接加入资源组，包括从存储库设置页面上的 **与外部协作者共享**。这些用户以 `no_access` 组织角色加入，并且仅获得该资源组。
 
-外部协作者仍需通过组织的访问控制 ([Resource Groups](./enterprise-resource-groups))。
+外部协作者仍需通过您组织的访问控制 ([Resource Groups](./enterprise-resource-groups))。
 
 > [!注意]
 > 使用 [Managed SSO](./enterprise-advanced-sso)，内部成员通过您的身份提供商 (SCIM) 进行配置，因此受邀加入组织的用户只能添加为外部协作者。
 
-### 收藏
-https://huggingface.co/docs/hub/collections.md
+### 用户配置 (SCIM)
+https://huggingface.co/docs/hub/enterprise-scim.md

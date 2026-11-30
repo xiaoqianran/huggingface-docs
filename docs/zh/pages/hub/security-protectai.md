@@ -14,6 +14,8 @@
 
 我们的前端专门为此目的进行了重新设计，以适应新的扫描仪：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/third-party-scans-list.png)
+
 这是一个示例存储库，您可以查看该存储库以查看该功能的实际应用：[mcpotato/42-eicar-street](https://huggingface.co/mcpotato/42-eicar-street)。
 
 ## 模型安全复习
@@ -22,5 +24,5 @@
 
 Pickle 并不是唯一可利用的格式，[see for reference](https://github.com/Azure/counterfit/wiki/Abusing-ML-model-file-formats-to-create-malware-on-AI-systems:-A-proof-of-concept) 如何利用 Keras Lambda 层来实现任意代码执行。
 
-### 纸页
-https://huggingface.co/docs/hub/paper-pages.md
+### 青蛙
+https://huggingface.co/docs/hub/security-jfrog.md

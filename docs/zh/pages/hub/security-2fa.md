@@ -12,12 +12,11 @@
 
 ## 启用双因素身份验证 (2FA)
 
-双因素身份验证是通过 [Authentication settings](https://hf.co/settings/authentication) 的“双因素身份验证”部分进行管理的。本部分列出了您的双因素方法（密钥和身份验证器应用程序），以及启用 2FA 后的恢复代码。
+双因素身份验证通过 [Authentication settings](https://hf.co/settings/authentication) 的“双因素身份验证”部分进行管理。本部分列出了您的双因素方法（密钥和身份验证器应用程序），以及启用 2FA 后的恢复代码。
 
 要打开双因素身份验证，您首先需要至少一种方法：从“密钥”部分添加密钥，或设置身份验证器应用程序（见下文）。如果您只有密钥，请单击“双因素身份验证”部分中的“打开”。设置身份验证器应用程序会自动启用两步身份验证。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/two-factor-off.png)
 
 ### 设置身份验证器应用程序要使用一次性密码设置身份验证器应用程序：
 
@@ -39,8 +38,7 @@
 1. 将身份验证设备上的六位数密码输入到“应用程序中的六位数代码”中
 2. 保存
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/authenticator-app-setup.png)
 
 如果您输入了正确的 PIN 并且尚未启用两步验证，则集线器会显示恢复代码列表。下载它们并将它们保存在安全的地方。
 
@@ -51,8 +49,7 @@
 
 当双因素身份验证开启时，您的任何[passkeys](./security-passkeys)都可以用作第二步。如果您没有身份验证器应用程序，则无法删除最后一个密钥：先设置身份验证器应用程序或关闭两步身份验证。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/two-factor-on.png)
 
 ## 恢复代码
 
@@ -61,8 +58,7 @@
 - 每个代码只能使用**一次**来登录您的帐户
 - 您应该复制并打印代码，或下载它们并将其存储在安全的地方。如果您选择下载它们，该文件名为 **huggingface-recovery-codes.txt**
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/recovery-codes.png)
 
 如果您丢失了恢复代码，或者想要生成新的恢复代码，您可以使用[Authentication settings](https://hf.co/settings/authentication)页面。
 
@@ -80,11 +76,9 @@
 
 如果您使用 [sign in with a passkey](./security-passkeys#sign-in-with-a-passkey) 而不是密码，则不会提示您执行第二步。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/passkey-confirm.png)
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/totp-confirm.png)
 
 ## 禁用双因素身份验证
 
@@ -112,5 +106,5 @@
 
 如果您忘记了密码并无法访问您的双因素身份验证凭据，您可以联系支持人员 (website@huggingface.co) 以重新获得对您帐户的访问权限。您需要使用恢复身份验证因素（例如 SSH 密钥或个人访问令牌）来验证您的身份。
 
-### 在拥抱脸部时使用 SpeechBrain
-https://huggingface.co/docs/hub/speechbrain.md
+### 密钥
+https://huggingface.co/docs/hub/security-passkeys.md

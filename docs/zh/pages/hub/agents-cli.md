@@ -2,14 +2,14 @@
 
 # 用于 AI 代理的 Hugging Face CLI
 
-`hf` CLI 是将您的代理连接到 Hugging Face Hub 和生态系统的好方法。搜索模型、管理数据集和存储桶、启动 Spaces 以及从任何编码代理运行作业。
+`hf` CLI 是将代理连接到 Hugging Face Hub 和生态系统的好方法。搜索模型、管理数据集和存储桶、启动 Spaces 以及从任何编码代理运行作业。
 
 > [!提示]
 > 这是有关使用 CLI 的代理的快速指南。欲了解更多详细信息，请参阅[CLI Reference itself](https://huggingface.co/docs/huggingface_hub/guides/cli)。
 
 ## 安装 CLI
 
-确保 `hf` CLI 已安装且是最新的。请参阅 [CLI installation guide](https://huggingface.co/docs/huggingface_hub/guides/cli#getting-started) 了解设置说明。
+确保 `hf` CLI 已安装并且是最新的。请参阅 [CLI installation guide](https://huggingface.co/docs/huggingface_hub/guides/cli#getting-started) 了解设置说明。
 
 推荐的独立安装程序还会全局安装 CLI Skill，包括 Claude Code 位置，因此代理无需额外步骤即可获取它。通过 `--exclude-skill`（或 Windows 上的 `-ExcludeSkill`）来跳过它。
 
@@ -41,5 +41,5 @@ claude
 - [Token Settings](https://huggingface.co/settings/tokens) - 管理您的代币
 - [Jobs Documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-jobs) - 计算作业指南
 
-### 快速入门
-https://huggingface.co/docs/hub/jobs-quickstart.md
+### 拥抱脸部 MCP 服务器
+https://huggingface.co/docs/hub/agents-mcp.md

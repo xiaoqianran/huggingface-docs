@@ -63,5 +63,5 @@ LIMIT 3;
 
 就是这样！您已使用 DuckDB 成功执行了矢量相似性搜索。
 
-### 编程式用户访问控制管理
-https://huggingface.co/docs/hub/programmatic-user-access-control.md
+### 极地
+https://huggingface.co/docs/hub/datasets-polars.md

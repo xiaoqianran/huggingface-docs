@@ -6,14 +6,14 @@
 
 * 优化使用[AWQ](https://hf.co/papers/2306.00978)算法量化哪些模型权重
 * 使用[GPTQ](https://hf.co/papers/2210.17323)算法独立量化权重矩阵的每一行
-* 使用 [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) 库量化至 8 位和 4 位精度
+* 使用 [bitsandbytes](https://github.com/TimDettmers/bitsandbytes) 库量化为 8 位和 4 位精度
 * 使用 [AQLM](https://huggingface.co/papers/2401.06118) 算法量化至低至 2 位精度
 
 然而，模型量化后通常不会针对下游任务进行进一步训练，因为由于权重和激活的精度较低，训练可能不稳定。但由于 PEFT 方法仅添加“额外”可训练参数，因此您可以使用顶部的 PEFT 适配器来训练量化模型！即使对于在单个 GPU 上训练最大的模型，将量化与 PEFT 相结合也是一个很好的策略。例如，[QLoRA](https://hf.co/papers/2305.14314)是将模型量化为4位，然后用LoRA对其进行训练的方法。此方法允许您在单个 48GB GPU 上微调 65B 参数模型！在本指南中，您将了解如何将模型量化为 4 位并使用 LoRA 对其进行训练。
 
 ## 量化模型
 
-[bitsandbytes](https://github.com/TimDettmers/bitsandbytes) 是一个集成了 Transformers 的量化库。通过这种集成，您可以将模型量化为 8 位或 4 位，并通过配置 [BitsAndBytesConfig](https://huggingface.co/docs/transformers/v5.17.0/en/main_classes/quantization#transformers.BitsAndBytesConfig) 类启用许多其他选项。例如，您可以：
+[bitsandbytes](https://github.com/TimDettmers/bitsandbytes) 是一个集成了 Transformers 的量化库。通过这种集成，您可以将模型量化为 8 位或 4 位，并通过配置 [BitsAndBytesConfig](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/quantization#transformers.BitsAndBytesConfig) 类启用许多其他选项。例如，您可以：
 
 * 设置 `load_in_4bit=True` 在加载模型时将模型量化为 4 位
 * 设置`bnb_4bit_quant_type="nf4"`为从正态分布初始化的权重使用特殊的4位数据类型
@@ -32,7 +32,7 @@ config = BitsAndBytesConfig(
 )
 ```
 
-将 `config` 传递给 [from_pretrained](https://huggingface.co/docs/transformers/v5.17.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) 方法。
+将 `config` 传递给 [from_pretrained](https://huggingface.co/docs/transformers/v5.23.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) 方法。
 
 ```py
 from transformers import AutoModelForCausalLM
@@ -40,7 +40,7 @@ from transformers import AutoModelForCausalLM
 model = AutoModelForCausalLM.from_pretrained("mistralai/Mistral-7B-v0.1", quantization_config=config)
 ```
 
-接下来，您应该调用[prepare_model_for_kbit_training()](/docs/peft/v0.21.0/en/package_reference/peft_model#peft.prepare_model_for_kbit_training)函数对量化模型进行预处理以进行训练。
+接下来，您应该调用[prepare_model_for_kbit_training()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.prepare_model_for_kbit_training)函数对量化模型进行预处理以进行训练。
 
 ```py
 from peft import prepare_model_for_kbit_training
@@ -52,7 +52,7 @@ model = prepare_model_for_kbit_training(model)
 
 ## 洛拉配置
 
-使用以下参数创建 [LoraConfig](/docs/peft/v0.21.0/en/package_reference/lora#peft.LoraConfig)（或选择您自己的参数）：
+使用以下参数创建[LoraConfig](/docs/peft/v0.22.0/en/package_reference/lora#peft.LoraConfig)（或选择您自己的参数）：
 
 ```py
 from peft import LoraConfig
@@ -67,7 +67,7 @@ config = LoraConfig(
 )
 ```
 
-然后使用 [get_peft_model()](/docs/peft/v0.21.0/en/package_reference/peft_model#peft.get_peft_model) 函数根据量化模型和配置创建 [PeftModel](/docs/peft/v0.21.0/en/package_reference/peft_model#peft.PeftModel)。
+然后使用 [get_peft_model()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.get_peft_model) 函数根据量化模型和配置创建 [PeftModel](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)。
 
 ```py
 from peft import get_peft_model
@@ -77,7 +77,9 @@ model = get_peft_model(model, config)
 
 您已准备好使用您喜欢的任何训练方法进行训练！
 
-### LoftQ初始化[LoftQ](https://hf.co/papers/2310.08659)初始化LoRA权重，使量化误差最小化，并且可以提高训练量化模型时的性能。要开始使用，请关注[these instructions](https://github.com/huggingface/peft/tree/main/examples/loftq_finetuning)。
+### LoftQ初始化[LoftQ](https://hf.co/papers/2310.08659)初始化LoRA权重，使量化误差最小化，并且可以提高训练量化模型时的性能。要开始使用，请按照 [these instructions](https://github.com/huggingface/peft/tree/main/examples/loftq_finetuning) 操作。
+
+LoftQ 仅适用于线性图层，包括通过 `target_parameters` 定位的图层。不支持嵌入层和卷积层，而是使用默认的 LoRA 初始化。不支持 `nn.MultiheadAttention` 层并引发错误。
 
 一般来说，为了让 LoftQ 发挥最佳效果，建议使用 LoRA 定位尽可能多的层，因为那些未定位的层无法应用 LoftQ。这意味着通过`LoraConfig(..., target_modules="all-linear")`很可能会给出最好的结果。另外，当使用 4 位量化时，您应该在量化配置中使用 `nf4` 作为量化类型，即 `BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4")`。
 
@@ -112,6 +114,32 @@ replace_lora_weights_loftq(peft_model)
 
 - 模型文件必须存储为 `safetensors` 文件。
 - 仅支持bitsandbytes 4 位量化。
+
+### PiSSA 初始化
+
+[PiSSA](https://hf.co/papers/2404.02948) 不能应用于量化权重。它通常应用于非量化基础模型，然后保存所得残差并进行量化加载，这需要整个非量化模型适合内存。
+
+作为替代方案，`replace_lora_weights_pissa` 采用量化的 PEFT 模型，并从权重文件中一次传输一层非量化模型的权重。每层的 LoRA 权重均使用 PiSSA 进行初始化，并且其基本权重由重新量化的残差替换。
+
+```python
+from peft import replace_lora_weights_pissa
+from transformers import BitsAndBytesConfig
+
+bnb_config = BitsAndBytesConfig(load_in_4bit=True, ...)
+base_model = AutoModelForCausalLM.from_pretrained(..., quantization_config=bnb_config)
+# note: don't pass init_lora_weights="pissa" here!
+lora_config = LoraConfig(task_type="CAUSAL_LM")
+peft_model = get_peft_model(base_model, lora_config)
+replace_lora_weights_pissa(peft_model, init_lora_weights="pissa_niter_4")
+```
+
+支持`"pissa"`和`"pissa_niter_[number of iters]"`。由于基础权重已修改，仅保存适配器不足以恢复模型。至于其他 PiSSA 初始化，要么保存基本模型，要么使用 [save_pretrained()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel.save_pretrained) 的 `path_initial_model_for_weight_conversion` 参数转换经过训练的适配器。
+
+目前，`replace_lora_weights_pissa` 有以下额外限制：
+
+- 模型文件必须存储为 `safetensors` 文件。
+- 仅支持bitsandbytes 4 位量化。
+- 不支持 DoRA 等 LoRA 变体。
 
 ### QLoRA 式培训
 
@@ -175,7 +203,7 @@ from transformers import EetqConfig
 config = EetqConfig("int8")
 ```
 
-将 `config` 传递给 [from_pretrained](https://huggingface.co/docs/transformers/v5.17.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) 方法。
+将 `config` 传递给 [from_pretrained](https://huggingface.co/docs/transformers/v5.23.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) 方法。
 
 ```py
 from transformers import AutoModelForCausalLM
@@ -183,7 +211,7 @@ from transformers import AutoModelForCausalLM
 model = AutoModelForCausalLM.from_pretrained("mistralai/Mistral-7B-v0.1", quantization_config=config)
 ```
 
-创建一个 `LoraConfig` 并将其传递给 `get_peft_model`：
+创建一个`LoraConfig`并将其传递给`get_peft_model`：
 
 ```py
 from peft import LoraConfig, get_peft_model
@@ -214,7 +242,7 @@ peft_config = LoraConfig(...)
 quantized_model = get_peft_model(quantized_model, peft_config)
 ```
 
-或者使用与 HQQ 兼容的 Transformer 版本（例如，通过从最新的 pypi 或源代码安装）。
+或者使用与 HQQ 兼容的 Transformer 版本（例如从最新的 pypi 或源代码安装）。
 
 ```python
 from transformers import HqqConfig, AutoModelForCausalLM
@@ -281,7 +309,7 @@ model = convert(model)
 
 ### 注意事项：
 
-- INC 量化模型目前不支持`merge()` 和`unmerge()` 方法。
+- INC 量化模型当前不支持 `merge()` 和 `unmerge()` 方法。
 - 目前，加载 PEFT 适配器时仅支持**线性** INC 量化层。
 
 ## 其他支持的 PEFT 方法
@@ -315,12 +343,14 @@ model = get_peft_model(te_model, config)
 
 完整的 ESM2 令牌分类示例可在 `examples/lora_finetuning_transformer_engine/` 下找到。
 
+## 将适配器合并到量化权重中
+
+对于任何支持它的量化方法，[merge_adapter()](/docs/peft/v0.22.0/en/package_reference/tuners#peft.tuners.tuners_utils.BaseTuner.merge_adapter) 反量化基本权重，添加适配器权重，然后再次量化结果。 [unmerge_adapter()](/docs/peft/v0.22.0/en/package_reference/tuners#peft.tuners.tuners_utils.BaseTuner.unmerge_adapter) 相反，因此它不会恢复原始的量化权重，并且重复的合并和取消合并循环会累积舍入误差。要恢复原始权重，请重新加载基础模型。要在基本模型和适配器之间切换而不合并，请使用 [disable_adapter()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel.disable_adapter) 上下文管理器。
+
 ## 后续步骤
 
-如果您有兴趣了解有关量化的更多信息，以下内容可能会有所帮助：
-
-* 了解有关 QLoRA 的更多详细信息，并在 [Making LLMs even more accessible with bitsandbytes, 4-bit quantization and QLoRA](https://huggingface.co/blog/4bit-transformers-bitsandbytes) 博客文章中查看一些有关其影响的基准。
+如果您有兴趣了解有关量化的更多信息，以下内容可能会有所帮助：* 了解有关 QLoRA 的更多详细信息，并在 [Making LLMs even more accessible with bitsandbytes, 4-bit quantization and QLoRA](https://huggingface.co/blog/4bit-transformers-bitsandbytes) 博客文章中查看一些有关其影响的基准。
 * 在 Transformers [Quantization](https://hf.co/docs/transformers/main/quantization) 指南中了解有关不同量化方案的更多信息。
 
 ### 模型合并
-https://huggingface.co/docs/peft/v0.21.0/developer_guides/model_merging.md
+https://huggingface.co/docs/peft/v0.22.0/developer_guides/model_merging.md

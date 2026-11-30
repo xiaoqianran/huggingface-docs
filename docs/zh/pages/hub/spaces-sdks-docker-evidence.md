@@ -7,7 +7,7 @@
 证据使您能够：
 - 使用 SQL 支持的组件直接在 Markdown 中编写报告和仪表板。
 - 集成多个来源的数据，包括 SQL 数据库和 API。
-- 使用模板化页面根据单个模板自动生成多个页面。
+- 使用模板页面根据单个模板自动生成多个页面。
 - 将报告无缝部署到各种托管解决方案。
 
 请访问[Evidence’s documentation](https://docs.evidence.dev/)，获取使用 Evidence 创建数据产品的指南、示例和最佳实践。
@@ -16,7 +16,7 @@
 
 您只需点击几下即可在 Hugging Face Spaces 上部署 Evidence：
 
-    
+[⟦T6⟧](https://huggingface.co/spaces/evidence-dev/template-app)
 
 创建后，空间将显示`Building`状态。如果状态没有自动更新为`Running`，请刷新页面。
 
@@ -53,5 +53,5 @@ npm run dev
 - [Slack Community](https://slack.evidence.dev/)
 - [Evidence Home Page](https://www.evidence.dev)
 
-### 下载模型
-https://huggingface.co/docs/hub/models-downloading.md
+### marimo 空间
+https://huggingface.co/docs/hub/spaces-sdks-docker-marimo.md

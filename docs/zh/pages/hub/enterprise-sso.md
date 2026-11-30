@@ -3,15 +3,15 @@
 # 单点登录 (SSO)
 
 > [!警告]
-> 此功能是团队和企业计划的一部分。
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 Hugging Face 提供两种不同的 SSO 模型，每种模型都针对不同的组织需求而设计。了解这两种方法之间的差异是为您的团队选择正确设置的关键。
 
 ## 概览
 
 |  | **基本单点登录** | **托管单点登录** |
-| ---| ---| ---|
-| **计划** |团队与企业 |企业增强版 |
+| --- | --- | --- |
+| **计划** | [Team & Enterprise](https://huggingface.co/enterprise) | [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) |
 | **范围** |仅组织资源|整个抱脸平台|
 | **取代拥抱脸登录** |否 — 用户保留其现有的 Hugging Face 凭据 |是的 — 您的 IdP 成为唯一的登录方法 |
 | **用户帐户** |用户保留自己的个人 Hugging Face 帐户 |帐户由组织拥有和管理 |
@@ -33,7 +33,7 @@ Hugging Face 提供两种不同的 SSO 模型，每种模型都针对不同的�
 
 ## 托管单点登录
 
-托管 SSO **完全取代 Hugging Face 登录**。您的身份提供商将成为整个 Hugging Face 平台的唯一身份验证方法。该组织控制整个用户生命周期，从帐户创建到停用。这是专为需要**完全控制身份、访问和数据治理**的公司而设计的。托管帐户具有[specific restrictions](./enterprise-advanced-sso#restrictions-on-managed-accounts)（无个人内容，组织范围内的协作）。设置需要与 Hugging Face 团队协调。
+托管 SSO **完全取代 Hugging Face 登录**。您的身份提供商将成为整个 Hugging Face 平台的唯一身份验证方法。该组织控制整个用户生命周期，从帐户创建到停用。This is designed for companies that require **complete control over identity, access, and data governance**.托管帐户具有[specific restrictions](./enterprise-advanced-sso#restrictions-on-managed-accounts)（无个人内容，组织范围内的协作）。设置需要与 Hugging Face 团队协调。
 
 [Getting started with Managed SSO →](./enterprise-advanced-sso)
 
@@ -57,5 +57,5 @@ Hugging Face 提供两种不同的 SSO 模型，每种模型都针对不同的�
 - [User Management](./security-sso-user-management) — 角色映射、资源组映射、会话超时等
 - [Configuration Guides](./security-sso-configuration-guides) — Okta、Microsoft Entra ID 和 Google Workspace 的分步设置说明
 
-### 适度
-https://huggingface.co/docs/hub/moderation.md
+### 存储区域
+https://huggingface.co/docs/hub/storage-regions.md

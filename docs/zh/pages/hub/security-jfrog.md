@@ -11,8 +11,7 @@
 
 JFrog 的扫描仪旨在减少误报。事实上，我们目前观察到的模型权重中包含的代码并不总是恶意的。当在文件中检测到代码时，JFrog 的扫描仪将解析它并进行分析，以检查是否存在潜在的恶意使用。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/jfrog-scanner.png)
 
 这是一个示例存储库，您可以查看该存储库以查看该功能的实际应用：[mcpotato/42-eicar-street](https://huggingface.co/mcpotato/42-eicar-street)。
 
@@ -22,5 +21,5 @@ JFrog 的扫描仪旨在减少误报。事实上，我们目前观察到的模�
 
 Pickle 并不是唯一可利用的格式，[see for reference](https://github.com/Azure/counterfit/wiki/Abusing-ML-model-file-formats-to-create-malware-on-AI-systems:-A-proof-of-concept) 如何利用 Keras Lambda 层来实现任意代码执行。
 
-### 迪迪标签
-https://huggingface.co/docs/hub/datasets-distilabel.md
+### 单点登录 (SSO)
+https://huggingface.co/docs/hub/security-sso.md

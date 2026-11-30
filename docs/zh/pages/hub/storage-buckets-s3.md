@@ -15,12 +15,14 @@ S3 API 是访问存储桶数据的多种方法之一 - 对于无需单独的 S3 
 网关使用源自 Hugging Face [User Access Token](./security-tokens) 的 AWS 风格访问密钥进行身份验证。
 
 1. 前往您的[Access Tokens settings](https://huggingface.co/settings/tokens)。如果您还没有令牌，请使用 **创建新令牌** 按钮创建一个令牌。令牌的权限将成为 S3 凭证的权限 - 选择 **Read** 以获得对存储桶的只读访问权限，或选择 **Write** 以获得读写访问权限。
-2. 在列表中找到令牌，打开其下拉菜单，然后选择 **生成 S3 凭证**。3. 将生成的 **访问密钥 ID**（前缀 `HFAK…`）和 **秘密访问密钥** 复制到安全的地方 — 秘密仅显示一次。
+2. 在列表中找到令牌，打开其下拉菜单，然后选择 **生成 S3 凭证**。
+
+   ![Generate S3 credentials option in access token's dropdown menu](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/buckets/bucket-generate-s3-credentials-light.png)3. 将生成的 **访问密钥 ID**（前缀 `HFAK…`）和 **秘密访问密钥** 复制到安全的地方 — 秘密仅显示一次。
 
 S3 凭证继承底层访问令牌的权限。对于细粒度令牌，请将其范围仅限于您打算使用的命名空间和存储桶。
 
 > [!提示]
-> 对于访问组织存储桶的自动化工作流程，您还可以从 [service account](./enterprise-service-accounts#generating-s3-credentials) 令牌（而不是用户访问令牌）生成 S3 凭证。
+> 对于访问组织存储桶的自动化工作流程，您还可以从 [service account](./enterprise-service-accounts#generating-s3-credentials) 令牌而不是用户访问令牌生成 S3 凭证。
 
 ## 配置客户端
 
@@ -133,7 +135,7 @@ aws --endpoint-url https://s3.hf.co s3api get-object \
 
 ### 使用`boto3`读写
 
-[⟦T79⟧](https://docs.aws.amazon.com/boto3/latest/) 与上面的[client settings](#configuring-a-client) 网关配合使用。将 `<namespace>` 替换为您的用户名或组织：
+[⟦T79⟧](https://docs.aws.amazon.com/boto3/latest/) 适用于具有上述[client settings](#configuring-a-client) 的网关。将 `<namespace>` 替换为您的用户名或组织：
 
 ```python
 import boto3
@@ -256,7 +258,7 @@ dvc push
 
 ### 使用 Restic 或 kopia 进行备份
 
-基于 [MinIO Go client](https://github.com/minio/minio-go) 构建的备份工具需要 [namespace hostname](#addressing-buckets) 作为端点。例如，对于 `AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 中的 [restic](https://restic.net/) 和 [S3 credentials](#generating-s3-credentials)：
+基于[MinIO Go client](https://github.com/minio/minio-go)构建的备份工具需要[namespace hostname](#addressing-buckets)作为端点。例如，对于 `AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 中的 [restic](https://restic.net/) 和 [S3 credentials](#generating-s3-credentials)：
 
 ```bash
 restic -r s3:https://<namespace>.s3.hf.co/my-bucket/restic init
@@ -265,5 +267,5 @@ restic -r s3:https://<namespace>.s3.hf.co/my-bucket/restic backup ~/data
 
 [kopia](https://kopia.io/) (`--endpoint <namespace>.s3.hf.co`) 和[Weaviate's ⟦T111⟧ module](https://docs.weaviate.io/deploy/configuration/backups) (`BACKUP_S3_ENDPOINT=<namespace>.s3.hf.co`) 的工作方式相同。
 
-### 门控数据集
-https://huggingface.co/docs/hub/datasets-gate.md
+### 存储桶集成
+https://huggingface.co/docs/hub/storage-buckets-integrations.md

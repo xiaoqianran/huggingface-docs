@@ -10,6 +10,8 @@
 WebDataset 文件是包含一系列数据文件的 TAR 存档。
 具有相同前缀的所有连续数据文件都被视为同一示例的一部分（例如，图像/音频文件及其标签或元数据）：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-webdataset-format.png)
+
 标签和元数据可以位于 `.json` 文件中、`.txt`（用于标题、描述）或`.cls`（用于类索引）中。
 
 大型 WebDataset 由许多称为分片的文件组成，其中每个分片都是一个 TAR 存档。
@@ -34,6 +36,8 @@ WebDataset 专为多模式数据集而设计，即图像、音频和/或视频�
 它比逐个读取单独的数据文件要快几个数量级。
 
 WebDataset 流在从磁盘和云存储读取时都提供高速性能，这使其成为馈送到 DataLoader 的理想格式：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-webdataset-stream.png)
 
 例如，以下是如何直接从 Hugging Face 流式传输 [timm/imagenet-12k-wds](https://huggingface.co/datasets/timm/imagenet-12k-wds) 数据集：
 
@@ -64,6 +68,8 @@ hf auth login
 
 除了打乱分片列表之外，WebDataset 还使用缓冲区来打乱数据集，而无需任何速度成本：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-webdataset-shuffle.png)
+
 要打乱分片文件列表并从打乱缓冲区中随机采样：
 
 ```python
@@ -75,5 +81,5 @@ hf auth login
 ... )
 ```
 
-### 处理渐变空间中的空间依赖性
-https://huggingface.co/docs/hub/spaces-dependency.md
+### 泽丰
+https://huggingface.co/docs/hub/datasets-zephon.md

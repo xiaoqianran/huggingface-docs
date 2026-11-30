@@ -4,7 +4,7 @@
 
 **Streamlit** 让用户可以自由地以“反应式”方式使用 Python 构建功能齐全的 Web 应用程序。每次应用程序状态发生变化时，您的代码都会重新运行。 Streamlit 也非常适合数据可视化，并支持多个图表库，例如 Bokeh、Plotly 和 Altair。阅读这篇关于在 Spaces 中构建和托管 Streamlit 应用程序的 [blog post](https://huggingface.co/blog/streamlit-spaces)。
 
-当 [creating a new Space](https://huggingface.co/new-space) 时选择 **Streamlit** 作为 SDK，将通过在 `README.md` 文件的 YAML 块中将 `sdk` 属性设置为 `streamlit`，使用最新版本的 Streamlit 初始化您的空间。如果您想更改 Streamlit 版本，可以编辑 `sdk_version` 属性。
+当 [creating a new Space](https://huggingface.co/new-space) 选择 **Streamlit** 作为 SDK 时，将通过在 `README.md` 文件的 YAML 块中将 `sdk` 属性设置为 `streamlit`，使用最新版本的 Streamlit 初始化您的空间。如果您想更改 Streamlit 版本，可以编辑 `sdk_version` 属性。
 
 要在空间中使用 Streamlit，请在通过 [**New Space** form](https://huggingface.co/new-space) 创建空间时选择 **Streamlit** 作为 SDK。这将创建一个带有 `README.md` 的存储库，其中在 YAML 配置块中包含以下属性：
 
@@ -64,7 +64,9 @@ if file_name is not None:
         col2.subheader(f"{ p['label'] }: { round(p['score'] * 100, 1)}%")
 ```
 
-此 Python 脚本使用 [🤗 Transformers pipeline](https://huggingface.co/docs/transformers/pipeline_tutorial) 加载 [julien-c/hotdog-not-hotdog](https://huggingface.co/julien-c/hotdog-not-hotdog) 模型，该模型由 Streamlit 接口使用。 Streamlit 应用程序将要求您上传图像，然后将其分类为“热狗”或“非热狗”。将代码保存到 **app.py** 文件后，请访问 **App** 选项卡以查看您的应用程序的运行情况！
+此 Python 脚本使用 [🤗 Transformers pipeline](https://huggingface.co/docs/transformers/pipeline_tutorial) 加载 [julien-c/hotdog-not-hotdog](https://huggingface.co/julien-c/hotdog-not-hotdog) 模型，该模型由 Streamlit 接口使用。 Streamlit 应用程序会要求您上传图像，然后将其分类为“热狗”或“非热狗”。将代码保存到 **app.py** 文件后，请访问 **App** 选项卡以查看您的应用程序的运行情况！
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-hot-dog-streamlit.png)
 
 ## 在其他网页上嵌入 Streamlit Spaces
 
@@ -79,19 +81,11 @@ if file_name is not None:
 ></iframe>
 ```
 
-<iframe
-  src="https://NimaBoscarino-hotdog-streamlit.hf.space?embed=true"
-  frameborder="0"
-  height="364"
-  title="Streamlit app"
-  class="container p-0 grow space-iframe"
-  allow="accelerometer; ambient-light-sensor; autoplay; battery; camera; document-domain; encrypted-media; fullscreen; geolocation; gyroscope; layout-animations; legacy-image-formats; magnetometer; microphone; midi; oversized-images; payment; picture-in-picture; publickey-credentials-get; sync-xhr; usb; vr ; wake-lock; xr-spatial-tracking"
-  sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads"
->
+[Streamlit app](https://NimaBoscarino-hotdog-streamlit.hf.space?embed=true)
 
 请注意，我们已将 `?embed=true` 添加到 URL，这会激活 Streamlit 应用程序的嵌入模式，删除一些间隔符和页脚以实现超薄嵌入。
 
-## 使用自动调整大小的 IFrame 嵌入 Streamlit SpacesStreamlit 自 [1.17.0](https://docs.streamlit.io/library/changelog#version-1170) 起支持自动调整 iframe 大小，以便自动调整父 iframe 的大小以适应嵌入式 Streamlit 应用程序的内容量。
+## 嵌入具有自动调整大小的 IFrame 的 Streamlit SpacesStreamlit 自 [1.17.0](https://docs.streamlit.io/library/changelog#version-1170) 起支持自动调整 iframe 大小，以便自动调整父 iframe 的大小以适应嵌入式 Streamlit 应用程序的内容量。
 
 它依赖于[⟦T15⟧](https://github.com/davidjbradshaw/iframe-resizer)库，您需要为此添加几行代码，如下例所示
 
@@ -115,7 +109,7 @@ if file_name is not None:
 </script>
 ```
 
-此外，您还可以查看[our documentation](./spaces-embed)。
+此外，您还可以结账[our documentation](./spaces-embed)。
 
-### 3D 数据集
-https://huggingface.co/docs/hub/datasets-3d.md
+### 静态 HTML 空间
+https://huggingface.co/docs/hub/spaces-sdks-static.md

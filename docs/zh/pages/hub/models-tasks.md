@@ -6,6 +6,8 @@
 
 任务或管道类型描述每个模型的 API（输入和输出）的“形状”，并用于确定我们要为任何给定模型显示哪个推理 API 和小部件。 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tasks.png)
+
 这种分类相对粗粒度（您始终可以在模型标签中添加更细粒度的任务名称），因此**您应该很少需要创建新任务**。如果您想添加对新任务的支持，本文档说明了所需的步骤。
 
 ## 概述
@@ -59,7 +61,7 @@
 
 1. `Types.ts`添加任务类型
 
-在[huggingface.js/packages/tasks/src/pipelines.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/pipelines.ts)中，你需要做几件事
+在[huggingface.js/packages/tasks/src/pipelines.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/pipelines.ts)，你需要做几件事
 
 * 将类型添加到`PIPELINE_DATA`。请注意，管道类型分为不同的类别（NLP、音频、计算机视觉等）。
 * 您还需要在[huggingface.js/packages/tasks/src/tasks/index.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/tasks/index.ts)中填写较小的更改
@@ -72,5 +74,5 @@
 
 如果您有兴趣为小部件做出贡献，您可以查看所有小部件的[implementation](https://github.com/huggingface/huggingface.js/tree/main/packages/widgets)。
 
-### 使用 CircleCI 工作流程管理空间
-https://huggingface.co/docs/hub/spaces-circleci.md
+### DDUF
+https://huggingface.co/docs/hub/dduf.md

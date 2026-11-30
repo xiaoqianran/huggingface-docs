@@ -54,11 +54,15 @@ Sentence[6]: "George Washington ging nach Washington." → ["George Washington"/
 
 如果您想加载特定的 Flair 模型，您可以单击模型卡中的`Use in Flair`，您将获得一个工作片段！
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-flair_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-flair_snippet2.png)
+
 ## 其他资源
 
-*天赋[repository](https://github.com/flairNLP/flair)
+* 天赋[repository](https://github.com/flairNLP/flair)
 * 天赋[docs](https://flairnlp.github.io/docs/intro)
 * Hub上的官方天赋[models](https://huggingface.co/flair)（主要由[@alanakbik](https://huggingface.co/alanakbik)和[@stefan-it](https://huggingface.co/stefan-it)训练）
 
-### 阿吉拉空间
-https://huggingface.co/docs/hub/spaces-sdks-docker-argilla.md
+### 凯拉斯
+https://huggingface.co/docs/hub/keras.md

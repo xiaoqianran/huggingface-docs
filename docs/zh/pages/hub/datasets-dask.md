@@ -4,7 +4,7 @@
 
 [Dask](https://www.dask.org/?utm_source=hf-docs) 是一个并行分布式计算库，可扩展现有的 Python 和 PyData 生态系统。
 
-特别是，我们可以使用 [Dask DataFrame](https://docs.dask.org/en/stable/dataframe.html?utm_source=hf-docs) 来扩展 pandas 工作流程。 Dask DataFrame 并行 pandas 来处理大型表格数据。它与 pandas API 非常相似，可以轻松地从单个数据集的测试过渡到处理完整的数据集。 Dask 对于​​ Hugging Face 数据集的默认格式 Parquet 特别有效，因为它支持丰富的数据类型、高效的列式过滤和压缩。
+特别是，我们可以使用 [Dask DataFrame](https://docs.dask.org/en/stable/dataframe.html?utm_source=hf-docs) 来扩展 pandas 工作流程。 Dask DataFrame 并行 pandas 来处理大型表格数据。它与 pandas API 非常相似，使得从单个数据集测试到处理完整数据集的转换变得简单。 Dask 对于​​ Hugging Face 数据集的默认格式 Parquet 特别有效，因为它支持丰富的数据类型、高效的列式过滤和压缩。
 
 Dask 的一个很好的实际用例是以分布式方式在数据集上运行数据处理或模型推理。例如，请参阅[Coiled's](https://www.coiled.io/?utm_source=hf-docs)关于[Scaling AI-Based Data Processing with Hugging Face + Dask](https://huggingface.co/blog/dask-scaling)的优秀博客文章。
 
@@ -146,5 +146,5 @@ client = Client(cluster)
 
 在 [Deploying Dask documentation](https://docs.dask.org/en/latest/deploying.html) 中查找有关设置本地或云集群的更多信息。
 
-### 如何处理Spaces中的URL参数
-https://huggingface.co/docs/hub/spaces-handle-url-parameters.md
+### 数据集
+https://huggingface.co/docs/hub/datasets-usage.md

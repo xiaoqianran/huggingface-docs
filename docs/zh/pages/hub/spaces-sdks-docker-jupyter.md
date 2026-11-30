@@ -8,7 +8,7 @@
 
 只需点击几下，您就可以在 Spaces 上部署 JupyterLab。首先，前往[this link](https://huggingface.co/new-space?template=SpacesExamples/jupyterlab)或点击以下按钮：
 
-  
+[⟦T2⟧](https://huggingface.co/new-space?template=SpacesExamples/jupyterlab)
 
 空间要求您定义：
 
@@ -36,5 +36,5 @@ Hugging Face Spaces 中的存储是短暂的，默认配置中存储的数据可
 
 该模板由[camenduru](https://twitter.com/camenduru)和[nateraw](https://huggingface.co/nateraw)创建，并得到[osanseviero](https://huggingface.co/osanseviero)和[azzr](https://huggingface.co/azzr)的贡献。
 
-### 存储桶
-https://huggingface.co/docs/hub/storage-buckets.md
+### 阿吉拉空间
+https://huggingface.co/docs/hub/spaces-sdks-docker-argilla.md

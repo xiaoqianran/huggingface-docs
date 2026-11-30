@@ -61,11 +61,15 @@ Label probs: tensor([[0.0020, 0.0034, 0.9946]])
 
 如果您想加载特定的 OpenCLIP 模型，您可以单击模型卡中的`Use in OpenCLIP`，您将获得一个工作片段！
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/openclip_repo_light.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/openclip_snippet_light.png)
+
 ## 其他资源
 
 * OpenCLIP [repository](https://github.com/mlfoundations/open_clip)
 * OpenCLIP [docs](https://github.com/mlfoundations/open_clip/tree/main/docs)
 * OpenCLIP [models in the Hub](https://huggingface.co/models?library=open_clip&sort=trending)
 
-### 如何使用 Google Workspace 配置 OIDC SSO
-https://huggingface.co/docs/hub/security-sso-google-oidc.md
+### PaddleNLP
+https://huggingface.co/docs/hub/paddlenlp.md

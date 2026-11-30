@@ -6,12 +6,14 @@ Hub 可在浏览器中预览 3D 文件，因此您无需下载即可检查网格
 
 - 交互式查看器中的[Previewing 3D files](#previewing-3d-files)
 - [3D files in the Dataset Viewer](#3d-files-in-the-dataset-viewer)，带有 `Mesh` 列和资产画廊
-- [Structuring your dataset](#structuring-your-dataset) 因此 3D 文件会显示在其他列旁边
+- [Structuring your dataset](#structuring-your-dataset) 因此 3D 文件显示在其他列旁边
 - 用于机器人模拟的 [SimReady datasets](#simready-datasets) [OpenUSD](https://openusd.org) 资产
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-assets-card.png)
 
 ## 预览 3D 文件
 
-单击数据集的 **文件和版本** 选项卡中的 3D 文件或 [Storage Bucket](./storage-buckets) 以在交互式 3D 查看器中打开它。您可以旋转、缩放和全屏打开查看器。
+单击数据集或 [Storage Bucket](./storage-buckets) 的 **文件和版本** 选项卡中的 3D 文件，以在交互式 3D 查看器中打开它。您可以旋转、缩放和全屏打开查看器。
 
 |格式|扩展 |示例|
 | -------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,15 +28,23 @@ Hub 可在浏览器中预览 3D 文件，因此您无需下载即可检查网格
 
 glTF 文件使用其材质和纹理进行渲染。使用右上角的按钮在**实体**、**线框**和**实体+线框**之间切换。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-gltf-viewer.png)
+
 ### 点云
 
-仅包含顶点的 `.ply` 文件（例如 LiDAR 或摄影测量扫描）显示为带有顶点颜色的点云：
+仅包含顶点的 `.ply` 文件（例如 LiDAR 或摄影测量扫描）显示为点云及其顶点颜色：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-point-cloud-viewer.png)
 
 ### 高斯分布
 
-高斯图可以存储为 `.ply`、`.splat` 或 `.sog` 文件。 [SOG](https://developer.playcanvas.com/user-manual/gaussian-splatting/formats/sog/) 是 PlayCanvas 的压缩 splat 格式，由 SuperSplat 和 `splat-transform` 等工具导出。它比同等的 `.ply` 小得多，同时保持与视图相关的颜色，这使其成为共享大型场景的不错选择。也支持 PlayCanvas 压缩 `.ply` 文件。
+高斯图可以存储为 `.ply`、`.splat` 或 `.sog` 文件。 [SOG](https://developer.playcanvas.com/user-manual/gaussian-splatting/formats/sog/) 是 PlayCanvas 的压缩 splat 格式，由 SuperSplat 和 `splat-transform` 等工具导出。它比同等的 `.ply` 小得多，同时保持与视图相关的颜色，这使其成为共享大型场景的不错选择。还支持 PlayCanvas 压缩的 `.ply` 文件。
 
-### 开放美元美元资产通常分为多个文件：引用子层、有效负载、材质和纹理的根文件。查看器从同一存储库加载这些引用的文件，因此请保留您创作资产所用的文件夹结构，并使用相对路径进行引用。无法加载对绝对路径或存储库外部文件的引用。
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-splat-viewer.png)
+
+### 开放美元
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-usd-viewer.png)美元资产通常分为多个文件：引用子层、有效负载、材质和纹理的根文件。查看器从同一存储库加载这些引用的文件，因此请保留您创作资产所用的文件夹结构，并使用相对路径进行引用。无法加载对绝对路径或存储库外部文件的引用。
 
 ## 数据集查看器中的 3D 文件
 
@@ -42,13 +52,17 @@ glTF 文件使用其材质和纹理进行渲染。使用右上角的按钮在**�
 
 数据集查看器显示 [⟦T26⟧](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Mesh) 列的每个单元格的缩略图。可以为 `.glb`、`.ply`、`.stl` 和 `.obj` 文件呈现缩略图。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-mesh-column.png)
+
 单击缩略图以 3D 方式打开文件，位于该行的其他值旁边：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-mesh-preview.png)
 
 ### 3D 资产卡
 
 数据集页面还显示一个 **3D 资源** 卡，其中包含所选子集和拆分的第一行中最多 15 个缩略图，如 [top of this page](#3d-dataset) 中的缩略图。确保第一行有网格，否则卡片不会出现。
 
-例如，请参阅[cfahlgren1/smithsonian-3d-glb](https://huggingface.co/datasets/cfahlgren1/smithsonian-3d-glb)。
+例如，参见[cfahlgren1/smithsonian-3d-glb](https://huggingface.co/datasets/cfahlgren1/smithsonian-3d-glb)。
 
 ## 构建数据集
 
@@ -121,6 +135,8 @@ pq.write_table(table, "train.parquet")
 
 [SimReady](https://github.com/NVIDIA/simready-foundation) 是 OpenUSD 资产的规范，可用于模拟，具有物理、材料和语义标签。包含 SimReady 包的数据集在其页面上显示 **3D 资产** 卡，其中包含包的数量以及整个数据集中采样的最多 15 个缩略图。单击缩略图会在查看器中打开其 USD 文件。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-simready-card.png)
+
 例如，请参阅 [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) 或 [nvidia/PhysicalAI-SimReady-Warehouse-01](https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01)。
 
 这些数据集还具有 `simready` 标签，因此它们会在 [filtering datasets](https://huggingface.co/datasets?other=simready) 时显示。
@@ -155,5 +171,5 @@ my_dataset_repository/
 
 具有 3D 文件的数据集具有 `3d` 模态，因此它们在过滤 [datasets by modality](https://huggingface.co/datasets?modality=modality:3d) 时会显示。您也可以在数据集卡中设置，参见[Force set a dataset modality](./datasets-cards#force-set-a-dataset-modality)。
 
-### SQL Console：在浏览器中查询拥抱人脸数据集
-https://huggingface.co/docs/hub/datasets-viewer-sql-console.md
+### 在网页中嵌入数据集查看器
+https://huggingface.co/docs/hub/datasets-viewer-embed.md

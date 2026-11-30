@@ -1,10 +1,12 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 管理工作
+# Manage Jobs
 
-## 列出职位
+## List Jobs
 
 在“职位”页面或您的组织“职位”页面（用户/组织页面 > 设置 > 职位）中查找您的职位列表：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-page.png)
 
 它也可以在 Hugging Face CLI 中使用。使用 `hf jobs ps` 显示正在运行的作业列表，并使用 `-a` 显示所有作业：
 
@@ -30,9 +32,11 @@ JOB ID       IMAGE/SPACE COMMAND         CREATED             STATUS
 >>> hf jobs ps --namespace <my-org-name>
 ```
 
-## 过滤职位
+## Filter Jobs
 
 您最常用的标签显示在作业列表上方，并显示使用每个标签的作业数量；单击一个进行过滤，或输入任何 `key=value` 标签：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-labels-page.png)
 
 在 CLI 中，使用 `--status` 按状态过滤，并使用 `--label key=value` 按标签过滤。重复`--label`一次需要多个标签：
 
@@ -86,7 +90,9 @@ JOB ID                   CPU % NUM CPU MEM % MEM USAGE        NET I/O         GP
 >>> hf jobs stats -f [job-ids]...
 ```
 
-## 检查作业您可以在 Job 页面中查看 Job 的状态日志：
+## Inspect a Job您可以在 Job 页面中查看 Job 的状态日志：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/trl-sft-job-page.png)
 
 或者使用 CLI
 
@@ -162,7 +168,7 @@ hf jobs logs --namespace <my-org-name> <job_id>
 
 ## 坚持你的结果
 
-当作业结束时，作业的文件系统将被删除。在作业退出之前写下您想要保存在持久位置的任何内容：- **中间工件、检查点和日志 → 存储桶卷。** 安装存储桶并在安装路径下写入输出 - 有关示例，请参阅 [Volumes](./jobs-configuration#volumes)。创建作业时，卷安装将通过您的 Hugging Face 身份进行授权，因此您的脚本不需要令牌即可写入它们。
+当作业结束时，作业的文件系统将被删除。在作业退出之前写下您想要在某处持久保存的任何内容：- **中间工件、检查点和日志 → 存储桶卷。** 安装存储桶并在安装路径下写入输出 - 有关示例，请参阅 [Volumes](./jobs-configuration#volumes)。创建作业时，卷安装将通过您的 Hugging Face 身份进行授权，因此您的脚本不需要令牌即可写入它们。
 
 - **最终模型和数据集 → 推送到 Hub 存储库。** 作业没有 Hugging Face 令牌，除非您传递一个令牌，例如`--secrets HF_TOKEN`（裸表单自动解析为您登录的令牌）。如果您的脚本调用`push_to_hub()`或`create_repo()`，请确保令牌具有写入权限（细粒度令牌需要存储库写入和创建权限）。常见的失败模式是作业完成数小时的计算，然后在最终上传时出错，因为令牌无法写入 — 计算已完成，但结果未保存。
 
@@ -171,6 +177,8 @@ hf jobs logs --namespace <my-org-name> <job_id>
 作业完成后，检查您的输出是否实际落地（例如使用 `hf buckets list`） - `COMPLETED` 状态意味着命令成功退出，而不是文件已保留在您期望的位置。## 调试作业
 
 如果作业有错误，您可以在作业页面上看到它
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/erroring-job-page.png)
 
 查看“作业”页面上的状态消息和日志，了解出了什么问题。
 
@@ -216,11 +224,15 @@ hf jobs uv run --timeout 3h ...
 
 使用作业页面上的“取消”按钮取消作业：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/cancel-job.png)
+
 或在 CLI 中：
 
 ```bash
 hf jobs cancel 693b06b8c67c9f186cfe239e
 ```
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/cancelled-job-page.png)
 
 指定您的组织`namespace`以取消您组织下的作业：
 
@@ -230,7 +242,11 @@ hf jobs cancel --namespace <my-org-name> <job_id>
 
 ## MacOS 菜单栏
 
-在 MacOS [⟦T64⟧](https://github.com/drbh/hfjobs-menubar) 客户端中查找您的职位列表：
+在 MacOS [⟦T64⟧](https://github.com/drbh/hfjobs-menubar) 客户端中找到您的职位列表：
 
-获取作业信息，并监控日志和资源使用统计信息：### 上传模型
-https://huggingface.co/docs/hub/models-uploading.md
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-list.png)
+
+获取作业信息，并监控日志和资源使用统计信息：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-stats.png)### 配置
+https://huggingface.co/docs/hub/jobs-configuration.md

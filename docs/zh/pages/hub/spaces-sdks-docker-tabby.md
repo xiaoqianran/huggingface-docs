@@ -34,7 +34,7 @@
 
 1. 安装[VSCode Extension](https://marketplace.visualstudio.com/items?itemName=TabbyML.vscode-tabby)。
 2. 打开位于`~/.tabby-client/agent/config.toml`的文件。取消注释 `[server]` 部分和 `[server.requestHeaders]` 部分。
-   * 将端点设置为您在上一步中找到的直接 URL，该 URL 应该类似于 `https://UserName-SpaceName.hf.space`。
+   * 将端点设置为您在上一步中找到的直接 URL，它应该类似于 `https://UserName-SpaceName.hf.space`。
    * 由于空间设置为**私有**，因此必须配置访问端点的授权标头。您可以从[Access Tokens](https://huggingface.co/settings/tokens)页面获取代币。
 
 ![Agent Config](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tabby/agent-config.png)
@@ -52,5 +52,5 @@
 
 如果您有改进建议或需要具体支持，请加入[Tabby Slack community](https://join.slack.com/t/tabbycommunity/shared_invite/zt-1xeiddizp-bciR2RtFTaJ37RBxr8VxpA)或联系[Tabby’s GitHub repository](https://github.com/TabbyML/tabby)。
 
-### 在 Hugging Face 中使用 RL-Baselines3-Zoo
-https://huggingface.co/docs/hub/rl-baselines3-zoo.md
+### 吉斯卡德谈空间
+https://huggingface.co/docs/hub/spaces-sdks-docker-giskard.md

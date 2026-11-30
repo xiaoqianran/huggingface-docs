@@ -8,7 +8,23 @@ Hugging Face Jobs 在远程 CPU 和 GPU 上运行您的代码。使用它来[tra
 
 [Start with the Quickstart](./jobs-quickstart) 用于运行您的第一个 CPU 和 GPU 作业，或 [browse examples](./jobs-examples) 用于适应工作负载。
 
-UV 和类似 Docker 的 CLI uv、run、ps、logs、stats、inspect CPU 和 GPU 为您的工作负载选择硬件 运行您的代码 Python 脚本和 Docker 镜像 按使用量付费 为您使用的计算付费
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/hf_jobs_run_and_uv_run.gif)
+
+### UV 和类似 Docker 的 CLI
+
+uv、运行、ps、日志、统计、检查
+
+### CPU 和 GPU
+
+选择适合您工作负载的硬件
+
+### 运行你的代码
+
+Python 脚本和 Docker 镜像
+
+### 即用即付
+
+为您使用的计算付费
 
 ## 从任何地方运行作业
 
@@ -16,13 +32,13 @@ UV 和类似 Docker 的 CLI uv、run、ps、logs、stats、inspect CPU 和 GPU �
 
 * `hf` 命令行界面（请参阅 [CLI installation steps](https://huggingface.co/docs/huggingface_hub/main/en/guides/cli) 和 [Jobs CLI documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-jobs) 了解更多信息）
 * `huggingface_hub` Python 客户端（更多信息请参阅[⟦T4⟧ Jobs documentation](https://huggingface.co/docs/huggingface_hub/guides/jobs)）
-* 作业 HTTP API（有关更多信息，请参阅[Jobs OpenAPI](https://huggingface-openapi.hf.space/#tag/jobs)）
+* Jobs HTTP API（请参阅[Jobs OpenAPI](https://huggingface-openapi.hf.space/#tag/jobs)了解更多信息）
 
 ## 运行任何工作负载
 
 ### Python 脚本
 
-使用`hf jobs uv run`远程运行Python脚本。使用 `--with` 或在 [script header](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies) 中指定其依赖关系。乔布斯在运行代码之前使用 uv 安装这些依赖项。
+使用`hf jobs uv run`远程运行Python脚本。使用 `--with` 或在 [script header](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies) 中指定其依赖项。乔布斯在运行代码之前使用 uv 安装这些依赖项。
 
 ```diff
 - uv run <script.py>
@@ -40,11 +56,11 @@ UV 和类似 Docker 的 CLI uv、run、ps、logs、stats、inspect CPU 和 GPU �
 
 ## 自动化作业
 
-通过计划或使用 Webhooks 自动触发作业。
+通过计划或使用 Webhook 自动触发作业。
 
 通过计划，您可以每 X 分钟、几小时、几天、几周或几个月运行一次作业。调度作业使用 `cron` 语法，如 `"*/5 * * * *"` 表示“每 5 分钟”，或使用 `"@hourly"`、`"@daily"`、`"weekly"` 或 `"@monthly"` 等别名。
 
 借助 Webhooks，只要 Hugging Face 存储库有更新，作业就可以运行。例如，您可以将 Webhook 配置为触发给定帐户下的每个模型更新，并从作业中的 Webhook 负载检索更新的模型。
 
-### 模型
-https://huggingface.co/docs/hub/models.md
+### 快速入门
+https://huggingface.co/docs/hub/jobs-quickstart.md

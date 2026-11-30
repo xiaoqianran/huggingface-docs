@@ -9,7 +9,7 @@
 当你的Python脚本的依赖可以用uv安装时，从`hf jobs uv run`开始，如[Quickstart](./jobs-quickstart)所示。当您需要额外的系统工具或想要使用准备好的软件环境时，请选择镜像。
 
 |您需要什么 |起点|
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 |运行带有声明的依赖项的 Python 脚本 | `hf jobs uv run script.py` |
 |使用镜像中已安装的工具或Python包 | `hf jobs run IMAGE COMMAND` |
 |使用 uv 管理的依赖项和其他系统工具运行脚本 | `hf jobs uv run --image IMAGE script.py` |
@@ -92,11 +92,11 @@ hf jobs run --flavor cpu-basic --timeout 5m \
     hf.co/spaces/YOUR_USERNAME/video-tools -- ffmpeg -version
 ```
 
-该版本显示在作业日志中。在空间 URL 之后提供不同的命令，以将 FFmpeg 或 Python 用于您的工作负载。要在映像中包含您自己的脚本，请将一行（例如 `COPY --chown=user:user process.py /app/process.py`）添加到 Dockerfile 并运行 `python /app/process.py`。有关安装数据和保存结果，请参阅[input and output files](#run-your-own-script-with-input-and-output-files)。
+该版本显示在作业日志中。在空间 URL 之后提供不同的命令，以将 FFmpeg 或 Python 用于您的工作负载。要在映像中包含您自己的脚本，请将一行（例如 `COPY --chown=user:user process.py /app/process.py`）添加到 Dockerfile 中并运行 `python /app/process.py`。有关安装数据和保存结果，请参阅[input and output files](#run-your-own-script-with-input-and-output-files)。
 
 > [!注意]
 > 此示例打印版本并退出，因此 Space 在构建后显示运行时错误。这很好：作业只需要构建的映像，而不是正在运行的空间。> [!提示]
-> 空间的构建图像不保证保持可拉动。它可能会因注册表维护或区域移动而丢失。如果作业报告未找到映像，请在工厂重新启动空间以重建它。作业始终使用最新版本，因此新的提交也会替换该映像。
+> 空间的构建图像不保证保持可拉动。它可能会因注册表维护或区域移动而丢失。如果作业报告未找到映像，请在工厂重新启动 Space 以重建它。作业始终使用最新版本，因此新的提交也会替换该映像。
 
 ## 示例图像
 
@@ -157,7 +157,7 @@ hf jobs uv run \
 
 这些命令使用 `generate-responses.py` 和 `train.py` 作为您自己的脚本的名称。
 
-## 故障排除
+## Troubleshooting
 
 ### 使用 GPU 库的框架图像
 
@@ -173,5 +173,5 @@ RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn'
 hf jobs uv run --image vllm/vllm-openai --flavor l4x4 -s HF_TOKEN generate-responses.py
 ```uv 仍然会单独解析并安装您的脚本依赖项。该映像提供系统工具，但不保证解析的 Python 包与其兼容。
 
-### 在空间中使用 OpenCV
-https://huggingface.co/docs/hub/spaces-using-opencv.md
+### 服务模型
+https://huggingface.co/docs/hub/jobs-serving.md

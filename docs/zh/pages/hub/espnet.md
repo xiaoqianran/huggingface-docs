@@ -14,6 +14,8 @@ Hub 上的所有型号都具有有用的功能：
 3. 一个交互式小部件，您可以使用它直接在浏览器中玩模型。
 4. 推理提供程序小部件，允许发出推理请求。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-espnet_widget.png)
+
 ## 使用现有模型
 
 有关加载预训练模型的完整指南，我们建议查看[official guide](https://github.com/espnet/espnet_model_zoo)）。 
@@ -34,6 +36,8 @@ speech = text2speech("foobar")["wav"]
 soundfile.write("out.wav", speech.numpy(), text2speech.fs, "PCM_16")
 ```如果您想了解如何加载特定模型，可以单击`Use in ESPnet`，您将获得一个可以加载它的工作片段！ 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-espnet_snippet.png)
+
 ## 分享你的模型
 
 `ESPnet` 输出`zip` 文件，可以轻松上传到 Hugging Face。有关共享模型的完整指南，我们建议您查看[official guide](https://github.com/espnet/espnet_model_zoo#register-your-model)）。
@@ -50,5 +54,5 @@ soundfile.write("out.wav", speech.numpy(), text2speech.fs, "PCM_16")
 * ESPnet 模型动物园[repository](https://github.com/espnet/espnet_model_zoo)。
 * 集成[docs](https://github.com/asteroid-team/asteroid/blob/master/docs/source/readmes/pretrained_models.md)。
 
-### 在 Hugging Face 中使用 fastai
+### 快泰
 https://huggingface.co/docs/hub/fastai.md

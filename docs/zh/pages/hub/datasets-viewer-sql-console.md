@@ -4,10 +4,9 @@
 
 您可以使用 SQL 控制台在浏览器中对数据集运行 SQL 查询。 SQL 控制台由 [DuckDB](https://duckdb.org/) WASM 提供支持，完全在浏览器中运行。您可以从 Data Studio 访问 SQL 控制台。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sql-ai.png)
 
-    要了解有关 SQL 控制台的更多信息，请参阅 SQL 控制台博客文章。
+要了解有关 SQL 控制台的更多信息，请参阅 [SQL Console blog post](https://huggingface.co/blog/sql-console)。
 
 通过 SQL 控制台，您可以：
 
@@ -18,14 +17,13 @@
 - 使用自然语言查询数据集
 
 > [!提示]
-> 您还可以在本地通过CLI使用DuckDB通过`hf://`协议查询数据集。有关更多信息，请参阅 DuckDB 数据集文档。 SQL 控制台提供了一个方便的 `Copy to DuckDB CLI` 按钮，可生成 SQL 查询以在 DuckDB CLI 中创建视图并执行查询。或者，使用 [⟦T9⟧](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql) 从终端或脚本运行相同的查询。
+> 您还可以在本地通过CLI使用DuckDB通过`hf://`协议查询数据集。请参阅[DuckDB Datasets documentation](https://huggingface.co/docs/hub/en/datasets-duckdb)了解更多信息。 SQL 控制台提供了一个方便的 `Copy to DuckDB CLI` 按钮，可生成 SQL 查询以在 DuckDB CLI 中创建视图并执行查询。或者，使用 [⟦T9⟧](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql) 从终端或脚本运行相同的查询。
 
 ## 示例
 
 ### 过滤SQL 控制台使过滤数据集变得非常容易。例如，如果要过滤 `SkunkworksAI/reasoning-0.01` 数据集以获取推理长度至少为 10 的指令和响应，则可以使用以下查询：
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-filtering.png)
 
 这是按推理长度排序的 SQL
 ```sql
@@ -40,10 +38,9 @@ WHERE LENGTH(reasoning_chains) > 10;
 
 例如，要绘制 [Lichess/chess-puzzles](https://huggingface.co/datasets/Lichess/chess-puzzles) 数据集中的 `Rating` 列的直方图，您可以使用以下查询：
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-histogram.png)
 
-    在此处了解有关 `histogram` 功能和参数的更多信息。
+了解有关`histogram`功能和参数[here](https://cfahlgren1-sql-snippets.hf.space/histogram)的更多信息。
 
 ```sql
 from histogram(train, Rating)
@@ -55,11 +52,9 @@ DuckDB 最强大的功能之一是对正则表达式的深度支持。您可以�
 
  使用 [regexp_matches](https://duckdb.org/docs/sql/functions/char.html#regexp_matchesstring-pattern) 函数，我们可以过滤 [nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2) 数据集以查找包含 Markdown 代码块的响应。
 
- 
-    
-    
+ ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-regex.png)
 
-    在此处了解有关 DuckDB 正则表达式函数的更多信息。
+ 了解有关 DuckDB 正则表达式函数 [here](https://duckdb.org/docs/sql/functions/regular_expressions.html) 的更多信息。
 
 ```sql
 SELECT *
@@ -80,7 +75,7 @@ POST /api/datasets/{namespace}/{repo}/sql-console/embed
   "sql": "从火车 LIMIT 10 中选择 *",
   "title": "示例行",
   “私人”：假，
-  "views": [{"key": "default/train", "displayName": "Train", "viewName": "train"}]
+  “视图”：[{“键”：“默认/火车”，“显示名称”：“火车”，“视图名称”：“火车”}]
 }
 ```
 
@@ -107,14 +102,9 @@ POST /api/datasets/{namespace}/{repo}/sql-console/embed
 
 Leakage detection is the process of identifying whether data in a dataset is present in multiple splits, for example, whether the test set is present in the training set.
 
-<div class="flex justify-center">
-    <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-leakage.png"/>
-    <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-leakage-dark.png"/>
-</div>
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-leakage.png)
 
-<p class="text-sm text-center italic">
-    Learn more about leakage detection <a href="https://huggingface.co/blog/lbourdois/lle">here</a>.
-</p>
+Learn more about leakage detection [here](https://huggingface.co/blog/lbourdois/lle).
 
 ```sql
 与
@@ -144,5 +134,5 @@ Leakage detection is the process of identifying whether data in a dataset is pre
         其他 0
     END AS 重叠百分比
 FROM 重叠行数、总唯一行数；
-````### 预发布模型页面
-https://huggingface.co/docs/hub/models-release-announcements.md
+````### 空格
+https://huggingface.co/docs/hub/spaces.md

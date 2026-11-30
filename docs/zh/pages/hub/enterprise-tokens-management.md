@@ -3,7 +3,7 @@
 # 代币管理
 
 > [!警告]
-> 此功能是团队和企业计划的一部分。
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 令牌管理使组织管理员能够监督组织内的访问令牌，确保对组织资源的安全访问。
 
@@ -20,13 +20,11 @@
   - 代币卫生状况欠佳（例如，代币长时间未轮换）
 - 识别不活动或未使用的令牌
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-list.png)
 
 细粒度的令牌显示其特定权限：
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-detail.png)
 
 默认情况下，已撤销的令牌在列表中隐藏。使用列表上方的 **显示已撤销的令牌** 开关将它们包含在视图中。无论组织的令牌策略如何，任何已撤销的令牌都会显示 **REVOKED** 状态徽章。 **PENDING**、**APPROVED** 和 **DENIED** 徽章仅出现在启用了“需要管理员批准”策略的组织中，因为这些状态仅由批准流程创建。
 
@@ -40,13 +38,12 @@
 | **只能通过细粒度令牌访问** |未经授权 |授权|
 | **需要管理员批准** |未经授权 |未经批准未经授权（管理员创建的除外）|| **需要存储库范围的令牌** |未经授权 |未经授权具有整个组织的存储库权限 |
 
-    
-    
+![Token policy settings with Only access via fine-grained tokens selected and Require repository-scoped tokens checked](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-policy-repo-scope.png)
 
 ### 需要存储库范围的令牌
 
 > [!警告]
-> 此功能是企业计划及以上版本的一部分。
+> 此功能是[Enterprise](https://huggingface.co/enterprise)及以上计划的一部分。
 
 选择“仅通过细粒度令牌访问”后，管理员还可以选中**需要存储库范围的令牌**。然后，成员令牌无法持有整个组织的存储库权限（例如读取内容或打开 PR）：成员改为在 **存储库权限** 下选择特定存储库。不对存储库起作用的组织权限（例如推理提供程序调用或组织设置）将继续工作。
 
@@ -71,14 +68,13 @@
 
 对于挂起状态和拒绝状态，错误消息是相同的。要查看状态，成员可以导航到单个令牌的编辑页面。组织管理员令牌管理设置页面显示所有成员令牌的状态徽章。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-review.png)
 
 ## 拒绝与撤销
 
 管理员有两种方法可以删除令牌对组织的访问权限：| **方面** | **否认** | **撤销** |
 | ------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| **计划** |团队与企业 |企业计划及以上|
+| **计划** |团队与企业 |企业计划及以上 |
 | **范围** |在审批工作流程中操作 |独立于代币政策 |
 | **效果** |阻止或删除基于批准的访问 |无论策略或令牌状态如何，都强制删除访问权限 |
 | **可逆吗？** |是的 - 被拒绝的令牌稍后可以被批准 |否 — 即使政策发生变化，撤销状态仍然存在 |
@@ -94,18 +90,18 @@ curl -H "Authorization: Bearer ${ADMIN_HF_TOKEN}" \
   "https://huggingface.co/api/organizations/${ORG_NAME}/settings/tokens"
 ```
 
-响应是成员访问令牌的数组。请参阅 OpenAPI 参考以获取完整架构：GET /api/organizations//settings/tokens
+响应是成员访问令牌的数组。有关完整架构，请参阅 OpenAPI 参考：[GET /api/organizations/<name>/settings/tokens](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/tokens)
 
 默认情况下，撤销的令牌是隐藏的；通过 `q=status:all` 来包含它们，就像 UI 中的 **显示已撤销的令牌** 切换一样。
 
 ## 撤销令牌
 
 > [!警告]
-> 此功能是企业计划及以上版本的一部分。
+> 此功能是[Enterprise](https://huggingface.co/enterprise)及以上计划的一部分。
 
-组织管理员可以从令牌详细信息页面撤销任何成员的访问令牌。无论组织是否使用“需要管理员批准”策略，都可以进行撤销。被撤销的令牌无法再访问组织的资源，但可以继续在其他地方工作。令牌所有者在撤销后会收到一封电子邮件通知。即使组织的令牌策略稍后更改或禁用，已撤销的令牌仍会被撤销。撤销在组织级别是永久性的——不存在不可撤销的操作。如果成员需要恢复访问权限，则必须删除已撤销的令牌并创建一个新令牌。如果组织使用“需要管理员批准”策略，新令牌将以待处理状态启动并需要管理员批准。
+组织管理员可以从令牌详细信息页面撤销任何成员的访问令牌。无论组织是否使用“需要管理员批准”策略，都可以进行撤销。被撤销的令牌无法再访问组织的资源，但可以继续在其他地方工作。令牌所有者在撤销后会收到一封电子邮件通知。
 
-令牌已被撤销的成员会收到 `403` 错误，并显示以下消息：_“您的令牌已被组织管理员撤销，您无法再访问组织资源。请联系他们以获取更多信息。”_ 无论组织是否使用“需要管理员批准”策略，都会显示此消息。
+即使组织的令牌策略稍后更改或禁用，已撤销的令牌仍会被撤销。撤销在组织级别是永久性的——不存在不可撤销的操作。如果成员需要恢复访问权限，则必须删除已撤销的令牌并创建一个新令牌。如果组织使用“需要管理员批准”策略，新令牌将以待处理状态启动并需要管理员批准。令牌已被撤销的成员会收到 `403` 错误，并显示以下消息：_“您的令牌已被组织管理员撤销，您无法再访问组织资源。请联系他们以获取更多信息。”_ 无论组织是否使用“需要管理员批准”策略，都会显示此消息。
 
 ### 通过 API 撤销
 
@@ -118,22 +114,22 @@ curl -X POST "https://huggingface.co/api/organizations/${ORG_NAME}/settings/toke
   -H "Authorization: Bearer ${ADMIN_HF_TOKEN}"
 ```
 
-管理员无法撤销自己的令牌：令牌 ID 与用于身份验证的令牌匹配的请求将被拒绝，并出现 `403` 错误。> [!注意]
+管理员无法撤销自己的令牌：令牌 ID 与用于身份验证的令牌匹配的请求将被拒绝，并出现 `403` 错误。
+
+> [!注意]
 > 此端点仅撤销令牌对您组织的访问权限；该令牌继续为其所有者的其他资源工作。要使到处泄漏的令牌无效，请改用[⟦T8⟧](./security-tokens#revoking-a-leaked-token)，它不需要身份验证并接受一批原始令牌值。
 
 ## 程序化代币发行
 
 > [!警告]
-> 此功能是企业计划及以上版本的一部分。
-
-对于需要以编程方式为其成员颁发访问令牌的组织（例如，用于内部平台、CI/CD 管道或自定义集成），请参阅[OAuth Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693)。此企业计划功能允许您的后端服务为组织成员颁发范围令牌，而无需交互式用户同意。
+> 此功能是[Enterprise](https://huggingface.co/enterprise)及以上计划的一部分。对于需要以编程方式为其成员颁发访问令牌的组织（例如，用于内部平台、CI/CD 管道或自定义集成），请参阅[OAuth Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693)。此企业计划功能允许您的后端服务为组织成员颁发范围令牌，而无需交互式用户同意。
 
 ## 服务帐户
 
 > [!警告]
-> 此功能是企业计划及以上版本的一部分。
+> 此功能是 [Enterprise](https://huggingface.co/enterprise) 及以上计划的一部分。
 
-对于由组织而不是个人成员拥有的自动访问，管理员可以创建 [Service Accounts](./enterprise-service-accounts) 并颁发适用于组织资源的细粒度令牌。
+对于组织而不是个人成员拥有的自动访问，管理员可以创建 [Service Accounts](./enterprise-service-accounts) 并颁发适用于组织资源的细粒度令牌。
 
-### 空间小组
-https://huggingface.co/docs/hub/spaces-sdks-docker-panel.md
+### 服务帐户
+https://huggingface.co/docs/hub/enterprise-service-accounts.md

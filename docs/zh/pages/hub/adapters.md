@@ -4,7 +4,7 @@
 
 > 注意：_Adapters_已替换了`adapter-transformers`库，并且在模型权重方面完全兼容。更多信息请参见[here](https://docs.adapterhub.ml/transitioning.html)。
 
-[_Adapters_](https://github.com/adapter-hub/adapters) 是 🤗 `transformers` 的附加库，用于使用适配器和其他参数高效的方法有效地微调预训练的语言模型。
+[_Adapters_](https://github.com/adapter-hub/adapters) 是 🤗 `transformers` 的附加库，用于使用适配器和其他参数有效的方法有效地微调预训练的语言模型。
 _Adapters_还提供了在训练和推理过程中组合适配器模块的各种方法。
 您可以在[_Adapters_ paper](https://arxiv.org/abs/2311.11077)了解更多相关信息。
 
@@ -51,6 +51,10 @@ adapter_infos = list_adapters(source="hf", model_name="FacebookAI/roberta-base")
 
 如果您想了解如何加载特定模型，可以单击`Use in Adapters`，您将获得一个可以加载它的工作片段！ 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-adapters_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-adapters_snippet2.png)
+
 ## 分享你的模型
 
 有关使用_Adapters_共享模型的完整指南，我们建议查看[official guide](https://docs.adapterhub.ml/huggingface_hub.html#uploading-to-the-hub)。 
@@ -75,5 +79,5 @@ model.push_adapter_to_hub(
 * _适配器_ [paper](https://arxiv.org/abs/2311.11077)
 * 与集线器[docs](https://docs.adapterhub.ml/huggingface_hub.html)集成
 
-### Webhook 指南：使用作业处理存储桶中的新文件
-https://huggingface.co/docs/hub/webhooks-guide-bucket-jobs.md
+### 艾伦自然语言处理
+https://huggingface.co/docs/hub/allennlp.md

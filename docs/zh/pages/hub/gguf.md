@@ -4,19 +4,27 @@
 
 Hugging Face Hub 支持所有文件格式，但具有[GGUF format](https://github.com/ggerganov/ggml/blob/master/docs/gguf.md)的内置功能，这是一种针对快速加载和保存模型进行了优化的二进制格式，使其在推理方面非常高效。 GGUF 设计用于与 GGML 和其他执行器一起使用。 GGUF由[@ggerganov](https://huggingface.co/ggerganov)开发，他也是流行的C/C++ LLM推理框架[llama.cpp](https://github.com/ggerganov/llama.cpp)的开发者。最初在 PyTorch 等框架中开发的模型可以转换为 GGUF 格式，以便与这些引擎一起使用。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-spec.png)
+
 正如我们在此图中所看到的，与 [safetensors](https://huggingface.co/docs/safetensors) 这样的纯张量文件格式（这也是 Hub 的推荐模型格式）不同，GGUF 对张量和一组标准化元数据进行编码。
 
 ## 查找 GGUF 文件
 
-您可以通过 GGUF 标签浏览所有具有 GGUF 文件过滤的模型：[hf.co/models?library=gguf](https://huggingface.co/models?library=gguf)。此外，您可以使用[ggml-org/gguf-my-repo](https://huggingface.co/spaces/ggml-org/gguf-my-repo)工具将模型权重转换/量化为GGUF权重。
+您可以浏览所有带有 GGUF 文件并按 GGUF 标签过滤的模型：[hf.co/models?library=gguf](https://huggingface.co/models?library=gguf)。此外，您可以使用[ggml-org/gguf-my-repo](https://huggingface.co/spaces/ggml-org/gguf-my-repo)工具将模型权重转换/量化为GGUF权重。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-filter-light.png)
 
 例如，您可以查看 [TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF](https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF) 查看运行中的 GGUF 文件。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-repo-light.png)
 
 ## 元数据和张量信息查看器
 
 Hub 有一个 GGUF 文件查看器，可让用户查看元数据和张量信息（名称、形状、精度）。查看器可在模型页面（[example](https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF?show_tensors=mixtral-8x7b-instruct-v0.1.Q4_0.gguf)）和文件页面（[example](https://huggingface.co/TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF/tree/main?show_tensors=mixtral-8x7b-instruct-v0.1.Q5_K_M.gguf)）上使用。
 
-## 与开源工具一起使用* [llama.cpp](./gguf-llamacpp)
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-tensortable-light.png)## 与开源工具一起使用
+
+* [llama.cpp](./gguf-llamacpp)
 * [LM Studio](./lmstudio)
 * [GPT4All](./gguf-gpt4all)
 * [Ollama](./ollama)
@@ -73,5 +81,5 @@ const { metadata, tensorInfos } = await gguf(URL_LLAMA);
 | Q4_0 | [GH](https://github.com/huggingface/huggingface.js/pull/615#discussion_r1557654249) | 4 位舍入到最接近的量化 (`q`)。每个块有 32 个权重。重量公式：`w = q * block_scale`。传统的量化方法（目前尚未广泛使用）。 |
 | Q4_1 | [GH](https://github.com/huggingface/huggingface.js/pull/615#discussion_r1557682290) | 4 位舍入到最接近的量化 (`q`)。每个块有 32 个权重。重量公式：`w = q * block_scale + block_minimum`。传统的量化方法（目前尚未广泛使用）。 |*如果上表有任何不准确的地方，请在[this file](https://github.com/huggingface/huggingface.js/blob/main/packages/gguf/src/quant-descriptions.ts)上打开PR。*
 
-### 使用 SDK 构建
-https://huggingface.co/docs/hub/agents-sdk.md
+### GGUF 与 llama.cpp 的用法
+https://huggingface.co/docs/hub/gguf-llamacpp.md

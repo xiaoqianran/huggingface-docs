@@ -104,7 +104,7 @@ pq.write_table(
 > 如果没有 CDC，页面会被任意分块，因此由于压缩而无法检测到重复数据。
 > 感谢 CDC，Hugging Face 的 Parquet 上传和下载速度更快，因为重复数据仅上传或下载一次。
 
-查找有关 Xet [here](https://huggingface.co/join/xet) 的更多信息。
+Find more information about Xet [here](https://huggingface.co/join/xet).
 
 ## 利用 Xet 重复数据删除技术进行 Parquet
 
@@ -135,7 +135,7 @@ pq.write_table(
 )
 ```
 
-块约为 64kB，Parquet 每列保存数据列，因此实际上，编辑优化的 Parquet 文件时会发生以下情况：
+块约为 64kB，Parquet 每列保存数据列，因此实际上，编辑优化 Parquet 文件时会发生以下情况：
 
 * 添加一个新列 -> 仅上传新列的块
 * 添加/编辑/删除一行 -> 每列上传一个块除此之外，包含元数据的 Parquet 页脚块也会被上传。
@@ -278,5 +278,5 @@ pq.write_table(table, "data.parquet", use_content_defined_chunking=True)
 
 在箭头架构元数据中设置音频类型使其他库和拥抱面部数据集查看器能够识别“音频”包含音频数据，而不仅仅是二进制数据。
 
-### 示例和教程
-https://huggingface.co/docs/hub/jobs-examples.md
+### 附录
+https://huggingface.co/docs/hub/model-card-appendix.md

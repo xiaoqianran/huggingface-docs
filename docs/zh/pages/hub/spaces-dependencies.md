@@ -22,5 +22,5 @@
 
 还支持 Debian 依赖项。在存储库的根目录中添加 **packages.txt** 文件，并在其中列出所有依赖项。每个依赖项都应该位于单独的行上，并且每行都将由 `apt-get install` 读取并安装。
 
-### 如何使用 Okta 配置 SAML SSO
-https://huggingface.co/docs/hub/security-sso-okta-saml.md
+### 空间设置
+https://huggingface.co/docs/hub/spaces-settings.md

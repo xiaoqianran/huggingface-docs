@@ -1,10 +1,409 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 安全模型
+# 安全
 
-Xet 存储对 Hugging Face 中存储的所有块提供重复数据删除。这是通过加密哈希以隐私敏感的方式完成的。块的内容受到保护并与存储库权限相关联，即您只能读取重现您有权访问的文件所需的块，而不能读取更多块。
+Hugging Face Hub 提供多种安全功能，以确保您的代码和数据的安全。除了为模型、数据集和空间提供[private repositories](./repositories-settings#private-repositories)之外，该中心还支持访问令牌、资源组、MFA、提交签名、恶意软件扫描等。
 
-有关如何以保护隐私的方式完成重复数据删除的更多信息和细节，请参阅[Xet Protocol Specification](https://huggingface.co/docs/xet/deduplication)。
+Hugging Face 符合 GDPR 规定。如果您需要合同或特定数据存储，我们建议您查看我们的[Team & Enterprise Support](https://huggingface.co/support)。 Hugging Face 还可以通过 [Enterprise Plan](https://huggingface.co/pricing) 提供业务伙伴附录或 GDPR 数据处理协议。 
 
-### 与 LFS 的向后兼容性
-https://huggingface.co/docs/hub/xet/legacy-git-lfs.md
+Hugging Face 也是[SOC2 Type 2 certified](https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/aicpasoc2report.html)，这意味着我们为客户提供安全认证，并积极监控和修补任何安全漏洞。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/security-soc-1.jpg)
+
+对于任何其他安全问题，请随时向我们发送电子邮件：security@huggingface.co。
+
+## 内容
+
+- [User Access Tokens](./security-tokens)
+- [Two-Factor Authentication (2FA)](./security-2fa)
+- [Passkeys](./security-passkeys)
+- [Git over SSH](./security-git-ssh)
+- [Signing commits with GPG](./security-gpg)
+- [Single Sign-On (SSO)](./security-sso)
+- [Advanced Access Control (Resource Groups)](./security-resource-groups)
+- [Malware Scanning](./security-malware)
+- [Pickle Scanning](./security-pickle)
+- [Secrets Scanning](./security-secrets)
+- [Third-party scanner: Protect AI](./security-protectai)
+- [Third-party scanner: JFrog](./security-jfrog)
+
+### 用户访问令牌
+https://huggingface.co/docs/hub/security-tokens.md
+
+# 用户访问令牌
+
+## 什么是用户访问令牌？
+
+用户访问令牌是向 Hugging Face 服务验证应用程序或笔记本的首选方式。您可以在[settings](https://huggingface.co/settings/tokens)中管理您的访问令牌。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/User-Access-Token.png)访问令牌允许应用程序和笔记本执行由以下所示的角色范围指定的特定操作：
+
+- `fine-grained`：具有此角色的代币可用于提供对特定资源的细粒度访问，例如特定组织中的特定模型或模型。这种类型的令牌在生产环境中非常有用，因为您可以使用自己的令牌，而无需共享对所有资源的访问权限。要通过 API 请求访问 [gated repositories](./models-gated)，请使用具有 **请求访问门控存储库** 权限的细粒度令牌。 `read` 令牌不能用于提交访问请求。
+
+- `read`：具有此角色的令牌只能用于提供对您可以读取的存储库的读取访问权限。这包括您或您所属的组织拥有的公共和私人存储库。如果您只需要从 Hugging Face Hub 读取内容（例如，下载私有模型或进行推理时），请使用此角色。
+
+- `write`：具有此角色的令牌还授予对您有写访问权限的存储库的写访问权限。如果您需要创建内容或将内容推送到存储库（例如，在训练模型或修改模型卡时），请使用此令牌。如果您是具有读/写/管理员角色的组织成员，则您的用户访问令牌将能够根据令牌权限（读/写）和组织成员身份（读/写/管理员）读/写资源。
+
+## 如何管理用户访问令牌？
+
+要创建访问令牌，请转到您的设置，然后单击 [Access Tokens tab](https://huggingface.co/settings/tokens)。单击 **新令牌** 按钮创建新的用户访问令牌。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/new-token.png)
+
+为您的代币选择一个角色和名称，然后瞧 - 您就可以开始了！
+
+您可以通过单击“**管理**”按钮来删除和刷新用户访问令牌。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/delete-token.png)
+
+## 如何使用用户访问令牌？
+
+有很多方法可以使用用户访问令牌来访问 Hugging Face Hub，为您提供在其上构建出色应用程序所需的灵活性。
+
+用户访问令牌可以是：
+
+- 使用**代替密码**通过 git 或基本身份验证访问 Hugging Face Hub。
+- 调用 [Inference Providers](https://huggingface.co/docs/inference-providers) 时作为 **不记名令牌** 传递。
+- 用于 Hugging Face Python 库，例如 `transformers` 或 `datasets`：
+
+```python
+from transformers import AutoModel
+
+access_token = "hf_..."
+
+model = AutoModel.from_pretrained("private/model", token=access_token)
+```> [!警告]
+> 尽量不要泄露您的令牌！尽管您始终可以轮换它，但任何人都可以同时读取或写入您的私人存储库，如果令牌已公开，请参阅[Revoking a leaked token](#revoking-a-leaked-token)。
+
+### 最佳实践
+
+我们建议您为每个应用程序或使用情况创建一个访问令牌。例如，您可以拥有一个单独的令牌：
+
+- 本地机器。
+- Colab 笔记本。
+- 一个很棒的自定义推理服务器。
+
+这样，您就可以使一个令牌失效，而不会影响您的其他用途。
+
+我们还建议仅将细粒度令牌用于生产用途。如果泄露，影响将会减少，并且它们可以在您的组织之间共享，而不会影响您的帐户。
+
+例如，如果您的生产应用程序需要对门控模型的读取访问权限，则组织的成员可以请求对该模型的访问权限，然后创建具有对该模型的读取访问权限的细粒度令牌。然后可以在您的生产应用程序中使用该令牌，而无需授予其访问所有私有模型的权限。
+
+### 对于 CI/CD 管道如果您只需要从 CI/CD 工作流程（GitHub Actions、GitLab CI、CircleCI 等）进行访问，则可以完全避免将访问令牌存储为 CI 机密。请参阅[Trusted Publishers](./trusted-publishers)，它会在每次运行开始时将 CI 提供商的 OpenID Connect (OIDC) 身份令牌交换为短期 Hub 令牌 - 要么是存储库范围（用于发布模型、数据集、空间或内核，或以只读方式拉取它们），要么是用户范围（用于读取您有权访问的门控存储库并获取帐户的速率限制）。
+
+### 对于企业组织
+
+如果您的组织需要以编程方式为成员颁发令牌而不要求每个用户创建自己的令牌，请参阅[OAuth Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693)。此企业计划功能非常适合构建需要代表组织成员访问 Hugging Face 资源的内部平台、CI/CD 管道或自定义集成。
+
+## 未使用的代币过期
+
+一年未使用的访问令牌会自动过期，以限制忘记令牌的风险。每次使用代币都会重置一年倒计时。
+
+您将在令牌过期前 30 天收到一封电子邮件，并且令牌将在您的 [Access Tokens settings](https://huggingface.co/settings/tokens) 中显示 **过期** 徽章。要保留它，请在该日期之前使用它。过期的令牌会显示**无效**徽章并停止工作。您可以随时刷新它们以获取新值，然后在使用令牌的任何地方都需要更新该值。
+
+## 撤销泄露的令牌
+
+如果您自己的令牌之一已泄露，请从设置的[Access Tokens tab](https://huggingface.co/settings/tokens)中删除或刷新它。
+
+如果您发现了其他人的 Hugging Face 访问令牌或 OAuth 令牌，您可以使用 [⟦T19⟧](https://huggingface-openapi.hf.space/#tag/tokens/POST/api/credentials/revoke) 端点使其失效。您不需要对拥有该令牌的帐户或组织拥有任何权利。
+
+```bash
+# LEAKED_HF_TOKEN should contain the raw token value to revoke
+curl -X POST "https://huggingface.co/api/credentials/revoke" \
+  -H "Content-Type: application/json" \
+  -d "{\"credentials\": [\"${LEAKED_HF_TOKEN}\"]}"
+```
+
+您可以在一次调用中传递`credentials`数组中的多个令牌值，这对于批量报告结果的秘密扫描管道来说很方便。
+
+您还可以使用 `hf` CLI 或 `huggingface_hub` Python 库撤销令牌。两者都不会随请求发送您自己的令牌：
+
+```bash
+hf auth revoke hf_xxxx hf_yyyy
+```
+
+```python
+from huggingface_hub import revoke_tokens
+
+revoke_tokens(["hf_xxxx", "hf_yyyy"])
+```
+
+每个与现有令牌匹配的提交令牌都会立即失效，并在所有地方停止工作 - 与[organization-level revocation](./enterprise-tokens-management#revoking-via-api)不同，它只会切断令牌对单个组织的访问。令牌的所有者会收到电子邮件通知，需要创建新令牌才能恢复访问权限。端点还接受通过 [Sign-In with HF](./oauth) 颁发的 OAuth 令牌：访问令牌 (`hf_oauth_...`) 和刷新令牌。每个提交的 OAuth 令牌都会被撤销并停止工作，并且颁发给该令牌的用户会收到电子邮件通知；他们可能需要再次登录该应用程序。撤销刷新令牌也会撤销随其颁发的访问令牌。
+
+无论您提交的任何令牌是否存在，端点总是以 `202 Accepted` 进行响应，因此它的响应不能用于探测令牌是否有效。再次提交相同的令牌是无害的：重复调用不会执行任何操作，并且所有者只会收到一次通知。
+
+> [!提示]
+> 为了避免泄漏 shell 历史记录或日志中的令牌值，请通过环境变量或文件传递它们，并避免将原始令牌直接粘贴到命令行中。
+
+## 具有代币管理政策的组织中的代币
+
+团队和企业计划的组织可以强制执行令牌策略，这些策略会影响您的令牌在访问该组织的资源时的工作方式。
+
+### 当您的令牌需要批准时（团队和企业组织）当您创建范围仅限于需要管理员批准的组织的细粒度令牌时，令牌会自动进入 **待处理** 状态。在管理员批准之前，它无法访问该组织的资源。当您的令牌被批准或拒绝时，您将收到电子邮件通知。
+
+您可以从令牌列表页面检查状态，待处理的令牌在其权限徽章旁边显示橙色沙漏图标，被拒绝或撤销的令牌显示红色感叹号图标。如果您的令牌被拒绝或撤销，令牌的编辑页面上也会出现红色错误横幅。
+
+> [!注意]
+> 如果您是组织的管理员，您创建的范围仅限于该组织的细粒度令牌将自动获得批准 - 无需审核步骤。
+
+### 当您的令牌被拒绝时（团队和企业组织）
+
+如果您的令牌被拒绝，您将收到一封电子邮件通知。该令牌保留在您的帐户中，并且仍然可以用于组织外部的资源。被拒绝的令牌稍后可以由管理员批准，从而恢复访问权限，而无需创建新令牌。当尝试对组织资源使用被拒绝的令牌时，您将收到 `403` 错误。
+
+### 当您的令牌被撤销时（企业组织）
+
+撤销是永久性的。与拒绝不同，撤销的令牌无法恢复。如果您的令牌已被撤销，您必须将其删除并创建一个新令牌。如果组织需要管理员批准，新令牌将以待处理状态开始。
+
+当尝试对组织资源使用已撤销的令牌时，您将收到`403`错误，并显示以下消息：_“您的令牌已被组织管理员撤销，您无法再访问组织资源。请联系他们以获取更多信息。”_
+
+撤销仅影响撤销它的组织。该令牌继续对其作用范围内的所有其他资源正常工作。
+
+### 当您的组织仅允许细粒度令牌时（团队和企业组织）
+
+如果您的组织设置了需要细粒度令牌的策略，则在针对该组织的资源使用读/写令牌时，读/写令牌将被拒绝，并出现 `403` 错误。
+
+### 当您的组织需要存储库范围的令牌时（企业组织）如果您的组织需要存储库范围的令牌，则您的细粒度令牌不能拥有整个组织的存储库权限。请在 **存储库权限** 下选择特定存储库。具有组织范围存储库权限的现有令牌将被拒绝，并在该组织的资源上出现 `403` 错误。参见[Require Repository-Scoped Tokens](./enterprise-tokens-management#require-repository-scoped-tokens)。
+
+### 值得信赖的出版商 (CI/CD)
+https://huggingface.co/docs/hub/trusted-publishers.md
+
+# 值得信赖的出版商
+
+**从 CI 推送到集线器，而不存储 `HF_TOKEN` 秘密。**
+
+您的 CI 作业使用 CI 提供商提供的短期 OpenID Connect (OIDC) 令牌向 Hugging Face 证明其身份，并作为交换取回短期 Hugging Face 令牌。没有 HF 令牌可以作为秘密存储或轮换。
+
+| |个人访问令牌 |值得信赖的出版商 |
+| --- | --- | --- |
+|终身|直至撤销 | 1小时|
+|存储| CI秘密|没有什么可存储的 |
+|旋转|手册|自动，每次运行 |
+|如果泄露|有效期至您撤销为止 |最多约 1 小时，范围仅限于一个存储库 |
+
+受信任的发布者与 PyPI 的 [Trusted Publishers](https://docs.pypi.org/trusted-publishers/) 和 [npm's Trusted Publishing](https://docs.npmjs.com/trusted-publishers) 的想法相同。
+
+## 简单示例：从 GitHub Actions 发布模型您在 HF Hub 上维护 `acme/awesome-model`，并希望外部托管的 `acme/awesome-model-training` 存储库（在 GitHub、GitLab 或任何符合 OIDC 的提供商上）中的 CI 推送新的检查点 — 无 `HF_TOKEN` 秘密。
+
+### 1. 在 Hub 上配置受信任的发布者
+
+在 `https://huggingface.co/acme/awesome-model/settings` 上，打开 **受信任的发布者** 并添加：
+
+- **提供者**：GitHub Actions
+- **声明**（所有声明都必须匹配才能成功交换）：
+  - `repository` = `acme/awesome-model-training`
+  - `branch` = `main`
+  - `workflow` = `publish.yml`
+
+> [!提示]
+> `repository` 单独将发布者范围限定为 GitHub 存储库。添加 `branch` 和/或 `workflow` 也可以将其固定到分支或工作流程文件 - 推荐。
+
+### 2. 将工作流程添加到您的 GitHub 存储库
+
+`.github/workflows/publish.yml`：
+
+```yaml
+name: Publish to Hugging Face
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write  # required so the job can request an OIDC token
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the hf CLI
+        run: |
+          curl -LsSf https://hf.co/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Upload checkpoint
+        env:
+          # The HF repo to publish to. For non-model repos, prefix accordingly:
+          #   datasets/acme/awesome-dataset, spaces/acme/awesome-space, kernels/acme/awesome-kernel
+          HF_OIDC_RESOURCE: acme/awesome-model
+        run: hf upload acme/awesome-model ./checkpoint . --commit-message "Publish from ${GITHUB_SHA::7}"
+```
+
+就是这样。在 GitHub Actions 上，`hf` CLI (`huggingface_hub>=1.19.0`) 检测提供者、执行交换并自动使用生成的令牌。您只需设置`HF_OIDC_RESOURCE`。
+
+> [!提示]
+> 在一次运行中发布到多个存储库（例如模型**和**数据集）？每个步骤设置`HF_OIDC_RESOURCE`，以便每个令牌的范围仅限于该步骤推送到的存储库。
+
+#### 其他 CI 提供商目前，`hf` CLI 仅在 GitHub Actions 上本地生成 ID 令牌。在 GitLab、CircleCI、Bitbucket 或任何其他提供商上，您自己创建 ID 令牌（请参阅[Supported CI providers](#supported-ci-providers)）并通过 `HF_OIDC_ID_TOKEN` 传递它 — CLI 直接交换它：
+
+```yaml
+# GitLab CI (.gitlab-ci.yml)
+publish:
+  id_tokens:
+    HF_ID_TOKEN:
+      aud: https://huggingface.co
+  script:
+    - curl -LsSf https://hf.co/cli/install.sh | bash
+    - export PATH="$HOME/.local/bin:$PATH"
+    - HF_OIDC_ID_TOKEN="REDACTED" HF_OIDC_RESOURCE="acme/awesome-model" hf upload acme/awesome-model ./checkpoint .
+```
+
+完整的工作示例：
+
+- GitHub 操作 — [⟦T50⟧](https://github.com/coyotte508/publish-to-hf)
+- GitLab CI — [⟦T51⟧](https://gitlab.com/coyotte508/publish-to-hf)
+
+## 两种风格：回购发布者和 CI/CD 身份
+
+|风味 |配置于 |你得到什么 |用它来... |
+| --- | --- | --- | --- |
+| **回购受信任的发布者** |存储库的**设置 → 受信任的发布者** |具有**对该一个存储库的写入权限**（或[read-only access](#read-only-repo-publishers)）的令牌|从 CI 发布模型、数据集、空间、内核或存储桶，或提取私有模型 |
+| **帐户 CI/CD 身份** |您的帐户是 [**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access) |具有 `gated-repos` 范围的只读令牌，如果您选择加入，则加上 `inference-api` |阅读**您有权访问的门控存储库**，使用您的速率限制，并可选择从 CI 调用推理提供程序 |
+
+两个令牌都会在 60 分钟后过期。您需要 Hub 存储库上的 **Write** 角色来管理其受信任的发布者。
+
+### 从 CI 访问门控存储库如果您只需要*读取*门控存储库（例如从作业下载模型），请在[**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access)下的帐户上添加 CI/CD 身份，而不是在特定存储库上添加 CI/CD 身份，然后使用您的 **用户名** 作为资源。
+
+在 **GitHub Actions** 上，`hf` CLI 会为您进行交换，只需设置 `HF_OIDC_RESOURCE`：
+
+```yaml
+      - name: Download a gated model
+        env:
+          HF_OIDC_RESOURCE: your-hf-username
+        run: hf download acme/gated-model
+```
+
+在 **其他提供商** 上，您自己铸造 ID 令牌（请参阅[Other CI providers](#other-ci-providers)）并通过 `HF_OIDC_ID_TOKEN` 传递它：
+
+```bash
+# $ID_TOKEN is the OIDC token your provider minted (e.g. $HF_ID_TOKEN on GitLab)
+HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acme/gated-model
+```
+
+生成的令牌可以读取您有权访问的门控存储库并使用您帐户的速率限制。它**无法**写入任何内容，并且**无法**读取您的私人存储库。要从 CI 中提取私有存储库，请改用 [read-only repo publisher](#read-only-repo-publishers)。
+
+> [!提示]
+> 需要令牌本身（对于 `curl`、`git clone` 或读取 `HF_TOKEN` 的工具）？ `hf auth token` 执行交换并将短期令牌打印到标准输出：
+>
+> ```yaml
+>       - name: Get a short-lived HF token
+>         env:
+>           HF_OIDC_RESOURCE: your-hf-username  # or a repo, e.g. acme/awesome-model
+>         run: echo "HF_TOKEN=$(hf auth token)" >> "$GITHUB_ENV"
+> ```
+>
+> 这适用于 CI/CD 身份和存储库发布者 - 令牌的范围为 `HF_OIDC_RESOURCE` 指向的任何内容。
+
+### 只读存储库发布者默认情况下，存储库受信任的发布者会铸造可以推送到存储库的令牌。如果工作负载仅需要“拉取”存储库（例如，从 CI 作业或发行自己的 OIDC 令牌的外部平台下载私有模型或数据集），请在添加发布者时勾选 **只读**。然后，交换的令牌可以读取存储库的内容，但无法写入内容，并且该条目在列表中显示**只读**徽章。这适用于模型、数据集、空间、内核和存储桶。
+
+交易所本身没有变化。在仓库中点`HF_OIDC_RESOURCE`（或`resource`）。
+
+```yaml
+    permissions:
+      id-token: write  # required so the job can request an OIDC token
+
+    steps:
+      - name: Download a private model
+        env:
+          HF_OIDC_RESOURCE: acme/private-model
+        run: hf download acme/private-model
+```
+
+与其他发布者设置一样，权限在创建时固定。要更改它，请删除发布者并重新添加。
+
+### 从 CI 调用推理提供程序
+
+默认情况下，CI/CD 身份的令牌是只读的。要让他们也调用推理提供程序，请在添加身份时勾选 **允许推理提供程序调用** — 交换的令牌除了 `gated-repos` 之外还带有 `inference-api` 范围，并且条目在列表中显示 **推理** 徽章。
+
+推理使用**记入您的帐户**，就像您自己提出请求一样 - 因此在启用它之前请紧紧固定声明（`repository` *和* `branch` 和/或 `workflow`）。
+
+```yaml
+      - name: Run inference from CI
+        env:
+          HF_OIDC_RESOURCE: your-hf-username
+        run: |
+          export HF_TOKEN="$(hf auth token)"
+          python inference_script.py
+```回购发布者不符合资格——他们的代币仅限于回购范围，无法调用推理提供者。能力在创建时就固定下来了；要更改它，请删除该身份并重新添加。
+
+## 支持的 CI 提供商
+
+设置 UI 附带了以下提供商的预设，但任何符合 OIDC 的提供商都可以使用（AWS、GCP、Buildkite、您自己的 IdP，...）。
+
+|供应商|发行人 |如何获取ID令牌|
+| --- | --- | --- |
+| **GitHub 操作** | `https://token.actions.githubusercontent.com` |设置`permissions: id-token: write`，然后使用`audience=https://huggingface.co`调用元数据端点。 [Docs](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect)。 |
+| **亚搏体育appGitLab CI** | `https://gitlab.com`（或您的自托管 URL）|在工作中声明`id_tokens: { HF_ID_TOKEN: { aud: https://huggingface.co } }`；阅读`$HF_ID_TOKEN`。 [Docs](https://docs.gitlab.com/ci/yaml/#id_tokens)。 |
+| **圆CI** | `https://oidc.circleci.com/org/<org-uuid>` |使用`$CIRCLE_OIDC_TOKEN_V2`（v2 允许您在项目设置中设置受众）。 [Docs](https://circleci.com/docs/openid-connect-tokens/)。 |
+| **Bitbucket 管道** | `https://api.bitbucket.org/2.0/workspaces/<workspace>/pipelines-config/identity/oidc` |在台阶上设置`oidc: true`；阅读`$BITBUCKET_STEP_OIDC_TOKEN`。 [Docs](https://support.atlassian.com/bitbucket-cloud/docs/integrate-pipelines-with-resource-servers-using-oidc/)。 |
+
+一旦您拥有 ID 令牌，跨提供商的交换调用是相同的 - 只有您在集线器端配置的**声明**有所不同。
+
+## 它是如何工作的1. 您的 CI 提供商会创建一个短暂的 **OIDC ID 令牌** 来描述作业（哪个存储库、哪个分支、哪个工作流程……）。
+2. 您的工作流程 `POST` 将该令牌连同 `resource`（它想要访问的存储库或用户名）一起发送给 `https://huggingface.co/oauth/token`。
+3. Hub 根据您为该资源配置的发布者检查令牌的签名和声明，并返回 Hugging Face 令牌。
+
+```
+┌──────────┐  1. mint ID token   ┌──────────┐  2. exchange   ┌────────────┐
+│ CI job   │ ─────────────────▶  │ CI OIDC  │ ──────────────▶│ huggingface│
+│          │                     │ issuer   │                │  /oauth/   │
+│          │ ◀──────────────────────────────────────────────│  token     │
+└──────────┘        3. short-lived HF token (valid 1 h)      └────────────┘
+```
+
+## API 参考
+
+**端点、请求和响应**
+
+**端点：** `POST https://huggingface.co/oauth/token` 与 `Content-Type: application/json`。
+
+不需要客户端身份验证 - OIDC ID 令牌对请求进行身份验证。交换遵循[RFC 8693 — OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html)。
+
+**请求正文：**
+
+|领域 |必填|价值|
+| --- | --- | --- |
+| `grant_type` |是的 | `urn:ietf:params:oauth:grant-type:token-exchange` |
+| `subject_token_type` |是的 | `urn:ietf:params:oauth:token-type:id_token` |
+| `subject_token` |是的 |来自 CI 提供商的原始 OIDC ID 令牌 (JWT)。其`aud`声称**必须**是`https://huggingface.co`。 |
+| `resource` |是的 |用于用户范围令牌的 Hub 存储库（`namespace/name`、`datasets/namespace/name`、`spaces/namespace/name`、`kernels/namespace/name`、`buckets/namespace/name`）或 Hub **用户名**（无斜线）。 |
+
+**成功响应：**
+
+```json
+{
+  "access_token":      "hf_jwt_…",   // "hf_oauth_…" for user resources
+  "token_type":        "bearer",
+  "expires_in":        3600,
+  "issued_token_type": "urn:ietf:params:oauth:token-type:access_token"
+}
+```
+
+**错误** — 带有 OAuth 样式正文的 `400 Bad Request`：| `error` |为什么 |
+| --- | --- |
+| `invalid_request` |参数丢失/格式错误，或 `resource` 格式错误。 |
+| `invalid_grant` |未找到存储库或用户；没有发行商与该发行人匹配；配置的声明不匹配；签名或观众检查失败；帐户被锁定。 |
+
+当 `hf` CLI 执行交换时，故障会显示 `error` 代码以及 `(Request ID: …)` — 在报告问题时包含该请求 ID，以便我们可以在日志中跟踪交换。
+
+## 安全模型
+
+- **令牌是短暂的。** 自交换之日起 60 分钟 — 时钟仅在您调用端点时启动，而不是在工作流程启动时启动。没有刷新令牌；长期工作应该重新调换。
+- **回购代币是回购范围的。** `acme/awesome-model` 的代币不能触及 `acme/anything-else`。推送归因于合成的`[OIDC]`系统用户，并参考原始发行者和主题。来自只读发布者的令牌只能读取该存储库。
+- **用户令牌是只读的。** `gated-repos` 默认范围 - 没有写入，没有私人存储库，没有帐户管理。可选的 `inference-api` 范围添加了推理提供程序调用（记入您的帐户），但仍然没有写入或私有存储库访问权限。- **声明完全匹配，或者通过提供商预设需要的前缀**（GitHub 的`workflow_ref`）。没有正则表达式。
+- **名称声明在首次使用时固定到 ID。** 第一次成功的交换记录每个名称声明背后的不可变 ID（例如 `repository` → `repository_id`），以后的交换必须匹配它。以相同名称重新创建已删除的存储库或组织的人无法使用您的发布商。如果您重新创建自己的 CI 存储库，请删除并重新添加发布者。
+- **审核日志。** 记录添加或删除发布者，并成功交换更新上次使用的时间。
+
+## 另请参阅
+
+- [User Access Tokens](./security-tokens) — 人类和一次性脚本的正确选择
+- [OAuth / Sign in with HF](./oauth) — 相同的 `/oauth/token` 端点，用于交互流
+- [Managing Spaces with GitHub Actions](./spaces-github-actions)
+- [GitHub Actions integration for the Hub](./repositories-github-actions)
+
+### 双因素身份验证
+https://huggingface.co/docs/hub/security-2fa.md

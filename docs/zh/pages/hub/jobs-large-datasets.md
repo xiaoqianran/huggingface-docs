@@ -81,7 +81,7 @@ for path in Path("/mnt/data/sample/10BT").glob("*.parquet"):
 数据集和模型以只读方式安装；存储桶是可读写的，这使得它们成为[save results](#save-results)的好地方。请参阅 [Configuration](./jobs-configuration#volumes) 了解完整的 `-v` 语法，并参阅 [bucket access patterns](./storage-buckets-access#volume-mounts-in-jobs-and-spaces) 了解详细信息。> [!提示]
 > 通过挂载读取的文件缓存在作业的临时磁盘上，因此延迟读取（一次一个文件）可以保持较小的占用空间。使用 `hf jobs uv run` 运行本地脚本时，脚本目录会挂载在 `/data`，因此请将数据挂载到其他位置（例如 `/mnt/data`）。
 
-## 保存结果
+## Save results
 
 临时磁盘无法在作业中保留下来，因此请将您想要保留的任何内容写入[Storage Bucket](./storage-buckets)安装的读写器，或将其作为数据集推送到集线器。 DuckDB 可以通过 `hf://` 过滤源，并在一次核外查询中将匹配项直接写入已安装的存储桶，因此结果永远不必适合内存：
 
@@ -159,9 +159,9 @@ con.sql("SELECT lang, count(*) AS docs FROM wet GROUP BY lang ORDER BY docs DESC
 └─────────┴───────┘
 ```
 
-## 另请参阅- [Stream](/docs/datasets/stream) · [Streaming datasets: 100× more efficient](https://huggingface.co/blog/streaming-datasets)
+## See also- [Stream](/docs/datasets/stream) · [Streaming datasets: 100× more efficient](https://huggingface.co/blog/streaming-datasets)
 - [Pricing & hardware](./jobs-pricing#pricing) — 每种口味的临时磁盘 · [Configuration](./jobs-configuration#volumes) — 卷
 - [Storage Buckets](./storage-buckets)·[access patterns](./storage-buckets-access)·[integrations](./storage-buckets-integrations)
 
-### 阿吉拉
-https://huggingface.co/docs/hub/datasets-argilla.md
+### 安排工作
+https://huggingface.co/docs/hub/jobs-schedule.md

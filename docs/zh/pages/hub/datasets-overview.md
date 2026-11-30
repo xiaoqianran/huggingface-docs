@@ -12,9 +12,11 @@ Hugging Face Hub 托管一个[large number of community-curated datasets](https:
 
 与模型和空间一样，您可以使用顶部导航或 [main datasets page](https://huggingface.co/datasets) 中的搜索栏在 Hub 中搜索数据集。您可以使用大量语言、任务和许可证来过滤结果，以找到适合您的数据集。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-main.png)
+
 ## 隐私
 
 由于数据集是存储库，因此您可以通过“设置”选项卡[toggle their visibility between private and public](./repositories-settings#private-repositories)。如果数据集归 [organization](./organizations) 所有，则隐私设置适用于组织的所有成员。
 
-### 执行向量相似度搜索
-https://huggingface.co/docs/hub/datasets-duckdb-vector-similarity-search.md
+### 数据集卡
+https://huggingface.co/docs/hub/datasets-cards.md

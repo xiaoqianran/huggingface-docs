@@ -26,7 +26,9 @@ Docker 空间。 AI 模型质量测试应用程序扩展了开源库的功能，
 
 ## 在 Spaces 上部署 Giskard
 
-只需点击几下，您就可以在 Spaces 上部署 Giskard：> [!警告]
+只需点击几下，您就可以在 Spaces 上部署 Giskard：
+
+[⟦T4⟧](https://huggingface.co/new-space?template=giskardai%2Fgiskard)> [!警告]
 > 关于数据持久性的重要说明：
 > 您可以按原样使用 Giskard Space 进行初步探索和实验。 **为了更长时间地使用 
 > 小型项目，附上[Storage Bucket](https://huggingface.co/docs/hub/storage-buckets)**。这可以防止 Space 重新启动期间数据丢失 
@@ -34,6 +36,8 @@ Docker 空间。 AI 模型质量测试应用程序扩展了开源库的功能，
 
 您需要定义**所有者**（您的个人帐户或组织）、**空间名称**和**可见性**。 
 如果您不想公开分享您的模型和质量测试，请将您的空间设置为 **私人**。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-new-space.png)
 
 创建空间后，您将看到`Building`状态。一旦变成`Running`，您的空间就准备好了。 
 如果您在屏幕上没有看到变化，请刷新页面。
@@ -43,14 +47,20 @@ Docker 空间。 AI 模型质量测试应用程序扩展了开源库的功能，
 Giskard Space 启动并运行后，您需要申请免费许可证才能开始使用该应用程序。 
 然后您将自动收到一封包含许可证文件的电子邮件。 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-free-license.png)
+
 ## 创建一个新的 Giskard 项目
 
 进入应用程序后，首先从欢迎屏幕创建一个新项目。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-create-project.png)
 
 ## 生成 Hugging Face Giskard 空间令牌和 Giskard API 密钥Giskard API 密钥用于在运行 AI 模型的环境与 
 Hugging Face Spaces 上的 Giskard 应用程序。如果您已将空间的**可见性**设置为**私人**，则需要提供拥抱的面孔 
 用户访问令牌来生成 Hugging Face Giskard 空间令牌并建立访问您的私人空间的通信。为此，请按照说明进行操作 
 显示在 Giskard 应用程序的设置页面中。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-access-token.png)
 
 ## 启动 ML Worker
 
@@ -97,5 +107,5 @@ client = GiskardClient(url, api_key, hf_token)
 
 如果您有建议或需要具体支持，请加入[Giskard's Discord community](https://discord.com/invite/ABvfpbu69R)或联系[Giskard's GitHub repository](https://github.com/Giskard-AI/giskard)。
 
-### 嵌入图集
-https://huggingface.co/docs/hub/datasets-embedding-atlas.md
+### 关于空间的证据
+https://huggingface.co/docs/hub/spaces-sdks-docker-evidence.md

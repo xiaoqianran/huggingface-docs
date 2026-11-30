@@ -86,7 +86,7 @@ llama serve
 
 ## 圆周率
 
-[Pi](https://pi.dev) 是 [OpenClaw](https://github.com/openclaw) 背后的代理，现在直接集成到 Hugging Face 中，让您可以访问数千种兼容型号。
+[Pi](https://pi.dev) 是[OpenClaw](https://github.com/openclaw) 背后的代理，现在直接集成到 Hugging Face 中，让您可以访问数千种兼容型号。
 
 安装树莓派：
 
@@ -224,5 +224,5 @@ cmake --build build --target llama-agent
 - [llama.cpp Guide](./gguf-llamacpp)——llama.cpp安装及使用详解
 - [Agents on the Hub](./agents-overview) — 将代理连接到 Hugging Face 生态系统
 
-### 如何使用 Okta 配置 OIDC SSO
-https://huggingface.co/docs/hub/security-sso-okta-oidc.md
+### 代理库
+https://huggingface.co/docs/hub/agents-libraries.md

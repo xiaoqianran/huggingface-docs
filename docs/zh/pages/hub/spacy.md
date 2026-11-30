@@ -6,14 +6,16 @@
 
 ## 在 Hub 中探索 spaCy 模型
 
-`spaCy` 3.3 的官方型号在`spaCy` [Organization Page](https://huggingface.co/spacy)。社区中的任何人都可以分享他们的`spaCy`模型，您可以通过[models page](https://huggingface.co/models?library=spacy)左侧的过滤找到这些模型。
+`spaCy` 3.3 的官方型号位于`spaCy` [Organization Page](https://huggingface.co/spacy)。社区中的任何人都可以分享他们的`spaCy`模型，您可以通过[models page](https://huggingface.co/models?library=spacy)左侧的过滤找到这些模型。
 
 集线器上的所有型号都具有有用的功能
 1. 自动生成的模型卡，其中包含标签方案、指标、组件等。
 2. 右上角的评估部分，您可以在其中查看指标。
 3. 元数据标签有助于发现并包含许可证和语言等信息。
 4. 一个交互式小部件，您可以使用它直接在浏览器中玩模型
-5. 推理提供程序小部件，允许发出推理请求。
+5. 一个推理提供程序小部件，允许发出推理请求。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-spacy_widget.png)
 
 ## 使用现有模型
 
@@ -22,6 +24,10 @@ Hub 中的所有 `spaCy` 型号都可以使用 pip install 直接安装。
 ```bash
 pip install "en_core_web_sm @ https://huggingface.co/spacy/en_core_web_sm/resolve/main/en_core_web_sm-any-py3-none-any.whl"
 ```要查找感兴趣的链接，您可以转到具有 `spaCy` 模型的存储库。当您打开存储库时，您可以单击`Use in spaCy`，您将获得一个工作片段，您可以使用它来安装和加载模型！
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-spacy_snippet.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-spacy_snippet2.png)
 
 安装后，您可以将模型加载为任何 spaCy 管道。
 
@@ -93,9 +99,9 @@ print(result["url"])
 ## 其他资源
 
 * spacy-huggingface-hub [library](https://github.com/explosion/spacy-huggingface-hub)。
-* 推出[blog post](https://huggingface.co/blog/spacy)
+* 启动[blog post](https://huggingface.co/blog/spacy)
 * spaCy v 3.1 [Announcement](https://explosion.ai/blog/spacy-v3-1#huggingface-hub)
 * 斯帕西[documentation](https://spacy.io/universe/project/spacy-huggingface-hub/)
 
-### Xet：我们的存储后端
-https://huggingface.co/docs/hub/xet/index.md
+### 跨度标记
+https://huggingface.co/docs/hub/span_marker.md

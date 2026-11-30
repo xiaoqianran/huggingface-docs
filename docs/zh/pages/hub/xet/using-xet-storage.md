@@ -109,11 +109,11 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 从 `hf_xet` 1.8.0 开始，上传可以直接将数据发送到 Amazon S3，而不是仅通过 Xet 存储服务。 Hub 会针对每次上传决定是否使用直接上传，并正在逐步开启。下载量不会改变。
 
 如果您的网络限制出站流量，除了 [Downloading behind a proxy or firewall](../models-downloading#downloading-behind-a-proxy-or-firewall) 中列出的主机名之外，还允许这些主机名（HTTPS，端口 443）：|主机名 |目的|
-|------------------------------------------|--------------------------------------------------|
+|--------------------------------------------------|--------------------------------------------------|
 | `s3.us-east-1.amazonaws.com` |直接上传（美国）|
 | `s3.eu-west-3.amazonaws.com` |直接上传存储在欧盟的存储库 |
 
-这些主机名不在 `hf.co` 或 `huggingface.co` 下，因此将这些后缀列入白名单并不涵盖它们。
+这些主机名不在 `hf.co` 或 `huggingface.co` 下，因此将这些后缀列入白名单不会涵盖它们。
 
 如果`hf_xet`无法到达S3，它会重试直接上传，然后通过Xet存储服务发送该数据。上传仍然完成，但速度可能会慢得多，因为每个块都会先等待重试。发生这种情况时，`hf_xet` [log](#logging) 显示`Upload grant URL unreachable, falling back to legacy xorb upload path (may be slower)`。如果您不允许使用 S3 主机名，请设置 `HF_XET_CLIENT_LEGACY_DIRECT_XORB_UPLOAD=1` 来关闭直接上传。
 
@@ -126,14 +126,14 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 
 大多数用户首先接触到的高级标志。
 
-|环境变量 |默认 |描述 |
+|环境变量|默认 |描述 |
 |---|---|---|
 | `HF_XET_HIGH_PERFORMANCE`（别名`HF_XET_HP`）|关闭 |通过一次性提高并发性、缓冲区大小和并行文件限制来最大化网络和 CPU 使用率的便利标志。请参阅上面的注释。 |
 | `HF_XET_CACHE` | `$HF_HOME/xet` | Xet 在本地缓存数据的目录（下载的块和重复数据删除分片）。优先于`HF_HOME`。 |
 
 ### 自适应并发默认情况下，`xet-core`使用自适应并发——根据实时网络状况动态调整并行度。这些是在大多数情况下不太可能需要的高级设置。以下变量控制自适应控制器的行为：
 
-|环境变量 |默认 |描述 |
+|环境变量|默认 |描述 |
 |---|---|---|
 | `HF_XET_CLIENT_AC_INITIAL_UPLOAD_CONCURRENCY` | `2` |并发上传流的起始数量。 HP模式：`16`。 |
 | `HF_XET_CLIENT_AC_INITIAL_DOWNLOAD_CONCURRENCY` | `4` |并发下载流的起始数量。 HP模式：`16`。 |
@@ -151,11 +151,11 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 
 ### 网络并重试
 
-|环境变量 |默认 |描述 |
+|环境变量|默认 |描述 |
 |---|---|---|
 | `HF_XET_CLIENT_RETRY_MAX_ATTEMPTS` | `5` |失败请求的最大重试次数。 |
 | `HF_XET_CLIENT_RETRY_BASE_DELAY` | `3000ms` |重试之间的基本延迟（具有指数退避）。 |
-| `HF_XET_CLIENT_RETRY_MAX_DURATION` | `360s` |任何单次重试之前的最长等待时间。重试在`HF_XET_CLIENT_RETRY_MAX_ATTEMPTS`之后停止，因此总重试时间可以超过此值。 |
+| `HF_XET_CLIENT_RETRY_MAX_DURATION` | `360s` |任何单次重试之前的最长等待时间。重试在`HF_XET_CLIENT_RETRY_MAX_ATTEMPTS`后停止，因此总重试时间可能会超过此值。 |
 | `HF_XET_CLIENT_CONNECT_TIMEOUT` | `60s` | TCP 连接超时。 |
 | `HF_XET_CLIENT_READ_TIMEOUT` | `300s` |读取 HTTP 响应超时。 |
 | `HF_XET_CLIENT_IDLE_CONNECTION_TIMEOUT` | `60s` |空闲连接关闭之前超时。 |
@@ -164,7 +164,7 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 
 ### 数据传输
 
-|环境变量 |默认 |描述 |
+|环境变量|默认 |描述 |
 |---|---|---|
 | `HF_XET_DATA_MAX_CONCURRENT_FILE_INGESTION` | `8` |上传期间同时处理的最大文件数。 HP模式：`100`。 |
 | `HF_XET_DATA_MAX_CONCURRENT_FILE_DOWNLOADS` | `8` |同时下载的最大文件数。 |
@@ -177,7 +177,7 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 
 这些控制下载期间的内存使用。从 `hf_xet` 1.7.0 开始，三个 `DOWNLOAD_BUFFER` 变量的默认值基于 `hf_xet` 可以使用的内存量。这是机器的 RAM，或者容器的内存限制（如果较低）。每个默认值都是该内存的一小部分，保持在表中显示的最小值和最大值之间。 HP 模式使用两倍的分数，具有相同的最小值和最大值。例如，限制为 4 GB 的容器将获得约 256 MB 的缓冲区，且限制为 1 GB，而具有 32 GB 的计算机将获得与早期版本相同的 2 GB 缓冲区和 8 GB 限制。
 
-早期版本或任何无法判断可用内存量的版本，使用固定默认值 `2gb`、`512mb` 和 `8gb`（HP 模式下为`16gb`、`2gb` 和 `64gb`）。使用的值在启动时写入`hf_xet`日志文件（请参阅[Logging](#logging)）。|环境变量 |默认 |惠普模式|描述 |
+早期版本或任何无法判断可用内存量的版本，使用固定默认值 `2gb`、`512mb` 和 `8gb`（HP 模式下为`16gb`、`2gb` 和 `64gb`）。使用的值在启动时写入`hf_xet`日志文件（请参阅[Logging](#logging)）。|环境变量|默认 |惠普模式 |描述 |
 |---|---|---|---|
 | `HF_XET_RECONSTRUCTION_MIN_RECONSTRUCTION_FETCH_SIZE` | `256mb` | `1gb` |重建请求的最小获取大小。 |
 | `HF_XET_RECONSTRUCTION_MAX_RECONSTRUCTION_FETCH_SIZE` | `8gb` | `16gb` |重建请求的最大获取大小。 |
@@ -190,7 +190,7 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 
 ### 分片缓存**分片缓存** 在磁盘上的 Xet 缓存目录下保存重复数据删除索引（描述已上传块的“分片”）。更大的缓存可以让客户端对更多以前见过的数据进行重复数据删除，从而减少重新上传的字节数。
 
-|环境变量 |默认 |描述 |
+|环境变量|默认 |描述 |
 |---|---|---|
 | `HF_XET_SHARD_CACHE_SIZE_LIMIT` | `16gb` |磁盘分片缓存的软上限。缓存在运行的**开始**时被修剪到此大小，但可能会在单个长时间运行的会话中增长超过它。作为粗略指南，大小 *X* 的缓存可对大约 1000 × *X* 数据（16 GB → ~16 TB）进行重复数据删除。提高它可以在非常大的存储库上更好地进行重复数据删除；如果不断增长的缓存有填满磁盘的风险，请降低它。接受人类可读的大小（例如`32gb`）或原始字节计数。 |
 | `HF_XET_SHARD_CHUNK_INDEX_TABLE_MAX_SIZE` | `67108864` |内存中重复数据删除索引中的块条目的最大数量。设置一个整数，而不是诸如`128mb`之类的尺寸。从 `hf_xet` 1.7.1 开始，当索引已满时，最旧的分片将被删除，为新分片腾出空间；早期版本一旦满了就会停止添加块。 |
@@ -198,13 +198,13 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 
 ### 块缓存`hf_xet` 不再使用本地块缓存进行下载。下载的文件仍然存储在`huggingface_hub`基于文件的缓存中。
 
-|环境变量 |默认 |描述 |
+|环境变量|默认 |描述 |
 |---|---|---|
 | `HF_XET_CHUNK_CACHE_SIZE_BYTES` | — | `hf_xet` 不再使用。设置它不会启用下载块缓存。 |
 
 ### 日志记录
 
-|环境变量 |默认 |描述 |
+|环境变量|默认 |描述 |
 |---|---|---|
 | `HF_XET_LOG_DEST` | （无）|日志目的地。接受文件路径或目录路径（以`/`结尾）。当设置为目录时，将使用带时间戳的名称创建日志文件。当设置为空字符串时，日志将转到控制台。取消设置后，日志将转到 Hugging Face Xet 缓存目录中的 `logs/` 子目录。 |
 | `HF_XET_LOG_FORMAT` | （无）|日志格式。对于 JSON 格式的日志，设置为 `json`；否则纯文本。默认情况下，文件日志记录使用 JSON，控制台日志记录使用文本。 |
@@ -223,5 +223,5 @@ Xet 与 Hub 的所有工作流程无缝集成。但是，您可以考虑采取�
 
 - **仅限 64 位系统**：`hf_xet` 和 Git Xet 目前都需要 64 位架构；不支持 32 位系统。
 
-### 重复数据删除
-https://huggingface.co/docs/hub/xet/deduplication.md
+### 安全
+https://huggingface.co/docs/hub/xet/security.md

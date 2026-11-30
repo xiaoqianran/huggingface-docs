@@ -83,5 +83,5 @@ curl http://localhost:8080/v1/chat/completions \
 
 将 `-hf` 替换为任何有效的 Hugging Face 中心存储库名称 - 开始吧！ 🦙
 
-### 评估结果
-https://huggingface.co/docs/hub/eval-results.md
+### GGUF 在 LM Studio 中的使用
+https://huggingface.co/docs/hub/lmstudio.md

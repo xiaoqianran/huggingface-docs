@@ -6,5 +6,5 @@
 
 请阅读[dedicated doc section](./organizations-cards)了解更多内容。
 
-### 用户研究
-https://huggingface.co/docs/hub/model-cards-user-studies.md
+### Docker 空间
+https://huggingface.co/docs/hub/spaces-sdks-docker.md

@@ -30,5 +30,5 @@
 
 * [View Jobs OpenAPI](https://huggingface-openapi.hf.space/#tag/jobs)
 
-### Hugging Face Hub 上的 Jupyter 笔记本
-https://huggingface.co/docs/hub/notebooks.md
+### 代理
+https://huggingface.co/docs/hub/agents.md

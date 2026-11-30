@@ -16,8 +16,7 @@
 
 您可以注册多个密钥，例如每个设备一个或密码管理器中一个，硬件安全密钥上一个。通过密码管理器在您的设备之间同步的密钥标有 **已同步** 徽章。
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/passkeys/passkeys-settings.png)
 
 > [!注意]
 > [Managed accounts](./enterprise-advanced-sso)，通过其组织的身份提供商登录，无法添加密钥。
@@ -40,7 +39,7 @@
 
 关闭双因素身份验证不会删除您的密码，您仍然可以使用它们登录。
 
-## 管理你的密钥在 [Authentication settings](https://hf.co/settings/authentication) 的 **密钥** 部分，您可以查看每个密钥的添加时间和上次使用时间，以及：
+## 管理你的密钥在 [Authentication settings](https://hf.co/settings/authentication) 的 **密钥** 部分中，您可以查看每个密钥的添加时间和上次使用时间，以及：
 - **重命名**密钥以更轻松地识别它
 - **删除**密钥。您将无法再使用它登录。
 
@@ -49,5 +48,5 @@
 
 当您从集线器中删除密钥时，它可能仍存储在您的设备或密码管理器中。您也可以在那里删除它。
 
-### 组织博客文章
-https://huggingface.co/docs/hub/enterprise-blog-articles.md
+### 通过 SSH 进行 Git
+https://huggingface.co/docs/hub/security-git-ssh.md

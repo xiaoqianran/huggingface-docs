@@ -3,20 +3,11 @@
 # 审核日志
 
 > [!警告]
-> 此功能是团队和企业计划的一部分。
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 审核日志使组织管理员能够轻松审查成员采取的操作，包括组织成员身份、存储库设置和计费更改。
 
-  <img
-    class="block dark:hidden m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/audit-logs.png"
-    alt="screenshot of Hugging Face Audit Logs feature"
-  />
-  <img
-    class="hidden dark:block m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/dark-audit-logs.png"
-    alt="screenshot of Hugging Face Audit Logs feature"
-  />
+![screenshot of Hugging Face Audit Logs feature](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/audit-logs.png)
 
 ## 访问审核日志
 
@@ -40,9 +31,13 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
 
 使用具有组织的 **导出审核日志** 权限 (`org.auditLog.write`) 的用户访问令牌或服务帐户令牌进行身份验证。响应是日志条目的 JSON 数组，与从设置页面下载的文件相同。与手动导出一样，API 调用记录为`org.audit_log.export`。
 
-该端点也记录在 OpenAPI 参考中。
+该端点也记录在[OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/audit-log/export)中。
 
-## 跟踪哪些事件？每个操作都有一个`scope.action`格式的**事件名称**（例如`repo.create`、`collection.delete`）。这是每个日志条目和导出的 JSON 中的 `type` 字段 - 在搜索或过滤日志时使用它。
+### 流式传输到存储桶
+
+在 Enterprise Plus 计划中，审核事件和存储库访问日志可以流式传输到组织中的专用存储桶，然后从那里传输到 SIEM。参见[Audit Logs Streaming](./audit-logs-streaming)。## 跟踪哪些事件？
+
+每个操作都有一个`scope.action`格式的**事件名称**（例如`repo.create`、`collection.delete`）。这是每个日志条目和导出的 JSON 中的 `type` 字段 - 在搜索或过滤日志时使用它。
 
 ### 组织管理与安全
 
@@ -135,5 +130,5 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
 
 上面的列表涵盖了审核日志 UI 和导出中显示的每种事件类型。事件名称遵循 `scope.action` 模式；范围包括 `org`、`repo`、`collection`、`spaces`、`resource_group`、`jobs`、`scheduled_job`、`oauth` 和 `billing`。导出操作本身记录为 `org.audit_log.export`，但该事件不包含在默认审核日志视图中。
 
-### 图书馆
-https://huggingface.co/docs/hub/datasets-libraries.md
+### 审计日志流
+https://huggingface.co/docs/hub/audit-logs-streaming.md

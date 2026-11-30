@@ -76,8 +76,7 @@ from peft import get_peft_model
 
 model = MLP()
 peft_model = get_peft_model(model, config)
-peft_model.print_trainable_parameters()
-# prints trainable params: 56,164 || all params: 4,100,164 || trainable%: 1.369798866581922
+peft_model.print_healthcheck()
 ```
 
 最后，我们可以使用任何我们喜欢的训练框架，或者编写我们自己的拟合循环来训练`peft_model`。
@@ -170,8 +169,7 @@ config = LoraConfig(target_modules=r".*\.mlp\.fc\d", modules_to_save=["head.fc"]
 
 ```python
 peft_model = get_peft_model(model, config)
-peft_model.print_trainable_parameters()
-# prints trainable params: 1,064,454 || all params: 56,467,974 || trainable%: 1.88505789139876
+peft_model.print_healthcheck()
 ```
 
 这表明我们只需要训练不到 2% 的参数，这是一个巨大的效率增益。
@@ -195,14 +193,14 @@ peft_model = get_peft_model(my_mistral_model, config)
 
 此外，线性层是需要调整的常见目标（例如，在[QLoRA paper](https://huggingface.co/papers/2305.14314)中，作者也建议调整它们）。它们的名称通常包含字符串 `fc` 或 `dense`。
 
-如果您想向 PEFT 添加新模型，请在 [constants.py](https://github.com/huggingface/peft/blob/main/src/peft/utils/constants.py) 中创建条目并在 [repository](https://github.com/huggingface/peft/pulls) 上打开拉取请求。不要忘记也更新[README](https://github.com/huggingface/peft#models-support-matrix)。
+如果您想向 PEFT 添加新模型，请在 [constants.py](https://github.com/huggingface/peft/blob/main/src/peft/utils/constants.py) 中创建条目，并在 [repository](https://github.com/huggingface/peft/pulls) 上打开拉取请求。不要忘记也更新[README](https://github.com/huggingface/peft#models-support-matrix)。
 
 ## 验证参数和层
 
-您可以通过多种方式验证是否已将 PEFT 方法正确应用于模型。* 检查可使用 [print_trainable_parameters()](/docs/peft/v0.21.0/en/package_reference/peft_model#peft.PeftModel.print_trainable_parameters) 方法训练的参数比例。如果该数字低于或高于预期，请通过打印型号来检查型号`repr`。这显示了模型中所有图层类型的名称。确保仅预期的目标层被适配器层替换。例如，如果 LoRA 应用于 `nn.Linear` 层，那么您应该只会看到正在使用的 `lora.Linear` 层。
+您可以通过多种方式验证是否已将 PEFT 方法正确应用于模型。* 运行 [print_healthcheck()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel.print_healthcheck) 检查可训练参数分数和适配器状态。如果参数分数低于或高于预期，请通过打印模型来检查模型`repr`。这显示了模型中所有图层类型的名称。确保仅预期的目标层被适配器层替换。例如，如果 LoRA 应用于 `nn.Linear` 层，那么您应该只会看到正在使用的 `lora.Linear` 层。
 
 ```py
-peft_model.print_trainable_parameters()
+peft_model.print_healthcheck()
 ```
 
 * 查看适配层的另一种方法是使用 `targeted_module_names` 属性列出每个适配模块的名称。
@@ -243,7 +241,7 @@ peft_model = get_peft_model(base_model, config)
 ```
 
 > [!提示]
-> 当您调用[get_peft_model()](/docs/peft/v0.21.0/en/package_reference/peft_model#peft.get_peft_model)时，您将看到一条警告，因为PEFT无法识别目标模块类型。在这种情况下，您可以忽略此警告。
+> 当您调用[get_peft_model()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.get_peft_model)时，您将看到一条警告，因为PEFT无法识别目标模块类型。在这种情况下，您可以忽略此警告。
 
 通过提供自定义映射，PEFT 首先根据自定义映射检查基本模型的层，如果存在匹配，则分派到自定义 LoRA 层类型。如果没有匹配，PEFT 将检查内置 LoRA 层类型是否匹配。
 
@@ -272,5 +270,5 @@ config._register_custom_module(custom_module_mapping)
 peft_model = PeftModel.from_pretrained(model, tmp_path / "lora-custom-module", config=config)
 ```
 
-如果您使用此功能并发现它很有用，或者遇到问题，请通过在 GitHub 上创建问题或讨论来告知我们。这使我们能够估计对此功能的需求，并在需求足够高时添加公共 API。### PEFT 检查点格式
-https://huggingface.co/docs/peft/v0.21.0/developer_guides/checkpoint.md
+如果您使用此功能并发现它很有用，或者遇到问题，请通过在 GitHub 上创建问题或讨论来告知我们。这使我们能够估计对此功能的需求，并在需求足够高时添加公共 API。### 故障排除
+https://huggingface.co/docs/peft/v0.22.0/developer_guides/troubleshooting.md

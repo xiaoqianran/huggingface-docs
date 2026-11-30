@@ -125,7 +125,7 @@ edited_df.to_parquet(
 )
 ```
 
-块约为 64kB，Parquet 每列保存数据列，因此实际上，编辑优化的 Parquet 文件时会发生以下情况：
+块约为 64kB，Parquet 每列保存数据列，因此实际上，编辑优化 Parquet 文件时会发生以下情况：
 
 * 添加一个新列 -> 仅上传新列的块
 * 添加/编辑/删除一行 -> 每列上传一个块
@@ -280,5 +280,5 @@ prompt = "What is the main topic of this sentence ? REPLY IN LESS THAN 3 WORDS. 
 df["output"] = [y["generated_text"][1]["content"] for y in pipe([{"role": "user", "content": prompt.format(x)}] for x in tqdm(df["text"]))]
 ```
 
-### 数字对象标识符 (DOI)
-https://huggingface.co/docs/hub/doi.md
+### 火花
+https://huggingface.co/docs/hub/datasets-spark.md

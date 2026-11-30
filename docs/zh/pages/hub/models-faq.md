@@ -6,11 +6,15 @@
 
 由上传模型的人来包含训练信息！用户可以[specify](./model-cards#specifying-a-dataset)用于训练模型的数据集。如果模型使用的数据集位于 Hub 上，则上传者可能已将它们包含在 [model card's metadata](https://huggingface.co/Jiva/xlm-roberta-large-it-mnli/blob/main/README.md#L7-L9) 中。在这种情况下，数据集将与模型页面右侧的方便卡片链接：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-datasets.png)
+
 ## 如何查看模型的实际运行示例？
 
 模型可以具有推理小部件，让您可以在浏览器中尝试模型！推理小部件易于配置，并且有许多不同的选项可供您使用。访问[Widgets documentation](models-widgets)了解更多信息。
 
 Hugging Face Hub 也是 Spaces 的所在地，这是用于展示模型的交互式演示。如果模型有任何与其关联的空间，您会发现它们在模型页面上链接如下：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-spaces.png)
 
 空间是展示您制作的模型或探索使用现有模型的新方法的好方法！访问[Spaces documentation](./spaces)学习如何制作自己的。
 
@@ -29,7 +33,9 @@ Hugging Face Hub 也是 Spaces 的所在地，这是用于展示模型的交互�
 * 访问论文页面。
 * 过滤 Hub 上引用同一论文的其他模型。
 
+![arxiv:2609.19969 tag on a model page, expanded to show the paper title, View paper page and List models citing this paper](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-arxiv-tag.png)
+
 了解有关纸质页面的更多信息[here](./paper-pages)。
 
-### 任务
-https://huggingface.co/docs/hub/models-tasks.md
+### 带注释的模型卡
+https://huggingface.co/docs/hub/model-card-annotated.md

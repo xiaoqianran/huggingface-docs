@@ -18,5 +18,5 @@ Hugging Face Hub 拥有越来越多的数据集，涵盖各种领域和任务。
 - [Agent Traces](./agent-traces)
 - [Data files Configuration](./datasets-data-files-configuration)
 
-### 使用 SetFit 和拥抱脸部
-https://huggingface.co/docs/hub/setfit.md
+### 数据集概述
+https://huggingface.co/docs/hub/datasets-overview.md

@@ -15,7 +15,9 @@
 
 ## 在 Spaces 上部署 marimo 应用程序
 
-要开始在 Spaces 上使用 marimo，请单击下面的按钮：这将开始使用 marimo 的 Docker 模板构建您的空间。如果成功，您应该会看到与[marimo introduction notebook](https://huggingface.co/spaces/marimo-team/marimo-app-template)类似的应用程序。
+要开始在 Spaces 上使用 marimo，请单击下面的按钮：
+
+[⟦T10⟧](http://huggingface.co/new-space?template=marimo-team/marimo-app-template)这将开始使用 marimo 的 Docker 模板构建您的空间。如果成功，您应该会看到与[marimo introduction notebook](https://huggingface.co/spaces/marimo-team/marimo-app-template)类似的应用程序。
 
 ## 定制您的 marimo 应用程序
 
@@ -57,5 +59,5 @@ Space 将自动安装`requirements.txt` 文件中列出的依赖项。至少，�
 
 如需更多帮助，请访问[marimo Discord](https://marimo.io/discord)或[open an issue](https://github.com/marimo-team/marimo/issues)。
 
-### 配置数据集查看器
-https://huggingface.co/docs/hub/datasets-viewer-configure.md
+### Langfuse 空间
+https://huggingface.co/docs/hub/spaces-sdks-docker-langfuse.md

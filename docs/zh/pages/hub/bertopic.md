@@ -6,31 +6,12 @@
 
 BERTopic 支持各种主题建模技术：  
 
-  
-    引导
-    监督
-    半监督
- 
-   
-    手册
-    多主题分布
-    分层的
- 
- 
-    基于类别
-    动态
-    在线/增量
- 
- 
-    多式联运
-    多方面
-    文本生成/法学硕士
- 
- 
-    零射击（新！）
-    合并模型（新！）
-    种子词（新！）
- 
+| [Guided](https://maartengr.github.io/BERTopic/getting_started/guided/guided.html) | [Supervised](https://maartengr.github.io/BERTopic/getting_started/supervised/supervised.html) | [Semi-supervised](https://maartengr.github.io/BERTopic/getting_started/semisupervised/semisupervised.html) |
+| --- | --- | --- |
+| [Manual](https://maartengr.github.io/BERTopic/getting_started/manual/manual.html) | [Multi-topic distributions](https://maartengr.github.io/BERTopic/getting_started/distribution/distribution.html) | [Hierarchical](https://maartengr.github.io/BERTopic/getting_started/hierarchicaltopics/hierarchicaltopics.html) |
+| [Class-based](https://maartengr.github.io/BERTopic/getting_started/topicsperclass/topicsperclass.html) | [Dynamic](https://maartengr.github.io/BERTopic/getting_started/topicsovertime/topicsovertime.html) | [Online/Incremental](https://maartengr.github.io/BERTopic/getting_started/online/online.html) |
+| [Multimodal](https://maartengr.github.io/BERTopic/getting_started/multimodal/multimodal.html) | [Multi-aspect](https://maartengr.github.io/BERTopic/getting_started/multiaspect/multiaspect.html) | [Text Generation/LLM](https://maartengr.github.io/BERTopic/getting_started/representation/llm.html) |
+| [Zero-shot **(new!)**](https://maartengr.github.io/BERTopic/getting_started/zeroshot/zeroshot.html) | [Merge Models **(new!)**](https://maartengr.github.io/BERTopic/getting_started/merge/merge.html) | [Seed Words **(new!)**](https://maartengr.github.io/BERTopic/getting_started/seed_words/seed_words.html) |
 
 ## 探索 Hub 上的 BERTopic
 
@@ -54,7 +35,9 @@ pip install bertopic
 ```py
 from bertopic import BERTopic
 topic_model = BERTopic.load("MaartenGr/BERTopic_Wikipedia")
-```加载后，您可以使用 BERTopic 的功能来预测新实例的主题：
+```
+
+加载后，您可以使用 BERTopic 的功能来预测新实例的主题：
 
 ```py
 topic, prob = topic_model.transform("This is an incredible movie!")
@@ -67,9 +50,7 @@ topic_model.topic_labels_[topic]
 64_rating_rated_cinematography_film
 ```
 
-## 共享模型
-
-创建 BERTopic 模型后，您可以通过 Hugging Face Hub 轻松与其他人共享。为此，我们可以利用 `push_to_hf_hub` 函数，它允许我们直接将模型推送到 Hugging Face Hub：
+## 共享模型创建 BERTopic 模型后，您可以通过 Hugging Face Hub 轻松与其他人共享。为此，我们可以利用 `push_to_hf_hub` 函数，它允许我们直接将模型推送到 Hugging Face Hub：
 
 ```python
 from bertopic import BERTopic
@@ -92,5 +73,5 @@ topic_model.push_to_hf_hub(
 * [BERTopic docs](https://maartengr.github.io/BERTopic/)
 * [BERTopic models in the Hub](https://huggingface.co/models?library=bertopic&sort=trending)
 
-### 审核日志
-https://huggingface.co/docs/hub/audit-logs.md
+### 小行星
+https://huggingface.co/docs/hub/asteroid.md

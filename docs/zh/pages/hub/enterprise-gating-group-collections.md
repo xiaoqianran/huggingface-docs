@@ -3,7 +3,7 @@
 # 门控组集合
 
 > [!警告]
-> 此功能是团队和企业计划的一部分。
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 门控组集合允许组织一次授予（或拒绝）对集合中所有模型和数据集的访问权限，而不是针对每个存储库。用户只需完成**一次访问请求**。
 
@@ -21,74 +21,29 @@
 
 要启用访问请求，请转到集合页面并单击右下角的“**门控组**”。
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-disabled.webp"
-        alt="Hugging Face collection page with gating group collection feature disabled"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-collection-disabled.webp"
-        alt="Hugging Face collection page with gating group collection feature disabled"
-    />
+![Hugging Face collection page with gating group collection feature disabled](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-disabled.webp)
 
 默认情况下，门控组处于禁用状态：单击“**配置访问请求**”打开设置
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-disabled.webp"
-        alt="Hugging Face gating group collection settings with gating disabled"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-modal-disabled.webp"
-        alt="Hugging Face gating group collection settings with gating disabled"
-    />默认情况下，当用户请求时，会自动授予对集合中存储库的访问权限。这称为**自动批准**。在这种模式下，任何用户一旦同意与您分享他们的联系信息，就可以访问您的存储库。
+![Hugging Face gating group collection settings with gating disabled](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-disabled.webp)默认情况下，当用户请求时，会自动授予对集合中存储库的访问权限。这称为**自动批准**。在这种模式下，任何用户一旦同意与您分享他们的联系信息，就可以访问您的存储库。
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-enabling.webp"
-        alt="Hugging Face gating group collection settings with automatic mode selected"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-modal-enabling.webp"
-        alt="Hugging Face gating group collection settings with automatic mode selected"  
-    />
+![Hugging Face gating group collection settings with automatic mode selected](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-enabling.webp)
 
 如果您想手动批准哪些用户可以访问您集合中的存储库，则必须将其设置为 **手动审核**。在这种情况下，您会注意到一个新选项：
 
 **通知频率**，可让您配置何时收到有关新用户请求访问的通知。可以设置为每天一次或实时一次。默认情况下，电子邮件会发送给组织的前 5 位管理员。您还可以在 **通知电子邮件** 字段中设置不同的电子邮件地址。
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-manual.webp"
-        alt="Hugging Face gating group collection settings with manual review mode selected"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-modal-manual.webp"
-        alt="Hugging Face gating group collection settings with manual review mode selected"
-    />
+![Hugging Face gating group collection settings with manual review mode selected](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-manual.webp)
 
 ### 审查访问请求
 
 启用访问请求后，您可以完全控制谁可以访问门控组集合中的存储库，无论审批模式是手动还是自动。您可以从 UI 或通过 API 查看和管理请求。
 
-**批准对门控组集合中的存储库的请求将自动批准对该集合中所有存储库（模型和数据集）的访问。**#### 从用户界面
+**批准对门控组集合中的存储库的请求将自动批准对该集合中所有存储库（模型和数据集）的访问。**
 
-您可以通过单击 **查看访问请求** 按钮，从集合中任何存储库的设置页面查看谁有权访问 Gating Group 集合中的所有存储库：
+#### 从用户界面您可以通过单击 **查看访问请求** 按钮，从集合中任何存储库的设置页面查看谁有权访问 Gating Group 集合中的所有存储库：
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-repo-settings.webp"
-        alt="Hugging Face repo access settings when repo is in a gating group collection"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-repo-settings.webp"
-        alt="Hugging Face repo access settings when repo is in a gating group collection"
-    />
+![Hugging Face repo access settings when repo is in a gating group collection](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-repo-settings.webp)
 
 这将打开一个包含 3 个用户列表的模式：
 
@@ -96,16 +51,7 @@
 - **已接受**：有权访问您的存储库的用户的完整列表。您可以随时选择**拒绝**任何用户的访问，无论审批模式是手动还是自动。您还可以**取消**批准，这会将用户移至**待定**列表。
 - **拒绝**：您手动拒绝的用户列表。这些用户无法访问您的存储库。如果他们访问您的存储库，他们将看到一条消息_您访问此存储库的请求已被存储库作者拒绝_。
 
-    <img 
-        class="block dark:hidden"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gated-enabled-pending-users.png"
-        alt="Manage access requests modal for a repo in a gating group collection"
-    />
-    <img
-        class="hidden dark:block"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gated-enabled-pending-users-dark.png"
-        alt="Manage access requests modal for a repo in a gating group collection"
-    />
+![Manage access requests modal for a repo in a gating group collection](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gated-enabled-pending-users.png)
 
 #### 通过 API您可以通过任何模型或数据集的 API 以编程方式管理门控组集合中的访问请求。
 
@@ -134,7 +80,7 @@ Enterprise Plus 组织可以在其所有模型和数据集中自动拒绝或阻�
 
 ### 执行
 
-**强制**设置控制拒绝哪些被阻止的访问者：
+**执行**设置控制拒绝哪些被阻止的访问者：
 
 - **门控存储库**：对组织的门控存储库的访问请求会被自动拒绝。
 - **所有存储库**：除了自动拒绝访问请求之外，还会拒绝组织的每个存储库（包括公共存储库）的下载。被阻止的访问者会在存储库页面上看到“在您所在的区域不可用”通知，并且数据集查看器对他们禁用。强制执行适用于来自被封锁国家和地区的访问者，无论他们是否登录。该组织的成员也不例外。
@@ -143,27 +89,18 @@ Enterprise Plus 组织可以在其所有模型和数据集中自动拒绝或阻�
 
 两个列表定义了阻止的位置：
 
-- **被封锁的国家**：由 [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 代码标识的国家/地区。
+- **被阻止的国家**：由 [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 代码标识的国家/地区。
 - **封锁地区**：除了上述国家/地区之外，要封锁的特定地区，因为这些地区不是不同的国家/地区，因此无法在上面的列表中选择。
 
 ## 以用户身份访问门控组集合中的门控存储库
 
 门控组集合在其名称旁边显示一个特定图标：
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-enabled.webp"
-        alt="Hugging Face collection page with gating group collection feature enabled"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-collection-enabled.webp"
-        alt="Hugging Face collection page with gating group collection feature enabled"
-    />
+![Hugging Face collection page with gating group collection feature enabled](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-enabled.webp)
 
 要访问门控组集合中的模型和数据集，需要在任何这些存储库的页面上发出单个访问请求。一旦您的请求获得批准，您将能够访问集合中的所有其他存储库，包括未来的存储库。
 
 请访问我们的 [gated models](https://huggingface.co/docs/hub/models-gated#access-gated-models-as-a-user) 或 [gated datasets](https://huggingface.co/docs/hub/datasets-gated#access-gated-datasets-as-a-user) 文档，了解有关请求访问存储库的更多信息。
 
-### 空间概述
-https://huggingface.co/docs/hub/spaces-overview.md
+### 网络安全
+https://huggingface.co/docs/hub/enterprise-network-security.md

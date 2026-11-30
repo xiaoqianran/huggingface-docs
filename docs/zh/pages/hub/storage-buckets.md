@@ -1,412 +1,300 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 存储桶
+# 迁移数据到存储桶
 
-存储桶是 Hugging Face Hub 上的一种存储库类型，提供类似 S3 的对象存储，由 [Xet](./xet/index) 存储后端提供支持。与基于 Git 的[repositories](./repositories)（模型、数据集、空间）不同，存储桶是**非版本化**和**可变**，专为需要简单、快速存储的用例而设计，例如训练检查点、日志、中间工件或任何不需要版本控制的大型文件集合。
+本指南展示了如何将大型数据集从当前所在的任何位置移动到[Storage Bucket](./storage-buckets)：本地磁盘、另一个云或集线器。在下表中找到您的来源并跳至该部分。
 
-您可以使用 Hub Web 界面、[⟦T21⟧ CLI](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-buckets) 或 [Python API](https://huggingface.co/docs/huggingface_hub/guides/buckets) 与存储桶交互。
+尽可能使数据作为文件系统可读并运行 `hf sync`。它在客户端上进行重复数据删除，因此您上传的字节数比原始副本少。
 
-> [!提示]
-> 存储桶可供所有用户和组织使用。有关定价详情，请参阅[hf.co/storage](https://huggingface.co/storage)。
+## 概览
 
-> [!提示]
-> 请参阅 [Migration Guide](./storage-buckets-migration) 了解如何将现有数据从本地磁盘、另一个云或集线器移动到存储桶中，[Access Patterns](./storage-buckets-access) 了解如何从您的工具获取存储桶数据（作为文件系统挂载、`hf://` 路径、作业/空间中的卷挂载），[S3-Compatible API](./storage-buckets-s3) 了解如何使用现有 S3 工具（AWS CLI、boto3、s5cmd），以及[Bucket Integrations](./storage-buckets-integrations) 适用于具有内置存储桶支持的库（例如 datatrove、LeRobot 和 Trackio）以及适用于 pandas、Dask 和 Spark 等数据库的片段。
+|您的数据现在在哪里 |推荐|替代方案|
+|---|---|---|
+|本地磁盘或集群文件系统 | [⟦T18⟧](#from-local-disk-or-a-cluster-filesystem) | — |
+| AWS S3 或 S3 兼容（R2、MinIO）| [Mount with ⟦T19⟧, then ⟦T20⟧](#from-aws-s3-or-s3-compatible-storage) | [rclone through the S3 gateway](#alternative-rclone-through-the-s3-gateway) |
+|谷歌云存储 | [Mount with ⟦T21⟧, then ⟦T22⟧](#from-google-cloud-storage-or-azure-blob-storage) | rclone，或 [Job](#run-the-migration-in-the-background-with-jobs) |
+| Azure Blob 存储 | [Mount with ⟦T23⟧, then ⟦T24⟧](#from-google-cloud-storage-or-azure-blob-storage) | rclone，或 [Job](#run-the-migration-in-the-background-with-jobs) |
+| Hub 存储库或另一个存储桶 | [⟦T25⟧ (server-side)](#from-a-hub-repository-or-another-bucket) | — |
+|非常大的 S3 前缀 | [hf-s3ream (alpha)](#very-large-s3-prefixes-with-hf-s3ream) |安装 + `hf sync`、[split by subpath](#split-by-subpath-experimental) |
 
-## 存储桶与存储库Hub 提供两种类型的存储：基于 Git 的**存储库**，用于版本化、协作工作；**存储桶**，用于快速、可变的对象存储。
+为什么`hf sync`是默认值：
 
-|特色 |存储库（基于 Git）|存储桶|
-| ------------------ | ------------------------------------------- | ----------------------------------- |
-|版本控制 |完整的 Git 历史记录 |无（可变，就地覆盖）|
-|类型 |模型、数据集、空间 |独立桶|
-|主要用例 |发布成品 |工作存储/中间数据|
-|运营| Hub API、Git 推/拉 |类 S3 `sync`、`cp`、`rm` |
-|重复数据删除 | Xet 块级 | Xet 块级 |
-|请求请求 |是的 |没有 |
-|模型/数据集卡|是的 |否（但呈现简单的自述文件）|当您需要版本历史记录、协作功能（PR、讨论）和库集成时，请使用**存储库**。当您需要快速、可变地存储经常更改的数据时，请使用**存储桶** — 文件可以就地覆盖或删除。
+- **您上传的数据较少。** `hf sync` 通过 [Xet](./xet/index) 客户端上传，该客户端首先对数据进行分块并删除重复数据，因此仅发送 Hub 未见过的数据块。原始副本（例如，通过 S3 网关的 rclone）传输每个字节。
+- **至少同样快。** 在我们迄今为止支持的迁移中，已安装源上的 `hf sync` 在吞吐量方面已与 rclone 匹配或击败。## 开始之前
 
-## 创建一个桶
+本指南中的所有命令均使用 `hf`、[Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli)。它的帮助输出是代理可读的，因此编码代理可以为您组合并监视迁移（请参阅[CLI for AI Agents](./agents-cli)）。在大规模运行命令之前查看命令。
 
-### 从 Hub UI
+1. **安装 CLI。** Xet 客户端附带它。
 
-1. 导航至[huggingface.co/new-bucket](https://huggingface.co/new-bucket)：
+   ```bash
+   curl -LsSf https://hf.co/cli/install.sh | bash
+   hf version
+   ```
 
-2. 指定存储桶的所有者：这可以是您或您所属的任何组织。
+2. **使用具有 **写入** 访问权限 ([create one](https://huggingface.co/settings/tokens)) 的令牌登录**：
 
-3. 输入存储桶名称。
+   ```bash
+   hf auth login
+   hf auth whoami
+   ```
 
-4. 选择存储桶是公共的还是私有的。
+3. **创建目标存储桶。** `<namespace>` 是您的用户名或组织。如果没有 `--region`，存储桶将转到命名空间的默认 [storage region](./storage-regions)，这始终是美国团队和企业计划之外的计划。在这些计划中，通过`--region us`或`--region eu`进行选择。
 
-5. （可选）预先选择 [CDN pre-warming](#pre-warming-and-cdn) 区域，以便从一开始就将数据缓存到更靠近计算的位置。
-
-创建存储桶后，您应该看到存储桶页面：
-
-### 从 CLI
-
-```bash
-# Create a bucket under your namespace
-hf buckets create my-bucket
-
-# Create a private bucket
-hf buckets create my-bucket --private
-
-# Create a bucket under an organization
-hf buckets create my-org/shared-bucket
-```
-
-### 来自Python
-
-```python
-from huggingface_hub import create_bucket
-
-# Create a bucket under your namespace
-create_bucket("my-bucket")
-
-# Create a private bucket
-create_bucket("my-bucket", private=True)
-
-# Create a bucket under an organization
-create_bucket("my-org/shared-bucket")
-```
-
-### 改变可见性
-
-您可以在创建后更改存储桶的可见性：
-
-```bash
-# Make a bucket private
-hf buckets settings username/my-bucket --private
-
-# Make it public again
-hf buckets settings username/my-bucket --public
-```
-
-```python
-from huggingface_hub import update_bucket_settings
-
-update_bucket_settings("username/my-bucket", private=True)
-update_bucket_settings("username/my-bucket", private=False)
-```
-
-有关完整的 Python API 参考（包括删除、移动和列出存储桶），请参阅 [⟦T26⟧ Buckets guide](https://huggingface.co/docs/huggingface_hub/guides/buckets)。
-
-## 浏览集线器上的存储桶
-
-每个存储桶在 Hub 上都有一个页面，您可以在其中浏览其内容、导航目录和查看文件详细信息。 Bucket 页面可在 `https://huggingface.co/buckets/<owner>/<bucket-name>` 获取。
-
-### 自述文件渲染如果存储桶中的目录包含 `README.md` 文件，Hub 会将其呈现在该目录页面上的文件列表下方。这适用于存储桶根和任何子目录 - 对于记录存储桶包含的内容、数据的组织方式或下游工具应如何使用它非常有用。
-
-### 从 CLI 列出
-
-您还可以从 CLI 列出存储桶内容：
-
-```bash
-# List files in a bucket (with human-readable sizes)
-hf buckets list julien-c/my-training-bucket -h
-                     Feb 17 14:46  art/
-                     Feb 17 14:58  arxivqa/
-                     Feb 17 15:02  arxivqa2/
-                     Feb 17 15:04  arxivqa3/
-                     Feb 17 14:47  captcha/
-                     Feb 17 14:53  captcha2/
-                     Feb 24 17:22  julien/
-
-# Recursive listing
-hf buckets list julien-c/my-training-bucket/art -h -R
-    423.6 MB         Feb 17 14:29  art/train-00000-of-00011.parquet
-    441.0 MB         Feb 17 14:29  art/train-00001-of-00011.parquet
-    521.7 MB         Feb 17 14:29  art/train-00002-of-00011.parquet
-    481.4 MB         Feb 17 14:29  art/train-00003-of-00011.parquet
-    444.6 MB         Feb 17 14:29  art/train-00004-of-00011.parquet
-    461.6 MB         Feb 17 14:29  art/train-00005-of-00011.parquet
-    466.4 MB         Feb 17 14:29  art/train-00006-of-00011.parquet
-    486.3 MB         Feb 17 14:29  art/train-00007-of-00011.parquet
-    477.0 MB         Feb 17 14:29  art/train-00008-of-00011.parquet
-    454.0 MB         Feb 17 14:29  art/train-00009-of-00011.parquet
-    483.1 MB         Feb 17 14:29  art/train-00010-of-00011.parquet
-
-# Tree view
-hf buckets list julien-c/my-training-bucket --tree -h -R
-                        ├── art/
-423.6 MB  Feb 17 14:29  │   ├── train-00000-of-00011.parquet
-441.0 MB  Feb 17 14:29  │   ├── train-00001-of-00011.parquet
-521.7 MB  Feb 17 14:29  │   ├── train-00002-of-00011.parquet
-481.4 MB  Feb 17 14:29  │   ├── train-00003-of-00011.parquet
-444.6 MB  Feb 17 14:29  │   ├── train-00004-of-00011.parquet
-461.6 MB  Feb 17 14:29  │   ├── train-00005-of-00011.parquet
-466.4 MB  Feb 17 14:29  │   ├── train-00006-of-00011.parquet
-486.3 MB  Feb 17 14:29  │   ├── train-00007-of-00011.parquet
-477.0 MB  Feb 17 14:29  │   ├── train-00008-of-00011.parquet
-454.0 MB  Feb 17 14:29  │   ├── train-00009-of-00011.parquet
-483.1 MB  Feb 17 14:29  │   └── train-00010-of-00011.parquet
-                        ├── arxivqa/
-495.9 MB  Feb 17 14:32  │   ├── train-00000-of-00164.parquet
-518.3 MB  Feb 17 14:32  │   ├── train-00001-of-00164.parquet
-495.5 MB  Feb 17 14:32  │   ├── train-00002-of-00164.parquet
-486.6 MB  Feb 17 14:32  │   ├── train-00003-of-00164.parquet
-490.4 MB  Feb 17 14:32  │   ├── train-00004-of-00164.parquet
-...
-```
-
-## 管理文件
-
-您可以直接从 Hub 上的存储桶页面上传和下载文件，或使用 CLI 和 Python API 进行编程访问。使用 `hf://buckets/` 路径（例如 `hf://buckets/username/my-bucket/path/to/file`）引用存储桶文件。 `hf buckets cp` 命令处理单个文件传输，而 `hf buckets sync` 更适合目录。所有命令都双向工作——本地到远程和远程到本地。
-
-如果您的数据已经存在于模型、数据集或空间存储库（或另一个存储桶）中，您可以使用 `hf buckets cp` 将其复制到**服务器端** — 无需下载或重新上传。参见[Copying files between repos and buckets](#copying-files-between-repos-and-buckets)。
-
-### 上传文件为了快速上传，您可以将文件直接拖放到浏览器中的存储桶页面上。对于编程使用，`hf buckets cp` 将单个文件复制到存储桶中。源是本地路径，目标是`hf://buckets/`路径。您还可以从标准输入传输数据，这对于以编程方式生成的内容非常方便。
-
-**命令行界面：**
-```bash
-# Upload a single file
-hf buckets cp ./model.safetensors hf://buckets/username/my-bucket/models/model.safetensors
-
-# Upload from stdin
-cat config.json | hf buckets cp - hf://buckets/username/my-bucket/config.json
-```
-
-在 Python 中，使用 `batch_bucket_files` 在一次调用中上传一个或多个文件。每个条目都是`(local_path, remote_path)`的元组。
-
-**Python：**
-```python
-from huggingface_hub import batch_bucket_files
-
-batch_bucket_files(
-    "username/my-bucket",
-    add=[
-        ("./model.safetensors", "models/model.safetensors"),
-        ("./config.json", "models/config.json"),
-    ],
-)
-```
-
-更多上传选项（原始字节、组合上传+删除等），请参阅[⟦T38⟧ upload guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#upload-files)。
-
-### 下载文件
-
-您可以通过单击直接从 Hub 上的存储桶页面下载各个文件。对于编程访问，下载镜像了上传语法——交换 `hf buckets cp` 中的源和目标。您还可以使用 `-` 作为目标将文件流式传输到标准输出，这样您就可以将存储桶内容直接通过管道传输到其他工具中。
-
-**命令行界面：**
-```bash
-# Download a single file
-hf buckets cp hf://buckets/username/my-bucket/models/model.safetensors ./model.safetensors
-
-# Download to stdout and pipe
-hf buckets cp hf://buckets/username/my-bucket/config.json - | jq .
-```
-
-在 Python 中，将 `download_bucket_files` 与 `(remote_path, local_path)` 元组列表一起使用。
-
-**Python：**
-```python
-from huggingface_hub import download_bucket_files
-
-download_bucket_files(
-    "username/my-bucket",
-    files=[
-        ("models/model.safetensors", "./local/model.safetensors"),
-        ("config.json", "./local/config.json"),
-    ],
-)
-```
-
-要使用预取元数据加快下载速度，请参阅 [⟦T43⟧ download guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#download-files)。
-
-### 同步目录`sync` 命令的工作方式类似于 `rsync` 或 `aws s3 sync` — 它比较源和目标，仅传输已更改的文件。这是保持本地目录和存储桶同步的最有效方法。默认情况下，`sync`仅添加和更新文件。传递 `--delete` 也可以删除目标中不再存在于源中的文件。使用 `--dry-run` 预览会发生什么，而无需实际传输任何内容。
-
-**命令行界面：**
-```bash
-# Upload a local directory to a bucket
-hf buckets sync ./data hf://buckets/username/my-bucket/data
-
-# Download from a bucket to a local directory
-hf buckets sync hf://buckets/username/my-bucket/data ./data
-
-# Sync with deletion of extraneous files
-hf buckets sync ./data hf://buckets/username/my-bucket/data --delete
-
-# Preview what would be synced without executing
-hf buckets sync ./data hf://buckets/username/my-bucket/data --dry-run
-
-# Plan and apply: review the sync plan before executing
-hf buckets sync ./data hf://buckets/username/my-bucket/data --plan sync-plan.jsonl
-# ... review the plan file, then apply it
-hf buckets sync --apply sync-plan.jsonl
-```
+   ```bash
+   hf buckets create <namespace>/<bucket> --private
+   ```
 
 > [!提示]
-> `hf sync` 是 `hf buckets sync` 的方便别名。
+> 从试运行开始。无论您使用哪条路径，请在一小部分（一个文件夹或`--include`模式）上排练，使用`--dry-run`和`hf buckets ls`检查结果，然后启动完整迁移。本指南中的每条路径都可以恢复，因此测试运行不需要任何费用。
 
-**Python：**
+## 从本地磁盘或集群文件系统
+
+当您的数据位于本地磁盘、附加卷或群集暂存上时，请使用此选项：计算机可以将任何内容读取为文件。一旦安装了源，这也是下面每个云路径的最后一步。
+
+```bash
+hf sync ./data hf://buckets/<namespace>/<bucket>/data
+````hf sync` 比较源和目标并仅传输差异，因此重新运行相同的命令将恢复中断的迁移：已上传的文件将被跳过。常见变体：
+
+```bash
+# Mirror exactly: also delete destination files that are gone from the source
+hf sync ./data hf://buckets/<namespace>/<bucket>/data --delete
+
+# Preview what would transfer, without uploading
+hf sync ./data hf://buckets/<namespace>/<bucket>/data --dry-run
+
+# Only some files
+hf sync ./data hf://buckets/<namespace>/<bucket>/data --include "*.parquet" --exclude "tmp/*"
+```
+
+要在运行之前检查大型迁移，请将计划写入文件，检查它，然后应用它。这会扫描源和目标一次，而不是一次进行空运行，然后再次扫描一次进行实际运行。
+
+```bash
+hf sync ./data hf://buckets/<namespace>/<bucket>/data --plan plan.jsonl   # scan once, write the plan
+hf sync --apply plan.jsonl                                                # run exactly that plan
+```
+
+从创建计划的目录运行`--apply`，因为计划会记录您键入的源路径。 `--apply` 不会检查已上传的内容，因此要恢复中断的运行，请重新运行普通的 `hf sync` 命令。
+
+要进行验证，请检查试运行是否没有任何可传输的内容，并抽查内容：
+
+```bash
+hf sync ./data hf://buckets/<namespace>/<bucket>/data --dry-run
+hf buckets ls hf://buckets/<namespace>/<bucket>/data
+```
+
+### 调整- **将缓存保留在快速磁盘上。** Xet 客户端在 `HF_HOME` 下缓存块和重复数据删除索引（分片缓存）。如果您的主目录不在其中，请将 `HF_HOME` 指向本地 NVMe。
+- **打开高性能模式**，在资源充足的计算机上进行批量迁移。 `HF_XET_HIGH_PERFORMANCE=1` 提高了并发性、缓冲区大小和一次摄取的文件数量，因此客户端可以使用每个 CPU 核心并使网络饱和。它适用于具有高带宽和快速磁盘的机器；对于 1.7.0 之前的 `hf_xet` 版本，仅使用至少 64 GB 的 RAM（使用 `hf env` 检查您的 RAM）。参见[Environment Variables](./xet/using-xet-storage#environment-variables)。
+- **限制分片缓存。** 它的大小限制是软的：缓存仅在运行开始时被修剪，因此在一次长期运行中它可以增长到远远超过限制。在大型迁移中，尤其是在高性能模式下，它可能会增长到数百 GB 并填满磁盘，从而中止运行。将 `HF_XET_SHARD_CACHE_SIZE_LIMIT` 设置为低于可用磁盘空间，但不低于您的需要：大小 *X* 的缓存可对大约 1000 × *X* 的数据进行重复数据删除。参见[Shard Cache](./xet/using-xet-storage#shard-cache)。
+
+在开始同步之前设置这些。尺寸接受人类可读的值，例如 `64gb`：
+
+```bash
+export HF_HOME=/mnt/nvme/hf                 # chunk and shard caches on NVMe
+export HF_XET_HIGH_PERFORMANCE=1            # use all cores and the full network
+export HF_XET_SHARD_CACHE_SIZE_LIMIT=64gb   # keep the shard cache under free disk space
+
+hf sync ./data hf://buckets/<namespace>/<bucket>/data
+```
+
+### 按子路径分割（实验）对于非常大的数据集，您可以将源拆分为子路径并同时运行多个 `hf sync` 进程。早期测试表明吞吐量大致呈线性扩展，但这需要更多验证。两条规则：
+
+- 分割相关数据，以便每个工作人员的文件能够很好地相互删除重复数据。
+- 为每个工作人员提供自己的`HF_HOME`，这样他们就不会争夺缓存。每个缓存都占用磁盘空间，因此在工作人员之间划分 `HF_XET_SHARD_CACHE_SIZE_LIMIT`。
+
+```bash
+HF_HOME=/mnt/nvme/hf-a hf sync ./data/groupA hf://buckets/<namespace>/<bucket>/groupA &
+HF_HOME=/mnt/nvme/hf-b hf sync ./data/groupB hf://buckets/<namespace>/<bucket>/groupB &
+wait
+```
+
+单个进程共享一个缓存并能最好地进行重复数据删除，因此仅当一个进程无法使网络饱和时才进行拆分。
+
+### 故障排除
+
+|症状|修复 |
+|---|---|
+| `401` 或身份验证错误 |使用 **Write** 令牌运行 `hf auth login`，并使用 `hf auth whoami` 检查它。 |
+|比预期慢|将`HF_HOME`放在NVMe上，设置`HF_XET_HIGH_PERFORMANCE=1`和[run close to your data](#where-to-run-a-large-migration)。 |
+|运行因磁盘已满错误而中止 |分片缓存已占满磁盘。将 `HF_XET_SHARD_CACHE_SIZE_LIMIT` 设置为低于可用空间，或将 `HF_HOME` 移动到更大的磁盘。 |
+|传输中断 |重新运行相同的 `hf sync` 命令。已上传的文件将被跳过。 |
+
+## 来自 AWS S3 或 S3 兼容存储`hf sync` 无法读取 `s3://` URL，因此使用 [Mountpoint for Amazon S3](https://github.com/awslabs/mountpoint-s3) 将源存储桶挂载为文件系统，然后从挂载同步。您的数据仍然通过 Xet 客户端，因此您可以获得客户端重复数据删除。
+
+```bash
+mount-s3 my-source-bucket /mnt/src
+hf sync /mnt/src hf://buckets/<namespace>/<bucket>
+umount /mnt/src
+```
+
+对于 S3 兼容存储（例如 Cloudflare R2 或 MinIO），请将 `--endpoint-url <url>` 添加到 `mount-s3`。对于允许匿名读取的公共存储桶，例如[AWS Open Data registry](https://registry.opendata.aws/)中的存储桶，请添加`--no-sign-request`。验证、调整和故障排除与[for local data](#from-local-disk-or-a-cluster-filesystem)相同。
+
+### 替代方案：通过 S3 网关进行 rclone
+
+如果您已经运行 rclone 并且不想挂载，请使用此选项。权衡：rclone 通过 [S3 gateway](./storage-buckets-s3) 发送每个字节，没有客户端重复数据删除，因此它传输的数据超过 `hf sync`。您需要[S3 credentials](./storage-buckets-s3#generating-s3-credentials)作为网关。
+
+> [!警告]
+> 使用 rclone 1.70 或更高版本（检查`rclone version`，从[rclone downloads](https://rclone.org/downloads/)升级）。旧版本可能会耗尽列出非常大的存储桶的内存。老一辈的建议经常推荐[⟦T67⟧](https://rclone.org/docs/#fast-list)；使用最近的 rclone，您不需要它，并且在一个巨大的列表中，它将所有内容保存在内存中，并且可能导致相同的失败。
+
+将网关添加为`~/.config/rclone/rclone.conf`中的遥控器，位于源遥控器旁边（`aws`如下）：
+
+```ini
+[hf]
+type = s3
+provider = Other
+endpoint = https://<namespace>.s3.hf.co
+access_key_id = HFAK...
+secret_access_key = ...
+region = us-east-1
+force_path_style = true
+list_version = 2
+upload_cutoff = 256M
+chunk_size = 256M
+```网关仅支持ListObjectsV2，因此需要`list_version = 2`。对于 256M 部分，大文件的部分比 rclone 默认的 5M 少得多。 rclone 每次传输在内存中保存 4 个部分，因此下面的`--transfers 16` 需要大约 16 GB RAM；将其降低到较小的机器上。然后复制并检查：
+
+```bash
+rclone copy aws:my-source-bucket hf:<bucket> --transfers 16 --checkers 16 --progress
+rclone check aws:my-source-bucket hf:<bucket>
+```
+
+`rclone copy` 仅传输丢失或更改的对象，因此重新运行恢复是安全的。在进行大量导入之前，请阅读[gateway limitations](./storage-buckets-s3#limitations-and-differences-from-aws-s3)，尤其是对象键命名规则。
+
+## 来自 Google 云存储或 Azure Blob 存储
+
+与 S3 相同的方法：使用云自己的驱动程序安装源，然后运行 `hf sync`。
+
+**Google Cloud Storage**：使用[gcsfuse](https://cloud.google.com/storage/docs/gcsfuse)挂载。
+
+```bash
+gcsfuse my-gcs-bucket /mnt/src
+hf sync /mnt/src hf://buckets/<namespace>/<bucket>
+```
+
+**Azure Blob 存储**：使用 [blobfuse2](https://learn.microsoft.com/azure/storage/blobs/blobfuse2-what-is) 挂载。配置文件命名您的存储帐户和容器。
+
+```bash
+blobfuse2 mount /mnt/src --config-file=./blobfuse2.yaml
+hf sync /mnt/src hf://buckets/<namespace>/<bucket>
+```
+
+如果没有安装，您可以使用 rclone（它本机读取 GCS 和 Azure；重用 `hf` 远程 [above](#alternative-rclone-through-the-s3-gateway)，具有相同的无重复数据删除权衡）或 [run the migration as a Job](#run-the-migration-in-the-background-with-jobs)。
+
+## 使用 Jobs 在后台运行迁移
+
+[Jobs](./jobs) 在 Hugging Face 计算上运行脚本：您选择硬件，从 CLI 启动它，然后[pay by the minute](./jobs-pricing)。当您希望在无人值守的情况下运行长时间的多 TB 迁移，而不是在笔记本电脑或必须保持打开的会话上运行时，请使用它。**1.编写迁移脚本**（`migrate.py`）。此示例通过 Xet 客户端将 S3 前缀中的每个对象复制到存储桶中，以便对写入进行重复数据删除。它适合中等前缀的一次性副本；对于非常大的，请参阅[hf-s3ream](#very-large-s3-prefixes-with-hf-s3ream)。调整顶部的设置：
+
 ```python
-from huggingface_hub import sync_bucket
+# /// script
+# dependencies = ["huggingface_hub", "boto3", "tqdm"]
+# ///
+import boto3
+from botocore import UNSIGNED
+from botocore.config import Config
+from huggingface_hub import HfFileSystem
+from tqdm.contrib.concurrent import thread_map
 
-# Upload a local directory to a bucket
-sync_bucket("./data", "hf://buckets/username/my-bucket/data")
+# --- adapt these ---
+SRC_BUCKET = "my-source-bucket"
+SRC_PREFIX = "some/prefix/"
+DST = "buckets/<namespace>/<bucket>"
+WORKERS = 8   # files copied in parallel
+# -------------------
 
-# Download from a bucket to a local directory
-sync_bucket("hf://buckets/username/my-bucket/data", "./data")
+s3 = boto3.client("s3")   # AWS credentials come from the Job's secrets
+# For a public bucket (for example from the AWS Open Data registry), read anonymously
+# instead, and drop the AWS secrets from the launch command:
+# s3 = boto3.client("s3", config=Config(signature_version=UNSIGNED))
+fs = HfFileSystem()       # HF token comes from the Job's HF_TOKEN secret
+
+# List the destination once: {path: size} of the files already copied
+done = {path: info["size"] for path, info in fs.find(DST, detail=True).items()}
+
+# List the source and keep the objects not copied yet
+todo = []
+pages = s3.get_paginator("list_objects_v2").paginate(Bucket=SRC_BUCKET, Prefix=SRC_PREFIX)
+for page in pages:
+    for obj in page.get("Contents", []):
+        key = obj["Key"]
+        if key.endswith("/"):
+            continue  # folder marker: bucket keys can't end with "/"
+        if done.get(f"{DST}/{key}") != obj["Size"]:
+            todo.append(key)
+
+def copy(key):
+    body = s3.get_object(Bucket=SRC_BUCKET, Key=key)["Body"]
+    with fs.open(f"{DST}/{key}", "wb") as out:
+        for chunk in iter(lambda: body.read(64 << 20), b""):
+            out.write(chunk)
+
+# Copy WORKERS files at a time, with a progress bar
+thread_map(copy, todo, max_workers=WORKERS)
 ```
 
-`sync` 命令支持过滤（`--include`、`--exclude`）、比较模式（`--ignore-times`、`--existing`）以及用于在执行操作之前检查操作的**计划和应用**工作流程。有关完整的选项集，请参阅[⟦T57⟧ sync guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#sync-directories)。
+- 每个对象都暂存在作业的磁盘上，并在关闭时上传，因此磁盘必须同时容纳 `WORKERS` 最大的对象。举起`WORKERS`可以加速许多小物体；对于非常大的，降低它。
+- 存储桶中已有的相同大小的文件将被跳过，因此重新运行脚本将恢复中断的复制。它不会重新复制已更改但保持其大小的源文件：为了使存储桶与更改的源保持同步，请改为[mount the source and run ⟦T78⟧](#from-aws-s3-or-s3-compatible-storage)。
 
-### 删除文件
+对于 GCS 或 Azure，将 `boto3` 替换为该云的 SDK（`google-cloud-storage`、`azure-storage-blob`）并调整列表和读取调用。目的地一半保持不变。
 
-由于存储桶没有版本控制，因此删除是立即且永久的——无法恢复已删除的文件。在删除文件之前使用 `--dry-run` 进行仔细检查，尤其是在使用 `--recursive` 时。
-
-**命令行界面：**
-```bash
-# Remove a single file
-hf buckets rm username/my-bucket/old-model.bin
-
-# Remove all files under a prefix
-hf buckets rm username/my-bucket/logs/ --recursive
-
-# Preview what would be deleted
-hf buckets rm username/my-bucket/checkpoints/ --recursive --dry-run
-```
-
-**Python：**
-```python
-from huggingface_hub import batch_bucket_files
-
-batch_bucket_files("username/my-bucket", delete=["old-model.bin", "logs/debug.log"])
-```
-
-有关更多删除选项（基于模式的过滤、递归删除等），请参阅[⟦T60⟧ delete guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#delete-files)。
-
-### 在存储库和存储桶之间复制文件您可以将 [Xet](./xet/index) 跟踪的文件从任何存储库（模型、数据集、空间）或存储桶复制到目标存储桶，而无需重新上传数据。复制是在服务器端进行的：仅迁移 Xet 内容哈希，因此即使非常大的文件也会立即复制，这要归功于 [chunk-level deduplication](./xet/deduplication)。
-
-> [!注意]
-> 仅 Xet 跟踪的文件会在服务器之间复制。小的非 Xet 文件（例如配置文件和自述文件）会自动下载并重新上传。服务器端复制还要求源和目标位于同一存储区域。
-
-**命令行界面：**
-```bash
-hf buckets cp \
-  hf://datasets/HuggingFaceFW/fineweb/data \
-  hf://buckets/username/fineweb-data
-```
-
-**Python：**
-```python
-from huggingface_hub import HfApi
-
-api = HfApi()
-
-api.copy_files(
-    "hf://datasets/HuggingFaceFW/fineweb/data",
-    "hf://buckets/username/fineweb-data",
-)
-```
-
-您需要对源存储库或存储桶的读取权限以及对目标存储桶的写入权限。
-
-请注意，在不重新上传的情况下以其他方式将数据从存储桶传输到存储库（模型、数据集、空间）尚不可用，但已在路线图上。
-
-## 跟踪更改
-
-存储桶是可变的，因此保存存储桶视图的工具（挂载、文件系统层、同步守护进程、仪表板）需要知道文件何时发生更改。有两种机制可用：- [Webhooks](./webhooks#buckets)：对您控制的服务器的 HTTP 回调，或在每次更改时启动 [Job](./jobs) — 请参阅[Process new files in a bucket with Jobs](./webhooks-guide-bucket-jobs)。
-- **实时关注**：您的客户端订阅的服务器发送的事件流。
-
-### 直播关注
-
-`GET https://huggingface.co/api/buckets/<owner>/<bucket-name>/events` 将存储桶的文件更改流式传输为 [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)。该请求必须携带`Accept: text/event-stream`（否则返回`400`），并且它需要与列出存储桶相同的读取访问权限 - 公共存储桶不需要令牌。有关完整参数和响应架构，请参阅[OpenAPI spec](https://huggingface.co/spaces/huggingface/openapi#tag/buckets/GET/api/buckets/{namespace}/{repo}/events)。
+**2.将其作为后台作业**启动，将您的凭据作为秘密传递：
 
 ```bash
-curl -N -H "Accept: text/event-stream" \
-  -H "Authorization: Bearer $HF_TOKEN" \
-  "https://huggingface.co/api/buckets/username/my-bucket/events"
-```
+hf jobs uv run --detach --flavor cpu-performance --timeout 24h \
+  --secrets HF_TOKEN \
+  --secrets AWS_ACCESS_KEY_ID \
+  --secrets AWS_SECRET_ACCESS_KEY \
+  migrate.py
+```每个 `--secrets NAME` 都会从您的环境传递该变量的值（对于 `HF_TOKEN`，如果未设置，则使用您的登录令牌）。默认情况下，作业会在 30 分钟后停止，因此请为整个传输设置足够长的`--timeout`；如果作业提前停止，请再次启动它，它会跳过已复制的文件。
 
-> [!提示]
-> 在 Python 中，您不需要自己使用流。 [⟦T64⟧](/docs/huggingface_hub/guides/hf_file_system#keep-listings-fresh) 使用 `live_follow=True` 跟随它，因此当另一个进程更改存储桶时，其缓存的列表保持最新状态：
->
-> ```python
-> from huggingface_hub import HfFileSystem
->
-> hffs = HfFileSystem(live_follow=True)
-> hffs.ls("buckets/username/my-bucket/data")  # starts following the bucket
-> ```
->
-> 采用 fsspec `storage_options` 的库（pandas、PyArrow，...）也接受它。
+`--detach` 立即返回并带有作业 ID。使用 `hf jobs logs -f <job_id>` 跟踪进度，使用 `hf jobs ls` 列出运行情况，并使用 `hf jobs hardware` 查看硬件选项。
 
-该流发出四种事件类型：|活动 |数据|意义|
-| ----------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `ready` | `{"cursor": "..."}` |任何请求的重播均已完成，随后进行实时更改。                                         |
-| `changes` | `{"cursor": "...", "changes": [...]}` |一批文件更改在一个短窗口内合并。                                       |
-| `reset` | `{"reason": "cursor_too_old"}` |恢复点无法重播；流结束，您应该重新列出存储桶。       |
-| `reconnect` | `{"cursor": "..."}` |服务器故意关闭流；重新连接该光标。                      |`changes` 中的每个条目都有一个`path` 和一个`op`（`add`、`update` 或`delete`）。 `add` 或 `update` 还携带已更改的字段 — `size`、`xetHash`、`uploadedAt`、`mtime`、`mtimeNanos` — 因此，当文件被删除时，`update` 可能与新的 `uploadedAt` 一样小。重新上传相同。没有改变的字段被省略；当上传清除它们时，`mtime`/`mtimeNanos`也可能是`null`，所以对待缺席和`null`一视同仁。
+## 来自 Hub 存储库或其他存储桶
 
-```
-event: ready
-data: {"cursor":"..."}
-
-event: changes
-data: {"cursor":"...","changes":[{"path":"data/train.txt","op":"add","size":20,"uploadedAt":"2026-09-16T09:21:45.000Z"},{"path":"data/old.txt","op":"delete"}]}
-```
-
-**正在恢复。** 新的流从您连接的那一刻开始。为了也获得您错过的更改，请将您收到的最后一个`cursor`（每个`ready`和`changes`事件携带一个）作为`?cursor=<cursor>`，或将时间戳作为`?since=<ISO timestamp>`（包括在内，例如`2026-09-16T09:21:45Z`）。
-
-只能重播**最后 ~15 分钟**的更改。如果您的 `cursor` 或 `since` 早于该时间，您将收到 `reset` 而不是重播：列出存储桶一次以重建您的视图，然后从新流的 `ready` 事件的 `cursor` 再次跟踪。恢复旨在弥补短暂的间隙，例如连接断开或重新启动；离开时间较长的客户应该会重新列出。**重新连接。** 长期连接会被回收：大约每 20 分钟（以及在部署期间）服务器发送 `reconnect`，然后结束流。以相同的方式处理流的*任何*结尾 - 重新连接您收到的最后一个光标。每 30 秒发送一次 `: ping` 注释以保持连接处于活动状态，因此完全静默的流可以被视为已死。
-
-`503` 响应意味着实时跟随暂时不可用 - 在 `Retry-After` 标头中的延迟后重试。
-
-## 预热和 CDN
-
-默认情况下，存储桶位于 Hub 的全局存储中。对于存储位置直接影响吞吐量的工作负载，您可以**预热**存储桶数据，使其更接近您的计算。
-
-预热将文件缓存在特定云提供商和区域附近的边缘位置，因此您的作业在本地读取数据，而不是跨区域拉取数据。这对于以下情况特别有用：
-
-- 需要快速访问大型数据集或检查点的训练集群
-- 多区域设置，管道的不同部分在不同的云中运行
-- 向全球许多消费者分发大型文物
-
-有关可用区域以及启用预热的详细信息，请参阅[hf.co/storage](https://huggingface.co/storage)。
-
-## 用例### 训练检查点和日志
-
-运行训练作业时（例如，通过[Jobs](./jobs)），将检查点和日志保存到存储桶中。与 Git 存储库不同，您可以覆盖最新的检查点，而无需累积版本历史记录，并且 `sync` 确保仅传输更改的数据。
+如果数据已位于集线器上、模型或数据集存储库或其他存储桶中，请将其复制到服务器端。对于 [Xet](./xet/index) 跟踪的文件，只有内容哈希会移动，因此副本几乎是即时的，并且不会重新上传任何内容。
 
 ```bash
-# After each evaluation step, sync checkpoints to a bucket
-hf sync ./checkpoints hf://buckets/my-org/training-run-42/checkpoints
+# From a dataset repository into a bucket
+hf buckets cp hf://datasets/<org>/<dataset>/<path> hf://buckets/<namespace>/<bucket>/<path>
+
+# From one bucket to another
+hf buckets cp hf://buckets/<namespace>/<bucket-a>/<path> hf://buckets/<namespace>/<bucket-b>/<path>
 ```
 
-由于存储桶是基于[Xet](./xet/index)构建的，因此模型大部分被冻结的连续检查点受益于块级重复数据删除。仅上传更改的块。
+- 源和目标必须位于同一存储区域。
+- 您需要对源的读取权限和对目标的写入权限。
+- 未进行 Xet 跟踪的小文件（配置、自述文件）会自动下载并重新上传。
+- 从存储桶复制回存储库尚不可用；它在路线图上。
 
-在作业上，您还可以挂载存储桶并直接向其写入检查点。参见[Train models on Jobs](./jobs-training#after-it-ends)。
+请参阅 [Copying files between repos and buckets](./storage-buckets#copying-files-between-repos-and-buckets) 了解 Python 等效项。
 
-### 数据处理管道
+## 带有 hf-s3ream 的非常大的 S3 前缀> [!警告]
+> hf-s3ream 是一个早期 (alpha) 社区工具，不是官方支持的 Hugging Face 产品。在将其用于大型迁移之前，先在小前缀上进行测试。
 
-存储桶充当数据处理工作流的暂存区域。处理原始数据，将中间输出写入存储桶，然后在管道完成时将最终工件提升到版本化的[Dataset](./datasets)存储库。这使您的版本化存储库保持干净，同时为您的管道提供快速的可变存储。 [datatrove](./storage-buckets-integrations#datatrove)直接支持该模式。
+[hf-s3ream](https://huggingface.co/spaces/glutamatt/hf-s3ream)（[source on GitHub](https://github.com/glutamatt/hf-s3ream)，Apache-2.0）从 Web UI 运行大型 S3 到存储桶的副本：
 
-请注意，在不重新上传的情况下将数据从存储桶传输到存储库尚不可用，但已在路线图上。
+1. 抱脸登录。
+2. 输入 S3 源前缀、目标存储桶和您的 AWS 凭证。对于允许匿名读取的公共存储桶，请打开**公共存储桶**：不需要 AWS 凭证，作业会读取未签名的 S3。
+3. **Analyze** 运行廉价的试运行，检查访问、检测源区域并建议配置。如果目标存储桶（私有）不存在，它将创建它。
+4. **运行** 启动规划器作业。规划器构建基于范围的复印计划，启动复印机作业，并在实时图表上显示进度。如果您关闭选项卡，副本将继续运行，但页面不会重新连接到它。要停止复印，请单击 **停止复印**，或取消计划器作业 (`hf jobs cancel <planner-job-id>`)：计划器取消其复印机。
 
-### 代理存储人工智能代理需要临时存储来存储中间结果、工具输出、痕迹和工作内存。存储桶为这些数据提供了 Hub 原生位置：快速可变访问，无需 Git 开销，标准 Hugging Face 权限，并且可通过 Hub 生态系统中的 `hf://buckets/` 路径进行寻址。
+hf-s3ream 在您的帐户下的 [Jobs](./jobs) 上运行，因此工作将向您计费。作业无法访问仅允许从专用网络 (VPC) 访问的 S3 存储桶。## 在哪里运行大型迁移
 
-### 滚动备份
+对于多 TB 迁移，您通常会在云虚拟机而不是笔记本电脑上运行传输。如果您不想管理虚拟机，[run it as a Job](#run-the-migration-in-the-background-with-jobs)。
 
-存储桶非常适合维护滚动备份。使用基于 Git 的 [Dataset](./datasets) 存储库，删除过时的文件并不会释放存储空间 - Git 历史记录会保留每个过去的版本，因此您需要压缩提交或重写历史记录才能实际回收空间。使用存储桶，旧文件一旦删除就会真正消失，您只需为当前存储的内容付费。
+- **在与源相同的云和区域中运行。** 通过本地网络读取源是最快且最便宜的，而从源云的出口通常是最大的成本。然后通过互联网上传到 Hugging Face（美国区域位于 AWS `us-east-1`）。
+- **一进程多线程。** 高性能模式下单个`hf sync`共享一个去重缓存。 [Split by subpath](#split-by-subpath-experimental) 仅当一个进程无法使您的网络饱和时。
+- **保持长时间运行。** 通过 SSH，在 [⟦T92⟧](https://github.com/tmux/tmux/wiki)（或 `screen`、或 `nohup`）内开始迁移，以便它在丢失的会话中继续存在：`tmux new -s migrate`，使用 Ctrl-b 然后 d 分离，稍后使用 `tmux attach -t migrate` 重新连接。
 
-```bash
-# Sync today's backup, removing files that no longer exist locally
-hf sync ./daily-backup hf://buckets/my-user/backups/latest --delete
-```
+调整起点，以在测试运行中进行验证：|资源 |指导| AWS 示例 | GCP 示例 |
+|---|---|---|---|
+|磁盘 |适用于 `HF_HOME` 的本地 NVMe，可用空间高于分片缓存限制。避免使用网络连接磁盘作为缓存。 |实例存储 NVMe（`c7i`/`m7i` `d` 变体，或 `i4i`）| `n2` 或 `c3` 虚拟机上的本地 SSD |
+|中央处理器 |许多 vCPU：客户端在 CPU 上对数据进行分块和哈希处理。 | `c7i.8xlarge` 或更大 | `c3-standard-22` 或更大 |
+|内存|充足的高性能模式缓冲区； 1.7.0 之前至少 64 GB，具有 `hf_xet`。 | — | — |
+|网络|高带宽互联网（25 Gbps 级）。 | — | — |
 
-### 将模型链接到存储桶
+## 后续步骤
 
-您可以通过将 `buckets` 字段添加到模型卡元数据来创建模型和存储桶之间的双向链接。然后，链接的模型将显示在存储桶页面上，并且存储桶将在模型页面上显示为标签。
+- **使用就地数据。** 使用 [hf-mount](./storage-buckets-access#mount-as-a-local-filesystem) 将存储桶安装为本地文件系统，或安装为 [volume in Jobs and Spaces](./storage-buckets-access#volume-mounts-in-jobs-and-spaces)。
+- **从您的工具中读取。** pandas、Dask、PyArrow、Daft、DuckDB、🤗 数据集和 Spark 直接读取 `hf://buckets/...` 路径。参见[Bucket Integrations](./storage-buckets-integrations)。
 
-```yaml
-# In the model card YAML frontmatter
-buckets:
-- my-org/my-bucket
-```
-
-有关更多详细信息，请参阅模型卡文档中的[Specifying a bucket](./model-cards#specifying-a-bucket)。
-
-## 定价存储桶根据存储的数据量进行计费，并采用简单的按 TB 定价。企业计划受益于基于重复数据删除的计费，其中跨文件共享的块直接减少了计费占用空间。
-
-至于其他存储库，存储桶可以自由创建，并且有免费的存储空间。对于[free tier](https://huggingface.co/docs/hub/storage-limits)以上的用法，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
-
-### 数据集
-https://huggingface.co/docs/hub/enterprise-datasets.md
+> [!警告]
+> 不要通过安装运行批量摄取。 hf-mount 阶段写入磁盘缓存（默认为`/tmp/hf-mount-cache`），并且通过它进行大量迁移可以填充该磁盘。使用上述路径之一将数据放入存储桶中。如果必须通过挂载写入大量数据，请将缓存指向具有足够可用空间的磁盘：`hf-mount start --cache-dir /mnt/big bucket <namespace>/<bucket> /mnt/data`（该标志位于`bucket`之前）。### 访问模式
+https://huggingface.co/docs/hub/storage-buckets-access.md

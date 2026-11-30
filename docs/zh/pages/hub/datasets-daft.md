@@ -4,6 +4,8 @@
 
 [Daft](https://daft.ai/)是一个高性能数据引擎，为任何模式和规模提供简单可靠的数据处理。 Daft 原生支持读取和写入 Hugging Face 数据集。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/daft_hf.png)
+
 ## 开始使用
 
 首先，使用 `huggingface` 功能 pip install `daft`：
@@ -72,5 +74,5 @@ io_config = IOConfig(hf=HuggingFaceConfig(token="your_token"))
 df = daft.read_parquet("hf://datasets/username/dataset_name", io_config=io_config)
 ```
 
-### 拥抱脸部 MCP 服务器
-https://huggingface.co/docs/hub/agents-mcp.md
+###达斯克
+https://huggingface.co/docs/hub/datasets-dask.md

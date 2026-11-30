@@ -130,5 +130,5 @@ if (!oauthResult) {
 console.log(oauthResult);
 ```
 
-### 五十一
-https://huggingface.co/docs/hub/datasets-fiftyone.md
+### 特色空间
+https://huggingface.co/docs/hub/spaces-featured.md

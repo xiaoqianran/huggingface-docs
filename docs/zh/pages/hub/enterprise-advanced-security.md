@@ -3,12 +3,11 @@
 # 高级安全性
 
 > [!警告]
-> 此功能是团队和企业计划的一部分。
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 团队和企业组织可以通过针对成员和存储库的高级安全控制来提高其安全性。
 
-    
-    
+![screenshot of the Organization settings page for Advanced security.](https://cdn-uploads.huggingface.co/production/uploads/5dd96eb166059660ed1ee413/LqAmGSG7YbP7Y8vJJr7NQ.png)
 
 ## 会员安全
 
@@ -26,5 +25,5 @@
 
 这些设置可帮助组织保持对其所有权的控制，同时在需要时启用协作。
 
-### 兰斯
-https://huggingface.co/docs/hub/datasets-lance.md
+### 代币管理
+https://huggingface.co/docs/hub/enterprise-tokens-management.md

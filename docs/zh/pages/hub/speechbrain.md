@@ -1,10 +1,10 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 在拥抱脸部时使用 SpeechBrain
+# Using SpeechBrain at Hugging Face
 
 `speechbrain` 是一款开源、一体化的音频/语音对话工具包。目标是创建一个单一、灵活且用户友好的工具包，可用于轻松开发最先进的语音技术，包括语音识别、说话人识别、语音增强、语音分离、语言识别、多麦克风信号处理等系统。
 
-## 探索 Hub 中的 SpeechBrain
+## Exploring SpeechBrain in the Hub
 
 您可以通过[models page](https://huggingface.co/models?library=speechbrain)左侧筛选找到`speechbrain`型号。
 
@@ -30,10 +30,14 @@ out_prob, score, index, text_lab = classifier.classify_file('speechbrain/urbanso
 
 如果您想了解如何加载特定模型，可以单击`Use in speechbrain`，您将获得一个可以加载它的工作片段！
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-speechbrain_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-speechbrain_snippet2.png)
+
 ## 其他资源
 
 * SpeechBrain [website](https://speechbrain.github.io/)。
 * SpeechBrain [docs](https://speechbrain.readthedocs.io/en/latest/index.html)。
 
-### 如何使用 Okta 配置 SCIM
-https://huggingface.co/docs/hub/security-sso-okta-scim.md
+### 稳定基线3
+https://huggingface.co/docs/hub/stable-baselines3.md

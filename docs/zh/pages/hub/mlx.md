@@ -1,106 +1,151 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 在拥抱脸部时使用 MLX
+# 安装 MLX LM
+uv工具安装mlx-lm
 
-[MLX](https://github.com/ml-explore/mlx)是苹果机器学习研究中心为苹果芯片打造的模型训练和服务框架。
+# 互动聊天 REPL
+mlx_lm.chat --模型“mlx-community/Qwen3-4B-4bit”
 
-它附带了各种示例：
-
-- [Generate text with MLX-LM](https://github.com/ml-explore/mlx-lm/tree/main) 和 [generating text with MLX-LM for models in GGUF format](https://github.com/ml-explore/mlx-examples/tree/main/llms/gguf_llm)。
-- 使用[LLaMA](https://github.com/ml-explore/mlx-examples/tree/main/llms/llama)进行大规模文本生成。
-- 使用[LoRA](https://github.com/ml-explore/mlx-examples/tree/main/lora)进行微调。
-- 使用[Stable Diffusion](https://github.com/ml-explore/mlx-examples/tree/main/stable_diffusion)生成图像。
-- 使用[OpenAI's Whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper)进行语音识别。
-
-## 在 Hub 上探索 MLX
-
-您可以通过[models page](https://huggingface.co/models?library=mlx&sort=trending)左侧筛选找到MLX型号。
-还有一个开放的 [MLX community](https://huggingface.co/mlx-community) 贡献者转换和发布 MLX 格式的权重。
-
-由于 MLX Hugging Face Hub 集成，您可以使用几行代码加载 MLX 模型。 
-
-## 安装
-
-MLX 作为一个独立的包提供，还有一个名为 MLX-LM 的子包，其中包含用于大型语言模型的 Hugging Face 集成。
-要安装MLX-LM，您可以通过`pip`使用以下一行安装：
-
-```bash
-pip install mlx-lm
+# 或者启动一个兼容 OpenAI 的服务器
+mlx_lm.server --模型“mlx-community/Qwen3-4B-4bit”
 ```
 
-您可以获取更多相关信息[here](https://github.com/ml-explore/mlx-lm/tree/main)。
+### Docker Model Runner
 
-如果安装`mlx-lm`，则无需安装`mlx`。如果您不想使用`mlx-lm`而只想使用MLX，您可以按如下方式安装MLX本身。
+[Docker Model Runner](https://docs.docker.com/ai/model-runner/) lets you pull and run models with the Docker CLI.
 
-对于 `pip`：
+**Advantages:**
+- Uses the familiar Docker tooling
+- Supports GGUF models and models compatible with vLLM
 
-```bash
-pip install mlx
+Navigate to the model card, click "Use this model" and copy the command:
+
+```sh
+docker模型运行hf.co/unsloth/gpt-oss-20b-GGUF:Q4_K_M
 ```
 
-对于 `conda`：
+### Lemonade
 
-```bash
-conda install -c conda-forge mlx
+[Lemonade](https://lemonade-server.ai) is a local LLM server, optimized for AMD hardware.
+
+**Advantages:**
+- Supports GGUF models
+- Runs models built for AMD Ryzen AI NPUs (models tagged `ryzenai-npu` or `ryzenai-hybrid`)
+
+After [downloading Lemonade](https://lemonade-server.ai), navigate to the model card, click "Use this model" and copy the commands:
+
+```sh
+# 拉取模型
+柠檬水拔除树懒/gpt-oss-20b-GGUF:Q4_K_M
+
+# 运行并与模型聊天
+柠檬水运行 user.gpt-oss-20b-GGUF-Q4_K_M
+
+# 列出所有可用型号
+柠檬水清单
 ```
 
-## 使用现有模型MLX-LM 具有有用的实用程序来生成文本。以下行直接下载并加载模型并开始生成文本。
+### Pi
 
-```bash
-python -m mlx_lm.generate --model mistralai/Mistral-7B-Instruct-v0.2 --prompt "hello"
+[Pi](https://github.com/earendil-works/pi) is a coding agent that runs in your terminal.
+
+Pi is available for GGUF and MLX chat models whose chat template supports tool calling. The snippet first starts a local OpenAI-compatible server (`llama serve` for GGUF models, `mlx_lm.server` for MLX models), then configures Pi to use it:
+
+```sh
+# 启动本地 OpenAI 兼容服务器：
+美洲驼服务-hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
+
+# 安装树莓派：
+npm install -g @earendil-works/pi-coding-agent
+
+# 在项目目录中启动 Pi：
+圆周率
+
+# 配置 Pi 使用你的 llama 服务器：
+/登录骆驼.cpp
 ```
 
-要获取生成选项的完整列表，请运行
+### Hermes Agent
 
-```bash
-python -m mlx_lm.generate --help
+[Hermes Agent](https://hermes-agent.nousresearch.com/) is an AI agent by Nous Research that can run with local models.
+
+Hermes Agent is available for GGUF and MLX chat models whose chat template supports tool calling. The snippet first starts a local OpenAI-compatible server (`llama serve` for GGUF models, `mlx_lm.server` for MLX models), then configures Hermes Agent to use it:
+
+```sh
+# 启动本地 OpenAI 兼容服务器：
+美洲驼服务-hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
+
+# 安装赫尔墨斯：
+卷曲-fsSL https://hermes-agent.nousresearch.com/install.sh |巴什
+爱马仕设置
+
+# 将 Hermes 指向本地服务器：
+Hermes 配置集 model.provider 自定义
+爱马仕配置集 model.base_url http://127.0.0.1:8080/v1
+Hermes 配置集 model.default unsloth/gpt-oss-20b-GGUF:Q4_K_M# 运行赫尔墨斯
+爱马仕
 ```
 
-您还可以加载模型并开始通过 Python 生成文本，如下所示：
+### OpenClaw
 
-```python
-from mlx_lm import load, generate
+[OpenClaw](https://github.com/openclaw/openclaw) is an open-source personal AI agent that can run with local models.
 
-model, tokenizer = load("mistralai/Mistral-7B-Instruct-v0.2")
+OpenClaw is available for GGUF and MLX chat models whose chat template supports tool calling. The snippet first starts a local OpenAI-compatible server (`llama serve` for GGUF models, `mlx_lm.server` for MLX models), then configures OpenClaw to use it:
 
-response = generate(model, tokenizer, prompt="hello", verbose=True)
-```
+```sh
+# 启动本地 OpenAI 兼容服务器：
+美洲驼服务-hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
 
-MLX-LM 支持流行的 LLM 架构，包括 LLaMA、Phi-2、Mistral 和 Qwen。除受支持的型号外，您可以轻松下载以下型号：
+# 安装 OpenClaw:
+npm install -g openclaw@latest
 
-设置 `HF_XET_HIGH_PERFORMANCE=1` 会提高具有高带宽和至少 64 GB RAM 的计算机的并发范围和缓冲区大小：
+# 注册本地服务器并将其设置为默认模型：
+openclaw onboard --non-interactive --mode local \
+  --auth-choice 自定义 api-key \
+  --custom-base-url http://127.0.0.1:8080/v1 \
+  --custom-model-id "unsloth/gpt-oss-20b-GGUF:Q4_K_M" \
+  --custom-provider-id llama-cpp \
+  --自定义兼容性 openai \
+  --自定义文本输入 \
+  --接受风险\
+  --跳过健康
 
-```bash
-pip install -U huggingface_hub
+# 运行 OpenClaw
+openclaw agent --local --agent main --message “拥抱脸你好”
+````
 
-export HF_XET_HIGH_PERFORMANCE=1
-hf download --local-dir <LOCAL FOLDER PATH> <USER_ID>/<MODEL_NAME>
-```
+### 画东西
 
-## 转换和共享模型
+[Draw Things](https://drawthings.ai)是一款用于在Apple设备上本地生成图像的应用程序。
 
-您可以从 Hugging Face Hub 转换并可选择量化 LLM，如下所示： 
+**优点：**
+- 完全在设备上运行文本到图像模型
+- 可以导入基础模型和 LoRA
 
-```bash
-python -m mlx_lm.convert --hf-path mistralai/Mistral-7B-v0.1 -q 
-```
+要使用 Draw Things，请导航至 Diffusers 文本到图像模型或 LoRA 的模型卡，然后单击“使用此模型”。 Draw Things 将打开并导入模型。
 
-如果你想在转换后直接推送模型，你可以像下面这样做。 
+> [!注意]
+> Draw Things 仅适用于 macOS。
 
-```bash
-python -m mlx_lm.convert \
-    --hf-path mistralai/Mistral-7B-v0.1 \
-    -q \
-    --upload-repo <USER_ID>/<MODEL_NAME>
-```
+### 扩散蜜蜂
 
-## 其他资源
+[DiffusionBee](https://diffusionbee.com) 是一个桌面应用程序，用于使用稳定扩散模型在本地生成图像。**优点：**
+- 简单的图形界面
+- 无需设置或命令行
 
-* [MLX Repository](https://github.com/ml-explore/mlx)
-* [MLX Docs](https://ml-explore.github.io/mlx/)
-* [MLX-LM](https://github.com/ml-explore/mlx-lm/tree/main)
-* [MLX Examples](https://github.com/ml-explore/mlx-examples/tree/main)
-* [All MLX models on the Hub](https://huggingface.co/models?library=mlx&sort=trending)
+要使用 DiffusionBee，请导航至 Diffusers 文本到图像模型的模型卡，然后单击“使用此模型”。 DiffusionBee 将打开并导入模型。
 
-### 数据集
-https://huggingface.co/docs/hub/datasets.md
+> [!注意]
+> DiffusionBee 仅适用于 macOS。
+
+### 欢乐融合
+
+[JoyFusion](https://joyfusion.app)是一款在Apple设备上使用Core ML模型本地生成图像的应用程序。
+
+要使用 JoyFusion，请导航到标记为 `joyfusion` 的 Core ML 文本到图像模型的模型卡，然后单击“使用此模型”。 JoyFusion 将打开并导入模型。
+
+> [!注意]
+> JoyFusion 仅适用于 macOS。
+
+### 模型卡
+https://huggingface.co/docs/hub/model-cards.md

@@ -27,13 +27,13 @@ Hugging Face Spaces 的演示让广大观众可以尝试最先进的机器
 
 1. 首先，将与 ArXiv 论文相关的模型上传到 Hugging Face Hub（如果尚未存在）。 ([Detailed instructions are here](./models-uploading))
 
-2. 为模型编写模型卡 (README.md) 时，请包含 ArXiv 论文的链接。最好也包含完整的引文。您可以在 [LayoutLM model card](https://huggingface.co/microsoft/layoutlm-base-uncased) 上查看链接和引用的示例
+2. When writing the model card (README.md) for the model, include a link to the ArXiv paper.最好也包含完整的引文。您可以在 [LayoutLM model card](https://huggingface.co/microsoft/layoutlm-base-uncased) 上查看链接和引用的示例
 
-    *注意*：您可以通过查看型号卡上方是否出现 ArXiv 按钮来验证此步骤是否已成功执行。对于 LayoutLM，按钮显示：“arxiv:1912.13318”并链接到 ArXiv 上的 LayoutLM 论文。
+    *注意*：您可以通过查看型号卡上方是否出现 ArXiv 按钮来验证此步骤是否已成功执行。 In the case of LayoutLM, the button says: "arxiv:1912.13318" and links to the LayoutLM paper on ArXiv.
 
     ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/arxiv-button.png)
 
-3. 然后，在 Spaces 上创建一个加载此模型的演示。在代码中的某个位置，必须包含模型名称，以便 Hugging Face 检测到与其关联的 Space。例如，[docformer_for_document_classification](https://huggingface.co/spaces/iakarshu/docformer_for_document_classification) Space 加载 LayoutLM [like this](https://huggingface.co/spaces/iakarshu/docformer_for_document_classification/blob/main/modeling.py#L484) 并包含字符串 `"microsoft/layoutlm-base-uncased"`：
+3. 然后，在 Spaces 上创建一个加载此模型的演示。 Somewhere within the code, the model name must be included in order for Hugging Face to detect that a Space is associated with it.例如，[docformer_for_document_classification](https://huggingface.co/spaces/iakarshu/docformer_for_document_classification) Space 加载 LayoutLM [like this](https://huggingface.co/spaces/iakarshu/docformer_for_document_classification/blob/main/modeling.py#L484) 并包含字符串 `"microsoft/layoutlm-base-uncased"`：
 
     ```py
     from transformers import LayoutLMForTokenClassification
@@ -46,10 +46,10 @@ Hugging Face Spaces 的演示让广大观众可以尝试最先进的机器
 4. 一旦您的空间建成，Hugging Face 就会检测到它与模型关联。 “链接模型”按钮应出现在空间的右上角，如下所示： 
 
     ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/linked-models.png)
-    
+
     *注意*：您还可以通过在 [README metadata for the Space, as described here](https://huggingface.co/docs/hub/spaces-config-reference) 中显式更新链接模型来手动添加链接模型。
 
 几分钟后，您的空间就会出现在 ArXiv 论文旁边的“演示”选项卡中 🤗
 
-### Hugging Face Hub 文档
-https://huggingface.co/docs/hub/index.md
+### 空间中的 Cookie 限制
+https://huggingface.co/docs/hub/spaces-cookie-limitations.md

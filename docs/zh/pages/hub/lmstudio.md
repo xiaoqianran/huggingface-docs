@@ -10,19 +10,13 @@
 
 首先，在Hugging Face中的[Local Apps Settings](https://huggingface.co/settings/local-apps)下启用LM Studio。  
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-hfsettings.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-hfsettings.gif)
 
 ### 选项 1：使用 Hugging Face 中的“使用此模型”按钮
 
 对于任何 GGUF 或 MLX LLM，请单击“使用此模型”下拉列表并选择 LM Studio。如果您已经有 LM Studio，这将直接在 LM Studio 中运行该模型；如果没有，则会显示下载选项。  
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelcard.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelcard.gif)
 
 要尝试使用热门模型的 LM Studio，请在此处找到它们：[https://huggingface.co/models?library=gguf\&sort=trending](https://huggingface.co/models?library=gguf&sort=trending)
 
@@ -30,21 +24,15 @@
 
 打开 LM Studio 应用程序，然后按 Mac 上的 ⌘ + Shift + M 或 PC 上的 Ctrl + Shift + M 搜索任何模型（M 代表模型）。您甚至可以将整个拥抱脸 URL 粘贴到搜索栏中！
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelsearch.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelsearch.gif)
 
 对于每个模型，您可以展开下拉列表以查看多个量化选项。 LM Studio 会突出显示针对您的硬件的推荐选择，并指出支持哪些选项。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelquant.png)
+
 ### 选项 3：使用 lms，LM Studio 的 CLI：如果您更喜欢基于终端的工作流程，请使用 lms（LM Studio 的 CLI）。
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-lms.gif"
-  />
-
- 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-lms.gif)
 
 #### **从终端搜索模型：**
 
@@ -80,20 +68,17 @@ lms get https://huggingface.co/lmstudio-community/Ministral-3-8B-Reasoning-2512-
 
 ### LM Studio 应用程序入门
 
-在 LM Studio 应用程序中，前往模型加载器查看已下载模型的列表并选择一个进行加载。您可以自定义模型加载参数，但 LM Studio 默认情况下会选择在您的硬件上优化模型性能的加载参数。
+在 LM Studio 应用程序中，前往模型加载器查看下载模型的列表并选择一个进行加载。您可以自定义模型加载参数，但 LM Studio 默认情况下会选择可优化硬件上模型性能的加载参数。
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelload.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelload.gif)
 
 模型完成加载后（如进度条所示），您可以开始使用我们应用程序的聊天界面聊天！
 
-### 或者，使用 LM Studio 的 CLI 与您的模型进行交互查看命令列表[here](https://lmstudio.ai/docs/cli)。请注意，您需要运行 LM Studio ***至少一次***才能使用 lms
+### 或者，使用 LM Studio 的 CLI 与您的模型进行交互请参阅命令列表[here](https://lmstudio.ai/docs/cli)。请注意，您需要运行 LM Studio ***至少一次***才能使用 lms
 
 ## **跟上最新型号**
 
-关注 Hugging Face 上的 [LM Studio Community](https://huggingface.co/lmstudio-community) 页面，第一时间了解最新、最好的本地法学硕士。
+关注 Hugging Face 上的 [LM Studio Community](https://huggingface.co/lmstudio-community) 页面，第一时间了解最新、最好的本地法学硕士的最新动态。
 
-### 密钥
-https://huggingface.co/docs/hub/security-passkeys.md
+### GGUF 与 GPT4All 的使用
+https://huggingface.co/docs/hub/gguf-gpt4all.md

@@ -3,7 +3,7 @@
 # 服务帐户
 
 > [!警告]
-> 此功能是 Enterprise 和 Enterprise Plus 计划的一部分。
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) and [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plans.
 
 服务帐户是组织拥有的身份，旨在以编程方式访问组织的资源，例如 CI/CD 管道、自动化脚本和后端集成。与个人会员帐户不同，服务帐户不与个人绑定：它属于组织并由其管理员管理。
 
@@ -11,15 +11,14 @@
 
 ## 创建服务帐户
 
-作为组织管理员，请转到组织设置的 **服务帐户** 部分来创建和管理服务帐户。
+As an organization administrator, go to the **Service Accounts** section of your organization settings to create and manage service accounts.
 
-  
-  
+![Creating a new service account from the organization settings.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/service-account-create.png)
 
 创建服务帐户时，您需要提供：
 
 - 用于标识服务帐户的**名称**。
-- 可选的**描述**，用于记录服务帐户的用途。服务帐户没有密码，无法交互式登录 - 它们只能通过您为其颁发的访问令牌进行访问。与普通用户不同，他们也没有 HF 个人资料页面，不属于组织的成员列表，并且只能通过 **服务帐户** 设置进行管理。
+- An optional **description** to document what the service account is used for.服务帐户没有密码，无法交互式登录 - 它们只能通过您为其颁发的访问令牌进行访问。与普通用户不同，他们也没有 HF 个人资料页面，不属于组织的成员列表，并且只能通过 **服务帐户** 设置进行管理。
 
 服务帐户无法添加到[Resource Groups](./security-resource-groups)，包括通过自动加入。要限制服务帐户可以访问的存储库，请改为限制其访问令牌（见下文）。
 
@@ -32,13 +31,12 @@
 
 这使您可以发出范围狭窄的令牌（例如，只能读取单个模型存储库的令牌），而不是授予对整个组织的访问权限。
 
-还可以允许令牌在组织外部与 [gated repositories](./models-gated) 一起使用，在令牌表单的 **门控存储库** 部分下：
+令牌还可以在令牌表单的 **门控存储库** 部分下与组织外部的 [gated repositories](./models-gated) 配合使用：
 
 - **读取服务帐户有权访问的门控存储库的内容** — 一旦服务帐户被授予访问权限，就读取门控存储库。
 - **请求访问门控存储库** — 让令牌代表服务帐户向门控存储库提交访问请求。要仅授予令牌访问其中某些门控存储库的权限，请保留 **读取服务帐户有权访问的门控存储库的内容** 未选中，并在每个存储库权限下单独选择它们。
 
-  
-  
+![Creating a new access token with fine-grained permissions for a service account.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/service-account-create-token.png)
 
 从服务帐户的页面，管理员可以：
 
@@ -59,10 +57,7 @@
 1. 转到服务帐户页面。 [Create a token](#managing-access-tokens) 使用 **创建新令牌** 按钮（如果您还没有）。令牌的权限成为 S3 凭证的权限。
 2. 在列表中找到令牌，打开其下拉菜单，然后选择 **生成 S3 凭证**。
 
-   
-   
-   
-   
+   ![Generate S3 credentials option in service account token's dropdown menu](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/service-account-generate-s3-credentials.png)
 
 3. 将生成的 **访问密钥 ID**（前缀 `HFAK…`）和 **秘密访问密钥** 复制到安全的地方 — 秘密仅显示一次。如果您丢失了它，请使用**无效并刷新 S3 凭据**来生成新的对。之前的访问密钥立即停止工作。
 
@@ -75,7 +70,7 @@ S3 凭证继承底层访问令牌的权限。将令牌的范围仅限于您打�
 ### 网络安全豁免
 
 > [!警告]
-> 此选项是 Enterprise Plus 计划的一部分。
+> 此选项是 [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) 计划的一部分。
 
 如果您的组织使用 [Network Security](./enterprise-network-security) 设置，则服务帐户令牌将像任何其他凭据一样受到它们的约束：它们仅在您组织的 IP 范围内工作，并且内容访问策略适用于它们可以访问的范围。
 
@@ -95,5 +90,5 @@ S3 凭证继承底层访问令牌的权限。将令牌的范围仅限于您打�
 
 服务帐户不计为组织的计费成员，因此创建它们不会占用计划中的付费席位。
 
-### 特工踪迹
-https://huggingface.co/docs/hub/agent-traces.md
+### 发布商分析
+https://huggingface.co/docs/hub/publisher-analytics.md

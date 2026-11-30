@@ -8,15 +8,17 @@ ML 工程师和研究人员使用 Aim 浏览器，只需点击几下即可比较
 查看 [Aim docs](https://aimstack.readthedocs.io/en/latest/) 了解有关 Aim 的更多信息。
 如果您对新功能有想法或发现错误，请随时[open a feature request or report a bug](https://github.com/aimhubio/aim/issues/new/choose)。
 
-在以下部分中，您将了解如何在 Hugging Face Hub Spaces 上部署 Aim 并直接从 Hub 探索您的训练运行。
+在以下部分中，您将了解如何在 Hugging Face Hub 空间上部署 Aim 并直接从 Hub 探索您的训练运行。
 
 ## 在空间上部署瞄准
 
 您只需单击一下即可在 Spaces 上部署 Aim！
 
-    
+[⟦T8⟧](https://huggingface.co/new-space?template=aimstack/aim)
 
 创建空间后，您将看到`Building`状态，一旦变为`Running,`，您的空间就可以使用了！
+
+![Creating an Aim Space](https://user-images.githubusercontent.com/23078323/231592155-869148a0-9a92-475f-8ebe-34d4deb2abc2.png)
 
 现在，当您导航到 Space 的 **App** 部分时，您可以访问 Aim UI。
 
@@ -51,10 +53,10 @@ tar -czvf aim_repo.tar.gz .aim
 
 ![Aim UI on HF Hub Spaces](https://user-images.githubusercontent.com/23078323/232034340-0ba3ebbf-0374-4b14-ba80-1d36162fc994.png)
 
-使用 Aim 的 Pythonic 搜索来过滤您的跑步。您可以编写 pythonic [queries against](https://aimstack.readthedocs.io/en/latest/using/search.html) 您跟踪的所有内容 - 指标、超参数等。查看 HF Hub Spaces 上的一些 [examples](https://huggingface.co/aimstack)。
+使用 Aim 的 Pythonic 搜索来过滤您的跑步。您可以编写 pythonic [queries against](https://aimstack.readthedocs.io/en/latest/using/search.html) 您跟踪的所有内容 - 指标、超参数等。在 HF Hub Spaces 上查看一些 [examples](https://huggingface.co/aimstack)。
 
 > [!提示]
-> 请注意，如果您的日志采用 TensorBoard 格式，您可以使用一个命令轻松将其转换为 Aim，并使用许多可用的高级和高性能训练运行比较功能。
+> 请注意，如果您的日志采用 TensorBoard 格式，您可以轻松转换 [them to Aim with one command](https://aimstack.readthedocs.io/en/latest/quick_start/convert_data.html#show-tensorboard-logs-in-aim) 并使用许多可用的高级和高性能训练运行比较功能。
 
 ## 有关 HF 空间的更多信息
 
@@ -67,5 +69,5 @@ tar -czvf aim_repo.tar.gz .aim
 
 [Aim community Discord](https://github.com/aimhubio/aim#-community) 也可用于社区讨论。
 
-### Webhook 指南：设置自动系统以在数据集更改时重新训练模型
-https://huggingface.co/docs/hub/webhooks-guide-auto-retrain.md
+### 空间闪亮
+https://huggingface.co/docs/hub/spaces-sdks-docker-shiny.md

@@ -4,6 +4,8 @@
 
 [fenic](https://github.com/typedef-ai/fenic) 是一个受 PySpark 启发的 DataFrame 框架，设计用于构建生产 AI 和代理应用程序。 fenic 支持直接从 Hugging Face Hub 读取数据集。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/fenic_hf.png)
+
 ## 开始使用
 
 首先，pip install `fenic`：
@@ -230,5 +232,5 @@ processed_df.show()
 - [fenic GitHub Repository](https://github.com/typedef-ai/fenic)
 - [fenic Documentation](https://docs.fenic.ai/latest/)
 
-### 网络钩子
-https://huggingface.co/docs/hub/webhooks.md
+### 五十一
+https://huggingface.co/docs/hub/datasets-fiftyone.md

@@ -15,9 +15,19 @@ Hub 的 Web 界面允许没有任何技术专业知识的用户编辑数据集�
 
 打开数据集页面并导航到 **Data Studio** 选项卡以开始编辑。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/data_studio_button-min.png)
+
 单击 **切换编辑模式** 以启用数据集编辑。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/toggle_edit_button-min.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/edit_cell_button-min.png)
+
 根据需要编辑任意数量的单元格，最后单击“**提交**”以提交更改并留下提交消息。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/commit_button-min.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/commit_message-min.png)
 
 ## 使用`huggingface_hub`客户端库
 
@@ -51,11 +61,11 @@ with open(path, "w") as f:
     f.write(edited_content)
 
 upload_file(repo_id=repo_id, path_in_repo=local_path, repo_type="dataset")
-```
-
-> [!提示]
+```> [!提示]
 >
-> 要在本地拥有整个数据集存储库并同时编辑多个文件，请使用 `snapshot_download` 和 `upload_folder` 而不是 `hf_hub_download` 和 `upload_file`请访问[the client library's documentation](/docs/huggingface_hub/index)了解更多信息。
+> 要在本地拥有整个数据集存储库并同时编辑多个文件，请使用 `snapshot_download` 和 `upload_folder` 而不是 `hf_hub_download` 和 `upload_file`
+
+请访问[the client library's documentation](/docs/huggingface_hub/index)了解更多信息。
 
 ## 集成库
 
@@ -76,17 +86,21 @@ df = df.apply(...)
 df.to_csv(f"hf://datasets/{repo_id}/data.csv")
 ```
 
-Polars 和 DuckDB 等库也实现了 `hf://` 协议来读取、编辑和写入 Hugging Face 上的文件。其他库可用于编辑由许多文件组成的数据集，例如 Spark、Dask 或 🤗 数据集。查看支持的库的完整列表[here](./datasets-libraries)
+像 Polars 和 DuckDB 这样的库也实现了 `hf://` 协议来读取、编辑和写入 Hugging Face 上的文件。其他库可用于编辑由许多文件组成的数据集，例如 Spark、Dask 或 🤗 数据集。查看支持的库的完整列表[here](./datasets-libraries)
 
 有关访问网站上的数据集的信息，您可以单击数据集页面上的“使用此数据集”按钮以了解如何操作。
 例如，[⟦T12⟧](https://huggingface.co/datasets/knkarthick/samsum?library=datasets)展示了如何使用下面的🤗数据集来做到这一点。
 
-## 只上传新数据
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-usage.png)
 
-Hugging Face 的存储由[Xet](https://huggingface.co/docs/hub/en/xet) 提供支持，它使用块重复数据删除来提高上传效率。
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-usage-modal.png)
+
+## 只上传新数据Hugging Face 的存储由[Xet](https://huggingface.co/docs/hub/en/xet) 提供支持，它使用块重复数据删除来提高上传效率。
 与传统云存储不同，Xet 不需要重新上传整个数据集来提交更改。
 相反，它会自动检测数据集的哪些部分已更改，并指示客户端库仅上传更新的部分。
-为此，Xet 使用智能算法来查找 Hugging Face 上已存在的 64kB 块。让我们看看之前的 Pandas 示例：
+为此，Xet 使用智能算法来查找 Hugging Face 上已存在的 64kB 块。
+
+让我们看看之前的 Pandas 示例：
 
 ```python
 import pandas as pd
@@ -131,21 +145,21 @@ edited_df.to_parquet(
     use_content_defined_chunking=True,
     write_page_index=True,
 )
-```
+```块约为 64kB，Parquet 每列保存数据列，因此实际上，编辑优化 Parquet 文件时会发生以下情况：
 
-块约为 64kB，Parquet 每列保存数据列，因此实际上，编辑优化的 Parquet 文件时会发生以下情况：
-
-* 添加一个新列 -> 仅上传新列的块
+* add a new column -> only the chunks of the new column are uploaded
 * 添加/编辑/删除一行 -> 每列上传一个块
 
 除此之外，包含元数据的 Parquet 页脚块也会被上传。
 
-在 [supported libraries](./datasets-libraries) 页面查看您的图书馆是否支持 Optimized Parquet。
+在 [supported libraries](./datasets-libraries) 页面查看您的图书馆是否支持优化 Parquet。
 
-## 流媒体对于大数据集，建议使用具有用于端到端流管道的数据集流功能的库。
+## 流媒体
+
+对于大数据集，建议使用具有用于端到端流管道的数据集流功能的库。
 在这种情况下，随着旧数据到达并且新数据上传到集线器，数据集处理逐渐运行。
 
 在 [supported libraries](./datasets-libraries) 页面查看您的图书馆是否支持流式传输。
 
-### 在拥抱面使用稳定基线3
-https://huggingface.co/docs/hub/stable-baselines3.md
+### PyArrow
+https://huggingface.co/docs/hub/datasets-pyarrow.md

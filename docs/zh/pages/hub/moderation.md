@@ -9,11 +9,15 @@
 
 要报告存储库，您可以单击存储库右上角的三个点。之后，您可以单击“报告存储库”。这将使您能够解释报告背后的原因（道德问题、法律问题、不起作用或其他）以及报告的说明。完成此操作后，将开始**公开讨论**。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/repository-report.png)
+
 ## 报告评论
 
-要举报评论，请单击评论右上角的三个点，然后选择“举报”。将出现一个模式，您可以在其中描述举报原因 - 这将由 Hugging Face 审核团队审核。
+要举报评论，请单击评论右上角的三个点，然后选择“举报”。将出现一个模式，您可以在其中描述举报的原因 - 这将由 Hugging Face 审核团队进行审核。
 
 提交报告时，您还可以选择同时**阻止评论作者**。您还可以直接从评论菜单阻止用户，而无需提交报告 - 请参阅下面的[Blocking a user](#blocking-a-user)。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/comment-report.png)
 
 ## 阻止用户
 
@@ -25,5 +29,5 @@
 > [!注意]
 > 您的帐户中必须有经过确认的电子邮件地址才能阻止用户。
 
-### 使用 GitHub Actions 管理空间
-https://huggingface.co/docs/hub/spaces-github-actions.md
+### 纸页
+https://huggingface.co/docs/hub/paper-pages.md

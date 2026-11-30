@@ -14,6 +14,8 @@ Hub 上的所有型号均具有以下功能：
 3. 一个交互式小部件，您可以使用它直接在浏览器中玩模型。
 4. 推理提供程序小部件，允许发出推理请求。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-sentence_transformers_widget.png)
+
 ## 使用现有模型只需一行代码即可加载 Hub 上预训练的模型
 
 ```py
@@ -36,6 +38,10 @@ print("Similarity:", util.dot_score(query_embedding, passage_embedding))
 
 如果您想了解如何加载特定模型，可以单击`Use in sentence-transformers`，您将获得一个可以加载它的工作片段！ 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-sentence_transformers_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-sentence_transformers_snippet2.png)
+
 ## 分享你的模型
 
 您可以使用经过训练的模型中的 `save_to_hub` 方法来共享您的句子转换器。
@@ -55,5 +61,5 @@ model.save_to_hub("my_new_model")
 * 句子变形金刚[docs](https://www.sbert.net/)。
 * 与集线器[announcement](https://huggingface.co/blog/sentence-transformers-in-the-hub)集成。
 
-### 在 Data Studio 中编辑数据集
-https://huggingface.co/docs/hub/datasets-cell-editing.md
+### 设置适合
+https://huggingface.co/docs/hub/setfit.md

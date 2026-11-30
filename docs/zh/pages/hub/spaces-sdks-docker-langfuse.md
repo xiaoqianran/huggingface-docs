@@ -12,6 +12,8 @@ Langfuse 的主要功能包括用于捕获应用程序执行流完整上下文�
 
 _该视频是 Langfuse 功能的 10 分钟演练：_
 
+[10 min Walkthrough of Langfuse – Open Source LLM Observability, Evaluation, and Prompt Management](https://www.youtube.com/embed/2E8iTvGo9Hs?si=i_mPeArwkWc5_4EO)
+
 ## 为什么选择法学硕士可观察性？- 随着语言模型变得越来越流行，理解它们的行为和性能非常重要。
 - **LLM 可观察性**涉及通过其输出监控和了解 LLM 申请的内部状态。
 - 这对于应对以下挑战至关重要：
@@ -24,13 +26,13 @@ _该视频是 Langfuse 功能的 10 分钟演练：_
 
 Langfuse Hugging Face Space 允许您只需点击几下即可启动并运行已部署的 Langfuse 版本。
 
-    
+[⟦T43⟧](https://huggingface.co/new-space?template=langfuse/langfuse-template-space)
 
 要开始，请单击上面的按钮或按照以下步骤操作：1. 创建一个[**new Hugging Face Space**](https://huggingface.co/new-space)
 2. 选择 **Docker** 作为 Space SDK
 3. 选择 **Langfuse** 作为空间模板
 4. 附加 **[Storage Bucket](https://huggingface.co/docs/hub/storage-buckets)** 以确保您的 Langfuse 数据在重新启动后仍保留
-5. 确保空间设置为**公共**可见性，以便 Langfuse API/SDK 可以访问该应用程序（有关更多详细信息，请参阅下面的注释）
+5. 确保空间设置为 **公共** 可见性，以便 Langfuse API/SDK 可以访问该应用程序（有关更多详细信息，请参阅下面的注释）
 6. [可选但建议]为了安全部署，请替换**环境变量**的默认值：
    - `NEXTAUTH_SECRET`：用于验证登录会话cookie，使用`openssl rand -base64 32`生成至少具有256熵的秘密。
    - `SALT`：用于加盐哈希API密钥，使用`openssl rand -base64 32`生成至少具有256熵的秘密。
@@ -94,7 +96,7 @@ response = client.chat.completions.create(
 
 我们创建了一个 Gradio 模板空间，展示了如何使用 Hugging Face 模型创建简单的聊天应用程序，并在 Langfuse 中跟踪模型调用和用户反馈 - 无需离开 Hugging Face。
 
-    
+[⟦T45⟧](https://huggingface.co/spaces/langfuse/langfuse-gradio-example-template?duplicate=true)
 
 首先，[duplicate this Gradio template space](https://huggingface.co/spaces/langfuse/langfuse-gradio-example-template?duplicate=true) 并按照[README](https://huggingface.co/spaces/langfuse/langfuse-gradio-example-template/blob/main/README.md) 中的说明进行操作。
 
@@ -115,5 +117,82 @@ _[Example trace in the Langfuse UI](https://langfuse-langfuse-template-space.hf.
 
 如需更多帮助，请在 [GitHub discussions](https://langfuse.com/discussions) 或 [open an issue](https://github.com/langfuse/langfuse/issues) 上打开支持线程。
 
-### 空间上的磁盘使用情况
-https://huggingface.co/docs/hub/spaces-storage.md
+### 情节冲撞空间
+https://huggingface.co/docs/hub/spaces-sdks-docker-dash.md
+
+# 冲向空格
+
+借助 Dash Open Source，您可以使用纯 Python 在笔记本电脑上创建数据应用程序，无需 JavaScript。通过使用开源构建 [sample app](https://dash.plotly.com/tutorial) 来熟悉 Dash。当您的 Dash 应用程序准备好供部门或公司范围内使用时，可使用 [Dash Enterprise](https://plotly.com/dash/) 进行扩展。或者，从一开始就使用 Dash Enterprise 启动您的计划，以解锁开发人员生产力的提高并从 Plotly 团队获得实际加速。
+
+## 在 Spaces 上部署 Dash
+
+要开始使用 Dash on Spaces，请单击下面的按钮：
+
+[⟦T47⟧](http://huggingface.co/new-space?template=plotly/dash-app-template)
+
+这将开始使用 Plotly 的 Dash Docker 模板构建您的空间。如果成功，您应该会看到与[Dash template app](https://huggingface.co/spaces/plotly/dash-app-template)类似的应用程序。
+
+## 定制您的 Dash 应用
+
+如果您以前从未使用过 Dash 构建过，我们建议您开始使用我们的 [Dash in 20 minutes tutorial](https://dash.plotly.com/tutorial)。
+
+创建 Dash Space 时，您将获得一些关键文件来帮助您入门：
+
+### 1.app.py
+
+这是定义项目核心逻辑的主应用程序文件。 Dash 应用程序通常采用模块结构，您可以选择将布局、回调和数据分离到其他文件中，例如 `layout.py` 等。
+
+在`app.py`里面你会看到：
+
+1.`from dash import Dash, html`
+   我们导入 `Dash` 对象来定义我们的应用程序，以及 `html` 库，它为我们提供了构建项目的构建块。2.`app = Dash()`
+   在这里，我们定义我们的应用程序。布局、服务器和回调都_绑定_到`app`对象。
+
+3.`server = app.server`
+   在这里，我们定义服务器变量，用于在生产中运行应用程序。
+
+4.`app.layout = `
+   入门应用程序布局定义为 Dash 组件列表、单个 Dash 组件或返回其中任一组件的函数。
+
+   `app.layout` 是您的初始布局，它将通过项目中的回调和其他逻辑更新为单页应用程序。
+
+5.`if __name__ == '__main__': app.run(debug=True)`
+   如果您使用 `python app.py` 在本地运行项目，`app.run(...)` 将执行并启动开发服务器来处理您的项目，其功能包括热重载、回调图等。
+
+   在生产中，我们推荐`gunicorn`，它是生产级服务器。使用 `gunicorn` 运行项目时，不会启用调试功能，因此永远不会到达此行。
+
+### 2.Dockerfile
+
+由于 Dash 几乎没有系统依赖性，因此 Dash 应用程序的 Dockerfile 很小。关键要求是：
+
+- 它安装`requirements.txt`中列出的依赖项（使用`uv`）
+- 为了安全起见，它创建一个非root用户
+- 它使用 `gunicorn app:server --workers 4` 运行应用程序如果您的应用程序需要额外的系统依赖项、权限或其他 CLI 标志，您可能需要修改此文件。
+
+### 3.需求.txt
+
+Space 将自动安装`requirements.txt` 文件中列出的依赖项。您至少必须在此文件中包含 `dash` 和 `gunicorn`。您将需要添加应用程序所需的任何其他必需包。
+
+Dash Space 模板提供了一个基本设置，您可以根据需要进行扩展。
+
+## 其他资源和支持
+
+- [Dash documentation](https://dash.plotly.com)
+- [Dash GitHub repository](https://github.com/plotly/dash)
+- [Dash Community Forums](https://community.plotly.com)
+- [Dash Enterprise](https://plotly.com/dash)
+- [Dash template Space](https://huggingface.co/spaces/plotly/dash-app-template)
+
+## 故障排除
+
+如果您遇到问题：
+
+1. 使用 `python app.py` 确保您的笔记本在应用程序模式下本地运行
+2. 检查`requirements.txt`中是否列出了所有需要的包
+3. 验证端口配置匹配（7860 是 Spaces 的默认值）
+4. 检查 Space 日志中是否有任何 Python 错误
+
+如需更多帮助，请访问[Plotly Community Forums](https://community.plotly.com)或[open an issue](https://github.com/plotly/dash/issues)。
+
+### 高级主题
+https://huggingface.co/docs/hub/spaces-advanced.md

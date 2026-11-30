@@ -17,8 +17,7 @@
 续订后，您的订阅中的席位数量将更新，以匹配您组织的成员数量。
 [included storage](./storage-limits) 以上的私有存储库存储将与您的订阅续订一起计费。
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/billing/enterprise-sub-light.png)
 
 ## PRO 订阅
 
@@ -44,7 +43,7 @@ PRO 订阅为认真的用户解锁了基本功能，包括：- 公共和私人�
 在即用即付模式下，超额费用将通过您的付款方式收取。
 
 我们的客户经理可以为大批量提供额外折扣。
-请在[huggingface.co/pricing](https://huggingface.co/pricing#storage)查看完整的定价等级。
+请参阅[huggingface.co/pricing](https://huggingface.co/pricing#storage)查看完整的定价等级。
 
 ## Hub 上的计算服务
 
@@ -54,8 +53,7 @@ PRO 订阅为认真的用户解锁了基本功能，包括：- 公共和私人�
 
 我们的计算服务的计费是基于使用量的，这意味着您只需为您使用的量付费。您可以随时从位于用户或组织的设置菜单中的计费仪表板监控您的使用情况。
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/billing/billing-dashboard-light.png)
 
 计算服务使用量与 PRO 和团队/企业订阅（以及潜在的私人存储）分开计费。
 计算服务的发票在每个月初编辑。
@@ -66,8 +64,7 @@ Hugging Face 使用 [Stripe](https://stripe.com) 安全地处理您的付款信�
 
 组织也可以通过 [cloud marketplace](#cloud-providers-partnerships) 订阅进行计费，这样 Hugging Face 的使用情况就会显示在其 AWS 或 Google Cloud 账单上。
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/billing/payment-method-light.png)
 
 ## 云提供商合作伙伴关系
 
@@ -143,5 +140,5 @@ A. 积分可让您使用 HF 按量付费服务：
 
 A. 席位数量将在续订时自动调整，以反映上一时期组织成员数量的任何增加。由于是固定费用订阅，因此无需在当月或当年更新订阅的席位数。
 
-### 更多创建空间的方法
-https://huggingface.co/docs/hub/spaces-more-ways-to-create.md
+### 适度
+https://huggingface.co/docs/hub/moderation.md

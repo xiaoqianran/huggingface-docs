@@ -18,7 +18,7 @@
 
 您可以使用 Hub API 更改成员的**组织角色**（无访问权限/读取/贡献者/写入/管理员）以及他们在**资源组**中的角色（可选）。 API 更新**每个请求一个成员**。要更改多个成员的角色，请循环调用 API（示例如下）。
 
-**OpenAPI 参考：** PUT /api/organizations/{name}/members/{username}/role
+**OpenAPI参考：** [PUT /api/organizations/&#123;name&#125;/members/&#123;username&#125;/role](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/PUT/api/organizations/{name}/members/{username}/role)
 
 ### 先决条件- 您的组织必须有**订阅计划**（例如团队或企业）。否则端点返回 402。
 - 您必须通过身份验证，成为具有组织**写入**（或管理员）权限的组织成员。
@@ -31,7 +31,7 @@
   ```http
   Authorization: Bearer <your_access_token>
   ```
-  创建一个细粒度令牌，其“对组织设置/成员管理的写入访问权限”权限范围为您的组织（[https://huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)）。
+  创建一个细粒度令牌，其“写入组织设置/成员管理的访问权限”权限范围为您的组织（[https://huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)）。
 
 ### 更改成员角色端点
 
@@ -145,7 +145,7 @@ for username in ["member1", "member2", "member3", "member4"]:
 **OpenAPI参考：** [Resource groups](https://huggingface.co/spaces/huggingface/openapi#tag/resource-groups)
 
 **目录 - API 方法：**|目标|部分|
-| -------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
 |将许多用户添加到**一个**资源组 | [Add users to a resource group](#add-users-to-a-resource-group) |
 |将 **相同​​* 用户添加到 **许多** 资源组 | [Batch-add by looping over the API](#batch-add-by-looping-over-the-api) |
 |为每个组添加 **不同** 用户 | [Batch-add by looping over the API](#batch-add-by-looping-over-the-api) |
@@ -403,7 +403,7 @@ for rg in list_resource_groups(org_name):
 ### 重要提示1. **仅限用户名** — API 接受 Hugging Face **用户名**，而不接受电子邮件。在调用 API 之前，您需要从电子邮件→用户名（例如，从您的目录或组织成员列表）的映射。
 2. **用户必须位于组织中** — 请求中的每个用户必须已经是组织的成员。否则，请求将返回 `403` 并显示某些用户不在组织中的消息。
 3. **幂等性** — 如果用户已在资源组中，则后端可能会针对该请求返回 `403`。如果您首先获取组的 `users` 列表，您的脚本可以捕获错误并继续，或者跳过组中已有的用户。
-4. **速率限制** — 对于大批量，请考虑在请求之间添加较短的延迟（例如 0.5-1 秒）以避免达到速率限制。
+4. **速率限制** — 对于大批量，请考虑在请求之间添加较短的延迟（例如 0.5-1 秒），以避免达到速率限制。
 5. **令牌范围** — 访问令牌必须对组织具有足够的权限（通常至少是“对组织设置/成员管理的写入访问权限”）。安全地创建和存储令牌；不要将其提交给版本控制。
 
 ---
@@ -579,5 +579,5 @@ Content-Type: application/json
 - **身体**
   - `accountType`：`"external"` 将成员转换为外部协作者，或 `"member"` 将其转换回来。
 
-### 数据集卡
-https://huggingface.co/docs/hub/datasets-cards.md
+### 删除敏感数据
+https://huggingface.co/docs/hub/security-removing-sensitive-data.md

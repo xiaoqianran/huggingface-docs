@@ -65,5 +65,5 @@ flowchart LR
 
 有关更多详细信息，请参阅[From Files to Chunks](https://huggingface.co/blog/from-files-to-chunks)和[From Chunks to Blocks](https://huggingface.co/blog/from-chunks-to-blocks)博客文章，或Low等人的[Git is for Data](https://www.cidrdb.org/cidr2023/papers/p43-low.pdf)论文。在被 Hugging Face 收购之前，它是 XetHub 的启动点。
 
-### 安全模型
-https://huggingface.co/docs/hub/xet/security.md
+### 网络钩子
+https://huggingface.co/docs/hub/webhooks.md

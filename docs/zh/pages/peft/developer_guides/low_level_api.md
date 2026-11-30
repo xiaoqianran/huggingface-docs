@@ -12,9 +12,9 @@
 |适用于任何 `torch` 模块和模式 |不适用于 `PeftModel` 提供的任何实用方法，例如禁用和合并适配器 |
 
 > [!警告]
-> `inject_adapter_in_model` 不支持在多个目标层之间保持适配器状态共享的 PEFT 方法。目前包括 TinyLoRA、UniLoRA、VeRA、PVeRA、VBLoRA 和 FRoD。对于这些方法，请使用 [get_peft_model()](/docs/peft/v0.21.0/en/package_reference/peft_model#peft.get_peft_model)。
+> `inject_adapter_in_model` 不支持在多个目标层之间保持适配器状态共享的 PEFT 方法。目前包括 TinyLoRA、UniLoRA、VeRA、PVeRA、VBLoRA 和 FRoD。对于这些方法，请使用 [get_peft_model()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.get_peft_model)。
 
-## 创建新的 PEFT 模型要执行适配器注入，请使用[inject_adapter_in_model()](/docs/peft/v0.21.0/en/package_reference/functional#peft.inject_adapter_in_model)方法。此方法采用 3 个参数：PEFT 配置、模型和可选的适配器名称。如果您使用不同的适配器名称多次调用 [inject_adapter_in_model()](/docs/peft/v0.21.0/en/package_reference/functional#peft.inject_adapter_in_model)，您还可以将多个适配器附加到模型。
+## 创建新的 PEFT 模型要执行适配器注入，请使用[inject_adapter_in_model()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.inject_adapter_in_model)方法。此方法采用 3 个参数：PEFT 配置、模型和可选的适配器名称。如果您使用不同的适配器名称多次调用 [inject_adapter_in_model()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.inject_adapter_in_model)，您还可以将多个适配器附加到模型。
 
 例如，要将 LoRA 适配器注入到 `DummyModel` 模块的 `linear` 子模块中：
 
@@ -75,7 +75,7 @@ DummyModel(
 
 ### 基于`state_dict`的注入
 
-有时，可能存在 PEFT 适配器检查点，但由于某种原因不知道相应的 PEFT 配置。要为此检查点注入 PEFT 层，您通常必须根据检查点中的 `state_dict` 对相应的 PEFT 配置进行逆向工程，尤其是 `target_modules` 参数。这可能很麻烦并且容易出错。为了避免这种情况，也可以调用 [inject_adapter_in_model()](/docs/peft/v0.21.0/en/package_reference/functional#peft.inject_adapter_in_model) 并将加载的 `state_dict` 作为参数传递：
+有时，可能存在 PEFT 适配器检查点，但无论出于何种原因，都不知道相应的 PEFT 配置。要为此检查点注入 PEFT 层，您通常必须根据检查点中的 `state_dict` 对相应的 PEFT 配置进行逆向工程，尤其是 `target_modules` 参数。这可能很麻烦并且容易出错。为了避免这种情况，也可以调用 [inject_adapter_in_model()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.inject_adapter_in_model) 并将加载的 `state_dict` 作为参数传递：
 
 ```python
 from safetensors.torch import load_file
@@ -86,7 +86,7 @@ lora_config = LoraConfig(...)
 model = inject_adapter_in_model(lora_config, model, state_dict=state_dict)
 ```在这种情况下，PEFT 将使用 `state_dict` 作为目标层的参考，而不是使用 PEFT 配置。作为用户，您不必设置 PEFT 配置的确切 `target_modules` 即可使其工作。但是，您仍然应该传递正确类型的 PEFT 配置，在本例中为 `LoraConfig`，您可以将 `target_modules` 保留为 `None`。
 
-请注意，这仍然只会创建未初始化的 PEFT 层，`state_dict` 中的值不会用于填充模型权重。要填充权重，请继续调用 [set_peft_model_state_dict()](/docs/peft/v0.21.0/en/package_reference/functional#peft.set_peft_model_state_dict)，如下所述。
+请注意，这仍然只会创建未初始化的 PEFT 层，`state_dict` 中的值不会用于填充模型权重。要填充权重，请继续调用 [set_peft_model_state_dict()](/docs/peft/v0.22.0/en/package_reference/functional#peft.set_peft_model_state_dict)，如下所述。
 
 ⚠️ 请注意，如果 PEFT 配置中的配置与 `state_dict` 中的配置不匹配，PEFT 将向您发出警告。如果您知道 PEFT 配置未正确指定，则可以忽略该警告。
 
@@ -95,7 +95,7 @@ model = inject_adapter_in_model(lora_config, model, state_dict=state_dict)
 
 ## 保存模型
 
-要仅保存适配器，请使用 [get_peft_model_state_dict()](/docs/peft/v0.21.0/en/package_reference/functional#peft.get_peft_model_state_dict) 函数：
+要仅保存适配器，请使用 [get_peft_model_state_dict()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.get_peft_model_state_dict) 函数：
 
 ```python
 from peft import get_peft_model_state_dict
@@ -106,7 +106,7 @@ print(peft_state_dict)
 
 否则，`model.state_dict()`返回模型的完整状态字典。
 
-## 加载模型加载保存的`state_dict`后，可以使用[set_peft_model_state_dict()](/docs/peft/v0.21.0/en/package_reference/functional#peft.set_peft_model_state_dict)函数应用：
+## 加载模型加载保存的`state_dict`后，可以使用[set_peft_model_state_dict()](/docs/peft/v0.22.0/en/package_reference/functional#peft.set_peft_model_state_dict)函数应用：
 
 ```python
 from peft import set_peft_model_state_dict
@@ -118,7 +118,7 @@ outcome = set_peft_model_state_dict(model, peft_state_dict)
 print(outcome.unexpected_keys)
 ```
 
-如果注入适配器很慢或者您需要加载大量适配器，您可以使用一种优化，允许在元设备上创建一个“空”适配器，并且仅在调用 [set_peft_model_state_dict()](/docs/peft/v0.21.0/en/package_reference/functional#peft.set_peft_model_state_dict) 时用真实权重填充权重。为此，请将 `low_cpu_mem_usage=True` 传递给 [inject_adapter_in_model()](/docs/peft/v0.21.0/en/package_reference/functional#peft.inject_adapter_in_model) 和 [set_peft_model_state_dict()](/docs/peft/v0.21.0/en/package_reference/functional#peft.set_peft_model_state_dict)。
+如果注入适配器很慢或者您需要加载大量适配器，您可以使用一种优化，允许在元设备上创建一个“空”适配器，并且仅在调用 [set_peft_model_state_dict()](/docs/peft/v0.22.0/en/package_reference/functional#peft.set_peft_model_state_dict) 时用真实权重填充权重。为此，请将 `low_cpu_mem_usage=True` 传递给 [inject_adapter_in_model()](/docs/peft/v0.22.0/en/package_reference/peft_model#peft.inject_adapter_in_model) 和 [set_peft_model_state_dict()](/docs/peft/v0.22.0/en/package_reference/functional#peft.set_peft_model_state_dict)。
 
 ```python
 model = DummyModel()
@@ -153,7 +153,7 @@ base_state_dict = get_base_model_state_dict(model)
 outcome = set_base_model_state_dict(model, base_state_dict, strict=False)
 # check that there were no wrong keys
 print(outcome.missing_keys, outcome.unexpected_keys)
-```其主要用例是在模型已经被 PEFT 包裹后*加载基本重量。例如，TorchTitan 等 FSDP 训练设置会在元设备上初始化模型、应用 PEFT 并对结果进行分片。真实内存仅在分片后才存在，因此其键使用原始名称的检查点必须加载到已经包装的模型中。请注意，`get_base_model_state_dict()`返回模型的实时张量，而不是副本。
+```其主要用例是在模型已被 PEFT 包裹后*加载基本重量。例如，TorchTitan 等 FSDP 训练设置会在元设备上初始化模型、应用 PEFT 并对结果进行分片。真实内存仅在分片后才存在，因此其键使用原始名称的检查点必须加载到已经包装的模型中。请注意，`get_base_model_state_dict()`返回模型的实时张量，而不是副本。
 
-### 记忆高效训练
-https://huggingface.co/docs/peft/v0.21.0/developer_guides/memory_efficient_training.md
+### 为 PEFT 做出贡献
+https://huggingface.co/docs/peft/v0.22.0/developer_guides/contributing.md

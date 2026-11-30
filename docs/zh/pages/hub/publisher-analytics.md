@@ -3,11 +3,13 @@
 # 出版商分析
 
 > [!警告]
-> 此功能是团队和企业计划的一部分。
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 ## 发布商分析仪表板
 
 通过详细的下载概述跟踪您的所有存储库活动，该概述显示您的组织发布的所有模型和数据集的总下载量。在“所有时间”和“上个月”视图之间切换，以深入了解不同时期的存储库。
+
+![screenshot of the Dataset Viewer on a private dataset owned by a Team or Enterprise organization.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise-analytics.png)
 
 ### 每个存储库细分
 
@@ -88,7 +90,7 @@ blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews
 ## 高级发布商分析：独特的下载器和更精细的日志
 
 > [!警告]
-> 此功能是 Enterprise Plus 计划的附加功能。作为一项高级功能，Hugging Face 可以导出组织发布的所有模型和数据集的匿名请求级访问日志。每行代表一个与下载相关的请求，为您提供模型和数据集下载数据的完整粒度。
+> 此功能是 [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) 计划的附加功能。作为一项高级功能，Hugging Face 可以导出组织发布的所有模型和数据集的匿名请求级访问日志。每行代表一个与下载相关的请求，为您提供模型和数据集下载数据的完整粒度。
 
 您的团队负责摄取这些日志并对其运行计算。导出有意包含原始 HTTP 状态代码和方法，以便您可以根据自己的分析需求对 `HEAD`、部分内容、重定向和其他请求模式进行分类。|专栏 |描述 |
 | -------------- | ------------------------------------------------------------------- |
@@ -104,5 +106,5 @@ blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews
 | `userAgent` | HTTP 用户代理标头 |
 | `path` |存储库或存储桶内的文件路径，源自请求 URL |
 
-由于它需要在我们这边设置自定义数据导出管道（自定义弹性索引等），因此这只能作为 Enterprise Plus 的附加组件提供。### Spaces 开发模式：Spaces 中的无缝开发
-https://huggingface.co/docs/hub/spaces-dev-mode.md
+由于它需要在我们这边设置自定义数据导出管道（自定义弹性索引等），因此这只能作为 Enterprise Plus 的附加组件提供。### 门控组集合
+https://huggingface.co/docs/hub/enterprise-gating-group-collections.md

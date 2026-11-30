@@ -1,6 +1,6 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 执行SQL操作
+# Perform SQL operations
 
 使用 DuckDB 执行 SQL 操作为高效查询数据集开辟了无限可能。让我们深入研究一些展示 DuckDB 函数强大功能的示例。
 
@@ -155,5 +155,5 @@ WHERE  subject = 'nutrition' AND LENGTH(correct_answer) > 0 LIMIT 3;
 > [!提示]
 > DuckDB 的[SQL functions overview](https://duckdb.org/docs/sql/functions/overview) 中有很多有用的功能。最好的部分是您可以直接在 Hugging Face 数据集上使用它们。
 
-### 在本地使用 AI 模型
-https://huggingface.co/docs/hub/local-apps.md
+### 合并数据集并导出
+https://huggingface.co/docs/hub/datasets-duckdb-combine-and-export.md

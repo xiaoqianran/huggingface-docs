@@ -1,49 +1,40 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 博客文章
+# 组织博客文章
 
-博客文章可让您直接在 Hub 上发布长篇内容 - 模型发布、研究更新、教程和公告 - 并与更广泛的社区分享。文章可以在您的个人命名空间或您所属的[organization](./organizations)下发布。
+> [!警告]
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
-## 谁可以发布博客文章
+博客文章允许团队和企业组织直接在您的组织资料下发布长格式内容，使您能够与更广泛的社区共享模型版本、研究更新和公告。
 
-要在**您的个人命名空间**下发布，您需要一封确认的电子邮件，并且必须至少满足以下条件之一：
+## 作为一个组织进行出版
 
-- 您有有效的 [PRO](./pro) 订阅。
-- 您是 [Team or Enterprise](https://huggingface.co/enterprise) 组织的成员（在该组织中具有 `write` 或 `admin` 角色）。
+在 [huggingface.co/new-blog](https://huggingface.co/new-blog) 创建新文章时，从下拉列表中选择您的组织，以组织而非个人的身份发布。发布后，文章将显示在您组织的个人资料页面上。
 
-托管用户（通过企业 IdP 配置的用户）无法在其个人命名空间下发布。
+## 博客主页上的特色内容
 
-要在**组织命名空间**下发布，两者都必须包含：
+符合条件的组织发表的文章将自动出现在[huggingface.co/blog](https://huggingface.co/blog)的主要部分；其他文章出现在社区部分。一篇文章在以下情况下会被推荐：
 
-- 该组织处于[Team or Enterprise](https://huggingface.co/enterprise)计划中。
-- 您在该组织中具有 `contributor`、`write` 或 `admin` 角色，或者在其 [Resource Groups](./security-resource-groups) 之一中具有 `contributor` 或 `write` 角色。有关详细信息，请参阅[Blog Articles for Organizations](./enterprise-blog-articles#permissions)，有关角色的更多信息，请参阅[Access Control in Organizations](./organizations-security)。
+- 该组织采用付费团队或企业计划，**至少 30 个席位**。
+- 文章有**缩略图**。没有缩略图发布的文章不会被推荐。
 
-有关组织特定的详细信息，请参阅[Blog Articles for Organizations](./enterprise-blog-articles)。
+文章首次发表时会检查资格。之后添加缩略图不会追溯该文章。为了保持主要部分的多样性，每个组织可以每两周一次发布一篇专题文章。发布新的精选文章会取消该窗口中该组织的其他精选文章的特色。
 
-## 创建博客文章
+## 权限
 
-前往[huggingface.co/new-blog](https://huggingface.co/new-blog)开始一篇新文章。您可以使用 Markdown 进行编写、嵌入媒体以及 Hub 上托管的参考模型、数据集和空间。创建文章时，从下拉列表中选择应在其下发布的命名空间：
+要在组织命名空间下发布博客文章，成员需要满足以下条件之一：
 
-- **您的用户名** — 文章出现在您的用户个人资料中。
-- **组织** — 文章出现在该组织的个人资料页面上。
+- 组织级别的 `contributor`、`write` 或 `admin` 角色。贡献者只能编辑他们撰写的文章。
+- [Resource Group](./security-resource-groups) 中的`contributor` 或`write` 角色。创建文章时，作者在编辑器的访问控制设置中选择该资源组。这使得组织角色为 `no_access` 或 `read` 的成员可以发布文章，而无需获得对组织存储库的读取和/或写入访问权限。
 
-## 内容指南
+有关角色的更多详细信息，请参阅[Access Control in Organizations](./organizations-security)。
 
-发表的文章应属于以下两类之一：
+> [!注意]
+> 在企业计划及以上版本中，组织管理员可以通过资源组 [Granular feature access](./security-resource-groups#granular-feature-access) 设置限制谁可以撰写和发布组织博客文章。
 
-- **探索人工智能科学或工程概念。**例如，[Uncensor any LLM with abliteration](https://huggingface.co/blog/mlabonne/abliteration)和[KV Caching Explained: Optimizing Transformer Inference Efficiency](https://huggingface.co/blog/not-lain/kv-caching)。
-- **宣布发布开源工件**，例如模型、数据集或工具。例如，[Welcome NVIDIA Cosmos 3](https://huggingface.co/blog/nvidia/cosmos-3-for-physical-ai)和[OlmoEarth v1.1](https://huggingface.co/blog/allenai/olmoearth-v1-1)。
+## 链接到模型和数据集
 
-## 编辑文章
+提及同一组织拥有的模型或数据集的文章将自动显示在该存储库的页面上。详情请参阅[Linking to Models and Datasets](./blog-articles#linking-to-models-and-datasets)。有关在 Hub 上创作博客文章的一般信息，请参阅 [Blog Articles](./blog-articles)。
 
-- 在用户命名空间下发布的文章可以由原始作者和文章中列出的任何共同作者进行编辑。
-- 在组织命名空间下发布的文章可由具有 `write` 或 `admin` 角色的组织成员以及列为作者的 `contributor` 成员进行编辑。如果文章分配给资源组，则应用该资源组中的成员角色，而不是其组织角色。组织管理员可以随时进行编辑。
-
-## 链接到模型和数据集当博客文章提到模型或数据集，并且文章的作者（用户或组织）与存储库的所有者相同时，该文章将自动显示在该模型或数据集页面的侧边栏中 **“提及 [repo-id] 的文章”** 下。最多显示三篇最新的匹配文章。
-
-这使得访问者可以轻松地在存储库本身旁边发现相关的文章、发布公告和研究笔记。
-
-如果文章引用了[Collection](./collections)，则该集合中的每个模型和数据集都被视为链接 - 该文章将显示在每个成员存储库的页面上（遵循相同的所有权规则）。
-
-### GGUF 在 LM Studio 中的使用
-https://huggingface.co/docs/hub/lmstudio.md
+### 守夜人
+https://huggingface.co/docs/hub/enterprise-nightwatch.md

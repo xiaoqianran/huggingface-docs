@@ -24,8 +24,10 @@
 
 此外，您可以采取以下操作来管理您的通知：- 标记为已读/未读：更改通知的状态以将其标记为已读或未读。
  - 标记为完成：标记为完成后，通知将不再出现在通知中心（它们将被删除）。
- 
+
 默认情况下，对通知所做的更改将仅应用于屏幕上选定的通知。但是，您还可以将更改应用于所有匹配的通知（例如 Gmail），以更加方便。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/notifications-select-all.png)
 
 ## 观察用户和组织
 
@@ -63,5 +65,5 @@ _请注意，单击电子邮件中的取消订阅链接将使您取消订阅该�
 
 ![Notifications mute discussions](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/notifications-mute-discussion.png)
 
-### GGUF 与 GPT4All 的使用
-https://huggingface.co/docs/hub/gguf-gpt4all.md
+### 收藏
+https://huggingface.co/docs/hub/collections.md

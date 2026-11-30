@@ -16,6 +16,8 @@
 
 您可以找到空间 URL 以及如何直接从选项菜单嵌入它的示例片段：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-embed-option.png)
+
 ## 嵌入 IFrame
 
 空间的默认嵌入方法是使用 IFrame。在要嵌入空间的 HTML 位置中添加以下元素：
@@ -27,12 +29,16 @@
     width="850"
     height="450"
 ></iframe>
-```
+```例如使用[NimaBoscarino/hotdog-gradio](https://huggingface.co/spaces/NimaBoscarino/hotdog-gradio)空间：
 
-例如使用 [NimaBoscarino/hotdog-gradio](https://huggingface.co/spaces/NimaBoscarino/hotdog-gradio) 空间：## 使用 WebComponent 嵌入
+[https://nimaboscarino-hotdog-gradio.hf.space](https://nimaboscarino-hotdog-gradio.hf.space)
+
+## 使用 WebComponent 嵌入
 
 如果您要嵌入的空间是基于 Gradio 的，您可以使用 Web 组件来嵌入您的空间。 WebComponent 比 IFrame 更快，并且会自动调整到您的网页，因此您无需为元素配置 `width` 或 `height`。
 首先，您需要通过将以下脚本添加到 HTML 中来导入与 Space 中的 Gradio 版本相对应的 Gradio JS 库。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-embed-gradio-module.png)
 
 然后，在要嵌入空间的位置添加一个 `gradio-app` 元素。
 ```html
@@ -41,5 +47,19 @@
 
 查看[Gradio documentation](https://www.gradio.app/guides/sharing-your-app#embedding-hosted-spaces)了解更多详情。
 
-### 组织
-https://huggingface.co/docs/hub/organizations.md
+### 使用 Docker 运行空间
+https://huggingface.co/docs/hub/spaces-run-with-docker.md
+
+# 使用 Docker 运行
+
+您可以使用 Docker 在本地运行大多数 Space。
+要查看下载和运行 Spaces 的 Docker 映像的说明，请单击 Space 页面右上角的“使用 Docker 运行”按钮：
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-run-with-docker.png)
+
+## 登录 Docker 注册表
+
+某些空间将要求您登录 Hugging Face 的 Docker 注册表。为此，您需要提供：
+- 您的 Hugging Face 用户名是 `username`
+- 用户访问令牌为`password`。生成一个[here](https://huggingface.co/settings/tokens)。### 空间配置参考
+https://huggingface.co/docs/hub/spaces-config-reference.md

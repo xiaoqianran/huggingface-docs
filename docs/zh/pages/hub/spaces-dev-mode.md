@@ -3,7 +3,7 @@
 # Spaces 开发模式：Spaces 中的无缝开发
 
 > [!警告]
-> Spaces 开发模式是 PRO 或团队和企业计划的一部分。
+> Spaces 开发模式是[PRO](https://huggingface.co/pro) 或[Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 ## 空间开发模式
 
@@ -24,10 +24,11 @@ Spaces 开发模式是一项可简化应用程序调试并使 Spaces 迭代速�
 
 ＃＃ 界面在您的空间上启用开发模式后，您应该会看到如下所示的模式。
 
+![screenshot of the dev mode controls interface.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-dev-mode/dev-mode-controls.png)
+
 当您更改代码时，应用程序不会自动重新启动。为了让您的更改显示在空间中，您需要使用 `Refresh` 按钮来重新启动应用程序。
 
-  如果您使用的是 Gradio SDK，或者您的应用程序基于 Python，请注意，不会自动安装要求。
-  您需要从 VS Code 或 SSH 手动运行 `pip install`。
+如果您使用的是 Gradio SDK，或者您的应用程序基于 Python，请注意，不会自动安装要求。您需要从 VS Code 或 SSH 手动运行 `pip install`。
 
 ### 正在连接
 
@@ -70,8 +71,7 @@ hf spaces ssh username/my-space -i ~/.ssh/id_ed25519
 
 ### 持续变化
 
-启用开发模式时所做的更改不会自动保留到空间存储库中。
-默认情况下，当禁用开发模式或空间进入睡眠状态时，它们将被丢弃。
+启用开发模式时所做的更改不会自动保留到空间存储库中。默认情况下，当禁用开发模式或空间进入睡眠状态时，它们将被丢弃。
 
 如果您希望在启用开发模式时保留所做的更改，则需要从 Space 容器内部使用`git`（使用 VS Code 或 SSH）。例如：
 
@@ -85,6 +85,8 @@ git push
 ```
 
 如果您在空间中有未提交或未推送的更改，该模式将显示警告：
+
+![screenshot of the dev mode controls interface.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-dev-mode/dev-mode-controls-uncommitted.png)
 
 ## 启用开发模式
 
@@ -106,7 +108,15 @@ Authorization: Bearer {token}
 
 ### 通过网络界面
 
+![screenshot of the dev mode toggle from the contextual menu.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-dev-mode/dev-mode-enable-contextual.png)
+
+![screenshot of the dev mode toggle from the Space settings.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-dev-mode/dev-mode-enable-settings.png)
+
+![screenshot of the dev mode toggle from the Space logs.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-dev-mode/dev-mode-enable-logs.png)
+
 您还可以创建一个启用开发模式的空间：
+
+![screenshot of the dev mode toggle from the Space creation page.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-dev-mode/dev-mode-creation-enable.png)
 
 ## 限制
 
@@ -124,11 +134,11 @@ Docker Spaces 支持开发模式。但是，您的空间需要遵守以下规则
 
 3. `/app` 文件夹必须由 uid `1000` 的用户拥有，才能允许您更改代码。
 
-4. Dockerfile 必须包含`CMD` 启动指令。查看[Docker's documentation](https://docs.docker.com/reference/dockerfile/#cmd)有关`CMD`指令的更多详细信息。
+4. Dockerfile 必须包含`CMD` 启动指令。查看[Docker's documentation](https://docs.docker.com/reference/dockerfile/#cmd)有关`CMD`指令以了解更多详细信息。
 
 当基础镜像基于 debian（例如 ubuntu）时，开发模式效果很好。
 
-更奇特的 Linux 发行版（例如 alpine）未经测试，并且开发模式不能保证在它们上工作。
+更奇特的 Linux 发行版（例如 alpine）未经测试，并且不保证开发模式适用于它们。
 
 ### 兼容 Dockerfile 的示例
 
@@ -148,6 +158,7 @@ RUN apt-get update && \
       htop vim nano && \
     rm -rf /var/lib/apt/lists/*
 
+
 WORKDIR /app
 COPY --link ./ /app
 RUN  npm i 
@@ -166,5 +177,35 @@ JavaScript 应用程序示例（Express.js HTTP 服务器）：https://huggingfa
 
 您可以直接在 HF Hub 上分享您对 Spaces 开发模式的反馈：https://huggingface.co/spaces/dev-mode-explorers/README/discussions
 
-### 在工作中训练模型
-https://huggingface.co/docs/hub/jobs-training.md
+### 空间磁盘使用和存储
+https://huggingface.co/docs/hub/spaces-storage.md
+
+# 空间上的磁盘使用情况
+
+每个空间都附带少量磁盘存储空间。此磁盘空间是短暂的，这意味着如果您的空间重新启动或停止，其内容将会丢失。
+如果您需要保存比空间本身更长的生命周期的数据，您可以将一个或多个 [Storage Buckets](./storage-buckets) 作为卷附加。
+
+## 附卷
+
+[Storage Buckets](./storage-buckets) 是在空间中保存数据的推荐方法。附加的存储桶将按照您指定的路径安装到 Space 容器中，使其内容在运行时可作为本地文件使用。
+
+创建空间时，可以从空间设置 UI 或通过 [⟦T28⟧](/docs/huggingface_hub/guides/manage-spaces#mount-volumes-in-your-space) Python API 以编程方式附加存储桶。它们可以以读写（默认）或只读方式安装。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-attach-bucket.png)有关创建和使用存储桶的完整详细信息，请参阅[Storage Buckets documentation](./storage-buckets)。
+
+### 查看附加卷
+
+空间页面在操作下拉列表中显示附加的卷。每个卷都会显示其源存储桶、其在容器内的挂载路径以及是否挂载为只读还是读写。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-attached-volumes-light.png)
+
+## 安装模型、数据集和其他空间
+
+模型、数据集和其他空间可以通过 [⟦T29⟧](/docs/huggingface_hub/guides/manage-spaces#mount-volumes-in-your-space) Python API 作为卷附加。它们始终以只读方式安装。
+
+连接后，存储库卷将显示在存储桶旁边的空间操作下拉列表中，并且可以从 UI 中查看或卸载。
+
+当卷引用私有存储库时，无访问权限的用户仍将看到列出的卷（及其安装路径和访问模式），但源将被屏蔽为带有“（私有）”标签的`****/******`。
+
+### 空间自定义域
+https://huggingface.co/docs/hub/spaces-custom-domain.md

@@ -2,6 +2,8 @@
 
 # Spaces ZeroGPU：空间的动态 GPU 分配
 
+![ZeroGPU schema](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/naVZI-v41zNxmGlhEhGDJ.gif)
+
 ZeroGPU 是一个共享基础设施，可优化 AI 模型和 Hugging Face Spaces 上演示的 GPU 使用。它根据需要动态分配和释放 NVIDIA RTX Pro 6000 Blackwell GPU，提供：
 
 1. **免费 GPU 访问**：为空间提供经济高效的 GPU 使用。
@@ -11,7 +13,7 @@ ZeroGPU 是一个共享基础设施，可优化 AI 模型和 Hugging Face Spaces
 
 ## 使用和托管 ZeroGPU 空间- **使用现有的 ZeroGPU 空间**
   - ZeroGPU 空间可供所有用户免费使用。 （访问[the curated list](https://huggingface.co/spaces/enzostvs/zero-gpu-spaces)）。
-  - [PRO users](https://huggingface.co/subscribe/pro) 获得 x8 以上的每日使用配额、GPU 队列中的最高优先级，并且在使用任何 ZeroGPU 空间时可以使用预付费积分超出每日配额。
+  - [PRO users](https://huggingface.co/subscribe/pro) 获得额外 8 倍的每日使用配额、GPU 队列中的最高优先级，并且在使用任何 ZeroGPU 空间时可以使用预付费积分超出每日配额。
 - **托管您自己的 ZeroGPU 空间**
   - 免费个人帐户：信誉良好的帐户（经过验证的电子邮件、超过 30 天的帐户）可以免费托管最多 2 个 ZeroGPU 空间。
   - PRO 帐户：[Subscribe to PRO](https://huggingface.co/settings/billing/subscription) 在您的帐户下托管最多 10 个 ZeroGPU 空间。
@@ -23,7 +25,7 @@ ZeroGPU 支持两种 GPU 尺寸
 
 | GPU 大小 |支持硬件|内存 |配额成本|
 |--------------------------------|------------------------------------------------|------|------------|
-| `large` *（默认）* |一半 NVIDIA RTX Pro 6000 Blackwell | 48GB | 1×|
+| `large` *（默认）* |一半 NVIDIA RTX Pro 6000 Blackwell | 48GB | 1× |
 | `xlarge` |完整版 NVIDIA RTX Pro 6000 Blackwell | 96GB | 2×|
 
 > [!注意]
@@ -39,8 +41,8 @@ ZeroGPU 支持两种 GPU 尺寸
 
 - **收音机**：4+
 - **PyTorch**：支持从 **2.8.0** 到 **最新** 的几乎所有版本
-  
-    查看完整列表
+
+  **查看完整列表**
 
     - 2.8.0  
     - 2.9.1  
@@ -49,7 +51,6 @@ ZeroGPU 支持两种 GPU 尺寸
     - 2.12.1  
     - 2.13.0  
 
-  
 - **Python**：
   - 2012年12月3日  
   - 2013年10月3日  
@@ -145,25 +146,25 @@ ZeroGPU不支持`torch.compile`，但您可以使用PyTorch**提前**编译（�
 
 ## 使用等级
 
-GPU 使用量受每个帐户层的**每日**配额限制：|账户类型 |包含每日 GPU 配额 |队列优先级 |
+GPU 使用量受每个帐户层的**每日**配额限制：| Account type                   | Included daily GPU quota |队列优先级 |
 | ------------------------------ | ------------------------ | ---------------- |
-|未经验证 | 2 分钟 |低|
-|免费帐户 | 5 分钟 |中等|
-|专业帐户 | 40 分钟（可延长）|最高|
-|团队组织成员| 40 分钟（可延长）|最高|
-|企业组织会员| 60 分钟（可延长）|最高|
+| Unauthenticated                | 2 minutes                |低|
+| Free account                   | 5 minutes                |中等|
+| PRO account                    | 40 minutes (extensible)  |最高|
+| Team organization member       | 40 minutes (extensible)  |最高|
+| Enterprise organization member | 60 minutes (extensible)  |最高|
 
-包含的每日配额将在您首次使用 GPU 后 24 小时内重置。
+包含的每日配额将在首次使用 GPU 后 24 小时内重置。
 
 > [!注意]
 > 剩余配额直接影响 ZeroGPU 队列中的优先级。
 
-### 通过积分扩大配额
+### Extending quota with credits
 
 PRO、团队和企业用户可以通过以每 10 分钟 GPU 时间 **1 美元**的速度消耗预付费积分，继续使用超出每日配额的 ZeroGPU Spaces。
 一旦您的每日配额用完，任何额外的 GPU 使用量都会自动从您的信用余额中扣除。
 
-您可以从您的[billing settings](https://huggingface.co/settings/billing)添加积分。
+You can add credits from your [billing settings](https://huggingface.co/settings/billing).
 
 ## 托管限制- **免费个人帐户**：最多 2 个 ZeroGPU 空间，适用于信誉良好的帐户（经过验证的电子邮件、超过 30 天的帐户）。
 - **个人帐户 ([PRO subscribers](https://huggingface.co/subscribe/pro))**：最多 10 个 ZeroGPU 空间。
@@ -181,5 +182,5 @@ PRO、团队和企业用户可以通过以每 10 分钟 GPU 时间 **1 美元**�
 
 您可以直接在 HF Hub 上分享您对 Spaces ZeroGPU 的反馈：https://huggingface.co/spaces/zero-gpu-explorers/README/discussions
 
-### 空间上的 ChatUI
-https://huggingface.co/docs/hub/spaces-sdks-docker-chatui.md
+### 空间开发模式
+https://huggingface.co/docs/hub/spaces-dev-mode.md

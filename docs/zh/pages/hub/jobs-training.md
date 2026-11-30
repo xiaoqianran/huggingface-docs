@@ -91,7 +91,7 @@ hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
   --push_to_hub
 ```
 
-This finishes in about six minutes.删除 `--max_steps` 以进行完整运行：Capybara 的三个纪元（脚本的默认值）在 `a10g-small` 上花费大约 2 小时 20 分钟，因此用它来提高 `--timeout`。 TRL's own docs use `a100-large`, which is faster.
+这将在大约六分钟内完成。删除 `--max_steps` 以进行完整运行：Capybara 的三个纪元（脚本的默认值）在 `a10g-small` 上花费大约 2 小时 20 分钟，因此用它来提高 `--timeout`。 TRL自己的文档使用`a100-large`，速度更快。
 
 完整指南（包括编写您自己的 TRL 脚本和运行 `huggingface/trl` 映像）位于 TRL 文档中的 [Training with Jobs](https://huggingface.co/docs/trl/jobs_training)。
 
@@ -189,5 +189,5 @@ hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
 - [Examples & Tutorials](./jobs-examples) 用于社区撰写，包括视觉语言微调和将大型数据集流式传输到训练运行中。
 - [Use Jobs from a coding agent](./jobs-examples#coding-agent-skills)：`hf` CLI 技能可让 Claude Code、Codex 和 Cursor 启动并为您观看这些运行。
 
-### 使用 GPG 签署提交
-https://huggingface.co/docs/hub/security-gpg.md
+### 示例和教程
+https://huggingface.co/docs/hub/jobs-examples.md

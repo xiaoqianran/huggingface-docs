@@ -1,6 +1,6 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-#泽芬
+#泽丰
 
 [Zephon](https://github.com/datologyai/zephon)是一个用于基础模型训练的数据加载器，由[DatologyAI](https://huggingface.co/DatologyAI)构建。
 它在训练运行时对数据进行标记、打包和混合，并且当您更改 GPU 数量（弹性决定论）时，它会提供相同的批次。
@@ -107,5 +107,5 @@ pipeline = (
 - [Zephon paper](https://arxiv.org/abs/2610.03087)
 - [DatologyAI on the Hub](https://huggingface.co/DatologyAI)
 
-### 搜索
-https://huggingface.co/docs/hub/search.md
+### 鸭数据库
+https://huggingface.co/docs/hub/datasets-duckdb.md

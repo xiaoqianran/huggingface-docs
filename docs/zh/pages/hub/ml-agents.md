@@ -14,6 +14,8 @@ Hub 上的所有型号都具有有用的功能：
 3. Tensorboard 摘要文件，用于可视化训练指标。
 4. Spaces Web 演示的链接，您可以在其中可视化您的代理在浏览器中进行游戏。
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/ml-agents-demo.gif)
+
 ## 安装库
 
 要安装 `ml-agents` 库，您需要克隆存储库：
@@ -58,13 +60,13 @@ mlagents-push-to-hf --run-id="First Training" --local-dir="results/First Trainin
 您需要定义四个参数：
 - `--run-id`：训练运行id的名称。
 - `--local-dir`：保存模型的位置。
-- `--repo-id`：您要创建或更新的 Hugging Face 存储库的名称。是`<your huggingface username>/<the repo name>`。
-- `--commit-message`。
+- `--repo-id`：您要创建或更新的 Hugging Face 存储库的名称。 It’s `<your huggingface username>/<the repo name>`.
+- `--commit-message`.
 
 ## 其他资源
 
-* ML-代理[documentation](https://github.com/Unity-Technologies/ml-agents/blob/develop/com.unity.ml-agents/Documentation~/Hugging-Face-Integration.md)
+* ML-Agents [documentation](https://github.com/Unity-Technologies/ml-agents/blob/develop/com.unity.ml-agents/Documentation~/Hugging-Face-Integration.md)
 * 官方 Unity ML-Agents 空间 [demos](https://huggingface.co/unity)
 
-### 🟧 空间标签工作室
-https://huggingface.co/docs/hub/spaces-sdks-docker-label-studio.md
+### mlx-image
+https://huggingface.co/docs/hub/mlx-image.md

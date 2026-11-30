@@ -3,14 +3,16 @@
 # 网络安全
 
 > [!警告]
-> 此功能是 Enterprise Plus 计划的一部分。
+> 此功能是[Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise)计划的一部分。
 
 ## 定义您的组织 IP 范围
 
 您可以列出组织出站流量的 IP 地址，以强制从公司网络对 Hugging Face 进行经过身份验证的访问。
-出站 IP 地址范围以 CIDR 格式定义。例如，`52.219.168.0/24`或`2600:1f69:7400::/40`。
+出站 IP 地址范围以 [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) 格式定义。例如，`52.219.168.0/24`或`2600:1f69:7400::/40`。
 
 您可以通过输入以空格或换行符分隔的方式一次性添加多个范围。然后，每个范围都会单独列出，您可以从列表中删除任何范围。
+
+![Screenshot of the Organization IP Ranges field.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-ip-ranges-v2.png)
 
 一旦组织管理员在网络安全设置中填充“组织 IP 范围”，则需要由 Hugging Face 解决方案工程师和组织管理员联合执行手动验证，“需要 IP 范围内的用户登录”设置才可用。
 
@@ -27,6 +29,8 @@ Hub 上的大多数操作都有限制；例如，用户每天只能创建一定�
 
 有关速率限制的更多信息，请参阅 [Hub Rate limits](./rate-limits) 文档。
 
+![Screenshot of the toggle to enable High rate-limits.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-rate-limit.png)
+
 ## 限制组织仅访问您的 IP 范围此选项将对您组织的资源的访问权限限制为仅来自您定义的 IP 范围的资源。任何人都无法访问您的 IP 范围之外的组织资源。这些规则也适用于访问令牌。启用后，此选项将解锁下面的其他嵌套安全设置。
 
 > [!提示]
@@ -38,11 +42,17 @@ Hub 上的大多数操作都有限制；例如，用户每天只能创建一定�
 
 如果访问未经验证，所有公共页面都会显示以下消息：
 
+![Screenshot of restricted pages on the Hub.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-restricted-url.png)
+
 ### 内容访问政策 
 
 通过阻止 Hugging Face Hub 的特定内容来定义细粒度的内容访问策略。 
 
-例如，您可以阻止组织的成员访问空间。当您组织的用户导航到被阻止的内容时，他们将看到以下页面：要定义阻止的内容，请添加针对存储库类型、组织、特定存储库或组合（例如给定组织内的存储库类型（例如来自特定组织的所有空间））的规则。
+例如，您可以阻止组织的成员访问空间。当您组织的用户导航到被阻止的内容时，他们将看到以下页面：
+
+![Screenshot of blocked pages on the Hub.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-blocked-content.png)要定义阻止的内容，请添加针对存储库类型、组织、特定存储库或组合（例如给定组织内的存储库类型（例如来自特定组织的所有空间））的规则。
+
+![Screenshot of access content policy settings on the Hub.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-cap-v2.png)
 
 始终允许字段允许您定义阻止规则的例外情况。您可以定位即使在应用阻止规则时也应保持可访问的内容。
 
@@ -57,6 +67,8 @@ Hub 上的大多数操作都有限制；例如，用户每天只能创建一定�
 您可以通过 Hub API 以编程方式读取和更新组织的网络安全设置。
 
 **OpenAPI 参考：**
-- GET /api/organizations//settings/网络安全
-- 补丁/api/组织//设置/网络安全### 芬尼克
-https://huggingface.co/docs/hub/datasets-fenic.md
+- [GET /api/organizations/<name>/settings/network-security](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/network-security)
+- [PATCH /api/organizations/<name>/settings/network-security](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/PATCH/api/organizations/%7Bname%7D/settings/network-security)
+
+### 下载分析
+https://huggingface.co/docs/hub/download-analytics.md

@@ -4,6 +4,8 @@
 
 Hugging Face Spaces 让您可以在几分钟内轻松创建和部署 ML 支持的演示。观看以下视频，快速了解 Spaces：
 
+[Spaces intro](https://www.youtube-nocookie.com/embed/3bSVKNKb_PY)
+
 在以下部分中，您将学习创建空间、配置空间以及将代码部署到空间的基础知识。
 
 ## 创建一个新空间
@@ -11,7 +13,9 @@ Hugging Face Spaces 让您可以在几分钟内轻松创建和部署 ML 支持�
 **要创建新空间**，请访问[Spaces main page](https://huggingface.co/spaces)并单击**创建新空间**。除了为您的空间选择名称、选择可选许可证以及设置您的空间的 [visibility](#space-visibility)（公共、受保护或私有）之外，系统还会提示您为您的空间选择 **SD​​K**。 Hub 提供三种 SDK 选项：Gradio、Docker 和静态 HTML。如果您选择“Gradio”作为 SDK，您将导航到显示以下页面的新存储库：
 
 > [!警告]
-> 静态空间对所有人免费。 Gradio 和 Docker Spaces 在计算上运行，需要付费计划才能创建：用于个人帐户的 PRO、用于组织的团队或企业帐户。信誉良好的免费个人帐户仍然可以托管最多 2 个在 [ZeroGPU](./spaces-zerogpu) 上运行的 Gradio Space。在底层，Spaces 将您的代码存储在 git 存储库中，就像模型和数据集存储库一样。因此，我们用于所有 [other repositories on the Hub](./repositories)（`git` 和 `git-xet`）的相同工具也适用于空间。按照与[Getting Started with Repositories](./repositories-getting-started)相同的流程将文件添加到您的空间。每次推送新的提交时，空间都会自动重建并重新启动。
+> 静态空间对所有人免费。 Gradio 和 Docker Spaces 在计算上运行，需要付费计划才能创建：[PRO](https://huggingface.co/pro)（适用于个人帐户）、[Team or Enterprise](https://huggingface.co/enterprise)（适用于组织）。信誉良好的免费个人帐户仍然可以托管最多 2 个在 [ZeroGPU](./spaces-zerogpu) 上运行的 Gradio Space。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-blank-space.png)在底层，Spaces 将您的代码存储在 git 存储库中，就像模型和数据集存储库一样。因此，我们用于所有 [other repositories on the Hub](./repositories)（`git` 和 `git-xet`）的相同工具也适用于空间。按照与[Getting Started with Repositories](./repositories-getting-started)中相同的流程将文件添加到您的空间。每次推送新的提交时，空间都会自动重建并重新启动。
 
 有关创建第一个空间的分步教程，请参阅以下指南：
 * [Creating a Gradio Space](./spaces-sdks-gradio)
@@ -22,7 +26,7 @@ Hugging Face Spaces 让您可以在几分钟内轻松创建和部署 ML 支持�
 您可以使用可见性下拉列表从 **设置** 选项卡设置空间的可见性。空间支持三种可见性级别：**公共**、**受保护**和**私有**。
 
 > [!警告]
-> 受保护的可见性是 PRO 或团队和企业计划的一部分。
+> 受保护的可见性是[PRO](https://huggingface.co/pro) 或[Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
 | |公共|受保护 |私人|
 |---|---|---|---|
@@ -59,16 +63,17 @@ Hugging Face Spaces 让您可以在几分钟内轻松创建和部署 ML 支持�
 | 4x Nvidia A100 | 48 个 vCPU | 568GB| 320GB| 10.00 美元 |
 | 8x Nvidia A100 | 96 个 vCPU | 1136 GB | 1136 GB 640GB| 20.00 美元 |
 
-注意：在[our pricing page](https://huggingface.co/pricing)上查找更详细、更全面的定价信息。您是否拥有很棒的空间，但需要帮助支付硬件升级费用？我们热衷于为那些拥有创新空间的人提供帮助，因此请随时使用您空间的_设置_选项卡中的链接申请社区 GPU 拨款，看看您的空间是否符合要求！
+注意：在 [our pricing page](https://huggingface.co/pricing) 上查找更详细、更全面的定价信息。您是否拥有很棒的空间，但需要帮助支付硬件升级费用？我们热衷于为那些拥有创新空间的人提供帮助，因此请随时使用您空间的_设置_选项卡中的链接申请社区 GPU 拨款，看看您的空间是否符合要求！
 
 请阅读我们关于 [Spaces GPU Upgrades](./spaces-gpus) 和 [Spaces Disk Usage & Storage](./spaces-storage) 的专门部分了解更多信息。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-gpu-settings.png)
 
 ## 管理机密和环境变量[[managing-secrets]]
 
 如果您的应用程序需要环境变量（例如密钥或令牌），请勿在应用程序中对它们进行硬编码！相反，请转到空间存储库的“设置”页面并添加新的**变量**或**秘密**。如果您需要存储非敏感配置值和秘密以存储访问令牌、API 密钥或任何敏感值或凭据，请使用变量。
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/secrets-and-variables.png)
 
 您可以使用：* **变量** 如果您需要存储非敏感配置值。它们可以公开访问和查看，并将自动添加到与您的空间重复的空间中。
 * **秘密** 用于存储访问令牌、API 密钥或任何敏感值或凭据。它们是私有的，一旦设置，就无法从空间的设置页面读取它们的值。它们不会添加到从您的存储库复制的空间中。
@@ -88,7 +93,7 @@ print(os.getenv('MODEL_REPO_ID'))
 
 ## 复制空间
 
-如果您想使用另一个演示作为初始模板来构建新演示，则复制空间会很有用。如果您希望有一个单独的升级空间供您快速推理使用，那么重复空间也很有用。如果您想复制一个空间，可以单击该空间右上角的三个点，然后单击“**复制此空间**”。完成此操作后，您将能够更改以下属性：
+如果您想使用另一个演示作为初始模板来构建新演示，则复制空间会很有用。如果您想拥有一个单独的升级空间供您快速推理使用，那么重复空间也很有用。如果您想复制一个空间，可以单击该空间右上角的三个点，然后单击“**复制此空间**”。完成此操作后，您将能够更改以下属性：
 
 * 所有者：复制的空间可以位于您的帐户或您具有写入权限的任何组织下
 * 空间名称
@@ -139,7 +144,13 @@ print(os.getenv('MODEL_REPO_ID'))
 
 您可以轻松地在本地克隆您的 Space 存储库。首先单击空间页面右上角的下拉菜单：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/SpacesCloneRepo2.png)
+
 选择“克隆存储库”，然后您将能够按照说明使用 HTTPS 或 SSH 将 Space 存储库克隆到本地计算机。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/HttpsClone2.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/SSHClone2.png)
 
 ## 在 Hub 上链接模型和数据集
 
@@ -157,7 +168,5 @@ pinned: false
 models:
 - reach-vb/musicgen-large-fp16-endpoint
 - reach-vb/wav2vec2-large-xls-r-1B-common_voice7-lt-ft
-```
-
-### DDUF
-https://huggingface.co/docs/hub/dduf.md
+```### 处理空间依赖性
+https://huggingface.co/docs/hub/spaces-dependency.md

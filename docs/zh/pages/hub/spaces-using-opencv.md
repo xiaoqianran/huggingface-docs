@@ -8,5 +8,5 @@
 
 看一个例子，[see this Gradio project](https://huggingface.co/spaces/templates/gradio_opencv/tree/main)。
 
-### 计费
-https://huggingface.co/docs/hub/billing.md
+### 更多创建空间的方法
+https://huggingface.co/docs/hub/spaces-more-ways-to-create.md

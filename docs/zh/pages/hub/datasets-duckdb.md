@@ -5,6 +5,8 @@
 [DuckDB](https://github.com/duckdb/duckdb) 是一个进程内 SQL [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) 数据库管理系统。
 您可以使用 Hugging Face 路径 (`hf://`) 访问 Hub 上的数据：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/duckdb_hf_url.png)
+
 [DuckDB CLI](https://duckdb.org/docs/api/cli/overview.html)（命令行界面）是一个单一的、无依赖性的可执行文件。 
 还有其他可用于运行 DuckDB 的 API，包括 Python、C++、Go、Java、Rust 等。有关更多详细信息，请访问他们的 [clients](https://duckdb.org/docs/api/overview.html) 页面。
 
@@ -12,7 +14,7 @@
 > 安装详情请访问[installation page](https://duckdb.org/docs/installation)。
 
 > [!提示]
-> 如果您使用 `hf` CLI，则可以直接使用 [⟦T15⟧](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql) 运行 DuckDB 查询，例如`hf datasets sql "SELECT * FROM hf_dataset('stanfordnlp/imdb') LIMIT 3"`。门控和私有数据集的身份验证是根据您登录的令牌自动配置的，并且 `--format json` 返回机器可读的输出。
+> 如果您使用 `hf` CLI，您可以直接使用 [⟦T15⟧](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql) 运行 DuckDB 查询，例如`hf datasets sql "SELECT * FROM hf_dataset('stanfordnlp/imdb') LIMIT 3"`。门控和私有数据集的身份验证是根据您登录的令牌自动配置的，并且 `--format json` 返回机器可读的输出。
 
 从版本 `v0.10.3` 开始，DuckDB CLI 包含对通过具有 `hf://` 方案的 URL 访问 Hugging Face Hub 上的数据集的本机支持。以下是您可以利用这个强大工具的一些功能：
 
@@ -127,7 +129,5 @@ COPY tbl TO 'hf://datasets/username/my-dataset/out.parquet';
 > [!提示]
 > 使用`PARTITION_BY`根据分区键将表拆分为多个文件：`COPY tbl TO 'hf://datasets/username/my-dataset/out-directory' (FORMAT parquet, PARTITION_BY (year, month));`。文件根据分区键值放置在正确的子目录中，例如`'hf://datasets/username/my-dataset/out-directory/year=2026/month=1/data_1.parquet'`。
 
-由于数据集是 git 存储库，因此每个新文件都是数据集历史记录中的提交。
-
-### 管理组织
-https://huggingface.co/docs/hub/organizations-managing.md
+由于数据集是 git 存储库，因此每个新文件都是数据集历史记录中的提交。### 私有和门控数据集的身份验证
+https://huggingface.co/docs/hub/datasets-duckdb-auth.md

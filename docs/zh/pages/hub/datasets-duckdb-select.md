@@ -2,7 +2,7 @@
 
 # 查询数据集
 
-查询数据集是数据分析的基本步骤。在这里，我们将指导您使用各种方法查询数据集。
+Querying datasets is a fundamental step in data analysis. Here, we'll guide you through querying datasets using various methods.
 
 有[several ways](https://duckdb.org/docs/data/parquet/overview.html)来选择您的数据。
 
@@ -51,7 +51,7 @@ SELECT COUNT(*) FROM 'hf://datasets/jamescalam/world-cities-geo/*.jsonl';
 
 ```
 
-您还可以使用 `read_parquet` 函数（或其别名 `parquet_scan`）查询 Parquet 文件。此函数与其他 [parameters](https://duckdb.org/docs/data/parquet/overview.html#parameters) 一起，提供了处理 Parquet 文件的灵活性，特别是如果它们没有 `.parquet` 扩展名。让我们使用同一数据集中自动转换的 Parquet 文件来探索这些函数。
+You can also query Parquet files using the `read_parquet` function (or its alias `parquet_scan`). This function, along with other [parameters](https://duckdb.org/docs/data/parquet/overview.html#parameters), provides flexibility in handling Parquet files specially if they dont have a `.parquet` extension. Let's explore these functions using the auto-converted Parquet files from the same dataset.
 
 使用[read_parquet](https://duckdb.org/docs/guides/file_formats/query_parquet.html)功能选择：
 
@@ -69,7 +69,7 @@ SELECT * FROM read_parquet('hf://datasets/jamescalam/world-cities-geo@~parquet/d
 
 ```
 
-读取与 glob 模式匹配的所有文件，并包含指定每行来自哪个文件的文件名列：
+Read all files that match a glob pattern and include a filename column specifying which file each row came from:
 
 ```bash
 SELECT city, country, filename FROM read_parquet('hf://datasets/jamescalam/world-cities-geo@~parquet/default/**/*.parquet', filename = true) LIMIT 3;
@@ -87,7 +87,7 @@ SELECT city, country, filename FROM read_parquet('hf://datasets/jamescalam/world
 
 ## 获取元数据和模式
 
-[parquet_metadata](https://duckdb.org/docs/data/parquet/metadata.html) 函数可用于查询 Parquet 文件中包含的元数据。
+The [parquet_metadata](https://duckdb.org/docs/data/parquet/metadata.html) function can be used to query the metadata contained within a Parquet file.
 
 ```bash
 SELECT * FROM parquet_metadata('hf://datasets/jamescalam/world-cities-geo@~parquet/default/train/0000.parquet');
@@ -125,7 +125,7 @@ DESCRIBE SELECT * FROM 'hf://datasets/jamescalam/world-cities-geo@~parquet/defau
 
 ```
 
-获取内部架构（不包括文件名）：
+Fetch the internal schema (excluding the file name):
 
 ```bash
 SELECT * EXCLUDE (file_name) FROM parquet_schema('hf://datasets/jamescalam/world-cities-geo@~parquet/default/train/0000.parquet');
@@ -148,7 +148,7 @@ SELECT * EXCLUDE (file_name) FROM parquet_schema('hf://datasets/jamescalam/world
 
 ```
 
-## 获取统计数据`SUMMARIZE` 命令可用于通过查询获取各种聚合（min、max、approx_unique、avg、std、q25、q50、q75、count）。它返回这些统计信息以及列名、列类型和 NULL 值的百分比。
+## 获取统计数据The `SUMMARIZE` command can be used to get various aggregates over a query (min, max, approx_unique, avg, std, q25, q50, q75, count). It returns these statistics along with the column name, column type, and the percentage of NULL values.
 
 ```bash
 SUMMARIZE SELECT latitude, longitude FROM 'hf://datasets/jamescalam/world-cities-geo@~parquet/default/train/0000.parquet';
@@ -163,5 +163,5 @@ SUMMARIZE SELECT latitude, longitude FROM 'hf://datasets/jamescalam/world-cities
 
 ```
 
-###达斯克
-https://huggingface.co/docs/hub/datasets-dask.md
+### 执行SQL操作
+https://huggingface.co/docs/hub/datasets-duckdb-sql.md

@@ -349,5 +349,5 @@ widget:
       - 9.8
       - 12.6
   example_title: "Wine"
-```### 会话跟踪格式
-https://huggingface.co/docs/hub/session-traces-format.md
+```### 常见问题
+https://huggingface.co/docs/hub/models-faq.md

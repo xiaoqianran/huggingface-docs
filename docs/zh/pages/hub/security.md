@@ -1,29 +1,10 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 安全
+# 安全模型
 
-Hugging Face Hub 提供多种安全功能，以确保您的代码和数据的安全。除了为模型、数据集和空间提供[private repositories](./repositories-settings#private-repositories)之外，该中心还支持访问令牌、资源组、MFA、提交签名、恶意软件扫描等。
+Xet 存储对 Hugging Face 中存储的所有块提供重复数据删除。这是通过加密哈希以隐私敏感的方式完成的。块的内容受到保护并与存储库权限相关联，即您只能读取重现您有权访问的文件所需的块，而不能读取更多块。
 
-Hugging Face 符合 GDPR 规定。如果您需要合同或特定数据存储，我们建议您查看我们的[Team & Enterprise Support](https://huggingface.co/support)。 Hugging Face 还可以通过 [Enterprise Plan](https://huggingface.co/pricing) 提供业务伙伴附录或 GDPR 数据处理协议。 
+有关如何以保护隐私的方式完成重复数据删除的更多信息和细节，请参阅[Xet Protocol Specification](https://huggingface.co/docs/xet/deduplication)。
 
-Hugging Face 也是[SOC2 Type 2 certified](https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/aicpasoc2report.html)，这意味着我们为客户提供安全认证，并积极监控和修补任何安全漏洞。
-
-对于任何其他安全问题，请随时向我们发送电子邮件：security@huggingface.co。
-
-## 内容
-
-- [User Access Tokens](./security-tokens)
-- [Two-Factor Authentication (2FA)](./security-2fa)
-- [Passkeys](./security-passkeys)
-- [Git over SSH](./security-git-ssh)
-- [Signing commits with GPG](./security-gpg)
-- [Single Sign-On (SSO)](./security-sso)
-- [Advanced Access Control (Resource Groups)](./security-resource-groups)
-- [Malware Scanning](./security-malware)
-- [Pickle Scanning](./security-pickle)
-- [Secrets Scanning](./security-secrets)
-- [Third-party scanner: Protect AI](./security-protectai)
-- [Third-party scanner: JFrog](./security-jfrog)
-
-### Webhook 指南：为模型和数据集设置自动元数据质量审查
-https://huggingface.co/docs/hub/webhooks-guide-metadata-review.md
+### 遥测
+https://huggingface.co/docs/hub/xet/telemetry.md

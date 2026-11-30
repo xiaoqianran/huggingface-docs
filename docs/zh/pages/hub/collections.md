@@ -103,5 +103,5 @@
 
 我们正在努力改进集合，因此如果您有任何错误、疑问或希望添加新功能，请在 [dedicated discussion](https://huggingface.co/spaces/huggingface/HuggingDiscussions/discussions/12) 中发布消息。
 
-### 空格
-https://huggingface.co/docs/hub/spaces.md
+### GitHub 操作
+https://huggingface.co/docs/hub/repositories-github-actions.md

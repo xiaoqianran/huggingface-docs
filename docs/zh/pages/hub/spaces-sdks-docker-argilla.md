@@ -11,5 +11,5 @@ Argilla 是一个免费的开源工具，用于构建和迭代人工智能数据
 
 在 Spaces 上开始使用 Argilla 的最佳位置是 [this guide](http://docs.argilla.io/latest/getting_started/quickstart/)。
 
-### 在 Hugging Face 中使用 spaCy
-https://huggingface.co/docs/hub/spacy.md
+### 空间 Livebook
+https://huggingface.co/docs/hub/spaces-sdks-docker-livebook.md

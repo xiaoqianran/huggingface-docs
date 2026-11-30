@@ -2,8 +2,7 @@
 
 # DDUF
 
-    
-     
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/DDUF/DDUF-Banner.svg)
 
 ## 概述
 
@@ -157,12 +156,12 @@ ZIP 有几个优点：
 ### 我可以修改 DDUF 文件吗？
 
 不。目前，DDUF 文件被设计为不可变的。要更新模型，请创建新的 DDUF 文件。
-	
+
 ### 哪些框架/应用程序支持 DDUF？
-	
+
 - [Diffusers](https://github.com/huggingface/diffusers)
-	
+
 我们不断接触其他库和框架。如果您有兴趣为您的项目添加支持，请在 [DDUF org](https://huggingface.co/spaces/DDUF/README/discussions) 中打开讨论。
 
-### 小部件示例
-https://huggingface.co/docs/hub/models-widgets-examples.md
+### 古夫
+https://huggingface.co/docs/hub/gguf.md

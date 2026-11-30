@@ -34,5 +34,5 @@ Nightwatch 是一款仅适用于企业客户的付费附加组件。价格反映
 >
 > 如果这是意外情况，您可以再次将数据集设为私有并查看管理员帐户的最近活动。我们可以共享时间线和两个 IP 地址来帮助您进行调查。
 
-### 使用空格作为组织卡
-https://huggingface.co/docs/hub/spaces-organization-cards.md
+### 审核日志
+https://huggingface.co/docs/hub/audit-logs.md

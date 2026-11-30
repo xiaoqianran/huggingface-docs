@@ -48,5 +48,5 @@ export HF_TOKEN="REDACTED"
 
 有关身份验证的更多信息，请参阅 [Hugging Face authentication](/docs/huggingface_hub/main/en/quick-start#authentication) 文档。
 
-### 后续步骤
-https://huggingface.co/docs/hub/repositories-next-steps.md
+### 查询数据集
+https://huggingface.co/docs/hub/datasets-duckdb-select.md

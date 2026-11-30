@@ -16,7 +16,7 @@ Livebook 的一些最令人兴奋的功能包括：
 
 只需点击几下，您就可以在 Space 中启动并运行 Livebook。单击下面的按钮开始使用 Livebook 的 Docker 模板创建新空间：
 
-    
+[⟦T1⟧](http://huggingface.co/new-space?template=livebook-dev/livebook)
 
 然后：
 
@@ -30,7 +30,7 @@ Livebook 的一些最令人兴奋的功能包括：
 这将开始使用 Livebook 的 Docker 镜像构建您的空间。空间的可见性必须设置为公开，Livebook 中的智能单元功能才能正常运行。但是，您的 Livebook 实例将受到 Livebook 身份验证的保护。
 
 > [!提示]
-> 智能单元是一种 Livebook 单元，它提供用于完成特定任务的 UI 组件。任务的代码是根据用户与 UI 的交互自动生成的，从而可以更快地完成高级任务，而无需从头开始编写代码。
+> [Smart cell](https://livebook.dev/blog/v0-6-automate-and-learn-with-smart-cells) 是一种 Livebook 单元，它提供用于完成特定任务的 UI 组件。任务的代码是根据用户与 UI 的交互自动生成的，从而可以更快地完成高级任务，而无需从头开始编写代码。
 
 应用程序构建完成后，转到空间中的“应用程序”选项卡并使用您之前设置的密码登录您的 Livebook：
 
@@ -44,7 +44,7 @@ Livebook 的一些最令人兴奋的功能包括：
 
 ## Livebook 与拥抱脸部模型的集成
 
-Livebook 有一个 [official integration with Hugging Face models](https://livebook.dev/integrations/hugging-face)。借助此功能，您只需点击几下即可在 Livebook 中运行各种机器学习模型。
+Livebook 有一个[official integration with Hugging Face models](https://livebook.dev/integrations/hugging-face)。借助此功能，您只需点击几下即可在 Livebook 中运行各种机器学习模型。
 
 这是一个演示如何执行此操作的快速视频：
 
@@ -63,5 +63,5 @@ Livebook 有一个 [official integration with Hugging Face models](https://liveb
 
 如果您有改进建议或需要具体支持，请加入[Livebook community on GitHub](https://github.com/livebook-dev/livebook/discussions)。
 
-### 在拥抱脸部时使用 SpanMarker
-https://huggingface.co/docs/hub/span_marker.md
+### 空间标签工作室
+https://huggingface.co/docs/hub/spaces-sdks-docker-label-studio.md

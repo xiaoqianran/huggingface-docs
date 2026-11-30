@@ -95,5 +95,5 @@ SELECT COUNT(*) FROM 'output.parquet';
 
 就是这样！您已成功合并两个数据集、导出结果并将其上传到 Hugging Face Hub。
 
-### 使用 Docker 镜像
-https://huggingface.co/docs/hub/jobs-images.md
+### 执行向量相似度搜索
+https://huggingface.co/docs/hub/datasets-duckdb-vector-similarity-search.md

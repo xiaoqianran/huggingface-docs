@@ -9,11 +9,13 @@ Hugging Face Jobs 让您可以在 Hugging Face 基础设施上运行计算任务
 
 作业计费基于硬件使用情况并按分钟计算：作业在请求的硬件上运行的每分钟都会向您收费。
 
-在作业的生命周期中，仅在作业启动或运行时才计费。这意味着构建过程中没有任何成本。
+在作业的生命周期中，仅在作业启动或运行时才会计费。这意味着构建过程中没有任何成本。
 
 如果正在运行的作业开始失败，它将自动暂停并停止计费。
 
 ## 定价
+
+<!-- STRETCH TABLES -->
 
 作业根据所使用的硬件按分钟计费。例如，`a10g-small` 上 10 分钟的计费时间大约需要 0.17 美元的硬件费用。
 
@@ -22,7 +24,7 @@ Hugging Face Jobs 让您可以在 Hugging Face 基础设施上运行计算任务
 ＃＃＃ 中央处理器| **硬件** | **CPU** | **内存** | **临时存储** | **每小时价格** |
 |------------------------ |-------------- |------------- |---------------------- | ----------------- |
 | CPU基础| 2 个虚拟CPU | 16GB| 50GB| 0.01 美元 |
-| CPU升级 | 8 个 vCPU | 32GB| 50GB| 0.03 美元 |
+| CPU升级| 8 个 vCPU | 32GB| 50GB| 0.03 美元 |
 |中央处理器XL | 16 个 vCPU | 124GB| 1000 GB | 1.00 美元 |
 | CPU性能| 32 个 vCPU | 256 GB | 256 GB 1024 GB | 1024 GB 1.90 美元 |
 
@@ -81,7 +83,7 @@ hf jobs run --namespace my-org-name ...
 ### 向资源组开具账单
 
 > [!警告]
-> 此功能是企业计划及以上版本的一部分。
+> 此功能是 [Enterprise](https://huggingface.co/enterprise) 及以上计划的一部分。
 
 如果您的组织设置了 [Resource Groups](./security-resource-groups)，您可以将作业成本归因于特定资源组。为此：
 
@@ -110,6 +112,8 @@ hf jobs run --namespace my-org-name --resource-group-id <resource-group-id> ...
 
 ### 查看当前计算使用情况您可以在 [Billing](https://huggingface.co/settings/billing) 页面的“计算使用情况”部分下查看作业的当前账单信息：
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/billing.png)
+
 有关计费的更多信息可以在 [dedicated Hub documentation](https://huggingface.co/docs/hub/en/billing) 中找到。
 
 ### 建议
@@ -135,5 +139,7 @@ hf jobs run --timeout 3h ...
 hf jobs cancel <job-id>
 ```
 
-### 如何向 ArXiv 添加空间
-https://huggingface.co/docs/hub/spaces-add-to-arxiv.md
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/cancel-job.png)
+
+### 管理工作
+https://huggingface.co/docs/hub/jobs-manage.md
