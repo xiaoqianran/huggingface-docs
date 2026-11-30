@@ -2,6 +2,8 @@
 
 [Lance](https://lance.org) is an open multimodal lakehouse table format for AI. You can use Hugging Face paths (`hf://`) to access Lance datasets on the Hub. This lets you scan and search large datasets on the Hugging Face Hub without having to copy the entire dataset locally.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/hf_x_lance.png)
+
 ## Getting Started
 
 To get started, pip install `pylance` and `pyarrow`:
@@ -259,5 +261,5 @@ Explore more Lance datasets on the [Hugging Face Hub](https://huggingface.co/dat
 and share your own Lance datasets with others in the community!
 You can visit [lance.org](https://lance.org/integrations/huggingface/) for more code snippets and examples.
 
-### Sign in with Hugging Face
-https://huggingface.co/docs/hub/oauth.md
+### Pandas
+https://huggingface.co/docs/hub/datasets-pandas.md

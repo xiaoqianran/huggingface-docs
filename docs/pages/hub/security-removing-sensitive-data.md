@@ -86,5 +86,5 @@ Old commits stay reachable by their SHA (in the web UI, the API, and with `git f
 - You need cached downloads invalidated
 - You need derived copies reset, such as Data Studio Parquet conversions (`refs/convert/*`) or Space builds
 
-### GGUF usage with llama.cpp
-https://huggingface.co/docs/hub/gguf-llamacpp.md
+### Malware Scanning
+https://huggingface.co/docs/hub/security-malware.md

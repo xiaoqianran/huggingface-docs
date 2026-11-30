@@ -2,6 +2,8 @@
 
 [Daft](https://daft.ai/) is a high-performance data engine providing simple and reliable data processing for any modality and scale. Daft has native support for reading from and writing to Hugging Face datasets.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/daft_hf.png)
+
 ## Getting Started
 
 To get started, pip install `daft` with the `huggingface` feature:
@@ -72,5 +74,5 @@ io_config = IOConfig(hf=HuggingFaceConfig(token="your_token"))
 df = daft.read_parquet("hf://datasets/username/dataset_name", io_config=io_config)
 ```
 
-### Hugging Face MCP Server
-https://huggingface.co/docs/hub/agents-mcp.md
+### Dask
+https://huggingface.co/docs/hub/datasets-dask.md

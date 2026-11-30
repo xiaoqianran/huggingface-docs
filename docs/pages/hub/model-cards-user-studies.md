@@ -33,7 +33,7 @@ These templates were then used to generate model cards for the top 200 most down
 Using this information, we returned back to our analysis of all model cards on the hub, coupled with suggestions from other researchers and peers at HF and additional research on the type of prompted information we could provide to users while they are creating model cards. These defaulted prompted text allowed us to satisfy the aims:
 
 1) For those who have not created model cards before or who do not usually make a model card or any other type of model documentation for their model’s, the prompted text enables these users to easily create a model card. This in turn increased the number of model cards created.
-   
+
 2) Users who already write model cards, the prompted text invites them to add more to their model card, further developing the content/standard of model cards. 
 
 ## User Study Details
@@ -108,6 +108,3 @@ We want to acknowledge and thank [Bibi Ofuya](https://www.figma.com/proto/qrPCjW
 
 **Please cite as:**
 Ozoani, Ezi and Gerchick, Marissa and Mitchell, Margaret. Model Card Guidebook. Hugging Face, 2022. https://huggingface.co/docs/hub/en/model-card-guidebook
-
-### JupyterLab on Spaces
-https://huggingface.co/docs/hub/spaces-sdks-docker-jupyter.md

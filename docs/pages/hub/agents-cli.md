@@ -41,5 +41,5 @@ claude
 - [Token Settings](https://huggingface.co/settings/tokens) - Manage your tokens
 - [Jobs Documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-jobs) - Compute jobs guide
 
-### Quickstart
-https://huggingface.co/docs/hub/jobs-quickstart.md
+### Hugging Face MCP Server
+https://huggingface.co/docs/hub/agents-mcp.md

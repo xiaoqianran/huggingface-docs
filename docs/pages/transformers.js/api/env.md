@@ -40,31 +40,39 @@ env.logLevel = LogLevel.ERROR;
 
 ### `env` : [`TransformersEnvironment`](./env#module_env.TransformersEnvironment)
 
-The global configuration object. See `TransformersEnvironment` below for the
-full set of fields.
-
 ## Type Definitions
 
-### TransformersEnvironment
+### TransformersEnvironmentSession
 
-Shape of the `env` object. Every field is mutable.
+Session-scopable variables that one pipeline or library can override without affecting others.
+
+**Properties**
+
+- `allowRemoteModels` (`boolean`) — Whether to allow loading of remote files, defaults to `true`.
+  If set to `false`, it will have the same effect as setting `local_files_only=true` when loading pipelines, models, tokenizers, processors, etc.
+- `remoteHost` (`string`) — Host URL to load models from. Defaults to the `HF_ENDPOINT` environment variable when set and not empty (read on access), otherwise the Hugging Face Hub.
+- `remotePathTemplate` (`string`) — Path template to fill in and append to `remoteHost` when loading models.
+- `allowLocalModels` (`boolean`) — Whether to allow loading of local files, defaults to `false` if running in-browser, and `true` otherwise.
+  If set to `false`, it will skip the local file check and try to load the model from the remote host.
+- `localModelPath` (`string`) — Path to load local models from. By default, it is `/models/` relative to the library's installed location when a file system is available (e.g., Node.js), and the `/models/` URL path otherwise (e.g., browsers).
+- `fetch` (`(input: string | URL, init?: any) => Promise<any>`) — The fetch function to use. Defaults to `fetch`.
+- `hfToken` (`string` | `null` | `undefined`) — Hugging Face access token to use for requests to the Hugging Face Hub. Defaults to the `HF_TOKEN` (or `HF_ACCESS_TOKEN`) environment variable, read on access. Set `null` to suppress inherited credentials.
+  The token is only sent over HTTPS to huggingface.co / hf.co, or to a custom `remoteHost` when both are set in the same session `env`
+  (e.g., `pipeline(task, model, { env: { remoteHost, hfToken } })`), so an `HF_ENDPOINT` host alone never receives it.
+- `cacheDir` (`string` | `null`) — The directory to use for caching files with the file system. By default, it is `.cache` relative to the library's installed location when a file system is available (e.g., Node.js), and `null` otherwise (e.g., browsers).
+
+### TransformersEnvironmentGlobal
+
+Global variables that describe runtime facts, backend singleton state, or application-owned infrastructure.
 
 **Properties**
 
 - `version` (`string`) — This version of Transformers.js.
 - `backends` (`{ onnx: Partial<Env> & { setLogLevel?: (logLevel: number) => void, getSupportedDevices?: () => DeviceType[] } }`) — Exposes backend environment settings that users can override.
 - `logLevel` (`number`) — The logging level. Use LogLevel enum values. Defaults to LogLevel.WARNING.
-- `allowRemoteModels` (`boolean`) — Whether to allow loading of remote files, defaults to `true`.
-  If set to `false`, it will have the same effect as setting `local_files_only=true` when loading pipelines, models, tokenizers, processors, etc.
-- `remoteHost` (`string`) — Host URL to load models from. Defaults to the Hugging Face Hub.
-- `remotePathTemplate` (`string`) — Path template to fill in and append to `remoteHost` when loading models.
-- `allowLocalModels` (`boolean`) — Whether to allow loading of local files, defaults to `false` if running in-browser, and `true` otherwise.
-  If set to `false`, it will skip the local file check and try to load the model from the remote host.
-- `localModelPath` (`string`) — Path to load local models from. By default, it is `/models/` relative to the library's installed location when a file system is available (e.g., Node.js), and the `/models/` URL path otherwise (e.g., browsers).
 - `useFS` (`boolean`) — Whether to use the file system to load files. By default, it is `true` if available.
 - `useBrowserCache` (`boolean`) — Whether to use Cache API to cache models. By default, it is `true` if available.
 - `useFSCache` (`boolean`) — Whether to use the file system to cache files. By default, it is `true` if available.
-- `cacheDir` (`string` | `null`) — The directory to use for caching files with the file system. By default, it is `.cache` relative to the library's installed location when a file system is available (e.g., Node.js), and `null` otherwise (e.g., browsers).
 - `useCustomCache` (`boolean`) — Whether to use a custom cache system (defined by `customCache`), defaults to `false`.
 - `customCache` (`CacheInterface` | `null`) — The custom cache to use. Defaults to `null`. This must be an object that
   implements the `match` and `put` functions of the Web Cache API. For more information, see https://developer.mozilla.org/en-US/docs/Web/API/Cache.
@@ -76,7 +84,12 @@ Shape of the `env` object. Every field is mutable.
   Requires the Cross-Origin Storage Chrome extension: [https://chromewebstore.google.com/detail/cross-origin-storage/denpnpcgjgikjpoglpjefakmdcbmlgih](https://chromewebstore.google.com/detail/cross-origin-storage/denpnpcgjgikjpoglpjefakmdcbmlgih).
   The `experimental_` prefix indicates that the underlying browser API is not yet standardized and may change or be
   removed without a major version bump. For more information, see [https://github.com/WICG/cross-origin-storage](https://github.com/WICG/cross-origin-storage).
-- `fetch` (`(input: string | URL, init?: any) => Promise<any>`) — The fetch function to use. Defaults to `fetch`.
 
-### backends/onnx
-https://huggingface.co/docs/transformers.js/api/backends/onnx.md
+### TransformersEnvironment
+
+Global configuration, combining application-wide and session-scopable settings.
+
+_Type:_ [`TransformersEnvironmentGlobal`](./env#module_env.TransformersEnvironmentGlobal) & [`TransformersEnvironmentSession`](./env#module_env.TransformersEnvironmentSession)
+
+### pipelines
+https://huggingface.co/docs/transformers.js/api/pipelines.md

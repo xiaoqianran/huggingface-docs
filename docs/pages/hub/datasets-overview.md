@@ -10,9 +10,11 @@ Each dataset is a [Git repository](./repositories) that contains the data requir
 
 Like models and spaces, you can search the Hub for datasets using the search bar in the top navigation or on the [main datasets page](https://huggingface.co/datasets). There's a large number of languages, tasks, and licenses that you can use to filter your results to find a dataset that's right for you.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-main.png)
+
 ## Privacy
 
 Since datasets are repositories, you can [toggle their visibility between private and public](./repositories-settings#private-repositories) through the Settings tab. If a dataset is owned by an [organization](./organizations), the privacy settings apply to all the members of the organization.
 
-### Perform vector similarity search
-https://huggingface.co/docs/hub/datasets-duckdb-vector-similarity-search.md
+### Dataset Cards
+https://huggingface.co/docs/hub/datasets-cards.md

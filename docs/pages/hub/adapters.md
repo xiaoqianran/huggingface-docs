@@ -51,6 +51,10 @@ adapter_infos = list_adapters(source="hf", model_name="FacebookAI/roberta-base")
 
 If you want to see how to load a specific model, you can click `Use in Adapters` and you will be given a working snippet that you can load it! 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-adapters_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-adapters_snippet2.png)
+
 ## Sharing your models
 
 For a full guide on sharing models with _Adapters_, we recommend checking out the [official guide](https://docs.adapterhub.ml/huggingface_hub.html#uploading-to-the-hub). 
@@ -75,5 +79,5 @@ This command creates a repository with an automatically generated model card and
 * _Adapters_ [paper](https://arxiv.org/abs/2311.11077)
 * Integration with Hub [docs](https://docs.adapterhub.ml/huggingface_hub.html)
 
-### Webhook guide: Process new files in a bucket with Jobs
-https://huggingface.co/docs/hub/webhooks-guide-bucket-jobs.md
+### AllenNLP
+https://huggingface.co/docs/hub/allennlp.md

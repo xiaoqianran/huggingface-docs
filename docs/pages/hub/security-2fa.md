@@ -14,8 +14,7 @@ Two-factor authentication is managed from the "Two-factor authentication" sectio
 
 To turn on two-factor authentication, you first need at least one method: add a passkey from the "Passkeys" section, or set up an authenticator app (see below). If you only have passkeys, click on "Turn on" in the "Two-factor authentication" section. Setting up an authenticator app turns on two-factor authentication automatically.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/two-factor-off.png)
 
 ### Set up an authenticator app
 
@@ -39,8 +38,7 @@ In Hugging Face Hub:
 1. Enter the six-digit pin number from your authentication device into "6-digit code from the app"
 2. Save
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/authenticator-app-setup.png)
 
 If you entered the correct pin and two-factor authentication wasn't already on, the Hub displays a list of recovery codes. Download them and keep them in a safe place.
 
@@ -53,8 +51,7 @@ To move to a new authenticator app, click on "Reset" next to "Authenticator app"
 
 When two-factor authentication is on, any of your [passkeys](./security-passkeys) can be used as the second step. If you don't have an authenticator app, your last passkey can't be removed: set up an authenticator app or turn off two-factor authentication first.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/two-factor-on.png)
 
 ## Recovery codes
 
@@ -63,8 +60,7 @@ Right after you've successfully turned on 2FA, you're requested to download a co
 - Each code can be used only **once** to sign in to your account
 - You should copy and print the codes, or download them for storage in a safe place. If you choose to download them, the file is called **huggingface-recovery-codes.txt**
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/recovery-codes.png)
 
 If you lose the recovery codes, or want to generate new ones, you can use the [Authentication settings](https://hf.co/settings/authentication) page.
 
@@ -84,11 +80,9 @@ When you sign in with 2FA enabled, the process is only slightly different than t
 
 If you [sign in with a passkey](./security-passkeys#sign-in-with-a-passkey) instead of your password, you aren't prompted for a second step.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/passkey-confirm.png)
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/two-fa/totp-confirm.png)
 
 ## Disable two-factor authentication
 
@@ -118,5 +112,5 @@ After you use a recovery code, you cannot re-use it. You can still use the other
 
 In case you've forgotten your password and lost access to your two-factor authentication credentials, you can reach out to support (website@huggingface.co) to regain access to your account. You'll be required to verify your identity using a recovery authentication factor, such as an SSH key or personal access token.
 
-### Using SpeechBrain at Hugging Face
-https://huggingface.co/docs/hub/speechbrain.md
+### Passkeys
+https://huggingface.co/docs/hub/security-passkeys.md

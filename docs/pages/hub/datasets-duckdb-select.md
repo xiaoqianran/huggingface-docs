@@ -163,5 +163,5 @@ SUMMARIZE SELECT latitude, longitude FROM 'hf://datasets/jamescalam/world-cities
 
 ```
 
-### Dask
-https://huggingface.co/docs/hub/datasets-dask.md
+### Perform SQL operations
+https://huggingface.co/docs/hub/datasets-duckdb-sql.md

@@ -17,7 +17,11 @@ For example, the following iframe embeds the Dataset Viewer for the `glue` datas
 
 You can also get the embed code directly from the Dataset Viewer interface. Click on the `Embed` button in the top right corner of the Dataset Viewer:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-main-button.png)
+
 It will open a modal with the iframe code that you can copy and paste into your webpage:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-main-button-modal.png)
 
 ## Parameters
 
@@ -34,7 +38,11 @@ All the parameters of the dataset viewer page can also be passed to the embedded
 
 You can get this code directly from the Dataset Viewer interface by performing the search, clicking on the `⋮` button then `Embed`:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-search-button.png)
+
 It will open a modal with the iframe code that you can copy and paste into your webpage:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-search-button-modal.png)
 
 ## Examples
 
@@ -46,25 +54,37 @@ Open a [pull request](https://github.com/huggingface/hub-docs/blob/main/docs/hub
 
 [`htahir1`](https://huggingface.co/htahir1) shares a [blog post](https://www.zenml.io/blog/embedding-huggingface-datasets-visualizations-with-zenml) showing how you can use the [ZenML](https://huggingface.co/zenml) integration with the Datasets Viewer to visualize a Hugging Face dataset within a  ZenML pipeline.
 
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-example-zenml.gif)](https://www.zenml.io/blog/embedding-huggingface-datasets-visualizations-with-zenml)
+
 ### Tool: Metaflow + Outerbounds
 
 [`eddie-OB`](https://huggingface.co/eddie-OB) shows in a [demo video](https://www.linkedin.com/posts/eddie-mattia_the-team-at-hugging-facerecently-released-activity-7219416449084272641-swIu) how to include the dataset viewer in Metaflow cards on [Outerbounds](https://huggingface.co/outerbounds).
+
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-example-outerbounds.png)](https://www.linkedin.com/posts/eddie-mattia_the-team-at-hugging-facerecently-released-activity-7219416449084272641-swIu)
 
 ### Tool: AutoTrain
 
 [`abhishek`](https://huggingface.co/abhishek) showcases how the dataset viewer is integrated into [AutoTrain](https://huggingface.co/autotrain) in a [demo video](https://x.com/abhi1thakur/status/1813892464144798171).
 
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-example-autotrain.png)](https://x.com/abhi1thakur/status/1813892464144798171)
+
 ### Datasets: Alpaca-style datasets gallery
 
 [`davanstrien`](https://huggingface.co/davanstrien) showcases the [collection of Alpaca-style datasets](https://huggingface.co/collections/librarian-bots/alpaca-style-datasets-66964d3e490f463859002588) in a [space](https://huggingface.co/spaces/davanstrien/collection_dataset_viewer).
+
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-example-gallery.png)](https://huggingface.co/spaces/davanstrien/collection_dataset_viewer)
 
 ### Datasets: Docmatix
 
 [`andito`](https://huggingface.co/andito) uses the embedded viewer in the [blog post](https://huggingface.co/blog/docmatix) announcing the release of [Docmatix](https://huggingface.co/datasets/HuggingFaceM4/Docmatix), a huge dataset for Document Visual Question Answering (DocVQA).
 
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-example-docmatix.png)](https://huggingface.co/blog/docmatix)
+
 ### App: Masader - Arabic NLP data catalogue
 
 [`Zaid`](https://huggingface.co/Zaid) [showcases](https://x.com/zaidalyafeai/status/1815365207775932576) the dataset viewer in [Masader - the Arabic NLP data catalogue0](https://arbml.github.io/masader//).
 
-### Spaces as Agent Tools
-https://huggingface.co/docs/hub/spaces-agents.md
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-viewer-embed-example-masader.png)](https://arbml.github.io/masader/)
+
+### SQL Console
+https://huggingface.co/docs/hub/datasets-viewer-sql-console.md

@@ -43,5 +43,5 @@ _Type:_ `keyof typeof DEVICE_TYPES`
 
 _Type:_ `keyof typeof DATA_TYPES`
 
-### models
-https://huggingface.co/docs/transformers.js/api/models.md
+### env
+https://huggingface.co/docs/transformers.js/api/env.md

@@ -1,42 +1,55 @@
-# Blog Articles for Organizations
+# Blog Articles
 
-> [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+Blog Articles let you publish long-form content directly on the Hub — model releases, research updates, tutorials, and announcements — and share them with the broader community. Articles can be published under your personal namespace or under an [organization](./organizations) you belong to.
 
-Blog Articles allow Team and Enterprise organizations to publish long-form content directly under your organization profile, enabling you to share model releases, research updates, and announcements with the broader community.
+## Who Can Publish Blog Articles
 
-## Publishing as an Organization
+To publish under **your personal namespace**, you need a confirmed email and must satisfy at least one of the following:
 
-When creating a new article at [huggingface.co/new-blog](https://huggingface.co/new-blog), select your organization from the dropdown to publish as the organization rather than as an individual. Once published, the article will appear on your organization's profile page.
+- You have an active [PRO](./pro) subscription.
+- You are a member of a [Team or Enterprise](https://huggingface.co/enterprise) organization (with `write` or `admin` role in that organization).
 
-## Featuring on the main Blog page
+Managed users (users provisioned through Enterprise IdP) cannot publish under their personal namespace.
 
-Articles published by eligible organizations are automatically featured in the main section of [huggingface.co/blog](https://huggingface.co/blog); other articles appear in the Community section. An article is featured when:
+To publish under an **organization namespace**, both must hold:
 
-- The organization is on a paid Team or Enterprise plan with **at least 30 seats**.
-- The article has a **thumbnail**. Articles published without a thumbnail are not featured.
+- The organization is on the [Team or Enterprise](https://huggingface.co/enterprise) plan.
+- You have the `contributor`, `write`, or `admin` role in that organization, or the `contributor` or `write` role in one of its [Resource Groups](./security-resource-groups). See [Blog Articles for Organizations](./enterprise-blog-articles#permissions) for details, and [Access Control in Organizations](./organizations-security) for more on roles.
 
-Eligibility is checked when the article is first published. Adding a thumbnail afterwards doesn't feature the article retroactively.
+See [Blog Articles for Organizations](./enterprise-blog-articles) for organization-specific details.
 
-To keep the main section varied, each organization can have one featured article at a time per two-week window. Publishing a new featured article unfeatures the organization's other featured articles from that window.
+## Creating a Blog Article
 
-## Permissions
+Go to [huggingface.co/new-blog](https://huggingface.co/new-blog) to start a new article. You can write in Markdown, embed media, and reference models, datasets, and Spaces hosted on the Hub.
 
-To publish blog articles under an organization namespace, members need one of the following:
+When creating the article, pick the namespace it should be published under from the dropdown:
 
-- The `contributor`, `write`, or `admin` role at the organization level. Contributors can only edit the articles they author.
-- The `contributor` or `write` role in a [Resource Group](./security-resource-groups). When creating the article, the author selects that Resource Group in the editor's access control setting. This lets members whose organization role is `no_access` or `read` publish articles without getting read and/or write access to the organization's repositories.
+- **Your username** — the article appears on your user profile.
+- **An organization** — the article appears on that organization's profile page.
 
-See [Access Control in Organizations](./organizations-security) for more details on roles.
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/blog-creation-editor.png)
 
-> [!NOTE]
-> On Enterprise plans and above, org admins can instead restrict who is allowed to write and publish organization blog articles through Resource Groups [Granular feature access](./security-resource-groups#granular-feature-access) settings.
+## Content Guidelines
+
+Published articles should fall into one of two categories:
+
+- **Explore an AI science or engineering concept.** For example, [Uncensor any LLM with abliteration](https://huggingface.co/blog/mlabonne/abliteration) and [KV Caching Explained: Optimizing Transformer Inference Efficiency](https://huggingface.co/blog/not-lain/kv-caching).
+- **Announce the release of an open source artifact**, such as a model, dataset, or tool. For example, [Welcome NVIDIA Cosmos 3](https://huggingface.co/blog/nvidia/cosmos-3-for-physical-ai) and [OlmoEarth v1.1](https://huggingface.co/blog/allenai/olmoearth-v1-1).
+
+## Editing an Article
+
+- Articles published under a user namespace can be edited by the original author and any coauthors listed on the article.
+- Articles published under an organization namespace can be edited by organization members with the `write` or `admin` role, and by `contributor` members listed as authors. If the article is assigned to a Resource Group, the member's role in that Resource Group applies instead of their organization role. Organization admins can always edit.
 
 ## Linking to Models and Datasets
 
-Articles mentioning a model or dataset owned by the same organization will automatically surface on that repo's page. See [Linking to Models and Datasets](./blog-articles#linking-to-models-and-datasets) for details.
+When a blog article mentions a model or dataset, and the article's author (user or organization) is the same as the repo's owner, the article will automatically appear in the sidebar of that model or dataset page under **"Article(s) mentioning [repo-id]"**. Up to three of the most recent matching articles are shown.
 
-See [Blog Articles](./blog-articles) for general information about authoring blog articles on the Hub.
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/blog-articles-mentioning-sidebar.png)
 
-### Image Dataset
-https://huggingface.co/docs/hub/datasets-image.md
+This makes it easy for visitors to discover related write-ups, release announcements, and research notes alongside the repository itself.
+
+If the article references a [Collection](./collections), every model and dataset in that collection is treated as linked — the article will surface on each member repo's page (subject to the same ownership rule).
+
+### Search
+https://huggingface.co/docs/hub/search.md

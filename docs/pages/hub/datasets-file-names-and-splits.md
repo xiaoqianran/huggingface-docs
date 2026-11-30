@@ -134,5 +134,5 @@ my_dataset_repository/
     └── random-00002-of-00003.csv
 ```
 
-### Using PEFT at Hugging Face
-https://huggingface.co/docs/hub/peft.md
+### Manual Configuration
+https://huggingface.co/docs/hub/datasets-manual-configuration.md

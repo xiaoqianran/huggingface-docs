@@ -16,5 +16,5 @@ This documentation focuses on the datasets functionality in the Hugging Face Hub
 - [Agent Traces](./agent-traces)
 - [Data files Configuration](./datasets-data-files-configuration)
 
-### Using SetFit with Hugging Face
-https://huggingface.co/docs/hub/setfit.md
+### Datasets Overview
+https://huggingface.co/docs/hub/datasets-overview.md

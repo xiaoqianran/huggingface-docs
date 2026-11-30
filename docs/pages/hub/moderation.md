@@ -7,11 +7,15 @@
 
 To report a repository, you can click the three dots at the top right of a repository. Afterwards, you can click "Report the repository". This will allow you to explain what's the reason behind the report (Ethical issue, legal issue, not working, or other) and a description for the report. Once you do this, a **public discussion** will be opened.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/repository-report.png)
+
 ## Reporting a comment
 
 To report a comment, click the three dots at the top right of a comment and select "Report". A modal will appear where you can describe the reason for your report — this will be reviewed by the Hugging Face moderation team.
 
 While submitting the report, you also have the option to **block the comment author** at the same time. You can also block a user directly from the comment menu without filing a report — see [Blocking a user](#blocking-a-user) below.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/comment-report.png)
 
 ## Blocking a user
 
@@ -25,5 +29,5 @@ There are two ways to block a user from a discussion comment:
 > [!NOTE]
 > You must have a confirmed email address on your account to block users.
 
-### Managing Spaces with GitHub Actions
-https://huggingface.co/docs/hub/spaces-github-actions.md
+### Paper Pages
+https://huggingface.co/docs/hub/paper-pages.md

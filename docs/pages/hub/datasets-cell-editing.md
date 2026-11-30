@@ -11,6 +11,8 @@ Cell editing is available when:
 
 Click **Toggle Edit Mode** to start editing the current split.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/cell-editing-toggle-light.png)
+
 ## Edit and stage changes
 
 In edit mode, editable cells show an edit action.
@@ -18,9 +20,13 @@ You can edit **string**, **number**, and **boolean** values (including setting v
 
 Edits are staged locally first and shown as an unsaved-changes counter, so you can review everything before committing.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/cell-editing-csv-light.png)
+
 ## Commit your edits
 
 Click **Commit**, update the commit message if needed, and confirm.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/cell-editing-commit-modal-light.png)
 
 > [!TIP]
 > Commits are optimized for large files: Data Studio computes the exact edited byte ranges and commits only those changes instead of rewriting the full file. Storage and upload on the Hub are handled efficiently with Xet-backed chunking and deduplication.
@@ -29,5 +35,5 @@ Click **Commit**, update the commit message if needed, and confirm.
 
 You can leave edit mode at any time. If you don't want to keep your staged edits, discard them before exiting edit mode.
 
-### Using Asteroid at Hugging Face
-https://huggingface.co/docs/hub/asteroid.md
+### Configure the Dataset Viewer
+https://huggingface.co/docs/hub/datasets-viewer-configure.md

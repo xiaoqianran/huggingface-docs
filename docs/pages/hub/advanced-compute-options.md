@@ -1,7 +1,7 @@
 # Advanced Compute Options
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Team & Enterprise organizations gain access to advanced compute options to accelerate their machine learning journey.
 
@@ -9,16 +9,7 @@ Team & Enterprise organizations gain access to advanced compute options to accel
 
 ZeroGPU is a dynamic GPU allocation system that optimizes AI deployment on Hugging Face Spaces. By automatically allocating and releasing NVIDIA RTX Pro 6000 Blackwell GPUs (96GB VRAM) as needed, organizations can efficiently serve their AI applications without dedicated GPU instances.
 
-  <img
-    class="block dark:hidden m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/advanced-compute-options-zero.png"
-    alt="screenshot of Hugging Face Advanced Compute Options (ZeroGPU)"
-  />
-  <img
-    class="hidden dark:block m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/dark-advanced-compute-options-zero.png"
-    alt="screenshot of Hugging Face Advanced Compute Options (ZeroGPU)"
-  />
+![screenshot of Hugging Face Advanced Compute Options (ZeroGPU)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/advanced-compute-options-zero.png)
 
 **Key benefits for organizations**
 
@@ -29,5 +20,5 @@ ZeroGPU is a dynamic GPU allocation system that optimizes AI deployment on Huggi
 
 [Learn more about ZeroGPU →](https://huggingface.co/docs/hub/spaces-zerogpu)
 
-### Pickle Scanning
-https://huggingface.co/docs/hub/security-pickle.md
+### Advanced Security
+https://huggingface.co/docs/hub/enterprise-advanced-security.md

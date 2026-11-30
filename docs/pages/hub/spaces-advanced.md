@@ -12,5 +12,5 @@
 - [How to handle URL parameters in Spaces](./spaces-handle-url-parameters)
 - [How to get user status and plan in Spaces](./spaces-get-user-plan)
 
-### Hub Local Cache
-https://huggingface.co/docs/hub/local-cache.md
+### Using OpenCV in Spaces
+https://huggingface.co/docs/hub/spaces-using-opencv.md

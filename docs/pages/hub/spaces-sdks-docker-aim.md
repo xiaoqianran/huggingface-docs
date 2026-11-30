@@ -12,9 +12,11 @@ In the following sections, you'll learn how to deploy Aim on the Hugging Face Hu
 
 You can deploy Aim on Spaces with a single click!
 
-    
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?template=aimstack/aim)
 
 Once you have created the Space, you'll see the `Building` status, and once it becomes `Running,` your Space is ready to go!
+
+![Creating an Aim Space](https://user-images.githubusercontent.com/23078323/231592155-869148a0-9a92-475f-8ebe-34d4deb2abc2.png)
 
 Now, when you navigate to your Space's **App** section, you can access the Aim UI.
 
@@ -54,7 +56,7 @@ Here is what to expect:
 Filter your runs using Aim’s Pythonic search. You can write pythonic [queries against](https://aimstack.readthedocs.io/en/latest/using/search.html) EVERYTHING you have tracked - metrics, hyperparams etc. Check out some [examples](https://huggingface.co/aimstack) on HF Hub Spaces.
 
 > [!TIP]
-> Note that if your logs are in TensorBoard format, you can easily convert them to Aim with one command and use the many advanced and high-performant training run comparison features available.
+> Note that if your logs are in TensorBoard format, you can easily convert [them to Aim with one command](https://aimstack.readthedocs.io/en/latest/quick_start/convert_data.html#show-tensorboard-logs-in-aim) and use the many advanced and high-performant training run comparison features available.
 
 ## More on HF Spaces
 
@@ -67,5 +69,5 @@ If you have improvement suggestions or need support, please open an issue on [Ai
 
 The [Aim community Discord](https://github.com/aimhubio/aim#-community) is also available for community discussions.
 
-### Webhook guide: Setup an automatic system to re-train a model when a dataset changes
-https://huggingface.co/docs/hub/webhooks-guide-auto-retrain.md
+### Shiny on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-shiny.md

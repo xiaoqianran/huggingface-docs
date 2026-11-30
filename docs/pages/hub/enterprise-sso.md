@@ -1,7 +1,7 @@
 # Single Sign-On (SSO)
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Hugging Face offers two distinct SSO models, each designed for different organizational needs. Understanding the differences between these two approaches is key to choosing the right setup for your team.
 
@@ -9,7 +9,7 @@ Hugging Face offers two distinct SSO models, each designed for different organiz
 
 |  | **Basic SSO** | **Managed SSO** |
 | --- | --- | --- |
-| **Plan** | Team & Enterprise | Enterprise Plus |
+| **Plan** | [Team & Enterprise](https://huggingface.co/enterprise) | [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) |
 | **Scope** | Organization resources only | Entire Hugging Face platform |
 | **Replaces the Hugging Face login** | No — users keep their existing Hugging Face credentials | Yes — your IdP becomes the only login method |
 | **User accounts** | Users keep their personal Hugging Face account | Accounts are owned and managed by the organization |
@@ -60,5 +60,5 @@ Both models support SAML 2.0 and OIDC protocols and can be integrated with popul
 - [User Management](./security-sso-user-management) — Role mapping, resource group mapping, session timeout, and more
 - [Configuration Guides](./security-sso-configuration-guides) — Step-by-step setup instructions for Okta, Microsoft Entra ID, and Google Workspace
 
-### Moderation
-https://huggingface.co/docs/hub/moderation.md
+### Storage Regions
+https://huggingface.co/docs/hub/storage-regions.md

@@ -12,6 +12,8 @@ We partnered with Protect AI to provide scanning in order to make the Hub safer.
 
 Our frontend has been redesigned specifically for this purpose, in order to accommodate for new scanners:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/third-party-scans-list.png)
+
 Here is an example repository you can check out to see the feature in action: [mcpotato/42-eicar-street](https://huggingface.co/mcpotato/42-eicar-street).
 
 ## Model security refresher
@@ -22,5 +24,5 @@ As Hugging Face has become a popular platform for model sharing, we’d like to 
 
 Pickle is not the only exploitable format out there, [see for reference](https://github.com/Azure/counterfit/wiki/Abusing-ML-model-file-formats-to-create-malware-on-AI-systems:-A-proof-of-concept) how one can exploit Keras Lambda layers to achieve arbitrary code execution.
 
-### Paper Pages
-https://huggingface.co/docs/hub/paper-pages.md
+### JFrog
+https://huggingface.co/docs/hub/security-jfrog.md

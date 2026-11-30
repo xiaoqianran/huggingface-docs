@@ -6,5 +6,5 @@ This means adding `python3-opencv` to the `packages.txt` file, and adding `openc
 
 To see an example, [see this Gradio project](https://huggingface.co/spaces/templates/gradio_opencv/tree/main).
 
-### Billing
-https://huggingface.co/docs/hub/billing.md
+### More ways to create Spaces
+https://huggingface.co/docs/hub/spaces-more-ways-to-create.md

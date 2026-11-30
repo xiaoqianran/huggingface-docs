@@ -18,9 +18,9 @@ The **Session Trace Simple Format (STS-Format)** is a [JSONL](https://jsonlines.
 | `name`    | no       | human-readable title                              |
 | …         | no       | any extra metadata is allowed and ignored         |
 
-`harness` is the key field: it is **the id of the harness**, and it tells the Hub which renderer, icon, and label to use for the session. Currently recognized ids: `llama.app`. It is very easy to add a new harness identifier here.
+Set `harness` in the session header to an ID you choose for your harness. For example, Llama uses `"harness": "llama.app"`.
 
-> Building a harness of your own? Ping us and we'll add an icon and label for it so your sessions render with your branding.
+> Do you want a custom icon for your harness? Ping us and we'll add it so your sessions render with your branding.
 
 ## 2. Messages (every following line)
 
@@ -60,5 +60,28 @@ Upload the resulting `.jsonl` to a [Dataset](https://huggingface.co/datasets) or
 
 If you'd rather not adopt the shape above, you can emit **Pi's session format** ([session-format.md](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/session-format.md)), which the Hub already supports. In that case, add a `harness: "..."` field to Pi's session-header line as well, so the Hub can attribute the trace to your harness.
 
-### Use Ollama with any GGUF Model on Hugging Face Hub
-https://huggingface.co/docs/hub/ollama.md
+### Other
+https://huggingface.co/docs/hub/other.md
+
+# Organizations, Security, and the Hub API
+
+## Contents
+
+- [Organizations](./organizations)
+  - [Managing Organizations](./organizations-managing)
+  - [Organization Cards](./organizations-cards)
+  - [Access control in organizations](./organizations-security)
+- [Team & Enterprise](./enterprise)
+- [Moderation](./moderation)
+- [Billing](./billing)
+- [Digital Object Identifier (DOI)](./doi)
+- [Security](./security)
+  - [User Access Tokens](./security-tokens)
+  - [Signing commits with GPG](./security-gpg)
+  - [Malware Scanning](./security-malware)
+  - [Pickle Scanning](./security-pickle)
+- [Hub API Endpoints](./api)
+  - [Webhooks](./webhooks)
+
+### Billing
+https://huggingface.co/docs/hub/billing.md

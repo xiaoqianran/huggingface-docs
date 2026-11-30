@@ -544,5 +544,5 @@ hf jobs labels <job_id> --name daily-report
 hf jobs labels <job_id> --clear
 ```
 
-### Migrating to Managed SSO
-https://huggingface.co/docs/hub/enterprise-managed-sso-migration.md
+### Using Docker images
+https://huggingface.co/docs/hub/jobs-images.md

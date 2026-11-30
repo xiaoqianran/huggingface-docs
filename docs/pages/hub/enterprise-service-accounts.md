@@ -1,7 +1,7 @@
 # Service Accounts
 
 > [!WARNING]
-> This feature is part of the Enterprise and Enterprise Plus plans.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) and [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plans.
 
 Service accounts are organization-owned identities designed for programmatic access to your organization's resources, such as CI/CD pipelines, automation scripts, and backend integrations. Unlike a personal member account, a service account is not tied to an individual person: it belongs to the organization and is managed by its administrators.
 
@@ -11,8 +11,7 @@ Because a service account is decoupled from any individual, it keeps automated w
 
 As an organization administrator, go to the **Service Accounts** section of your organization settings to create and manage service accounts.
 
-  
-  
+![Creating a new service account from the organization settings.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/service-account-create.png)
 
 When creating a service account, you provide:
 
@@ -41,8 +40,7 @@ Tokens can also be allowed to work with [gated repositories](./models-gated) out
 
 To give a token access to only some of those gated repositories, leave **Read contents of gated repos the service account has access to** unchecked and select them individually under the per-repository permissions instead.
 
-  
-  
+![Creating a new access token with fine-grained permissions for a service account.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/service-account-create-token.png)
 
 From the service account's page, administrators can:
 
@@ -65,10 +63,7 @@ Service account tokens can be used to access your organization's [Storage Bucket
 1. Go to the service account's page. [Create a token](#managing-access-tokens) with the **Create new token** button if you don't already have one. The token's permissions become the S3 credentials' permissions.
 2. Find the token in the list, open its dropdown menu, and choose **Generate S3 credentials**.
 
-   
-   
-   
-   
+   ![Generate S3 credentials option in service account token's dropdown menu](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/service-account-generate-s3-credentials.png)
 
 3. Copy the generated **access key ID** (prefixed `HFAK…`) and **secret access key** somewhere safe — the secret is shown only once. If you lose it, use **Invalidate and refresh S3 credentials** to generate a new pair. The previous access key stops working immediately.
 
@@ -83,7 +78,7 @@ If a token has the [Network Security exemption](#network-security-exemption) ena
 ### Network Security exemption
 
 > [!WARNING]
-> This option is part of the Enterprise Plus plan.
+> This option is part of the [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plan.
 
 If your organization uses [Network Security](./enterprise-network-security) settings, service account tokens are subject to them like any other credential: they only work from your organization's IP ranges, and the Content Access Policy applies to what they can reach.
 
@@ -105,5 +100,5 @@ Because an exempt token is no longer protected by your network perimeter, the to
 
 Service accounts are not counted as billable members of your organization, so creating them does not consume a paid seat in your plan.
 
-### Agent Traces
-https://huggingface.co/docs/hub/agent-traces.md
+### Publisher Analytics
+https://huggingface.co/docs/hub/publisher-analytics.md

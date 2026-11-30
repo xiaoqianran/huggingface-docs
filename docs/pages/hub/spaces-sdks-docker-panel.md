@@ -8,9 +8,11 @@ Visit [Panel documentation](https://panel.holoviz.org/) to learn more about maki
 
 You can deploy Panel on Spaces with just a few clicks:
 
-  
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?template=Panel-Org/panel-template)
 
 There are a few key parameters you need to define: the Owner (either your personal account or an organization), a Space name, and Visibility. In case you intend to execute computationally intensive deep learning models, consider upgrading to a GPU to boost performance. 
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-panel.png)
 
 Once you have created the Space, it will start out in “Building” status, which will change to “Running” once your Space is ready to go. 
 
@@ -18,9 +20,13 @@ Once you have created the Space, it will start out in “Building” status, whi
 
 When your Space is built and ready, you will see this image classification Panel app which will let you fetch a random image and run the OpenAI CLIP classifier model on it. Check out our [blog post](https://blog.holoviz.org/building_an_interactive_ml_dashboard_in_panel.html) for a walkthrough of this app. 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-panel-demo.gif)
+
 ## 🛠️ How to customize and make your own app?
 
 The Space template will populate a few files to get your app started: 
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-panel-files.png)
 
 Three files are important:
 
@@ -45,5 +51,5 @@ The Panel community is vibrant and supportive, with experienced developers and d
 - [LinkedIn](https://www.linkedin.com/company/panel-org)
 - [GitHub](https://github.com/holoviz/panel)
 
-### Configuration
-https://huggingface.co/docs/hub/jobs-configuration.md
+### Tabby on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-tabby.md

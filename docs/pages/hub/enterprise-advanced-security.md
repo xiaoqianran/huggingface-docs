@@ -1,12 +1,11 @@
 # Advanced Security
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Team & Enterprise organizations can improve their security with advanced security controls for both members and repositories.
 
-    
-    
+![screenshot of the Organization settings page for Advanced security.](https://cdn-uploads.huggingface.co/production/uploads/5dd96eb166059660ed1ee413/LqAmGSG7YbP7Y8vJJr7NQ.png)
 
 ## Members Security
 
@@ -26,5 +25,5 @@ Manage the default visibility of repositories in your organization:
 
 These settings help organizations maintain control of their ownership while enabling collaboration when needed.
 
-### Lance
-https://huggingface.co/docs/hub/datasets-lance.md
+### Tokens Management
+https://huggingface.co/docs/hub/enterprise-tokens-management.md

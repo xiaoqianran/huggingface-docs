@@ -113,5 +113,5 @@ distiset.push_to_hub(
 - [🚀 Distilabel Docs - prometheus](https://distilabel.argilla.io/1.2.0/sections/pipeline_samples/papers/prometheus/)
 - [🆕 Introducing distilabel](https://argilla.io/blog/introducing-distilabel-1/)
 
-### Ingesting Datasets
-https://huggingface.co/docs/hub/datasets-ingesting.md
+### Embedding Atlas
+https://huggingface.co/docs/hub/datasets-embedding-atlas.md

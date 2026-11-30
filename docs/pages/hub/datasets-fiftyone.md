@@ -142,5 +142,5 @@ push_to_hub(
 - [🤗 FiftyOne 🤝 Transformers Integration Docs](https://docs.voxel51.com/integrations/huggingface.html#transformers-library)
 - [🧩 FiftyOne Hugging Face Hub Plugin](https://github.com/voxel51/fiftyone-huggingface-plugins)
 
-### GGUF
-https://huggingface.co/docs/hub/gguf.md
+### Lance
+https://huggingface.co/docs/hub/datasets-lance.md

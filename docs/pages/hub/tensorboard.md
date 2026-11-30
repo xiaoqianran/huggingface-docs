@@ -6,6 +6,8 @@ TensorBoard provides tooling for tracking and visualizing metrics as well as vis
 
 Over 52k repositories have TensorBoard traces on the Hub. You can find them by filtering at the left of the [models page](https://huggingface.co/models?filter=tensorboard). As an example, if you go to the [aubmindlab/bert-base-arabertv02](https://huggingface.co/aubmindlab/bert-base-arabertv02) repository, there is a **Metrics** tab. If you select it, you'll view a TensorBoard instance.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-tensorflow.png)
+
 ## Adding your TensorBoard traces
 
 The Hub automatically detects TensorBoard traces (such as `tfevents`). Once you push your TensorBoard files to the Hub, they will automatically start an instance.
@@ -14,5 +16,5 @@ The Hub automatically detects TensorBoard traces (such as `tfevents`). Once you 
 
 * TensorBoard [documentation](https://www.tensorflow.org/tensorboard).
 
-### Accessing Benchmark Leaderboard Data
-https://huggingface.co/docs/hub/leaderboard-data-guide.md
+### timm
+https://huggingface.co/docs/hub/timm.md

@@ -83,5 +83,242 @@ Your [MCP settings](https://huggingface.co/settings/mcp) provide several options
 - Hugging Face MCP Server: https://huggingface.co/mcp
 - Build your own MCP Server with Gradio Spaces: https://www.gradio.app/guides/building-mcp-server-with-gradio
 
-### Model Cards
-https://huggingface.co/docs/hub/model-cards.md
+### Hugging Face Agent Skills
+https://huggingface.co/docs/hub/agents-skills.md
+
+# Skills
+
+> [!TIP]
+> Looking for the `hf` CLI Skill? It's the quickest way to connect your agent to the Hugging Face Hub and ecosystem. See the [Hugging Face CLI for AI Agents](./agents-cli) guide.
+
+Hugging Face provides a curated set of Skills built for AI builders. Train models, create datasets, run evaluations, track experiments. Each Skill is a self-contained `SKILL.md` that your agent follows while working on the task.
+
+Skills work with all major coding agents: Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor. Learn more about the format at [agentskills.io](https://agentskills.io).
+
+## Installation
+
+**Option: Claude Code**
+
+```bash
+# install a specific Skill with the hf CLI (use --global to install it for all projects)
+hf skills add <skill-name> --global
+```
+
+The `hf-cli` Skill is also available as a Claude Code plugin:
+
+```bash
+/plugin marketplace add huggingface/skills
+/plugin install hf-cli@huggingface-skills
+```
+
+**Option: OpenAI Codex**
+
+Copy or symlink skills from the [repository](https://github.com/huggingface/skills) into one of Codex's standard `.agents/skills` locations (e.g. `$REPO_ROOT/.agents/skills` or `$HOME/.agents/skills`). Codex discovers them automatically via the Agent Skills standard.
+
+Alternatively, use the bundled [`agentsmd/AGENTS.md`](https://github.com/huggingface/skills/blob/main/agentsmd/AGENTS.md) as a fallback.
+
+**Option: Gemini CLI**
+
+```bash
+gemini extensions install https://github.com/huggingface/skills.git --consent
+```
+
+**Option: Cursor**
+
+Install via the Cursor plugin flow using the [repository URL](https://github.com/huggingface/skills). The repo includes `.cursor-plugin/plugin.json` and `.mcp.json` manifests.
+
+## Available Skills
+
+| Skill | What it does |
+| ----- | ------------ |
+| [`hf-cli`](https://github.com/huggingface/skills/tree/main/skills/hf-cli) | Hub operations via the `hf` CLI: download, upload, manage repos, run jobs |
+| [`huggingface-datasets`](https://github.com/huggingface/skills/tree/main/skills/huggingface-datasets) | Explore datasets, paginate rows, search text, apply filters |
+| [`huggingface-llm-trainer`](https://github.com/huggingface/skills/tree/main/skills/huggingface-llm-trainer) | Train or fine-tune LLMs with TRL (SFT, DPO, GRPO) on HF Jobs |
+| [`huggingface-vision-trainer`](https://github.com/huggingface/skills/tree/main/skills/huggingface-vision-trainer) | Train object detection and image classification models |
+| [`huggingface-community-evals`](https://github.com/huggingface/skills/tree/main/skills/huggingface-community-evals) | Run evaluations against models on the Hugging Face Hub on local hardware |
+| [`huggingface-trackio`](https://github.com/huggingface/skills/tree/main/skills/huggingface-trackio) | Track and visualize ML training experiments with Trackio |
+| [`huggingface-papers`](https://github.com/huggingface/skills/tree/main/skills/huggingface-papers) | Look up and read Hugging Face paper pages in markdown |
+| [`huggingface-paper-publisher`](https://github.com/huggingface/skills/tree/main/skills/huggingface-paper-publisher) | Publish and manage research papers on the Hub |
+| [`huggingface-tool-builder`](https://github.com/huggingface/skills/tree/main/skills/huggingface-tool-builder) | Build reusable scripts for HF API operations |
+| [`gradio`](https://github.com/huggingface/skills/tree/main/skills/huggingface-gradio) | Build Gradio web UIs and demos |
+| [`transformers-js`](https://github.com/huggingface/skills/tree/main/skills/transformers-js) | Run ML models in JavaScript/TypeScript with WebGPU/WASM |
+
+## Using Skills
+
+Once installed, mention the Skill directly in your prompt:
+
+- "Use the HF model trainer Skill to fine-tune Qwen3-0.6B with SFT on the Capybara dataset"
+- "Use the HF evaluation Skill to add benchmark results to my model card"
+- "Use the HF datasets Skill to create a new dataset from these examples"
+
+Your agent loads the corresponding `SKILL.md` instructions and helper scripts automatically.
+
+## Resources
+
+- [Skills Repository](https://github.com/huggingface/skills) - Browse and contribute
+- [Agent Skills format](https://agentskills.io/home) - Specification and docs
+- [CLI Guide](./agents-cli) - Hugging Face CLI for AI Agents
+- [MCP Guide](./agents-mcp) - Use alongside Skills
+
+### Building agents with the HF SDK
+https://huggingface.co/docs/hub/agents-sdk.md
+
+# Building with the SDK
+
+Build MCP-powered agents with the Hugging Face agentic SDKs. The `huggingface_hub` (Python) and `@huggingface/tiny-agents` (JavaScript) libraries provide everything you need to connect LLMs to MCP tools.
+
+## Installation
+
+**Option: Python**
+
+```bash
+pip install "huggingface_hub[mcp]"
+```
+
+**Option: JavaScript**
+
+```bash
+npm install @huggingface/tiny-agents
+# or
+pnpm add @huggingface/tiny-agents
+```
+
+## Quick Start: Run an Agent
+
+The fastest way to get started is with the `tiny-agents` CLI:
+
+**Option: Python**
+
+```bash
+tiny-agents run julien-c/flux-schnell-generator
+```
+
+**Option: JavaScript**
+
+```bash
+npx @huggingface/tiny-agents run "julien-c/flux-schnell-generator"
+```
+
+This loads an agent from the [tiny-agents collection](https://huggingface.co/datasets/tiny-agents/tiny-agents), connects to its MCP servers, and starts an interactive chat.
+
+## Using the Agent Class
+
+The `Agent` class manages the chat loop and MCP tool execution. It uses [Inference Providers](https://huggingface.co/docs/inference-providers) to run the LLM.
+
+**Option: Python**
+
+```python
+from huggingface_hub import Agent
+import asyncio
+
+agent = Agent(
+    model="Qwen/Qwen2.5-72B-Instruct",
+    provider="novita",
+    servers=[
+        {
+            "type": "sse",
+            "url": "https://evalstate-flux1-schnell.hf.space/gradio_api/mcp/sse"
+        }
+    ]
+)
+
+async def main():
+    async for chunk in agent.run("Generate an image of a sunset"):
+        if hasattr(chunk, 'choices'):
+            delta = chunk.choices[0].delta
+            if delta.content:
+                print(delta.content, end="")
+
+asyncio.run(main())
+```
+
+See the [Agent reference](https://huggingface.co/docs/huggingface_hub/package_reference/mcp#huggingface_hub.Agent) for all options.
+
+**Option: JavaScript**
+
+```typescript
+import { Agent } from "@huggingface/tiny-agents";
+
+const agent = new Agent({
+    model: "Qwen/Qwen2.5-72B-Instruct",
+    provider: "novita",
+    apiKey: REDACTED,
+    servers: [
+        {
+            type: "sse",
+            url: "https://evalstate-flux1-schnell.hf.space/gradio_api/mcp/sse"
+        }
+    ]
+});
+
+await agent.loadTools();
+
+for await (const chunk of agent.run("Generate an image of a sunset")) {
+    if ("choices" in chunk) {
+        const delta = chunk.choices[0]?.delta;
+        if (delta.content) {
+            console.log(delta.content);
+        }
+    }
+}
+```
+
+See the [tiny-agents documentation](https://huggingface.co/docs/huggingface.js/tiny-agents/README) for all options.
+
+## Using MCPClient Directly
+
+For more control, use `MCPClient` to manage MCP servers and tool calls directly.
+
+**Option: Python**
+
+```python
+import asyncio
+from huggingface_hub import MCPClient
+
+async def main():
+    async with MCPClient(
+        model="Qwen/Qwen2.5-72B-Instruct",
+        provider="novita",
+    ) as client:
+        # Connect to an MCP server
+        await client.add_mcp_server(
+            type="sse", 
+            url="https://evalstate-flux1-schnell.hf.space/gradio_api/mcp/sse"
+        )
+
+        # Process a request with tools
+        messages = [{"role": "user", "content": "Generate an image of a sunset"}]
+
+        async for chunk in client.process_single_turn_with_tools(messages):
+            if hasattr(chunk, 'choices'):
+                delta = chunk.choices[0].delta
+                if delta.content:
+                    print(delta.content, end="")
+
+asyncio.run(main())
+```
+
+See the [MCPClient reference](https://huggingface.co/docs/huggingface_hub/package_reference/mcp#huggingface_hub.MCPClient) for all options.
+
+**Option: JavaScript**
+
+The JavaScript SDK uses the `Agent` class for MCP interactions. For lower-level control, see the [@huggingface/mcp-client](https://huggingface.co/docs/huggingface.js/mcp-client/README) package.
+
+## Share Your Agent
+
+Contribute agents to the [tiny-agents collection](https://huggingface.co/datasets/tiny-agents/tiny-agents) on the Hub. Include:
+
+- `agent.json` - Agent configuration (required)
+- `PROMPT.md` or `AGENTS.md` - System prompt (optional)
+- `EXAMPLES.md` - Sample prompts and use cases (optional)
+
+## Learn More
+
+- [huggingface_hub MCP Reference](https://huggingface.co/docs/huggingface_hub/package_reference/mcp) - Python API reference
+- [tiny-agents Documentation](https://huggingface.co/docs/huggingface.js/tiny-agents/README) - JavaScript API reference
+- [Inference Providers](https://huggingface.co/docs/inference-providers) - Available LLM providers
+- [tiny-agents Collection](https://huggingface.co/datasets/tiny-agents/tiny-agents) - Browse community agents
+- [MCP Server Guide](./agents-mcp) - Connect to the Hugging Face MCP Server
+
+### Local Agents with llama.cpp
+https://huggingface.co/docs/hub/agents-local.md

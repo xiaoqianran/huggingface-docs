@@ -92,5 +92,5 @@ A callback function that is called with progress information.
 
 **Returns:** `void`
 
-### generation/parameters
-https://huggingface.co/docs/transformers.js/api/generation/parameters.md
+### utils/tensor
+https://huggingface.co/docs/transformers.js/api/utils/tensor.md

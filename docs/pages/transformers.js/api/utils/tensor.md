@@ -843,5 +843,5 @@ _Type:_ [`AnyTypedArray`](./maths#module_utils/maths.AnyTypedArray) | `any[]`
 
 This creates a nested array of a given type and depth (see examples).
 
-### utils/image
-https://huggingface.co/docs/transformers.js/api/utils/image.md
+### utils/audio
+https://huggingface.co/docs/transformers.js/api/utils/audio.md

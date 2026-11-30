@@ -34,7 +34,7 @@ make it work with whatever your custom tool or workflow is.
 
 You can deploy ZenML on Spaces with just a few clicks:
 
-    
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?template=zenml/zenml-template-space)
 
 To set up your ZenML app, you need to specify three main components: the Owner
 (either your personal account or an organization), a Space name, and the
@@ -163,5 +163,5 @@ If you have suggestions or need specific support for anything else which isn't
 working, please [join the ZenML Slack community](https://zenml.io/slack-invite/)
 and we'll be happy to help you out!
 
-### User Provisioning (SCIM)
-https://huggingface.co/docs/hub/enterprise-scim.md
+### ChatUI on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-chatui.md

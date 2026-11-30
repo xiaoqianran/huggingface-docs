@@ -4,6 +4,8 @@
 
 Find your list of Jobs in the Jobs page or your organization Jobs page (user/organization page > settings > Jobs):
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-page.png)
+
 It is also available in the Hugging Face CLI. Show the list of running Jobs with `hf jobs ps` and use `-a` to show all the Jobs:
 
 ```bash
@@ -31,6 +33,8 @@ Specify your organization `namespace` to list Jobs under your organization:
 ## Filter Jobs
 
 Your most-used labels are shown above the Jobs list with the number of Jobs using each; click one to filter by it, or type any `key=value` label:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-labels-page.png)
 
 In the CLI, filter by status with `--status` and by label with `--label key=value`. Repeat `--label` to require several labels at once:
 
@@ -87,6 +91,8 @@ Use `-f` to follow the stats live until the Jobs complete:
 ## Inspect a Job
 
 You can see the status logs of a Job in the Job page:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/trl-sft-job-page.png)
 
 Alternatively using the CLI
 
@@ -176,6 +182,8 @@ After a Job completes, check that your outputs actually landed (for example with
 
 If a Job has an error, you can see it in on the Job page
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/erroring-job-page.png)
+
 Look at the status message and the logs on the Job page to see what went wrong.
 
 You may also look at the last lines of logs to see what happened before a Job failed. You can see that in the Job page, or using the CLI:
@@ -220,11 +228,15 @@ The new Job has its own ID. In Python, use `rerun_job`.
 
 Use the "Cancel" button on the Job page to cancel a Job:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/cancel-job.png)
+
 or in the CLI:
 
 ```bash
 hf jobs cancel 693b06b8c67c9f186cfe239e
 ```
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/cancelled-job-page.png)
 
 Specify your organization `namespace` to cancel a Job under your organization:
 
@@ -236,7 +248,11 @@ hf jobs cancel --namespace <my-org-name> <job_id>
 
 Find your list of Jobs in the MacOS [`hfjobs-menubar`](https://github.com/drbh/hfjobs-menubar) client:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-list.png)
+
 Get Jobs information, and monitor logs and resource usage statistics:
 
-### Uploading models
-https://huggingface.co/docs/hub/models-uploading.md
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-stats.png)
+
+### Configuration
+https://huggingface.co/docs/hub/jobs-configuration.md

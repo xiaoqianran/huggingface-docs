@@ -34,6 +34,10 @@ print(f"Probability it's a cat: {100*probs[1].item():.2f}%")
 
 If you want to see how to load a specific model, you can click `Use in fastai` and you will be given a working snippet that you can load it! 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-fastai_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-fastai_snippet2.png)
+
 ## Sharing your models
 
 You can share your `fastai` models by using the `push_to_hub_fastai` method.
@@ -51,5 +55,5 @@ push_to_hub_fastai(learner=learn, repo_id="espejelomar/identify-my-cat")
 * Integration with Hub [docs](https://docs.fast.ai/huggingface.html).
 * Integration with Hub [announcement](https://huggingface.co/blog/fastai).
 
-### Libraries
-https://huggingface.co/docs/hub/models-libraries.md
+### Flair
+https://huggingface.co/docs/hub/flair.md

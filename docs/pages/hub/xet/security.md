@@ -1,8 +1,440 @@
-# Security Model
+# Security
 
-Xet storage provides data deduplication over all chunks stored in Hugging Face. This is done via cryptographic hashing in a privacy sensitive way. The contents of chunks are protected and are associated with repository permissions, i.e. you can only read chunks which are required to reproduce files you have access to, and no more.
+The Hugging Face Hub offers several security features to ensure that your code and data are secure. Beyond offering [private repositories](./repositories-settings#private-repositories) for models, datasets, and Spaces, the Hub supports access tokens, resource groups, MFA, commit signatures, malware scanning, and more.
 
-More information and details on how deduplication is done in a privacy-preserving way are described in the [Xet Protocol Specification](https://huggingface.co/docs/xet/deduplication).
+Hugging Face is GDPR compliant. If a contract or specific data storage is something you'll need, we recommend taking a look at our [Team & Enterprise Support](https://huggingface.co/support). Hugging Face can also offer Business Associate Addendums or GDPR data processing agreements through an [Enterprise Plan](https://huggingface.co/pricing). 
 
-### Backward Compatibility with LFS
-https://huggingface.co/docs/hub/xet/legacy-git-lfs.md
+Hugging Face is also [SOC2 Type 2 certified](https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/aicpasoc2report.html), meaning we provide security certification to our customers and actively monitor and patch any security weaknesses.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/security-soc-1.jpg)
+
+For any other security questions, please feel free to send us an email at security@huggingface.co.
+
+## Contents
+
+- [User Access Tokens](./security-tokens)
+- [Two-Factor Authentication (2FA)](./security-2fa)
+- [Passkeys](./security-passkeys)
+- [Git over SSH](./security-git-ssh)
+- [Signing commits with GPG](./security-gpg)
+- [Single Sign-On (SSO)](./security-sso)
+- [Advanced Access Control (Resource Groups)](./security-resource-groups)
+- [Malware Scanning](./security-malware)
+- [Pickle Scanning](./security-pickle)
+- [Secrets Scanning](./security-secrets)
+- [Third-party scanner: Protect AI](./security-protectai)
+- [Third-party scanner: JFrog](./security-jfrog)
+
+### User Access Tokens
+https://huggingface.co/docs/hub/security-tokens.md
+
+# User access tokens
+
+## What are User Access Tokens?
+
+User Access Tokens are the preferred way to authenticate an application or notebook to Hugging Face services. You can manage your access tokens in your [settings](https://huggingface.co/settings/tokens).
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/User-Access-Token.png)
+
+Access tokens allow applications and notebooks to perform specific actions specified by the scope of the roles shown in the following:
+
+- `fine-grained`: tokens with this role can be used to provide fine-grained access to specific resources, such as a specific model or models in a specific organization. This type of token is useful in production environments, as you can use your own token without sharing access to all your resources. To request access to [gated repositories](./models-gated) through the API, use a fine-grained token with the **Request access to gated repos** permission. `read` tokens can't be used to submit access requests.
+
+- `read`: tokens with this role can only be used to provide read access to repositories you could read. That includes public and private repositories that you, or an organization you're a member of, own. Use this role if you only need to read content from the Hugging Face Hub (e.g. when downloading private models or doing inference).
+
+- `write`: tokens with this role additionally grant write access to the repositories you have write access to. Use this token if you need to create or push content to a repository (e.g., when training a model or modifying a model card).
+
+If you are a member of an organization with read/write/admin role, then your User Access Tokens will be able to read/write the resources according to the token permission (read/write) and organization membership (read/write/admin).
+
+## How to manage User Access Tokens?
+
+To create an access token, go to your settings, then click on the [Access Tokens tab](https://huggingface.co/settings/tokens). Click on the **New token** button to create a new User Access Token.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/new-token.png)
+
+Select a role and a name for your token and voilà - you're ready to go!
+
+You can delete and refresh User Access Tokens by clicking on the **Manage** button.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/delete-token.png)
+
+## How to use User Access Tokens?
+
+There are plenty of ways to use a User Access Token to access the Hugging Face Hub, granting you the flexibility you need to build awesome apps on top of it.
+
+User Access Tokens can be:
+
+- used **in place of a password** to access the Hugging Face Hub with git or with basic authentication.
+- passed as a **bearer token** when calling [Inference Providers](https://huggingface.co/docs/inference-providers).
+- used in the Hugging Face Python libraries, such as `transformers` or `datasets`:
+
+```python
+from transformers import AutoModel
+
+access_token = "hf_..."
+
+model = AutoModel.from_pretrained("private/model", token=access_token)
+```
+
+> [!WARNING]
+> Try not to leak your token! Though you can always rotate it, anyone will be able to read or write your private repos in the meantime which is 💩 See [Revoking a leaked token](#revoking-a-leaked-token) if a token has been exposed.
+
+### Best practices
+
+We recommend you create one access token per app or usage. For instance, you could have a separate token for:
+
+- A local machine.
+- A Colab notebook.
+- An awesome custom inference server.
+
+This way, you can invalidate one token without impacting your other usages.
+
+We also recommend using only fine-grained tokens for production usage. The impact, if leaked, will be reduced, and they can be shared among your organization without impacting your account.
+
+For example, if your production application needs read access to a gated model, a member of your organization can request access to the model and then create a fine-grained token with read access to that model. This token can then be used in your production application without giving it access to all your private models.
+
+### For CI/CD pipelines
+
+If you only need access from a CI/CD workflow (GitHub Actions, GitLab CI, CircleCI, …), you can avoid storing an access token as a CI secret entirely. See [Trusted Publishers](./trusted-publishers), which exchanges your CI provider's OpenID Connect (OIDC) identity token for a short-lived Hub token at the start of each run — either repo-scoped (to publish models, datasets, Spaces or kernels, or to pull them read-only) or user-scoped (to read gated repos you have access to and get your account's rate limits).
+
+### For Enterprise organizations
+
+If your organization needs to programmatically issue tokens for members without requiring each user to create their own token, see [OAuth Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693). This Enterprise plan feature is ideal for building internal platforms, CI/CD pipelines, or custom integrations that need to access Hugging Face resources on behalf of organization members.
+
+## Expiration of unused tokens
+
+Access tokens that haven't been used for a year expire automatically, to limit the risk of forgotten tokens. Each use of a token resets this one-year countdown.
+
+You'll get an email 30 days before a token expires, and the token will show an **Expires** badge in your [Access Tokens settings](https://huggingface.co/settings/tokens). To keep it, use it before that date.
+
+Expired tokens show an **Invalidated** badge and stop working. You can refresh them at any time to get a new value, which you'll then need to update wherever the token is used.
+
+## Revoking a leaked token
+
+If one of your own tokens has leaked, delete or refresh it from the [Access Tokens tab](https://huggingface.co/settings/tokens) of your settings.
+
+If you have found somebody else's Hugging Face access token or OAuth token you can invalidate it with the [`POST /api/credentials/revoke`](https://huggingface-openapi.hf.space/#tag/tokens/POST/api/credentials/revoke) endpoint. You don't need any rights over the account or organization that owns the token.
+
+```bash
+# LEAKED_HF_TOKEN should contain the raw token value to revoke
+curl -X POST "https://huggingface.co/api/credentials/revoke" \
+  -H "Content-Type: application/json" \
+  -d "{\"credentials\": [\"${LEAKED_HF_TOKEN}\"]}"
+```
+
+You can pass several token values in the `credentials` array in a single call, which is convenient for secret-scanning pipelines that report findings in batches.
+
+You can also revoke tokens with the `hf` CLI or the `huggingface_hub` Python library. Neither sends your own token with the request:
+
+```bash
+hf auth revoke hf_xxxx hf_yyyy
+```
+
+```python
+from huggingface_hub import revoke_tokens
+
+revoke_tokens(["hf_xxxx", "hf_yyyy"])
+```
+
+Every submitted token that matches an existing one is invalidated immediately and stops working everywhere — unlike [organization-level revocation](./enterprise-tokens-management#revoking-via-api), which only cuts off the token's access to a single organization. The owner of the token is notified by email and needs to create a new token to restore access.
+
+The endpoint also accepts OAuth tokens issued through [Sign-In with HF](./oauth): both access tokens (`hf_oauth_...`) and refresh tokens. Each submitted OAuth token is revoked and stops working, and the user it was issued to is notified by email; they may need to sign in to the app again. Revoking a refresh token also revokes the access tokens issued with it.
+
+The endpoint always responds with `202 Accepted`, whether or not any of the tokens you submitted existed, so its response cannot be used to probe whether a token is valid. Submitting the same token again is harmless: repeat calls do nothing and the owner is only notified once.
+
+> [!TIP]
+> To avoid leaking token values in shell history or logs, pass them via environment variables or files, and avoid pasting raw tokens directly into command lines.
+
+## Tokens in organizations with token management policies
+
+Organizations on Team and Enterprise plans can enforce token policies that affect how your tokens work when accessing that organization's resources.
+
+### When your token requires approval (Team & Enterprise organizations)
+
+When you create a fine-grained token scoped to an organization that requires administrator approval, the token enters a **Pending** state automatically. It cannot access that organization's resources until an administrator approves it. You will receive an email notification when your token is approved or denied.
+
+You can check status from your token list page, a pending token shows an orange hourglass icon next to its permissions badge, and a denied or revoked token shows a red exclamation icon. A red error banner also appears on the token's edit page if your token was denied or revoked.
+
+> [!NOTE]
+> If you are an administrator of the organization, fine-grained tokens you create scoped to that organization are automatically approved — no review step is required.
+
+### When your token is denied (Team & Enterprise organizations)
+
+If your token is denied, you will receive an email notification. The token remains in your account and can still be used for resources outside the organization. A denied token can later be approved by an administrator, restoring access without you needing to create a new token.
+
+When attempting to use a denied token against organization resources, you will receive a `403` error.
+
+### When your token is revoked (Enterprise organizations)
+
+Revocation is permanent. Unlike denial, a revoked token cannot be reinstated. If your token has been revoked, you must delete it and create a new one. If the organization requires administrator approval, the new token will start in a pending state.
+
+When attempting to use a revoked token against organization resources, you will receive a `403` error with the message: _"Your token has been revoked by the organization administrator, you can no longer access organization resources. Please contact them for more information."_
+
+Revocation only affects the organization that revoked it. The token continues to work normally for all other resources it is scoped to.
+
+### When your organization only allows fine-grained tokens (Team & Enterprise organizations)
+
+If your organization has set a policy requiring fine-grained tokens, read/write tokens will be rejected with a `403` error when used against that organization's resources.
+
+### When your organization requires repository-scoped tokens (Enterprise organizations)
+
+If your organization requires repository-scoped tokens, your fine-grained tokens can't have repository permissions on the whole organization. Select specific repositories under **Repositories permissions** instead. Existing tokens with organization-wide repository permissions are rejected with a `403` error on that organization's resources. See [Require Repository-Scoped Tokens](./enterprise-tokens-management#require-repository-scoped-tokens).
+
+### Trusted Publishers (CI/CD)
+https://huggingface.co/docs/hub/trusted-publishers.md
+
+# Trusted Publishers
+
+**Push to the Hub from CI without storing an `HF_TOKEN` secret.**
+
+Your CI job proves its identity to Hugging Face using a short-lived OpenID Connect (OIDC) token from your CI provider, and gets back a short-lived Hugging Face token in exchange. No HF token to store as a secret or rotate.
+
+| | Personal Access Token | Trusted Publisher |
+| --- | --- | --- |
+| Lifetime | Until revoked | 1 hour |
+| Storage | CI secret | Nothing to store |
+| Rotation | Manual | Automatic, every run |
+| If leaked | Valid until you revoke | At most ~1 hour, and scoped to one repo |
+
+Trusted Publishers are the same idea as PyPI's [Trusted Publishers](https://docs.pypi.org/trusted-publishers/) and [npm's Trusted Publishing](https://docs.npmjs.com/trusted-publishers).
+
+## Quick example: publish a model from GitHub Actions
+
+You maintain `acme/awesome-model` on the HF Hub and want CI in an externally-hosted `acme/awesome-model-training` repository (on GitHub, GitLab, or any OIDC-compliant provider) to push new checkpoints — no `HF_TOKEN` secret.
+
+### 1. Configure the trusted publisher on the Hub
+
+On `https://huggingface.co/acme/awesome-model/settings`, open **Trusted Publishers** and add:
+
+- **Provider**: GitHub Actions
+- **Claims** (all must match for the exchange to succeed):
+  - `repository` = `acme/awesome-model-training`
+  - `branch` = `main`
+  - `workflow` = `publish.yml`
+
+> [!TIP]
+> `repository` alone scopes the publisher to a GitHub repo. Add `branch` and/or `workflow` to also pin it to a branch or workflow file — recommended.
+
+### 2. Add the workflow to your GitHub repo
+
+`.github/workflows/publish.yml`:
+
+```yaml
+name: Publish to Hugging Face
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write  # required so the job can request an OIDC token
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the hf CLI
+        run: |
+          curl -LsSf https://hf.co/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Upload checkpoint
+        env:
+          # The HF repo to publish to. For non-model repos, prefix accordingly:
+          #   datasets/acme/awesome-dataset, spaces/acme/awesome-space, kernels/acme/awesome-kernel
+          HF_OIDC_RESOURCE: acme/awesome-model
+        run: hf upload acme/awesome-model ./checkpoint . --commit-message "Publish from ${GITHUB_SHA::7}"
+```
+
+That's it. On GitHub Actions, the `hf` CLI (`huggingface_hub>=1.19.0`) detects the provider, performs the exchange, and uses the resulting token automatically. You only set `HF_OIDC_RESOURCE`.
+
+> [!TIP]
+> Publishing to several repos in one run (e.g. a model **and** a dataset)? Set `HF_OIDC_RESOURCE` per step so each token is scoped to the repo that step pushes to.
+
+#### Other CI providers
+
+The `hf` CLI mints the ID token natively on GitHub Actions only for now. On GitLab, CircleCI, Bitbucket, or any other provider, mint the ID token yourself (see [Supported CI providers](#supported-ci-providers)) and pass it via `HF_OIDC_ID_TOKEN` — the CLI exchanges it directly:
+
+```yaml
+# GitLab CI (.gitlab-ci.yml)
+publish:
+  id_tokens:
+    HF_ID_TOKEN:
+      aud: https://huggingface.co
+  script:
+    - curl -LsSf https://hf.co/cli/install.sh | bash
+    - export PATH="$HOME/.local/bin:$PATH"
+    - HF_OIDC_ID_TOKEN="REDACTED" HF_OIDC_RESOURCE="acme/awesome-model" hf upload acme/awesome-model ./checkpoint .
+```
+
+Complete working examples:
+
+- GitHub Actions — [`github.com/coyotte508/publish-to-hf`](https://github.com/coyotte508/publish-to-hf)
+- GitLab CI — [`gitlab.com/coyotte508/publish-to-hf`](https://gitlab.com/coyotte508/publish-to-hf)
+
+## Two flavors: repo publishers and CI/CD identities
+
+| Flavor | Configured on | What you get | Use it to… |
+| --- | --- | --- | --- |
+| **Repo trusted publisher** | A repo's **Settings → Trusted Publishers** | A token with **write access to that one repo** (or [read-only access](#read-only-repo-publishers)) | Publish a model, dataset, Space, kernel, or bucket from CI, or pull a private one |
+| **Account CI/CD identity** | Your account's [**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access) | A read-only token with the `gated-repos` scope, plus `inference-api` if you opt in | Read **gated repos you have access to**, use your rate limits, and optionally call Inference Providers from CI |
+
+Both tokens expire after 60 minutes. You need the **Write** role on a Hub repo to manage its trusted publishers.
+
+### Accessing gated repos from CI
+
+If you only need to *read* gated repos (e.g. download a model from a job), add a CI/CD identity on your account under [**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access) instead of on a specific repo, then use your **username** as the resource.
+
+On **GitHub Actions**, the `hf` CLI does the exchange for you, just set `HF_OIDC_RESOURCE`:
+
+```yaml
+      - name: Download a gated model
+        env:
+          HF_OIDC_RESOURCE: your-hf-username
+        run: hf download acme/gated-model
+```
+
+On **other providers**, mint the ID token yourself (see [Other CI providers](#other-ci-providers)) and pass it via `HF_OIDC_ID_TOKEN`:
+
+```bash
+# $ID_TOKEN is the OIDC token your provider minted (e.g. $HF_ID_TOKEN on GitLab)
+HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acme/gated-model
+```
+
+The resulting token can read gated repos you have access to and uses your account's rate limits. It **cannot** write anything, and **cannot** read your private repos. To pull a private repo from CI, use a [read-only repo publisher](#read-only-repo-publishers) instead.
+
+> [!TIP]
+> Need the token itself (for `curl`, `git clone`, or a tool that reads `HF_TOKEN`)? `hf auth token` performs the exchange and prints the short-lived token to stdout:
+>
+> ```yaml
+>       - name: Get a short-lived HF token
+>         env:
+>           HF_OIDC_RESOURCE: your-hf-username  # or a repo, e.g. acme/awesome-model
+>         run: echo "HF_TOKEN=$(hf auth token)" >> "$GITHUB_ENV"
+> ```
+>
+> This works with both CI/CD identities and repo publishers — the token is scoped to whatever `HF_OIDC_RESOURCE` points at.
+
+### Read-only repo publishers
+
+By default, a repo trusted publisher mints tokens that can push to the repo. If a workload only needs to *pull* a repo (for example, to download a private model or dataset from a CI job or an external platform that issues its own OIDC tokens), tick **Read-only** when adding the publisher. Exchanged tokens can then read the repo's content but cannot write to it, and the entry shows a **Read-only** badge in the list. This works for models, datasets, Spaces, kernels, and buckets.
+
+The exchange itself is unchanged. Point `HF_OIDC_RESOURCE` (or `resource`) at the repo.
+
+```yaml
+    permissions:
+      id-token: write  # required so the job can request an OIDC token
+
+    steps:
+      - name: Download a private model
+        env:
+          HF_OIDC_RESOURCE: acme/private-model
+        run: hf download acme/private-model
+```
+
+Like other publisher settings, the permission is fixed at creation. To change it, delete the publisher and add it again.
+
+### Calling Inference Providers from CI
+
+Tokens from a CI/CD identity are read-only by default. To let them also call Inference Providers, tick **Allow Inference Providers calls** when adding the identity — exchanged tokens then carry the `inference-api` scope in addition to `gated-repos`, and the entry shows an **Inference** badge in the list.
+
+Inference usage is **billed to your account**, exactly as if you had made the requests yourself — so pin the claims tightly (`repository` *and* `branch` and/or `workflow`) before enabling it.
+
+```yaml
+      - name: Run inference from CI
+        env:
+          HF_OIDC_RESOURCE: your-hf-username
+        run: |
+          export HF_TOKEN="$(hf auth token)"
+          python inference_script.py
+```
+
+Repo publishers aren't eligible — their tokens are repo-scoped and can't call Inference Providers. The capability is fixed at creation; to change it, delete the identity and add it again.
+
+## Supported CI providers
+
+The settings UI ships with presets for the providers below, but any OIDC-compliant provider works (AWS, GCP, Buildkite, your own IdP, …).
+
+| Provider | Issuer | How to get the ID token |
+| --- | --- | --- |
+| **GitHub Actions** | `https://token.actions.githubusercontent.com` | Set `permissions: id-token: write`, then call the metadata endpoint with `audience=https://huggingface.co`. [Docs](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect). |
+| **GitLab CI** | `https://gitlab.com` (or your self-hosted URL) | Declare `id_tokens: { HF_ID_TOKEN: { aud: https://huggingface.co } }` on the job; read `$HF_ID_TOKEN`. [Docs](https://docs.gitlab.com/ci/yaml/#id_tokens). |
+| **CircleCI** | `https://oidc.circleci.com/org/<org-uuid>` | Use `$CIRCLE_OIDC_TOKEN_V2` (v2 lets you set the audience in project settings). [Docs](https://circleci.com/docs/openid-connect-tokens/). |
+| **Bitbucket Pipelines** | `https://api.bitbucket.org/2.0/workspaces/<workspace>/pipelines-config/identity/oidc` | Set `oidc: true` on the step; read `$BITBUCKET_STEP_OIDC_TOKEN`. [Docs](https://support.atlassian.com/bitbucket-cloud/docs/integrate-pipelines-with-resource-servers-using-oidc/). |
+
+Once you have the ID token, the exchange call is identical across providers — only the **claims** you configure on the Hub side differ.
+
+## How it works
+
+1. Your CI provider mints a short-lived **OIDC ID token** describing the job (which repo, which branch, which workflow, …).
+2. Your workflow `POST`s that token to `https://huggingface.co/oauth/token`, along with a `resource` (the repo or username it wants to access).
+3. The Hub checks the token's signature and claims against the publishers you configured for that resource, and returns a Hugging Face token.
+
+```
+┌──────────┐  1. mint ID token   ┌──────────┐  2. exchange   ┌────────────┐
+│ CI job   │ ─────────────────▶  │ CI OIDC  │ ──────────────▶│ huggingface│
+│          │                     │ issuer   │                │  /oauth/   │
+│          │ ◀──────────────────────────────────────────────│  token     │
+└──────────┘        3. short-lived HF token (valid 1 h)      └────────────┘
+```
+
+## API reference
+
+**Endpoint, request, and response**
+
+**Endpoint:** `POST https://huggingface.co/oauth/token` with `Content-Type: application/json`.
+
+No client authentication is needed — the OIDC ID token authenticates the request. The exchange follows [RFC 8693 — OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html).
+
+**Request body:**
+
+| Field | Required | Value |
+| --- | --- | --- |
+| `grant_type` | yes | `urn:ietf:params:oauth:grant-type:token-exchange` |
+| `subject_token_type` | yes | `urn:ietf:params:oauth:token-type:id_token` |
+| `subject_token` | yes | The raw OIDC ID token (JWT) from your CI provider. Its `aud` claim **must** be `https://huggingface.co`. |
+| `resource` | yes | A Hub repo (`namespace/name`, `datasets/namespace/name`, `spaces/namespace/name`, `kernels/namespace/name`, `buckets/namespace/name`) or a Hub **username** (no slash) for a user-scoped token. |
+
+**Success response:**
+
+```json
+{
+  "access_token":      "hf_jwt_…",   // "hf_oauth_…" for user resources
+  "token_type":        "bearer",
+  "expires_in":        3600,
+  "issued_token_type": "urn:ietf:params:oauth:token-type:access_token"
+}
+```
+
+**Errors** — `400 Bad Request` with an OAuth-style body:
+
+| `error` | Why |
+| --- | --- |
+| `invalid_request` | Missing/malformed parameter, or bad `resource` format. |
+| `invalid_grant` | Repo or user not found; no publisher matches this issuer; configured claims don't match; signature or audience check failed; account locked. |
+
+When the `hf` CLI performs the exchange, a failure surfaces the `error` code along with a `(Request ID: …)` — include that Request ID when reporting an issue so we can trace the exchange in our logs.
+
+## Security model
+
+- **Tokens are short-lived.** 60 minutes from the moment of exchange — the clock only starts when you call the endpoint, not when the workflow starts. There's no refresh token; long jobs should re-exchange.
+- **Repo tokens are repo-scoped.** A token for `acme/awesome-model` cannot touch `acme/anything-else`. Pushes are attributed to a synthetic `[OIDC]` system user, with a reference to the originating issuer and subject. Tokens from a read-only publisher can only read that repo.
+- **User tokens are read-only.** `gated-repos` scope by default — no writes, no private repos, no account management. The optional `inference-api` scope adds Inference Providers calls (billed to your account), but still no write or private-repo access.
+- **Claims are matched exactly, or by prefix where a provider preset needs it** (GitHub's `workflow_ref`). No regex.
+- **Name claims are pinned to IDs on first use.** The first successful exchange records the immutable ID behind each name claim (e.g. `repository` → `repository_id`), and later exchanges must match it. Someone who re-creates a deleted repo or org under the same name can't use your publisher. If you re-create your own CI repo, delete and re-add the publisher.
+- **Audit logs.** Adding or removing a publisher is logged, and successful exchanges update last used time.
+
+## See also
+
+- [User Access Tokens](./security-tokens) — the right choice for humans and one-off scripts
+- [OAuth / Sign in with HF](./oauth) — the same `/oauth/token` endpoint, used for interactive flows
+- [Managing Spaces with GitHub Actions](./spaces-github-actions)
+- [GitHub Actions integration for the Hub](./repositories-github-actions)
+
+### Two-Factor Authentication
+https://huggingface.co/docs/hub/security-2fa.md

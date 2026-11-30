@@ -177,5 +177,5 @@ configs:
 
 Refer to the [specific builders' documentation](/docs/datasets/package_reference/builder_classes) to see what parameters they have.
 
-### Using 🤗 `transformers` at Hugging Face
-https://huggingface.co/docs/hub/transformers.md
+### Audio Dataset
+https://huggingface.co/docs/hub/datasets-audio.md

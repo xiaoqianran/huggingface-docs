@@ -15,8 +15,7 @@ You can pay for a Team subscription with a credit card or your AWS or Google Clo
 Upon renewal, the number of seats in your subscription will be updated to match the number of members of your organization.
 Private repository storage above the [included storage](./storage-limits) will be billed along with your subscription renewal.
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/billing/enterprise-sub-light.png)
 
 ## PRO subscription
 
@@ -56,8 +55,7 @@ While several of our compute services have a free tier, users and organizations 
 
 The billing for our compute services is usage-based, meaning you only pay for what you use. You can monitor your usage at any time from your billing dashboard, located in your user's or organization's settings menu.
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/billing/billing-dashboard-light.png)
 
 Compute services usage is billed separately from PRO and Team / Enterprise subscriptions (and potential private storage).
 Invoices for compute services are edited at the beginning of each month.
@@ -70,8 +68,7 @@ Hugging Face compute services are paid by credit card. You can add a credit card
 
 Organizations can alternatively be billed through a [cloud marketplace](#cloud-providers-partnerships) subscription, so that Hugging Face usage appears on their AWS or Google Cloud bill.
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/billing/payment-method-light.png)
 
 ## Cloud providers partnerships
 
@@ -159,5 +156,5 @@ Drop us a line at billing@huggingface.co with your feedback.
 
 A. The number of seats will automatically be adjusted at the time of the subscription renewal to reflect any increases in the number of members in the organization during the previous period. There’s no need to update the subscribed number of seats during the month or year as it’s a flat fee subscription.
 
-### More ways to create Spaces
-https://huggingface.co/docs/hub/spaces-more-ways-to-create.md
+### Moderation
+https://huggingface.co/docs/hub/moderation.md

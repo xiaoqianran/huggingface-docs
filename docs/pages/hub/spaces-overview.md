@@ -2,6 +2,8 @@
 
 Hugging Face Spaces make it easy for you to create and deploy ML-powered demos in minutes. Watch the following video for a quick introduction to Spaces:
 
+[Spaces intro](https://www.youtube-nocookie.com/embed/3bSVKNKb_PY)
+
 In the following sections, you'll learn the basics of creating a Space, configuring it, and deploying your code to it.
 
 ## Creating a new Space
@@ -9,7 +11,9 @@ In the following sections, you'll learn the basics of creating a Space, configur
 **To make a new Space**, visit the [Spaces main page](https://huggingface.co/spaces) and click on **Create new Space**. Along with choosing a name for your Space, selecting an optional license, and setting your Space's [visibility](#space-visibility) (public, protected, or private), you'll be prompted to choose the **SDK** for your Space. The Hub offers three SDK options: Gradio, Docker and static HTML. If you select "Gradio" as your SDK, you'll be navigated to a new repo showing the following page:
 
 > [!WARNING]
-> Static Spaces are free for everyone. Gradio and Docker Spaces run on compute and require a paid plan to create: PRO for personal accounts, Team or Enterprise for organizations. Free personal accounts in good standing can still host up to 2 Gradio Spaces running on [ZeroGPU](./spaces-zerogpu).
+> Static Spaces are free for everyone. Gradio and Docker Spaces run on compute and require a paid plan to create: [PRO](https://huggingface.co/pro) for personal accounts, [Team or Enterprise](https://huggingface.co/enterprise) for organizations. Free personal accounts in good standing can still host up to 2 Gradio Spaces running on [ZeroGPU](./spaces-zerogpu).
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-blank-space.png)
 
 Under the hood, Spaces stores your code inside a git repository, just like the model and dataset repositories. Thanks to this, the same tools we use for all the [other repositories on the Hub](./repositories) (`git` and `git-xet`) also work for Spaces. Follow the same flow as in [Getting Started with Repositories](./repositories-getting-started) to add files to your Space. Each time a new commit is pushed, the Space will automatically rebuild and restart.
 
@@ -22,7 +26,7 @@ For step-by-step tutorials to creating your first Space, see the guides below:
 You can set a Space's visibility from the **Settings** tab using the visibility dropdown. Spaces support three visibility levels: **public**, **protected**, and **private**.
 
 > [!WARNING]
-> Protected visibility is part of PRO or Team & Enterprise plans.
+> Protected visibility is part of [PRO](https://huggingface.co/pro) or [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 | | Public | Protected | Private |
 |---|---|---|---|
@@ -70,12 +74,13 @@ Do you have an awesome Space but need help covering the hardware upgrade costs? 
 
 Read more in our dedicated sections on [Spaces GPU Upgrades](./spaces-gpus) and [Spaces Disk Usage & Storage](./spaces-storage).
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-gpu-settings.png)
+
 ## Managing secrets and environment variables[[managing-secrets]]
 
 If your app requires environment variables (for instance, secret keys or tokens), do not hard-code them inside your app! Instead, go to the Settings page of your Space repository and add a new **variable** or **secret**. Use variables if you need to store non-sensitive configuration values and secrets for storing access tokens, API keys, or any sensitive value or credentials.
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/secrets-and-variables.png)
 
 You can use:
 
@@ -157,7 +162,13 @@ In case [OAuth](./spaces-oauth) is enabled for your Space, the following variabl
 
 You can easily clone your Space repo locally. Start by clicking on the dropdown menu in the top right of your Space page:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/SpacesCloneRepo2.png)
+
 Select "Clone repository", and then you'll be able to follow the instructions to clone the Space repo to your local machine using HTTPS or SSH.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/HttpsClone2.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/SSHClone2.png)
 
 ## Linking Models and Datasets on the Hub
 
@@ -177,5 +188,5 @@ models:
 - reach-vb/wav2vec2-large-xls-r-1B-common_voice7-lt-ft
 ```
 
-### DDUF
-https://huggingface.co/docs/hub/dduf.md
+### Handling Spaces Dependencies
+https://huggingface.co/docs/hub/spaces-dependencies.md

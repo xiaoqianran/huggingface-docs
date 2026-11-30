@@ -83,5 +83,5 @@ curl http://localhost:8080/v1/chat/completions \
 
 Replace `-hf` with any valid Hugging Face hub repo name - off you go! 🦙
 
-### Evaluation Results
-https://huggingface.co/docs/hub/eval-results.md
+### GGUF usage with LM Studio
+https://huggingface.co/docs/hub/lmstudio.md

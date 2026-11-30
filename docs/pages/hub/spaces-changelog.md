@@ -127,5 +127,5 @@
 
 - Add link to raw logs (build and container) from the space repository (viewable by users with write access to a Space)
 
-### Audio Dataset
-https://huggingface.co/docs/hub/datasets-audio.md
+### Spaces Overview
+https://huggingface.co/docs/hub/spaces-overview.md

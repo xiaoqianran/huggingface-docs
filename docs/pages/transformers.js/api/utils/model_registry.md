@@ -104,6 +104,8 @@ console.log(cached); // false
 ### ModelRegistry
 
 Static class for cache and file management operations.
+Discovery and cache-management methods do not dispatch `progress_callback` events. Use the
+corresponding model/tokenizer/processor loading APIs for download progress reporting.
 
 #### `ModelRegistry.get_files(modelId, [options])`
 
@@ -112,13 +114,7 @@ Get all files (model, tokenizer, processor) needed for a model.
 **Parameters**
 
 - `modelId` (`string`) — The model id (e.g., "onnx-community/bert-base-uncased-ONNX")
-- `options` (`Object`) _optional_ — Optional parameters
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — defaults to `null` — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — defaults to `null` — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — defaults to `null` — Override device
-  - `model_file_name` (`string`) _optional_ — defaults to `null` — Override the model file name (excluding .onnx suffix)
-  - `include_tokenizer` (`boolean`) _optional_ — defaults to `true` — Whether to check for tokenizer files
-  - `include_processor` (`boolean`) _optional_ — defaults to `true` — Whether to check for processor files
+- `options` ([`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions)) _optional_ — Loading and file-selection options.
 
 **Returns:** `Promise`<`string[]`> — Array of file paths
 
@@ -137,11 +133,7 @@ Automatically determines which components are needed based on the task.
 
 - `task` (`string`) — The pipeline task (e.g., "text-generation", "background-removal")
 - `modelId` (`string`) — The model id (e.g., "onnx-community/bert-base-uncased-ONNX")
-- `options` (`Object`) _optional_ — Optional parameters
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — defaults to `null` — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — defaults to `null` — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — defaults to `null` — Override device
-  - `model_file_name` (`string`) _optional_ — defaults to `null` — Override the model file name (excluding .onnx suffix)
+- `options` (`Omit`<[`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions), `'include_tokenizer'` | `'include_processor'`>) _optional_ — Loading and task-specific file-selection options.
 
 **Returns:** `Promise`<`string[]`> — Array of file paths
 
@@ -158,11 +150,7 @@ Get model files needed for a specific model.
 **Parameters**
 
 - `modelId` (`string`) — The model id
-- `options` (`Object`) _optional_ — Optional parameters
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — defaults to `null` — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — defaults to `null` — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — defaults to `null` — Override device
-  - `model_file_name` (`string`) _optional_ — defaults to `null` — Override the model file name (excluding .onnx suffix)
+- `options` (`Omit`<[`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions), `'include_tokenizer'` | `'include_processor'`>) _optional_ — Loading and model-file selection options.
 
 **Returns:** `Promise`<`string[]`> — Array of model file paths
 
@@ -172,13 +160,14 @@ const files = await ModelRegistry.get_model_files('onnx-community/bert-base-unca
 console.log(files); // ['config.json', 'onnx/model_q4.onnx', 'generation_config.json']
 ```
 
-#### `ModelRegistry.get_tokenizer_files(modelId)`
+#### `ModelRegistry.get_tokenizer_files(modelId, [options])`
 
 Get tokenizer files needed for a specific model.
 
 **Parameters**
 
 - `modelId` (`string`) — The model id
+- `options` ([`RegistryLoadingOptions`](./model_registry#module_utils/model_registry.RegistryLoadingOptions)) _optional_ — Discovery options (no progress callbacks).
 
 **Returns:** `Promise`<`string[]`> — Array of tokenizer file paths
 
@@ -188,13 +177,14 @@ const files = await ModelRegistry.get_tokenizer_files('onnx-community/gpt2-ONNX'
 console.log(files); // ['tokenizer.json', 'tokenizer_config.json']
 ```
 
-#### `ModelRegistry.get_processor_files(modelId)`
+#### `ModelRegistry.get_processor_files(modelId, [options])`
 
 Get processor files needed for a specific model.
 
 **Parameters**
 
 - `modelId` (`string`) — The model id
+- `options` ([`RegistryLoadingOptions`](./model_registry#module_utils/model_registry.RegistryLoadingOptions)) _optional_ — Discovery options (no progress callbacks).
 
 **Returns:** `Promise`<`string[]`> — Array of processor file paths
 
@@ -217,12 +207,7 @@ An empty array means the model is accessible but has no complete set of ONNX fil
 **Parameters**
 
 - `modelId` (`string`) — The model id (e.g., "onnx-community/all-MiniLM-L6-v2-ONNX")
-- `options` (`Object`) _optional_ — Optional parameters
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — defaults to `null` — Pre-loaded config
-  - `model_file_name` (`string`) _optional_ — defaults to `null` — Override the model file name (excluding .onnx suffix)
-  - `revision` (`string`) _optional_ — defaults to `'main'` — Model revision
-  - `cache_dir` (`string`) _optional_ — defaults to `null` — Custom cache directory
-  - `local_files_only` (`boolean`) _optional_ — defaults to `false` — Only check local files
+- `options` (`Omit`<[`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions), `'dtype'` | `'device'` | `'include_tokenizer'` | `'include_processor'`>) _optional_ — Loading and dtype-discovery options.
 
 **Returns:** `Promise`<`string[]`> — Array of available dtype strings (e.g., ['fp32', 'fp16', 'q4', 'q8']). Empty if the model has no ONNX files.
 
@@ -246,12 +231,7 @@ Returns a plain boolean — use `is_cached_files` if you need per-file detail.
 **Parameters**
 
 - `modelId` (`string`) — The model id
-- `options` (`Object`) _optional_ — Optional parameters
-  - `cache_dir` (`string`) _optional_ — Custom cache directory
-  - `revision` (`string`) _optional_ — Model revision (default: 'main')
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — defaults to `null` — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — defaults to `null` — Override device
+- `options` ([`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions)) _optional_ — Loading and file-selection options.
 
 **Returns:** `Promise`<`boolean`> — Whether all required files are cached
 
@@ -269,12 +249,7 @@ Automatically determines which files are needed using get_files().
 **Parameters**
 
 - `modelId` (`string`) — The model id
-- `options` (`Object`) _optional_ — Optional parameters
-  - `cache_dir` (`string`) _optional_ — Custom cache directory
-  - `revision` (`string`) _optional_ — Model revision (default: 'main')
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — defaults to `null` — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — defaults to `null` — Override device
+- `options` ([`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions)) _optional_ — Loading and file-selection options.
 
 **Returns:** `Promise`<`CacheCheckResult`> — Object with allCached boolean and files array with cache status
 
@@ -295,12 +270,7 @@ Returns a plain boolean — use `is_pipeline_cached_files` if you need per-file 
 
 - `task` (`string`) — The pipeline task (e.g., "text-generation", "background-removal")
 - `modelId` (`string`) — The model id
-- `options` (`Object`) _optional_ — Optional parameters
-  - `cache_dir` (`string`) _optional_ — Custom cache directory
-  - `revision` (`string`) _optional_ — Model revision (default: 'main')
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — defaults to `null` — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — defaults to `null` — Override device
+- `options` (`Omit`<[`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions), `'include_tokenizer'` | `'include_processor'`>) _optional_ — Loading and task-specific file-selection options.
 
 **Returns:** `Promise`<`boolean`> — Whether all required files are cached
 
@@ -319,12 +289,7 @@ Automatically determines which components are needed based on the task.
 
 - `task` (`string`) — The pipeline task (e.g., "text-generation", "background-removal")
 - `modelId` (`string`) — The model id
-- `options` (`Object`) _optional_ — Optional parameters
-  - `cache_dir` (`string`) _optional_ — Custom cache directory
-  - `revision` (`string`) _optional_ — Model revision (default: 'main')
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — defaults to `null` — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — defaults to `null` — Override device
+- `options` (`Omit`<[`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions), `'include_tokenizer'` | `'include_processor'`>) _optional_ — Loading and task-specific file-selection options.
 
 **Returns:** `Promise`<`CacheCheckResult`> — Object with allCached boolean and files array with cache status
 
@@ -343,7 +308,7 @@ Get metadata for a specific file without downloading it.
 
 - `path_or_repo_id` (`string`) — Model id or path
 - `filename` (`string`) — The file name
-- `options` ([`PretrainedOptions`](./hub#module_utils/hub.PretrainedOptions)) _optional_ — Optional parameters
+- `options` ([`RegistryLoadingOptions`](./model_registry#module_utils/model_registry.RegistryLoadingOptions)) _optional_ — Discovery options (no progress callbacks).
 
 **Returns:** `Promise`<`{ exists: boolean, size?: number, contentType?: string, fromCache?: boolean }`> — File metadata. `exists: false` means the file was not found.
 
@@ -366,14 +331,7 @@ Automatically determines which files are needed and removes them from the cache.
 **Parameters**
 
 - `modelId` (`string`) — The model id (e.g., "onnx-community/gpt2-ONNX")
-- `options` (`Object`) _optional_ — Optional parameters
-  - `cache_dir` (`string`) _optional_ — Custom cache directory
-  - `revision` (`string`) _optional_ — Model revision (default: 'main')
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — Override device
-  - `include_tokenizer` (`boolean`) _optional_ — defaults to `true` — Whether to clear tokenizer files
-  - `include_processor` (`boolean`) _optional_ — defaults to `true` — Whether to clear processor files
+- `options` ([`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions)) _optional_ — Loading and file-selection options.
 
 **Returns:** `Promise`<`CacheClearResult`> — Object with deletion statistics and file status
 
@@ -392,12 +350,7 @@ Automatically determines which components are needed based on the task.
 
 - `task` (`string`) — The pipeline task (e.g., "text-generation", "image-classification")
 - `modelId` (`string`) — The model id (e.g., "onnx-community/gpt2-ONNX")
-- `options` (`Object`) _optional_ — Optional parameters
-  - `cache_dir` (`string`) _optional_ — Custom cache directory
-  - `revision` (`string`) _optional_ — Model revision (default: 'main')
-  - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — Pre-loaded config
-  - `dtype` ([`DataType`](../transformers#module_transformers.DataType) | `Record`<`string`, [`DataType`](../transformers#module_transformers.DataType)>) _optional_ — Override dtype
-  - `device` ([`DeviceType`](../transformers#module_transformers.DeviceType) | `Record`<`string`, [`DeviceType`](../transformers#module_transformers.DeviceType)>) _optional_ — Override device
+- `options` (`Omit`<[`RegistryOptions`](./model_registry#module_utils/model_registry.RegistryOptions), `'include_tokenizer'` | `'include_processor'`>) _optional_ — Loading and task-specific file-selection options.
 
 **Returns:** `Promise`<`CacheClearResult`> — Object with deletion statistics and file status
 
@@ -407,5 +360,19 @@ const result = await ModelRegistry.clear_pipeline_cache('text-generation', 'onnx
 console.log(`Deleted ${result.filesDeleted} of ${result.filesCached} cached files`);
 ```
 
-### utils/random
-https://huggingface.co/docs/transformers.js/api/utils/random.md
+## Type Definitions
+
+### RegistryLoadingOptions
+
+Loading options for discovery/cache operations, which do not emit download progress events.
+
+_Type:_ `Omit`<[`PretrainedOptions`](./hub#module_utils/hub.PretrainedOptions), `'progress_callback'`>
+
+### RegistryOptions
+
+Loading and file-selection options consumed by the model registry. Discovery does not support progress callbacks.
+
+_Type:_ [`RegistryLoadingOptions`](./model_registry#module_utils/model_registry.RegistryLoadingOptions) & `Pick`<[`ModelSpecificPretrainedOptions`](./hub#module_utils/hub.ModelSpecificPretrainedOptions), `'dtype'` | `'device'` | `'model_file_name'`> & `{ include_tokenizer?: boolean, include_processor?: boolean }`
+
+### utils/image
+https://huggingface.co/docs/transformers.js/api/utils/image.md

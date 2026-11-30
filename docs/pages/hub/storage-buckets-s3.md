@@ -15,10 +15,7 @@ The gateway authenticates with AWS-style access keys derived from a Hugging Face
 1. Go to your [Access Tokens settings](https://huggingface.co/settings/tokens). Create a token with the **Create new token** button if you don't already have one. The token's permissions become the S3 credentials' permissions — choose **Read** for read-only access to your buckets, or **Write** for read and write access.
 2. Find the token in the list, open its dropdown menu, and choose **Generate S3 credentials**.
 
-   
-   
-   
-   
+   ![Generate S3 credentials option in access token's dropdown menu](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/buckets/bucket-generate-s3-credentials-light.png)
 
 3. Copy the generated **access key ID** (prefixed `HFAK…`) and **secret access key** somewhere safe — the secret is shown only once.
 
@@ -286,5 +283,5 @@ restic -r s3:https://<namespace>.s3.hf.co/my-bucket/restic backup ~/data
 
 [kopia](https://kopia.io/) (`--endpoint <namespace>.s3.hf.co`) and [Weaviate's `backup-s3` module](https://docs.weaviate.io/deploy/configuration/backups) (`BACKUP_S3_ENDPOINT=<namespace>.s3.hf.co`) work the same way.
 
-### Gated datasets
-https://huggingface.co/docs/hub/datasets-gated.md
+### Bucket Integrations
+https://huggingface.co/docs/hub/storage-buckets-integrations.md

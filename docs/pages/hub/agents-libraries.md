@@ -54,5 +54,5 @@ smolagent "Plan a trip to Tokyo, Kyoto and Osaka between Mar 28 and Apr 7." \
 
 Agents can be pushed to the Hub as Spaces. Browse community agents [here](https://huggingface.co/spaces?filter=smolagents&sort=likes). Learn more in the [smolagents documentation](https://huggingface.co/docs/smolagents/tutorials/tools#use-mcp-tools-with-mcpclient-directly).
 
-### User Management
-https://huggingface.co/docs/hub/security-sso-user-management.md
+### Session Traces Format
+https://huggingface.co/docs/hub/session-traces-format.md

@@ -133,5 +133,5 @@ Build on this example with a larger workload:
 - [Run commands in Docker images](./jobs-configuration#docker-jobs).
 - [Use Jobs from a coding agent](./jobs-examples#coding-agent-skills).
 
-### Optimizations
-https://huggingface.co/docs/hub/datasets-polars-optimizations.md
+### Pricing and Billing
+https://huggingface.co/docs/hub/jobs-pricing.md

@@ -7,6 +7,8 @@ The Hub previews 3D files in the browser, so you can inspect meshes, scenes, poi
 - [Structuring your dataset](#structuring-your-dataset) so 3D files show up next to your other columns
 - [SimReady datasets](#simready-datasets) of [OpenUSD](https://openusd.org) assets for robotics simulation
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-assets-card.png)
+
 ## Previewing 3D files
 
 Click a 3D file in the **Files and versions** tab of a dataset or [Storage Bucket](./storage-buckets) to open it in an interactive 3D viewer. You can rotate, zoom and open the viewer in full screen.
@@ -26,15 +28,23 @@ Click a 3D file in the **Files and versions** tab of a dataset or [Storage Bucke
 
 glTF files are rendered with their materials and textures. Use the buttons in the top right corner to switch between **Solid**, **Wireframe** and **Solid + wireframe**.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-gltf-viewer.png)
+
 ### Point clouds
 
 A `.ply` file with only vertices, such as a LiDAR or photogrammetry scan, is shown as a point cloud with its vertex colors:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-point-cloud-viewer.png)
 
 ### Gaussian splats
 
 Gaussian splats can be stored as `.ply`, `.splat` or `.sog` files. [SOG](https://developer.playcanvas.com/user-manual/gaussian-splatting/formats/sog/) is PlayCanvas's compressed splat format, exported by tools like SuperSplat and `splat-transform`. It's much smaller than the equivalent `.ply` while keeping view-dependent color, which makes it a good choice for sharing large scenes. PlayCanvas compressed `.ply` files are supported too.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-splat-viewer.png)
+
 ### OpenUSD
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-usd-viewer.png)
 
 A USD asset is often split across several files: a root file that references sublayers, payloads, materials and textures. The viewer loads these referenced files from the same repository, so keep the folder structure you authored the asset with, and use relative paths for references. References to absolute paths, or to files outside the repository, can't be loaded.
 
@@ -44,7 +54,11 @@ A USD asset is often split across several files: a root file that references sub
 
 The Dataset Viewer shows a thumbnail for each cell of a [`Mesh`](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Mesh) column. Thumbnails can be rendered for `.glb`, `.ply`, `.stl` and `.obj` files.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-mesh-column.png)
+
 Click a thumbnail to open the file in 3D, next to the other values of its row:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-mesh-preview.png)
 
 ### 3D Assets card
 
@@ -125,6 +139,8 @@ See [cfahlgren1/mesh-doc-test-formats](https://huggingface.co/datasets/cfahlgren
 
 [SimReady](https://github.com/NVIDIA/simready-foundation) is a specification for OpenUSD assets that are ready to use in simulation, with physics, materials and semantic labels. Datasets that contain SimReady packages show a **3D Assets** card on their page, with the number of packages and up to 15 thumbnails sampled across the dataset. Clicking a thumbnail opens its USD file in the viewer.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-3d-simready-card.png)
+
 For example, see [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) or [nvidia/PhysicalAI-SimReady-Warehouse-01](https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01).
 
 These datasets also get the `simready` tag, so they show up when [filtering datasets](https://huggingface.co/datasets?other=simready).
@@ -161,5 +177,5 @@ The card is updated after each push to the dataset.
 
 Datasets with 3D files get the `3d` modality, so they show up when filtering [datasets by modality](https://huggingface.co/datasets?modality=modality:3d). You can also set it in the dataset card, see [Force set a dataset modality](./datasets-cards#force-set-a-dataset-modality).
 
-### SQL Console: Query Hugging Face datasets in your browser
-https://huggingface.co/docs/hub/datasets-viewer-sql-console.md
+### Embed the Dataset Viewer in a webpage
+https://huggingface.co/docs/hub/datasets-viewer-embed.md

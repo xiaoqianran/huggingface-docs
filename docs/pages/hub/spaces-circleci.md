@@ -57,5 +57,5 @@ jobs:
                   git push -f https://HF_USERNAME:${HF_PERSONAL_TOKEN}@huggingface.co/spaces/HF_USERNAME/SPACE_NAME main
 ```
 
-### Data Designer
-https://huggingface.co/docs/hub/datasets-data-designer.md
+### Custom Python Spaces
+https://huggingface.co/docs/hub/spaces-sdks-python.md

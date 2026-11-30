@@ -34,5 +34,5 @@ When Nightwatch detects unusual activity, a Slack agent sends your team an alert
 >
 > If this was unexpected, you can make the dataset private again and review the admin account's recent activity. We can share the timeline and both IP addresses to help you investigate.
 
-### Using Spaces for Organization Cards
-https://huggingface.co/docs/hub/spaces-organization-cards.md
+### Audit Logs
+https://huggingface.co/docs/hub/audit-logs.md

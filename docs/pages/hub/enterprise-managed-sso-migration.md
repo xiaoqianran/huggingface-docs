@@ -1,7 +1,7 @@
 # Migrating to Managed SSO
 
 > [!WARNING]
-> This feature is part of the Enterprise Plus plan.
+> This feature is part of the [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plan.
 
 This guide is for organization admins who are converting an existing organization from a standard organization to a [Managed SSO](./enterprise-advanced-sso) organization.
 
@@ -115,5 +115,5 @@ User lifecycle is managed from your IdP:
 - **Deactivating** a user in your IdP removes them from the organization. If the same user is reactivated later, their existing managed account is reused.
 - **Deleting** a user via SCIM permanently deletes their managed account. See [Deprovisioning](./enterprise-scim#deprovisioning).
 
-### Secrets Scanning
-https://huggingface.co/docs/hub/security-secrets.md
+### User Management
+https://huggingface.co/docs/hub/security-sso-user-management.md

@@ -1,20 +1,11 @@
 # Audit Logs
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Audit Logs enable organization admins to easily review actions taken by members, including organization membership, repository settings and billing changes.
 
-  <img
-    class="block dark:hidden m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/audit-logs.png"
-    alt="screenshot of Hugging Face Audit Logs feature"
-  />
-  <img
-    class="hidden dark:block m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/dark-audit-logs.png"
-    alt="screenshot of Hugging Face Audit Logs feature"
-  />
+![screenshot of Hugging Face Audit Logs feature](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/audit-logs.png)
 
 ## Accessing Audit Logs
 
@@ -38,7 +29,11 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
 
 Authenticate with a user access token or service-account token that has the **Export the audit log** permission (`org.auditLog.write`) for the organization. The response is a JSON array of log entries, identical to the file downloaded from the settings page. Like the manual export, the API call is recorded as `org.audit_log.export`.
 
-The endpoint is also documented in the OpenAPI reference.
+The endpoint is also documented in the [OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/audit-log/export).
+
+### Streaming to a bucket
+
+On the Enterprise Plus plan, audit events and repository access logs can be streamed to a private bucket in your organization, and from there to your SIEM. See [Audit Logs Streaming](./audit-logs-streaming).
 
 ## What Events Are Tracked?
 
@@ -63,7 +58,6 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - Network — Network configuration updates, and enabling or disabling IP access restriction and authentication enforcement.
   - **Events:** `org.settings.network`, `org.settings.network.ip_restriction.enable`, `org.settings.network.ip_restriction.disable`, `org.settings.network.auth_enforcement.enable`, `org.settings.network.auth_enforcement.disable`
 
-  
 - **Security management**
   - Organization API token rotation.
   - **Event:** `org.rotate_token`
@@ -150,5 +144,5 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
 
 The list above covers every event type shown in the audit log UI and export. Event names follow the `scope.action` pattern; scopes include `org`, `repo`, `collection`, `spaces`, `resource_group`, `jobs`, `scheduled_job`, `oauth`, and `billing`. The export action itself is recorded as `org.audit_log.export` but that event is not included in the default audit log view.
 
-### Libraries
-https://huggingface.co/docs/hub/datasets-libraries.md
+### Audit Logs Streaming
+https://huggingface.co/docs/hub/audit-logs-streaming.md

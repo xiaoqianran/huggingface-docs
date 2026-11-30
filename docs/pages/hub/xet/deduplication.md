@@ -69,5 +69,5 @@ The Hub's [current recommendation](https://huggingface.co/docs/hub/storage-limit
 
 For more details, refer to the [From Files to Chunks](https://huggingface.co/blog/from-files-to-chunks) and [From Chunks to Blocks](https://huggingface.co/blog/from-chunks-to-blocks) blog posts, or the [Git is for Data](https://www.cidrdb.org/cidr2023/papers/p43-low.pdf) paper by Low et al. that served as the launch point for XetHub prior to being acquired by Hugging Face.
 
-### Security Model
-https://huggingface.co/docs/hub/xet/security.md
+### Webhooks
+https://huggingface.co/docs/hub/webhooks.md

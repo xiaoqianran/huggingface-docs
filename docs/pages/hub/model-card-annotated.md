@@ -52,7 +52,7 @@ _Provide basic details about the model. This includes the architecture, version,
 _List (and ideally link to) the people who built the model._
 
 * **Funded by:** `funded_by`
-  
+
 _List (and ideally link to)  the funding sources that financially, computationally, or otherwise supported  or enabled this model._
 
 * **Shared by [optional]:** `shared_by`
@@ -138,7 +138,6 @@ It is relevant for anyone who wants to know the basics of what the model is lear
 `training_data`
 
 _Write 1-2 sentences on what the training data is. Ideally this links to a Dataset Card for further information. Links to documentation related to data pre-processing or additional filtering may go here as well as in [More Information](#more-information-optional)._
- 
 
 ## Training Procedure [optional]
 
@@ -291,5 +290,5 @@ _Clearly define terms in order to be accessible across audiences._
 **Please cite as:**
 Ozoani, Ezi and Gerchick, Marissa and Mitchell, Margaret. Model Card Guidebook. Hugging Face, 2022. https://huggingface.co/docs/hub/en/model-card-guidebook
 
-### Authentication
-https://huggingface.co/docs/hub/datasets-polars-auth.md
+### Model Card Guidebook
+https://huggingface.co/docs/hub/model-card-guidebook.md

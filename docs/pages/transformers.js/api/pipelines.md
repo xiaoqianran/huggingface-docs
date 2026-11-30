@@ -692,6 +692,11 @@ Language generation pipeline using compatible causal language models.
 This pipeline predicts the words that will follow a specified text prompt.
 For all generation parameters, see `GenerationConfig`.
 
+For chat inputs, if the tokenizer defines a `response_template`, the generated assistant message is
+parsed with it (e.g., into `reasoning_content`, `content` and `tool_calls` fields). Each sequence is cut after its
+first EOS token before parsing, `content` is always set (to `''` if the template found none), and if the output
+can't be parsed (e.g. a truncated tool call), a warning is logged and the text is returned as `content`.
+
 **Example:** Text generation with `onnx-community/SmolLM2-135M-ONNX` (default settings).
 ```javascript
 import { pipeline } from '@huggingface/transformers';
@@ -1203,6 +1208,7 @@ _Type:_ [`AudioInput`](./pipelines#module_pipelines.AudioInput) | [`AudioInput`]
 - `task` (`string`) — The task of the pipeline. Useful for specifying subtasks.
 - `model` ([`PreTrainedModel`](./models#module_models.PreTrainedModel)) — The model used by the pipeline.
 - `tokenizer` ([`PreTrainedTokenizer`](./tokenizers#module_tokenizers.PreTrainedTokenizer)) — The tokenizer used by the pipeline.
+- `env` (`Partial`<[`TransformersEnvironmentSession`](./env#module_env.TransformersEnvironmentSession)>) _optional_ — The session-scopable environment overrides used by the pipeline.
 
 ### TextPipelineConstructorArgs
 
@@ -1217,6 +1223,7 @@ _Type:_ [`ModelTokenizerConstructorArgs`](./pipelines#module_pipelines.ModelToke
 - `task` (`string`) — The task of the pipeline. Useful for specifying subtasks.
 - `model` ([`PreTrainedModel`](./models#module_models.PreTrainedModel)) — The model used by the pipeline.
 - `processor` ([`Processor`](./processors#module_processors.Processor)) — The processor used by the pipeline.
+- `env` (`Partial`<[`TransformersEnvironmentSession`](./env#module_env.TransformersEnvironmentSession)>) _optional_ — The session-scopable environment overrides used by the pipeline.
 
 ### AudioPipelineConstructorArgs
 
@@ -1238,6 +1245,7 @@ _Type:_ [`ModelProcessorConstructorArgs`](./pipelines#module_pipelines.ModelProc
 - `model` ([`PreTrainedModel`](./models#module_models.PreTrainedModel)) — The model used by the pipeline.
 - `tokenizer` ([`PreTrainedTokenizer`](./tokenizers#module_tokenizers.PreTrainedTokenizer)) — The tokenizer used by the pipeline.
 - `processor` ([`Processor`](./processors#module_processors.Processor)) — The processor used by the pipeline.
+- `env` (`Partial`<[`TransformersEnvironmentSession`](./env#module_env.TransformersEnvironmentSession)>) _optional_ — The session-scopable environment overrides used by the pipeline.
 
 ### TextAudioPipelineConstructorArgs
 
@@ -2131,5 +2139,5 @@ _Type:_ [`ZeroShotObjectDetectionOutput`](./pipelines#module_pipelines.ZeroShotO
 
 **Returns:** `Promise`<[`ZeroShotObjectDetectionPipelineResult`](./pipelines#module_pipelines.ZeroShotObjectDetectionPipelineResult)<[`ImageInput`](./pipelines#module_pipelines.ImageInput) | [`ImageInput`](./pipelines#module_pipelines.ImageInput)[]>>
 
-### tokenizers
-https://huggingface.co/docs/transformers.js/api/tokenizers.md
+### processors
+https://huggingface.co/docs/transformers.js/api/processors.md

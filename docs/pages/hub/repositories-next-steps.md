@@ -101,5 +101,5 @@ git reset --hard upstream/main
 git push --force origin main
 ```
 
-### Models Download Stats
-https://huggingface.co/docs/hub/models-download-stats.md
+### Licenses
+https://huggingface.co/docs/hub/repositories-licenses.md

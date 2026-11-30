@@ -1,7 +1,6 @@
 # DDUF
 
-    
-     
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/DDUF/DDUF-Banner.svg)
 
 ## Overview
 
@@ -165,12 +164,12 @@ See the explanation in this [comment](https://github.com/huggingface/huggingface
 ### Can I modify a DDUF file?
 
 No. For now, DDUF files are designed to be immutable. To update a model, create a new DDUF file.
-	
+
 ### Which frameworks/apps support DDUFs?
-	
+
 - [Diffusers](https://github.com/huggingface/diffusers)
-	
+
 We are constantly reaching out to other libraries and frameworks. If you are interested in adding support to your project, open a Discussion in the [DDUF org](https://huggingface.co/spaces/DDUF/README/discussions).
 
-### Widget Examples
-https://huggingface.co/docs/hub/models-widgets-examples.md
+### GGUF
+https://huggingface.co/docs/hub/gguf.md

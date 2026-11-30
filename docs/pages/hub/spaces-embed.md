@@ -14,6 +14,8 @@ Your space is always served from the root of this subdomain.
 
 You can find the Space URL along with examples snippets of how to embed it directly from the options menu:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-embed-option.png)
+
 ## Embedding with IFrames
 
 The default embedding method for a Space is using IFrames. Add in the HTML location where you want to embed your Space the following element:
@@ -29,10 +31,14 @@ The default embedding method for a Space is using IFrames. Add in the HTML locat
 
 For instance using the [NimaBoscarino/hotdog-gradio](https://huggingface.co/spaces/NimaBoscarino/hotdog-gradio) Space:
 
+[https://nimaboscarino-hotdog-gradio.hf.space](https://nimaboscarino-hotdog-gradio.hf.space)
+
 ## Embedding with WebComponents
 
 If the Space you wish to embed is Gradio-based, you can use Web Components to embed your Space. WebComponents are faster than IFrames and automatically adjust to your web page so that you do not need to configure `width` or `height` for your element.
 First, you need to import the Gradio JS library that corresponds to the Gradio version in the Space by adding the following script to your HTML.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-embed-gradio-module.png)
 
 Then, add a `gradio-app` element where you want to embed your Space.
 ```html
@@ -41,5 +47,21 @@ Then, add a `gradio-app` element where you want to embed your Space.
 
 Check out the [Gradio documentation](https://www.gradio.app/guides/sharing-your-app#embedding-hosted-spaces) for more details.
 
-### Organizations
-https://huggingface.co/docs/hub/organizations.md
+### Run Spaces with Docker
+https://huggingface.co/docs/hub/spaces-run-with-docker.md
+
+# Run with Docker
+
+You can use Docker to run most Spaces locally.
+To view instructions to download and run Spaces' Docker images, click on the "Run with Docker" button on the top-right corner of your Space page:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-run-with-docker.png)
+
+## Login to the Docker registry
+
+Some Spaces will require you to login to Hugging Face's Docker registry. To do so, you'll need to provide:
+- Your Hugging Face username as `username`
+- A User Access Token as `password`. Generate one [here](https://huggingface.co/settings/tokens).
+
+### Spaces Configuration Reference
+https://huggingface.co/docs/hub/spaces-config-reference.md

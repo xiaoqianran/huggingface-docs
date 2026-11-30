@@ -205,5 +205,5 @@ You can also disable loading of remote models by setting `env.allowRemoteModels`
 env.allowRemoteModels = false;
 ```
 
-### Building a Next.js AI Chatbot with Vercel AI SDK
-https://huggingface.co/docs/transformers.js/tutorials/next-ai-sdk.md
+### Building a Vanilla JavaScript Application
+https://huggingface.co/docs/transformers.js/tutorials/vanilla-js.md

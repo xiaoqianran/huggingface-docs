@@ -4,11 +4,15 @@
 
 It's up to the person who uploaded the model to include the training information! A user can [specify](./model-cards#specifying-a-dataset) the dataset used for training a model. If the datasets used for the model are on the Hub, the uploader may have included them in the [model card's metadata](https://huggingface.co/Jiva/xlm-roberta-large-it-mnli/blob/main/README.md#L7-L9). In that case, the datasets would be linked with a handy card on the right side of the model page:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-datasets.png)
+
 ## How can I see an example of the model in action?
 
 Models can have inference widgets that let you try out the model in the browser! Inference widgets are easy to configure, and there are many different options at your disposal. Visit the [Widgets documentation](models-widgets) to learn more.
 
 The Hugging Face Hub is also home to Spaces, which are interactive demos used to showcase models. If a model has any Spaces associated with it, you'll find them linked on the model page like so:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-spaces.png)
 
 Spaces are a great way to show off a model you've made or explore new ways to use existing models! Visit the [Spaces documentation](./spaces) to learn how to make your own.
 
@@ -31,7 +35,9 @@ If the model card includes a link to a paper on arXiv, the Hugging Face Hub will
 * Visit the Paper page.
 * Filter for other models on the Hub that cite the same paper.
 
+![arxiv:2609.19969 tag on a model page, expanded to show the paper title, View paper page and List models citing this paper](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-arxiv-tag.png)
+
 Read more about paper pages [here](./paper-pages).
 
-### Tasks
-https://huggingface.co/docs/hub/models-tasks.md
+### Annotated Model Card
+https://huggingface.co/docs/hub/model-card-annotated.md

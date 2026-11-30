@@ -1,5 +1,7 @@
 # Spaces ZeroGPU: Dynamic GPU Allocation for Spaces
 
+![ZeroGPU schema](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/naVZI-v41zNxmGlhEhGDJ.gif)
+
 ZeroGPU is a shared infrastructure that optimizes GPU usage for AI models and demos on Hugging Face Spaces. It dynamically allocates and releases NVIDIA RTX Pro 6000 Blackwell GPUs as needed, offering:
 
 1. **Free GPU Access**: Enables cost-effective GPU usage for Spaces.
@@ -41,8 +43,8 @@ ZeroGPU Spaces are designed to be compatible with most PyTorch-based GPU Spaces.
 
 - **Gradio**: 4+
 - **PyTorch**: Almost all versions from **2.8.0** to **latest** are supported
-  
-    See full list
+
+  **See full list**
 
     - 2.8.0  
     - 2.9.1  
@@ -51,7 +53,6 @@ ZeroGPU Spaces are designed to be compatible with most PyTorch-based GPU Spaces.
     - 2.12.1  
     - 2.13.0  
 
-  
 - **Python**:
   - 3.12.12  
   - 3.10.13  
@@ -191,5 +192,5 @@ a better user experience.
 
 You can share your feedback on Spaces ZeroGPU directly on the HF Hub: https://huggingface.co/spaces/zero-gpu-explorers/README/discussions
 
-### ChatUI on Spaces
-https://huggingface.co/docs/hub/spaces-sdks-docker-chatui.md
+### Spaces Dev Mode
+https://huggingface.co/docs/hub/spaces-dev-mode.md

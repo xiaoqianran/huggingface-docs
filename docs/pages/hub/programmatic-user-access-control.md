@@ -16,7 +16,7 @@ This guide describes how to manage organization member roles and resource group 
 
 You can change a member's **organization role** (No Access / Read / Contributor / Write / Admin) and, optionally, their roles in **resource groups** using the Hub API. The API updates **one member per request**. To change roles for multiple members, call the API in a loop (examples below).
 
-**OpenAPI reference:** PUT /api/organizations/&#123;name&#125;/members/&#123;username&#125;/role
+**OpenAPI reference:** [PUT /api/organizations/&#123;name&#125;/members/&#123;username&#125;/role](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/PUT/api/organizations/{name}/members/{username}/role)
 
 ### Prerequisites
 
@@ -601,5 +601,5 @@ Content-Type: application/json
 - **Body**
   - `accountType`: `"external"` to convert the member into an external collaborator, or `"member"` to convert them back.
 
-### Dataset Cards
-https://huggingface.co/docs/hub/datasets-cards.md
+### Removing Sensitive Data
+https://huggingface.co/docs/hub/security-removing-sensitive-data.md

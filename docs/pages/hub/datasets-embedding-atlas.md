@@ -4,9 +4,7 @@
 
 Here is an [example atlas](https://huggingface.co/spaces/davanstrien/megascience) for the [MegaScience](https://huggingface.co/datasets/MegaScience/MegaScience) dataset hosted as a Static Space:
 
-  
-    
-  
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/atlas-dataset-library-screenshot.png)](https://huggingface.co/spaces/davanstrien/megascience)
 
 ## Key Features
 
@@ -168,5 +166,5 @@ widget
 - [Interactive Demo](https://apple.github.io/embedding-atlas/app/)
 - [Command Line Reference](https://apple.github.io/embedding-atlas/tool.html)
 
-### Using ESPnet at Hugging Face
-https://huggingface.co/docs/hub/espnet.md
+### fenic
+https://huggingface.co/docs/hub/datasets-fenic.md

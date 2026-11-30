@@ -1,11 +1,13 @@
 # Publisher Analytics
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 ## Publisher Analytics Dashboard
 
 Track all your repository activity with a detailed downloads overview that shows total downloads for all the Models and Datasets published by your organization. Toggle between "All Time" and "Last Month" views to gain insights across your repositories over different periods.
+
+![screenshot of the Dataset Viewer on a private dataset owned by a Team or Enterprise organization.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise-analytics.png)
 
 ### Per-repo breakdown
 
@@ -90,7 +92,7 @@ Each export is recorded in your organization's [audit logs](./audit-logs) as an 
 ## Advanced Publisher Analytics: unique downloaders and more granular logs
 
 > [!WARNING]
-> This feature is an add-on for the Enterprise Plus plan.
+> This feature is an add-on for the [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plan.
 
 As an advanced feature, Hugging Face can export anonymized, request-level access logs for all of the models and datasets published by your organization. Each line represents a single download-related request, giving you full granularity over your models and datasets' download data.
 
@@ -112,5 +114,5 @@ Your team is responsible for ingesting these logs and running computations on th
 
 As it requires setting up a custom data export pipeline on our side (custom Elastic index, etc), this is only available as an add-on to Enterprise Plus.
 
-### Spaces Dev Mode: Seamless development in Spaces
-https://huggingface.co/docs/hub/spaces-dev-mode.md
+### Gating Group Collections
+https://huggingface.co/docs/hub/enterprise-gating-group-collections.md

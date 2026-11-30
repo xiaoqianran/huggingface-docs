@@ -8,19 +8,13 @@
 
 First, enable LM Studio under your [Local Apps Settings](https://huggingface.co/settings/local-apps) in Hugging Face.  
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-hfsettings.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-hfsettings.gif)
 
 ### Option 1: Use the 'Use this model' button right from Hugging Face
 
 For any GGUF or MLX LLM, click the "Use this model" dropdown and select LM Studio. This will run the model directly in LM Studio if you already have it, or show you a download option if you don't.  
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelcard.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelcard.gif)
 
 To try LM Studio with a trending model, find them here: [https://huggingface.co/models?library=gguf\&sort=trending](https://huggingface.co/models?library=gguf&sort=trending)
 
@@ -28,23 +22,17 @@ To try LM Studio with a trending model, find them here: [https://huggingface.co/
 
 Open the LM Studio app and search for any model by pressing ⌘ + Shift + M on Mac, or Ctrl + Shift + M on PC (M stands for Models). You can even paste entire Hugging Face URLs into the search bar!
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelsearch.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelsearch.gif)
 
 For each model, you can expand the dropdown to view multiple quantization options. LM Studio highlights the recommended choice for your hardware and indicates which options are supported.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelquant.png)
 
 ### Option 3: Use lms, LM Studio's CLI:
 
 If you prefer a terminal based workflow, use lms, LM Studio's CLI.
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-lms.gif"
-  />
-
- 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-lms.gif)
 
 #### **Search for models from the terminal:**
 
@@ -82,10 +70,7 @@ You've downloaded a model following one of the above options, now let's get star
 
 In the LM Studio application, head to the model loader to view a list of downloaded models and select one to load. You may customize the model load parameters, though LM Studio will by default select the load parameters that optimizes model performance on your hardware.
 
-  <img
-    class="block"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelload.gif"
-  />
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-lmstudio-modelload.gif)
 
 Once the model has completed loading (as indicated by the progress bar), you may start chatting away using our app's chat interface!
 
@@ -97,5 +82,5 @@ See a list of commands [here](https://lmstudio.ai/docs/cli). Note that you need 
 
 Follow the [LM Studio Community](https://huggingface.co/lmstudio-community) page on Hugging Face to stay updated on the latest & greatest local LLMs as soon as they come out.
 
-### Passkeys
-https://huggingface.co/docs/hub/security-passkeys.md
+### GGUF usage with GPT4All
+https://huggingface.co/docs/hub/gguf-gpt4all.md

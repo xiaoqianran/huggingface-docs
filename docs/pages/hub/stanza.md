@@ -30,5 +30,5 @@ To add new official Stanza models, you can follow the process to [add a new lang
 
 * `stanza` [docs](https://stanfordnlp.github.io/stanza/).
 
-### Using Unity Sentis Models from Hugging Face
-https://huggingface.co/docs/hub/unity-sentis.md
+### TensorBoard
+https://huggingface.co/docs/hub/tensorboard.md

@@ -1,14 +1,16 @@
 # Network Security
 
 > [!WARNING]
-> This feature is part of the Enterprise Plus plan.
+> This feature is part of the [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plan.
 
 ## Define your organization IP Ranges
 
 You can list the IP addresses of your organization's outbound traffic to enforce authenticated access to Hugging Face from your corporate network.
-The outbound IP address ranges are defined in CIDR format. For example, `52.219.168.0/24` or `2600:1f69:7400::/40`.
+The outbound IP address ranges are defined in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) format. For example, `52.219.168.0/24` or `2600:1f69:7400::/40`.
 
 You can add multiple ranges at once by entering them separated by spaces or new lines. Each range is then listed individually, and you can remove any range from the list.
+
+![Screenshot of the Organization IP Ranges field.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-ip-ranges-v2.png)
 
 Once organization admins populate the “Organization IP Ranges” in the Network Security settings, a manual verification—carried out jointly by Hugging Face Solution Engineers and the organization’s admins—is required for the "Require login for users in your IP ranges" setting to become available.
 
@@ -27,6 +29,8 @@ Additionally, enabling the "Higher Hub Rate Limits" option allows your organizat
 
 For more information about rate limits, see the [Hub Rate limits](./rate-limits) documentation.
 
+![Screenshot of the toggle to enable High rate-limits.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-rate-limit.png)
+
 ## Restrict organization access to your IP ranges only
 
 This option restricts access to your organization's resources to only those coming from your defined IP ranges. No one can access your organization resources outside your IP ranges. The rules also apply to access tokens. When enabled, this option unlocks additional nested security settings below.
@@ -40,13 +44,19 @@ When this option is enabled, anyone visiting Hugging Face from your corporate ne
 
 All public pages will show the following message if access is unauthenticated:
 
+![Screenshot of restricted pages on the Hub.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-restricted-url.png)
+
 ### Content Access Policy 
 
 Define a fine-grained Content Access Policy by blocking specific content of the Hugging Face Hub. 
 
 For example, you can block your organization's members from accessing Spaces. When users of your organization navigate to blocked content, they'll be presented the following page:
 
+![Screenshot of blocked pages on the Hub.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-blocked-content.png)
+
 To define Blocked content, add rules that target a repository type, an organization, a specific repository, or a combination such as a repository type within a given organization (e.g. all Spaces from a specific organization).
+
+![Screenshot of access content policy settings on the Hub.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/network-sec-cap-v2.png)
 
 The Always allowed field lets you define exceptions to the blocking rules. You can target content that should remain accessible even when a block rule would otherwise apply.
 
@@ -61,8 +71,8 @@ When this option is enabled, blocked repositories still show their metadata (rep
 You can read and update your organization's network security settings programmatically via the Hub API.
 
 **OpenAPI reference:**
-- GET /api/organizations//settings/network-security
-- PATCH /api/organizations//settings/network-security
+- [GET /api/organizations/<name>/settings/network-security](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/network-security)
+- [PATCH /api/organizations/<name>/settings/network-security](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/PATCH/api/organizations/%7Bname%7D/settings/network-security)
 
-### fenic
-https://huggingface.co/docs/hub/datasets-fenic.md
+### Download Analytics
+https://huggingface.co/docs/hub/download-analytics.md

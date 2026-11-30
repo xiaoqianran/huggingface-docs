@@ -1,106 +1,153 @@
-# Using MLX at Hugging Face
+# Install MLX LM
+uv tool install mlx-lm
 
-[MLX](https://github.com/ml-explore/mlx) is a model training and serving framework for Apple silicon made by Apple Machine Learning Research.
+# Interactive chat REPL
+mlx_lm.chat --model "mlx-community/Qwen3-4B-4bit"
 
-It comes with a variety of examples:
-
-- [Generate text with MLX-LM](https://github.com/ml-explore/mlx-lm/tree/main) and [generating text with MLX-LM for models in GGUF format](https://github.com/ml-explore/mlx-examples/tree/main/llms/gguf_llm).
-- Large-scale text generation with [LLaMA](https://github.com/ml-explore/mlx-examples/tree/main/llms/llama).
-- Fine-tuning with [LoRA](https://github.com/ml-explore/mlx-examples/tree/main/lora).
-- Generating images with [Stable Diffusion](https://github.com/ml-explore/mlx-examples/tree/main/stable_diffusion).
-- Speech recognition with [OpenAI's Whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper).
-
-## Exploring MLX on the Hub
-
-You can find MLX models by filtering at the left of the [models page](https://huggingface.co/models?library=mlx&sort=trending).
-There's also an open [MLX community](https://huggingface.co/mlx-community) of contributors converting and publishing weights for MLX format.
-
-Thanks to MLX Hugging Face Hub integration, you can load MLX models with a few lines of code. 
-
-## Installation
-
-MLX comes as a standalone package, and there's a subpackage called MLX-LM with Hugging Face integration for Large Language Models.
-To install MLX-LM, you can use the following one-line install through `pip`:
-
-```bash
-pip install mlx-lm
+# Or start an OpenAI-compatible server
+mlx_lm.server --model "mlx-community/Qwen3-4B-4bit"
 ```
 
-You can get more information about it [here](https://github.com/ml-explore/mlx-lm/tree/main).
+### Docker Model Runner
 
-If you install `mlx-lm`, you don't need to install `mlx`. If you don't want to use `mlx-lm` but only MLX, you can install MLX itself as follows.
+[Docker Model Runner](https://docs.docker.com/ai/model-runner/) lets you pull and run models with the Docker CLI.
 
-With `pip`:
+**Advantages:**
+- Uses the familiar Docker tooling
+- Supports GGUF models and models compatible with vLLM
 
-```bash
-pip install mlx
+Navigate to the model card, click "Use this model" and copy the command:
+
+```sh
+docker model run hf.co/unsloth/gpt-oss-20b-GGUF:Q4_K_M
 ```
 
-With `conda`:
+### Lemonade
 
-```bash
-conda install -c conda-forge mlx
+[Lemonade](https://lemonade-server.ai) is a local LLM server, optimized for AMD hardware.
+
+**Advantages:**
+- Supports GGUF models
+- Runs models built for AMD Ryzen AI NPUs (models tagged `ryzenai-npu` or `ryzenai-hybrid`)
+
+After [downloading Lemonade](https://lemonade-server.ai), navigate to the model card, click "Use this model" and copy the commands:
+
+```sh
+# Pull the model
+lemonade pull unsloth/gpt-oss-20b-GGUF:Q4_K_M
+
+# Run and chat with the model
+lemonade run user.gpt-oss-20b-GGUF-Q4_K_M
+
+# List all available models
+lemonade list
 ```
 
-## Using Existing Models
+### Pi
 
-MLX-LM has useful utilities to generate text. The following line directly downloads and loads the model and starts generating text.
+[Pi](https://github.com/earendil-works/pi) is a coding agent that runs in your terminal.
 
-```bash
-python -m mlx_lm.generate --model mistralai/Mistral-7B-Instruct-v0.2 --prompt "hello"
+Pi is available for GGUF and MLX chat models whose chat template supports tool calling. The snippet first starts a local OpenAI-compatible server (`llama serve` for GGUF models, `mlx_lm.server` for MLX models), then configures Pi to use it:
+
+```sh
+# Start a local OpenAI-compatible server:
+llama serve -hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
+
+# Install Pi:
+npm install -g @earendil-works/pi-coding-agent
+
+# start Pi in your project directory:
+pi
+
+# configure Pi to use your llama server:
+/login llama.cpp
 ```
 
-For a full list of generation options, run
+### Hermes Agent
 
-```bash
-python -m mlx_lm.generate --help
+[Hermes Agent](https://hermes-agent.nousresearch.com/) is an AI agent by Nous Research that can run with local models.
+
+Hermes Agent is available for GGUF and MLX chat models whose chat template supports tool calling. The snippet first starts a local OpenAI-compatible server (`llama serve` for GGUF models, `mlx_lm.server` for MLX models), then configures Hermes Agent to use it:
+
+```sh
+# Start a local OpenAI-compatible server:
+llama serve -hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
+
+# Install Hermes:
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+hermes setup
+
+# Point Hermes at the local server:
+hermes config set model.provider custom
+hermes config set model.base_url http://127.0.0.1:8080/v1
+hermes config set model.default unsloth/gpt-oss-20b-GGUF:Q4_K_M
+
+# Run Hermes
+hermes
 ```
 
-You can also load a model and start generating text through Python like below:
+### OpenClaw
 
-```python
-from mlx_lm import load, generate
+[OpenClaw](https://github.com/openclaw/openclaw) is an open-source personal AI agent that can run with local models.
 
-model, tokenizer = load("mistralai/Mistral-7B-Instruct-v0.2")
+OpenClaw is available for GGUF and MLX chat models whose chat template supports tool calling. The snippet first starts a local OpenAI-compatible server (`llama serve` for GGUF models, `mlx_lm.server` for MLX models), then configures OpenClaw to use it:
 
-response = generate(model, tokenizer, prompt="hello", verbose=True)
+```sh
+# Start a local OpenAI-compatible server:
+llama serve -hf unsloth/gpt-oss-20b-GGUF:Q4_K_M
+
+# Install OpenClaw:
+npm install -g openclaw@latest
+
+# Register the local server and set it as the default model:
+openclaw onboard --non-interactive --mode local \
+  --auth-choice custom-api-key \
+  --custom-base-url http://127.0.0.1:8080/v1 \
+  --custom-model-id "unsloth/gpt-oss-20b-GGUF:Q4_K_M" \
+  --custom-provider-id llama-cpp \
+  --custom-compatibility openai \
+  --custom-text-input \
+  --accept-risk \
+  --skip-health
+
+# Run OpenClaw
+openclaw agent --local --agent main --message "Hello from Hugging Face"
 ```
 
-MLX-LM supports popular LLM architectures including LLaMA, Phi-2, Mistral, and Qwen. Models other than supported ones can easily be downloaded as follows:
+### Draw Things
 
-Setting `HF_XET_HIGH_PERFORMANCE=1` raises concurrency bounds and buffer sizes for machines with high bandwidth and at least 64 GB of RAM:
+[Draw Things](https://drawthings.ai) is an app for generating images locally on Apple devices.
 
-```bash
-pip install -U huggingface_hub
+**Advantages:**
+- Runs text-to-image models fully on-device
+- Can import both base models and LoRAs
 
-export HF_XET_HIGH_PERFORMANCE=1
-hf download --local-dir <LOCAL FOLDER PATH> <USER_ID>/<MODEL_NAME>
-```
+To use Draw Things, navigate to the model card of a Diffusers text-to-image model or LoRA and click "Use this model". Draw Things will open and import the model.
 
-## Converting and Sharing Models
+> [!NOTE]
+> Draw Things is available on macOS only.
 
-You can convert, and optionally quantize, LLMs from the Hugging Face Hub as follows: 
+### DiffusionBee
 
-```bash
-python -m mlx_lm.convert --hf-path mistralai/Mistral-7B-v0.1 -q 
-```
+[DiffusionBee](https://diffusionbee.com) is a desktop app for generating images locally with Stable Diffusion models.
 
-If you want to directly push the model after the conversion, you can do it like below. 
+**Advantages:**
+- Simple graphical interface
+- No setup or command line required
 
-```bash
-python -m mlx_lm.convert \
-    --hf-path mistralai/Mistral-7B-v0.1 \
-    -q \
-    --upload-repo <USER_ID>/<MODEL_NAME>
-```
+To use DiffusionBee, navigate to the model card of a Diffusers text-to-image model and click "Use this model". DiffusionBee will open and import the model.
 
-## Additional Resources
+> [!NOTE]
+> DiffusionBee is available on macOS only.
 
-* [MLX Repository](https://github.com/ml-explore/mlx)
-* [MLX Docs](https://ml-explore.github.io/mlx/)
-* [MLX-LM](https://github.com/ml-explore/mlx-lm/tree/main)
-* [MLX Examples](https://github.com/ml-explore/mlx-examples/tree/main)
-* [All MLX models on the Hub](https://huggingface.co/models?library=mlx&sort=trending)
+### JoyFusion
 
-### Datasets
-https://huggingface.co/docs/hub/datasets.md
+[JoyFusion](https://joyfusion.app) is an app for generating images locally with Core ML models on Apple devices.
+
+To use JoyFusion, navigate to the model card of a Core ML text-to-image model tagged `joyfusion` and click "Use this model". JoyFusion will open and import the model.
+
+> [!NOTE]
+> JoyFusion is available on macOS only.
+
+### Model Cards
+https://huggingface.co/docs/hub/model-cards.md

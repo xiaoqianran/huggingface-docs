@@ -62,7 +62,7 @@ dataset.to_hub(repo_id="<repo_id>")
 ```
 
 #### With or without records
-    
+
 The example above will push the dataset's `Settings` and records to the hub. If you only want to push the dataset's configuration, you can set the `with_records` parameter to `False`. This is useful if you're just interested in a specific dataset template or you want to make changes in the dataset settings and/or records.
 
 ```python
@@ -109,5 +109,5 @@ dataset.log(hf_dataset)
 - [🚀 Argilla Docs](https://argilla-io.github.io/argilla/)
 - [🚀 Argilla Docs - import export guides](https://argilla-io.github.io/argilla/latest/how_to_guides/import_export/)
 
-### Using TensorBoard
-https://huggingface.co/docs/hub/tensorboard.md
+### Daft
+https://huggingface.co/docs/hub/datasets-daft.md

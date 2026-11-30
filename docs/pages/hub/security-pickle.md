@@ -220,6 +220,8 @@ We have implemented a Pickle Import scan, which extracts the list of imports ref
 
 On the hub the list of imports will be displayed next to each file containing imports. If any import looks suspicious, it will be highlighted. 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/security-pickle-imports.png)
+
 We get this data thanks to [`pickletools.genops`](https://docs.python.org/3/library/pickletools.html#pickletools.genops) which allows us to read the file without executing potentially dangerous code.
 
 Note that this is what allows to know if, when unpickling a file, it will `REDUCE` on a potentially dangerous function that was imported by `*GLOBAL`.
@@ -259,5 +261,5 @@ One could imagine having a regex-ish format where you could allow all numpy subm
 
 [Rehabilitating Python's pickle module](https://github.com/moreati/pickle-fuzz)
 
-### Annotated Model Card Template
-https://huggingface.co/docs/hub/model-card-annotated.md
+### Secrets Scanning
+https://huggingface.co/docs/hub/security-secrets.md

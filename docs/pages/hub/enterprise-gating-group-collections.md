@@ -1,7 +1,7 @@
 # Gating Group Collections
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Gating Group Collections allow organizations to grant (or reject) access to all the models and datasets in a collection at once, rather than per repo. Users will only have to go through **a single access request**.
 
@@ -19,57 +19,21 @@ To enable Gating Group in a collection:
 
 To enable access requests, go to the collection page and click on **Gating group** in the bottom-right corner.
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-disabled.webp"
-        alt="Hugging Face collection page with gating group collection feature disabled"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-collection-disabled.webp"
-        alt="Hugging Face collection page with gating group collection feature disabled"
-    />
+![Hugging Face collection page with gating group collection feature disabled](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-disabled.webp)
 
 By default, gating group is disabled: click on **Configure Access Requests** to open the settings
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-disabled.webp"
-        alt="Hugging Face gating group collection settings with gating disabled"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-modal-disabled.webp"
-        alt="Hugging Face gating group collection settings with gating disabled"
-    />
+![Hugging Face gating group collection settings with gating disabled](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-disabled.webp)
 
 By default, access to the repos in the collection is automatically granted to users when they request it. This is referred to as **automatic approval**. In this mode, any user can access your repos once they’ve agreed to share their contact information with you.
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-enabling.webp"
-        alt="Hugging Face gating group collection settings with automatic mode selected"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-modal-enabling.webp"
-        alt="Hugging Face gating group collection settings with automatic mode selected"  
-    />
+![Hugging Face gating group collection settings with automatic mode selected](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-enabling.webp)
 
 If you want to manually approve which users can access repos in your collection, you must set it to **Manual Review**. When this is the case, you will notice a new option:
 
 **Notifications frequency**, which lets you configure when to get notified about new users requesting access. It can be set to once a day or real-time. By default, emails are sent to the first 5 admins of the organization. You can also set a different email address in the **Notifications email** field.
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-manual.webp"
-        alt="Hugging Face gating group collection settings with manual review mode selected"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-modal-manual.webp"
-        alt="Hugging Face gating group collection settings with manual review mode selected"
-    />
+![Hugging Face gating group collection settings with manual review mode selected](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-modal-manual.webp)
 
 ### Review access requests
 
@@ -81,16 +45,7 @@ Once access requests are enabled, you have full control of who can access repos 
 
 You can review who has access to all the repos in your Gating Group Collection from the settings page of any of the repos in the collection, by clicking on the **Review access requests** button:
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-repo-settings.webp"
-        alt="Hugging Face repo access settings when repo is in a gating group collection"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-repo-settings.webp"
-        alt="Hugging Face repo access settings when repo is in a gating group collection"
-    />
+![Hugging Face repo access settings when repo is in a gating group collection](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-repo-settings.webp)
 
 This will open a modal with 3 lists of users:
 
@@ -98,16 +53,7 @@ This will open a modal with 3 lists of users:
 - **accepted**: the complete list of users with access to your repository. You can choose to **Reject** access at any time for any user, whether the approval mode is manual or automatic. You can also **Cancel** the approval, which will move the user to the **pending** list.
 - **rejected**: the list of users you’ve manually rejected. Those users cannot access your repositories. If they go to your repository, they will see a message _Your request to access this repo has been rejected by the repo’s authors_.
 
-    <img 
-        class="block dark:hidden"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gated-enabled-pending-users.png"
-        alt="Manage access requests modal for a repo in a gating group collection"
-    />
-    <img
-        class="hidden dark:block"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gated-enabled-pending-users-dark.png"
-        alt="Manage access requests modal for a repo in a gating group collection"
-    />
+![Manage access requests modal for a repo in a gating group collection](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gated-enabled-pending-users.png)
 
 #### Via the API
 
@@ -158,20 +104,11 @@ Two lists define the blocked locations:
 
 A Gated Group Collection shows a specific icon next to its name:
 
-    <img
-        class="block dark:hidden m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-enabled.webp"
-        alt="Hugging Face collection page with gating group collection feature enabled"
-    />
-    <img
-        class="hidden dark:block m-0!"
-        src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/dark-gating-group-collection-enabled.webp"
-        alt="Hugging Face collection page with gating group collection feature enabled"
-    />
+![Hugging Face collection page with gating group collection feature enabled](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/collections/gating-group-collection-enabled.webp)
 
 To get access to the models and datasets in a Gated Group Collection, a single access request on the page of any of those repositories is needed. Once your request is approved, you will be able to access all the other repositories in the collection, including future ones.
 
 Visit our [gated models](https://huggingface.co/docs/hub/models-gated#access-gated-models-as-a-user) or [gated datasets](https://huggingface.co/docs/hub/datasets-gated#access-gated-datasets-as-a-user) documentation to learn more about requesting access to a repository.
 
-### Spaces Overview
-https://huggingface.co/docs/hub/spaces-overview.md
+### Network Security
+https://huggingface.co/docs/hub/enterprise-network-security.md

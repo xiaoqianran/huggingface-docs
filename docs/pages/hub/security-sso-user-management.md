@@ -1,12 +1,11 @@
 # User Management
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 The following features are available to organizations with SSO enabled. See [Basic SSO](./security-sso-basic) and [Managed SSO](./enterprise-advanced-sso) for details on each mode.
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso/sso-settings-users.png)
 
 ## Session Timeout
 
@@ -53,8 +52,7 @@ Role synchronization is performed on every login.
 
 When enabled, Resource Group Mapping allows you to dynamically assign members to [resource groups](./enterprise-resource-groups) in your organization, based on data provided by your Identity Provider.
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/resource-group-mapping.png)
 
 - **IdP Attribute Path**
 
@@ -95,5 +93,5 @@ External collaborators still go through your organization's access controls ([Re
 > [!NOTE]
 > With [Managed SSO](./enterprise-advanced-sso), internal members are provisioned through your identity provider (SCIM), so users invited to the organization can only be added as external collaborators.
 
-### Collections
-https://huggingface.co/docs/hub/collections.md
+### User Provisioning (SCIM)
+https://huggingface.co/docs/hub/enterprise-scim.md

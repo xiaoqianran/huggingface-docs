@@ -284,5 +284,5 @@ pq.write_table(table, "data.parquet", use_content_defined_chunking=True)
 
 Setting the Audio type in the Arrow schema metadata enables other libraries and the Hugging Face Dataset Viewer to recognise that "audio" contains audio data, not just binary data.
 
-### Examples & Tutorials
-https://huggingface.co/docs/hub/jobs-examples.md
+### Appendix
+https://huggingface.co/docs/hub/model-card-appendix.md

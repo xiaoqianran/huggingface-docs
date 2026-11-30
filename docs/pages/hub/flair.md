@@ -52,11 +52,15 @@ Sentence[6]: "George Washington ging nach Washington." → ["George Washington"/
 
 If you want to load a specific Flair model, you can click `Use in Flair` in the model card and you will be given a working snippet!
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-flair_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-flair_snippet2.png)
+
 ## Additional resources
 
 * Flair [repository](https://github.com/flairNLP/flair)
 * Flair [docs](https://flairnlp.github.io/docs/intro)
 * Official Flair [models](https://huggingface.co/flair) on the Hub (mainly trained by [@alanakbik](https://huggingface.co/alanakbik) and [@stefan-it](https://huggingface.co/stefan-it))
 
-### Argilla on Spaces
-https://huggingface.co/docs/hub/spaces-sdks-docker-argilla.md
+### Keras
+https://huggingface.co/docs/hub/keras.md

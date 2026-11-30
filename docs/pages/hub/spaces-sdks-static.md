@@ -37,5 +37,5 @@ Here is an example of a Space using custom environment variables and oauth enabl
 
 * [Static Variables](https://huggingface.co/spaces/huggingfacejs/static-variables)
 
-### Using 🤗 Datasets
-https://huggingface.co/docs/hub/datasets-usage.md
+### Embed your Space
+https://huggingface.co/docs/hub/spaces-embed.md

@@ -6,7 +6,23 @@ A Job runs a command in an environment on the hardware you choose. You can follo
 
 [Start with the Quickstart](./jobs-quickstart) to run your first CPU and GPU Jobs, or [browse examples](./jobs-examples) for a workload to adapt.
 
-UV & Docker-like CLI uv,run,ps,logs,stats,inspect CPUs &amp; GPUs Choose hardware for your workload Run your code Python scripts &amp; Docker images Pay-as-you-go Pay for the compute you use
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/hf_jobs_run_and_uv_run.gif)
+
+### UV & Docker-like CLI
+
+uv,run,ps,logs,stats,inspect
+
+### CPUs & GPUs
+
+Choose hardware for your workload
+
+### Run your code
+
+Python scripts & Docker images
+
+### Pay-as-you-go
+
+Pay for the compute you use
 
 ## Run Jobs from anywhere
 
@@ -46,5 +62,5 @@ With a schedule, you can run Jobs every X minutes, hours, days, weeks or months.
 
 With webhooks, Jobs can run whenever there is an update on a Hugging Face repository. For example you can configure webhooks to trigger for every model update under a given account, and retrieve the updated model from the webhook payload in the Job.
 
-### Models
-https://huggingface.co/docs/hub/models.md
+### Quickstart
+https://huggingface.co/docs/hub/jobs-quickstart.md

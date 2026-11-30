@@ -1,14 +1,14 @@
 # Single Sign-On (SSO)
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Hugging Face supports Single Sign-On (SSO) to let organizations manage user authentication through their own Identity Provider (IdP). Both SAML 2.0 and OpenID Connect (OIDC) protocols are supported.
 
 There are two SSO models available, depending on your plan and needs. For a detailed comparison, see the [SSO overview](./enterprise-sso).
 
 - **[Basic SSO](./security-sso-basic)** — Available on Team & Enterprise plans. Adds an access-control layer on top of the standard Hugging Face login to secure your organization's resources.
-- **[Managed SSO](./enterprise-advanced-sso)** — Available on the Enterprise Plus plan. Replaces the Hugging Face login entirely, giving your organization full control over user accounts and access. Requires setup with the Hugging Face team — contact us to get started.
+- **[Managed SSO](./enterprise-advanced-sso)** — Available on the Enterprise Plus plan. Replaces the Hugging Face login entirely, giving your organization full control over user accounts and access. Requires setup with the Hugging Face team — [contact us](https://huggingface.co/contact/sales?from=enterprise) to get started.
 
 ## Further reading
 
@@ -16,5 +16,5 @@ There are two SSO models available, depending on your plan and needs. For a deta
 - [Configuration Guides](./security-sso-configuration-guides) — Step-by-step setup instructions for Okta, Microsoft Entra ID, and Google Workspace
 - [User Provisioning (SCIM)](./enterprise-scim) — Automated user provisioning from your Identity Provider
 
-### Spaces as MCP servers
-https://huggingface.co/docs/hub/spaces-mcp-servers.md
+### Basic SSO
+https://huggingface.co/docs/hub/security-sso-basic.md

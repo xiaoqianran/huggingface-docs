@@ -6,13 +6,21 @@ The Hugging Face Hub offers the possibility to generate DOI for your models or d
 
 To do this, you must go to the settings of your model or dataset. In the DOI section, a button called "Generate DOI" should appear:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/doi-generation.png)
+
 To generate the DOI for this model or dataset, you need to click on this button and acknowledge that some features on the hub will be restrained and some of your information (your full name) will be transferred to our partner DataCite. When generating a DOI, you can optionally personalize the author name list allowing you to credit all contributors to your model or dataset.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/doi-agreement.png)
+
 After you agree to those terms, your model or dataset will get a DOI assigned, and a new tag should appear in your model or dataset header allowing you to cite it.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/doi-header-with-doi.png)
 
 ## Can I regenerate a new DOI if my model or dataset changes?
 
 If ever there’s a new version of a model or dataset, a new DOI can easily be assigned, and the previous version of the DOI gets outdated. This makes it easy to refer to a specific version of an object, even if it has changed.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/doi-repo-updated.png)
 
 You just need to click on "Generate new DOI" and tadaam!🎉 a new DOI is assigned for the current revision of your model or dataset.
 
@@ -24,5 +32,5 @@ DOIs make finding information about a model or dataset easier and sharing them w
 
 - [Introducing DOI: the Digital Object Identifier to Datasets and Models](https://huggingface.co/blog/introducing-doi)
 
-### File names and splits
-https://huggingface.co/docs/hub/datasets-file-names-and-splits.md
+### Hub API Endpoints
+https://huggingface.co/docs/hub/api.md

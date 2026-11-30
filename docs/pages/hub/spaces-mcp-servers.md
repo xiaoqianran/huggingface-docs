@@ -9,7 +9,7 @@ From your [Hub MCP settings](https://huggingface.co/settings/mcp), select your M
 ![image/png](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/wWm_GeuWF17OrMyJT4tMx.png)
 
 > [!WARNING]
-> You need a valid Hugging Face token with READ permissions to use MCP tools. If you don't have one, create a new "Read" access token here.
+> You need a valid Hugging Face token with **READ** permissions to use MCP tools. If you don't have one, [create a new "Read" access token here](https://huggingface.co/settings/tokens/new?tokenType=read).
 
 ## Add an existing Space to your MCP tools
 
@@ -26,7 +26,7 @@ From your [Hub MCP settings](https://huggingface.co/settings/mcp), select your M
 If your MCP client is configured correctly, the Spaces you added will be available instantly without changing anything (if it doesn't restart your client and it should appear). Most MCP clients will list what tools are currently loaded so you can make sure the Space is available.
 
 > [!TIP]
-> For ZeroGPU Spaces, your quota will be used when the tool is called, if you run out of quota you can subscribe to PRO to get 40 minutes of daily quota (x8 more quota than free users). For example your PRO account lets you generate up to 600 images per day using FLUX.1-schnell.
+> For ZeroGPU Spaces, your quota will be used when the tool is called, if you run out of quota you can [subscribe to PRO](https://huggingface.co/subscribe/pro?from=ZeroGPU) to get 40 minutes of daily quota (x8 more quota than free users). For example your PRO account lets you generate up to 600 images per day using FLUX.1-schnell.
 
 ## Build your own MCP-compatible Gradio Space
 
@@ -63,19 +63,15 @@ demo.launch(mcp_server=True)   # exposes an MCP schema automatically
 Push the app to a **Gradio Space** and it will automatically receive the **MCP** badge. Anyone can then add it as a tool with a single click.
 
 > [!TIP]
-> It's also quite easy to convert an existing Gradio Space to MCP server. Duplicate it from the context menu then just add the mcp_server=True parameter to your launch() method, and ensure your functions have clear type hints and docstrings - you can use AI tools to automate this quite easily (example of AI generated docstrings).
+> It's also quite easy to convert an existing Gradio Space to MCP server. Duplicate it from the context menu then just add the `mcp_server=True` parameter to your `launch()` method, and ensure your functions have clear type hints and docstrings - you can use AI tools to automate this quite easily ([example](https://huggingface.co/spaces/Lightricks/ltx-video-distilled/discussions/22/files) of AI generated docstrings).
 
 ## Be creative by mixing Spaces!
 
 As Hugging Face Spaces is the largest directory of AI apps, you can find many creative tools that can be used as MCP tools. Mixing and matching different Spaces can lead to powerful and creative workflows.
 
-  
-    
-    
-  
-    This video demonstrates the use of
-    Lightricks/ltx-video-distilled and
-    ResembleAI/Chatterbox in Claude Code to generate a video with audio.
+[Video](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/jmYCdqYh32iwCgxM9p0Ig.mp4)
 
-### Combine datasets and export
-https://huggingface.co/docs/hub/datasets-duckdb-combine-and-export.md
+This video demonstrates the use of [Lightricks/ltx-video-distilled](https://huggingface.co/spaces/Lightricks/ltx-video-distilled) and [ResembleAI/Chatterbox](https://huggingface.co/spaces/ResembleAI/Chatterbox) in Claude Code to generate a video with audio.
+
+### Spaces as Agent Tools
+https://huggingface.co/docs/hub/spaces-agents.md

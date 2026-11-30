@@ -14,8 +14,7 @@ Passkeys can be used in two ways:
 
 You can register several passkeys, for example one per device or one in your password manager and one on a hardware security key. Passkeys that are synced across your devices by a password manager are marked with a **Synced** badge.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/passkeys/passkeys-settings.png)
 
 > [!NOTE]
 > [Managed accounts](./enterprise-advanced-sso), which sign in through their organization's identity provider, can't add passkeys.
@@ -51,5 +50,5 @@ In the **Passkeys** section of your [Authentication settings](https://hf.co/sett
 
 When you remove a passkey from the Hub, it may still be stored on your device or in your password manager. You can delete it there as well.
 
-### Blog Articles for Organizations
-https://huggingface.co/docs/hub/enterprise-blog-articles.md
+### Git over SSH
+https://huggingface.co/docs/hub/security-git-ssh.md

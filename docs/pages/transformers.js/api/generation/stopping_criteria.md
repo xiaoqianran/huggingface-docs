@@ -108,5 +108,5 @@ Interrupts generation, stopping every sequence on the next call.
 
 Clears a previous interruption, allowing generation to continue.
 
-### Server-side Audio Processing in Node.js
-https://huggingface.co/docs/transformers.js/guides/node-audio-processing.md
+### generation/cache
+https://huggingface.co/docs/transformers.js/api/generation/cache.md

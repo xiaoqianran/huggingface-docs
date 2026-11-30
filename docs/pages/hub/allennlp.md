@@ -12,6 +12,8 @@ All models on the Hub come up with useful features
 3. An interactive widget you can use to play out with the model directly in the browser.
 4. An Inference Providers widget that allows to make inference requests.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-allennlp_widget.png)
+
 ## Using existing models
 
 You can use the `Predictor` class to load existing models on the Hub. To achieve this, use the `from_path` method and use the `"hf://"` prefix with the repository id. Here is an end-to-end example.
@@ -29,6 +31,8 @@ predictions = predictor.predict_json(predictor_input)
 ```
 
 To get a snippet such as this, you can click `Use in AllenNLP` at the top right,
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-allennlp_snippet.png)
 
 ## Sharing your models
 
@@ -72,5 +76,5 @@ In just a minute, you can get your model in the Hub, try it out directly in the 
 
 * AllenNLP [repository](https://github.com/allenai/allennlp).
 
-### Storage Regions on the Hub
-https://huggingface.co/docs/hub/storage-regions.md
+### BERTopic
+https://huggingface.co/docs/hub/bertopic.md

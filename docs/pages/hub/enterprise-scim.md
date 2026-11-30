@@ -1,7 +1,7 @@
 # User Provisioning (SCIM)
 
 > [!WARNING]
-> This feature is part of the Enterprise and Enterprise Plus plans.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) and [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plans.
 
 SCIM (System for Cross-domain Identity Management) is a standard for automating user provisioning. It allows you to connect your Identity Provider (IdP) to Hugging Face to manage your organization's members.
 
@@ -32,8 +32,7 @@ To enable SCIM, go to your organization's settings, navigate to the **SSO** tab,
 
 You will find the **SCIM Tenant URL** and a button to generate a **SCIM token**. You will need both of these to configure your IdP. The SCIM token is a secret and should be stored securely in your IdP's configuration.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso/scim-settings.png)
 
 Once SCIM is enabled in your IdP, provisioned users will appear in the **Users Management** tab and provisioned groups will appear in the **SCIM** tab in your organization's settings.
 
@@ -113,5 +112,5 @@ We support SCIM with any IdP that implements the SCIM 2.0 protocol. We have spec
 - [How to configure SCIM with Microsoft Entra ID](./security-sso-entra-id-scim)
 - [How to configure SCIM with Okta](./security-sso-okta-scim)
 
-### How to configure SAML SSO with Microsoft Entra ID (Azure AD)
-https://huggingface.co/docs/hub/security-sso-azure-saml.md
+### Configuration Guides
+https://huggingface.co/docs/hub/security-sso-configuration-guides.md

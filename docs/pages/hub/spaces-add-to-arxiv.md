@@ -48,10 +48,10 @@ An alternative approach can be used to link Spaces to papers by linking an inter
 4. As soon as your Space is built, Hugging Face will detect that it is associated with the model. A "Linked Models" button should appear in the top right corner of the Space, as shown here: 
 
     ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/linked-models.png)
-    
+
     *Note*:  You can also add linked models manually by explicitly updating them in the [README metadata for the Space, as described here](https://huggingface.co/docs/hub/spaces-config-reference).
 
 Your Space should appear in the Demo tab next to the paper on ArXiv in a few minutes 🤗
 
-### Hugging Face Hub documentation
-https://huggingface.co/docs/hub/index.md
+### Cookie limitations in Spaces
+https://huggingface.co/docs/hub/spaces-cookie-limitations.md

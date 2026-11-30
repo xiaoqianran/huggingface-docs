@@ -48,5 +48,5 @@ export HF_TOKEN="REDACTED"
 
 For more information on authentication, see the [Hugging Face authentication](/docs/huggingface_hub/main/en/quick-start#authentication) documentation.
 
-### Next Steps
-https://huggingface.co/docs/hub/repositories-next-steps.md
+### Query datasets
+https://huggingface.co/docs/hub/datasets-duckdb-select.md

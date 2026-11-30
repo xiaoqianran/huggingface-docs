@@ -26,7 +26,7 @@ Hugging Face Spaces. This Giskard app is a **self-contained application complete
 
 You can deploy Giskard on Spaces with just a few clicks:
 
-    
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?template=giskardai%2Fgiskard)
 
 > [!WARNING]
 > IMPORTANT NOTE ABOUT DATA PERSISTENCE:
@@ -37,6 +37,8 @@ You can deploy Giskard on Spaces with just a few clicks:
 You need to define the **Owner** (your personal account or an organization), a **Space name**, and the **Visibility**. 
 If you don’t want to publicly share your models and quality tests, set your Space to **Private**.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-new-space.png)
+
 Once you have created the Space, you'll see the `Building` status. Once it becomes `Running`, your Space is ready to go. 
 If you don't see a change in the screen, refresh the page.
 
@@ -45,9 +47,13 @@ If you don't see a change in the screen, refresh the page.
 Once your Giskard Space is up and running, you'll need to request a free license to start using the app. 
 You will then automatically receive an email with the license file. 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-free-license.png)
+
 ## Create a new Giskard project
 
 Once inside the app, start by creating a new project from the welcome screen.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-create-project.png)
 
 ## Generate a Hugging Face Giskard Space Token and Giskard API key
 
@@ -55,6 +61,8 @@ The Giskard API key is used to establish communication between the environment w
 the Giskard app on Hugging Face Spaces. If you've set the **Visibility** of your Space to **Private**, you will need to provide a Hugging Face 
 user access token to generate the Hugging Face Giskard Space Token and establish a communication for access to your private Space. To do so, follow the instructions 
 displayed in the settings page of the Giskard app.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-giskard-access-token.png)
 
 ## Start the ML worker
 
@@ -103,5 +111,5 @@ If you run into issues, head over to Giskard's [upload object documentation page
 
 If you have suggestions or need specific support, please join [Giskard's Discord community](https://discord.com/invite/ABvfpbu69R) or reach out on [Giskard's GitHub repository](https://github.com/Giskard-AI/giskard).
 
-### Embedding Atlas
-https://huggingface.co/docs/hub/datasets-embedding-atlas.md
+### Evidence on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-evidence.md

@@ -22,5 +22,5 @@ If you need other Python packages to run your app, add them to a **requirements.
 
 Debian dependencies are also supported. Add a **packages.txt** file at the root of your repository, and list all your dependencies in it. Each dependency should be on a separate line, and each line will be read and installed by `apt-get install`.
 
-### How to configure SAML SSO with Okta
-https://huggingface.co/docs/hub/security-sso-okta-saml.md
+### Spaces Settings
+https://huggingface.co/docs/hub/spaces-settings.md

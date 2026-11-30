@@ -111,7 +111,7 @@ Transformers.js-specific configuration, possibly present in config.json under th
 
 Device-specific configuration options.
 
-_Type:_ `Omit<TransformersJSConfig, 'device' | 'device_config'>`
+_Type:_ `Omit`<[`TransformersJSConfig`](./configs#module_configs.TransformersJSConfig), `'device'` | `'device_config'`>
 
 ### transformers
 https://huggingface.co/docs/transformers.js/api/transformers.md

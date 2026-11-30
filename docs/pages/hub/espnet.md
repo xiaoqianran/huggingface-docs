@@ -12,6 +12,8 @@ All models on the Hub come up with useful features:
 3. An interactive widget you can use to play out with the model directly in the browser.
 4. An Inference Providers widget that allows to make inference requests.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-espnet_widget.png)
+
 ## Using existing models
 
 For a full guide on loading pre-trained models, we recommend checking out the [official guide](https://github.com/espnet/espnet_model_zoo)). 
@@ -34,6 +36,8 @@ soundfile.write("out.wav", speech.numpy(), text2speech.fs, "PCM_16")
 
 If you want to see how to load a specific model, you can click `Use in ESPnet` and you will be given a working snippet that you can load it! 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-espnet_snippet.png)
+
 ## Sharing your models
 
 `ESPnet` outputs a `zip` file that can be uploaded to Hugging Face easily. For a full guide on sharing  models, we recommend checking out the [official guide](https://github.com/espnet/espnet_model_zoo#register-your-model)).
@@ -50,5 +54,5 @@ The `run.sh` script allows to upload a given model to a Hugging Face repository.
 * ESPnet model zoo [repository](https://github.com/espnet/espnet_model_zoo).
 * Integration [docs](https://github.com/asteroid-team/asteroid/blob/master/docs/source/readmes/pretrained_models.md).
 
-### Using fastai at Hugging Face
+### fastai
 https://huggingface.co/docs/hub/fastai.md

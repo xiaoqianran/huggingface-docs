@@ -17,7 +17,7 @@ Shiny for Python is ideal for Hugging Face applications because it integrates sm
 To get started deploying a Space, click this button to select your hardware and specify if you want a public or private Space.
 The Space template will populate a few files to get your app started.
 
-  
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?template=posit/shiny-for-python-template)
 
 _app.py_
 
@@ -42,7 +42,7 @@ To integrate Hugging Face tools into an R app, you can either use [httr2](https:
 To deploy an R Shiny Space, click this button and fill out the space metadata. 
 This will populate the Space with all the files you need to get started.
 
-  
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?template=posit/shiny-for-r-template)
 
 _app.R_
 This file contains all of your application logic. If you prefer, you can break this file up into `ui.R` and `server.R`.
@@ -59,5 +59,5 @@ There are two main requirements for this Dockerfile:
 
 -   Second, for the moment you must use the development version of [httpuv](https://github.com/rstudio/httpuv) which resolves an issue with app timeouts on Hugging Face.
 
-### Model Card Guidebook
-https://huggingface.co/docs/hub/model-card-guidebook.md
+### ZenML on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-zenml.md

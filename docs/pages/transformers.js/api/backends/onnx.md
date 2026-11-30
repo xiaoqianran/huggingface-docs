@@ -16,5 +16,5 @@ console.log(env.backends.onnx);
 
 _Type:_ `InferenceSession.ExecutionProviderConfig`
 
-### utils/tensor
-https://huggingface.co/docs/transformers.js/api/utils/tensor.md
+### utils/core
+https://huggingface.co/docs/transformers.js/api/utils/core.md

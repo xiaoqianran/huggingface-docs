@@ -4,6 +4,8 @@
 
 Tasks, or pipeline types, describe the "shape" of each model's API (inputs and outputs) and are used to determine which Inference API and widget we want to display for any given model. 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tasks.png)
+
 This classification is relatively coarse-grained (you can always add more fine-grained task names in your model tags), so **you should rarely have to create a new task**. If you want to add support for a new task, this document explains the required steps.
 
 ## Overview
@@ -76,5 +78,5 @@ Once the task is in production, what could be more exciting than implementing so
 
 If you would be interested in contributing with a widget, you can look at the [implementation](https://github.com/huggingface/huggingface.js/tree/main/packages/widgets) of all the widgets.
 
-### Managing Spaces with CircleCI Workflows
-https://huggingface.co/docs/hub/spaces-circleci.md
+### DDUF
+https://huggingface.co/docs/hub/dduf.md

@@ -20,5 +20,5 @@ As an example, here is the same Space with and without the script:
 - https://huggingface.co/spaces/ronvolutional/http-server
 - https://huggingface.co/spaces/ronvolutional/iframe-test
 
-### Access Patterns
-https://huggingface.co/docs/hub/storage-buckets-access.md
+### How to Add a Space to ArXiv
+https://huggingface.co/docs/hub/spaces-add-to-arxiv.md

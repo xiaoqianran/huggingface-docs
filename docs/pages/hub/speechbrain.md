@@ -30,10 +30,14 @@ out_prob, score, index, text_lab = classifier.classify_file('speechbrain/urbanso
 
 If you want to see how to load a specific model, you can click `Use in speechbrain` and you will be given a working snippet that you can load it!
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-speechbrain_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-speechbrain_snippet2.png)
+
 ## Additional resources
 
 * SpeechBrain [website](https://speechbrain.github.io/).
 * SpeechBrain [docs](https://speechbrain.readthedocs.io/en/latest/index.html).
 
-### How to configure SCIM with Okta
-https://huggingface.co/docs/hub/security-sso-okta-scim.md
+### Stable-Baselines3
+https://huggingface.co/docs/hub/stable-baselines3.md

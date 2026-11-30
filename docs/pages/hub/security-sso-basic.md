@@ -1,7 +1,7 @@
 # Basic SSO
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Basic SSO adds an access-control layer on top of the standard Hugging Face login. It allows you to enforce authentication through your Identity Provider (IdP) when members access resources under your organization's namespace, such as private models, datasets, and Spaces.
 
@@ -17,8 +17,7 @@ When Single Sign-On is enabled, organization members authenticate through your I
 - **Enforced** (default): Members have to complete SSO authentication before accessing anything under the organization's namespace.
 - **Optional**: Members get prompted via a banner at the top of the page to set up SSO, but can skip it and still access the organization. This is handy when you're migrating a lot of users and want to give them time to sort out their accounts before definitely enforcing SSO.
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso/sso-enabled-without-enforcement.png)
 
 Public content is still accessible to everyone, including non-members.
 
@@ -26,8 +25,7 @@ Public content is still accessible to everyone, including non-members.
 
 When users log in, they will be prompted to complete the Single Sign-On authentication flow with a banner similar to the following:
 
-	
-	
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/security-sso-prompt.png)
 
 Single Sign-On only applies to your organization. Members may belong to other organizations on Hugging Face.
 
@@ -40,6 +38,8 @@ See our [Configuration Guides](./security-sso-configuration-guides) for step-by-
 ## User provisioning
 
 Once SSO is enabled on your organization, a direct join link can be copied and shared with new members. This SSO join link is available in both the **SSO** and **Members** settings tabs. Since organizations with SSO enabled cannot use classic invite links, the SSO join link is the primary method for inviting teammates to your organization. Simply click the copy button to copy the link to your clipboard and share it with the members you want to invite. When recipients click the shared link, they will be able to authenticate via SSO and directly join your organization.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso-join-link.png)
 
 Organizations on the Enterprise plan can also use [SCIM](./enterprise-scim) to automate invitation-based provisioning from your Identity Provider. See the [SCIM guide](./enterprise-scim) for more details.
 
@@ -63,5 +63,5 @@ Organization admins can see authorizations and deauthorizations in the [audit lo
 
 Basic SSO supports [role mapping, resource group mapping, session timeout, matching email domains, and external collaborators](./security-sso-user-management). These features are configurable from your organization's settings.
 
-### Static HTML Spaces
-https://huggingface.co/docs/hub/spaces-sdks-static.md
+### Managed SSO
+https://huggingface.co/docs/hub/enterprise-advanced-sso.md

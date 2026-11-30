@@ -23,6 +23,7 @@ Options for loading a pretrained model.
 - `config` ([`PretrainedConfig`](../configs#module_configs.PretrainedConfig)) _optional_ — defaults to `null` — Configuration to use for the model instead of an automatically loaded configuration. Configuration can be automatically loaded when:
   - The model is provided by the library and loaded with the *model ID* string of a pretrained model.
   - The model is loaded by supplying a local directory as `pretrained_model_name_or_path` and a configuration JSON file named *config.json* is found in the directory.
+- `env` (`Partial`<[`TransformersEnvironmentSession`](../env#module_env.TransformersEnvironmentSession)>) _optional_ — defaults to `{}` — Session-scopable environment overrides.
 - `cache_dir` (`string`) _optional_ — defaults to `null` — Path to a directory where downloaded model files should be cached if the standard cache should not be used.
 - `local_files_only` (`boolean`) _optional_ — defaults to `false` — Whether to only look at local files (e.g., not try downloading the model).
 - `revision` (`string`) _optional_ — defaults to `'main'` — The model revision to use. This can be a branch name, tag name, or commit ID.
@@ -48,5 +49,5 @@ Options for loading a pretrained model.
 
 _Type:_ [`PretrainedOptions`](./hub#module_utils/hub.PretrainedOptions) & [`ModelSpecificPretrainedOptions`](./hub#module_utils/hub.ModelSpecificPretrainedOptions)
 
-### utils/core
-https://huggingface.co/docs/transformers.js/api/utils/core.md
+### generation/stopping_criteria
+https://huggingface.co/docs/transformers.js/api/generation/stopping_criteria.md

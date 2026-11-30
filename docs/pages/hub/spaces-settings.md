@@ -16,5 +16,5 @@ pinned: false
 
 For additional settings, refer to the [Reference](./spaces-config-reference) section.
 
-### Jobs Overview
-https://huggingface.co/docs/hub/jobs-overview.md
+### Using Spaces for Organization Cards
+https://huggingface.co/docs/hub/spaces-organization-cards.md

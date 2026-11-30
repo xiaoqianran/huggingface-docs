@@ -17,6 +17,8 @@ def call_inference(prompt: str) -> str:
 
 To prevent this issue, we run [TruffleHog](https://trufflesecurity.com/trufflehog) on each push you make. TruffleHog scans for hard-coded secrets, and we will send you an email upon detection.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/token-leak-email-example.png)
+
 You'll only receive emails for verified secrets, which are the ones that have been confirmed to work for authentication against their respective providers. Note, however, that unverified secrets are not necessarily harmless or invalid: verification can fail due to technical reasons, such as in the case of a network error.
 
 TruffleHog can verify secrets that work across multiple services, it is not restricted to Hugging Face tokens.
@@ -27,5 +29,5 @@ If the leaked secret is a Hugging Face access token, you can invalidate it right
 
 To remove the secret from your repository and its history, see [Removing Sensitive Data](./security-removing-sensitive-data).
 
-### Spaces Changelog
-https://huggingface.co/docs/hub/spaces-changelog.md
+### Protect AI
+https://huggingface.co/docs/hub/security-protectai.md

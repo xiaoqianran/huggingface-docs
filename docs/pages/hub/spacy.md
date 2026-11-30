@@ -13,6 +13,8 @@ All models on the Hub come up with useful features
 4. An interactive widget you can use to play out with the model directly in the browser
 5. An Inference Providers widget that allows to make inference requests.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-spacy_widget.png)
+
 ## Using existing models
 
 All `spaCy` models from the Hub can be directly installed using pip install.
@@ -22,6 +24,10 @@ pip install "en_core_web_sm @ https://huggingface.co/spacy/en_core_web_sm/resolv
 ```
 
 To find the link of interest, you can go to a repository with a `spaCy` model. When you open the repository, you can click `Use in spaCy` and you will be given a working snippet that you can use to install and load the model!
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-spacy_snippet.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-spacy_snippet2.png)
 
 Once installed, you can load the model as any spaCy pipeline.
 
@@ -101,5 +107,5 @@ print(result["url"])
 * spaCy v 3.1 [Announcement](https://explosion.ai/blog/spacy-v3-1#huggingface-hub)
 * spaCy [documentation](https://spacy.io/universe/project/spacy-huggingface-hub/)
 
-### Xet: our Storage Backend
-https://huggingface.co/docs/hub/xet/index.md
+### SpanMarker
+https://huggingface.co/docs/hub/span_marker.md

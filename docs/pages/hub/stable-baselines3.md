@@ -80,5 +80,5 @@ You need to define three parameters:
 * Hugging Face Stable-Baselines3 [documentation](https://github.com/huggingface/huggingface_sb3#hugging-face--x-stable-baselines3-v20)
 * Stable-Baselines3 [documentation](https://stable-baselines3.readthedocs.io/en/master/)
 
-### Using PaddleNLP at Hugging Face
-https://huggingface.co/docs/hub/paddlenlp.md
+### Stanza
+https://huggingface.co/docs/hub/stanza.md

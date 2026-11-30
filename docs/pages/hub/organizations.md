@@ -6,6 +6,8 @@ If an organization needs to track user access to a dataset or a model due to lic
 
 Note: Use the context switcher in your org settings to quickly switch between your account and your orgs.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/context-switcher.png)
+
 ## Contents
 
 - [Managing Organizations](./organizations-managing)
@@ -16,5 +18,112 @@ Note: Use the context switcher in your org settings to quickly switch between yo
 
 - [Team & Enterprise Plans](./enterprise)
 
-### Jobs
-https://huggingface.co/docs/hub/jobs.md
+### Managing Organizations
+https://huggingface.co/docs/hub/organizations-managing.md
+
+# Managing organizations
+
+## Creating an organization
+
+Visit the [New Organization](https://hf.co/organizations/new) form to create an organization.
+
+## Managing members
+
+New members can be added to an organization by visiting the **Organization settings** and clicking on the **Members** tab. There, you'll be able to generate an invite link, add members individually, or send out email invitations in bulk. If the **Allow requests to join from the organization page** setting is enabled, you'll also be able to approve or reject any pending requests on the **Members** page.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/organizations-members.png)
+
+You can also revoke a user's membership or change their role on this page.
+
+### Inviting members with SSO
+
+If [Basic SSO](./security-sso-basic) is enabled on your organization, a direct join link can be copied and shared with new members. This SSO join link is available in both the **SSO** and **Members** settings tabs. Since organizations with SSO enabled cannot use classic invite links, the SSO join link is the primary method for inviting teammates to your organization. Simply click the copy button to copy the link to your clipboard and share it with the members you want to invite. When recipients click the shared link, they will be able to authenticate via SSO and directly join your organization.
+
+Organizations using [Managed SSO](./enterprise-advanced-sso) provision users directly through their Identity Provider via [SCIM](./enterprise-scim).
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso-join-link.png)
+
+## Organization domain name
+
+Under the **Account** tab in the Organization settings, you can set an **Organization email domain**. Specifying a domain will allow any user with a matching email address on the Hugging Face Hub to join your organization.
+
+## Leaving an organization
+
+Users can leave an organization visiting their [organization settings](https://huggingface.co/settings/organizations) and clicking **Leave Organization** next to the organization they want to leave. Organization administrators can always remove users as explained above.
+
+### Organization Cards
+https://huggingface.co/docs/hub/organizations-cards.md
+
+# Organization cards
+
+You can create an organization card to help users learn more about what your organization is working on and how users can use your libraries, models, datasets, and Spaces.
+
+An organization card is displayed on an organization's profile:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/org-card.png)
+
+If you're a member of an organization, you'll see a button to create or edit your organization card on the organization's main page. Organization cards are a `README.md` static file inside a Space repo named `README`. The card can be as simple as Markdown text, or you can create a more customized appearance with HTML.
+
+The Space must be set to **Public** visibility. If it is set to Protected or Private, the organization card will not appear on your organization's profile page.
+
+The card for the [Hugging Face Course organization](https://huggingface.co/huggingface-course), shown above, [contains the following HTML](https://huggingface.co/spaces/huggingface-course/README/blob/main/README.md):
+
+```html
+<p>
+  This is the organization grouping all the models and datasets used in the
+  <a href="https://huggingface.co/course/chapter1" class="underline">Hugging Face course</a>.
+</p>
+```
+
+For more examples, take a look at:
+
+- [Amazon's](https://huggingface.co/spaces/amazon/README/blob/main/README.md) organization card source code
+- [spaCy's](https://huggingface.co/spaces/spacy/README/blob/main/README.md) organization card source code.
+
+### Access Control in Organizations
+https://huggingface.co/docs/hub/organizations-security.md
+
+# Access control in organizations
+
+> [!TIP]
+> You can set up [Single Sign-On (SSO)](./security-sso) to be able to map access control rules from your organization's Identity Provider.
+
+> [!TIP]
+> Advanced and more fine-grained access control can be achieved with [Resource Groups](./security-resource-groups).
+>
+> The Resource Group feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
+
+Members of organizations can have five different roles: `no_access`, `read`, `contributor`, `write`, or `admin`:
+
+- `no_access`: the member belongs to the Organization but has no access to its repositories or settings. Use with [Resource Groups](./security-resource-groups) to grant access to specific repos only.
+
+- `read`: read-only access to the Organization's repos and metadata/settings (eg, the Organization's profile, members list, API token, etc).
+
+- `contributor`: additional write rights to the subset of the Organization's repos that were created by the user. I.e., users can create repos and _then_ modify only those repos. This is similar to the `write` role, but scoped to repos _created_ by the user.
+
+- `write`: write rights to all the Organization's repos. Users can create, delete, or rename any repo in the Organization namespace. A user can also edit and delete files from the browser editor and push content with `git`.
+
+- `admin`: in addition to write rights on repos, admin members can update the Organization's profile, refresh the Organization's API token, and manage Organization members.
+
+As an organization `admin`, go to the **Members** section of the org settings to manage roles for users. To change roles or resource group assignments programmatically, see the [Programmatic User Access Control Management](./programmatic-user-access-control) guide.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/org-members-page.png)
+
+## Viewing members' email address
+
+> [!WARNING]
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
+
+You may be able to view the email addresses of members of your organization. The visibility of the email addresses depends on the organization's SSO configuration, or verified organization status.
+
+- By [verifying an email domain](./organizations-managing#organization-domain-name) for your organization, you can view the email addresses of members with a matching email domain.
+- If SSO is configured for your organization, you can view the email address for each of your organization members by setting `Matching email domains` in the SSO configuration
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/org-members-page-emails.png)
+
+## Managing Access Tokens with access to my organization
+
+See [Tokens Management](./enterprise-tokens-management)
+
+### Security
+https://huggingface.co/docs/hub/security.md

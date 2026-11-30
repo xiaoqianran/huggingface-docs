@@ -6,7 +6,7 @@
 
 You can deploy JupyterLab on Spaces with just a few clicks. First, go to [this link](https://huggingface.co/new-space?template=SpacesExamples/jupyterlab) or click the button below:
 
-  
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?template=SpacesExamples/jupyterlab)
 
 Spaces requires you to define:
 
@@ -36,5 +36,5 @@ If you have any feedback or change requests, please don't hesitate to reach out 
 
 This template was created by [camenduru](https://twitter.com/camenduru) and [nateraw](https://huggingface.co/nateraw), with contributions from [osanseviero](https://huggingface.co/osanseviero) and [azzr](https://huggingface.co/azzr).
 
-### Storage Buckets
-https://huggingface.co/docs/hub/storage-buckets.md
+### Argilla on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-argilla.md

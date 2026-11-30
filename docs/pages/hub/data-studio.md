@@ -2,6 +2,8 @@
 
 Each dataset page includes a table with the contents of the dataset, arranged by pages of 100 rows. You can navigate between pages using the buttons at the bottom of the table.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio.png)
+
 ## Inspect data distributions
 
 At the top of the columns you can see the graphs representing the distribution of their data. This gives you a quick insight on how balanced your classes are, what are the range and distribution of numerical data and lengths of texts, and what portion of the column data is missing.
@@ -11,6 +13,8 @@ At the top of the columns you can see the graphs representing the distribution o
 If you click on a bar of a histogram from a numerical column, the dataset viewer will filter the data and show only the rows with values that fall in the selected range.
 Similarly, if you select one class from a categorical column, it will show only the rows from the selected category.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-filter.png)
+
 ## Search a word in the dataset
 
 You can search for a word in the dataset by typing it in the search bar at the top of the table. The search is case-insensitive and will match any row containing the word. The text is searched in the columns of `string`, even if the values are nested in a dictionary or a list.
@@ -19,11 +23,15 @@ You can search for a word in the dataset by typing it in the search bar at the t
 
 You can run SQL queries on the dataset in the browser using the SQL Console. This feature also leverages our [auto-conversion to Parquet](data-studio#access-the-parquet-files).
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sql-ai.png)
+
 For more information see our guide on [SQL Console](./datasets-viewer-sql-console). You can run the same DuckDB SQL queries from the command line with [`hf datasets sql`](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql) or with [DuckDB](./datasets-duckdb) directly.
 
 ## Share a specific row
 
 You can share a specific row by clicking on it, and then copying the URL in the address bar of your browser. For example https://huggingface.co/datasets/nyu-mll/glue/viewer/mrpc/test?p=2&row=241 will open the dataset studio on the MRPC dataset, on the test split, and on the 241st row.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-row.png)
 
 ## Agent traces
 
@@ -43,11 +51,13 @@ In this case, an informational message lets you know that the Viewer is partial.
 To power the dataset viewer, the first 5GB of every dataset are auto-converted to the Parquet format (unless it was already a Parquet dataset). In the dataset viewer (for example, see [GLUE](https://huggingface.co/datasets/nyu-mll/glue)), you can click on [_"Auto-converted to Parquet"_](https://huggingface.co/datasets/nyu-mll/glue/tree/refs%2Fconvert%2Fparquet/cola) to access the Parquet files. Please, refer to the [dataset viewer docs](/docs/datasets-server/parquet_process) to learn how to query the dataset parquet files with libraries such as Polars, Pandas or DuckDB.
 
 > [!TIP]
-> Parquet is a columnar storage format optimized for querying and processing large datasets. Parquet is a popular choice for big data processing and analytics and is widely used for data processing and machine learning. You can learn more about the advantages associated with this format in the documentation.
+> Parquet is a columnar storage format optimized for querying and processing large datasets. Parquet is a popular choice for big data processing and analytics and is widely used for data processing and machine learning. You can learn more about the advantages associated with this format in the [documentation](https://huggingface.co/docs/datasets-server/parquet).
 
 ### Conversion bot
 
 When you create a new dataset, the [`parquet-converter` bot](https://huggingface.co/parquet-converter) notifies you once it converts the dataset to Parquet. The [discussion](./repositories-pull-requests-discussions) it opens in the repository provides details about the Parquet format and links to the Parquet files.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/parquet-converter-profile-light.png)
 
 ### Programmatic access
 
@@ -58,6 +68,8 @@ We also have a specific documentation about the [Dataset Viewer API](https://hug
 ## Dataset preview
 
 For the biggest datasets, the page shows a preview of the first 100 rows instead of a full-featured viewer. This restriction only applies for datasets over 5GB that are not natively in Parquet format or that have not been auto-converted to Parquet.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/dataset-preview.png)
 
 ## Embed the Dataset Viewer in a webpage
 
@@ -104,5 +116,5 @@ For **private** datasets, the Dataset Viewer is enabled for [PRO users](https://
 
 For more information see our guide on [How to configure the Dataset Viewer](./datasets-viewer-configure).
 
-### Bucket Integrations
-https://huggingface.co/docs/hub/storage-buckets-integrations.md
+### Editing Datasets
+https://huggingface.co/docs/hub/datasets-cell-editing.md

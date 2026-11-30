@@ -111,5 +111,5 @@ You can re-order images by drag-and-dropping them. Clicking on an image will ope
 
 We're working on improving collections, so if you have any bugs, questions, or new features you'd like to see added, please post a message in the [dedicated discussion](https://huggingface.co/spaces/huggingface/HuggingDiscussions/discussions/12).
 
-### Spaces
-https://huggingface.co/docs/hub/spaces.md
+### GitHub Actions
+https://huggingface.co/docs/hub/repositories-github-actions.md

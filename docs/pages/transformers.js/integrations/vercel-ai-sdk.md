@@ -287,3 +287,6 @@ const { sendMessage, messages, stop } = useChat<TransformersUIMessage>({
 - [Building a Next.js AI Chatbot](../tutorials/next-ai-sdk): a step-by-step tutorial for building a full chatbot with tool calling
 - [`@browser-ai/transformers-js` documentation](https://www.browser-ai.dev/docs/ai-sdk-v6/transformers-js)
 - [Vercel AI SDK documentation](https://ai-sdk.dev/)
+
+### Building a Next.js application
+https://huggingface.co/docs/transformers.js/tutorials/next.md

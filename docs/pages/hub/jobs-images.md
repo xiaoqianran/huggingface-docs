@@ -187,5 +187,5 @@ hf jobs uv run --image vllm/vllm-openai --flavor l4x4 -s HF_TOKEN generate-respo
 
 uv still resolves and installs your script dependencies separately. The image supplies system tooling, but does not guarantee that the resolved Python packages are compatible with it.
 
-### Using OpenCV in Spaces
-https://huggingface.co/docs/hub/spaces-using-opencv.md
+### Serve Models
+https://huggingface.co/docs/hub/jobs-serving.md

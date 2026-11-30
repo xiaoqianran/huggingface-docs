@@ -1,7 +1,7 @@
 # Managed SSO
 
 > [!WARNING]
-> This feature is part of the Enterprise Plus plan.
+> This feature is part of the [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plan.
 
 Managed SSO **replaces the Hugging Face login entirely**. Your Identity Provider becomes the sole authentication method for your organization's members across the entire Hugging Face platform. The organization controls the full user lifecycle, from account creation to deactivation.
 
@@ -18,7 +18,7 @@ When a user is deactivated in your IdP, their Hugging Face account is deactivate
 
 ## Getting started
 
-Managed SSO cannot be self-configured. To enable Managed SSO for your organization, please contact the Hugging Face team. The setup is done in collaboration with our technical team to ensure a smooth transition for your organization.
+Managed SSO cannot be self-configured. To enable Managed SSO for your organization, please [contact the Hugging Face team](https://huggingface.co/contact/sales?from=enterprise). The setup is done in collaboration with our technical team to ensure a smooth transition for your organization.
 
 If you are converting an existing organization, read [Migrating to Managed SSO](./enterprise-managed-sso-migration) first: members' existing personal accounts are not converted, and each member must free up their work email before they can be provisioned.
 
@@ -27,6 +27,8 @@ Both SAML 2.0 and OIDC protocols are supported and can be integrated with popula
 ## User provisioning
 
 Managed SSO introduces automated user provisioning through [SCIM](./enterprise-scim), which manages the entire user lifecycle on Hugging Face. SCIM allows your IdP to communicate user identity information to Hugging Face, enabling automatic creation, updates (e.g., name changes, role changes), and deactivation of user accounts as changes occur in your IdP.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sso/scim-flow-chart.png)
 
 Learn more about how to set up and manage SCIM in our [dedicated guide](./enterprise-scim).
 
@@ -48,5 +50,5 @@ To ensure organizational control and data governance, managed user accounts have
 
 These restrictions maintain your enterprise's security boundaries. For personal projects or broader collaboration outside your organization, members should use a separate, unmanaged Hugging Face account.
 
-### Tabby on Spaces
-https://huggingface.co/docs/hub/spaces-sdks-docker-tabby.md
+### Migrating to Managed SSO
+https://huggingface.co/docs/hub/enterprise-managed-sso-migration.md

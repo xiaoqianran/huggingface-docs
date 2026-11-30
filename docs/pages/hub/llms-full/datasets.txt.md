@@ -1,20 +1,27 @@
+# Datasets
+
+> [!WARNING]
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
+
+Data Studio is enabled on private datasets under your Team or Enterprise organization.
+
+Data Studio allows teams to understand their data and to help them build better data processing and filtering for AI. This powerful viewer allows you to explore dataset content, inspect data distributions, filter by values, search for keywords, or even run SQL queries on your data without leaving your browser.
+
+More information about [Data Studio](./data-studio).
+
+![screenshot of Data Studio on a private dataset owned by a Team or Enterprise organization.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/private-dataset-viewer.png)
+
+### Resource Groups (Access Control)
+https://huggingface.co/docs/hub/enterprise-resource-groups.md
+
 # Resource groups
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Resource Groups allow organizations to enforce fine-grained access control to their repositories.
 
-  <img
-    class="block dark:hidden m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/resource-groups.png"
-    alt="The Overview tab of a resource group"
-  />
-  <img
-    class="hidden dark:block m-0!"
-    src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/dark-resource-groups.png"
-    alt="The Overview tab of a resource group"
-  />
+![The Overview tab of a resource group](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/enterprise/resource-groups.png)
 
 This feature allows organization administrators to:
 
@@ -33,5 +40,5 @@ This Team & Enterprise feature helps organizations manage complex team structure
 
 [Getting started with Resource Groups →](./security-resource-groups)
 
-### Service Accounts
-https://huggingface.co/docs/hub/enterprise-service-accounts.md
+### Advanced Compute Options
+https://huggingface.co/docs/hub/advanced-compute-options.md

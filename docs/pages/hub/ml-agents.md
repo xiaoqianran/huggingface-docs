@@ -12,6 +12,8 @@ All models on the Hub come up with useful features:
 3. Tensorboard summary files to visualize the training metrics.
 4. A link to the Spaces web demo where you can visualize your agent playing in your browser.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/ml-agents-demo.gif)
+
 ## Install the library
 
 To install the `ml-agents` library, you need to clone the repo:
@@ -66,5 +68,5 @@ You need to define four parameters:
 * ML-Agents [documentation](https://github.com/Unity-Technologies/ml-agents/blob/develop/com.unity.ml-agents/Documentation~/Hugging-Face-Integration.md)
 * Official Unity ML-Agents Spaces [demos](https://huggingface.co/unity)
 
-### 🟧 Label Studio on Spaces
-https://huggingface.co/docs/hub/spaces-sdks-docker-label-studio.md
+### mlx-image
+https://huggingface.co/docs/hub/mlx-image.md

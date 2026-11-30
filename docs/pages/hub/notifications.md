@@ -24,8 +24,10 @@ Additionally, you can take the following actions to manage your notifications:
 
  - Mark as Read/Unread: Change the status of notifications to mark them as read or unread.
  - Mark as Done: Once marked as done, notifications will no longer appear in the notification center (they are deleted).
- 
+
 By default, changes made to notifications will only apply to the selected notifications on the screen. However, you can also apply changes to all matching notifications (like in Gmail for instance) for greater convenience.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/notifications-select-all.png)
 
 ## Watching users and organizations
 
@@ -67,5 +69,5 @@ You can unmute at any time by clicking the same icon again.
 
 ![Notifications mute discussions](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/notifications-mute-discussion.png)
 
-### GGUF usage with GPT4All
-https://huggingface.co/docs/hub/gguf-gpt4all.md
+### Collections
+https://huggingface.co/docs/hub/collections.md

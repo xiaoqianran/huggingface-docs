@@ -62,5 +62,5 @@ url = results.push_to_hub(
 - [Seed Datasets Guide](https://docs.nvidia.com/nemo/datadesigner/concepts/seed-datasets)
 - [Guide to using Data Designer with Inference Providers](https://huggingface.co/docs/inference-providers/integrations/datadesigner)
 
-### PyArrow
-https://huggingface.co/docs/hub/datasets-pyarrow.md
+### Distilabel
+https://huggingface.co/docs/hub/datasets-distilabel.md

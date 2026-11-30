@@ -1,27 +1,8 @@
-# Security
+# Security Model
 
-The Hugging Face Hub offers several security features to ensure that your code and data are secure. Beyond offering [private repositories](./repositories-settings#private-repositories) for models, datasets, and Spaces, the Hub supports access tokens, resource groups, MFA, commit signatures, malware scanning, and more.
+Xet storage provides data deduplication over all chunks stored in Hugging Face. This is done via cryptographic hashing in a privacy sensitive way. The contents of chunks are protected and are associated with repository permissions, i.e. you can only read chunks which are required to reproduce files you have access to, and no more.
 
-Hugging Face is GDPR compliant. If a contract or specific data storage is something you'll need, we recommend taking a look at our [Team & Enterprise Support](https://huggingface.co/support). Hugging Face can also offer Business Associate Addendums or GDPR data processing agreements through an [Enterprise Plan](https://huggingface.co/pricing). 
+More information and details on how deduplication is done in a privacy-preserving way are described in the [Xet Protocol Specification](https://huggingface.co/docs/xet/deduplication).
 
-Hugging Face is also [SOC2 Type 2 certified](https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/aicpasoc2report.html), meaning we provide security certification to our customers and actively monitor and patch any security weaknesses.
-
-For any other security questions, please feel free to send us an email at security@huggingface.co.
-
-## Contents
-
-- [User Access Tokens](./security-tokens)
-- [Two-Factor Authentication (2FA)](./security-2fa)
-- [Passkeys](./security-passkeys)
-- [Git over SSH](./security-git-ssh)
-- [Signing commits with GPG](./security-gpg)
-- [Single Sign-On (SSO)](./security-sso)
-- [Advanced Access Control (Resource Groups)](./security-resource-groups)
-- [Malware Scanning](./security-malware)
-- [Pickle Scanning](./security-pickle)
-- [Secrets Scanning](./security-secrets)
-- [Third-party scanner: Protect AI](./security-protectai)
-- [Third-party scanner: JFrog](./security-jfrog)
-
-### Webhook guide: Setup an automatic metadata quality review for models and datasets
-https://huggingface.co/docs/hub/webhooks-guide-metadata-review.md
+### Telemetry
+https://huggingface.co/docs/hub/xet/telemetry.md

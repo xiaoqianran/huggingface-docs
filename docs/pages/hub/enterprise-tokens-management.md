@@ -1,7 +1,7 @@
 # Tokens Management
 
 > [!WARNING]
-> This feature is part of the Team & Enterprise plans.
+> This feature is part of the [Team & Enterprise](https://huggingface.co/enterprise) plans.
 
 Tokens Management enables organization administrators to oversee access tokens within their organization, ensuring secure access to organization resources.
 
@@ -18,13 +18,11 @@ The token listing feature displays all access tokens within your organization. A
   - Suboptimal token hygiene (e.g., tokens that have not been rotated in a long time)
 - Identify inactive or unused tokens
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-list.png)
 
 Fine-grained tokens display their specific permissions:
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-detail.png)
 
 Revoked tokens are hidden from the listing by default. Use the **Show revoked tokens** toggle above the list to include them in the view.
 
@@ -41,13 +39,12 @@ Team & Enterprise organization administrators can enforce the following policies
 | **Require administrator approval**                | Unauthorized                            | Unauthorized without an approval (except for admin-created) |
 | **Require repository-scoped tokens**              | Unauthorized                            | Unauthorized with repository permissions on the whole org   |
 
-    
-    
+![Token policy settings with Only access via fine-grained tokens selected and Require repository-scoped tokens checked](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-policy-repo-scope.png)
 
 ### Require Repository-Scoped Tokens
 
 > [!WARNING]
-> This feature is part of the Enterprise plan and above.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) plan and above.
 
 With "Only access via fine-grained tokens" selected, administrators can also check **Require repository-scoped tokens**. Member tokens then can't hold repository permissions (like reading contents or opening PRs) on the whole organization: members select specific repositories under **Repositories permissions** instead. Org permissions that don't act on repositories, like Inference Providers calls or org settings, keep working.
 
@@ -76,8 +73,7 @@ Members whose tokens are pending or denied receive a `403` error when accessing 
 
 The error message is the same for both pending and denied states. To see the status, members can navigate to the individual token's edit page. The organization administrator token management settings page shows status badges for all member tokens.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-review.png)
 
 ## Deny vs. Revoke
 
@@ -103,14 +99,14 @@ curl -H "Authorization: Bearer ${ADMIN_HF_TOKEN}" \
   "https://huggingface.co/api/organizations/${ORG_NAME}/settings/tokens"
 ```
 
-The response is an array of member access tokens. See the OpenAPI reference for the full schema: GET /api/organizations//settings/tokens
+The response is an array of member access tokens. See the OpenAPI reference for the full schema: [GET /api/organizations/<name>/settings/tokens](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/tokens)
 
 By default, revoked tokens are hidden; pass `q=status:all` to include them, like the **Show revoked tokens** toggle in the UI.
 
 ## Revoking Tokens
 
 > [!WARNING]
-> This feature is part of the Enterprise plan and above.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) plan and above.
 
 Organization administrators can revoke any member's access token from the token detail page. Revocation is available regardless of whether the organization uses the "Require administrator approval" policy. A revoked token can no longer access the organization's resources, but continues to work elsewhere. The token owner receives an email notification upon revocation.
 
@@ -137,16 +133,16 @@ An administrator cannot revoke their own token: a request whose token id matches
 ## Programmatic Token Issuance
 
 > [!WARNING]
-> This feature is part of the Enterprise plan and above.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) plan and above.
 
 For organizations that need to programmatically issue access tokens for their members (e.g., for internal platforms, CI/CD pipelines, or custom integrations), see [OAuth Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693). This Enterprise plan feature allows your backend services to issue scoped tokens for organization members without requiring interactive user consent.
 
 ## Service Accounts
 
 > [!WARNING]
-> This feature is part of the Enterprise plan and above.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) plan and above.
 
 For automated access that is owned by the organization rather than an individual member, administrators can create [Service Accounts](./enterprise-service-accounts) and issue fine-grained tokens scoped to your organization's resources.
 
-### Panel on Spaces
-https://huggingface.co/docs/hub/spaces-sdks-docker-panel.md
+### Service Accounts
+https://huggingface.co/docs/hub/enterprise-service-accounts.md

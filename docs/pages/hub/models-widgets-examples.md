@@ -349,5 +349,5 @@ widget:
   example_title: "Wine"
 ```
 
-### Session Traces Format
-https://huggingface.co/docs/hub/session-traces-format.md
+### Frequently Asked Questions
+https://huggingface.co/docs/hub/models-faq.md

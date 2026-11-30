@@ -1,287 +1,404 @@
-# Hub
+# Hugging Face Hub documentation
+
+> The Hugging Face Hub is the reference AI platform for open ML.
+
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/hub/llms-full.txt) (1.7 MB), and the text of each section in:
+
+- [Docs](https://huggingface.co/docs/hub/llms-full/docs.txt): 2 pages, 13 KB
+- [Team & Enterprise Plans](https://huggingface.co/docs/hub/llms-full/team-enterprise-plans.txt): 18 pages, 114 KB
+- [Repositories](https://huggingface.co/docs/hub/llms-full/repositories.txt): 24 pages, 174 KB
+- [Models](https://huggingface.co/docs/hub/llms-full/models.txt): 62 pages, 357 KB
+- [Datasets](https://huggingface.co/docs/hub/llms-full/datasets.txt): 49 pages, 351 KB
+- [Spaces](https://huggingface.co/docs/hub/llms-full/spaces.txt): 50 pages, 220 KB
+- [Storage Buckets](https://huggingface.co/docs/hub/llms-full/storage-buckets.txt): 6 pages, 77 KB
+- [Container Images](https://huggingface.co/docs/hub/llms-full/container-images.txt): 2 pages, 6 KB
+- [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 110 KB
+- [Agents](https://huggingface.co/docs/hub/llms-full/agents.txt): 9 pages, 42 KB
+- [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 252 KB
+- [Optional](https://huggingface.co/docs/hub/llms-full/optional.txt): 4 pages, 36 KB
 
 ## Docs
 
-- [Advanced Access Control in Organizations with Resource Groups](https://huggingface.co/docs/hub/security-resource-groups.md)
-- [Organizations, Security, and the Hub API](https://huggingface.co/docs/hub/other.md)
-- [Transforming your dataset](https://huggingface.co/docs/hub/datasets-polars-operations.md)
-- [Pricing and Billing](https://huggingface.co/docs/hub/jobs-pricing.md)
-- [How to Add a Space to ArXiv](https://huggingface.co/docs/hub/spaces-add-to-arxiv.md)
-- [Hugging Face Hub documentation](https://huggingface.co/docs/hub/index.md)
-- [Download Analytics](https://huggingface.co/docs/hub/download-analytics.md)
-- [Schedule Jobs](https://huggingface.co/docs/hub/jobs-schedule.md)
-- [Pull requests and Discussions](https://huggingface.co/docs/hub/repositories-pull-requests-discussions.md)
-- [Spaces ZeroGPU: Dynamic GPU Allocation for Spaces](https://huggingface.co/docs/hub/spaces-zerogpu.md)
-- [ChatUI on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-chatui.md)
-- [Run with Docker](https://huggingface.co/docs/hub/spaces-run-with-docker.md)
-- [Pandas](https://huggingface.co/docs/hub/datasets-pandas.md)
-- [Digital Object Identifier (DOI)](https://huggingface.co/docs/hub/doi.md)
-- [File names and splits](https://huggingface.co/docs/hub/datasets-file-names-and-splits.md)
-- [Using PEFT at Hugging Face](https://huggingface.co/docs/hub/peft.md)
-- [Advanced Topics](https://huggingface.co/docs/hub/spaces-advanced.md)
-- [Hub Local Cache](https://huggingface.co/docs/hub/local-cache.md)
-- [Third-party scanner: Protect AI](https://huggingface.co/docs/hub/security-protectai.md)
-- [Paper Pages](https://huggingface.co/docs/hub/paper-pages.md)
-- [Gradio Spaces](https://huggingface.co/docs/hub/spaces-sdks-gradio.md)
-- [Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker.md)
-- [Webhook guide: build a Discussion bot with LLM replies](https://huggingface.co/docs/hub/webhooks-guide-discussion-bot.md)
-- [Hardware](https://huggingface.co/docs/hub/hardware.md)
-- [Academia Hub](https://huggingface.co/docs/hub/academia-hub.md)
-- [Dash on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-dash.md)
-- [Video Dataset](https://huggingface.co/docs/hub/datasets-video.md)
-- [Cookie limitations in Spaces](https://huggingface.co/docs/hub/spaces-cookie-limitations.md)
-- [Storage Buckets: Security & Compliance](https://huggingface.co/docs/hub/storage-buckets-security.md)
-- [Editing datasets](https://huggingface.co/docs/hub/datasets-editing.md)
-- [Using Stable-Baselines3 at Hugging Face](https://huggingface.co/docs/hub/stable-baselines3.md)
-- [Using PaddleNLP at Hugging Face](https://huggingface.co/docs/hub/paddlenlp.md)
-- [Featured Spaces](https://huggingface.co/docs/hub/spaces-featured.md)
-- [Using Sentence Transformers at Hugging Face](https://huggingface.co/docs/hub/sentence-transformers.md)
-- [Editing Datasets in Data Studio](https://huggingface.co/docs/hub/datasets-cell-editing.md)
-- [Using Asteroid at Hugging Face](https://huggingface.co/docs/hub/asteroid.md)
-- [Hub API Endpoints](https://huggingface.co/docs/hub/api.md)
-- [Using mlx-image at Hugging Face](https://huggingface.co/docs/hub/mlx-image.md)
-- [Using ML-Agents at Hugging Face](https://huggingface.co/docs/hub/ml-agents.md)
-- [🟧 Label Studio on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-label-studio.md)
-- [Evidence on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-evidence.md)
-- [Downloading models](https://huggingface.co/docs/hub/models-downloading.md)
-- [Docker Spaces Examples](https://huggingface.co/docs/hub/spaces-sdks-docker-examples.md)
-- [Single Sign-On (SSO)](https://huggingface.co/docs/hub/enterprise-sso.md)
-- [Moderation](https://huggingface.co/docs/hub/moderation.md)
-- [Managing Spaces with GitHub Actions](https://huggingface.co/docs/hub/spaces-github-actions.md)
-- [DuckDB](https://huggingface.co/docs/hub/datasets-duckdb.md)
-- [Managing organizations](https://huggingface.co/docs/hub/organizations-managing.md)
-- [Inference Providers](https://huggingface.co/docs/hub/models-inference.md)
-- [Blog Articles](https://huggingface.co/docs/hub/blog-articles.md)
-- [GGUF usage with LM Studio](https://huggingface.co/docs/hub/lmstudio.md)
-- [Passkeys](https://huggingface.co/docs/hub/security-passkeys.md)
-- [Blog Articles for Organizations](https://huggingface.co/docs/hub/enterprise-blog-articles.md)
-- [Image Dataset](https://huggingface.co/docs/hub/datasets-image.md)
-- [Removing Sensitive Data from a Repository](https://huggingface.co/docs/hub/security-removing-sensitive-data.md)
-- [GGUF usage with llama.cpp](https://huggingface.co/docs/hub/gguf-llamacpp.md)
-- [Evaluation Results](https://huggingface.co/docs/hub/eval-results.md)
-- [Embed your Space in another website](https://huggingface.co/docs/hub/spaces-embed.md)
-- [Organizations](https://huggingface.co/docs/hub/organizations.md)
-- [Jobs](https://huggingface.co/docs/hub/jobs.md)
-- [Daft](https://huggingface.co/docs/hub/datasets-daft.md)
-- [Hugging Face MCP Server](https://huggingface.co/docs/hub/agents-mcp.md)
-- [Model Cards](https://huggingface.co/docs/hub/model-cards.md)
-- [Migrating Data to Storage Buckets](https://huggingface.co/docs/hub/storage-buckets-migration.md)
-- [Using _Adapters_ at Hugging Face](https://huggingface.co/docs/hub/adapters.md)
-- [Webhook guide: Process new files in a bucket with Jobs](https://huggingface.co/docs/hub/webhooks-guide-bucket-jobs.md)
-- [Organization cards](https://huggingface.co/docs/hub/organizations-cards.md)
-- [Displaying carbon emissions for your model](https://huggingface.co/docs/hub/model-cards-co2.md)
-- [Using OpenCLIP at Hugging Face](https://huggingface.co/docs/hub/open_clip.md)
-- [How to configure OIDC SSO with Google Workspace](https://huggingface.co/docs/hub/security-sso-google-oidc.md)
-- [Managed SSO](https://huggingface.co/docs/hub/enterprise-advanced-sso.md)
-- [Tabby on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-tabby.md)
-- [Using RL-Baselines3-Zoo at Hugging Face](https://huggingface.co/docs/hub/rl-baselines3-zoo.md)
-- [Using `Transformers.js` at Hugging Face](https://huggingface.co/docs/hub/transformers-js.md)
-- [Downloading datasets](https://huggingface.co/docs/hub/datasets-downloading.md)
-- [ZenML on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-zenml.md)
-- [User Provisioning (SCIM)](https://huggingface.co/docs/hub/enterprise-scim.md)
-- [How to configure SAML SSO with Microsoft Entra ID (Azure AD)](https://huggingface.co/docs/hub/security-sso-azure-saml.md)
-- [Using GPU Spaces](https://huggingface.co/docs/hub/spaces-gpus.md)
-- [Using Keras at Hugging Face](https://huggingface.co/docs/hub/keras.md)
-- [Data Studio](https://huggingface.co/docs/hub/data-studio.md)
-- [Bucket Integrations](https://huggingface.co/docs/hub/storage-buckets-integrations.md)
-- [marimo on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-marimo.md)
-- [Configure the Dataset Viewer](https://huggingface.co/docs/hub/datasets-viewer-configure.md)
-- [Getting Started with Repositories](https://huggingface.co/docs/hub/repositories-getting-started.md)
-- [Adding a Sign-In with HF button to your Space](https://huggingface.co/docs/hub/spaces-oauth.md)
-- [FiftyOne](https://huggingface.co/docs/hub/datasets-fiftyone.md)
-- [GGUF](https://huggingface.co/docs/hub/gguf.md)
-- [Building with the SDK](https://huggingface.co/docs/hub/agents-sdk.md)
-- [Agents](https://huggingface.co/docs/hub/agents.md)
-- [Perform SQL operations](https://huggingface.co/docs/hub/datasets-duckdb-sql.md)
-- [Use AI Models Locally](https://huggingface.co/docs/hub/local-apps.md)
-- [Integrate your library with the Hub](https://huggingface.co/docs/hub/models-adding-libraries.md)
-- [Langfuse on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-langfuse.md)
-- [Disk usage on Spaces](https://huggingface.co/docs/hub/spaces-storage.md)
-- [Model(s) Release Checklist](https://huggingface.co/docs/hub/model-release-checklist.md)
-- [Using timm at Hugging Face](https://huggingface.co/docs/hub/timm.md)
-- [Skills](https://huggingface.co/docs/hub/agents-skills.md)
-- [Manual Configuration](https://huggingface.co/docs/hub/datasets-manual-configuration.md)
-- [Using 🤗 `transformers` at Hugging Face](https://huggingface.co/docs/hub/transformers.md)
-- [Notifications](https://huggingface.co/docs/hub/notifications.md)
-- [GGUF usage with GPT4All](https://huggingface.co/docs/hub/gguf-gpt4all.md)
-- [Process Large Datasets](https://huggingface.co/docs/hub/jobs-large-datasets.md)
-- [Argilla](https://huggingface.co/docs/hub/datasets-argilla.md)
-- [Using TensorBoard](https://huggingface.co/docs/hub/tensorboard.md)
-- [Accessing Benchmark Leaderboard Data](https://huggingface.co/docs/hub/leaderboard-data-guide.md)
-- [Malware Scanning](https://huggingface.co/docs/hub/security-malware.md)
-- [Model Card components](https://huggingface.co/docs/hub/model-cards-components.md)
-- [Polars](https://huggingface.co/docs/hub/datasets-polars.md)
-- [Spaces Settings](https://huggingface.co/docs/hub/spaces-settings.md)
-- [Jobs Overview](https://huggingface.co/docs/hub/jobs-overview.md)
-- [Models](https://huggingface.co/docs/hub/models.md)
-- [Models Frequently Asked Questions](https://huggingface.co/docs/hub/models-faq.md)
-- [Tasks](https://huggingface.co/docs/hub/models-tasks.md)
-- [Managing Spaces with CircleCI Workflows](https://huggingface.co/docs/hub/spaces-circleci.md)
-- [Data Designer](https://huggingface.co/docs/hub/datasets-data-designer.md)
-- [PyArrow](https://huggingface.co/docs/hub/datasets-pyarrow.md)
-- [Examples & Tutorials](https://huggingface.co/docs/hub/jobs-examples.md)
-- [Git over SSH](https://huggingface.co/docs/hub/security-git-ssh.md)
-- [Advanced Security](https://huggingface.co/docs/hub/enterprise-advanced-security.md)
-- [Lance](https://huggingface.co/docs/hub/datasets-lance.md)
-- [Sign in with Hugging Face](https://huggingface.co/docs/hub/oauth.md)
-- [Livebook on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-livebook.md)
-- [Using SpanMarker at Hugging Face](https://huggingface.co/docs/hub/span_marker.md)
-- [Third-party scanner: JFrog](https://huggingface.co/docs/hub/security-jfrog.md)
-- [Distilabel](https://huggingface.co/docs/hub/datasets-distilabel.md)
-- [Ingesting Datasets](https://huggingface.co/docs/hub/datasets-ingesting.md)
-- [Custom Python Spaces](https://huggingface.co/docs/hub/spaces-sdks-python.md)
-- [Access Patterns](https://huggingface.co/docs/hub/storage-buckets-access.md)
-- [Gating Group Collections](https://huggingface.co/docs/hub/enterprise-gating-group-collections.md)
-- [Spaces Overview](https://huggingface.co/docs/hub/spaces-overview.md)
-- [DDUF](https://huggingface.co/docs/hub/dduf.md)
-- [Widget Examples](https://huggingface.co/docs/hub/models-widgets-examples.md)
-- [Session Traces Format](https://huggingface.co/docs/hub/session-traces-format.md)
-- [Use Ollama with any GGUF Model on Hugging Face Hub](https://huggingface.co/docs/hub/ollama.md)
-- [Datasets Download Stats](https://huggingface.co/docs/hub/datasets-download-stats.md)
-- [Appendix](https://huggingface.co/docs/hub/model-card-appendix.md)
-- [Manage Jobs](https://huggingface.co/docs/hub/jobs-manage.md)
-- [Uploading models](https://huggingface.co/docs/hub/models-uploading.md)
-- [Using Stanza at Hugging Face](https://huggingface.co/docs/hub/stanza.md)
-- [Using Unity Sentis Models from Hugging Face](https://huggingface.co/docs/hub/unity-sentis.md)
-- [Spaces as API endpoints](https://huggingface.co/docs/hub/spaces-api-endpoints.md)
-- [Streamlit Spaces](https://huggingface.co/docs/hub/spaces-sdks-streamlit.md)
-- [3D Dataset](https://huggingface.co/docs/hub/datasets-3d.md)
-- [SQL Console: Query Hugging Face datasets in your browser](https://huggingface.co/docs/hub/datasets-viewer-sql-console.md)
-- [Pre-Release Model Pages](https://huggingface.co/docs/hub/models-release-announcements.md)
-- [Agent Libraries](https://huggingface.co/docs/hub/agents-libraries.md)
-- [User Management](https://huggingface.co/docs/hub/security-sso-user-management.md)
-- [Collections](https://huggingface.co/docs/hub/collections.md)
-- [Spaces](https://huggingface.co/docs/hub/spaces.md)
-- [How to get a user's plan and status in Spaces](https://huggingface.co/docs/hub/spaces-get-user-plan.md)
-- [Tokens Management](https://huggingface.co/docs/hub/enterprise-tokens-management.md)
-- [Panel on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-panel.md)
-- [Configuration](https://huggingface.co/docs/hub/jobs-configuration.md)
-- [Migrating to Managed SSO](https://huggingface.co/docs/hub/enterprise-managed-sso-migration.md)
-- [Secrets Scanning](https://huggingface.co/docs/hub/security-secrets.md)
-- [Spaces Changelog](https://huggingface.co/docs/hub/spaces-changelog.md)
-- [Audio Dataset](https://huggingface.co/docs/hub/datasets-audio.md)
-- [Data files Configuration](https://huggingface.co/docs/hub/datasets-data-files-configuration.md)
-- [Container Images](https://huggingface.co/docs/hub/container-images.md)
-- [How to configure SCIM with Microsoft Entra ID (Azure AD)](https://huggingface.co/docs/hub/security-sso-entra-id-scim.md)
-- [Basic SSO](https://huggingface.co/docs/hub/security-sso-basic.md)
-- [Static HTML Spaces](https://huggingface.co/docs/hub/spaces-sdks-static.md)
-- [Using 🤗 Datasets](https://huggingface.co/docs/hub/datasets-usage.md)
-- [Shiny on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-shiny.md)
-- [Model Card Guidebook](https://huggingface.co/docs/hub/model-card-guidebook.md)
-- [Using 🧨 `diffusers` at Hugging Face](https://huggingface.co/docs/hub/diffusers.md)
-- [How to configure SAML SSO with Google Workspace](https://huggingface.co/docs/hub/security-sso-google-saml.md)
-- [Query datasets](https://huggingface.co/docs/hub/datasets-duckdb-select.md)
-- [Dask](https://huggingface.co/docs/hub/datasets-dask.md)
-- [How to handle URL parameters in Spaces](https://huggingface.co/docs/hub/spaces-handle-url-parameters.md)
-- [Spark](https://huggingface.co/docs/hub/datasets-spark.md)
-- [TF-Keras (legacy)](https://huggingface.co/docs/hub/tf-keras.md)
-- [The HF PRO subscription 🔥](https://huggingface.co/docs/hub/pro.md)
-- [Authentication for private and gated datasets](https://huggingface.co/docs/hub/datasets-duckdb-auth.md)
-- [Next Steps](https://huggingface.co/docs/hub/repositories-next-steps.md)
-- [Models Download Stats](https://huggingface.co/docs/hub/models-download-stats.md)
-- [Reference](https://huggingface.co/docs/hub/jobs-reference.md)
-- [Jupyter Notebooks on the Hugging Face Hub](https://huggingface.co/docs/hub/notebooks.md)
-- [Team & Enterprise plans](https://huggingface.co/docs/hub/enterprise.md)
-- [Hugging Face Dataset Upload Decision Guide](https://huggingface.co/docs/hub/datasets-upload-guide-llm.md)
-- [Container Images Access Control](https://huggingface.co/docs/hub/container-images-access.md)
-- [Publisher Analytics](https://huggingface.co/docs/hub/publisher-analytics.md)
-- [Spaces Dev Mode: Seamless development in Spaces](https://huggingface.co/docs/hub/spaces-dev-mode.md)
-- [Train Models on Jobs](https://huggingface.co/docs/hub/jobs-training.md)
-- [Signing commits with GPG](https://huggingface.co/docs/hub/security-gpg.md)
-- [Resource groups](https://huggingface.co/docs/hub/enterprise-resource-groups.md)
-- [Service Accounts](https://huggingface.co/docs/hub/enterprise-service-accounts.md)
-- [Agent Traces](https://huggingface.co/docs/hub/agent-traces.md)
-- [Nightwatch](https://huggingface.co/docs/hub/enterprise-nightwatch.md)
-- [Using Spaces for Organization Cards](https://huggingface.co/docs/hub/spaces-organization-cards.md)
-- [User Studies](https://huggingface.co/docs/hub/model-cards-user-studies.md)
-- [JupyterLab on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-jupyter.md)
-- [Storage Buckets](https://huggingface.co/docs/hub/storage-buckets.md)
-- [Datasets](https://huggingface.co/docs/hub/enterprise-datasets.md)
-- [Using sample-factory at Hugging Face](https://huggingface.co/docs/hub/sample-factory.md)
-- [Datasets Overview](https://huggingface.co/docs/hub/datasets-overview.md)
-- [Perform vector similarity search](https://huggingface.co/docs/hub/datasets-duckdb-vector-similarity-search.md)
-- [Programmatic User Access Control Management](https://huggingface.co/docs/hub/programmatic-user-access-control.md)
-- [Dataset Cards](https://huggingface.co/docs/hub/datasets-cards.md)
-- [Aim on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-aim.md)
-- [Webhook guide: Setup an automatic system to re-train a model when a dataset changes](https://huggingface.co/docs/hub/webhooks-guide-auto-retrain.md)
-- [WebDataset](https://huggingface.co/docs/hub/datasets-webdataset.md)
-- [Handling Spaces Dependencies in Gradio Spaces](https://huggingface.co/docs/hub/spaces-dependencies.md)
-- [How to configure SAML SSO with Okta](https://huggingface.co/docs/hub/security-sso-okta-saml.md)
-- [Gated models](https://huggingface.co/docs/hub/models-gated.md)
-- [Giskard on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-giskard.md)
-- [Embedding Atlas](https://huggingface.co/docs/hub/datasets-embedding-atlas.md)
-- [Using ESPnet at Hugging Face](https://huggingface.co/docs/hub/espnet.md)
-- [Using fastai at Hugging Face](https://huggingface.co/docs/hub/fastai.md)
-- [Libraries](https://huggingface.co/docs/hub/models-libraries.md)
-- [Using AllenNLP at Hugging Face](https://huggingface.co/docs/hub/allennlp.md)
-- [Storage Regions on the Hub](https://huggingface.co/docs/hub/storage-regions.md)
-- [SSO Configuration Guides](https://huggingface.co/docs/hub/security-sso-configuration-guides.md)
-- [Storage limits](https://huggingface.co/docs/hub/storage-limits.md)
-- [Access control in organizations](https://huggingface.co/docs/hub/organizations-security.md)
-- [Repository Settings](https://huggingface.co/docs/hub/repositories-settings.md)
-- [Single Sign-On (SSO)](https://huggingface.co/docs/hub/security-sso.md)
-- [Spaces as MCP servers](https://huggingface.co/docs/hub/spaces-mcp-servers.md)
-- [Combine datasets and export](https://huggingface.co/docs/hub/datasets-duckdb-combine-and-export.md)
-- [Using Docker images](https://huggingface.co/docs/hub/jobs-images.md)
-- [Using OpenCV in Spaces](https://huggingface.co/docs/hub/spaces-using-opencv.md)
-- [Billing](https://huggingface.co/docs/hub/billing.md)
-- [More ways to create Spaces](https://huggingface.co/docs/hub/spaces-more-ways-to-create.md)
-- [Spaces Custom Domain](https://huggingface.co/docs/hub/spaces-custom-domain.md)
-- [Hub Rate limits](https://huggingface.co/docs/hub/rate-limits.md)
-- [User access tokens](https://huggingface.co/docs/hub/security-tokens.md)
-- [Using MLX at Hugging Face](https://huggingface.co/docs/hub/mlx.md)
-- [Datasets](https://huggingface.co/docs/hub/datasets.md)
-- [Using SetFit with Hugging Face](https://huggingface.co/docs/hub/setfit.md)
-- [Using BERTopic at Hugging Face](https://huggingface.co/docs/hub/bertopic.md)
-- [Audit Logs](https://huggingface.co/docs/hub/audit-logs.md)
-- [Libraries](https://huggingface.co/docs/hub/datasets-libraries.md)
-- [Your First Docker Space: Text Generation with T5](https://huggingface.co/docs/hub/spaces-sdks-docker-first-demo.md)
-- [Embed the Dataset Viewer in a webpage](https://huggingface.co/docs/hub/datasets-viewer-embed.md)
-- [Spaces as Agent Tools](https://huggingface.co/docs/hub/spaces-agents.md)
-- [Local Agents with llama.cpp](https://huggingface.co/docs/hub/agents-local.md)
-- [How to configure OIDC SSO with Okta](https://huggingface.co/docs/hub/security-sso-okta-oidc.md)
-- [Hugging Face CLI for AI Agents](https://huggingface.co/docs/hub/agents-cli.md)
-- [Quickstart](https://huggingface.co/docs/hub/jobs-quickstart.md)
-- [Optimizations](https://huggingface.co/docs/hub/datasets-polars-optimizations.md)
-- [Two-Factor Authentication (2FA)](https://huggingface.co/docs/hub/security-2fa.md)
-- [Using SpeechBrain at Hugging Face](https://huggingface.co/docs/hub/speechbrain.md)
-- [How to configure SCIM with Okta](https://huggingface.co/docs/hub/security-sso-okta-scim.md)
-- [Streaming datasets](https://huggingface.co/docs/hub/datasets-streaming.md)
-- [THE LANDSCAPE OF ML DOCUMENTATION TOOLS](https://huggingface.co/docs/hub/model-card-landscape-analysis.md)
+- [🤗 Hugging Face Hub](https://huggingface.co/docs/hub/index.md): The Hugging Face Hub is the reference AI platform for open ML.
+- [PRO Plan](https://huggingface.co/docs/hub/pro.md): The PRO subscription unlocks essential features for serious users, including:
+
+## Team & Enterprise Plans
+
+- [Team & Enterprise Plans](https://huggingface.co/docs/hub/enterprise.md): Team & Enterprise organization plans add advanced capabilities to organizations, enabling safe, compliant and managed collaboration for companies and teams on Hugging Face.
+- [Single Sign-On (SSO)](https://huggingface.co/docs/hub/enterprise-sso.md): Hugging Face offers two distinct SSO models, each designed for different organizational needs.
+- [Storage Regions](https://huggingface.co/docs/hub/storage-regions.md): Regions allow you to specify where your organization's models, datasets, Spaces, and buckets are stored.
+- [Data Studio for Private datasets](https://huggingface.co/docs/hub/enterprise-datasets.md): Data Studio is enabled on private datasets under your Team or Enterprise organization.
+- [Resource Groups (Access Control)](https://huggingface.co/docs/hub/enterprise-resource-groups.md): Resource Groups allow organizations to enforce fine-grained access control to their repositories.
+- [Advanced Compute Options](https://huggingface.co/docs/hub/advanced-compute-options.md): Team & Enterprise organizations gain access to advanced compute options to accelerate their machine learning journey.
+- [Advanced Security](https://huggingface.co/docs/hub/enterprise-advanced-security.md): Team & Enterprise organizations can improve their security with advanced security controls for both members and repositories.
+- [Tokens Management](https://huggingface.co/docs/hub/enterprise-tokens-management.md): Tokens Management enables organization administrators to oversee access tokens within their organization, ensuring secure access to organization resources.
+- [Service Accounts](https://huggingface.co/docs/hub/enterprise-service-accounts.md): Service accounts are organization-owned identities designed for programmatic access to your organization's resources, such as CI/CD pipelines, automation scripts, and backend integrations.
+- [Publisher Analytics](https://huggingface.co/docs/hub/publisher-analytics.md): Track all your repository activity with a detailed downloads overview that shows total downloads for all the Models and Datasets published by your organization.
+- [Gating Group Collections](https://huggingface.co/docs/hub/enterprise-gating-group-collections.md): Gating Group Collections allow organizations to grant (or reject) access to all the models and datasets in a collection at once, rather than per repo.
+- [Network Security](https://huggingface.co/docs/hub/enterprise-network-security.md): You can list the IP addresses of your organization's outbound traffic to enforce authenticated access to Hugging Face from your corporate network.
+- [Download Analytics](https://huggingface.co/docs/hub/download-analytics.md): Download Analytics gives organizations a bandwidth-level view of their Hugging Face usage: how much data is being downloaded and by whom.
+- [Rate Limits](https://huggingface.co/docs/hub/rate-limits.md): To protect our platform's integrity and ensure availability to as many AI community members as possible, we enforce rate limits on all requests made to the Hugging Face Hub.
+- [Blog Articles](https://huggingface.co/docs/hub/enterprise-blog-articles.md): Blog Articles allow Team and Enterprise organizations to publish long-form content directly under your organization profile, enabling you to share model releases, research updates, and announcements…
+- [Nightwatch](https://huggingface.co/docs/hub/enterprise-nightwatch.md): We're seeing more attacks that use AI agents to target inference infrastructure and providers of models or datasets.
+
+### Audit Logs
+
+- [Audit Logs](https://huggingface.co/docs/hub/audit-logs.md): Audit Logs enable organization admins to easily review actions taken by members, including organization membership, repository settings and billing changes.
+- [Audit Logs Streaming](https://huggingface.co/docs/hub/audit-logs-streaming.md): Audit Logs Streaming continuously writes your organization's activity to a private Storage Bucket that you own.
+
+## Repositories
+
+- [Repositories](https://huggingface.co/docs/hub/repositories.md): Models, Spaces, and Datasets are hosted on the Hugging Face Hub as Git repositories, which means that version control and collaboration are core elements of the Hub.
+- [Getting Started with Repositories](https://huggingface.co/docs/hub/repositories-getting-started.md): This beginner-friendly guide will help you get the basic skills you need to create and manage your repository on the Hub.
+- [Repository Settings](https://huggingface.co/docs/hub/repositories-settings.md): You can choose a repository's visibility when you create it, and any repository that you own can have its visibility changed in the Settings tab.
+- [Storage Limits](https://huggingface.co/docs/hub/storage-limits.md): At Hugging Face we aim to provide the AI community with significant volumes of free storage space for public repositories, with options to buy more storage if necessary.
+- [Local Cache](https://huggingface.co/docs/hub/local-cache.md): This document describes the on-disk layout of the HF Hub local cache.
+- [Pull Requests & Discussions](https://huggingface.co/docs/hub/repositories-pull-requests-discussions.md): Hub Pull requests and Discussions allow users to do community contributions to repositories.
+- [Notifications](https://huggingface.co/docs/hub/notifications.md): Notifications allow you to know when new activities (Pull Requests or discussions) happen on models, datasets, and Spaces belonging to users or organizations you are watching.
+- [Collections](https://huggingface.co/docs/hub/collections.md): Use Collections to group repositories from the Hub (Models, Datasets, Spaces and Papers) on a dedicated page.
+- [GitHub Actions](https://huggingface.co/docs/hub/repositories-github-actions.md): You can use GitHub Actions to automatically sync your GitHub repository to the Hugging Face Hub.
+- [Notebooks](https://huggingface.co/docs/hub/notebooks.md): Jupyter notebooks are a very popular format for sharing code and data analysis for machine learning and data science.
+- [Next Steps](https://huggingface.co/docs/hub/repositories-next-steps.md): These next sections highlight features and additional information that you may find useful to make the most out of the Git repositories on the Hugging Face Hub.
+- [Licenses](https://huggingface.co/docs/hub/repositories-licenses.md): You are able to add a license to any repo that you create on the Hugging Face Hub to let other users know about the permissions that you want to attribute to your code or data.
+
+### Storage Backend (Xet)
+
+- [Storage Backend (Xet)](https://huggingface.co/docs/hub/xet/index.md): Repositories on the Hugging Face Hub are different from those on software development platforms.
+- [Xet History & Overview](https://huggingface.co/docs/hub/xet/overview.md): In August 2024 Hugging Face acquired XetHub, a seed-stage startup based in Seattle, to replace Git LFS on the Hub.
+- [Using Xet Storage](https://huggingface.co/docs/hub/xet/using-xet-storage.md): To access a Xet-aware version of the `huggingface_hub`, simply install the latest version:
+- [Security](https://huggingface.co/docs/hub/xet/security.md): Xet storage provides data deduplication over all chunks stored in Hugging Face.
+- [Telemetry](https://huggingface.co/docs/hub/xet/telemetry.md): Starting with version 1.7.0, the `hf_xet` Python package and `hf-xet` Rust crate sends a short report to the Hub after each upload and download.
+- [Backwards Compatibility & Legacy](https://huggingface.co/docs/hub/xet/legacy-git-lfs.md): Uploads from legacy / non‑Xet‑aware clients still follow the standard Git LFS path, even if the repo is already Xet-backed.
+- [Deduplication](https://huggingface.co/docs/hub/xet/deduplication.md): Xet-enabled repositories utilize content-defined chunking (CDC) to deduplicate on the level of bytes (~64KB of data, also referred to as a "chunk").
+
+### Webhooks
+
+- [Webhooks](https://huggingface.co/docs/hub/webhooks.md): Webhooks are a foundation for MLOps-related features.
+- [How-to: Automatic fine-tuning with Auto-Train](https://huggingface.co/docs/hub/webhooks-guide-auto-retrain.md): This guide will help walk you through the setup of an automatic training pipeline on the Hugging Face platform using HF Datasets, Webhooks, Spaces, and AutoTrain.
+- [How-to: Build a Discussion bot with Inference Providers](https://huggingface.co/docs/hub/webhooks-guide-discussion-bot.md): Here's a short guide on how to use Hugging Face Webhooks to build a bot that replies to Discussion comments on the Hub with a response generated by an LLM of your choice via Hugging Face Inference…
+- [How-to: Create automatic metadata quality reports](https://huggingface.co/docs/hub/webhooks-guide-metadata-review.md): This guide will walk you through creating a system that reacts to changes to a user's or organization's models or datasets on the Hub and creates a 'metadata review' for the changed repository.
+- [How-to: Process new files in a bucket with Jobs](https://huggingface.co/docs/hub/webhooks-guide-bucket-jobs.md): Storage Buckets are a good place for files that arrive over time: exports from other tools, logs, recordings, scans.
+
+## Models
+
+- [Models](https://huggingface.co/docs/hub/models.md): The Hugging Face Hub hosts many models for a variety of machine learning tasks.
+- [The Model Hub](https://huggingface.co/docs/hub/models-the-hub.md): The Model Hub is where the members of the Hugging Face community can host all of their model checkpoints for simple storage, discovery, and sharing.
+- [Eval Results](https://huggingface.co/docs/hub/eval-results.md): The Hub provides a decentralized system for tracking model evaluation results.
+- [Leaderboard Data](https://huggingface.co/docs/hub/leaderboard-data-guide.md): Benchmark datasets on the Hub contain leaderboards ranking models by their evaluation scores.
+- [Gated Models](https://huggingface.co/docs/hub/models-gated.md): To give more control over how models are used, the Hub allows model authors to enable access requests for their models.
+- [Pre-Release Model Pages](https://huggingface.co/docs/hub/models-release-announcements.md): Pre-release model pages let your organization announce an upcoming model while it is still private.
+- [Uploading Models](https://huggingface.co/docs/hub/models-uploading.md): To upload models to the Hub, you'll need to create an account at Hugging Face.
+- [Downloading Models](https://huggingface.co/docs/hub/models-downloading.md): If a model on the Hub is tied to a supported library, loading the model can be done in just a few lines.
+- [Model Inference](https://huggingface.co/docs/hub/models-inference.md): Hugging Face's model pages have pay-as-you-go inference for thousands of models, so you can try them all out right in the browser.
+- [Models Download Stats](https://huggingface.co/docs/hub/models-download-stats.md): Counting the number of downloads for models is not a trivial task, as a single model repository might contain multiple files, including multiple model weight files (e.g., with sharded models) and…
+- [Model Release Checklist](https://huggingface.co/docs/hub/model-release-checklist.md): The Hugging Face Hub is the go-to platform for sharing machine learning models.
+- [Hardware](https://huggingface.co/docs/hub/hardware.md): Tell the Hub which compute hardware you own (GPUs, CPUs, or Apple Silicon) and it will help you find models that run on your setup.
+- [Local Apps](https://huggingface.co/docs/hub/local-apps.md): You can run AI models from the Hub locally on your machine.
+
+### Model Cards
+
+- [Model Cards](https://huggingface.co/docs/hub/model-cards.md): Model cards are files that accompany the models and provide handy information.
+- [Carbon Emissions](https://huggingface.co/docs/hub/model-cards-co2.md): Training ML models is often energy-intensive and can produce a substantial carbon footprint, as described by Strubell et al..
+- [Card Components](https://huggingface.co/docs/hub/model-cards-components.md): Model Card Components are special elements that you can inject directly into your Model Card markdown to display powerful custom components in your model page.
+
+### Integrated Libraries
+
+- [Integrated Libraries](https://huggingface.co/docs/hub/models-libraries.md): The Hub has support for dozens of libraries in the Open Source ecosystem.
+- [Adapters](https://huggingface.co/docs/hub/adapters.md): _Adapters_ is an add-on library to 🤗 `transformers` for efficiently fine-tuning pre-trained language models using adapters and other parameter-efficient methods. _Adapters_ also provides various…
+- [AllenNLP](https://huggingface.co/docs/hub/allennlp.md): `allennlp` is a NLP library for developing state-of-the-art models on different linguistic tasks.
+- [BERTopic](https://huggingface.co/docs/hub/bertopic.md): BERTopic is a topic modeling framework that leverages 🤗 transformers and c-TF-IDF to create dense clusters allowing for easily interpretable topics whilst keeping important words in the topic…
+- [Asteroid](https://huggingface.co/docs/hub/asteroid.md): `asteroid` is a PyTorch toolkit for audio source separation.
+- [Diffusers](https://huggingface.co/docs/hub/diffusers.md): Diffusers is the go-to library for state-of-the-art pretrained diffusion models for generating images, audio, and even 3D structures of molecules.
+- [ESPnet](https://huggingface.co/docs/hub/espnet.md): `espnet` is an end-to-end toolkit for speech processing, including automatic speech recognition, text to speech, speech enhancement, dirarization and other tasks.
+- [fastai](https://huggingface.co/docs/hub/fastai.md): `fastai` is an open-source Deep Learning library that leverages PyTorch and Python to provide high-level components to train fast and accurate neural networks with state-of-the-art outputs on text…
+- [Flair](https://huggingface.co/docs/hub/flair.md): Flair is a very simple framework for state-of-the-art NLP.
+- [Keras](https://huggingface.co/docs/hub/keras.md): Keras is an open-source multi-backend deep learning framework, with support for JAX, TensorFlow, and PyTorch.
+- [TF-Keras (legacy)](https://huggingface.co/docs/hub/tf-keras.md): `tf-keras` is the name given to Keras 2.x version.
+- [ML-Agents](https://huggingface.co/docs/hub/ml-agents.md): `ml-agents` is an open-source toolkit that enables games and simulations made with Unity to serve as environments for training intelligent agents.
+- [mlx-image](https://huggingface.co/docs/hub/mlx-image.md): `mlx-image` is an image models library developed by Riccardo Musmeci built on Apple MLX.
+- [MLX](https://huggingface.co/docs/hub/mlx.md): MLX is a model training and serving framework for Apple silicon made by Apple Machine Learning Research.
+- [OpenCLIP](https://huggingface.co/docs/hub/open_clip.md): OpenCLIP is an open-source implementation of OpenAI's CLIP.
+- [PaddleNLP](https://huggingface.co/docs/hub/paddlenlp.md): Leveraging the PaddlePaddle framework, `PaddleNLP` is an easy-to-use and powerful NLP library with awesome pre-trained model zoo, supporting wide-range of NLP tasks from research to industrial…
+- [peft](https://huggingface.co/docs/hub/peft.md): 🤗 Parameter-Efficient Fine-Tuning (PEFT) is a library for efficiently adapting pre-trained language models to various downstream applications without fine-tuning all the model’s parameters.
+- [RL-Baselines3-Zoo](https://huggingface.co/docs/hub/rl-baselines3-zoo.md): `rl-baselines3-zoo` is a training framework for Reinforcement Learning using Stable Baselines3.
+- [Sample Factory](https://huggingface.co/docs/hub/sample-factory.md): `sample-factory` is a codebase for high throughput asynchronous reinforcement learning.
+- [Sentence Transformers](https://huggingface.co/docs/hub/sentence-transformers.md): `sentence-transformers` is a library that provides easy methods to compute embeddings (dense vector representations) for sentences, paragraphs and images.
+- [SetFit](https://huggingface.co/docs/hub/setfit.md): SetFit is an efficient and prompt-free framework for few-shot fine-tuning of Sentence Transformers.
+- [spaCy](https://huggingface.co/docs/hub/spacy.md): `spaCy` is a popular library for advanced Natural Language Processing used widely across industry.
+- [SpanMarker](https://huggingface.co/docs/hub/span_marker.md): SpanMarker is a framework for training powerful Named Entity Recognition models using familiar encoders such as BERT, RoBERTa and DeBERTa.
+- [SpeechBrain](https://huggingface.co/docs/hub/speechbrain.md): `speechbrain` is an open-source and all-in-one conversational toolkit for audio/speech.
+- [Stable-Baselines3](https://huggingface.co/docs/hub/stable-baselines3.md): `stable-baselines3` is a set of reliable implementations of reinforcement learning algorithms in PyTorch.
+- [Stanza](https://huggingface.co/docs/hub/stanza.md): `stanza` is a collection of accurate and efficient tools for the linguistic analysis of many human languages.
+- [TensorBoard](https://huggingface.co/docs/hub/tensorboard.md): TensorBoard provides tooling for tracking and visualizing metrics as well as visualizing models.
+- [timm](https://huggingface.co/docs/hub/timm.md): `timm`, also known as pytorch-image-models, is an open-source collection of state-of-the-art PyTorch image models, pretrained weights, and utility scripts for training, inference, and validation.
+- [Transformers](https://huggingface.co/docs/hub/transformers.md): 🤗 `transformers` is a library maintained by Hugging Face and the community, for state-of-the-art Machine Learning for PyTorch, TensorFlow and JAX.
+- [Transformers.js](https://huggingface.co/docs/hub/transformers-js.md): Transformers.js is a JavaScript library for running 🤗 Transformers directly in your browser, with no need for a server!
+- [Unity Sentis](https://huggingface.co/docs/hub/unity-sentis.md): Unity 3D is one of the most popular game engines in the world.
+
+### Model Widgets
+
+- [Model Widgets](https://huggingface.co/docs/hub/models-widgets.md): Many model repos have a widget that allows anyone to run inferences directly in the browser.
+- [Widget Examples](https://huggingface.co/docs/hub/models-widgets-examples.md): Note that each widget example can also optionally describe the corresponding model output, directly in the `output` property.
+
+### Frequently Asked Questions
+
+- [Frequently Asked Questions](https://huggingface.co/docs/hub/models-faq.md): It's up to the person who uploaded the model to include the training information!
+- [Annotated Model Card](https://huggingface.co/docs/hub/model-card-annotated.md): Fully filling out a model card requires input from a few different roles.
+- [Model Card Guidebook](https://huggingface.co/docs/hub/model-card-guidebook.md): Model cards are an important documentation and transparency framework for machine learning models.
+- [Model Card Landscape](https://huggingface.co/docs/hub/model-card-landscape-analysis.md): The development of the model cards framework in 2018 was inspired by the major documentation framework efforts of Data Statements for Natural Language Processing (Bender & Friedman, 2018) and…
+
+### Advanced Topics
+
 - [Advanced Topics](https://huggingface.co/docs/hub/models-advanced.md)
-- [Licenses](https://huggingface.co/docs/hub/repositories-licenses.md)
-- [Serve Models on Jobs](https://huggingface.co/docs/hub/jobs-serving.md)
-- [Spaces Configuration Reference](https://huggingface.co/docs/hub/spaces-config-reference.md)
-- [GitHub Actions](https://huggingface.co/docs/hub/repositories-github-actions.md)
-- [Trusted Publishers](https://huggingface.co/docs/hub/trusted-publishers.md)
-- [The Model Hub](https://huggingface.co/docs/hub/models-the-hub.md)
-- [S3 Compatibility](https://huggingface.co/docs/hub/storage-buckets-s3.md)
-- [Gated datasets](https://huggingface.co/docs/hub/datasets-gated.md)
-- [File formats](https://huggingface.co/docs/hub/datasets-polars-file-formats.md)
-- [How to configure OIDC SSO with Microsoft Entra ID (Azure AD)](https://huggingface.co/docs/hub/security-sso-azure-oidc.md)
-- [Security](https://huggingface.co/docs/hub/security.md)
-- [Webhook guide: Setup an automatic metadata quality review for models and datasets](https://huggingface.co/docs/hub/webhooks-guide-metadata-review.md)
-- [Widgets](https://huggingface.co/docs/hub/models-widgets.md)
-- [Zephon](https://huggingface.co/docs/hub/datasets-zephon.md)
-- [Search](https://huggingface.co/docs/hub/search.md)
-- [Repositories](https://huggingface.co/docs/hub/repositories.md)
-- [Agents](https://huggingface.co/docs/hub/agents-overview.md)
-- [Network Security](https://huggingface.co/docs/hub/enterprise-network-security.md)
-- [fenic](https://huggingface.co/docs/hub/datasets-fenic.md)
-- [Webhooks](https://huggingface.co/docs/hub/webhooks.md)
-- [Webhooks Automation](https://huggingface.co/docs/hub/jobs-webhooks.md)
-- [Uploading datasets](https://huggingface.co/docs/hub/datasets-adding.md)
-- [Advanced Compute Options](https://huggingface.co/docs/hub/advanced-compute-options.md)
-- [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle.md)
-- [Annotated Model Card Template](https://huggingface.co/docs/hub/model-card-annotated.md)
-- [Authentication](https://huggingface.co/docs/hub/datasets-polars-auth.md)
-- [Using Flair at Hugging Face](https://huggingface.co/docs/hub/flair.md)
-- [Argilla on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-argilla.md)
-- [Using spaCy at Hugging Face](https://huggingface.co/docs/hub/spacy.md)
-- [Xet: our Storage Backend](https://huggingface.co/docs/hub/xet/index.md)
-- [Xet History & Overview](https://huggingface.co/docs/hub/xet/overview.md)
-- [Telemetry](https://huggingface.co/docs/hub/xet/telemetry.md)
-- [Using Xet Storage](https://huggingface.co/docs/hub/xet/using-xet-storage.md)
-- [Deduplication](https://huggingface.co/docs/hub/xet/deduplication.md)
-- [Security Model](https://huggingface.co/docs/hub/xet/security.md)
-- [Backward Compatibility with LFS](https://huggingface.co/docs/hub/xet/legacy-git-lfs.md)
+- [Integrate a library with the Hub](https://huggingface.co/docs/hub/models-adding-libraries.md): The Hugging Face Hub aims to facilitate sharing machine learning models, checkpoints, and artifacts.
+- [Tasks](https://huggingface.co/docs/hub/models-tasks.md): Tasks, or pipeline types, describe the "shape" of each model's API (inputs and outputs) and are used to determine which Inference API and widget we want to display for any given model.
+- [DDUF](https://huggingface.co/docs/hub/dduf.md): DDUF (DDUF’s Diffusion Unified Format) is a single-file format for diffusion models that aims to unify the different model distribution methods and weight-saving formats by packaging all model…
+
+### Advanced Topics / GGUF
+
+- [GGUF](https://huggingface.co/docs/hub/gguf.md): Hugging Face Hub supports all file formats, but has built-in features for GGUF format, a binary format that is optimized for quick loading and saving of models, making it highly efficient for…
+- [GGUF usage with llama.cpp](https://huggingface.co/docs/hub/gguf-llamacpp.md): Llama.cpp allows you to download and run inference on a GGUF simply by providing a path to the Hugging Face repo path and the file name. llama.cpp downloads the model checkpoint and automatically…
+- [GGUF usage with LM Studio](https://huggingface.co/docs/hub/lmstudio.md): LM Studio is a desktop application for experimenting & developing with local AI models directly on your computer.
+- [GGUF usage with GPT4All](https://huggingface.co/docs/hub/gguf-gpt4all.md): GPT4All is an open-source LLM application developed by Nomic.
+- [GGUF usage with Ollama](https://huggingface.co/docs/hub/ollama.md): You can also run private GGUFs from the Hugging Face Hub.
+
+## Datasets
+
+- [Datasets](https://huggingface.co/docs/hub/datasets.md): The Hugging Face Hub is home to a growing collection of datasets that span a variety of domains and tasks.
+- [Datasets Overview](https://huggingface.co/docs/hub/datasets-overview.md): The Hugging Face Hub hosts a large number of community-curated datasets for a diverse range of tasks such as translation, automatic speech recognition, and image classification.
+- [Dataset Cards](https://huggingface.co/docs/hub/datasets-cards.md): Each dataset may be documented by the `README.md` file in the repository.
+- [Gated Datasets](https://huggingface.co/docs/hub/datasets-gated.md): To give more control over how datasets are used, the Hub allows datasets authors to enable access requests for their datasets.
+- [Uploading Datasets (for LLMs)](https://huggingface.co/docs/hub/datasets-upload-guide-llm.md): Your goal is to help a user upload a dataset to the Hugging Face Hub.
+- [Downloading Datasets](https://huggingface.co/docs/hub/datasets-downloading.md): If a dataset on the Hub is tied to a supported library, loading the dataset can be done in just a few lines.
+- [Streaming Datasets](https://huggingface.co/docs/hub/datasets-streaming.md): If a dataset on the Hub is compatible with a supported library that allows streaming from Hugging Face, streaming the dataset can be done in just a few lines.
+- [Agent Traces](https://huggingface.co/docs/hub/agent-traces.md): Agent traces from Claude Code, Codex, Pi, Hermes Agent, and Factory Droid are natively supported on the Hugging Face Hub.
+- [Datasets Download Stats](https://huggingface.co/docs/hub/datasets-download-stats.md): Counting the number of downloads for datasets is not a trivial task, as a single dataset repository might contain multiple files, from multiple subsets and splits (e.g. train/validation/test) and…
+
+### Uploading Datasets
+
+- [Uploading Datasets](https://huggingface.co/docs/hub/datasets-adding.md): The Hub is home to an extensive collection of community-curated and research datasets.
+- [Ingesting Datasets](https://huggingface.co/docs/hub/datasets-ingesting.md): Data generally lives in databases or cloud storage in forms that are not suited for AI workflows.
+
+### Integrated Libraries
+
+- [Integrated Libraries](https://huggingface.co/docs/hub/datasets-libraries.md): The Datasets Hub has support for several libraries in the Open Source ecosystem.
+- [Argilla](https://huggingface.co/docs/hub/datasets-argilla.md): Argilla is a collaboration tool for AI engineers and domain experts who need to build high quality datasets for their projects.
+- [Daft](https://huggingface.co/docs/hub/datasets-daft.md): Daft is a high-performance data engine providing simple and reliable data processing for any modality and scale.
+- [Dask](https://huggingface.co/docs/hub/datasets-dask.md): Dask is a parallel and distributed computing library that scales the existing Python and PyData ecosystem.
+- [Datasets](https://huggingface.co/docs/hub/datasets-usage.md): Once you've found an interesting dataset on the Hugging Face Hub, you can load the dataset using 🤗 Datasets.
+- [Data Designer](https://huggingface.co/docs/hub/datasets-data-designer.md): Data Designer is NVIDIA NeMo's framework for generating high-quality synthetic datasets using LLMs.
+- [Distilabel](https://huggingface.co/docs/hub/datasets-distilabel.md): Distilabel is a framework for synthetic data and AI feedback for engineers who need fast, reliable and scalable pipelines based on verified research papers.
+- [Embedding Atlas](https://huggingface.co/docs/hub/datasets-embedding-atlas.md): Embedding Atlas is an interactive visualization tool for exploring large embedding spaces.
+- [fenic](https://huggingface.co/docs/hub/datasets-fenic.md): fenic is a PySpark-inspired DataFrame framework designed for building production AI and agentic applications. fenic provides support for reading datasets directly from the Hugging Face Hub.
+- [FiftyOne](https://huggingface.co/docs/hub/datasets-fiftyone.md): FiftyOne is an open-source toolkit for curating, visualizing, and managing unstructured visual data.
+- [Lance](https://huggingface.co/docs/hub/datasets-lance.md): Lance is an open multimodal lakehouse table format for AI.
+- [Pandas](https://huggingface.co/docs/hub/datasets-pandas.md): Pandas is a widely used Python data analysis toolkit.
+- [Spark](https://huggingface.co/docs/hub/datasets-spark.md): Spark enables real-time, large-scale data processing in a distributed environment.
+- [WebDataset](https://huggingface.co/docs/hub/datasets-webdataset.md): WebDataset is a library for writing I/O pipelines for large datasets.
+- [Zephon](https://huggingface.co/docs/hub/datasets-zephon.md): Zephon is a data loader for foundation model training, built by DatologyAI.
+
+### Integrated Libraries / DuckDB
+
+- [DuckDB](https://huggingface.co/docs/hub/datasets-duckdb.md): DuckDB is an in-process SQL OLAP database management system.
+- [Authentication for private and gated datasets](https://huggingface.co/docs/hub/datasets-duckdb-auth.md): To access private or gated datasets, you need to configure your Hugging Face Token in the DuckDB Secrets Manager.
+- [Query datasets](https://huggingface.co/docs/hub/datasets-duckdb-select.md): Querying datasets is a fundamental step in data analysis.
+- [Perform SQL operations](https://huggingface.co/docs/hub/datasets-duckdb-sql.md): Performing SQL operations with DuckDB opens up a world of possibilities for querying datasets efficiently.
+- [Combine datasets and export](https://huggingface.co/docs/hub/datasets-duckdb-combine-and-export.md): In this section, we'll demonstrate how to combine two datasets and export the result.
+- [Perform vector similarity search](https://huggingface.co/docs/hub/datasets-duckdb-vector-similarity-search.md): The Fixed-Length Arrays feature was added in DuckDB version 0.10.0.
+
+### Integrated Libraries / Polars
+
+- [Polars](https://huggingface.co/docs/hub/datasets-polars.md): Polars is an in-memory DataFrame library on top of an OLAP query engine.
+- [Authentication for private and gated datasets](https://huggingface.co/docs/hub/datasets-polars-auth.md): In order to access private or gated datasets, you need to authenticate first.
+- [Supported file formats](https://huggingface.co/docs/hub/datasets-polars-file-formats.md): Polars supports the following file formats when reading from Hugging Face:
+- [Performing data transformations](https://huggingface.co/docs/hub/datasets-polars-operations.md): On this page we'll guide you through some of the most common operations used when doing data analysis.
+- [Performance optimizations](https://huggingface.co/docs/hub/datasets-polars-optimizations.md): We briefly touched upon the difference between lazy and eager evaluation.
+
+### Data Studio
+
+- [Data Studio](https://huggingface.co/docs/hub/data-studio.md): Each dataset page includes a table with the contents of the dataset, arranged by pages of 100 rows.
+- [Editing Datasets](https://huggingface.co/docs/hub/datasets-cell-editing.md): Data Studio lets you edit dataset values directly in the browser, then commit those edits back to your repo — no re-upload required.
+
+### Data Studio / Configure the Dataset Viewer
+
+- [Configure the Dataset Viewer](https://huggingface.co/docs/hub/datasets-viewer-configure.md): The Dataset Viewer supports many data files formats, from text to tabular and from image to audio formats.
+- [Data files Configuration](https://huggingface.co/docs/hub/datasets-data-files-configuration.md): There are no constraints on how to structure dataset repositories.
+- [File names and splits](https://huggingface.co/docs/hub/datasets-file-names-and-splits.md): To host and share your dataset, create a dataset repository on the Hugging Face Hub and upload your data files.
+- [Manual Configuration](https://huggingface.co/docs/hub/datasets-manual-configuration.md): This guide will show you how to configure a custom structure for your dataset repository.
+- [Audio Dataset](https://huggingface.co/docs/hub/datasets-audio.md): This guide will show you how to configure your dataset repository with audio files.
+- [Image Dataset](https://huggingface.co/docs/hub/datasets-image.md): This guide will show you how to configure your dataset repository with image files.
+- [Video Dataset](https://huggingface.co/docs/hub/datasets-video.md): This guide will show you how to configure your dataset repository with video files.
+- [3D Dataset](https://huggingface.co/docs/hub/datasets-3d.md): The Hub previews 3D files in the browser, so you can inspect meshes, scenes, point clouds and Gaussian splats without downloading them.
+- [Embed the Dataset Viewer in a webpage](https://huggingface.co/docs/hub/datasets-viewer-embed.md): You can embed the Dataset Viewer in your own webpage using an iframe.
+- [SQL Console](https://huggingface.co/docs/hub/datasets-viewer-sql-console.md): You can run SQL queries on the dataset in the browser using the SQL Console.
+
+## Spaces
+
+- [Spaces](https://huggingface.co/docs/hub/spaces.md): Hugging Face Spaces offer a simple way to host ML demo apps directly on your profile or your organization's profile.
+- [Spaces GPU Upgrades](https://huggingface.co/docs/hub/spaces-gpus.md): You can upgrade your Space to use a GPU accelerator using the _Settings_ button in the top navigation bar of the Space.
+- [Spaces ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu.md): ZeroGPU is a shared infrastructure that optimizes GPU usage for AI models and demos on Hugging Face Spaces.
+- [Spaces Dev Mode](https://huggingface.co/docs/hub/spaces-dev-mode.md): Spaces Dev Mode is a feature that eases the debugging of your application and makes iterating on Spaces faster.
+- [Spaces Disk Usage & Storage](https://huggingface.co/docs/hub/spaces-storage.md): Every Space comes with a small amount of disk storage.
+- [Spaces Custom Domain](https://huggingface.co/docs/hub/spaces-custom-domain.md): Spaces Custom Domain allows you to host your Space on a custom domain of your choosing: `yourdomain.example.com`.
+- [Spaces as MCP servers](https://huggingface.co/docs/hub/spaces-mcp-servers.md): You can expose any public Space that has a visible `MCP` badge into a callable tool that will be available in any MCP-compatible client, you can add as many Spaces as you want and without writing a…
+- [Spaces as Agent Tools](https://huggingface.co/docs/hub/spaces-agents.md): Every Gradio Space exposes a plain-text `agents.md` that coding agents (Claude Code, Codex, OpenCode, Pi, etc.) can call directly.
+- [Spaces as API Endpoints](https://huggingface.co/docs/hub/spaces-api-endpoints.md): Every Gradio Space on Hugging Face is automatically available as an API endpoint.
+- [Gradio Spaces](https://huggingface.co/docs/hub/spaces-sdks-gradio.md): Gradio provides an easy and intuitive interface for running a model from a list of inputs and displaying the outputs in formats such as images, audio, 3D objects, and more.
+- [Streamlit Spaces](https://huggingface.co/docs/hub/spaces-sdks-streamlit.md): Streamlit gives users freedom to build a full-featured web app with Python in a reactive way.
+- [Static HTML Spaces](https://huggingface.co/docs/hub/spaces-sdks-static.md): Spaces also accommodate custom HTML for your app instead of using Streamlit or Gradio.
+- [Embed your Space](https://huggingface.co/docs/hub/spaces-embed.md): Once your Space is up and running you might wish to embed it in a website or in your blog.
+- [Run Spaces with Docker](https://huggingface.co/docs/hub/spaces-run-with-docker.md): You can use Docker to run most Spaces locally.
+- [Spaces Configuration Reference](https://huggingface.co/docs/hub/spaces-config-reference.md): Spaces are configured through the `YAML` block at the top of the README.md file at the root of the repository.
+- [Sign-In with HF button](https://huggingface.co/docs/hub/spaces-oauth.md): You can enable a built-in sign-in flow in your Space by seamlessly creating and associating an OAuth/OpenID connect app so users can log in with their HF account.
+- [Featured Spaces](https://huggingface.co/docs/hub/spaces-featured.md): Hugging Face highlights certain Spaces to make it easier for you to discover high-quality demos and examples built by the community.
+- [Spaces Changelog](https://huggingface.co/docs/hub/spaces-changelog.md)
+
+### Spaces Overview
+
+- [Spaces Overview](https://huggingface.co/docs/hub/spaces-overview.md): Hugging Face Spaces make it easy for you to create and deploy ML-powered demos in minutes.
+- [Handling Spaces Dependencies](https://huggingface.co/docs/hub/spaces-dependencies.md): The default Gradio Spaces environment comes with several pre-installed dependencies:
+- [Spaces Settings](https://huggingface.co/docs/hub/spaces-settings.md): You can configure your Space's appearance and other settings inside the `YAML` block at the top of the README.md file at the root of the repository.
+- [Using Spaces for Organization Cards](https://huggingface.co/docs/hub/spaces-organization-cards.md): Organization cards are a way to describe your organization to other users.
+
+### Docker Spaces
+
+- [Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker.md): Spaces accommodate custom Docker containers for apps outside the scope of Streamlit and Gradio.
+- [Your first Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-first-demo.md): In the following sections, you'll learn the basics of creating a Docker Space, configuring it, and deploying your code to it.
+- [Example Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-examples.md): We gathered some example demos in the Spaces Examples organization.
+- [JupyterLab on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-jupyter.md): JupyterLab is a web-based interactive development environment for Jupyter notebooks, code, and data.
+- [Argilla on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-argilla.md): Argilla is a free and open source tool to build and iterate on data for AI.
+- [Livebook on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-livebook.md): Livebook is an open-source tool for writing interactive code notebooks in Elixir.
+- [Label Studio on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-label-studio.md): Label Studio is an open-source data labeling platform for labeling, annotating, and exploring many different data types.
+- [Aim on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-aim.md): Aim is an easy-to-use & supercharged open-source experiment tracker.
+- [Shiny on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-shiny.md): Shiny is an open-source framework for building simple, beautiful, and performant data applications.
+- [ZenML on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-zenml.md): ZenML is an extensible, open-source MLOps framework for creating portable, production-ready MLOps pipelines.
+- [ChatUI on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-chatui.md): HuggingChat is an open-source interface enabling everyone to try open-source large language models such as Falcon, StarCoder, and BLOOM.
+- [Panel on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-panel.md): Panel is an open-source Python library that lets you easily build powerful tools, dashboards and complex applications entirely in Python.
+- [Tabby on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-tabby.md): Tabby is an open-source, self-hosted AI coding assistant.
+- [Giskard on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-giskard.md): Giskard is an AI model quality testing toolkit for LLMs, tabular, and NLP models.
+- [Evidence on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-evidence.md): Evidence is an open-source framework designed for building data-driven applications, reports, and dashboards using SQL and Markdown.
+- [marimo on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-marimo.md): marimo is a reactive notebook for Python that models notebooks as dataflow graphs.
+- [Langfuse on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-langfuse.md): This guide shows you how to deploy Langfuse on Hugging Face Spaces and start instrumenting your LLM application for observability.
+- [Plotly Dash on Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker-dash.md): With Dash Open Source, you can create data apps on your laptop in pure Python, no JavaScript required.
+
+### Advanced Topics
+
+- [Advanced Topics](https://huggingface.co/docs/hub/spaces-advanced.md)
+- [Using OpenCV in Spaces](https://huggingface.co/docs/hub/spaces-using-opencv.md): In order to use OpenCV in your Gradio or Python Spaces, you'll need to make the Space install both the Python and Debian dependencies
+- [More ways to create Spaces](https://huggingface.co/docs/hub/spaces-more-ways-to-create.md): You can duplicate a Space by clicking the three dots at the top right and selecting Duplicate this Space.
+- [Managing Spaces with Github Actions](https://huggingface.co/docs/hub/spaces-github-actions.md): You can keep your Space in sync with your GitHub repository using the official `huggingface/hub-sync` GitHub Action.
+- [Managing Spaces with CircleCI Workflows](https://huggingface.co/docs/hub/spaces-circleci.md): You can keep your app in sync with your GitHub repository with a CircleCI workflow.
+- [Custom Python Spaces](https://huggingface.co/docs/hub/spaces-sdks-python.md): While not an official workflow, you are able to run your own Python + interface stack in Spaces by selecting Gradio as your SDK and serving a frontend on port `7860`.
+- [How to Add a Space to ArXiv](https://huggingface.co/docs/hub/spaces-add-to-arxiv.md): Demos on Hugging Face Spaces allow a wide audience to try out state-of-the-art machine learning research without writing any code.
+- [Cookie limitations in Spaces](https://huggingface.co/docs/hub/spaces-cookie-limitations.md): In Hugging Face Spaces, applications have certain limitations when using cookies.
+- [Set URL query and hash](https://huggingface.co/docs/hub/spaces-handle-url-parameters.md): You can use URL query parameters as a data sharing mechanism, for instance to be able to deep-link into an app with a specific state.
+- [Get User Plan and Status](https://huggingface.co/docs/hub/spaces-get-user-plan.md): From inside a Space's iframe, you can check if a user is logged in or not on the main site, and if they have a PRO subscription or if one of their orgs has a paid subscription.
+
+## Storage Buckets
+
+- [Storage Buckets](https://huggingface.co/docs/hub/storage-buckets.md): Storage Buckets are a repo type on the Hugging Face Hub providing S3-like object storage, powered by the Xet storage backend.
+- [Migration Guide](https://huggingface.co/docs/hub/storage-buckets-migration.md): This guide shows how to move large datasets into a Storage Bucket from wherever they live today: local disk, another cloud, or the Hub.
+- [Access Patterns](https://huggingface.co/docs/hub/storage-buckets-access.md): Beyond the CLI and Python SDK, there are several ways to access bucket data from your existing tools and workflows.
+- [S3 Compatibility](https://huggingface.co/docs/hub/storage-buckets-s3.md): Storage Buckets can be accessed through an S3-compatible API, letting you use existing S3 tooling — the AWS CLI, `boto3`, `s5cmd`, and most other S3 SDKs — against your buckets without changing your…
+- [Bucket Integrations](https://huggingface.co/docs/hub/storage-buckets-integrations.md): Most tools can already use a bucket, in one of two ways:
+- [Bucket Security](https://huggingface.co/docs/hub/storage-buckets-security.md): Storage Buckets are built on the same infrastructure that powers the Hugging Face Hub, with enterprise-grade security and compliance built in.
+
+## Container Images
+
+- [Container Images](https://huggingface.co/docs/hub/container-images.md): Container Images are a repo type on the Hugging Face Hub for Docker and other OCI images.
+- [Access Control](https://huggingface.co/docs/hub/container-images-access.md): Who can pull and push an image follows the repository's visibility and each member's role in the organization: anyone can pull a public image, only members can pull a private one, and pushing needs…
+
+## Jobs
+
+- [Jobs](https://huggingface.co/docs/hub/jobs.md): Hugging Face Jobs runs your code on CPUs and GPUs in the cloud.
+- [Jobs Overview](https://huggingface.co/docs/hub/jobs-overview.md): Hugging Face Jobs runs your code on remote CPUs and GPUs.
+- [Quickstart](https://huggingface.co/docs/hub/jobs-quickstart.md): Run your Python code on Hugging Face CPUs and GPUs.
+- [Pricing and Billing](https://huggingface.co/docs/hub/jobs-pricing.md): Hugging Face Jobs let you run compute tasks on Hugging Face infrastructure without managing it yourself.
+- [Manage Jobs](https://huggingface.co/docs/hub/jobs-manage.md): Find your list of Jobs in the Jobs page or your organization Jobs page (user/organization page > settings > Jobs):
+- [Configuration](https://huggingface.co/docs/hub/jobs-configuration.md): You need to be authenticated with `hf auth login` to run Jobs, and use a token with the permission to start and manage Jobs.
+- [Using Docker images](https://huggingface.co/docs/hub/jobs-images.md): Every Job runs inside a Docker image, which provides its software environment, including system tools and installed libraries.
+- [Serve Models](https://huggingface.co/docs/hub/jobs-serving.md): With exposed ports, a Job can act as a temporary inference server: start vLLM on a GPU flavor, point any OpenAI-compatible client at the job's URL, and cancel the job when you are done.
+- [Train Models](https://huggingface.co/docs/hub/jobs-training.md): This page shows how to fine-tune and train models on Jobs, with a library's script or your own.
+- [Examples & Tutorials](https://huggingface.co/docs/hub/jobs-examples.md): The launch commands for Transformers, TRL, Unsloth and Axolotl are on Train Models on Jobs.
+- [Process Large Datasets](https://huggingface.co/docs/hub/jobs-large-datasets.md): Every Job comes with a fixed amount of local disk, set by its hardware flavor (the Ephemeral Storage column, also shown by `hf jobs hardware`).
+- [Schedule Jobs](https://huggingface.co/docs/hub/jobs-schedule.md): Schedule and manage jobs that will run on HF infrastructure.
+- [Webhook Automation](https://huggingface.co/docs/hub/jobs-webhooks.md): Webhooks allow you to listen for new changes on specific repositories or buckets, or to all repositories belonging to particular set of users/organizations (not just your repos, but any repo) on…
+- [Reference](https://huggingface.co/docs/hub/jobs-reference.md): The `huggingface_hub` Python package comes with a built-in CLI called `hf`.
+
+## Agents
+
+- [Agents](https://huggingface.co/docs/hub/agents.md): `Hugging Face Agents` connect AI agents to the Hub.
+- [Agents Overview](https://huggingface.co/docs/hub/agents-overview.md): Hugging Face provides tools and protocols that connect AI agents directly to the Hub.
+- [Hugging Face CLI for AI Agents](https://huggingface.co/docs/hub/agents-cli.md): The `hf` CLI is a great way to connect your agents to the Hugging Face Hub and ecosystem.
+- [Hugging Face MCP Server](https://huggingface.co/docs/hub/agents-mcp.md): The Hugging Face MCP (Model Context Protocol) Server connects your MCP‑compatible AI assistant (for example Codex, Cursor, VS Code extensions, Zed, ChatGPT or Claude Desktop) directly to the Hugging…
+- [Hugging Face Agent Skills](https://huggingface.co/docs/hub/agents-skills.md): Hugging Face provides a curated set of Skills built for AI builders.
+- [Building agents with the HF SDK](https://huggingface.co/docs/hub/agents-sdk.md): Build MCP-powered agents with the Hugging Face agentic SDKs.
+- [Local Agents with llama.cpp](https://huggingface.co/docs/hub/agents-local.md): You can run a coding agent locally, entirely on your own hardware.
+- [Agent Libraries](https://huggingface.co/docs/hub/agents-libraries.md): A lightweight toolkit for running MCP-powered agents on top of Hugging Face Inference.
+- [Session Traces Format](https://huggingface.co/docs/hub/session-traces-format.md): Agent traces from Claude Code, Codex, Pi, Hermes Agent, and Factory Droid are supported out of the box (see Agent Traces).
+
+## Other
+
+- [Other](https://huggingface.co/docs/hub/other.md)
+- [Billing](https://huggingface.co/docs/hub/billing.md): At Hugging Face, we build a collaboration platform for the ML community (i.e., the Hub) and monetize by providing advanced features and simple access to compute for AI.
+- [Moderation](https://huggingface.co/docs/hub/moderation.md): To report a repository, you can click the three dots at the top right of a repository.
+- [Paper Pages](https://huggingface.co/docs/hub/paper-pages.md): Paper pages allow people to find artifacts related to a paper such as models, datasets and apps/demos (Spaces).
+- [Academia Hub](https://huggingface.co/docs/hub/academia-hub.md): Academia Hub gives universities the tools and ecosystem to put open-source AI at the center of how students learn, experiment, and build with it.
+- [Blog Articles](https://huggingface.co/docs/hub/blog-articles.md): Blog Articles let you publish long-form content directly on the Hub — model releases, research updates, tutorials, and announcements — and share them with the broader community.
+- [Search](https://huggingface.co/docs/hub/search.md): You can easily search anything on the Hub with Full-text search.
+- [Digital Object Identifier (DOI)](https://huggingface.co/docs/hub/doi.md): The Hugging Face Hub offers the possibility to generate DOI for your models or datasets.
+- [Hub API Endpoints](https://huggingface.co/docs/hub/api.md): We have open endpoints that you can use to retrieve information from the Hub as well as perform certain actions such as creating model, dataset or Space repos.
+- [OAuth / Sign in with HF](https://huggingface.co/docs/hub/oauth.md): You can use the HF OAuth / OpenID connect flow to create a "Sign in with HF" flow in any website or App.
+
+### Organizations
+
+- [Organizations](https://huggingface.co/docs/hub/organizations.md): The Hugging Face Hub offers Organizations, which can be used to group accounts and manage datasets, models, and Spaces.
+- [Managing Organizations](https://huggingface.co/docs/hub/organizations-managing.md): Visit the New Organization form to create an organization.
+- [Organization Cards](https://huggingface.co/docs/hub/organizations-cards.md): You can create an organization card to help users learn more about what your organization is working on and how users can use your libraries, models, datasets, and Spaces.
+- [Access Control in Organizations](https://huggingface.co/docs/hub/organizations-security.md): Members of organizations can have five different roles: `no_access`, `read`, `contributor`, `write`, or `admin`:
+
+### Security
+
+- [Security](https://huggingface.co/docs/hub/security.md): The Hugging Face Hub offers several security features to ensure that your code and data are secure.
+- [User Access Tokens](https://huggingface.co/docs/hub/security-tokens.md): User Access Tokens are the preferred way to authenticate an application or notebook to Hugging Face services.
+- [Trusted Publishers (CI/CD)](https://huggingface.co/docs/hub/trusted-publishers.md): Push to the Hub from CI without storing an `HF_TOKEN` secret.
+- [Two-Factor Authentication](https://huggingface.co/docs/hub/security-2fa.md): Using two-factor authentication verifies a user's identity with two methods, adding extra security to ensure only authorized individuals can access an account, even if the password is compromised.
+- [Passkeys](https://huggingface.co/docs/hub/security-passkeys.md): Passkeys let you sign in to the Hugging Face Hub with your fingerprint, face, device screen lock, or a hardware security key instead of your password.
+- [Git over SSH](https://huggingface.co/docs/hub/security-git-ssh.md): You can access and write data in repositories on huggingface.co using SSH (Secure Shell Protocol).
+- [Signing Commits with GPG](https://huggingface.co/docs/hub/security-gpg.md): `git` has an authentication layer to control who can push commits to a repo, but it does not authenticate the actual commit authors.
+- [Advanced Access Control (Resource Groups)](https://huggingface.co/docs/hub/security-resource-groups.md): In your Hugging Face organization, you can use Resource Groups to control which members have access to specific repositories.
+- [Programmatic User Access Control Management](https://huggingface.co/docs/hub/programmatic-user-access-control.md): This guide describes how to manage organization member roles and resource group membership via the Hub API: changing a member's organization role and resource group assignments, listing resource…
+- [Removing Sensitive Data](https://huggingface.co/docs/hub/security-removing-sensitive-data.md): If you committed a secret, private data, or any file you don't want on the Hub, deleting it in a new commit is not enough: older commits still contain it, and URLs such as…
+- [Malware Scanning](https://huggingface.co/docs/hub/security-malware.md): We run every file of your repositories that is smaller than 2 GB through a malware scanner.
+- [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle.md): Pickle is a widely used serialization format in ML.
+- [Secrets Scanning](https://huggingface.co/docs/hub/security-secrets.md): It is important to manage your secrets (env variables) properly.
+- [Protect AI](https://huggingface.co/docs/hub/security-protectai.md): Protect AI's Guardian catches pickle, Keras, and other exploits as detailed on their Knowledge Base page.
+- [JFrog](https://huggingface.co/docs/hub/security-jfrog.md): JFrog's security scanner detects malicious behavior in machine learning models.
+
+### Security / Single Sign-On (SSO)
+
+- [Single Sign-On (SSO)](https://huggingface.co/docs/hub/security-sso.md): Hugging Face supports Single Sign-On (SSO) to let organizations manage user authentication through their own Identity Provider (IdP).
+- [Basic SSO](https://huggingface.co/docs/hub/security-sso-basic.md): Basic SSO adds an access-control layer on top of the standard Hugging Face login.
+- [Managed SSO](https://huggingface.co/docs/hub/enterprise-advanced-sso.md): Managed SSO replaces the Hugging Face login entirely.
+- [Migrating to Managed SSO](https://huggingface.co/docs/hub/enterprise-managed-sso-migration.md): This guide is for organization admins who are converting an existing organization from a standard organization to a Managed SSO organization.
+- [User Management](https://huggingface.co/docs/hub/security-sso-user-management.md): The following features are available to organizations with SSO enabled.
+- [User Provisioning (SCIM)](https://huggingface.co/docs/hub/enterprise-scim.md): SCIM (System for Cross-domain Identity Management) is a standard for automating user provisioning.
+
+### Security / Single Sign-On (SSO) / Configuration Guides
+
+- [Configuration Guides](https://huggingface.co/docs/hub/security-sso-configuration-guides.md): These guides help you configure SAML 2.0 and OpenID Connect (OIDC) with your Identity Provider for Basic SSO.
+- [How to configure OIDC with Okta](https://huggingface.co/docs/hub/security-sso-okta-oidc.md): In this guide, we will use Okta as the SSO provider and with the Open ID Connect (OIDC) protocol as our preferred identity protocol.
+- [How to configure SAML with Okta](https://huggingface.co/docs/hub/security-sso-okta-saml.md): In this guide, we will use Okta as the SSO provider and with the Security Assertion Markup Language (SAML) protocol as our preferred identity protocol.
+- [How to configure SCIM with Okta](https://huggingface.co/docs/hub/security-sso-okta-scim.md): This guide explains how to set up SCIM user and group provisioning between Okta and your Hugging Face organization using SCIM.
+- [How to configure SAML with EntraID (Azure AD)](https://huggingface.co/docs/hub/security-sso-azure-saml.md): In this guide, we will use Microsoft Entra ID as the SSO provider and with the Security Assertion Markup Language (SAML) protocol as our preferred identity protocol.
+- [How to configure OIDC with EntraID (Azure AD)](https://huggingface.co/docs/hub/security-sso-azure-oidc.md): This guide will use Microsoft Entra ID as the SSO provider and the Open ID Connect (OIDC) protocol as our preferred identity protocol.
+- [How to configure SCIM with EntraID (Azure AD)](https://huggingface.co/docs/hub/security-sso-entra-id-scim.md): This guide explains how to set up automatic user and group provisioning between Microsoft Entra ID and your Hugging Face organization using SCIM.
+- [How to configure SAML with Google Workspace](https://huggingface.co/docs/hub/security-sso-google-saml.md): In this guide, we will use Google Workspace as the SSO provider and with the Security Assertion Markup Language (SAML) protocol as our preferred identity protocol.
+- [How to configure OIDC with Google Workspace](https://huggingface.co/docs/hub/security-sso-google-oidc.md): In this guide, we will use Google Workspace as the SSO provider with the OpenID Connect (OIDC) protocol as our preferred identity protocol.
+
+## Optional
+
+- [Editing datasets](https://huggingface.co/docs/hub/datasets-editing.md): The Hub enables collaborative curation of community and research datasets.
+- [PyArrow](https://huggingface.co/docs/hub/datasets-pyarrow.md): Arrow is a columnar format and a toolbox for fast data interchange and in-memory analytics.
+- [Appendix](https://huggingface.co/docs/hub/model-card-appendix.md): Please cite as: Ozoani, Ezi and Gerchick, Marissa and Mitchell, Margaret.
+- [User Studies](https://huggingface.co/docs/hub/model-cards-user-studies.md): During our investigation into the landscape of model documentation tools (data cards etc), we noted how different stakeholders make use of existing infrastructure to create a kind of model card with…

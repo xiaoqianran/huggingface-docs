@@ -230,5 +230,5 @@ Because tool calls happen in-process rather than over HTTP, there is no network 
 - [llama.cpp Guide](./gguf-llamacpp) — Detailed llama.cpp installation and usage
 - [Agents on the Hub](./agents-overview) — Connect agents to the Hugging Face ecosystem
 
-### How to configure OIDC SSO with Okta
-https://huggingface.co/docs/hub/security-sso-okta-oidc.md
+### Agent Libraries
+https://huggingface.co/docs/hub/agents-libraries.md

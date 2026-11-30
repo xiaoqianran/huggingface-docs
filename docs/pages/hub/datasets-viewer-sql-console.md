@@ -2,10 +2,9 @@
 
 You can run SQL queries on the dataset in the browser using the SQL Console. The SQL Console is powered by [DuckDB](https://duckdb.org/) WASM and runs entirely in the browser. You can access the SQL Console from the Data Studio.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/sql-ai.png)
 
-    To learn more about the SQL Console, see the SQL Console blog post.
+To learn more about the SQL Console, see the [SQL Console blog post](https://huggingface.co/blog/sql-console).
 
 Through the SQL Console, you can:
 
@@ -16,7 +15,7 @@ Through the SQL Console, you can:
 - Query datasets with natural language
 
 > [!TIP]
-> You can also use the DuckDB locally through the CLI to query the dataset via the `hf://` protocol. See the DuckDB Datasets documentation for more information. The SQL Console provides a convenient `Copy to DuckDB CLI` button that generates the SQL query for creating views and executing your query in the DuckDB CLI. Alternatively, run the same queries from a terminal or script with [`hf datasets sql`](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql).
+> You can also use the DuckDB locally through the CLI to query the dataset via the `hf://` protocol. See the [DuckDB Datasets documentation](https://huggingface.co/docs/hub/en/datasets-duckdb) for more information. The SQL Console provides a convenient `Copy to DuckDB CLI` button that generates the SQL query for creating views and executing your query in the DuckDB CLI. Alternatively, run the same queries from a terminal or script with [`hf datasets sql`](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql).
 
 ## Examples
 
@@ -24,8 +23,7 @@ Through the SQL Console, you can:
 
 The SQL Console makes filtering datasets really easy. For example, if you want to filter the `SkunkworksAI/reasoning-0.01` dataset for instructions and responses with a reasoning length of at least 10, you can use the following query:
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-filtering.png)
 
 Here's the SQL to sort by length of the reasoning
 ```sql
@@ -40,10 +38,9 @@ Many dataset authors choose to include statistics about the distribution of the 
 
 For example, to plot a histogram of the `Rating` column in the [Lichess/chess-puzzles](https://huggingface.co/datasets/Lichess/chess-puzzles) dataset, you can use the following query:
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-histogram.png)
 
-    Learn more about the `histogram` function and parameters here.
+Learn more about the `histogram` function and parameters [here](https://cfahlgren1-sql-snippets.hf.space/histogram).
 
 ```sql
 from histogram(train, Rating)
@@ -55,11 +52,9 @@ One of the most powerful features of DuckDB is the deep support for regular expr
 
  Using the [regexp_matches](https://duckdb.org/docs/sql/functions/char.html#regexp_matchesstring-pattern) function, we can filter the [nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2) dataset for responses that contain markdown code blocks.
 
- 
-    
-    
+ ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-regex.png)
 
-    Learn more about the DuckDB regex functions here.
+ Learn more about the DuckDB regex functions [here](https://duckdb.org/docs/sql/functions/regular_expressions.html).
 
 ```sql
 SELECT *
@@ -109,14 +104,9 @@ Authorization: Bearer {token}
 
 Leakage detection is the process of identifying whether data in a dataset is present in multiple splits, for example, whether the test set is present in the training set.
 
-<div class="flex justify-center">
-    <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-leakage.png"/>
-    <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-leakage-dark.png"/>
-</div>
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-leakage.png)
 
-<p class="text-sm text-center italic">
-    Learn more about leakage detection <a href="https://huggingface.co/blog/lbourdois/lle">here</a>.
-</p>
+Learn more about leakage detection [here](https://huggingface.co/blog/lbourdois/lle).
 
 ```sql
 WITH
@@ -148,5 +138,5 @@ SELECT
 FROM overlapping_rows, total_unique_rows;
 ```
 
-### Pre-Release Model Pages
-https://huggingface.co/docs/hub/models-release-announcements.md
+### Spaces
+https://huggingface.co/docs/hub/spaces.md

@@ -14,7 +14,7 @@ To learn more about it, watch this [15-minute video](https://www.youtube.com/wat
 
 You can get Livebook up and running in a Space with just a few clicks. Click the button below to start creating a new Space using Livebook's Docker template:
 
-    
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](http://huggingface.co/new-space?template=livebook-dev/livebook)
 
 Then:
 
@@ -30,7 +30,7 @@ This will start building your Space using Livebook's Docker image.
 The visibility of the Space must be set to public for the Smart cells feature in Livebook to function properly. However, your Livebook instance will be protected by Livebook authentication.
 
 > [!TIP]
-> Smart cell is a type of Livebook cell that provides a UI component for accomplishing a specific task. The code for the task is generated automatically based on the user's interactions with the UI, allowing for faster completion of high-level tasks without writing code from scratch.
+> [Smart cell](https://livebook.dev/blog/v0-6-automate-and-learn-with-smart-cells) is a type of Livebook cell that provides a UI component for accomplishing a specific task. The code for the task is generated automatically based on the user's interactions with the UI, allowing for faster completion of high-level tasks without writing code from scratch.
 
 Once the app build is finished, go to the "App" tab in your Space and log in to your Livebook using the password you previously set:
 
@@ -65,5 +65,5 @@ The following caveats apply to running Livebook inside a Space:
 
 If you have improvement suggestions or need specific support, please join the [Livebook community on GitHub](https://github.com/livebook-dev/livebook/discussions).
 
-### Using SpanMarker at Hugging Face
-https://huggingface.co/docs/hub/span_marker.md
+### Label Studio on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-label-studio.md

@@ -109,5 +109,5 @@ To mix by samples instead, leave out `token_estimation`.
 - [Zephon paper](https://arxiv.org/abs/2610.03087)
 - [DatologyAI on the Hub](https://huggingface.co/DatologyAI)
 
-### Search
-https://huggingface.co/docs/hub/search.md
+### DuckDB
+https://huggingface.co/docs/hub/datasets-duckdb.md

@@ -13,6 +13,8 @@ If a running Job starts to fail, it will be automatically suspended and the bill
 
 ## Pricing
 
+<!-- STRETCH TABLES -->
+
 Jobs are billed per minute based on the hardware used. For example, 10 billable minutes on `a10g-small` costs approximately $0.17 in hardware charges.
 
 To manage spending, [set a timeout](#set-timeout-limits), [cancel a Job](#cancel-irrelevant-jobs), or [view your current usage](#view-current-compute-usage).
@@ -87,7 +89,7 @@ In this case the Job runs under the organization account, and you can see it in 
 ### Bill to a resource group
 
 > [!WARNING]
-> This feature is part of the Enterprise plan and above.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) plan and above.
 
 If your organization has [Resource Groups](./security-resource-groups) set up, you can attribute job costs to a specific resource group. To do so:
 
@@ -118,6 +120,8 @@ Organization and Resource Group admins can set [monthly spending limits](./secur
 
 You can look at your current billing information for Jobs in your [Billing](https://huggingface.co/settings/billing) page, under the "Compute Usage" section:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/billing.png)
+
 Additional information about billing can be found in the [dedicated Hub documentation](https://huggingface.co/docs/hub/en/billing).
 
 ### Recommendations
@@ -143,5 +147,7 @@ If a running Job is no longer relevant, you can cancel it prematurely to stop it
 hf jobs cancel <job-id>
 ```
 
-### How to Add a Space to ArXiv
-https://huggingface.co/docs/hub/spaces-add-to-arxiv.md
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/cancel-job.png)
+
+### Manage Jobs
+https://huggingface.co/docs/hub/jobs-manage.md

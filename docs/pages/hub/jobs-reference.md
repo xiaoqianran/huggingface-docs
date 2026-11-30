@@ -30,5 +30,5 @@ Here is a list of available endpoints and arguments:
 
 * [View Jobs OpenAPI](https://huggingface-openapi.hf.space/#tag/jobs)
 
-### Jupyter Notebooks on the Hugging Face Hub
-https://huggingface.co/docs/hub/notebooks.md
+### Agents
+https://huggingface.co/docs/hub/agents.md

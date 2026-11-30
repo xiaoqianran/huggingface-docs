@@ -68,6 +68,8 @@ if file_name is not None:
 
 This Python script uses a [🤗 Transformers pipeline](https://huggingface.co/docs/transformers/pipeline_tutorial) to load the [julien-c/hotdog-not-hotdog](https://huggingface.co/julien-c/hotdog-not-hotdog) model, which is used by the Streamlit interface. The Streamlit app will expect you to upload an image, which it'll then classify as *hot dog* or *not hot dog*. Once you've saved the code to the **app.py** file, visit the **App** tab to see your app in action!
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-hot-dog-streamlit.png)
+
 ## Embed Streamlit Spaces on other webpages
 
 You can use the HTML `<iframe>` tag to embed a Streamlit Space as an inline frame on other webpages. Simply include the URL of your Space, ending with the `.hf.space` suffix. To find the URL of your Space, you can use the "Embed this Space" button from the Spaces options.
@@ -81,15 +83,7 @@ For example, the demo above can be embedded in these docs with the following tag
 ></iframe>
 ```
 
-<iframe
-  src="https://NimaBoscarino-hotdog-streamlit.hf.space?embed=true"
-  frameborder="0"
-  height="364"
-  title="Streamlit app"
-  class="container p-0 grow space-iframe"
-  allow="accelerometer; ambient-light-sensor; autoplay; battery; camera; document-domain; encrypted-media; fullscreen; geolocation; gyroscope; layout-animations; legacy-image-formats; magnetometer; microphone; midi; oversized-images; payment; picture-in-picture; publickey-credentials-get; sync-xhr; usb; vr ; wake-lock; xr-spatial-tracking"
-  sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads"
->
+[Streamlit app](https://NimaBoscarino-hotdog-streamlit.hf.space?embed=true)
 
 Please note that we have added `?embed=true` to the URL, which activates the embed mode of the Streamlit app, removing some spacers and the footer for slim embeds.
 
@@ -121,5 +115,5 @@ We can pass options to the first argument of `iFrameResize()`. See [the document
 
 Additionally, you can checkout [our documentation](./spaces-embed).
 
-### 3D Dataset
-https://huggingface.co/docs/hub/datasets-3d.md
+### Static HTML Spaces
+https://huggingface.co/docs/hub/spaces-sdks-static.md

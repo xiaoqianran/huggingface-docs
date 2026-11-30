@@ -6,6 +6,8 @@ You can use `pyspark_huggingface` to access Hugging Face datasets repositories i
 
 Try out [Spark Notebooks](https://huggingface.co/spaces/Dataset-Tools/Spark-Notebooks) on Hugging Face Spaces to get Notebooks with PySpark and `pyspark_huggingface` pre-installed.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spark-notebooks-min.png)
+
 ## Set up
 
 ### Installation
@@ -62,8 +64,7 @@ Here is another example with the [BAAI/Infinity-Instruct](https://huggingface.co
 It is a gated repository, users have to accept the terms of use before accessing it.
 It also has multiple subsets, namely, "3M" and "7M". So we need to specify which one to load.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-spark-infinity-instruct-7M-min.png)
 
 We use the `.format()` function to use the "huggingface" Data Source, and `.load()` to load the dataset (more precisely the config or subset named "7M" containing 7M samples). Then we compute the number of dialogue per language and filter the dataset.
 
@@ -244,8 +245,7 @@ Then, make sure you are authenticated and you can use the "huggingface" Data Sou
 >>> df_chinese_only.write.format("huggingface").mode("overwrite").save("username/Infinity-Instruct-Chinese-Only")
 ```
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-spark-infinity-instruct-chinese-only-min.png)
 
 ### Mode
 
@@ -275,47 +275,5 @@ Access Storage Buckets the same way as Dataset repositories but with the `bucket
 >>> df.write.format("huggingface").option("data_dir", "new-data").save("buckets/username/my-bucket")
 ```
 
-### TF-Keras (legacy)
-https://huggingface.co/docs/hub/tf-keras.md
-
-## TF-Keras (legacy)
-
-`tf-keras` is the name given to Keras 2.x version. It is now hosted as a separate GitHub repo [here](https://github.com/keras-team/tf-keras). Though it's a legacy framework, there are still [4.5k+ models](https://huggingface.co/models?library=tf-keras&sort=trending) hosted on the Hub. These models can be loaded using the `huggingface_hub` library. You **must** have either `tf-keras` or `keras<3.x` installed on your machine.
-
-If you are interested in Keras 3.x support, check out [this guide](./keras).
-
-Once installed, you just need to use the `from_pretrained_keras` method to load a model from the Hub. Read more about `from_pretrained_keras` [here](https://huggingface.co/docs/huggingface_hub/main/en/package_reference/mixins#huggingface_hub.from_pretrained_keras).
-
-```py
-from huggingface_hub import from_pretrained_keras
-
-model = from_pretrained_keras("keras-io/mobile-vit-xxs")
-prediction = model.predict(image)
-prediction = tf.squeeze(tf.round(prediction))
-print(f'The image is a {classes[(np.argmax(prediction))]}!')
-
-<CopyLLMTxtMenu containerStyle="float: inline-end; margin-inline-start: 10px; display: inline-flex; position: relative; z-index: 10;"></CopyLLMTxtMenu>
-
-# The image is a sunflower!
-```
-
-You can also host your `tf-keras` model on the Hub. However, keep in mind that `tf-keras` is a legacy framework. To reach a maximum number of users, we recommend to create your model using Keras 3.x and share it natively as described above. For more details about uploading `tf-keras` models, check out [`push_to_hub_keras` documentation](https://huggingface.co/docs/huggingface_hub/main/en/package_reference/mixins#huggingface_hub.push_to_hub_keras).
-
-```py
-from huggingface_hub import push_to_hub_keras
-
-push_to_hub_keras(model,
-    "your-username/your-model-name",
-    "your-tensorboard-log-directory",
-    tags = ["object-detection", "some_other_tag"],
-    **model_save_kwargs,
-)
-```
-
-## Additional resources
-
-- [GitHub repo](https://github.com/keras-team/tf-keras)
-* Blog post [Putting Keras on 🤗 Hub for Collaborative Training and Reproducibility](https://merveenoyan.medium.com/putting-keras-on-hub-for-collaborative-training-and-reproducibility-9018301de877) (April 2022)
-
-### The HF PRO subscription 🔥
-https://huggingface.co/docs/hub/pro.md
+### WebDataset
+https://huggingface.co/docs/hub/datasets-webdataset.md

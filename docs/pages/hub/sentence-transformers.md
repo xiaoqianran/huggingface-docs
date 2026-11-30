@@ -12,6 +12,8 @@ All models on the Hub come up with features:
 3. An interactive widget you can use to play out with the model directly in the browser.
 4. An Inference Providers widget that allows to make inference requests.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-sentence_transformers_widget.png)
+
 ## Using existing models
 
 The pre-trained models on the Hub can be loaded with a single line of code
@@ -36,6 +38,10 @@ print("Similarity:", util.dot_score(query_embedding, passage_embedding))
 
 If you want to see how to load a specific model, you can click `Use in sentence-transformers` and you will be given a working snippet that you can load it! 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-sentence_transformers_snippet1.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-sentence_transformers_snippet2.png)
+
 ## Sharing your models
 
 You can share your Sentence Transformers by using the `save_to_hub` method from a trained model.
@@ -55,5 +61,5 @@ This command creates a repository with an automatically generated model card, an
 * Sentence Transformers [docs](https://www.sbert.net/).
 * Integration with Hub [announcement](https://huggingface.co/blog/sentence-transformers-in-the-hub).
 
-### Editing Datasets in Data Studio
-https://huggingface.co/docs/hub/datasets-cell-editing.md
+### SetFit
+https://huggingface.co/docs/hub/setfit.md

@@ -15,7 +15,7 @@ Key features:
 
 To get started with marimo on Spaces, click the button below:
 
-    
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](http://huggingface.co/new-space?template=marimo-team/marimo-app-template)
 
 This will start building your Space using marimo's Docker template. If successful, you should see a similar application to the [marimo introduction notebook](https://huggingface.co/spaces/marimo-team/marimo-app-template).
 
@@ -61,5 +61,5 @@ If you encounter issues:
 
 For more help, visit the [marimo Discord](https://marimo.io/discord) or [open an issue](https://github.com/marimo-team/marimo/issues).
 
-### Configure the Dataset Viewer
-https://huggingface.co/docs/hub/datasets-viewer-configure.md
+### Langfuse on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-langfuse.md

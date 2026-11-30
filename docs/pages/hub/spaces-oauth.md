@@ -137,5 +137,5 @@ if (!oauthResult) {
 console.log(oauthResult);
 ```
 
-### FiftyOne
-https://huggingface.co/docs/hub/datasets-fiftyone.md
+### Featured Spaces
+https://huggingface.co/docs/hub/spaces-featured.md

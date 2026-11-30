@@ -114,6 +114,22 @@ See the [Diffusers CLI guide](https://huggingface.co/docs/diffusers/using-diffus
 
 When [Trackio](https://huggingface.co/docs/trackio) logs to a Space, it stores run data in a bucket created from the Space ID. Pass `bucket_id` to `trackio.init()` to use a bucket you choose.
 
+## PyTorch Lightning
+
+[PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/reference/common/remote_fs) can save checkpoints to a bucket and resume from them. Set the `ModelCheckpoint` directory to an `hf://buckets/` path:
+
+```python
+import lightning as L
+from lightning.pytorch.callbacks import ModelCheckpoint
+
+checkpoints = ModelCheckpoint(dirpath="hf://buckets/username/my-bucket/checkpoints", save_last=True)
+trainer = L.Trainer(callbacks=[checkpoints])
+trainer.fit(model, train_dataloader)
+
+# Resume from the bucket
+trainer.fit(model, train_dataloader, ckpt_path="hf://buckets/username/my-bucket/checkpoints/last.ckpt")
+```
+
 ## PyIceberg
 
 [PyIceberg](https://py.iceberg.apache.org/) can store Iceberg tables in a bucket. Set the catalog's `warehouse` to an `hf://buckets/` path:
@@ -237,5 +253,45 @@ See [Query with DuckDB](./storage-buckets-access#query-with-duckdb) for private 
 
 Native `hf://` URL support is on the way for more libraries — including WebDataset. In the meantime, all of these already work today through the [S3-compatible API](./storage-buckets-s3).
 
-### marimo on Spaces
-https://huggingface.co/docs/hub/spaces-sdks-docker-marimo.md
+### Bucket Security
+https://huggingface.co/docs/hub/storage-buckets-security.md
+
+# Storage Buckets: Security & Compliance
+
+Storage Buckets are built on the same infrastructure that powers the Hugging Face Hub, with enterprise-grade security and compliance built in.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/storage-security-compliande-doc.png)
+
+## Encryption
+
+All data stored in buckets is encrypted at rest using **AES-256** encryption. Data in transit is protected via **TLS**.
+
+## Access Control
+
+Buckets use the Hub's standard access control mechanisms:
+
+- **SSO**: Authenticate through your organization's identity provider via [Single Sign-On](./security-sso)
+- **RBAC**: Fine-grained permissions through [Resource Groups](./security-resource-groups) let you control who can read, write, or admin each bucket
+- **Tokens**: Programmatic access is managed through [User Access Tokens](./security-tokens) with scoped permissions
+
+## Audit Logs
+
+All bucket operations — uploads, downloads, deletions, and permission changes — are recorded in your organization's [Audit Logs](./audit-logs), giving you a full trail of who accessed what and when. On the Enterprise Plus plan, [Audit Logs Streaming](./audit-logs-streaming) also records file accesses to your organization's private buckets and repositories.
+
+## Data Residency
+
+Bucket data is stored in **US and EU regions**. You can choose where your data lives when creating a bucket, and [pre-warming](./storage-buckets#pre-warming-and-cdn) lets you cache data closer to your compute in specific cloud regions.
+
+## Compliance
+
+Hugging Face maintains the following certifications and compliance standards:
+
+![SOC 2](https://cdn-media.huggingface.co/marketing/pmh-page/soc2.png) ![GDPR](https://cdn-media.huggingface.co/marketing/pmh-page/gdpr.png)
+
+- **SOC 2 Type 2** certified — active monitoring and patching of security vulnerabilities
+- **GDPR** compliant — data processing agreements available through [Enterprise Plans](https://huggingface.co/pricing)
+
+For more details on Hugging Face's overall security posture, see the [Security](./security) page. For questions, contact [security@huggingface.co](mailto:security@huggingface.co).
+
+### Container Images
+https://huggingface.co/docs/hub/container-images.md

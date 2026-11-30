@@ -96,5 +96,5 @@ df.to_parquet("hf://buckets/username/my-bucket/output.parquet")
 
 For more on `hf://` paths and supported operations, see the [`HfFileSystem` guide](/docs/huggingface_hub/guides/hf_file_system) and the [Buckets Python guide](/docs/huggingface_hub/guides/buckets).
 
-### Gating Group Collections
-https://huggingface.co/docs/hub/enterprise-gating-group-collections.md
+### S3 Compatibility
+https://huggingface.co/docs/hub/storage-buckets-s3.md

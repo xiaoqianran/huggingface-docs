@@ -2,22 +2,32 @@
 
 Paper pages allow people to find artifacts related to a paper such as models, datasets and apps/demos (Spaces). Paper pages also enable the community to discuss about the paper.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/papers-discussions.png)
+
 ## Linking a Paper to a model, dataset or Space
 
 If the repository card (`README.md`) includes a link to a Paper page (either on HF or an Arxiv abstract/PDF), the Hugging Face Hub will extract the arXiv ID and link the paper to the repository.
 
 On model and dataset pages, up to five linked papers are listed in the right sidebar:
 
+![Papers for victor/Flash-8B-GGUF section in the right sidebar of a model page, listing two linked papers with their arXiv ID, publication date and upvotes](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-papers.png)
+
 Models and datasets also get an `arxiv:<PAPER ID>` tag. Clicking on it lets you:
 
 * Visit the Paper page.
 * Filter for other repositories of the same type on the Hub that cite the same paper.
 
+![arxiv:2609.19969 tag on a model page, expanded to show the paper title, View paper page and List models citing this paper](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-arxiv-tag.png)
+
 ## Claiming authorship to a Paper
 
 The Hub will attempt to automatically match paper to users based on their email. 
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/papers-authors.png)
+
 If your paper is not linked to your account, you can click in your name in the corresponding Paper page and click "claim authorship". This will automatically re-direct to your paper settings where you can confirm the request. The admin team will validate your request soon. Once confirmed, the Paper page will show as verified.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/papers-settings.png)
 
 If you don't have any papers on Hugging Face yet, you can index your first one as explained [here](#can-i-have-a-paper-page-even-if-i-have-no-modeldatasetspace). Once available, you can claim authorship.
 
@@ -39,5 +49,5 @@ We're starting with Arxiv as it accounts for 95% of the paper URLs Hugging Face 
 
 Yes. You can go to [the main Papers page](https://huggingface.co/papers), click search and write the name of the paper or the full Arxiv id. If the paper does not exist, you will get an option to index it. You can also just visit the page `hf.co/papers/xxxx.yyyyy` replacing with the arxiv id of the paper you wish to index.
 
-### Gradio Spaces
-https://huggingface.co/docs/hub/spaces-sdks-gradio.md
+### Academia Hub
+https://huggingface.co/docs/hub/academia-hub.md

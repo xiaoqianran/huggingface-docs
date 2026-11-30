@@ -13,9 +13,19 @@ The Hub's web interface allows users without any technical expertise to edit a d
 
 Open the dataset page and navigate to the **Data Studio** tab to begin editing.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/data_studio_button-min.png)
+
 Click on **Toggle edit mode** to enable dataset editing.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/toggle_edit_button-min.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/edit_cell_button-min.png)
+
 Edit as many cells as you want and finally click **Commit** to commit your changes and leave a commit message.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/commit_button-min.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-edit/commit_message-min.png)
 
 ## Using the `huggingface_hub` client library
 
@@ -80,6 +90,10 @@ Libraries like Polars and DuckDB also implement the `hf://` protocol to read, ed
 
 For information on accessing the dataset on the website, you can click on the "Use this dataset" button on the dataset page to see how to do so.
 For example, [`samsum`](https://huggingface.co/datasets/knkarthick/samsum?library=datasets) shows how to do so with 🤗 Datasets below.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-usage.png)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-usage-modal.png)
 
 ## Only upload the new data
 
@@ -151,5 +165,5 @@ In this case, the dataset processing runs progressively as the old data arrives 
 
 Check out if your library supports streaming in the [supported libraries](./datasets-libraries) page.
 
-### Using Stable-Baselines3 at Hugging Face
-https://huggingface.co/docs/hub/stable-baselines3.md
+### PyArrow
+https://huggingface.co/docs/hub/datasets-pyarrow.md

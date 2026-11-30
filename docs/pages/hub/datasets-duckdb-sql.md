@@ -155,5 +155,5 @@ Finally, lets highlight some of the DuckDB functions used in this section:
 > [!TIP]
 > There are plenty of useful functions available in DuckDB's [SQL functions overview](https://duckdb.org/docs/sql/functions/overview). The best part is that you can use them directly on Hugging Face datasets.
 
-### Use AI Models Locally
-https://huggingface.co/docs/hub/local-apps.md
+### Combine datasets and export
+https://huggingface.co/docs/hub/datasets-duckdb-combine-and-export.md

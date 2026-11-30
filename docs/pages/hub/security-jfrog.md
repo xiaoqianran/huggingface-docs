@@ -9,8 +9,7 @@ We [partnered with JFrog](https://hf.co/blog/jfrog) to provide scanning in order
 
 JFrog's scanner is built with the goal to reduce false positives. Indeed, what we currently observe is that code contained within model weights is not always malicious. When code is detected in a file, JFrog's scanner will parse it and analyze to check for potential malicious usage.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/jfrog-scanner.png)
 
 Here is an example repository you can check out to see the feature in action: [mcpotato/42-eicar-street](https://huggingface.co/mcpotato/42-eicar-street).
 
@@ -22,5 +21,5 @@ As Hugging Face has become a popular platform for model sharing, we’d like to 
 
 Pickle is not the only exploitable format out there, [see for reference](https://github.com/Azure/counterfit/wiki/Abusing-ML-model-file-formats-to-create-malware-on-AI-systems:-A-proof-of-concept) how one can exploit Keras Lambda layers to achieve arbitrary code execution.
 
-### Distilabel
-https://huggingface.co/docs/hub/datasets-distilabel.md
+### Single Sign-On (SSO)
+https://huggingface.co/docs/hub/security-sso.md

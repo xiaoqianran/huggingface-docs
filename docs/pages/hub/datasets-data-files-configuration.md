@@ -70,5 +70,5 @@ We provide two guides that you can check out:
 - [How to create an audio dataset](./datasets-audio) ([example datasets](https://huggingface.co/collections/datasets-examples/audio-dataset-66aca0b73e8f69e3d069e607))
 - [How to create a video dataset](./datasets-video)
 
-### Container Images
-https://huggingface.co/docs/hub/container-images.md
+### File names and splits
+https://huggingface.co/docs/hub/datasets-file-names-and-splits.md

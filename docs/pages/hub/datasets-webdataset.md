@@ -8,6 +8,8 @@ Its sequential I/O and sharding features make it especially useful for streaming
 A WebDataset file is a TAR archive containing a series of data files.
 All successive data files with the same prefix are considered to be part of the same example (e.g., an image/audio file and its label or metadata):
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-webdataset-format.png)
+
 Labels and metadata can be in a `.json` file, in a `.txt` (for a caption, a description), or in a `.cls` (for a class index).
 
 A large scale WebDataset is made of many files called shards, where each shard is a TAR archive.
@@ -34,6 +36,8 @@ Streaming TAR archives is fast because it reads contiguous chunks of data.
 It can be orders of magnitude faster than reading separate data files one by one.
 
 WebDataset streaming offers high-speed performance both when reading from disk and from cloud storage, which makes it an ideal format to feed to a DataLoader:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-webdataset-stream.png)
 
 For example here is how to stream the [timm/imagenet-12k-wds](https://huggingface.co/datasets/timm/imagenet-12k-wds) dataset directly from Hugging Face:
 
@@ -64,6 +68,8 @@ But you can still reshuffle the data with WebDataset's approximate shuffling.
 
 In addition to shuffling the list of shards, WebDataset uses a buffer to shuffle a dataset without any cost to speed:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-webdataset-shuffle.png)
+
 To shuffle a list of sharded files and randomly sample from the shuffle buffer:
 
 ```python
@@ -75,5 +81,5 @@ To shuffle a list of sharded files and randomly sample from the shuffle buffer:
 ... )
 ```
 
-### Handling Spaces Dependencies in Gradio Spaces
-https://huggingface.co/docs/hub/spaces-dependencies.md
+### Zephon
+https://huggingface.co/docs/hub/datasets-zephon.md

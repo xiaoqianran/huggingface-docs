@@ -105,5 +105,5 @@ Tools for understanding model cards and understanding how to create model cards 
 **Please cite as:**
 Ozoani, Ezi and Gerchick, Marissa and Mitchell, Margaret. Model Card Guidebook. Hugging Face, 2022. https://huggingface.co/docs/hub/en/model-card-guidebook
 
-### Manage Jobs
-https://huggingface.co/docs/hub/jobs-manage.md
+### User Studies
+https://huggingface.co/docs/hub/model-cards-user-studies.md

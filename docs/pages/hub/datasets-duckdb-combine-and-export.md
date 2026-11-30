@@ -93,5 +93,5 @@ Finally, let's push the resulting dataset to the Hub. You can use the Hub UI, th
 
 And that's it! You've successfully combined two datasets, exported the result, and uploaded it to the Hugging Face Hub.
 
-### Using Docker images
-https://huggingface.co/docs/hub/jobs-images.md
+### Perform vector similarity search
+https://huggingface.co/docs/hub/datasets-duckdb-vector-similarity-search.md

@@ -44,6 +44,8 @@ Many libraries with [Hub integration](./models-libraries) will automatically add
 
 You can add metadata to your model card using the metadata UI. To access the metadata UI, go to the model page and click on the `Edit model card` button in the top right corner of the model card. This will open an editor showing the model card `README.md` file, as well as a UI for editing the metadata.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/metadata-ui-editor.png)
+
 This UI will allow you to add key metadata to your model card and many of the fields will autocomplete based on the information you provide. Using the UI is the easiest way to add metadata to your model card, but it doesn't support all of the metadata fields. If you want to add metadata that isn't supported by the UI, you can edit the YAML section of the `README.md` file directly.
 
 #### Editing the YAML section of the `README.md` file
@@ -68,7 +70,7 @@ base_model: "base model Hub identifier"
 ---
 ```
 
-You can find the detailed model card metadata specification here.
+You can find the detailed model card metadata specification [here](https://github.com/huggingface/hub-docs/blob/main/modelcard.md?plain=1).
 
 ### Specifying a library
 
@@ -102,35 +104,21 @@ base_model: HuggingFaceH4/zephyr-7b-beta
 
 This metadata will be used to display the base model on the model page. Users can also use this information to filter models by base model or find models that are derived from a specific base model:
 
-   
-      For a fine-tuned model:
-      
-         
-         
-      
-   
-   
-      For an adapter (LoRA, PEFT, etc):
-      
-         
-         
-      
-   
+For a fine-tuned model:
 
-   
-      For a quantized version of another model:
-      
-        
-        
-      
-   
-   
-      For a merge of two or more models:
-      
-        
-        
-      
-   
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/base-model-ui.png)
+
+For an adapter (LoRA, PEFT, etc):
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/base_model_adapter.png)
+
+For a quantized version of another model:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/base_model_quantized.png)
+
+For a merge of two or more models:
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/base_model_merge.png)
 
 In the merge case, you specify a list of two or more base_models:
 
@@ -154,8 +142,7 @@ new_version: l3utterfly/mistral-7b-v0.1-layla-v4
 
 This metadata will be used to display a link to the latest version of a model on the model page. If the model linked in `new_version` also has a `new_version` field, the very latest version will always be displayed.
 
-   
-   
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/new_version.png)
 
 ### Announcing an upcoming release
 
@@ -214,6 +201,8 @@ If the license is not available via a URL you can link to a LICENSE stored in th
 
 You can specify your **model's evaluation results** in a structured way in the model card metadata. Results are parsed by the Hub and displayed in a widget on the model page. Here is an example on how it looks like for the [bigcode/starcoder](https://huggingface.co/bigcode/starcoder) model:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/eval-results-v2.png)
+
 The initial metadata spec was based on Papers with code's [model-index specification](https://github.com/paperswithcode/model-index). This allowed us to directly index the results into Papers with code's leaderboards when appropriate. You could also link the source from where the eval results has been computed.
 
 > [!TIP]
@@ -254,7 +243,11 @@ If the model card includes a link to a Paper page (either on HF or an Arxiv abst
 * Visit the Paper page.
 * Filter for other models on the Hub that cite the same paper.
 
+![arxiv:2609.19969 tag on a model page, expanded to show the paper title, View paper page and List models citing this paper](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-arxiv-tag.png)
+
 The Hub also lists up to five linked papers in the right sidebar of the model page:
+
+![Papers for victor/Flash-8B-GGUF section in the right sidebar of a model page, listing two linked papers with their arXiv ID, publication date and upvotes](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-papers.png)
 
 Read more about linking papers [here](./paper-pages#linking-a-paper-to-a-model-dataset-or-space).
 
@@ -324,5 +317,161 @@ $$
 
 $$ E=mc^2 $$
 
-### Migrating Data to Storage Buckets
-https://huggingface.co/docs/hub/storage-buckets-migration.md
+### Carbon Emissions
+https://huggingface.co/docs/hub/model-cards-co2.md
+
+# Displaying carbon emissions for your model
+
+## Why is it beneficial to calculate the carbon emissions of my model?
+
+Training ML models is often energy-intensive and can produce a substantial carbon footprint, as described by [Strubell et al.](https://arxiv.org/abs/1906.02243). It's therefore important to *track* and *report* the emissions of models to get a better idea of the environmental impacts of our field.
+
+## What information should I include about the carbon footprint of my model?
+
+If you can, you should include information about:
+- where the model was trained (in terms of location)
+- the hardware used -- e.g. GPU, TPU, or CPU, and how many
+- training type: pre-training or fine-tuning
+- the estimated carbon footprint of the model, calculated in real-time with the [Code Carbon](https://github.com/mlco2/codecarbon) package or after training using the [ML CO2 Calculator](https://mlco2.github.io/impact/).
+
+## Carbon footprint metadata
+
+You can add the carbon footprint data to the model card metadata (in the README.md file). The structure of the metadata should be:
+
+```yaml
+---
+co2_eq_emissions:
+  emissions: number (in grams of CO2)
+  source: "source of the information, either directly from AutoTrain, code carbon or from a scientific article documenting the model"
+  training_type: "pre-training or fine-tuning"
+  geographical_location: "as granular as possible, for instance Quebec, Canada or Brooklyn, NY, USA. To check your compute's electricity grid, you can check out https://app.electricitymap.org."
+  hardware_used: "how much compute and what kind, e.g. 8 v100 GPUs"
+---
+```
+
+## How is the carbon footprint of my model calculated? 🌎
+
+Considering the computing hardware, location, usage, and training time, you can estimate how much CO2 the model produced.
+
+The math is pretty simple! ➕
+
+First, you take the *carbon intensity* of the electric grid used for the training -- this is how much CO2 is produced by KwH of electricity used. The carbon intensity depends on the location of the hardware and the [energy mix](https://electricitymap.org/) used at that location -- whether it's renewable energy like solar 🌞, wind 🌬️ and hydro 💧, or non-renewable energy like coal ⚫ and natural gas 💨. The more renewable energy gets used for training, the less carbon-intensive it is!
+
+Then, you take the power consumption of the GPUs during training using the `pynvml` library.
+
+Finally, you multiply the power consumption and carbon intensity by the training time of the model, and you have an estimate of the CO2 emission.
+
+Keep in mind that this isn't an exact number because other factors come into play -- like the energy used for data center heating and cooling -- which will increase carbon emissions. But this will give you a good idea of the scale of CO2 emissions that your model is producing!
+
+To add **Carbon Emissions** metadata to your models:
+
+1. If you are using **AutoTrain**, this is tracked for you 🔥
+2. Otherwise, use a tracker like  Code Carbon in your training code, then specify
+```yaml
+co2_eq_emissions: 
+  emissions: 1.2345
+```
+in your model card metadata, where `1.2345` is the emissions value in **grams**. 
+
+To learn more about the carbon footprint of Transformers, check out the [video](https://www.youtube.com/watch?v=ftWlj4FBHTg), part of the Hugging Face Course!
+
+### Card Components
+https://huggingface.co/docs/hub/model-cards-components.md
+
+# Model Card components
+
+**Model Card Components** are special elements that you can inject directly into your Model Card markdown to display powerful custom components in your model page. These components are authored by us, feel free to share ideas about new Model Card component in [this discussion](https://huggingface.co/spaces/huggingface/HuggingDiscussions/discussions/17).
+
+## The Gallery component
+
+The `<Gallery />` component can be used in your model card to showcase your generated images and videos.
+
+### How to use it?
+
+1. Update your Model Card [widget metadata](/docs/hub/models-widgets-examples#text-to-image) to add the media you want to showcase. 
+
+```yaml
+widget:
+  - text: a girl wandering through the forest
+    output:
+      url: images/6CD03C101B7F6545EB60E9F48D60B8B3C2D31D42D20F8B7B9B149DD0C646C0C2.jpeg
+  - text: a tiny witch child
+    output:
+      url: images/7B482E1FDB39DA5A102B9CD041F4A2902A8395B3835105C736C5AD9C1D905157.jpeg
+  - text: an artist leaning over to draw something
+    output:
+      url: images/7CCEA11F1B74C8D8992C47C1C5DEA9BD6F75940B380E9E6EC7D01D85863AF718.jpeg
+```
+
+2. Add the `<Gallery />` component to your card. The widget metadata will be used by the `<Gallery />` component to display the media with each associated prompt.
+```md
+
+<Gallery />
+
+## Model description
+
+A very classic hand drawn cartoon style.
+
+```
+
+[![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gallery.png)](https://huggingface.co/alvdansen/littletinies#little-tinies)
+
+See result [here](https://huggingface.co/alvdansen/littletinies#little-tinies).
+
+> Hint: Support of Card Components through the GUI editor coming soon...
+
+### Integrated Libraries
+https://huggingface.co/docs/hub/models-libraries.md
+
+# Libraries
+
+The Hub has support for dozens of libraries in the Open Source ecosystem. Thanks to the `huggingface_hub` Python library, it's easy to enable sharing your models on the Hub. The Hub supports many libraries, and we're working on expanding this support. We're happy to welcome to the Hub a set of Open Source libraries that are pushing Machine Learning forward.
+
+The table below summarizes the supported libraries and their level of integration. Find all our supported libraries in [the model-libraries.ts file](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/model-libraries.ts).
+
+| Library                                                                     | Description                                                                          | Inference Providers | Widgets | Download from Hub | Push to Hub |
+|-----------------------------------------------------------------------------|--------------------------------------------------------------------------------------|---|---:|---|---|
+| [Adapters](./adapters) | A unified Transformers add-on for parameter-efficient and modular fine-tuning.                                                | ✅  | ✅  | ✅ | ✅ |
+| [AllenNLP](./allennlp)                             | An open-source NLP research library, built on PyTorch.                               | ✅ | ✅ | ✅ | ❌ |
+| [Asteroid](./asteroid)                       | PyTorch-based audio source separation toolkit                                        | ✅ | ✅ | ✅ | ❌ |
+| [BERTopic](./bertopic)                           | BERTopic is a topic modeling library for text and images                             | ✅ | ✅ | ✅ | ✅ | 
+| [Diffusers](./diffusers)                       | A modular toolbox for inference and training of diffusion models                     | ✅ | ✅ | ✅ | ✅ |
+| [docTR](https://github.com/mindee/doctr)                                    | Models and datasets for OCR-related tasks in PyTorch & TensorFlow                    | ✅ | ✅ | ✅ | ❌ |
+| [ESPnet](./espnet)                                  | End-to-end speech processing toolkit (e.g. TTS)                                      | ✅ | ✅ | ✅ | ❌ |
+| [fastai](./fastai)                                  | Library to train fast and accurate models with state-of-the-art outputs.             | ✅ | ✅ | ✅ | ✅ |
+| [Keras](./keras)                              | Open-source multi-backend deep learning framework, with support for JAX, TensorFlow, and PyTorch. | ❌ | ❌ | ✅ | ✅ |
+| [KerasNLP](https://keras.io/guides/keras_nlp/upload/)                              | Natural language processing library built on top of Keras that works natively with TensorFlow, JAX, or PyTorch. | ❌ | ❌ | ✅ | ✅ |
+| [TF-Keras](./tf-keras) (legacy)                              | Legacy library that uses a consistent and simple API to build models leveraging TensorFlow and its ecosystem. | ❌ | ❌ | ✅ | ✅ |
+| [Flair](./flair)                                  | Very simple framework for state-of-the-art NLP.                                      | ✅ | ✅ | ✅ | ✅ |
+| [MBRL-Lib](https://github.com/facebookresearch/mbrl-lib)                    | PyTorch implementations of MBRL Algorithms.                                          | ❌ | ❌ | ✅ | ✅ |
+| [MidiTok](https://github.com/Natooz/MidiTok)                                | Tokenizers for symbolic music / MIDI files.                                          | ❌ | ❌ | ✅ | ✅ |
+| [ML-Agents](./ml-agents)                       | Enables games and simulations made with Unity to serve as environments for training intelligent agents. | ❌ | ❌ | ✅ | ✅ |
+| [MLX](./mlx)                       | Model training and serving framework on Apple silicon made by Apple. | ❌ | ❌ | ✅ | ✅ |
+| [NeMo](https://github.com/NVIDIA/NeMo)                                      | Conversational AI toolkit built for researchers                                      | ✅ | ✅ | ✅ | ❌ |
+| [OpenCLIP](./open_clip)                      | Library for open-source implementation of OpenAI's CLIP                              | ❌ | ❌ | ✅ | ✅ |  
+| [PaddleNLP](./paddlenlp)                      | Easy-to-use and powerful NLP library built on PaddlePaddle                           | ✅ | ✅ | ✅ | ✅ |
+| [PEFT](./peft)                      | Cutting-edge Parameter Efficient Fine-tuning Library                           | ✅ | ✅ | ✅ | ✅ |
+| [Pyannote](https://github.com/pyannote/pyannote-audio)                      | Neural building blocks for speaker diarization.                                      | ❌ | ❌ | ✅ | ❌ |
+| [PyCTCDecode](https://github.com/kensho-technologies/pyctcdecode)           | Language model supported CTC decoding for speech recognition                         | ❌ | ❌ | ✅ | ❌ |
+| [Pythae](https://github.com/clementchadebec/benchmark_VAE)                  | Unified framework for Generative Autoencoders in Python                              | ❌ | ❌ | ✅ | ✅ |
+| [RL-Baselines3-Zoo](./rl-baselines3-zoo)            | Training framework for Reinforcement Learning, using [Stable Baselines3](https://github.com/DLR-RM/stable-baselines3).| ❌ | ✅ | ✅ | ✅ |
+| [Sample Factory](./sample-factory)           | Codebase for high throughput asynchronous reinforcement learning.                    | ❌ | ✅ | ✅ | ✅ |
+| [Sentence Transformers](./sentence-transformers)    | Compute dense vector representations for sentences, paragraphs, and images.          | ✅ | ✅ | ✅ | ✅ |
+| [SetFit](./setfit)                             | Efficient few-shot text classification with Sentence Transformers                    | ✅ | ✅ | ✅ | ✅ |
+| [spaCy](./spacy)                                 | Advanced Natural Language Processing in Python and Cython.                           | ✅ | ✅ | ✅ | ✅ |
+| [SpanMarker](./span_marker)                    | Familiar, simple and state-of-the-art Named Entity Recognition.                      | ✅ | ✅ | ✅ | ✅ |
+| [Scikit Learn (using skops)](https://skops.readthedocs.io/en/stable/)       | Machine Learning in Python.                                                          | ✅ | ✅ | ✅ | ✅ |
+| [Speechbrain](./speechbrain)                               | A PyTorch Powered Speech Toolkit.                                                    | ✅ | ✅ | ✅ | ❌ |
+| [Stable-Baselines3](./stable-baselines3)            | Set of reliable implementations of deep reinforcement learning algorithms in PyTorch | ❌ | ✅ | ✅ | ✅ |
+| [TensorFlowTTS](https://github.com/TensorSpeech/TensorFlowTTS)              | Real-time state-of-the-art speech synthesis architectures.                           | ❌ | ❌ | ✅ | ❌ |
+| [Timm](./timm)                   | Collection of image models, scripts, pretrained weights, etc.                        | ✅ | ✅ | ✅ | ✅ |
+| [Transformers](./transformers)                 | State-of-the-art Natural Language Processing for PyTorch, TensorFlow, and JAX        | ✅ | ✅ | ✅ | ✅ |
+| [Transformers.js](./transformers-js)                | State-of-the-art Machine Learning for the web. Run 🤗 Transformers directly in your browser, with no need for a server! | ❌ | ❌ | ✅ | ❌ |
+| [Unity Sentis](./unity-sentis)                | Inference engine for the Unity 3D game engine | ❌ | ❌ | ❌ | ❌ |
+
+### How can I add support for a new library?
+
+If you're interested in adding your library, please reach out to us! Read about it in [Adding a Library Guide](./models-adding-libraries).
+
+### Adapters
+https://huggingface.co/docs/hub/adapters.md

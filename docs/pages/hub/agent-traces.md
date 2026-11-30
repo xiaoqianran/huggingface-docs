@@ -1,5 +1,7 @@
 # Agent Traces
 
+![Agent trace preview on a dataset page in light mode.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/datasets/agent-traces-preview-light.webp)
+
 Agent traces from Claude Code, Codex, Pi, Hermes Agent, and Factory Droid are natively supported on the Hugging Face Hub. Upload the raw JSONL sessions to a [Dataset](https://huggingface.co/datasets?format=format%3Aagent-traces) or a [Storage Bucket](./storage-buckets) to open them in a dedicated trace viewer. Datasets show traces in Data Studio; buckets let you open individual `.jsonl` files directly.
 
 Requests routed through OpenRouter can also be exported straight to a bucket and opened in the same viewer, see [OpenRouter Broadcast traces](#openrouter-broadcast-traces).
@@ -24,15 +26,17 @@ Hermes Agent stores current sessions in its session database. Export the session
 hermes sessions export session.jsonl --session-id <session_id>
 ```
 
-Are you building your own harness? If your agent isn't listed above, you can make its sessions render in the trace viewer by emitting the [Session Traces Format](./session-traces-format).
+> [!TIP]
+> Are you building your own harness? If your agent isn't listed above, you can make its sessions render in the trace viewer by emitting the [Session Traces Format](./session-traces-format).
 
 Trace files can include prompts, tool inputs, command output, local paths, screenshots, secrets, private code, and personal data. Review and redact traces before publishing them publicly, or keep the dataset or bucket private if you are not sure what is inside.
 
 For Pi Agent sessions, [`pi-share-hf`](https://github.com/badlogic/pi-share-hf) can help collect project sessions, redact known secrets, run TruffleHog and LLM review, and upload only sessions that pass checks.
 
-The easiest way to upload is to ask your agent itself: point it at the directory or exported JSONL file above and tell it to upload the `.jsonl` files to a Hub dataset or bucket.
-
-Buckets are especially useful if you want to keep syncing traces as new sessions land.
+> [!TIP]
+> The easiest way to upload is to ask your agent itself: point it at the directory or exported JSONL file above and tell it to upload the `.jsonl` files to a Hub dataset or bucket.
+>
+> Buckets are especially useful if you want to keep syncing traces as new sessions land.
 
 ## Upload your traces
 
@@ -51,6 +55,8 @@ Replace `~/.codex/sessions` with the matching session directory for your agent, 
 ## View your traces
 
 Once you have traces in a dataset, open Data Studio and click a row. For traces in a Storage Bucket, navigate to the `.jsonl` file you want to inspect and open it. The trace viewer shows the session timeline, prompts, assistant messages, tool calls, shell output, reasoning blocks, and results.
+
+![Agent trace session viewer showing user and assistant turns with expanded tool calls.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/datasets/agent-traces-session.webp)
 
 For a public example, open [`TeichAI/DeepSeek-v4-Pro-Agent`](https://huggingface.co/datasets/TeichAI/DeepSeek-v4-Pro-Agent). You can also browse more datasets tagged as [`traces`](https://huggingface.co/datasets?format=format%3Aagent-traces).
 
@@ -83,5 +89,5 @@ Two things to know when reading these traces:
 - Images are not stored. OpenRouter [strips multimodal content](https://openrouter.ai/docs/guides/features/broadcast/overview) from the messages before exporting, and the viewer shows `[image]` in its place.
 - Some requests may be missing or have no content. OpenRouter's sampling rate and API key filters limit which requests are sent to a destination, and Privacy Mode removes the prompt and completion content.
 
-### Nightwatch
-https://huggingface.co/docs/hub/enterprise-nightwatch.md
+### Datasets Download Stats
+https://huggingface.co/docs/hub/datasets-download-stats.md

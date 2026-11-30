@@ -3,6 +3,8 @@
 [DuckDB](https://github.com/duckdb/duckdb) is an in-process SQL [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) database management system.
 You can use the Hugging Face paths (`hf://`) to access data on the Hub:
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/duckdb_hf_url.png)
+
 The [DuckDB CLI](https://duckdb.org/docs/api/cli/overview.html) (Command Line Interface) is a single, dependency-free executable. 
 There are also other APIs available for running DuckDB, including Python, C++, Go, Java, Rust, and more. For additional details, visit their [clients](https://duckdb.org/docs/api/overview.html) page.
 
@@ -131,5 +133,5 @@ COPY tbl TO 'hf://datasets/username/my-dataset/out.parquet';
 
 Since datasets are git repositories, every new file is a commit in the dataset history.
 
-### Managing organizations
-https://huggingface.co/docs/hub/organizations-managing.md
+### Authentication for private and gated datasets
+https://huggingface.co/docs/hub/datasets-duckdb-auth.md

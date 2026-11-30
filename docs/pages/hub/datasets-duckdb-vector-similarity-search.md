@@ -61,5 +61,5 @@ LIMIT 3;
 
 That's it! You have successfully performed a vector similarity search using DuckDB.
 
-### Programmatic User Access Control Management
-https://huggingface.co/docs/hub/programmatic-user-access-control.md
+### Polars
+https://huggingface.co/docs/hub/datasets-polars.md

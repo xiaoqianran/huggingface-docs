@@ -14,7 +14,7 @@ Visit [Evidence’s documentation](https://docs.evidence.dev/) for guides, examp
 
 You can deploy Evidence on Hugging Face Spaces with just a few clicks:
 
-    
+[![](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/spaces/evidence-dev/template-app)
 
 Once created, the Space will display `Building` status. Refresh the page if the status doesn't automatically update to `Running`.
 
@@ -53,5 +53,5 @@ Check out the docs for [alternative install methods](https://docs.evidence.dev/g
 - [Slack Community](https://slack.evidence.dev/)
 - [Evidence Home Page](https://www.evidence.dev)
 
-### Downloading models
-https://huggingface.co/docs/hub/models-downloading.md
+### marimo on Spaces
+https://huggingface.co/docs/hub/spaces-sdks-docker-marimo.md

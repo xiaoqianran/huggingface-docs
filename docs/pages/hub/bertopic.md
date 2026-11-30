@@ -4,31 +4,12 @@
 
 BERTopic supports all kinds of topic modeling techniques:  
 
-  
-    Guided
-    Supervised
-    Semi-supervised
- 
-   
-    Manual
-    Multi-topic distributions
-    Hierarchical
- 
- 
-    Class-based
-    Dynamic
-    Online/Incremental
- 
- 
-    Multimodal
-    Multi-aspect
-    Text Generation/LLM
- 
- 
-    Zero-shot (new!)
-    Merge Models (new!)
-    Seed Words (new!)
- 
+| [Guided](https://maartengr.github.io/BERTopic/getting_started/guided/guided.html) | [Supervised](https://maartengr.github.io/BERTopic/getting_started/supervised/supervised.html) | [Semi-supervised](https://maartengr.github.io/BERTopic/getting_started/semisupervised/semisupervised.html) |
+| --- | --- | --- |
+| [Manual](https://maartengr.github.io/BERTopic/getting_started/manual/manual.html) | [Multi-topic distributions](https://maartengr.github.io/BERTopic/getting_started/distribution/distribution.html) | [Hierarchical](https://maartengr.github.io/BERTopic/getting_started/hierarchicaltopics/hierarchicaltopics.html) |
+| [Class-based](https://maartengr.github.io/BERTopic/getting_started/topicsperclass/topicsperclass.html) | [Dynamic](https://maartengr.github.io/BERTopic/getting_started/topicsovertime/topicsovertime.html) | [Online/Incremental](https://maartengr.github.io/BERTopic/getting_started/online/online.html) |
+| [Multimodal](https://maartengr.github.io/BERTopic/getting_started/multimodal/multimodal.html) | [Multi-aspect](https://maartengr.github.io/BERTopic/getting_started/multiaspect/multiaspect.html) | [Text Generation/LLM](https://maartengr.github.io/BERTopic/getting_started/representation/llm.html) |
+| [Zero-shot **(new!)**](https://maartengr.github.io/BERTopic/getting_started/zeroshot/zeroshot.html) | [Merge Models **(new!)**](https://maartengr.github.io/BERTopic/getting_started/merge/merge.html) | [Seed Words **(new!)**](https://maartengr.github.io/BERTopic/getting_started/seed_words/seed_words.html) |
 
 ## Exploring BERTopic on the Hub
 
@@ -92,5 +73,5 @@ Note that the saved model does not include the dimensionality reduction and clus
 * [BERTopic docs](https://maartengr.github.io/BERTopic/)
 * [BERTopic models in the Hub](https://huggingface.co/models?library=bertopic&sort=trending)
 
-### Audit Logs
-https://huggingface.co/docs/hub/audit-logs.md
+### Asteroid
+https://huggingface.co/docs/hub/asteroid.md
