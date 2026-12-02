@@ -81,8 +81,10 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
 
 - **服务帐户生命周期**：服务帐户的创建和删除。
   - **活动：** `org.service_account.create`、`org.service_account.delete`
-- **服务帐户令牌**：令牌创建、删除、轮换和更新（名称、权限、网络安全豁免），以及与令牌配对的 S3 凭证的生成和撤销。
-  - **活动：** `org.service_account.token.create`、`org.service_account.token.delete`、`org.service_account.token.rotate`、`org.service_account.token.update`、`org.service_account.token.s3_credential.create`、`org.service_account.token.s3_credential.delete`
+- **服务帐户令牌**：令牌创建、删除、轮换和更新（名称、权限、网络安全豁免）、Hugging Face 令牌过期（例如公开暴露或一年未使用后），以及与令牌配对的 S3 凭证的生成和撤销。
+  - **活动：** `org.service_account.token.create`、`org.service_account.token.delete`、`org.service_account.token.invalidate`、`org.service_account.token.rotate`、`org.service_account.token.update`、`org.service_account.token.s3_credential.create`、`org.service_account.token.s3_credential.delete`
+- **服务帐户可信发布者**：在服务帐户上添加和删除 [trusted publishers](./trusted-publishers#service-account-trusted-publishers)。
+  - **活动：** `org.service_account.trusted_publisher.create`、`org.service_account.trusted_publisher.delete`
 
 ### OAuth 应用程序- **OAuth 应用程序管理** — 创建、更新（名称、URL、范围或令牌过期）和删除组织拥有的 [OAuth apps](./oauth#organization-owned-oauth-apps)，包括其 [Token Exchange app](./oauth#token-exchange-for-organizations-rfc-8693)，以及将成员的个人应用程序转移到组织。不记录徽标更改。
   - **活动：** `oauth.app.create`、`oauth.app.update`、`oauth.app.delete`、`oauth.app.move`
@@ -90,6 +92,8 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
   - **活动：** `oauth.app.secret.rotate`、`oauth.app.secret.delete`、`oauth.app.secret.expire`
 - **令牌发行** — 通过组织的 [Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693) 应用程序向成员发行令牌。
   - **活动：** `oauth.token`
+- **令牌撤销**：在将其提交到 [⟦T82⟧](./security-tokens#revoking-a-leaked-token) 端点后，撤销具有组织访问权限的 OAuth 令牌。
+  - **活动：** `oauth.token.revoke`
 
 ### 内容和资源管理- **存储库管理** — 创建、删除、移动、禁用/重新启用、重复设置、DOI 删除、资源组分配和常规存储库设置（可见性、门控、讨论等）。还有LFS文件删除。
   - **活动：** `repo.create`、`repo.delete`、`repo.move`、`repo.disable`、`repo.removeDisable`、`repo.duplication`、`repo.delete_doi`、`repo.update_resource_group`、`repo.update_settings`、`repo.delete_lfs_file`

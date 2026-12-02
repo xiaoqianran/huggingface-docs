@@ -29,7 +29,7 @@ hermes sessions export session.jsonl --session-id <session_id>
 ```
 
 > [!提示]
-> 您正在构建自己的安全带吗？如果您的代理未在上面列出，您可以通过发出 [Session Traces Format](./session-traces-format) 使其会话在跟踪查看器中呈现。跟踪文件可以包括提示、工具输入、命令输出、本地路径、屏幕截图、秘密、私有代码和个人数据。在公开发布之前检查并编辑跟踪记录，或者如果您不确定其中的内容，请将数据集或存储桶保持为私有。
+> 您正在构建自己的安全带吗？如果您的代理未在上面列出，您可以通过发出 [Session Traces Format](./session-traces-format) 使其会话在跟踪查看器中呈现。跟踪文件可以包括提示、工具输入、命令输出、本地路径、屏幕截图、秘密、私有代码和个人数据。在公开发布之前检查并编辑跟踪记录，或者如果您不确定其中的内容，请将数据集或存储桶保留为私有。
 
 对于 Pi Agent 会话，[⟦T10⟧](https://github.com/badlogic/pi-share-hf) 可以帮助收集项目会话、编辑已知秘密、运行 TruffleHog 和 LLM 审查，以及仅上传通过检查的会话。
 
@@ -50,7 +50,7 @@ hf upload <username>/<dataset-name> ~/.codex/sessions . --repo-type dataset
 hf buckets sync ~/.codex/sessions hf://buckets/<username>/<bucket-name>/codex
 ```
 
-将 `~/.codex/sessions` 替换为代理的匹配会话目录，或者包含从 Hermes Agent 导出的 JSONL 文件的目录。对数据集使用 `hf upload`，对要在写入新跟踪时更新的存储桶使用 `hf buckets sync`。较短的 `hf sync` 命令是 `hf buckets sync` 的别名。## 查看您的痕迹
+将 `~/.codex/sessions` 替换为代理的匹配会话目录，或者包含从 Hermes Agent 导出的 JSONL 文件的目录。对数据集使用`hf upload`，对要在写入新跟踪时更新的存储桶使用`hf buckets sync`。较短的 `hf sync` 命令是 `hf buckets sync` 的别名。## 查看您的痕迹
 
 在数据集中获得跟踪后，打开 Data Studio 并单击一行。对于存储桶中的跟踪，导航到要检查的 `.jsonl` 文件并将其打开。跟踪查看器显示会话时间线、提示、辅助消息、工具调用、shell 输出、推理块和结果。
 
@@ -64,13 +64,11 @@ hf buckets sync ~/.codex/sessions hf://buckets/<username>/<bucket-name>/codex
 
 要进行设置，请从具有写入权限的令牌创建一个存储桶 [generate S3 credentials](./storage-buckets-s3#generating-s3-credentials)，然后在 OpenRouter 中的 **设置 > 可观察性** 下添加 **Hugging Face Storage Buckets** 作为目标。 OpenRouter 的 [Hugging Face Storage Buckets guide](https://openrouter.ai/docs/guides/features/broadcast/hugging-face) 有完整的步骤。
 
-将存储桶创建为私有：
+跟踪包括完整提示、系统提示和工具输出，以及您的 OpenRouter 帐户 ID 和 API 密钥名称，因此将存储桶创建为私有：
 
 ```bash
 hf buckets create <username>/openrouter-traces --private
-```这些文件包含完整的提示、系统提示和工具输出（例如文件路径和 shell 输出），以及您的 OpenRouter 帐户和用户 ID 以及 API 密钥的名称。 OpenRouter 的指南不包括存储桶可见性，任何人都可以读取公共存储桶。
-
-每个跟踪都保存为名为 `{traceId}-{timestamp}.json` 的单独 JSON 文件。使用默认路径模板 `openrouter-traces/{date}`，它们每天都会进入一个文件夹：
+```每个跟踪都保存为名为 `{traceId}-{timestamp}.json` 的单独 JSON 文件。使用默认路径模板 `openrouter-traces/{date}`，它们每天都会进入一个文件夹：
 
 ```text
 openrouter-traces/<date>/gen-<unix>-<id>-<timestamp>.json
@@ -80,8 +78,8 @@ openrouter-traces/<date>/gen-<unix>-<id>-<timestamp>.json
 
 打开存储桶中的任何 `.json` 文件，将其视为 **OpenRouter 跟踪**，并在跟踪视图和原始 JSON 之间切换。查看器显示消息、工具调用和结果、模型、令牌计数（包括缓存的令牌）和成本。页脚中的费用是针对该一次请求的费用，而不是针对会话的费用。
 
-阅读这些痕迹时需要了解两件事：- 不存储图像。导出前从消息中打开路由器[strips multimodal content](https://openrouter.ai/docs/guides/features/broadcast/overview)，查看器在其位置显示`[image]`。
-- 某些请求可能丢失或没有内容。 OpenRouter 的采样率和 API 密钥过滤器限制发送到目的地的请求，而隐私模式会删除提示和完成内容。
+阅读这些痕迹时需要了解两件事：
 
-### 数据集下载统计
+- 不存储图像。导出前从消息中打开路由器[strips multimodal content](https://openrouter.ai/docs/guides/features/broadcast/overview)，查看器在其位置显示`[image]`。
+- 某些请求可能丢失或没有内容。 OpenRouter 的采样率和 API 密钥过滤器限制发送到目的地的请求，而隐私模式会删除提示和完成内容。### 数据集下载统计
 https://huggingface.co/docs/hub/datasets-download-stats.md

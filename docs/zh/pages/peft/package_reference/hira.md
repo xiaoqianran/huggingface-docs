@@ -35,8 +35,7 @@ hira_config = HiraConfig(
 )
 peft_model = get_peft_model(base_model, hira_config)
 
-peft_model.print_trainable_parameters()
-# trainable params: 4,718,592 || all params: 129,957,888 || trainable%: 3.6309
+peft_model.print_healthcheck()
 ```
 
 ## 基准概述
@@ -70,7 +69,7 @@ url={https://openreview.net/forum?id=TwJrTz9cRS}
 peft.HiraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 32, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, hira_dropout: float = 0.0, fan_in_fan_out: bool = False, modules_to_save: Optional[list[str]] = None, init_weights: bool | Literal['gaussian'] | None = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, rank_pattern: Optional[dict] = <factory>)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/config.py#L25)
 
 **参数：**
 
@@ -82,13 +81,94 @@ hira_dropout (`float`) ：HiRA 层的丢弃概率。
 
 fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这样的权重，则将此设置为 True。例如，gpt-2 使用 `Conv1D` 来存储 (fan_in, fan_out) 等权重，因此应将其设置为 `True`。
 
-module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并保存在最终检查点中的模块列表。init_weights (`bool` | `Literal["gaussian"]`) ：如何初始化 HiRA 层的权重。传递 True（默认）会导致默认初始化，HiRA B 权重设置为 0。这意味着，如果没有进一步训练，HiRA 适配器将是无操作的。将初始化设置为 False 会导致 HiRA A 和 B 随机初始化，这意味着 HiRA 在训练前不是空操作；此设置用于调试目的。通过 `'gaussian'` 会导致按线性和层的 HiRA 等级缩放的高斯初始化。
+module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并保存在最终检查点中的模块列表。init_weights (`bool` | `Literal["gaussian"]`) ：如何初始化 HiRA 层的权重。传递 True（默认值）会导致默认初始化，HiRA B 权重设置为 0。这意味着，如果没有进一步训练，HiRA 适配器将是无操作的。将初始化设置为 False 会导致 HiRA A 和 B 随机初始化，这意味着 HiRA 在训练前不是空操作；此设置用于调试目的。通过 `'gaussian'` 会导致按线性和层的 HiRA 等级缩放的高斯初始化。
 
 Layers_to_transform (`Union[List[int], int]`) ：要变换的图层索引。如果传递了一个整数列表，它会将适配器应用于此列表中指定的层索引。如果传递单个整数，它将在该索引处的图层上应用变换。
 
 Layers_pattern (`Optional[Union[List[str], str]]`) ：图层图案名称，仅当`layers_to_transform`与`None`不同时使用。这应该针对模型的 `nn.ModuleList`，通常称为 `'layers'` 或 `'h'`。
 
-rank_pattern (`dict`) ：从层名称或正则表达式到排名的映射，与`r`指定的默认r不同。例如，`{'^model.decoder.layers.0.encoder_attn.k_proj': 16}`。这是存储`HiraModel`配置的配置类。
+rank_pattern (`dict`) ：从层名称或正则表达式到排名的映射，与`r`指定的默认r不同。例如，`{'^model.decoder.layers.0.encoder_attn.k_proj': 16}`。这是存储[HiraModel](/docs/peft/v0.22.0/en/package_reference/hira#peft.HiraModel)配置的配置类。
+
+## HiraModel[[peft.HiraModel]]
+
+#### peft.HiraModel[[peft.HiraModel]]
+
+```python
+peft.HiraModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
+```
+
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/model.py#L49)
+
+**参数：**
+
+model (`torch.nn.Module`) ：要适配的模型。
+
+config ([HiraConfig](/docs/peft/v0.22.0/en/package_reference/hira#peft.HiraConfig)) ：HiRA 模型的配置。
+
+adapter_name (`str`) ：适配器的名称，默认为`"default"`。
+
+low_cpu_mem_usage（`bool`，`optional`，默认为`False`）：在元设备上创建空适配器权重。对于加快加载过程很有用。
+
+**返回：** `torch.nn.Module`
+
+HiRA 模型。
+
+从预训练的 Transformer 模型创建 HiRA 适配器模型。
+
+该方法在 https://openreview.net/pdf?id=TwJrTz9cRS 中有详细描述。
+
+示例：
+
+```py
+>>> from transformers import AutoModelForSeq2SeqLM
+>>> from peft import HiraConfig, get_peft_model
+
+>>> config = HiraConfig(
+...     task_type="SEQ_2_SEQ_LM",
+...     r=32,
+...     target_modules=["q", "v"],
+...     hira_dropout=0.01,
+... )
+
+>>> model = AutoModelForSeq2SeqLM.from_pretrained("t5-base")
+>>> hira_model = get_peft_model(model, config)
+```
+
+```py
+>>> import torch
+>>> import transformers
+>>> from peft import HiraConfig, get_peft_model, prepare_model_for_kbit_training
+
+>>> rank = ...
+>>> target_modules = ["q_proj", "k_proj", "v_proj", "out_proj", "fc_in", "fc_out", "wte"]
+>>> config = HiraConfig(r=32, target_modules=target_modules, hira_dropout=0.1, task_type="CAUSAL_LM")
+>>> quantization_config = transformers.BitsAndBytesConfig(load_in_8bit=True)
+
+>>> tokenizer = transformers.AutoTokenizer.from_pretrained(
+...     "kakaobrain/kogpt",
+...     revision="KoGPT6B-ryan1.5b-float16",  # or float32 version: revision=KoGPT6B-ryan1.5b
+...     bos_token="[BOS]",
+...     eos_token="[EOS]",
+...     unk_token="[UNK]",
+...     pad_token="[PAD]",
+...     mask_token="[MASK]",
+... )
+>>> model = transformers.GPTJForCausalLM.from_pretrained(
+...     "kakaobrain/kogpt",
+...     revision="KoGPT6B-ryan1.5b-float16",  # or float32 version: revision=KoGPT6B-ryan1.5b
+...     pad_token_id=tokenizer.eos_token_id,
+...     use_cache=False,
+...     device_map={"": rank},
+...     torch_dtype=torch.float16,
+...     quantization_config=quantization_config,
+... )
+>>> model = prepare_model_for_kbit_training(model)
+>>> hira_model = get_peft_model(model, config)
+```
+
+**属性**：
+- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([HiraConfig](/docs/peft/v0.22.0/en/package_reference/hira#peft.HiraConfig))：HiRA 模型的配置。
 
 ## 核心层
 
@@ -100,7 +180,7 @@ rank_pattern (`dict`) ：从层名称或正则表达式到排名的映射，与`
 peft.tuners.hira.HiraLayer(base_layer: nn.Module, ephemeral_gpu_offload: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L31)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L31)
 
 ### 线性适配器[[peft.tuners.hira.Linear]]
 
@@ -110,7 +190,7 @@ peft.tuners.hira.HiraLayer(base_layer: nn.Module, ephemeral_gpu_offload: bool = 
 peft.tuners.hira.Linear(base_layer, adapter_name: str, config: HiraConfig, r: int = 0, fan_in_fan_out: bool = False, is_target_conv_1d_layer: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L168)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L172)
 
 #### get_delta_weight[[peft.tuners.hira.Linear.get_delta_weight]]
 
@@ -118,11 +198,9 @@ peft.tuners.hira.Linear(base_layer, adapter_name: str, config: HiraConfig, r: in
 get_delta_weight(adapter)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L213)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L217)
 
-**参数：**
-
-适配器 (str) ：应计算增量权重的适配器的名称。
+**参数：**适配器 (str) ：应计算增量权重的适配器的名称。
 
 计算给定适配器的增量权重。
 
@@ -132,13 +210,13 @@ get_delta_weight(adapter)
 merge(safe_merge: bool = False, adapter_names: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L188)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L192)
 
 **参数：**
 
-safe_merge (`bool`, *可选*) ：如果为 True，合并操作将在原始权重的副本中执行，并在合并权重之前检查 NaN。如果您想检查合并操作是否会产生 NaN，这很有用。默认为 `False`。
+safe_merge (`bool`, *可选*) ：如果为 True，则合并操作将在原始权重的副本中执行，并在合并权重之前检查 NaN。如果您想检查合并操作是否会产生 NaN，这很有用。默认为 `False`。
 
-adapter_names (`list[str]`, *可选*) ：应合并的适配器名称列表。如果没有，所有活动适配器将被合并。默认为 `None`。
+adapter_names (`list[str]`, *可选*) ：应合并的适配器名称列表。如果没有，所有活动适配器将被合并。默认为`None`。
 
 将活动适配器权重合并到基本权重中
 
@@ -148,7 +226,9 @@ adapter_names (`list[str]`, *可选*) ：应合并的适配器名称列表。如
 unmerge()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L207)此方法从基本权重中取消合并所有合并的适配器层。
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L211)
+
+此方法从基本权重中取消合并所有合并的适配器层。
 
 ### 嵌入适配器[[peft.tuners.hira.Embedding]]
 
@@ -158,7 +238,7 @@ unmerge()
 peft.tuners.hira.Embedding(base_layer: nn.Module, adapter_name: str, config: HiraConfig, r: int = 0, fan_in_fan_out: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L289)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L284)
 
 #### 转发[[peft.tuners.hira.Embedding.forward]]
 
@@ -166,7 +246,7 @@ peft.tuners.hira.Embedding(base_layer: nn.Module, adapter_name: str, config: Hir
 forward(x: torch.Tensor, *args: Any, **kwargs: Any)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L403)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L398)
 
 HiRA 转发嵌入层。支持每批次混合适配器或单个适配器。
 
@@ -176,11 +256,9 @@ HiRA 转发嵌入层。支持每批次混合适配器或单个适配器。
 get_delta_weight(adapter)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L358)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L353)
 
-**参数：**
-
-适配器 (str) ：应计算增量权重的适配器的名称。
+**参数：**适配器 (str) ：应计算增量权重的适配器的名称。
 
 计算给定适配器的增量权重。
 
@@ -190,11 +268,11 @@ get_delta_weight(adapter)
 merge(safe_merge: bool = False, adapter_names: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L333)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L328)
 
 **参数：**
 
-safe_merge (`bool`, *可选*) ：如果为 True，合并操作将在原始权重的副本中执行，并在合并权重之前检查 NaN。如果您想检查合并操作是否会产生 NaN，这很有用。默认为 `False`。
+safe_merge (`bool`, *可选*) ：如果为 True，则合并操作将在原始权重的副本中执行，并在合并权重之前检查 NaN。如果您想检查合并操作是否会产生 NaN，这很有用。默认为`False`。
 
 adapter_names (`list[str]`, *可选*) ：应合并的适配器名称列表。如果没有，所有活动适配器将被合并。默认为`None`。
 
@@ -204,7 +282,9 @@ adapter_names (`list[str]`, *可选*) ：应合并的适配器名称列表。如
 
 ```python
 unmerge()
-```[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/hira/layer.py#L352)
+```
+
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/hira/layer.py#L347)
 
 此方法从基本权重中取消合并所有合并的适配器层。
 
@@ -212,5 +292,5 @@ unmerge()
 
 [[autodoc]]tuners.hira.layer.Conv1d [[autodoc]]tuners.hira.layer.Conv2d [[autodoc]]tuners.hira.layer.ConvNd
 
-### 权重分解低阶适应（DoRA）
-https://huggingface.co/docs/peft/v0.20.0/package_reference/lora_variant_dora.md
+### 阿达洛拉
+https://huggingface.co/docs/peft/v0.22.0/package_reference/adalora.md

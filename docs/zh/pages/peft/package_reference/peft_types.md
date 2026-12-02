@@ -2,17 +2,17 @@
 
 # PEFT 类型
 
-[PeftType](/docs/peft/v0.20.0/en/package_reference/peft_types#peft.PeftType) 包括 PEFT 支持的适配器，[TaskType](/docs/peft/v0.20.0/en/package_reference/peft_types#peft.TaskType) 包括 PEFT 支持的任务。
+[PeftType](/docs/peft/v0.22.0/en/package_reference/peft_types#peft.PeftType) 包括 PEFT 支持的适配器，[TaskType](/docs/peft/v0.22.0/en/package_reference/peft_types#peft.TaskType) 包括 PEFT 支持的任务。
 
 ## PeftType[[peft.PeftType]]
 
 #### peft.PeftType[[peft.PeftType]]
 
 ```python
-peft.PeftType(value, names = None, module = None, qualname = None, type = None, start = 1)
+peft.PeftType(*values)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/peft_types.py#L19)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/peft_types.py#L19)
 
 PEFT 中不同类型适配器的枚举类。
 
@@ -41,6 +41,7 @@ PEFT 中不同类型适配器的枚举类。
 - 错过
 - 兰德洛拉
 - 希拉
+- 帕卡
 - C3A
 - 道路
 - 波夫
@@ -48,6 +49,7 @@ PEFT 中不同类型适配器的枚举类。
 - 德洛拉
 - 格拉罗拉
 - ADAMSS
+- 阴影
 - 德夫特
 
 ## 任务类型[[peft.TaskType]]
@@ -55,10 +57,10 @@ PEFT 中不同类型适配器的枚举类。
 #### peft.TaskType[[peft.TaskType]]
 
 ```python
-peft.TaskType(value, names = None, module = None, qualname = None, type = None, start = 1)
+peft.TaskType(*values)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/peft_types.py#L103)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/peft_types.py#L108)
 
 PEFT 支持的不同类型任务的枚举类。
 
@@ -69,7 +71,5 @@ PEFT 支持的不同类型任务的枚举类。
 - TOKEN_CLS：令牌分类。
 - QUESTION_ANS：回答问题。
 - FEATURE_EXTRACTION：特征提取。提供可用作嵌入或特征的隐藏状态
-  用于下游任务。
-
-### AutoPeft模型
-https://huggingface.co/docs/peft/v0.20.0/package_reference/auto_class.md
+  用于下游任务。### DeLoRA：解耦低阶适应
+https://huggingface.co/docs/peft/v0.22.0/package_reference/delora.md

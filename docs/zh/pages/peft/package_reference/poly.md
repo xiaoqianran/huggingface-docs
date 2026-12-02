@@ -2,9 +2,9 @@
 
 # 多肌球
 
-[Polytropon](https://hf.co/papers/2202.13914) 是一个多任务模型，其“库存”中有许多不同的 LoRA 适配器。该模型通过路由功能从库存中学习适配器的正确组合，从而为特定任务选择最佳的模块子集。 PEFT 还支持 Polytropon 的[Multi-Head Adapter Routing (MHR)](https://hf.co/papers/2211.03831)，它通过更精细地组合适配器头来构建和改进路由功能。适配器头被分成不相交的块，并且为每个块学习不同的路由功能，从而提供更多的表现力。
+[Polytropon](https://hf.co/papers/2202.13914) 是一个多任务模型，其“库存”中有许多不同的 LoRA 适配器。该模型通过路由功能从库存中学习适配器的正确组合，从而为特定任务选择最佳的模块子集。 PEFT 还支持 Polytropon 的[Multi-Head Adapter Routing (MHR)](https://hf.co/papers/2211.03831)，它通过更精细地组合适配器头来构建和改进路由功能。适配器头被分成不相交的块，并且为每个块学习不同的路由功能，从而提高表现力。
 
-论文摘要是：*模块化设计鼓励神经模型解开和重组知识的不同方面，以更系统地推广到新任务。在这项工作中，我们假设每个任务都与（可能很小）库存中的潜在离散技能子集相关联。反过来，技能对应于参数高效（稀疏/低秩）模型参数化。通过共同学习这些和任务技能分配矩阵，每个任务的网络被实例化为主动技能参数的平均值。为了支持跨任务的技能的重要软划分，我们尝试了一系列归纳偏差，例如印度巴菲特过程先验和双速学习率。我们在两个主要设置上评估我们的潜在技能模型：1）多任务强化学习，用于遵循 BabyAI 平台 8 个级别的基础指令； 2）在 CrossFit（包含 160 个 NLP 任务的基准）上对预训练的文本到文本生成模型进行少量调整。我们发现，与完全使用的基线相比，网络的模块化设计显着提高了强化学习中的样本效率和监督学习中的小样本泛化能力。共享的、特定于任务的或有条件生成的参数，其中知识在任务之间纠缠在一起。此外，我们还展示了离散技能如何有助于可解释性，因为它们产生明确的任务层次结构。*
+论文摘要是：*模块化设计鼓励神经模型解开和重组知识的不同方面，以更系统地推广新任务。在这项工作中，我们假设每个任务都与（可能很小）库存中的潜在离散技能子集相关联。反过来，技能对应于参数高效（稀疏/低秩）模型参数化。通过共同学习这些和任务技能分配矩阵，每个任务的网络被实例化为主动技能参数的平均值。为了支持跨任务的技能的重要软划分，我们尝试了一系列归纳偏差，例如印度巴菲特过程先验和双速学习率。我们在两个主要设置上评估我们的潜在技能模型：1）多任务强化学习，用于遵循 BabyAI 平台 8 个级别的基础指令； 2）在 CrossFit（包含 160 个 NLP 任务的基准）上对预训练的文本到文本生成模型进行少量调整。我们发现，与完全使用的基线相比，网络的模块化设计显着提高了强化学习中的样本效率和监督学习中的小样本泛化能力。共享的、特定于任务的或有条件生成的参数，其中知识在任务之间纠缠在一起。此外，我们还展示了离散技能如何有助于可解释性，因为它们产生明确的任务层次结构。*
 
 论文摘要是：
 
@@ -22,7 +22,7 @@
 peft.PolyConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 8, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, modules_to_save: Optional[list[str]] = None, init_weights: bool = True, poly_type: Literal['poly'] = 'poly', n_tasks: int = 1, n_skills: int = 4, n_splits: int = 1)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/poly/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/poly/config.py#L25)
 
 **参数：**
 
@@ -42,7 +42,7 @@ n_skills (`int`) ：每个 Poly 层中的技能 (LoRA) 数量。
 
 n_splits (`int`)：Poly 层的每个 LoRA 内的分割数。大于 1 的值表示使用多头路由 (MHR)。
 
-这是存储[PolyModel](/docs/peft/v0.20.0/en/package_reference/poly#peft.PolyModel)配置的配置类。
+这是存储[PolyModel](/docs/peft/v0.22.0/en/package_reference/poly#peft.PolyModel)配置的配置类。
 - [Polytropon (Poly)](https://huggingface.co/papers/2202.13914)
 - [Multi-Head Routing (MHR)](https://huggingface.co/papers/2211.03831)
 
@@ -54,7 +54,7 @@ n_splits (`int`)：Poly 层的每个 LoRA 内的分割数。大于 1 的值表�
 peft.PolyModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/poly/model.py#L28)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/poly/model.py#L28)
 
 ### P 调音
-https://huggingface.co/docs/peft/v0.20.0/package_reference/p_tuning.md
+https://huggingface.co/docs/peft/v0.22.0/package_reference/p_tuning.md

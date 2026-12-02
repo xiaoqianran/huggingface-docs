@@ -10,7 +10,7 @@
 
 论文摘要是：
 
-*虽然采用传统微调的 GPT 未能在自然语言理解 (NLU) 方面取得优异的结果，但我们表明，在 NLU 任务上，GPT 使用新颖的 P-tuning 方法（采用可训练的连续提示嵌入），可以优于或媲美类似大小的 BERT。在知识探测（LAMA）基准上，最好的 GPT 在测试期间没有提供任何额外文本的情况下恢复了 64\% (P@1) 的世界知识，这将之前的最佳成绩大幅提高了 20+ 个百分点。在 SuperGlue 基准测试中，GPT 在监督学习中的性能与类似大小的 BERT 相当，有时甚至更好。重要的是，我们发现 P-tuning 还提高了 BERT 在小样本和监督设置中的性能，同时大大减少了对即时工程的需求。因此，P 调优在少样本 SuperGlue 基准测试中优于最先进的方法。*。该方法将可训练的提示嵌入添加到由提示编码器优化的输入中，以找到更好的提示，从而无需手动设计提示。提示标记可以添加到输入序列中的任何位置，p-tuning 还引入了锚标记以提高性能。提示编码器（双向长短期记忆网络或 LSTM）用于优化提示参数。与前缀调整不同：
+*虽然采用传统微调的 GPT 未能在自然语言理解 (NLU) 方面取得优异的结果，但我们表明，在 NLU 任务上，GPT 使用新颖的 P-tuning 方法（采用可训练的连续提示嵌入），可以比类似大小的 BERT 更好或相当。在知识探测（LAMA）基准上，最好的 GPT 在测试期间没有提供任何额外文本的情况下恢复了 64\% (P@1) 的世界知识，这将之前的最佳成绩大幅提高了 20+ 个百分点。在 SuperGlue 基准测试中，GPT 在监督学习中的性能与类似大小的 BERT 相当，有时甚至更好。重要的是，我们发现 P-tuning 还提高了 BERT 在小样本和监督设置中的性能，同时大大减少了对即时工程的需求。因此，P 调优在少样本 SuperGlue 基准测试中优于最先进的方法。*。该方法将可训练的提示嵌入添加到由提示编码器优化的输入中，以找到更好的提示，从而无需手动设计提示。提示标记可以添加到输入序列中的任何位置，p-tuning 还引入了锚标记以提高性能。提示编码器（双向长短期记忆网络或 LSTM）用于优化提示参数。与前缀调整不同：
 
 - 提示标记可以插入输入序列中的任何位置，并且不仅限于开头
 - 提示标记仅添加到输入中，而不是添加到模型的每一层
@@ -20,15 +20,14 @@
 
 ## 用法
 
-创建一个[PromptEncoderConfig](/docs/peft/v0.20.0/en/package_reference/p_tuning#peft.PromptEncoderConfig)，其中包含任务类型、要添加和学习的虚拟标记的数量以及用于学习提示参数的编码器的隐藏大小。
+创建一个[PromptEncoderConfig](/docs/peft/v0.22.0/en/package_reference/p_tuning#peft.PromptEncoderConfig)，其中包含任务类型、要添加和学习的虚拟标记的数量以及用于学习提示参数的编码器的隐藏大小。
 
 ```py
 from peft import PromptEncoderConfig, get_peft_model
 
 peft_config = PromptEncoderConfig(task_type="CAUSAL_LM", num_virtual_tokens=20, encoder_hidden_size=128)
 model = get_peft_model(model, peft_config)
-model.print_trainable_parameters()
-"trainable params: 300,288 || all params: 559,514,880 || trainable%: 0.05366935013417338"
+model.print_healthcheck()
 ```
 
 ## 基准概述
@@ -45,10 +44,10 @@ model.print_trainable_parameters()
 #### peft.PromptEncoderConfig[[peft.PromptEncoderConfig]]
 
 ```python
-peft.PromptEncoderConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, num_virtual_tokens: int = None, token_dim: int = None, num_transformer_submodules: Optional[int] = None, num_attention_heads: Optional[int] = None, num_layers: Optional[int] = None, modules_to_save: Optional[list[str]] = None, encoder_reparameterization_type: typing.Union[str, peft.tuners.p_tuning.config.PromptEncoderReparameterizationType] = <PromptEncoderReparameterizationType.MLP: 'MLP'>, encoder_hidden_size: int = None, encoder_num_layers: int = 2, encoder_dropout: float = 0.0)
+peft.PromptEncoderConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, num_virtual_tokens: int = None, token_dim: int = None, num_transformer_submodules: Optional[int] = None, num_attention_heads: Optional[int] = None, num_layers: Optional[int] = None, modules_to_save: Optional[list[str]] = None, encoder_reparameterization_type: str | peft.tuners.p_tuning.config.PromptEncoderReparameterizationType = <PromptEncoderReparameterizationType.MLP: 'MLP'>, encoder_hidden_size: int = None, encoder_num_layers: int = 2, encoder_dropout: float = 0.0)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/p_tuning/config.py#L29)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/p_tuning/config.py#L29)
 
 **参数：**
 
@@ -58,9 +57,9 @@ encoder_hidden_​​size (`int`) ：提示编码器的隐藏大小。
 
 encoder_num_layers (`int`) ：提示编码器的层数。
 
-encoder_dropout (`float`) ：提示编码器的丢失概率。
+encoder_dropout (`float`) : 提示编码器的dropout概率。
 
-这是存储[PromptEncoder](/docs/peft/v0.20.0/en/package_reference/p_tuning#peft.PromptEncoder)配置的配置类。
+这是存储[PromptEncoder](/docs/peft/v0.22.0/en/package_reference/p_tuning#peft.PromptEncoder)配置的配置类。
 
 ## PromptEncoder[[peft.PromptEncoder]]
 
@@ -70,11 +69,11 @@ encoder_dropout (`float`) ：提示编码器的丢失概率。
 peft.PromptEncoder(config)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/p_tuning/model.py#L24)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/p_tuning/model.py#L26)
 
 **参数：**
 
-config ([PromptEncoderConfig](/docs/peft/v0.20.0/en/package_reference/p_tuning#peft.PromptEncoderConfig)) ：提示编码器的配置。
+config ([PromptEncoderConfig](/docs/peft/v0.22.0/en/package_reference/p_tuning#peft.PromptEncoderConfig)) ：提示编码器的配置。
 
 用于生成用于 p-tuning 的虚拟令牌嵌入的提示编码器网络。
 
@@ -114,5 +113,5 @@ config ([PromptEncoderConfig](/docs/peft/v0.20.0/en/package_reference/p_tuning#p
 
 输出形状：(`batch_size`、`total_virtual_tokens`、`token_dim`)
 
-### VB-LoRA：使用向量库进行极端参数高效微调
-https://huggingface.co/docs/peft/v0.20.0/package_reference/vblora.md
+### 希拉
+https://huggingface.co/docs/peft/v0.22.0/package_reference/hira.md

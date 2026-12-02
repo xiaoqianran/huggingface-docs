@@ -80,17 +80,17 @@ trainer.train()
 peft.OFTConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 0, oft_block_size: int = 32, module_dropout: float = 0.0, target_modules: Optional[Union[list[str], str]] = None, fan_in_fan_out: bool = False, bias: Literal['none', 'all', 'oft_only'] = 'none', exclude_modules: Optional[Union[list[str], str]] = None, init_weights: bool = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, modules_to_save: Optional[list[str]] = None, coft: bool = False, eps: float = 6e-05, block_share: bool = False, use_cayley_neumann: bool = True, num_cayley_neumann_terms: int = 5)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/oft/config.py#L28)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/oft/config.py#L28)
 
 **参数：**r (`int`)：OFT 等级，每个注入层的 OFT 块数。更大的`r`会导致更稀疏的更新矩阵和更少的可训练参数。您只能指定 `r` 或 `oft_block_size`，但不能同时指定两者，因为 `r` × `oft_block_size` = 图层尺寸。为简单起见，我们让您指定 `r` 或 `oft_block_size` 并推断另一个。默认设置为`r = 0`，建议用户设置为`oft_block_size`以获得更好的清晰度。
 
-oft_block_size (`int`)：跨不同层的OFT块大小。更大的`oft_block_size`会导致更密集的更新矩阵和更多可训练的参数。选择 `oft_block_size` 可被图层的输入维度 (`in_features`) 整除，例如 4、8、16。您只能指定 `r` 或 `oft_block_size`，但不能同时指定两者，因为 `r` × `oft_block_size` = 图层维度。为简单起见，我们让您指定 `r` 或 `oft_block_size` 并推断另一个。默认设置为 `oft_block_size = 32`。use_cayley_neumann (bool) ：指定是否使用 Cayley-Neumann 参数化（高效但近似）或普通 Cayley 参数化（精确但由于矩阵逆而计算成本较高）。我们建议将其设置为`True`以获得更好的效率，但由于近似误差，性能可能会稍差。请根据您的需要测试这两个设置（`True` 和 `False`）。默认为`False`。
+oft_block_size (`int`) ：跨不同层的 OFT 块大小。更大的`oft_block_size`会导致更密集的更新矩阵和更多可训练的参数。选择 `oft_block_size` 可被图层的输入维度 (`in_features`) 整除，例如 4、8、16。您只能指定 `r` 或 `oft_block_size`，但不能同时指定两者，因为 `r` × `oft_block_size` = 图层维度。为简单起见，我们让您指定 `r` 或 `oft_block_size` 并推断另一个。默认设置为 `oft_block_size = 32`。use_cayley_neumann (bool) ：指定是否使用 Cayley-Neumann 参数化（高效但近似）或普通 Cayley 参数化（精确但由于矩阵逆而计算成本较高）。我们建议将其设置为`True`以获得更好的效率，但由于近似误差，性能可能会稍差。请根据您的需要测试这两个设置（`True` 和 `False`）。默认为`False`。
 
 module_dropout (`float`) ：乘法 dropout 概率，通过在训练期间将 OFT 块设置为恒等，类似于 LoRA 中的 dropout 层。target_modules (`Optional[Union[list[str], str]]`) ：要应用适配器的模块的名称。如果指定，则仅替换具有指定名称的模块。传递字符串时，将执行正则表达式匹配。传递字符串列表时，要么执行精确匹配，要么检查模块名称是否以任何传递的字符串结尾。如果将其指定为“全线性”，则选择所有线性模块，不包括输出层。如果未指定，将根据模型架构选择模块。如果架构未知，则会引发错误 - 在这种情况下，您应该手动指定目标模块。
 
 fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这样的权重，则将此设置为 True。
 
-bias (`str`) ：OFT 的偏置类型。可以是“无”、“全部”或“oft_only”。如果是“all”或“oft_only”，则相应的偏差将在训练期间更新。请注意，这意味着即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。except_modules (`Optional[Union[List[str], str]]`) ：不应用适配器的模块的名称。传递字符串时，将执行正则表达式匹配。传递字符串列表时，要么执行精确匹配，要么检查模块名称是否以任何传递的字符串结尾。
+bias (`str`) ：OFT 的偏置类型。可以是“无”、“全部”或“oft_only”。如果是“all”或“oft_only”，则相应的偏差将在训练期间更新。请注意，这意味着，即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。except_modules (`Optional[Union[List[str], str]]`) ：不应用适配器的模块的名称。传递字符串时，将执行正则表达式匹配。传递字符串列表时，要么执行精确匹配，要么检查模块名称是否以任何传递的字符串结尾。
 
 init_weights (`bool`) ：是否执行OFT权重的初始化。
 
@@ -100,11 +100,11 @@ Layers_pattern (`Optional[Union[List[str], str]]`) ：图层图案名称，仅�
 
 module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并保存在最终检查点中的模块列表。
 
-coft (`bool`) ：是否使用 OFT 的约束变体，默认关闭。
+coft (`bool`) ：是否使用OFT的约束变体，默认关闭。
 
 eps (`float`) : COFT 的控制强度。旋转自由度。仅当 `coft` 设置为 True 时才有效。block_share (`bool`) : 是否在块之间共享OFT参数。默认为`False`。
 
-这是存储[OFTModel](/docs/peft/v0.20.0/en/package_reference/oft#peft.OFTModel)配置的配置类。
+这是存储[OFTModel](/docs/peft/v0.22.0/en/package_reference/oft#peft.OFTModel)配置的配置类。
 
 #### check_kwargs[[peft.OFTConfig.check_kwargs]]
 
@@ -112,7 +112,7 @@ eps (`float`) : COFT 的控制强度。旋转自由度。仅当 `coft` 设置为
 check_kwargs(**kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/oft/config.py#L198)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/oft/config.py#L198)
 
 **参数：**
 
@@ -128,13 +128,13 @@ kwargs（附加关键字参数，*可选*）：传递给子类初始化的附加
 peft.OFTModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/oft/model.py#L35)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/oft/model.py#L44)
 
 **参数：**
 
 model (`torch.nn.Module`) ：适配器调谐器层将附加到的模型。
 
-config ([OFTConfig](/docs/peft/v0.20.0/en/package_reference/oft#peft.OFTConfig)) ：OFT模型的配置。
+config ([OFTConfig](/docs/peft/v0.22.0/en/package_reference/oft#peft.OFTConfig)) ：OFT模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -150,16 +150,16 @@ https://huggingface.co/papers/2306.07280
 示例：
 ```py
 >>> from diffusers import StableDiffusionPipeline
->>> from peft import OFTModel, OFTConfig
+>>> from peft import OFTConfig, get_peft_model
 
 >>> config_te = OFTConfig(
-...     r=8,
+...     oft_block_size=32,
 ...     target_modules=["k_proj", "q_proj", "v_proj", "out_proj", "fc1", "fc2"],
 ...     module_dropout=0.0,
 ...     init_weights=True,
 ... )
 >>> config_unet = OFTConfig(
-...     r=8,
+...     oft_block_size=32,
 ...     target_modules=[
 ...         "proj_in",
 ...         "proj_out",
@@ -175,11 +175,11 @@ https://huggingface.co/papers/2306.07280
 ... )
 
 >>> model = StableDiffusionPipeline.from_pretrained("runwayml/stable-diffusion-v1-5")
->>> model.text_encoder = OFTModel(model.text_encoder, config_te, "default")
->>> model.unet = OFTModel(model.unet, config_unet, "default")
+>>> model.text_encoder = get_peft_model(model.text_encoder, config_te)
+>>> model.unet = get_peft_model(model.unet, config_unet)
 ```
 
 **属性**：
 - **model** (`~torch.nn.Module`) -- 要适配的模型。
-- **peft_config** ([OFTConfig](/docs/peft/v0.20.0/en/package_reference/oft#peft.OFTConfig))：OFT 模型的配置。### LayerNorm 调整
-https://huggingface.co/docs/peft/v0.20.0/package_reference/layernorm_tuning.md
+- **peft_config** ([OFTConfig](/docs/peft/v0.22.0/en/package_reference/oft#peft.OFTConfig))：OFT 模型的配置。### 稀疏高等级适配器
+https://huggingface.co/docs/peft/v0.22.0/package_reference/shira.md

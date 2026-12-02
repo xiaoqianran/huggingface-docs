@@ -47,7 +47,7 @@ peft_config = FrodConfig(
 )
 
 model = get_peft_model(model, peft_config)
-model.print_trainable_parameters()
+model.print_healthcheck()
 ```
 
 ## FrodConfig[[peft.FrodConfig]]
@@ -58,7 +58,7 @@ model.print_trainable_parameters()
 peft.FrodConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, target_modules: Optional[Union[list[str], str]] = None, projection_prng_key: int = 0, save_projection: bool = True, frod_dropout: float = 0.0, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: Optional[list[str]] = None, init_weights: bool = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, sparse_rate: float = 0.01, regularization_alpha: float = 0.001, progressbar: bool = True, runtime_offload_base_weight: bool = False)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/frod/config.py#L24)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/frod/config.py#L24)
 
 **参数：**
 
@@ -70,7 +70,7 @@ save_projection (`bool`) : 是否将 FRoD 投影张量保存在状态字典中�
 
 frod_dropout (`float`) ：FRoD 层的 dropout 概率。fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这样的权重，则将此设置为 True。例如，gpt-2 使用 `Conv1D` 来存储 (fan_in, fan_out) 等权重，因此应将其设置为 `True`。
 
-bias (`str`) ：FRoD 的偏置类型。可以是“无”、“全部”或“frod_only”。如果是“all”或“frod_only”，则相应的偏差将在训练期间更新。请注意，这意味着即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。
+bias (`str`) ：FRoD 的偏置类型。可以是“无”、“全部”或“frod_only”。如果是“all”或“frod_only”，则相应的偏差将在训练期间更新。请注意，这意味着，即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。
 
 module_to_save (`List[str]`) ：除 FRoD 层之外的模块列表，要设置为可训练并保存在最终检查点中。
 
@@ -84,7 +84,7 @@ regularization_alpha (`float`)：从基本权重构建共享基础时使用的�
 
 Progressbar (`bool`) ：构建 FRoD 投影时是否显示进度条。在大型模型上，投影初始化可能会很慢，因为它对目标模块类别运行矩阵分解。默认为 `True`。
 
-runtime_offload_base_weight (`bool`) ：当活动 FRoD 路径不需要目标基本权重时，是否将目标基本权重保留在 CPU 上。这可以减少 GPU 内存，因为 FRoD 直接重建适应的权重，但它改变了通常的 PEFT 约定，即在移动模型或向前运行后所有基本参数都保留在加速器上。默认为 `False`。这是存储[FrodModel](/docs/peft/v0.20.0/en/package_reference/frod#peft.FrodModel)配置的配置类。
+runtime_offload_base_weight (`bool`) ：当活动 FRoD 路径不需要目标基本权重时，是否将目标基本权重保留在 CPU 上。这可以减少 GPU 内存，因为 FRoD 直接重建适应的权重，但它改变了通常的 PEFT 约定，即在移动模型或向前运行后所有基本参数都保留在加速器上。默认为 `False`。这是存储[FrodModel](/docs/peft/v0.22.0/en/package_reference/frod#peft.FrodModel)配置的配置类。
 
 论文：https://doi.org/10.1609/aaai.v40i31.39813。
 
@@ -96,7 +96,7 @@ runtime_offload_base_weight (`bool`) ：当活动 FRoD 路径不需要目标基�
 peft.FrodModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/frod/model.py#L101)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/frod/model.py#L101)
 
-### 模型
-https://huggingface.co/docs/peft/v0.20.0/package_reference/peft_model.md
+### PVeRA：基于概率向量的随机矩阵适应
+https://huggingface.co/docs/peft/v0.22.0/package_reference/pvera.md

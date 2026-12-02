@@ -35,7 +35,7 @@ BEFT 目前有以下权衡：
 peft.BeftConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, target_modules: Optional[Union[list[str], str]] = None, modules_to_save: Optional[list[str]] = None, init_weights: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/beft/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/beft/config.py#L25)
 
 **参数：**target_modules (`Optional[Union[List[str], str]]`) ：要应用适配器的模块的名称。如果指定，则仅替换具有指定名称的模块。传递字符串时，将执行正则表达式匹配。传递字符串列表时，要么执行精确匹配，要么检查模块名称是否以任何传递的字符串结尾。如果未指定，将根据模型架构选择模块。如果架构未知，则会引发错误 - 在这种情况下，您应该手动指定目标模块。
 
@@ -43,7 +43,7 @@ module_to_save (`Optional[List[str]]`) ：除 BEFT 层之外的模块列表，�
 
 init_weights (`bool`) ：是否初始化BEFT层中的向量，默认为`True`。不鼓励将其设置为 `False`。
 
-这是存储[BeftModel](/docs/peft/v0.20.0/en/package_reference/beft#peft.BeftModel)配置的配置类。
+这是存储[BeftModel](/docs/peft/v0.22.0/en/package_reference/beft#peft.BeftModel)配置的配置类。
 
 ## BeftModel[[peft.BeftModel]]
 
@@ -53,13 +53,13 @@ init_weights (`bool`) ：是否初始化BEFT层中的向量，默认为`True`。
 peft.BeftModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/beft/model.py#L26)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/beft/model.py#L26)
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
 
-config ([BeftConfig](/docs/peft/v0.20.0/en/package_reference/beft#peft.BeftConfig)) ：(BEFT) 模型的配置。
+config ([BeftConfig](/docs/peft/v0.22.0/en/package_reference/beft#peft.BeftConfig)) ：(BEFT) 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。low_cpu_mem_usage（`bool`，`optional`，默认为`False`）：在元设备上创建空适配器权重。对于加快加载过程很有用。
 
@@ -75,21 +75,20 @@ https://arxiv.org/abs/2509.15974
 
 ```py
 >>> from transformers import AutoModelForSeq2SeqLM
->>> from peft import BeftModel, BeftConfig
+>>> from peft import BeftConfig, get_peft_model
 
 >>> config = BeftConfig(
-...     peft_type="Beft",
 ...     task_type="SEQ_2_SEQ_LM",
 ...     target_modules=["v"],
 ... )
 
 >>> model = AutoModelForSeq2SeqLM.from_pretrained("t5-base")
->>> beft_model = BeftModel(model, config, adapter_name="default")
+>>> beft_model = get_peft_model(model, config)
 ```
 
 **属性**：
-- **模型** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([BeftConfig](/docs/peft/v0.20.0/en/package_reference/beft#peft.BeftConfig))：(BEFT) 模型的配置。
+- **模型** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([BeftConfig](/docs/peft/v0.22.0/en/package_reference/beft#peft.BeftConfig))：(BEFT) 模型的配置。
 
-### PVeRA：基于概率向量的随机矩阵适应
-https://huggingface.co/docs/peft/v0.20.0/package_reference/pvera.md
+### 通过 Householder Reflection Adaptation (HRA) 弥合低阶适应和正交适应之间的差距
+https://huggingface.co/docs/peft/v0.22.0/package_reference/hra.md

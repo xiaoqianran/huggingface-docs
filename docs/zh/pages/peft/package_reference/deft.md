@@ -4,10 +4,10 @@
 
 [DEFT](https://proceedings.neurips.cc/paper_files/paper/2025/hash/93a34a7138bdad95e874018d5f491cc6-Abstract-Conference.html)
 （分解高效微调）是一种用于文本到图像模型的参数高效微调方法。它
-将冻结权重矩阵 `W` 的更新分解为两个可训练组件：删除低秩的投影
-来自 `W` 的子空间，以及将新内容注入该子空间的低阶更新。该配方旨在
+将冻结权重矩阵`W`的更新分解为两个可训练组件：删除低秩的投影
+来自 `W` 的子空间，以及将新内容注入该子空间的低等级更新。该配方旨在
 平衡与目标分布对齐，从一些图像中学习新概念（个性化），并保留
-预训练模型的指令跟踪能力和可编辑性。
+预训练模型的指令跟随能力和可编辑性。
 
 具体来说，DEFT 结合了两个可训练的低秩组件：（1）到低秩补集的投影
 由低秩矩阵跨越的子空间，以及（2）低秩更新。第一个低秩矩阵定义子空间，而
@@ -54,7 +54,7 @@ DEFT 目前针对 `torch.nn.Linear` 和 `Conv1D`（例如 gpt-2，通过 `fan_in
 }
 ```
 
-如果您使用 PaRa 变体 (`para=True`)，还请引用：
+如果您使用 PaRa 变体 (`para=True`)，请同时引用：
 
 ```bibtex
 @inproceedings{chen2025personalizing,
@@ -73,7 +73,7 @@ DEFT 目前针对 `torch.nn.Linear` 和 `Conv1D`（例如 gpt-2，通过 `fan_in
 peft.DeftConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 8, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, decomposition_method: Literal['relu', 'qr'] = 'relu', init_scale: float = 1.0, alpha: Optional[int] = None, para: bool = False, fan_in_fan_out: bool = False, deft_dropout: float = 0.0, init_weights: bool = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, bias: str = 'none', modules_to_save: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/deft/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/deft/config.py#L25)
 
 **参数：**
 
@@ -81,7 +81,7 @@ r (`int`) ：跨层 DEFT 投影/注入的等级。target_modules (`Optional[Unio
 
 except_modules (`Optional[Union[List[str], str]]`) ：不应用适配器的模块的名称。传递字符串时，将执行正则表达式匹配。传递字符串列表时，要么执行精确匹配，要么检查模块名称是否以任何传递的字符串结尾。
 
-Decomposition_method (`str`) ：投影仪`P_proj`如何从`P`衍生而来。 `"relu"`（默认，非正交`P @ relu(P).T`）或`"qr"`（正交`Q_P @ Q_P.T`）。init_scale (`float`) ：应用于用于初始化注入矩阵`R`的标准差的缩放（仅在`init_weights=False`时使用）。较小的值使注入的更新在初始化时更接近于零。默认为`1.0`。
+分解方法（`str`）：投影仪`P_proj`如何从`P`衍生而来。 `"relu"`（默认，非正交`P @ relu(P).T`）或`"qr"`（正交`Q_P @ Q_P.T`）。init_scale (`float`) ：应用于用于初始化注入矩阵`R`的标准差的缩放（仅在`init_weights=False`时使用）。较小的值使注入的更新在初始化时更接近于零。默认为`1.0`。
 
 alpha (`Optional[int]`) ：注入项的缩放因子，按`alpha / r`缩放（类似于LoRA的alpha）。如果`None`，则不应用缩放（因子`1.0`）。子空间移除项不受影响。
 
@@ -99,7 +99,7 @@ bias (`str`) ：DEFT 的偏置类型。可以是 `'none'`、`'all'` 或 `'deft_o
 
 module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并保存在最终检查点中的模块列表。
 
-这是存储[DeftModel](/docs/peft/v0.20.0/en/package_reference/deft#peft.DeftModel)配置的配置类。DEFT（分解高效微调）通过残差投影更新执行知识注入。对于
+这是存储[DeftModel](/docs/peft/v0.22.0/en/package_reference/deft#peft.DeftModel)配置的配置类。DEFT（分解高效微调）通过残差投影更新执行知识注入。对于
 冻结的基础权重`W`，低阶投影方向`P`（形状`out_features x r`）和注入矩阵
 学习了`R`（形状`r x in_features`）。调整后的权重为`W' = (I - P_proj) @ W + Q_P @ R`，其中
 投影仪`P_proj`根据`decomposition_method`衍生自`P`：
@@ -107,7 +107,7 @@ module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并
 - `"relu"`（默认）：`Q_P = P`、`P_proj = P @ relu(P).T`（非正交投影）
 - `"qr"`: `Q_P = qr(P)`, `P_proj = Q_P @ Q_P.T`（正交投影）
 
-默认情况下 (`init_weights=True`) `R` 已初始化，因此更新是初始化时的精确身份（调整后的权重）
+默认情况下 (`init_weights=True`) `R` 已初始化，因此更新是 init 时的精确身份（调整后的权重）
 等于`W`），因此训练从预训练的权重开始并学习注入。
 
 ## DeftModel[[peft.DeftModel]]
@@ -118,13 +118,13 @@ module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并
 peft.DeftModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/deft/model.py#L27)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/deft/model.py#L27)
 
 **参数：**
 
 model (`torch.nn.Module`) ：适配器调谐器层将附加到的模型。
 
-config ([DeftConfig](/docs/peft/v0.20.0/en/package_reference/deft#peft.DeftConfig)) ：DEFT模型的配置。
+config ([DeftConfig](/docs/peft/v0.22.0/en/package_reference/deft#peft.DeftConfig)) ：DEFT模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -134,13 +134,13 @@ low_cpu_mem_usage（`bool`，`optional`，默认为`False`）：在元设备上�
 
 DEFT 模型。从预训练模型创建 DEFT（分解高效微调）模型。
 
-DEFT 冻结基本权重，并根据目标模块学习低秩投影方向 `P` 和注入
+DEFT 冻结基本权重并针对每个目标模块学习低秩投影方向`P` 和注入
 矩阵`R`。有效权重变为`(I - P_proj) @ W + Q_P @ R`，将`W`的一个子空间替换为新的
-注入的内容（有关可用的 `decomposition_method` 变体，请参阅 [DeftConfig](/docs/peft/v0.20.0/en/package_reference/deft#peft.DeftConfig)）。
+注入的内容（有关可用的 `decomposition_method` 变体，请参阅 [DeftConfig](/docs/peft/v0.22.0/en/package_reference/deft#peft.DeftConfig)）。
 
 **属性**：
 - **model** (`~torch.nn.Module`) -- 要适配的模型。
-- **peft_config** ([DeftConfig](/docs/peft/v0.20.0/en/package_reference/deft#peft.DeftConfig))：DEFT 模型的配置。
+- **peft_config** ([DeftConfig](/docs/peft/v0.22.0/en/package_reference/deft#peft.DeftConfig))：DEFT 模型的配置。
 
-### 辅助方法
-https://huggingface.co/docs/peft/v0.20.0/package_reference/helpers.md
+### VerA：基于向量的随机矩阵适应
+https://huggingface.co/docs/peft/v0.22.0/package_reference/vera.md

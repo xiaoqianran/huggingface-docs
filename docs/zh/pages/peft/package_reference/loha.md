@@ -6,11 +6,11 @@
 
 导航文本到图像定制：从 LyCORIS 微调到模型评估
 
-低秩哈达玛积 ([LoHa](https://huggingface.co/papers/2108.06098)) 与 LoRA 类似，不同之处在于它用更多低秩矩阵来逼近大权重矩阵，并将它们与哈达玛积结合起来。该方法比 LoRA 的参数效率更高，并且实现了可比的性能。 LoHa 最初是为联邦学习 (FedPara) 提出的，但作为通用 PEFT 方法效果很好，并且特别适用于微调图像生成模型（例如稳定扩散）。
+低秩哈达玛积 ([LoHa](https://huggingface.co/papers/2108.06098)) 与 LoRA 类似，不同之处在于它用更多低秩矩阵来逼近大权重矩阵，并将它们与哈达玛积结合起来。该方法比 LoRA 的参数效率更高，并且达到了可比的性能。 LoHa 最初是为联邦学习 (FedPara) 提出的，但作为通用 PEFT 方法效果很好，并且特别适用于微调图像生成模型（例如稳定扩散）。
 
 > **注：** LoHa 是 [LyCORIS](./adapter_utils) 适配器系列的一部分。它的近亲[LoKr](./lokr)使用克罗内克积而不是哈达玛积。
 
-论文摘要是：*在这项工作中，我们提出了一种通信高效的参数化 FedPara，用于联邦学习 (FL)，以克服频繁模型上传和下载的负担。我们的方法使用低秩权重和哈达玛乘积重新参数化层的权重参数。与传统的低秩参数化相比，我们的 FedPara 方法不受低秩约束的限制，因此具有更大的容量。这一特性使得能够实现相当的性能，同时所需的通信成本比具有原始层的模型低 3 到 10 倍，这是传统的低秩方法无法实现的。通过与其他高效的 FL 优化器相结合，我们的方法的效率可以进一步提高。此外，我们将我们的方法扩展到个性化 FL 应用程序 pFedPara，它将参数分为全局参数和局部参数。我们证明，pFedPara 的参数数量比竞争性个性化 FL 方法要少三倍多。*低秩分解会影响性能，因为权重更新仅限于低秩空间，这会限制模型的表达能力。但是，您不一定要使用更大的等级，因为它会增加可训练参数的数量。为了解决这个问题，LoHa 被应用于扩散模型，其中生成不同图像的能力是一个重要的考虑因素。 LoHa 还应该适用于一般模型类型，但 PEFT 目前尚未实现对嵌入层的支持。
+论文摘要是：*在这项工作中，我们提出了一种通信高效的参数化 FedPara，用于联邦学习 (FL)，以克服频繁模型上传和下载的负担。我们的方法使用低秩权重和哈达玛乘积重新参数化层的权重参数。与传统的低秩参数化相比，我们的 FedPara 方法不受低秩约束的限制，因此具有更大的容量。这一特性使得能够实现相当的性能，同时所需的通信成本比具有原始层的模型低 3 到 10 倍，这是传统的低秩方法无法实现的。通过与其他高效的 FL 优化器相结合，我们的方法的效率可以进一步提高。此外，我们将我们的方法扩展到个性化 FL 应用程序 pFedPara，它将参数分为全局参数和局部参数。我们证明，pFedPara 的参数数量比竞争性个性化 FL 方法要少三倍以上。*低秩分解会影响性能，因为权重更新仅限于低秩空间，这会限制模型的表达能力。但是，您不一定要使用更大的等级，因为它会增加可训练参数的数量。为了解决这个问题，LoHa 被应用于扩散模型，其中生成不同图像的能力是一个重要的考虑因素。 LoHa 还应该适用于一般模型类型，但 PEFT 目前尚未实现对嵌入层的支持。
 
 LoHa 使用 [Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices))（逐元素乘积）而不是矩阵乘积。 $\Delta W$ 由四个较小的矩阵表示，而不是像 LoRA 中那样由两个较小的矩阵表示，并且每对这些低秩矩阵都与 Hadamard 乘积相结合。因此，$\Delta W$ 可以具有相同数量的可训练参数，但具有更高的秩和表达能力。
 
@@ -46,7 +46,7 @@ config_unet = LoHaConfig(
 
 pipeline = StableDiffusionPipeline.from_pretrained("runwayml/stable-diffusion-v1-5")
 pipeline.unet = get_peft_model(pipeline.unet, config_unet)
-pipeline.unet.print_trainable_parameters()
+pipeline.unet.print_healthcheck()
 ```
 
 ## 基准概述
@@ -68,7 +68,7 @@ pipeline.unet.print_trainable_parameters()
 peft.LoHaConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, rank_pattern: Optional[dict] = <factory>, alpha_pattern: Optional[dict] = <factory>, r: int = 8, alpha: int = 8, rank_dropout: float = 0.0, module_dropout: float = 0.0, use_effective_conv2d: bool = False, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, init_weights: bool = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, modules_to_save: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/loha/config.py#L24)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/loha/config.py#L24)
 
 **参数：**
 
@@ -94,7 +94,7 @@ alpha_pattern (`dict`) ：从图层名称或正则表达式到 alpha 的映射�
 
 module_to_save (`Optional[List[str]]`) ：除了适配器层之外要设置为可训练并保存在最终检查点中的模块列表。
 
-这是存储[LoHaModel](/docs/peft/v0.20.0/en/package_reference/loha#peft.LoHaModel)配置的配置类。
+这是存储[LoHaModel](/docs/peft/v0.22.0/en/package_reference/loha#peft.LoHaModel)配置的配置类。
 
 ## LoHaModel[[peft.LoHaModel]]
 
@@ -104,11 +104,11 @@ module_to_save (`Optional[List[str]]`) ：除了适配器层之外要设置为�
 peft.LoHaModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/loha/model.py#L27)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/loha/model.py#L27)
 
 **参数：**
 
-model (`torch.nn.Module`) ：适配器调谐器层将附加到的模型。config ([LoHaConfig](/docs/peft/v0.20.0/en/package_reference/loha#peft.LoHaConfig)) ：LoHa 模型的配置。
+model (`torch.nn.Module`) ：适配器调谐器层将附加到的模型。config ([LoHaConfig](/docs/peft/v0.22.0/en/package_reference/loha#peft.LoHaConfig)) ：LoHa 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -125,11 +125,11 @@ https://github.com/KohakuBlueleaf/LyCORIS/blob/eb460098187f752a5d66406d3affade6f
 示例：
 ```py
 >>> from diffusers import StableDiffusionPipeline
->>> from peft import LoHaModel, LoHaConfig
+>>> from peft import LoHaConfig, get_peft_model
 
 >>> config_te = LoHaConfig(
 ...     r=8,
-...     lora_alpha=32,
+...     alpha=32,
 ...     target_modules=["k_proj", "q_proj", "v_proj", "out_proj", "fc1", "fc2"],
 ...     rank_dropout=0.0,
 ...     module_dropout=0.0,
@@ -137,7 +137,7 @@ https://github.com/KohakuBlueleaf/LyCORIS/blob/eb460098187f752a5d66406d3affade6f
 ... )
 >>> config_unet = LoHaConfig(
 ...     r=8,
-...     lora_alpha=32,
+...     alpha=32,
 ...     target_modules=[
 ...         "proj_in",
 ...         "proj_out",
@@ -155,13 +155,13 @@ https://github.com/KohakuBlueleaf/LyCORIS/blob/eb460098187f752a5d66406d3affade6f
 ... )
 
 >>> model = StableDiffusionPipeline.from_pretrained("runwayml/stable-diffusion-v1-5")
->>> model.text_encoder = LoHaModel(model.text_encoder, config_te, "default")
->>> model.unet = LoHaModel(model.unet, config_unet, "default")
+>>> model.text_encoder = get_peft_model(model.text_encoder, config_te)
+>>> model.unet = get_peft_model(model.unet, config_unet)
 ```
 
 **属性**：
 - **model** (`~torch.nn.Module`) -- 要适配的模型。
-- **peft_config** ([LoHaConfig](/docs/peft/v0.20.0/en/package_reference/loha#peft.LoHaConfig))：LoHa 模型的配置。
+- **peft_config** ([LoHaConfig](/docs/peft/v0.22.0/en/package_reference/loha#peft.LoHaConfig))：LoHa 模型的配置。
 
-### 多肌球
-https://huggingface.co/docs/peft/v0.20.0/package_reference/poly.md
+### 超级调整
+https://huggingface.co/docs/peft/v0.22.0/package_reference/supertuning.md

@@ -29,8 +29,8 @@
       "translatedAt": "2026-11-30T20:07:58.664Z"
     },
     "hub/agent-traces.md": {
-      "hash": "c59a917a6f387e7a83761946dbd9738759d03b53",
-      "translatedAt": "2026-11-30T20:08:01.872Z"
+      "hash": "d5dee2972ee77da05fd0ec5bece4e551b8d03c60",
+      "translatedAt": "2026-12-02T04:16:00.238Z"
     },
     "hub/index.md": {
       "hash": "f3ebde60692c5fea0143fbe5e79a4ffe2e5ccd1a",
@@ -81,8 +81,8 @@
       "translatedAt": "2026-11-30T20:08:30.456Z"
     },
     "hub/audit-logs.md": {
-      "hash": "fb78e38bc3ec6df8b78ab8e32c022944832dc375",
-      "translatedAt": "2026-11-30T20:08:22.261Z"
+      "hash": "f8c3ce94fd982ec5510400f493b0196122f94917",
+      "translatedAt": "2026-12-02T04:16:03.967Z"
     },
     "hub/billing.md": {
       "hash": "990078238644b9a6f265322043d8adc9cb9aec25",
@@ -321,8 +321,8 @@
       "translatedAt": "2026-10-29T14:07:24.654Z"
     },
     "hub/enterprise-service-accounts.md": {
-      "hash": "1204bd2ec2f8cae321e6f6742936cbc3c5024938",
-      "translatedAt": "2026-11-30T20:10:19.016Z"
+      "hash": "d2c7b5ab420eed4e98e565b4a9294171e2e914cc",
+      "translatedAt": "2026-12-02T04:16:03.255Z"
     },
     "hub/enterprise-network-security.md": {
       "hash": "4b6a38cb1892b9720a6c28330f88e4900c6975cf",
@@ -693,8 +693,8 @@
       "translatedAt": "2026-11-30T20:12:59.668Z"
     },
     "hub/security-secrets.md": {
-      "hash": "6e689b2b4ec9abcc68305ce305cff283decd29ba",
-      "translatedAt": "2026-11-30T20:13:02.031Z"
+      "hash": "0f9de044e3216ba812a32496194bbd0c6b740edb",
+      "translatedAt": "2026-12-02T04:16:02.812Z"
     },
     "hub/security-sso-azure-oidc.md": {
       "hash": "d09493b279fc8650e289da1374c11d181b1e20fd",
@@ -749,8 +749,8 @@
       "translatedAt": "2026-11-30T20:13:09.300Z"
     },
     "hub/security-sso-user-management.md": {
-      "hash": "c9af57bb885568c7adcb8fb48e99f3d3d993af0a",
-      "translatedAt": "2026-11-30T20:13:13.657Z"
+      "hash": "8177aea8225c3a1c85fefc653a408bcf4537deac",
+      "translatedAt": "2026-12-02T04:16:07.788Z"
     },
     "hub/sentence-transformers.md": {
       "hash": "cda3ac0cd4af867fb6d4df49bb0d0d6a510942c4",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "55e730d2a91d384462d5571f7b879ac030056106",
-      "translatedAt": "2026-11-30T20:14:59.919Z"
+      "hash": "5e75aca627b0ad456c883f998d8bc4c72ca38b3e",
+      "translatedAt": "2026-12-02T04:16:18.336Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -1585,12 +1585,12 @@
       "translatedAt": "2026-11-30T20:15:30.760Z"
     },
     "peft/guides/peft_model_config.md": {
-      "hash": "177e93cb9508b10919f923f5a2904e4a2749f393",
-      "translatedAt": "2026-09-15T12:37:13.361Z"
+      "hash": "a4338f3cf9ee6ce369c701d9d32d1ee74a506fff",
+      "translatedAt": "2026-12-02T04:16:12.534Z"
     },
     "peft/developer_guides/troubleshooting.md": {
-      "hash": "62d23d366d46a77b7de10a0db5f87ac574d2b7d1",
-      "translatedAt": "2026-09-15T12:37:16.889Z"
+      "hash": "329ff4a75ebf9765d15695deb5a46771a391da92",
+      "translatedAt": "2026-12-02T04:16:26.333Z"
     },
     "peft/package_reference/adalora.md": {
       "hash": "66a15df45d784ed47ae369cd3ac5fb47b8b3a426",
@@ -1601,200 +1601,200 @@
       "translatedAt": "2026-11-30T20:15:36.688Z"
     },
     "peft/package_reference/adamss.md": {
-      "hash": "dfb8bf7932aa4c2b5805f4fff4d06e82ad328f93",
-      "translatedAt": "2026-08-11T13:57:51.780Z"
+      "hash": "a90c5cd8da60e81bab984c144c1efd2a10d8084b",
+      "translatedAt": "2026-12-02T04:16:22.226Z"
     },
     "peft/package_reference/auto_class.md": {
       "hash": "47ea03fe5664ddac6ebd0e2d071e27f967f4de3a",
       "translatedAt": "2026-11-30T20:15:42.197Z"
     },
     "peft/package_reference/beft.md": {
-      "hash": "7ff7f5727640ca10f519095a70c71f5b9ddf6be4",
-      "translatedAt": "2026-08-11T13:57:52.996Z"
+      "hash": "f9d120e9aa1ea4a9636aa1be8ca206aac6f3777d",
+      "translatedAt": "2026-12-02T04:16:21.126Z"
     },
     "peft/package_reference/c3a.md": {
-      "hash": "0abec0a6bc0adad73bf654f0c8c3847b76b1b370",
-      "translatedAt": "2026-08-11T13:57:54.030Z"
+      "hash": "fc6802790b5d5ba23221aeb8578a7481620ad8ef",
+      "translatedAt": "2026-12-02T04:16:27.604Z"
     },
     "peft/package_reference/cartridges.md": {
-      "hash": "92718e3a588229bfed7c230b0858db096215e037",
-      "translatedAt": "2026-08-11T13:57:54.496Z"
+      "hash": "7ef4311305b6b180ff43f23da82bfd17e7fac397",
+      "translatedAt": "2026-12-02T04:16:30.510Z"
     },
     "peft/package_reference/boft.md": {
-      "hash": "478cafeed47b23e43a326e7ab9224043fbd4aeb4",
-      "translatedAt": "2026-08-11T13:57:54.655Z"
+      "hash": "032cd5b1bca0d78da70545d6a823f11db757e3dc",
+      "translatedAt": "2026-12-02T04:16:28.449Z"
     },
     "peft/package_reference/config.md": {
-      "hash": "0f9c5e3f7e501b908ba0668185e2b7e3b140ee38",
-      "translatedAt": "2026-08-11T13:57:55.269Z"
+      "hash": "d65a839574b81b3ef17c5f6adacfc513769af59d",
+      "translatedAt": "2026-12-02T04:16:30.379Z"
     },
     "peft/package_reference/cpt.md": {
-      "hash": "7a0c2223c6c63be9f0c19fa19eb85db617224b8e",
-      "translatedAt": "2026-08-11T13:57:56.184Z"
+      "hash": "b86a3f32e6d32dce7779d2b28b8fa39f50867de4",
+      "translatedAt": "2026-12-02T04:16:36.092Z"
     },
     "peft/package_reference/deft.md": {
-      "hash": "8ac01b7b01629dcd5ce076a3653c105807584bda",
-      "translatedAt": "2026-08-11T13:57:57.453Z"
+      "hash": "c29f1cc105ab0b0bdf9e31d463c6caa12a43fdb4",
+      "translatedAt": "2026-12-02T04:16:36.810Z"
     },
     "peft/package_reference/delora.md": {
-      "hash": "f575a0a96a0a1d41c13d9ded49756e03dc7004b1",
-      "translatedAt": "2026-08-11T13:57:57.865Z"
+      "hash": "06f466d370e891b0564e367e9efc1210bff3b58d",
+      "translatedAt": "2026-12-02T04:16:32.996Z"
     },
     "peft/package_reference/fourierft.md": {
-      "hash": "af2e8a71b77541d39cafe361ee8b2ca164f080d3",
-      "translatedAt": "2026-08-11T13:57:58.724Z"
+      "hash": "608216d4808988fb31268d23ab97d2362dcfe69c",
+      "translatedAt": "2026-12-02T04:16:39.665Z"
     },
     "peft/package_reference/frod.md": {
-      "hash": "db865a716ddcea8d7ab302fcb2e29ade8205922c",
-      "translatedAt": "2026-08-11T13:57:59.290Z"
+      "hash": "c1d0919ff1295b2e7130c29a2da080ee6c3c7eaa",
+      "translatedAt": "2026-12-02T04:16:39.655Z"
     },
     "peft/package_reference/functional.md": {
-      "hash": "bb84b8076048e9e6940bed41b38e84cb8d1a8a45",
-      "translatedAt": "2026-08-11T13:58:00.408Z"
+      "hash": "811d777555ef91ae289c2a13d1b90e02fbe3eee8",
+      "translatedAt": "2026-12-02T04:16:42.101Z"
     },
     "peft/package_reference/glora.md": {
-      "hash": "6cd953ed39163701425cd5f5d1d12bfde7fe4b6a",
-      "translatedAt": "2026-08-11T13:58:00.410Z"
+      "hash": "7a75fb379723e182cca889c4c7428960eac778b4",
+      "translatedAt": "2026-12-02T04:16:42.631Z"
     },
     "peft/package_reference/gralora.md": {
-      "hash": "634e720a2db99a9dbcd321b1ef316d6365cd9c9c",
-      "translatedAt": "2026-08-11T13:58:02.148Z"
+      "hash": "ae9866aebfb33e403834bc603a00562815385189",
+      "translatedAt": "2026-12-02T04:16:46.013Z"
     },
     "peft/package_reference/helpers.md": {
-      "hash": "8da364aea8ed4d08d009c25fea45dafcb1fe1cd5",
-      "translatedAt": "2026-08-11T13:58:03.300Z"
+      "hash": "19162cbf04e7578da17efca20650e42d0f673d04",
+      "translatedAt": "2026-12-02T04:16:45.230Z"
     },
     "peft/package_reference/hira.md": {
-      "hash": "3c2e37e83b47f64e630e012b0cad411bfe54dcdf",
-      "translatedAt": "2026-08-11T13:58:03.314Z"
+      "hash": "cbf184c8ebe714fdb5fc5d6d52572db83a879cd5",
+      "translatedAt": "2026-12-02T04:16:46.086Z"
     },
     "peft/package_reference/hotswap.md": {
-      "hash": "6a8d114c5451140baae3d6774421f5bb6e734561",
-      "translatedAt": "2026-08-11T13:58:03.697Z"
+      "hash": "840b03ad752b557420ed8da5fed1422fb1fdeffb",
+      "translatedAt": "2026-12-02T04:16:51.517Z"
     },
     "peft/package_reference/layernorm_tuning.md": {
-      "hash": "951c3544ee8936a7364c1dbe2396fa9465475571",
-      "translatedAt": "2026-08-11T13:58:05.153Z"
+      "hash": "248dab3ea7079c877eb8c4857dce05064e7ea013",
+      "translatedAt": "2026-12-02T04:16:55.139Z"
     },
     "peft/package_reference/hra.md": {
-      "hash": "352eb36715a2335328927cf6521499f3dccec5cf",
-      "translatedAt": "2026-08-11T13:58:05.429Z"
+      "hash": "e42c83463edd495de1ec32e8650afc7e7cf40abe",
+      "translatedAt": "2026-12-02T04:16:51.489Z"
     },
     "peft/package_reference/ia3.md": {
-      "hash": "8e35aeafac56ad539007dfd6102249eb0e7c7961",
-      "translatedAt": "2026-08-11T13:58:06.351Z"
+      "hash": "6d4cd0eaf21da736363bee27c577bb1a5cdf5478",
+      "translatedAt": "2026-12-02T04:16:51.455Z"
     },
     "peft/package_reference/llama_adapter.md": {
-      "hash": "4dcb2c6305050f1b4f71f4228decb3c94765b968",
-      "translatedAt": "2026-08-11T13:58:06.756Z"
+      "hash": "931c8df84872bd3cc4a0224e5b77b5c4bce495df",
+      "translatedAt": "2026-12-02T04:16:54.066Z"
     },
     "peft/package_reference/lily.md": {
-      "hash": "33a3cff6bfdfea3639c499e3b2428388fe5f907e",
-      "translatedAt": "2026-08-11T13:58:08.386Z"
+      "hash": "cfaeafa989873118d7686f9c834024d78971fa87",
+      "translatedAt": "2026-12-02T04:17:00.402Z"
     },
     "peft/package_reference/loha.md": {
-      "hash": "6fe8d2750b50bbf8d617559c8308338cccea26f6",
-      "translatedAt": "2026-08-11T13:58:08.719Z"
+      "hash": "edea64eff1e3759c32eabffad2bb3417bda697ce",
+      "translatedAt": "2026-12-02T04:16:58.614Z"
     },
     "peft/package_reference/lokr.md": {
-      "hash": "00c12940e1eee86eeb9c7de61974fa6fb9db03c5",
-      "translatedAt": "2026-08-11T13:58:08.851Z"
+      "hash": "4e69b25a34828ff5ef14634cf1a8935d951c9595",
+      "translatedAt": "2026-12-02T04:16:59.125Z"
     },
     "peft/package_reference/lora_variant_bdlora.md": {
-      "hash": "2b53bf5ec3d74df877740bbc141b50ec1e425799",
-      "translatedAt": "2026-08-11T13:58:09.456Z"
+      "hash": "361e8e0c09e369a48850b3a302d34f22bf49ff85",
+      "translatedAt": "2026-12-02T04:17:02.984Z"
     },
     "peft/package_reference/lora_variant_dora.md": {
-      "hash": "66a11a987b2e6684004a0b80cb6015fe4e17fbde",
-      "translatedAt": "2026-08-11T13:58:10.242Z"
+      "hash": "a3bd5cf2cf5f7a56de0631d364ab29624e71cc97",
+      "translatedAt": "2026-12-02T04:17:04.059Z"
     },
     "peft/package_reference/lora_variant_monteclora.md": {
-      "hash": "fed7711a4cf54b24799a88d5299427f885866761",
-      "translatedAt": "2026-08-11T13:58:10.581Z"
+      "hash": "f622a017f6d2800305802b42d199cc95af0b6f9a",
+      "translatedAt": "2026-12-02T04:17:07.333Z"
     },
     "huggingface_hub/package_reference/hf_api.md": {
       "hash": "b49a2d4bf489cc49b7761476219fbe947f4d5ca1",
       "translatedAt": "2026-11-27T17:26:52.502Z"
     },
     "peft/package_reference/merge_utils.md": {
-      "hash": "cc7b2c3cad3295a209bab1d9c67c9ac5182eb876",
-      "translatedAt": "2026-08-11T13:58:11.882Z"
+      "hash": "0c7e8c2eda389da5bc84b0c112d0ce6a002f6c9f",
+      "translatedAt": "2026-12-02T04:17:11.591Z"
     },
     "peft/package_reference/miss.md": {
-      "hash": "8f65011cdd5541ffcd95fadcf259f3554b6d9fff",
-      "translatedAt": "2026-08-11T13:58:12.783Z"
+      "hash": "85d4b4b4ccc04d81b4fafe07e49184a353c2ab54",
+      "translatedAt": "2026-12-02T04:17:17.008Z"
     },
     "peft/package_reference/multitask_prompt_tuning.md": {
-      "hash": "1a3d061b105b2fb4387ea5d2b5c20c8b9f5197c5",
-      "translatedAt": "2026-08-11T13:58:13.074Z"
+      "hash": "e4c5561a981c1e6210398261028b2b333a4c9b15",
+      "translatedAt": "2026-12-02T04:17:15.028Z"
     },
     "peft/package_reference/osf.md": {
-      "hash": "9f10eb4be96a1defdb357d8fbc1acc5d98111cf6",
-      "translatedAt": "2026-08-11T13:58:15.186Z"
+      "hash": "9b6aea531237dbc7007bb770fe90fce4a3cf2387",
+      "translatedAt": "2026-12-02T04:17:22.581Z"
     },
     "peft/package_reference/lora_conversion.md": {
-      "hash": "71389c279cb84f2b83b063c3f0c8f2cd1a9b999d",
-      "translatedAt": "2026-08-11T13:58:15.654Z"
+      "hash": "ff60597cdfe8de13ce928dc7588be0244d783f77",
+      "translatedAt": "2026-12-02T04:17:12.779Z"
     },
     "peft/package_reference/oft.md": {
-      "hash": "91b47934df0c69e4efb59c16965677face624a66",
-      "translatedAt": "2026-08-11T13:58:15.729Z"
+      "hash": "728f998bf4474bdb70a3ef60d631e53a38ef109a",
+      "translatedAt": "2026-12-02T04:17:23.831Z"
     },
     "peft/package_reference/p_tuning.md": {
-      "hash": "5267fcc71a9dd88755dbb5f25e4fc8bcd1aaf86c",
-      "translatedAt": "2026-08-11T13:58:16.757Z"
+      "hash": "1e3732afc9c9fa0b2c4b4588ec8a9aa0c1822827",
+      "translatedAt": "2026-12-02T04:17:29.680Z"
     },
     "peft/package_reference/peft_types.md": {
-      "hash": "61adb77a1a0d2cc2e3c6b440987dead09065d62a",
-      "translatedAt": "2026-08-11T13:58:17.137Z"
+      "hash": "26df0c8b5d9ddca736bae0bb01e007ccbadebcdc",
+      "translatedAt": "2026-12-02T04:17:30.657Z"
     },
     "peft/package_reference/peanut.md": {
-      "hash": "af60144eb17530108b182373f161fa21f4639ba4",
-      "translatedAt": "2026-08-11T13:58:17.428Z"
+      "hash": "4fa1f0b5871b7486d39dd2716da35f6f03de5c2f",
+      "translatedAt": "2026-12-02T04:17:29.810Z"
     },
     "peft/package_reference/poly.md": {
-      "hash": "4fadda7b513df29ccfa87b0e79cd8953fc7de789",
-      "translatedAt": "2026-08-11T13:58:19.269Z"
+      "hash": "93bc9f65f445530ed784035de2360fe6ee6be26d",
+      "translatedAt": "2026-12-02T04:17:34.356Z"
     },
     "peft/package_reference/prefix_tuning.md": {
-      "hash": "8cae8ffb0ab8e485335223ca477c425cfde3ee76",
-      "translatedAt": "2026-08-11T13:58:19.972Z"
+      "hash": "bb9a0b0607b2619382aaaafda8bf79b753fb67bb",
+      "translatedAt": "2026-12-02T04:17:38.857Z"
     },
     "peft/package_reference/prompt_tuning.md": {
-      "hash": "590ab1447b715631aca9e1dc018084229f411d26",
-      "translatedAt": "2026-08-11T13:58:20.868Z"
+      "hash": "5747bb3048ca3ee64a45be2777e5085032ec4d54",
+      "translatedAt": "2026-12-02T04:17:41.154Z"
     },
     "peft/package_reference/psoft.md": {
-      "hash": "5b1e4ab3718cb282aec401c7d8739562d2c9d623",
-      "translatedAt": "2026-08-11T13:58:23.485Z"
+      "hash": "fba28efaf570650a88f60bd3d244097f0a6b580a",
+      "translatedAt": "2026-12-02T04:17:48.542Z"
     },
     "peft/package_reference/pvera.md": {
-      "hash": "7f6270995a1330b10c008f390acbe954f4ed82c8",
-      "translatedAt": "2026-08-11T13:58:23.496Z"
+      "hash": "4502f6c6a5314ae95fea75d12d4f63388e38bb87",
+      "translatedAt": "2026-12-02T04:17:52.362Z"
     },
     "peft/package_reference/road.md": {
-      "hash": "fb8c867f3205e6b40cb64ae24c9e5ca906967b4f",
-      "translatedAt": "2026-08-11T13:58:24.935Z"
+      "hash": "e6fa6aeeebc502ce09f2e39b674c621c46bfea9b",
+      "translatedAt": "2026-12-02T04:18:01.394Z"
     },
     "peft/package_reference/shira.md": {
-      "hash": "0a1dccb401d39f9838f788f1bf8a7065bd212d43",
-      "translatedAt": "2026-08-11T13:58:26.495Z"
+      "hash": "261a045b2d9cefbf799fa9aa2cd24428d9c1695e",
+      "translatedAt": "2026-12-02T04:18:06.242Z"
     },
     "peft/package_reference/randlora.md": {
-      "hash": "33c1f26c43fa0bb6649c19bf227d49b6dff7feba",
-      "translatedAt": "2026-08-11T13:58:27.131Z"
+      "hash": "363b7ae8d8f97259c425de8ee3af7e7c7501305e",
+      "translatedAt": "2026-12-02T04:17:59.182Z"
     },
     "peft/package_reference/trainable_tokens.md": {
       "hash": "fe6bcd1cbdede6317cf23f53eab515cfca7de978",
       "translatedAt": "2026-08-11T13:58:28.660Z"
     },
     "peft/package_reference/tinylora.md": {
-      "hash": "c4a00d629a5965f42a34d36d51382085a96b380a",
-      "translatedAt": "2026-08-11T13:58:29.006Z"
+      "hash": "cf85cf329fd03bbdc6f0ea9f4e2fcc4ab92949c1",
+      "translatedAt": "2026-12-02T04:18:10.269Z"
     },
     "peft/package_reference/peft_model.md": {
-      "hash": "0756b96664eb6a0ccacedc8475a19d1b8e500660",
-      "translatedAt": "2026-08-11T13:58:29.990Z"
+      "hash": "b1653e17e80885c73ceeb73da835070a84036e9b",
+      "translatedAt": "2026-12-02T04:18:06.746Z"
     },
     "peft/package_reference/unilora.md": {
       "hash": "a1f68a136d5a2d9824a057ae21bf2f357f9face1",
@@ -1833,8 +1833,8 @@
       "translatedAt": "2026-08-11T13:58:36.160Z"
     },
     "peft/package_reference/lora.md": {
-      "hash": "13a5ba4558fe4fced43601f5a70d090b92ee4efd",
-      "translatedAt": "2026-08-11T13:58:38.475Z"
+      "hash": "6b6e44558e3e37a1346af1eebeffeba112313f5c",
+      "translatedAt": "2026-12-02T04:18:13.179Z"
     },
     "trl/a2po_trainer.md": {
       "hash": "05abbbca0ac6d76b98a15a3c059fea9e65a881fc",
@@ -2121,11 +2121,11 @@
       "failed": true
     }
   },
-  "updatedAt": "2026-11-30T20:17:23.646Z",
+  "updatedAt": "2026-12-02T04:18:13.179Z",
   "stats": {
-    "translated": 228,
-    "skipped": 119,
-    "failed": 53,
+    "translated": 55,
+    "skipped": 345,
+    "failed": 0,
     "total": 400
   }
 }

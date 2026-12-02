@@ -30,10 +30,10 @@ $$
 #### peft.GloraConfig[[peft.GloraConfig]]
 
 ```python
-peft.GloraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 8, target_modules: typing.Union[str, list[str], NoneType] = None, bias: str = 'none', modules_to_save: typing.Optional[list[str]] = None, config_A_B: typing.Literal['lora', 'vector', 'constant', 'none'] = 'lora', config_C: typing.Literal['lora', 'vector', 'none'] = 'lora', config_D_E: typing.Literal['vector', 'constant', 'none'] = 'constant', init_weights: bool = True)
+peft.GloraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 8, target_modules: list[str] | str | None = None, bias: str = 'none', modules_to_save: list[str] | None = None, config_A_B: typing.Literal['lora', 'vector', 'constant', 'none'] = 'lora', config_C: typing.Literal['lora', 'vector', 'none'] = 'lora', config_D_E: typing.Literal['vector', 'constant', 'none'] = 'constant', init_weights: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/glora/config.py#L23)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/glora/config.py#L23)
 
 **参数：**
 
@@ -47,7 +47,7 @@ config_C (`str`) ：C 矩阵的参数化（权重与偏差耦合：b += W0 @ C�
 
 config_D_E (`str`)：D 和 E 标量的参数化（偏差乘法和加法校正）。不支持 `lora`，因为 D 和 E 是偏置大小的向量，而不是矩阵。有效值：`vector`、`constant`、`none`。init_weights (`bool`) ：如果为 True（默认），则将 GLoRA 初始化为无操作（零）。如果为 False，则使用 kaiming 初始化，因此适配器不是无操作的。
 
-这是存储[GloraModel](/docs/peft/v0.20.0/en/package_reference/glora#peft.GloraModel)配置的配置类。
+这是存储[GloraModel](/docs/peft/v0.22.0/en/package_reference/glora#peft.GloraModel)配置的配置类。
 
 Glora 将冻结线性层 W0 修改为：`W_eff = W0 + W0 * A + B` 和 `b_eff = b0 + b0 * D + E + W0 @ C`。
 
@@ -80,7 +80,7 @@ Glora 将冻结线性层 W0 修改为：`W_eff = W0 + W0 * A + B` 和 `b_eff = b
 peft.GloraModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/glora/model.py#L34)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/glora/model.py#L34)
 
 从预训练的 Transformer 模型创建通用低阶适配器 (GLoRA) 模型。
 
@@ -96,13 +96,13 @@ peft.GloraModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], ad
 peft.tuners.glora.GloraLayer(base_layer: nn.Module, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/glora/layer.py#L103)#### peft.tuners.glora.GloraLinear[[peft.tuners.glora.GloraLinear]]
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/glora/layer.py#L103)#### peft.tuners.glora.GloraLinear[[peft.tuners.glora.GloraLinear]]
 
 ```python
 peft.tuners.glora.GloraLinear(base_layer: nn.Module, adapter_name: str, config, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/glora/layer.py#L298)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/glora/layer.py#L298)
 
 GLoRA 适配器包裹着密集的 `~torch.nn.Linear` `base_layer`。
 
@@ -126,7 +126,7 @@ glora_config = GloraConfig(
     task_type="CAUSAL_LM",
 )
 model = get_peft_model(model, glora_config)
-model.print_trainable_parameters()
+model.print_healthcheck()
 
 # Switch adapters, merge, etc.
 model.set_adapter("default")
@@ -139,9 +139,8 @@ model.merge_and_unload()
 - GLoRA 支持所有标准 PEFT 适配器管理功能（添加、删除、切换、合并等）。
 
 ## 另请参阅
-- [Adapter conceptual guide](../conceptual_guides/adapter)
 - [LoRA reference](./lora)
 - [Paper: https://huggingface.co/papers/2306.07967](https://huggingface.co/papers/2306.07967)
 
-### 骆驼适配器
-https://huggingface.co/docs/peft/v0.20.0/package_reference/llama_adapter.md
+### 道路
+https://huggingface.co/docs/peft/v0.22.0/package_reference/road.md

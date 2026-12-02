@@ -8,7 +8,7 @@ SHiRA 目前有以下限制：
 
 - 仅支持`nn.Linear`层。
 
-论文摘要是：> 低秩适应（LoRA）在最近的生成式人工智能研究中引起了广泛关注。 LoRA 的主要优点之一是它能够与预训练模型融合，在推理过程中不会增加任何开销。然而，从移动部署的角度来看，我们可以避免融合模式下的推理开销，但失去快速切换适配器的能力，或者在非融合模式下实现快速切换时遭受显着的推理延迟（高达 30% 以上）。当同时使用多个适配器时，LoRA 还会表现出概念丢失。在本文中，我们提出了稀疏高阶适配器（SHiRA），这是一种新的范式，不会产生推理开销，能够实现快速切换，并显着减少概念损失。具体来说，SHiRA 可以通过直接调整 1-2% 的基础模型权重而保持其他不变来进行训练。这导致了高度稀疏的适配器，可以直接在融合模式下切换。我们进一步提供了关于 SHiRA 中的高稀疏性如何通过减少概念丢失来帮助多适配器融合的理论和经验见解。我们对 LVM 和 LLM 的大量实验表明，仅微调一小部分参数基本模型的性能显着优于 LoRA，同时支持快速切换和多适配器融合。最后，我们提供基于参数高效微调 (PEFT) 库的延迟和内存高效 SHiRA 实现，其训练速度几乎与 LoRA 相同，同时消耗峰值 GPU 内存高达 16%，从而使 SHiRA 易于在实际用例中采用。为了证明推理过程中快速切换的优势，我们证明在基本模型上加载 SHiRA 的速度比在 CPU 上加载 LoRA 融合快 5 倍到 16 倍。
+论文摘要是：> 低秩适应（LoRA）在最近的生成式人工智能研究中引起了广泛关注。 LoRA 的主要优点之一是它能够与预训练模型融合，在推理过程中不会增加任何开销。然而，从移动部署的角度来看，我们可以避免融合模式下的推理开销，但失去快速切换适配器的能力，或者在非融合模式下实现快速切换时遭受显着的推理延迟（高达 30% 以上）。当同时使用多个适配器时，LoRA 还会表现出概念丢失。在本文中，我们提出了稀疏高阶适配器（SHiRA），这是一种新的范式，不会产生推理开销，能够实现快速切换，并显着减少概念损失。具体来说，SHiRA 可以通过直接调整 1-2% 的基础模型权重而保持其他不变来进行训练。这导致了高度稀疏的适配器，可以直接在融合模式下切换。我们进一步提供了关于 SHiRA 中的高稀疏性如何通过减少概念丢失来帮助多适配器融合的理论和经验见解。我们对 LVM 和 LLM 的大量实验表明，仅微调一小部分参数基本模型的性能显着优于 LoRA，同时支持快速切换和多适配器融合。最后，我们提供基于参数高效微调 (PEFT) 库的延迟和内存高效 SHiRA 实现，其训练速度几乎与 LoRA 相同，同时消耗峰值 GPU 内存最多 16%，从而使 SHiRA 易于在实际用例中采用。为了展示推理过程中快速切换的优势，我们证明在基本模型上加载 SHiRA 的速度比在 CPU 上加载 LoRA 融合的速度快 5 倍到 16 倍。
 
 ## 基准概述
 
@@ -29,7 +29,7 @@ SHiRA 目前有以下限制：
 peft.ShiraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 32, mask_type: Literal['random'] = 'random', random_seed: Optional[int] = None, target_modules: Optional[Union[list[str], str]] = None, fan_in_fan_out: bool = False, init_weights: bool = True, modules_to_save: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/shira/config.py#L28)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/shira/config.py#L28)
 
 **参数：**
 
@@ -43,7 +43,7 @@ fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这�
 
 module_to_save (`List[str]`) ：除 SHiRA 层之外的模块列表，要设置为可训练并保存在最终检查点中。
 
-这是存储[ShiraModel](/docs/peft/v0.20.0/en/package_reference/shira#peft.ShiraModel)配置的配置类。
+这是存储[ShiraModel](/docs/peft/v0.22.0/en/package_reference/shira#peft.ShiraModel)配置的配置类。
 
 ## ShiraModel[[peft.ShiraModel]]
 
@@ -53,13 +53,13 @@ module_to_save (`List[str]`) ：除 SHiRA 层之外的模块列表，要设置�
 peft.ShiraModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/shira/model.py#L41)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/shira/model.py#L43)
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
 
-config ([ShiraConfig](/docs/peft/v0.20.0/en/package_reference/shira#peft.ShiraConfig)) ：SHiRA 模型的配置。
+config ([ShiraConfig](/docs/peft/v0.22.0/en/package_reference/shira#peft.ShiraConfig)) ：SHiRA 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -81,8 +81,8 @@ adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 ```
 
 **属性**：
-- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([ShiraConfig](/docs/peft/v0.20.0/en/package_reference/shira#peft.ShiraConfig))：SHiRA 模型的配置。
+- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([ShiraConfig](/docs/peft/v0.22.0/en/package_reference/shira#peft.ShiraConfig))：SHiRA 模型的配置。
 
-### UniLoRA
-https://huggingface.co/docs/peft/v0.20.0/package_reference/unilora.md
+### PEFT 类型
+https://huggingface.co/docs/peft/v0.22.0/package_reference/peft_types.md

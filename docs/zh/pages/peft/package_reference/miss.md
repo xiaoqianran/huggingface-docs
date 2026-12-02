@@ -24,7 +24,7 @@
 - 与使用昂贵设置的高级 LoRA 初始化方案（例如 PiSSA、LoRA-GA 或 OLoRA）相比，您需要更快的初始化和更高的训练吞吐量。
 - 您想要一个 LoRA 的直接替代方案，且配置更改最少。
 
-如果您需要以牺牲一些效率为代价获得更强的表达力，请考虑 `bat` 初始化变体（见下文）。
+如果您需要以牺牲一些效率为代价获得更强的表现力，请考虑 `bat` 初始化变体（见下文）。
 
 ## init_weights 模式
 
@@ -70,7 +70,7 @@ config = MissConfig(
 # )
 
 model = get_peft_model(model, config)
-model.print_trainable_parameters()
+model.print_healthcheck()
 ```
 
 有关包括训练和推理的完整微调示例，请参阅[MiSS fine-tuning example](https://github.com/huggingface/peft/tree/main/examples/miss_finetuning)。
@@ -85,11 +85,11 @@ model.print_trainable_parameters()
 peft.MissConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 64, miss_dropout: float = 0.0, mini_r: int = 1, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, init_weights: bool | Literal['bat', 'mini'] = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[str] = None, bias: str = 'none', modules_to_save: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/miss/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/miss/config.py#L25)
 
 **参数：**
 
-r (`int`) : MiSS 跨不同层的排名。最好将“r”设置为偶数；否则，默认的初始化方法将不起作用。 MiSS 的秩对应于沿 in_features 维度的低秩分解。
+r (`int`) : MiSS 在不同层上的排名。最好将“r”设置为偶数；否则，默认的初始化方法将不起作用。 MiSS 的等级对应于沿 in_features 维度的低等级分解。
 
 miss_dropout (`float`) ：MiSS 层的 dropout 概率。mini_r (`int`) ：MiSS 的秩对应于沿 out_features 维度的低秩分解。设置`init_weights=mini`时，还需要设置`mini_r`。请确保`out_features`能被`mini_r`整除。
 
@@ -105,7 +105,7 @@ bias (`str`) ：MiSS 的偏置类型。可以是 `'none'`、`'all'` 或 `'MiSS_o
 
 module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并保存在最终检查点中的模块列表。
 
-这是存储[MissModel](/docs/peft/v0.20.0/en/package_reference/miss#peft.MissModel)配置的配置类。
+这是存储[MissModel](/docs/peft/v0.22.0/en/package_reference/miss#peft.MissModel)配置的配置类。
 
 ## MissModel[[peft.MissModel]]
 
@@ -115,11 +115,11 @@ module_to_save (`List[str]`) ：除了适配器层之外要设置为可训练并
 peft.MissModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/miss/model.py#L38)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/miss/model.py#L38)
 
 **参数：**
 
-model (`torch.nn.Module`) ：适配器调谐器层将附加到的模型。config ([MissConfig](/docs/peft/v0.20.0/en/package_reference/miss#peft.MissConfig)) ：MiSS模型的配置。
+model (`torch.nn.Module`) ：适配器调谐器层将附加到的模型。config ([MissConfig](/docs/peft/v0.22.0/en/package_reference/miss#peft.MissConfig)) ：MiSS模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -129,42 +129,22 @@ low_cpu_mem_usage（`bool`，`optional`，默认为`False`）：在元设备上�
 
 MiSS 模型。
 
-从预训练模型创建 Householder 反射适应 (MiSS) 模型。该方法描述于
+从预训练模型创建矩阵碎片共享 (MiSS) 模型。该方法描述于
 https://huggingface.co/papers/2409.15371
 
 示例：
 ```py
->>> from diffusers import StableDiffusionPipeline
->>> from peft import MissModel, MissConfig
+>>> from transformers import AutoModelForCausalLM
+>>> from peft import MissConfig, get_peft_model
 
->>> config_te = MissConfig(
-...     r=8,
-...     target_modules=["k_proj", "q_proj", "v_proj", "out_proj", "fc1", "fc2"],
-...     init_weights=True,
-... )
->>> config_unet = MissConfig(
-...     r=8,
-...     target_modules=[
-...         "proj_in",
-...         "proj_out",
-...         "to_k",
-...         "to_q",
-...         "to_v",
-...         "to_out.0",
-...         "ff.net.0.proj",
-...         "ff.net.2",
-...     ],
-...     init_weights=True,
-... )
-
->>> model = StableDiffusionPipeline.from_pretrained("runwayml/stable-diffusion-v1-5")
->>> model.text_encoder = MissModel(model.text_encoder, config_te, "default")
->>> model.unet = MissModel(model.unet, config_unet, "default")
+>>> base_model = AutoModelForCausalLM.from_pretrained("facebook/opt-125m")
+>>> config = MissConfig(r=64)
+>>> model = get_peft_model(base_model, config)
 ```
 
 **属性**：
 - **model** (`~torch.nn.Module`) -- 要适配的模型。
-- **peft_config** ([MissConfig](/docs/peft/v0.20.0/en/package_reference/miss#peft.MissConfig))：MiSS 模型的配置。
+- **peft_config** ([MissConfig](/docs/peft/v0.22.0/en/package_reference/miss#peft.MissConfig))：MiSS 模型的配置。
 
-### LoRA 转换
-https://huggingface.co/docs/peft/v0.20.0/package_reference/lora_conversion.md
+### UniLoRA
+https://huggingface.co/docs/peft/v0.22.0/package_reference/unilora.md

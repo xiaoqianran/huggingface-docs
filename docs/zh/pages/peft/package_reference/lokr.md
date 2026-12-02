@@ -6,7 +6,7 @@
 
 导航文本到图像定制：从 LyCORIS 微调到模型评估
 
-低秩克罗内克积 ([LoKr](https://hf.co/papers/2309.14859)) 是一种 LoRA 变体方法，它用两个低秩矩阵近似大权重矩阵，并将它们与 [Kronecker product](https://en.wikipedia.org/wiki/Kronecker_product) 组合。 LoKr 还提供了可选的第三个低秩矩阵，以在微调过程中提供更好的控制。通过将权重更新矩阵表示为克罗内克乘积的分解，创建块矩阵，LoKr 能够保留原始权重矩阵的秩。较小矩阵的大小由其 *rank* 或 `r` 决定。克罗内克乘积的另一个好处是它可以通过堆叠矩阵列来矢量化。这可以加快该过程，因为您可以避免完全重建 ΔW。
+低秩克罗内克积 ([LoKr](https://hf.co/papers/2309.14859)) 是一种 LoRA 变体方法，它用两个低秩矩阵近似大权重矩阵，并将它们与 [Kronecker product](https://en.wikipedia.org/wiki/Kronecker_product) 组合。 LoKr 还提供了可选的第三个低秩矩阵，以在微调过程中提供更好的控制。通过将权重更新矩阵表示为克罗内克乘积的分解，创建块矩阵，LoKr 能够保留原始权重矩阵的秩。较小矩阵的大小由其*rank*或`r`决定。克罗内克乘积的另一个好处是它可以通过堆叠矩阵列来矢量化。这可以加快该过程，因为您可以避免完全重建 ΔW。
 
 论文摘要是：*文本到图像生成模型因其根据文本提示生成高保真图像的能力而受到极大关注。其中，Stable Diffusion 是这个快速发展领域中领先的开源模型。然而，微调这些模型的复杂性带来了从新方法整合到系统评估的多重挑战。为了解决这些问题，本文介绍了 LyCORIS [Lora beYond Conventional methods, Other Rank adaptation Implementations for Stable diffusion](https://github.com/KohakuBlueleaf/LyCORIS)，这是一个开源库，为稳定扩散提供了多种微调方法。此外，我们提出了一个全面的框架，用于系统评估各种微调技术。该框架采用了多种指标，并深入研究了微调的多个方面，包括超参数调整和跨不同概念类别的不同提示类型的评估。通过这种综合方法，我们的工作为微调参数的细微差别提供了重要的见解，弥合了最先进的研究和实际应用之间的差距。*
 
@@ -23,8 +23,7 @@ config = LoKrConfig(
     modules_to_save=["classifier"],
 )
 model = get_peft_model(model, config)
-model.print_trainable_parameters()
-"trainable params: 116,069 || all params: 87,172,042 || trainable%: 0.13314934162033282"
+model.print_healthcheck()
 ```
 
 ## 基准概述
@@ -44,7 +43,7 @@ model.print_trainable_parameters()
 peft.LoKrConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, rank_pattern: Optional[dict] = <factory>, alpha_pattern: Optional[dict] = <factory>, r: int = 8, alpha: int = 8, rank_dropout: float = 0.0, module_dropout: float = 0.0, use_effective_conv2d: bool = False, decompose_both: bool = False, decompose_factor: int = -1, rank_dropout_scale: bool = False, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, init_weights: Union[bool, Literal['lycoris']] = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, modules_to_save: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/lokr/config.py#L24)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/lokr/config.py#L24)
 
 **参数：**
 
@@ -76,7 +75,7 @@ alpha_pattern (`dict`) ：从图层名称或正则表达式到 alpha 的映射�
 
 module_to_save (`Optional[List[str]]`) ：除了适配器层之外要设置为可训练并保存在最终检查点中的模块列表。
 
-[LoKrModel](/docs/peft/v0.20.0/en/package_reference/lokr#peft.LoKrModel)的配置类别。
+[LoKrModel](/docs/peft/v0.22.0/en/package_reference/lokr#peft.LoKrModel)的配置类别。
 
 ## LoKrModel[[peft.LoKrModel]]
 
@@ -86,13 +85,13 @@ module_to_save (`Optional[List[str]]`) ：除了适配器层之外要设置为�
 peft.LoKrModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/lokr/model.py#L27)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/lokr/model.py#L27)
 
 **参数：**
 
 model (`torch.nn.Module`) ：适配器调谐器层将附加到的模型。
 
-config ([LoKrConfig](/docs/peft/v0.20.0/en/package_reference/lokr#peft.LoKrConfig)) ：LoKr 模型的配置。adapter_name (`str`) ：适配器的名称，默认为`"default"`。
+config ([LoKrConfig](/docs/peft/v0.22.0/en/package_reference/lokr#peft.LoKrConfig)) ：LoKr 模型的配置。adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
 low_cpu_mem_usage（`bool`，`optional`，默认为`False`）：在元设备上创建空适配器权重。对于加快加载过程很有用。
 
@@ -108,11 +107,11 @@ https://github.com/KohakuBlueleaf/LyCORIS/blob/eb460098187f752a5d66406d3affade6f
 示例：
 ```py
 >>> from diffusers import StableDiffusionPipeline
->>> from peft import LoKrModel, LoKrConfig
+>>> from peft import LoKrConfig, get_peft_model
 
 >>> config_te = LoKrConfig(
 ...     r=8,
-...     lora_alpha=32,
+...     alpha=32,
 ...     target_modules=["k_proj", "q_proj", "v_proj", "out_proj", "fc1", "fc2"],
 ...     rank_dropout=0.0,
 ...     module_dropout=0.0,
@@ -120,7 +119,7 @@ https://github.com/KohakuBlueleaf/LyCORIS/blob/eb460098187f752a5d66406d3affade6f
 ... )
 >>> config_unet = LoKrConfig(
 ...     r=8,
-...     lora_alpha=32,
+...     alpha=32,
 ...     target_modules=[
 ...         "proj_in",
 ...         "proj_out",
@@ -138,13 +137,13 @@ https://github.com/KohakuBlueleaf/LyCORIS/blob/eb460098187f752a5d66406d3affade6f
 ... )
 
 >>> model = StableDiffusionPipeline.from_pretrained("runwayml/stable-diffusion-v1-5")
->>> model.text_encoder = LoKrModel(model.text_encoder, config_te, "default")
->>> model.unet = LoKrModel(model.unet, config_unet, "default")
+>>> model.text_encoder = get_peft_model(model.text_encoder, config_te)
+>>> model.unet = get_peft_model(model.unet, config_unet)
 ```
 
 **属性**：
-- **模型** (`~torch.nn.Module`) -- 要适配的模型。
-- **peft_config** ([LoKrConfig](/docs/peft/v0.20.0/en/package_reference/lokr#peft.LoKrConfig))：LoKr 模型的配置。
+- **model** (`~torch.nn.Module`) -- 要适配的模型。
+- **peft_config** ([LoKrConfig](/docs/peft/v0.22.0/en/package_reference/lokr#peft.LoKrConfig))：LoKr 模型的配置。
 
-### DeLoRA：解耦低阶适应
-https://huggingface.co/docs/peft/v0.20.0/package_reference/delora.md
+### 墨盒
+https://huggingface.co/docs/peft/v0.22.0/package_reference/cartridges.md

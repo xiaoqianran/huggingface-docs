@@ -2,11 +2,11 @@
 
 # 格拉洛拉
 
-[**Granular Low-Rank Adaptation (GraLoRA)**](https://huggingface.co/papers/2505.20355) 是一种 PEFT 方法，旨在增强低秩适应的**表现力**，同时提高**对异常值**激活的鲁棒性，基于对量化中众所周知的问题的见解。
+[**Granular Low-Rank Adaptation (GraLoRA)**](https://huggingface.co/papers/2505.20355) 是一种 PEFT 方法，旨在增强低秩适应的**表现力**，同时提高**对异常值**激活的鲁棒性，基于量化中众所周知的问题的见解。
 
 ![GraLoRA Overview](https://github.com/SqueezeBits/GraLoRA/raw/main/figure/gralora_overview.png)
 
-与在整个特征空间中应用单个低秩适配器的标准 LoRA 不同，GraLoRA 引入了结构化且细粒度的自适应方案。它将适应空间划分为由 $𝑘^2$ 较小的独立适配器对组成的网格，每个适配器对输入和输出维度的局部子集负责。因此，每个适配器在两个维度上都比原始 LoRA 适配器小 $k$ 倍的子空间上运行。
+与标准 LoRA 在整个特征空间中应用单个低秩适配器不同，GraLoRA 引入了结构化和细粒度的自适应方案。它将适应空间划分为由 $𝑘^2$ 较小的独立适配器对组成的网格，每个适配器对输入和输出维度的局部子集负责。因此，每个适配器在两个维度上都比原始 LoRA 适配器小 $k$ 倍的子空间上运行。
 
 这种粒度分解可以实现空间局部化和上下文感知更新，从而有效地提高表示能力，而无需额外的参数或计算成本。通过隔离较小子空间内极端激活的影响，GraLoRA 减轻了梯度失真并在适应过程中保持通道间平衡。
 
@@ -45,16 +45,16 @@ GraLoRA克服了LoRA的局限性，有效提高了代表性
 #### peft.GraloraConfig[[peft.GraloraConfig]]
 
 ```python
-peft.GraloraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 32, hybrid_r: int = 0, target_modules: typing.Union[str, list[str], NoneType] = None, alpha: int = 64, gralora_dropout: float = 0.0, gralora_k: int = 2, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: typing.Optional[list[str]] = None, init_weights: bool = True, layers_to_transform: typing.Union[list[int], int, NoneType] = None, layers_pattern: typing.Optional[str] = None)
+peft.GraloraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 32, hybrid_r: int = 0, target_modules: list[str] | str | None = None, alpha: int = 64, gralora_dropout: float = 0.0, gralora_k: int = 2, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: list[str] | None = None, init_weights: bool = True, layers_to_transform: list[int] | int | None = None, layers_pattern: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/gralora/config.py#L23)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/gralora/config.py#L23)
 
 **参数：**
 
-r (`int`) ：GraLoRA 注意力维度决定 GraLoRA 适配器的等级。 GraLoRA适配器的总参数计数与具有相同等级r的LoRA相同，而表达能力乘以gralora_k。
+r (`int`) ：GraLoRA 注意力维度决定 GraLoRA 适配器的等级。 GraLoRA适配器的总参数数与具有相同等级r的LoRA相同，而表达能力乘以gralora_k。
 
-Hybrid_r (`int`) ：混合 GraLoRA 等级决定使用混合 GraLoRA 方法时分配给普通 LoRA 方法的等级。混合 GraLoRA 是 GraLoRA 和 vanilla LoRA 的组合，当 Hybrid_r > 0 时可用。GraLoRA 适配器的参数计数为 r + Hybrid_r。target_modules (`Union[List[str], str]`) ：要替换为 GraLoRA 的模块名称列表或模块名称的正则表达式。 " 例如，['q', 'v'] 或 '.*decoder.*(SelfAttention|EncDecAttention).*(q|v)$'。 " 这也可以是通配符 'all-linear'，匹配所有线性/Conv1D " "（如果模型是 PreTrainedModel，则排除输出层）。如果未指定，将根据模型架构选择模块，如果架构未知，则会引发错误 - 在这种情况下，您应该手动指定目标模块。 " 为了避免定位任何模块（因为您想应用 `target_parameters`），请设置 " `target_modules=[]`。
+Hybrid_r (`int`) ：混合 GraLoRA 等级决定使用混合 GraLoRA 方法时分配给普通 LoRA 方法的等级。混合 GraLoRA 是 GraLoRA 和 vanilla LoRA 的组合，当 Hybrid_r > 0 时可用。GraLoRA 适配器的参数计数为 r + Hybrid_r。target_modules (`Union[List[str], str]`) ：要替换为 GraLoRA 的模块名称列表或模块名称的正则表达式。例如，['q', 'v'] 或 '.*decoder.*(SelfAttention|EncDecAttention).*(q|v)$'。这也可以是匹配所有线性/Conv1D 的通配符“全线性”（如果模型是 PreTrainedModel，则排除输出层）。如果没有指定，将根据模型架构选择模块。如果架构未知，则会引发错误 - 在这种情况下，您应该手动指定目标模块。
 
 alpha (`int`)：GraLoRA alpha。 GraLoRA alpha 是 GraLoRA 适配器的缩放因子。比例变为 alpha / (r + Hybrid_r)。
 
@@ -62,15 +62,15 @@ gralora_dropout (`float`) ：GraLoRA dropout 是 GraLoRA 适配器的 dropout �
 
 fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这样的权重，则将此设置为 True。例如，gpt-2 使用 `Conv1D` 来存储 (fan_in, fan_out) 等权重，因此应将其设置为 `True`。
 
-bias (`str`) : gralora 的偏置类型。可以是“无”、“全部”或“gralora_only”。如果是“all”或“gralora_only”，则相应的偏差将在训练期间更新。请注意，这意味着即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。module_to_save (`Optional[list[str]]`) ：除 gralora 层之外的模块列表，要设置为可训练并保存在最终检查点中。例如，在序列分类或令牌分类任务中，最后一层`classifier/score`是随机初始化的，因此需要可训练和保存。
+bias (`str`) : gralora 的偏差类型。可以是“无”、“全部”或“gralora_only”。如果是“all”或“gralora_only”，则相应的偏差将在训练期间更新。请注意，这意味着，即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。module_to_save (`Optional[list[str]]`) ：除 gralora 层之外的模块列表，要设置为可训练并保存在最终检查点中。例如，在序列分类或令牌分类任务中，最后一层`classifier/score`是随机初始化的，因此需要可训练和保存。
 
 init_weights (`bool`) ：是否使用默认初始化来初始化 GraLoRA 层的权重。除非您确切知道自己在做什么，否则请勿更改此设置。
 
-Layers_to_transform (`Union[List[int], int]`) ：要变换的图层索引，如果指定了此参数，PEFT 将仅变换此列表中指定的图层索引。如果传递单个整数，PEFT 将仅转换该索引处的图层。仅当 target_modules 是 str 列表时才有效。
+Layers_to_transform (`Union[List[int], int]`) ：要变换的图层索引，如果指定了此参数，PEFT 将仅变换此列表中指定的图层索引。如果传递单个整数，PEFT 将仅转换该索引处的层。仅当 target_modules 是 str 列表时才有效。
 
 Layers_pattern (`Optional[Union[List[str], str]]`) ：图层模式名称，仅当 `layers_to_transform` 与 None 不同且图层模式不在公共图层模式中时使用。仅当 target_modules 是 str 列表时才有效。这应该针对模型的 `nn.ModuleList`，通常称为 `'layers'` 或 `'h'`。
 
-这是存储[GraloraModel](/docs/peft/v0.20.0/en/package_reference/gralora#peft.GraloraModel)配置的配置类。
+这是存储[GraloraModel](/docs/peft/v0.22.0/en/package_reference/gralora#peft.GraloraModel)配置的配置类。
 
 ## GraloraModel[[peft.GraloraModel]]#### peft.GraloraModel[[peft.GraloraModel]]
 
@@ -78,13 +78,13 @@ Layers_pattern (`Optional[Union[List[str], str]]`) ：图层模式名称，仅�
 peft.GraloraModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/gralora/model.py#L28)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/gralora/model.py#L28)
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
 
-config ([GraloraConfig](/docs/peft/v0.20.0/en/package_reference/gralora#peft.GraloraConfig)) ：Gralora 模型的配置。
+config ([GraloraConfig](/docs/peft/v0.22.0/en/package_reference/gralora#peft.GraloraConfig)) ：Gralora 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -106,8 +106,8 @@ adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 ```
 
 **属性**：
-- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([GraloraConfig](/docs/peft/v0.20.0/en/package_reference/gralora#peft.GraloraConfig))：Gralora 模型的配置。
+- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([GraloraConfig](/docs/peft/v0.22.0/en/package_reference/gralora#peft.GraloraConfig))：Gralora 模型的配置。
 
-### DEFT：文本到图像模型的分解高效微调
-https://huggingface.co/docs/peft/v0.20.0/package_reference/deft.md
+### AutoPeft模型
+https://huggingface.co/docs/peft/v0.22.0/package_reference/auto_class.md

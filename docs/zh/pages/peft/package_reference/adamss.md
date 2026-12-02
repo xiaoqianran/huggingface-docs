@@ -4,7 +4,7 @@
 
 [AdaMSS](https://openreview.net/forum?id=8ZdWmpYxT0)（AdaMSS：参数高效微调的自适应多子空间方法）是一种参数高效微调方法，它使用 SVD 分解权重矩阵，并将分解的空间聚类为多个可训练子空间。每个子空间学习独立的低秩更新，同时原始权重保持冻结。 AdaMSS 还支持自适应子空间分配 (ASA)，它在训练期间根据梯度信息动态修剪不太重要的子空间。
 
-论文摘要是：> 我们提出了 AdaMSS，一种自适应多子空间方法，用于大型模型的参数高效微调。与在网络权重的大型单个子空间内运行的传统参数高效微调方法不同，AdaMSS 利用子空间分割来获得多个较小的子空间，并在训练期间自适应地减少可训练参数的数量，最终仅更新与目标下游任务最相关的子空间小子集相关的参数。通过使用最低秩表示，AdaMSS 实现了更紧凑的表达能力和更精细的模型参数调整。理论分析表明，AdaMSS 比 LoRA、PiSSA 等单子空间低秩方法具有更好的泛化保证。图像分类、自然语言理解和自然语言生成任务的大量实验表明，AdaMSS 实现了与完全微调相当的性能，并且在大多数情况下优于其他参数高效的微调方法，同时需要更少的可训练参数。值得注意的是，在 ViT-Large 模型上，AdaMSS 在 7 t 时间段内的平均准确率比 LoRA 高 4.7%问道，仅使用 15.4% 的可训练参数。在 RoBERTa-Large 上，AdaMSS 在六项任务中的平均准确度比 PiSSA 高出 7%，同时将可训练参数的数量减少了约 94.4%。这些结果证明了 AdaMSS 在参数高效微调方面的有效性。 AdaMSS 的代码可在 https://github.com/jzheng20/AdaMSS 获取。
+论文摘要是：> 我们提出了 AdaMSS，一种自适应多子空间方法，用于大型模型的参数高效微调。与在网络权重的大型单个子空间内运行的传统参数高效微调方法不同，AdaMSS 利用子空间分割来获得多个较小的子空间，并在训练期间自适应地减少可训练参数的数量，最终仅更新与目标下游任务最相关的一小部分子空间相关的参数。通过使用最低秩表示，AdaMSS 实现了更紧凑的表达能力和更精细的模型参数调整。理论分析表明，AdaMSS 比 LoRA、PiSSA 等单子空间低秩方法具有更好的泛化保证。图像分类、自然语言理解和自然语言生成任务的大量实验表明，AdaMSS 实现了与完全微调相当的性能，并且在大多数情况下优于其他参数高效的微调方法，同时需要更少的可训练参数。值得注意的是，在 ViT-Large 模型上，AdaMSS 在 7 个时间点上的平均准确率比 LoRA 高 4.7%问道，仅使用 15.4% 的可训练参数。在 RoBERTa-Large 上，AdaMSS 在六项任务中的平均准确度比 PiSSA 高出 7%，同时将可训练参数的数量减少了约 94.4%。这些结果证明了 AdaMSS 在参数高效微调方面的有效性。 AdaMSS 的代码可在 https://github.com/jzheng20/AdaMSS 获取。
 
 AdaMSS 目前有以下限制：
 - 仅支持`nn.Linear`层。
@@ -31,11 +31,11 @@ AdaMSS 目前有以下限制：
 peft.AdamssConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 100, num_subspaces: int = 5, subspace_rank: int = 1, target_modules: Optional[Union[list[str], str]] = None, init_weights: Optional[Literal['orthogonal']] = 'orthogonal', modules_to_save: Optional[list[str]] = None, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, use_asa: bool = False, asa_target_subspaces: int = 50, init_warmup: int = 50, final_warmup: int = 1000, mask_interval: int = 100, asa_importance_beta: float = 0.85, asa_uncertainty_beta: float = 0.85, asa_schedule_exponent: float = 3.0, use_dynamic_rank: bool = False, svd_threshold: float = 0.1, random_seed: int = 0)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adamss/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adamss/config.py#L25)
 
 **参数：**
 
-r (`int`) ：SVD 分解的总秩（在论文中表示为 R）。这决定了在聚类之前使用多少个奇异向量来表示权重矩阵。较高的值从原始权重中捕获更多信息，但需要更多计算和内存。较低的值提供更强的正则化。典型值范围为 50 到 500。默认值为 100。num_subspaces (`int`) ：将 SVD 分解空间聚类到的子空间数 (K)。每个子空间学习独立的低秩更新。增加该值可以实现更细粒度的适应，但会成比例地增加可训练参数的数量。当使用 ASA（自适应子空间分配）时，这确定了修剪之前的初始子空间数量。典型值范围为 3 到 10。默认值为 5。 
+r (`int`) ：SVD 分解的总秩（在论文中表示为 R）。这决定了在聚类之前使用多少个奇异向量来表示权重矩阵。较高的值从原始权重中捕获更多信息，但需要更多计算和内存。较低的值提供更强的正则化。典型值范围为 50 到 500。默认值为 100。num_subspaces (`int`) ：将 SVD 分解空间聚类到的子空间数 (K)。每个子空间学习独立的低秩更新。增加该值可以实现更细粒度的适应，但会成比例地增加可训练参数的数量。当使用 ASA（自适应子空间分配）时，这决定了修剪之前的初始子空间数量。典型值范围为 3 到 10。默认值为 5。 
 
 subspace_rank (`int`) ：每个可训练子空间的排名 (r_i)。这控制了每个子空间学习适应的能力。较高的值会增加表现力，但也会增加可训练参数。总可训练参数规模为 O(num_subspaces * subspace_rank * (in_dim + out_dim) / num_subspaces)。对于大多数任务，1-4 的值效果很好。默认值为 1。 
 
@@ -55,7 +55,7 @@ mask_interval (`int`) ：ASA 掩码更新之间的训练步骤数。较低的值
 
 asa_importance_beta (`float`)：用于平滑子空间重要性分数的指数移动平均 (EMA) 系数。值越高（接近 1.0），历史重要性就越重要，从而提供稳定性。较低的值使得重要性对最近的梯度更加敏感。典型值范围为 0.8 至 0.95。默认值为 0.85。asa_uncertainty_beta (`float`)：用于平滑重要性不确定性估计的 EMA 系数。控制不确定性适应梯度方差的速度。与 asa_importance_beta 类似，较高的值提供更稳定的估计。典型值范围为 0.8 至 0.95。默认值为 0.85。 
 
-asa_schedule_exponent (`float`) ：控制 ASA 预热期间从总子空间到`asa_target_subspaces` 的衰减率的调度指数。较高的值会导致更快的初始修剪（更积极的早期减少），而较低的值会提供更渐进的、类似线性的衰减。公式为：current_active_subspaces = asa_target_subspaces + (asa_total_subspaces - asa_target_subspaces) * (进度 ** 指数)。典型值范围从 1.0（线性）到 5.0（激进）。默认值为 3.0。当`use_asa=True`时必须为正数（零或负指数要么使调度退化为永久无操作，要么一旦`progress`正好达到0.0，则引发`ZeroDivisionError`）。use_dynamic_rank (`bool`) ：是否根据奇异值大小动态确定子空间等级。当为 True 时，每个子空间的等级是通过对阈值以上的奇异值进行计数来确定的，从而允许不同的子空间具有不同的有效等级。当为 False 时，所有子空间都使用固定的 `subspace_rank`。默认值为 False。 
+asa_schedule_exponent (`float`) ：控制 ASA 预热期间从总子空间到`asa_target_subspaces` 的衰减率的调度指数。较高的值会导致更快的初始修剪（更积极的早期减少），而较低的值会提供更渐进的、类似线性的衰减。公式为：current_active_subspaces = asa_target_subspaces + (asa_total_subspaces - asa_target_subspaces) * (进度 ** 指数)。典型值范围从 1.0（线性）到 5.0（激进）。默认值为 3.0。当`use_asa=True`时必须为正数（零或负指数要么使调度退化为永久无操作，要么一旦`progress`正好达到0.0，则引发`ZeroDivisionError`）。use_dynamic_rank (`bool`) ：是否根据奇异值大小动态确定子空间等级。当为 True 时，每个子空间的等级是通过计算高于阈值的奇异值来确定的，从而允许不同的子空间具有不同的有效等级。当为 False 时，所有子空间都使用固定的 `subspace_rank`。默认值为 False。 
 
 svd_threshold (`float`) ：动态排名选择的阈值比例，仅在`use_dynamic_rank=True`时使用。如果奇异值超过`threshold * max_singular_value`，则被认为是显着的。值越高，有效排名越低（更激进的截断）。典型值范围为 0.05 至 0.2。默认值为 0.1（最大值的 10%）。
 
@@ -73,7 +73,7 @@ AdaMSS 是一种参数高效的微调方法，它使用 SVD 分解权重矩阵�
 peft.AdamssModel(model, config, adapter_name, low_cpu_mem_usage: bool = False, state_dict: Optional[dict] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adamss/model.py#L31)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adamss/model.py#L31)
 
 **参数：**
 
@@ -107,7 +107,7 @@ config (`AdamssConfig`) ：Adamss 模型的配置。adapter_name (`str`) ：适�
 
 **属性**：
 - **model** (`~torch.nn.Module`) -- 要适配的模型。
-- **peft_config** ([AdamssConfig](/docs/peft/v0.20.0/en/package_reference/adamss#peft.AdamssConfig))：Adamss 模型的配置。
+- **peft_config** ([AdamssConfig](/docs/peft/v0.22.0/en/package_reference/adamss#peft.AdamssConfig))：Adamss 模型的配置。
 
 #### update_and_allocate[[peft.AdamssModel.update_and_allocate]]
 
@@ -115,7 +115,7 @@ config (`AdamssConfig`) ：Adamss 模型的配置。adapter_name (`str`) ：适�
 update_and_allocate(global_step: int)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adamss/model.py#L157)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adamss/model.py#L157)
 
 **参数：**
 
@@ -138,5 +138,5 @@ global_step (*int*) ：当前训练步骤。
 for step, batch in enumerate(dataloader):
 loss = model(**batch).loss loss.backward() optimizer.step() model.base_model.update_and_allocate(step)
 optimizer.zero_grad()
-```### 乐哈
-https://huggingface.co/docs/peft/v0.20.0/package_reference/loha.md
+```### TinyLoRA：学习 13 个参数的推理
+https://huggingface.co/docs/peft/v0.22.0/package_reference/tinylora.md

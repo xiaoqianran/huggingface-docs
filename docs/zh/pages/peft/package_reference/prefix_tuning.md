@@ -6,11 +6,11 @@
 
 优化每个任务的前缀参数（图像源）。
 
-[Prefix tuning](https://hf.co/papers/2101.00190) 将一系列特定于任务的向量添加到输入序列中，这些向量可以在保持预训练模型冻结的同时进行学习。前缀参数被插入到所有模型层中。
+[Prefix tuning](https://hf.co/papers/2101.00190) 在输入序列中添加一系列特定于任务的向量，这些向量可以在保持预训练模型冻结的同时进行学习。前缀参数被插入到所有模型层中。
 
 论文摘要是：
 
-*微调是利用大型预训练语言模型执行下游任务的事实上的方法。但是，它会修改所有语言模型参数，因此需要为每个任务存储完整副本。在本文中，我们提出了前缀调优，这是自然语言生成任务微调的轻量级替代方案，它保持语言模型参数冻结，但优化了一个小的连续特定于任务的向量（称为前缀）。前缀调整从提示中汲取灵感，允许后续令牌关注此前缀，就好像它是“虚拟令牌”一样。我们将前缀调整应用于 GPT-2 以生成表到文本，并将前缀调整应用于 BART 以进行摘要。我们发现，通过仅学习 0.1% 的参数，前缀调优在完整数据设置中获得了可比较的性能，在低数据设置中优于微调，并推断出更好的结果r 包含训练期间未见过的主题的示例*。
+*微调是利用大型预训练语言模型执行下游任务的事实上的方法。但是，它会修改所有语言模型参数，因此需要为每个任务存储完整副本。在本文中，我们提出了前缀调优，这是自然语言生成任务微调的轻量级替代方案，它保持语言模型参数冻结，但优化了一个小的连续特定于任务的向量（称为前缀）。前缀调整从提示中汲取灵感，允许后续令牌关注此前缀，就好像它是“虚拟令牌”一样。我们将前缀调整应用于 GPT-2 以生成表到文本，并将前缀调整应用于 BART 以进行摘要。我们发现，通过仅学习 0.1\% 的参数，前缀调优在完整数据设置中获得了可比的性能，在低数据设置中优于微调，并推断出更好的结果r 包含训练期间未见过的主题的示例*。
 
 **注意** 对于编码器-解码器模型 (seq2seq)，前缀仅应用于解码器，这与论文规范不符（参见图 2）。前缀调整仍然可以在这些模型架构上进行微调，但性能可能会低于标准；考虑对编码器-解码器模型使用其他 PEFT 方法。
 
@@ -20,15 +20,14 @@
 
 ## 基本用法
 
-创建一个[PrefixTuningConfig](/docs/peft/v0.20.0/en/package_reference/prefix_tuning#peft.PrefixTuningConfig)，其中包含要添加和学习的任务类型和虚拟令牌数量。
+创建一个[PrefixTuningConfig](/docs/peft/v0.22.0/en/package_reference/prefix_tuning#peft.PrefixTuningConfig)，其中包含要添加和学习的任务类型和虚拟令牌数量。
 
 ```py
 from peft import PrefixTuningConfig, get_peft_model
 
 peft_config = PrefixTuningConfig(task_type="CAUSAL_LM", num_virtual_tokens=20)
 model = get_peft_model(model, peft_config)
-model.print_trainable_parameters()
-"trainable params: 983,040 || all params: 560,197,632 || trainable%: 0.1754809274167014"
+model.print_healthcheck()
 ```
 
 ## 可能的初始化默认情况下，前缀调整使用随机初始化的虚拟令牌。还有初始化向量的选项
@@ -98,10 +97,10 @@ initialize_kv_prefix_from_text(
 #### peft.PrefixTuningConfig[[peft.PrefixTuningConfig]]
 
 ```python
-peft.PrefixTuningConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, num_virtual_tokens: int = None, token_dim: int = None, num_transformer_submodules: Optional[int] = None, num_attention_heads: Optional[int] = None, num_layers: Optional[int] = None, modules_to_save: Optional[list[str]] = None, init_weights: typing.Optional[typing.Literal['zero']] = None, encoder_hidden_size: int = None, prefix_projection: bool = False)
+peft.PrefixTuningConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, num_virtual_tokens: int = None, token_dim: int = None, num_transformer_submodules: Optional[int] = None, num_attention_heads: Optional[int] = None, num_layers: Optional[int] = None, modules_to_save: Optional[list[str]] = None, init_weights: typing.Literal['zero'] | None = None, encoder_hidden_size: int = None, prefix_projection: bool = False)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/prefix_tuning/config.py#L23)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/prefix_tuning/config.py#L23)
 
 **参数：**
 
@@ -111,7 +110,7 @@ encoder_hidden_​​size (`int`) ：提示编码器的隐藏大小。
 
 prefix_projection (`bool`) ：是否投影前缀嵌入。
 
-这是存储[PrefixEncoder](/docs/peft/v0.20.0/en/package_reference/prefix_tuning#peft.PrefixEncoder)配置的配置类。
+这是存储[PrefixEncoder](/docs/peft/v0.22.0/en/package_reference/prefix_tuning#peft.PrefixEncoder)配置的配置类。
 
 ## PrefixEncoder[[peft.PrefixEncoder]]
 
@@ -121,11 +120,11 @@ prefix_projection (`bool`) ：是否投影前缀嵌入。
 peft.PrefixEncoder(config)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/prefix_tuning/model.py#L20)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/prefix_tuning/model.py#L22)
 
 **参数：**
 
-config ([PrefixTuningConfig](/docs/peft/v0.20.0/en/package_reference/prefix_tuning#peft.PrefixTuningConfig)) ：前缀编码器的配置。
+config ([PrefixTuningConfig](/docs/peft/v0.22.0/en/package_reference/prefix_tuning#peft.PrefixTuningConfig)) ：前缀编码器的配置。
 
 对前缀进行编码的 `torch.nn` 模型。
 
@@ -163,14 +162,11 @@ config ([PrefixTuningConfig](/docs/peft/v0.20.0/en/package_reference/prefix_tuni
 load_prompt_embeddings(prompt_embeddings: Tensor)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/prefix_tuning/model.py#L89)加载 PEFT (`prompt_embeddings`) 保存的扁平化提示嵌入。
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/prefix_tuning/model.py#L91)加载 PEFT (`prompt_embeddings`) 保存的扁平化提示嵌入。
 
 对于前缀调整，仅当`prefix_projection=False`时才支持，因为在这种情况下学习到的
 参数是 KV 前缀本身（`embedding.weight` 具有形状`[num_virtual_tokens，
 num_layers*2*token_dim]`)。
 
 如果`prefix_projection=True`，参数是（虚拟令牌嵌入+ MLP）并且没有通用方法
-反转投影以从展平的 KV 前缀中恢复这些参数。
-
-### OSF（正交子空间微调）
-https://huggingface.co/docs/peft/v0.20.0/package_reference/osf.md
+反转投影以从扁平 KV 前缀中恢复这些参数。

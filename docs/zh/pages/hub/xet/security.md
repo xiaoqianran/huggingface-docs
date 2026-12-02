@@ -103,9 +103,9 @@ model = AutoModel.from_pretrained("private/model", token=access_token)
 
 ## 撤销泄露的令牌
 
-如果您自己的令牌之一已泄露，请从设置的[Access Tokens tab](https://huggingface.co/settings/tokens)中删除或刷新它。
+如果您自己的令牌之一已泄漏，请从设置的[Access Tokens tab](https://huggingface.co/settings/tokens)中删除或刷新它。
 
-如果您发现了其他人的 Hugging Face 访问令牌或 OAuth 令牌，您可以使用 [⟦T19⟧](https://huggingface-openapi.hf.space/#tag/tokens/POST/api/credentials/revoke) 端点使其失效。您不需要对拥有该令牌的帐户或组织拥有任何权利。
+如果您发现其他人的 Hugging Face 访问令牌或 OAuth 令牌，您可以使用 [⟦T21⟧](https://huggingface-openapi.hf.space/#tag/tokens/POST/api/credentials/revoke) 端点使其失效。您不需要对拥有该令牌的帐户或组织拥有任何权利。
 
 ```bash
 # LEAKED_HF_TOKEN should contain the raw token value to revoke
@@ -128,27 +128,37 @@ from huggingface_hub import revoke_tokens
 revoke_tokens(["hf_xxxx", "hf_yyyy"])
 ```
 
-每个与现有令牌匹配的提交令牌都会立即失效，并在所有地方停止工作 - 与[organization-level revocation](./enterprise-tokens-management#revoking-via-api)不同，它只会切断令牌对单个组织的访问。令牌的所有者会收到电子邮件通知，需要创建新令牌才能恢复访问权限。端点还接受通过 [Sign-In with HF](./oauth) 颁发的 OAuth 令牌：访问令牌 (`hf_oauth_...`) 和刷新令牌。每个提交的 OAuth 令牌都会被撤销并停止工作，并且颁发给该令牌的用户会收到电子邮件通知；他们可能需要再次登录该应用程序。撤销刷新令牌也会撤销随其颁发的访问令牌。
+每个提交的与现有令牌匹配的令牌都会立即失效，并在所有地方停止工作 - 与[organization-level revocation](./enterprise-tokens-management#revoking-via-api)不同，它只会切断令牌对单个组织的访问。令牌的所有者会收到电子邮件通知，需要创建新令牌才能恢复访问权限。端点还接受通过 [Sign-In with HF](./oauth) 颁发的 OAuth 令牌：访问令牌 (`hf_oauth_...`) 和刷新令牌。每个提交的 OAuth 令牌都会被撤销并停止工作，并且颁发给该令牌的用户会收到电子邮件通知；他们可能需要再次登录该应用程序。撤销刷新令牌也会撤销随其颁发的访问令牌。
+
+您还可以撤销泄露的[S3 credentials](./storage-buckets-s3)。将同一 `credentials` 数组中的每个元素作为对象及其访问密钥 ID 和秘密访问密钥传递：
+
+```bash
+curl -X POST "https://huggingface.co/api/credentials/revoke" \
+  -H "Content-Type: application/json" \
+  -d "{\"credentials\": [{\"accessKeyId\": \"${LEAKED_ACCESS_KEY_ID}\", \"secretAccessKey\": \"${LEAKED_SECRET_ACCESS_KEY}\"}]}"
+```
+
+有效的 S3 凭证将被删除，并且生成该凭证的访问令牌将失效。当您撤销原始令牌时，从它生成的 S3 凭证也会被删除。
 
 无论您提交的任何令牌是否存在，端点总是以 `202 Accepted` 进行响应，因此它的响应不能用于探测令牌是否有效。再次提交相同的令牌是无害的：重复调用不会执行任何操作，并且所有者只会收到一次通知。
 
 > [!提示]
 > 为了避免泄漏 shell 历史记录或日志中的令牌值，请通过环境变量或文件传递它们，并避免将原始令牌直接粘贴到命令行中。
 
-## 具有代币管理政策的组织中的代币
+## 具有代币管理政策的组织中的代币团队和企业计划的组织可以强制执行令牌策略，这些策略会影响您的令牌在访问该组织的资源时的工作方式。
 
-团队和企业计划的组织可以强制执行令牌策略，这些策略会影响您的令牌在访问该组织的资源时的工作方式。
+### 当您的令牌需要批准时（团队和企业组织）
 
-### 当您的令牌需要批准时（团队和企业组织）当您创建范围仅限于需要管理员批准的组织的细粒度令牌时，令牌会自动进入 **待处理** 状态。在管理员批准之前，它无法访问该组织的资源。当您的令牌被批准或拒绝时，您将收到电子邮件通知。
+当您创建范围仅限于需要管理员批准的组织的细粒度令牌时，令牌会自动进入 **待处理** 状态。在管理员批准之前，它无法访问该组织的资源。当您的令牌被批准或拒绝时，您将收到电子邮件通知。
 
 您可以从令牌列表页面检查状态，待处理的令牌在其权限徽章旁边显示橙色沙漏图标，被拒绝或撤销的令牌显示红色感叹号图标。如果您的令牌被拒绝或撤销，令牌的编辑页面上也会出现红色错误横幅。
 
 > [!注意]
 > 如果您是组织的管理员，您创建的范围仅限于该组织的细粒度令牌将自动获得批准 - 无需审核步骤。
 
-### 当您的令牌被拒绝时（团队和企业组织）
+### 当您的令牌被拒绝时（团队和企业组织）如果您的令牌被拒绝，您将收到一封电子邮件通知。该令牌保留在您的帐户中，并且仍然可以用于组织外部的资源。被拒绝的令牌稍后可以由管理员批准，从而恢复访问权限，而无需创建新令牌。
 
-如果您的令牌被拒绝，您将收到一封电子邮件通知。该令牌保留在您的帐户中，并且仍然可以用于组织外部的资源。被拒绝的令牌稍后可以由管理员批准，从而恢复访问权限，而无需创建新令牌。当尝试对组织资源使用被拒绝的令牌时，您将收到 `403` 错误。
+当尝试对组织资源使用被拒绝的令牌时，您将收到 `403` 错误。
 
 ### 当您的令牌被撤销时（企业组织）
 
@@ -156,13 +166,13 @@ revoke_tokens(["hf_xxxx", "hf_yyyy"])
 
 当尝试对组织资源使用已撤销的令牌时，您将收到`403`错误，并显示以下消息：_“您的令牌已被组织管理员撤销，您无法再访问组织资源。请联系他们以获取更多信息。”_
 
-撤销仅影响撤销它的组织。该令牌继续对其作用范围内的所有其他资源正常工作。
-
-### 当您的组织仅允许细粒度令牌时（团队和企业组织）
+撤销仅影响撤销它的组织。该令牌继续对其作用范围内的所有其他资源正常工作。### 当您的组织仅允许细粒度令牌时（团队和企业组织）
 
 如果您的组织设置了需要细粒度令牌的策略，则在针对该组织的资源使用读/写令牌时，读/写令牌将被拒绝，并出现 `403` 错误。
 
-### 当您的组织需要存储库范围的令牌时（企业组织）如果您的组织需要存储库范围的令牌，则您的细粒度令牌不能拥有整个组织的存储库权限。请在 **存储库权限** 下选择特定存储库。具有组织范围存储库权限的现有令牌将被拒绝，并在该组织的资源上出现 `403` 错误。参见[Require Repository-Scoped Tokens](./enterprise-tokens-management#require-repository-scoped-tokens)。
+### 当您的组织需要存储库范围的令牌时（企业组织）
+
+如果您的组织需要存储库范围的令牌，则您的细粒度令牌不能拥有整个组织的存储库权限。请在 **存储库权限** 下选择特定存储库。具有组织范围存储库权限的现有令牌将被拒绝，并在该组织的资源上出现 `403` 错误。参见[Require Repository-Scoped Tokens](./enterprise-tokens-management#require-repository-scoped-tokens)。
 
 ### 值得信赖的出版商 (CI/CD)
 https://huggingface.co/docs/hub/trusted-publishers.md
@@ -171,18 +181,18 @@ https://huggingface.co/docs/hub/trusted-publishers.md
 
 **从 CI 推送到集线器，而不存储 `HF_TOKEN` 秘密。**
 
-您的 CI 作业使用 CI 提供商提供的短期 OpenID Connect (OIDC) 令牌向 Hugging Face 证明其身份，并作为交换取回短期 Hugging Face 令牌。没有 HF 令牌可以作为秘密存储或轮换。
-
-| |个人访问令牌 |值得信赖的出版商 |
-| --- | --- | --- |
-|终身|直至撤销 | 1小时|
+您的 CI 作业使用 CI 提供商提供的短期 OpenID Connect (OIDC) 令牌向 Hugging Face 证明其身份，并作为交换取回短期 Hugging Face 令牌。没有 HF 令牌可以作为秘密存储或轮换。| |个人访问令牌 |值得信赖的出版商 |
+| ---| ---| ---|
+|终身|直至撤销| 1小时|
 |存储| CI秘密|没有什么可存储的 |
 |旋转|手册|自动，每次运行 |
 |如果泄露|有效期至您撤销为止 |最多约 1 小时，范围仅限于一个存储库 |
 
 受信任的发布者与 PyPI 的 [Trusted Publishers](https://docs.pypi.org/trusted-publishers/) 和 [npm's Trusted Publishing](https://docs.npmjs.com/trusted-publishers) 的想法相同。
 
-## 简单示例：从 GitHub Actions 发布模型您在 HF Hub 上维护 `acme/awesome-model`，并希望外部托管的 `acme/awesome-model-training` 存储库（在 GitHub、GitLab 或任何符合 OIDC 的提供商上）中的 CI 推送新的检查点 — 无 `HF_TOKEN` 秘密。
+## 简单示例：从 GitHub Actions 发布模型
+
+您在 HF Hub 上维护 `acme/awesome-model`，并希望外部托管的 `acme/awesome-model-training` 存储库（在 GitHub、GitLab 或任何符合 OIDC 的提供商上）中的 CI 推送新的检查点 — 无 `HF_TOKEN` 秘密。
 
 ### 1. 在 Hub 上配置受信任的发布者
 
@@ -233,12 +243,12 @@ jobs:
         run: hf upload acme/awesome-model ./checkpoint . --commit-message "Publish from ${GITHUB_SHA::7}"
 ```
 
-就是这样。在 GitHub Actions 上，`hf` CLI (`huggingface_hub>=1.19.0`) 检测提供者、执行交换并自动使用生成的令牌。您只需设置`HF_OIDC_RESOURCE`。
-
-> [!提示]
+就是这样。在 GitHub Actions 上，`hf` CLI (`huggingface_hub>=1.19.0`) 检测提供者、执行交换并自动使用生成的令牌。您只需设置`HF_OIDC_RESOURCE`。> [!提示]
 > 在一次运行中发布到多个存储库（例如模型**和**数据集）？每个步骤设置`HF_OIDC_RESOURCE`，以便每个令牌的范围仅限于该步骤推送到的存储库。
 
-#### 其他 CI 提供商目前，`hf` CLI 仅在 GitHub Actions 上本地生成 ID 令牌。在 GitLab、CircleCI、Bitbucket 或任何其他提供商上，您自己创建 ID 令牌（请参阅[Supported CI providers](#supported-ci-providers)）并通过 `HF_OIDC_ID_TOKEN` 传递它 — CLI 直接交换它：
+#### 其他 CI 提供商
+
+目前，`hf` CLI 仅在 GitHub Actions 上本地生成 ID 令牌。在 GitLab、CircleCI、Bitbucket 或任何其他提供商上，您自己创建 ID 令牌（请参阅[Supported CI providers](#supported-ci-providers)）并通过 `HF_OIDC_ID_TOKEN` 传递它 — CLI 直接交换它：
 
 ```yaml
 # GitLab CI (.gitlab-ci.yml)
@@ -254,21 +264,20 @@ publish:
 
 完整的工作示例：
 
-- GitHub 操作 — [⟦T50⟧](https://github.com/coyotte508/publish-to-hf)
-- GitLab CI — [⟦T51⟧](https://gitlab.com/coyotte508/publish-to-hf)
+- GitHub 操作 — [⟦T53⟧](https://github.com/coyotte508/publish-to-hf)
+- GitLab CI — [⟦T54⟧](https://gitlab.com/coyotte508/publish-to-hf)
 
-## 两种风格：回购发布者和 CI/CD 身份
-
-|风味 |配置于 |你得到什么 |用它来... |
-| --- | --- | --- | --- |
+## 三种风格：回购发布者、CI/CD 身份和服务帐户发布者|风味 |配置于 |你得到什么 |用它来... |
+| ---| ---| ---| ---|
 | **回购受信任的发布者** |存储库的**设置 → 受信任的发布者** |具有**对该一个存储库的写入权限**（或[read-only access](#read-only-repo-publishers)）的令牌|从 CI 发布模型、数据集、空间、内核或存储桶，或提取私有模型 |
-| **帐户 CI/CD 身份** |您的帐户是 [**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access) |具有 `gated-repos` 范围的只读令牌，如果您选择加入，则加上 `inference-api` |阅读**您有权访问的门控存储库**，使用您的速率限制，并可选择从 CI 调用推理提供程序 |
+| **帐户 CI/CD 身份** |您的帐户是 [**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access) |具有 `gated-repos` 范围的只读令牌，加上 [optional capabilities](#optional-capabilities-for-account-tokens) |阅读**您有权访问的门控存储库，使用您的速率限制，并可选择致电推理提供商或请求从 CI | 访问门控存储库
+| **[Service account](./enterprise-service-accounts) 值得信赖的发布者** |组织的 **设置 → 服务帐户 → *服务帐户* → 受信任的发布者** |充当服务帐户的令牌，具有 `gated-repos` 范围加上 [optional capabilities](#optional-capabilities-for-account-tokens) |充当 [organization workload](#service-account-trusted-publishers) 的服务帐户，无需存储长期令牌 |
 
-两个令牌都会在 60 分钟后过期。您需要 Hub 存储库上的 **Write** 角色来管理其受信任的发布者。
+所有令牌将在 60 分钟后过期。您需要 Hub 存储库上的 **Write** 角色来管理其受信任的发布者。
 
-### 从 CI 访问门控存储库如果您只需要*读取*门控存储库（例如从作业下载模型），请在[**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access)下的帐户上添加 CI/CD 身份，而不是在特定存储库上添加 CI/CD 身份，然后使用您的 **用户名** 作为资源。
+### 从 CI 访问门控存储库
 
-在 **GitHub Actions** 上，`hf` CLI 会为您进行交换，只需设置 `HF_OIDC_RESOURCE`：
+如果您只需要*读取*门控存储库（例如从作业下载模型），请在[**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access)下的帐户上添加 CI/CD 身份，而不是在特定存储库上添加 CI/CD 身份，然后使用您的 **用户名** 作为资源。在 **GitHub Actions** 上，`hf` CLI 会为您进行交换，只需设置 `HF_OIDC_RESOURCE`：
 
 ```yaml
       - name: Download a gated model
@@ -296,11 +305,11 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acm
 >         run: echo "HF_TOKEN=$(hf auth token)" >> "$GITHUB_ENV"
 > ```
 >
-> 这适用于 CI/CD 身份和存储库发布者 - 令牌的范围为 `HF_OIDC_RESOURCE` 指向的任何内容。
+> 这适用于 CI/CD 身份和存储库发布者 - 令牌的范围仅限于 `HF_OIDC_RESOURCE` 指向的任何内容。
 
-### 只读存储库发布者默认情况下，存储库受信任的发布者会铸造可以推送到存储库的令牌。如果工作负载仅需要“拉取”存储库（例如，从 CI 作业或发行自己的 OIDC 令牌的外部平台下载私有模型或数据集），请在添加发布者时勾选 **只读**。然后，交换的令牌可以读取存储库的内容，但无法写入内容，并且该条目在列表中显示**只读**徽章。这适用于模型、数据集、空间、内核和存储桶。
+### 只读存储库发布者
 
-交易所本身没有变化。在仓库中点`HF_OIDC_RESOURCE`（或`resource`）。
+默认情况下，存储库受信任的发布者会铸造可以推送到存储库的令牌。如果工作负载仅需要“拉取”存储库（例如，从 CI 作业或发行自己的 OIDC 令牌的外部平台下载私有模型或数据集），请在添加发布者时勾选 **只读**。然后，交换的令牌可以读取存储库的内容，但无法写入内容，并且该条目在列表中显示**只读**徽章。这适用于模型、数据集、空间、内核和存储桶。交易所本身没有变化。在仓库中点`HF_OIDC_RESOURCE`（或`resource`）。
 
 ```yaml
     permissions:
@@ -315,11 +324,18 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acm
 
 与其他发布者设置一样，权限在创建时固定。要更改它，请删除发布者并重新添加。
 
-### 从 CI 调用推理提供程序
+### 帐户令牌的可选功能
 
-默认情况下，CI/CD 身份的令牌是只读的。要让他们也调用推理提供程序，请在添加身份时勾选 **允许推理提供程序调用** — 交换的令牌除了 `gated-repos` 之外还带有 `inference-api` 范围，并且条目在列表中显示 **推理** 徽章。
+来自 CI/CD 身份或 [service account trusted publisher](#service-account-trusted-publishers) 的令牌默认是只读的。添加身份或发布者时，您可以选择额外的功能：
 
-推理使用**记入您的帐户**，就像您自己提出请求一样 - 因此在启用它之前请紧紧固定声明（`repository` *和* `branch` 和/或 `workflow`）。
+- **允许推理提供者调用** — 请参阅 [Calling Inference Providers from CI](#calling-inference-providers-from-ci)。
+- **允许请求访问门控存储库** - 交换的代币可以代表帐户向[gated repos](./models-gated)提交访问请求，并且条目在列表中显示**门控访问请求**徽章。不会自动授予任何内容：门控存储库的所有者仍然批准或拒绝每个请求。一旦请求被接受，令牌就可以读取存储库。
+
+存储库发布者没有资格使用这些功能。能力在创造时就已确定；要更改它们，请删除身份或发布者并重新添加。
+
+### 从 CI 调用推理提供程序要让 CI/CD 身份令牌调用推理提供程序，请在添加身份时勾选 **允许推理提供程序调用** — 交换的令牌除了 `gated-repos` 之外还带有 `inference-api` 范围，条目在列表中显示 **推理** 徽章。
+
+推理使用**记入您的帐户**，就像您自己提出请求一样 - 因此在启用它之前请紧紧固定声明（`repository` *和* `branch` 和/或 `workflow`）。对于服务帐户发布者，设置 `X-HF-Bill-To` 来向您的组织计费（请参阅 [Service account trusted publishers](#service-account-trusted-publishers)）。
 
 ```yaml
       - name: Run inference from CI
@@ -328,14 +344,39 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acm
         run: |
           export HF_TOKEN="$(hf auth token)"
           python inference_script.py
-```回购发布者不符合资格——他们的代币仅限于回购范围，无法调用推理提供者。能力在创建时就固定下来了；要更改它，请删除该身份并重新添加。
+```
 
-## 支持的 CI 提供商
+### 服务帐户可信发布者
+
+> [!警告]
+> [Service accounts](./enterprise-service-accounts) 是[Enterprise](https://huggingface.co/enterprise) 和[Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) 计划的一部分。
+
+组织管理员可以在 [service account](./enterprise-service-accounts) 上配置受信任的发布者。平台发行 OIDC 令牌（GitHub Actions、GitLab CI、Kubernetes、云提供商等）的任何工作负载都可以将其 ID 令牌交换为充当服务帐户的短期令牌，无需存储或轮换长期服务帐户令牌。交换的令牌在其范围内充当服务帐户。与任何组织成员一样，这些令牌可以读取组织的门控存储库，而无需访问请求。由于服务帐户是组织管理员，因此这还包括 [repos gated for organization members](./models-gated#gate-access-for-organization-members)。仅为您信任且具有该访问权限的工作负载添加受信任的发布者，并严格固定声明。对于最低权限，请使用 [repo trusted publisher](#three-flavors-repo-publishers-cicd-identities-and-service-account-publishers) 代替。
+
+1. 在您的组织设置中，打开 **服务帐户**，选择服务帐户，然后打开 **受信任的发布者** 选项卡。
+2. 单击“**添加可信发布者**”，选择提供商（或输入自定义颁发者 URL），然后设置必须匹配的声明。可以选择启用[extra capabilities](#optional-capabilities-for-account-tokens)。
+3. 在您的工作负载中，使用服务帐户的 **用户名** 作为资源来交换 ID 令牌。该选项卡显示要使用的确切 `resource=…` 值。
+
+```bash
+HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="<service-account-username>" hf download acme/gated-model
+```
+
+在 GitHub Actions 上，设置`HF_OIDC_RESOURCE`就足够了，至于[CI/CD identities](#accessing-gated-repos-from-ci)。
+
+要知道的事情：- 交换的令牌是只读的，无法访问私人存储库，包括您组织自己的存储库。对于这些，请使用 [service account token](./enterprise-service-accounts#managing-access-tokens)。
+- 一旦服务帐户的访问请求被接受，加上发布者上启用的任何[optional capabilities](#optional-capabilities-for-account-tokens)，交换的令牌还可以读取其他组织的门控存储库。
+- 使用**允许推理提供程序调用**，请求将记入服务帐户本身，除非您使用 `X-HF-Bill-To: <org>` 标头（`huggingface_hub` / `huggingface.js` 客户端中的`bill_to`）向您的组织计费。
+- 交换的代币受您组织的 [Network Security](./enterprise-network-security) IP 限制。您组织的 SSO 不适用于他们。
+- 删除发布者会停止新的交易，但已发行的代币在过期之前仍然有效。删除服务帐户会立即撤销其令牌。
+- 发行者必须可通过公共 HTTPS 访问，以便中心可以获取其 OIDC 发现文档。对于自托管 Kubernetes 集群，公开发布集群的服务帐户颁发者发现文档和密钥。
+- 通过交易所获得的代币无法添加或删除可信发布者。
+
+您还可以通过API管理这些发布者，在`/api/organizations/{org}/service-accounts/{serviceAccountId}/trusted-publishers`上使用`GET`和`POST`，在`/api/organizations/{org}/service-accounts/{serviceAccountId}/trusted-publishers/{publisherId}`上使用`DELETE`。## 支持的 CI 提供商
 
 设置 UI 附带了以下提供商的预设，但任何符合 OIDC 的提供商都可以使用（AWS、GCP、Buildkite、您自己的 IdP，...）。
 
 |供应商|发行人 |如何获取ID令牌|
-| --- | --- | --- |
+| ---| ---| ---|
 | **GitHub 操作** | `https://token.actions.githubusercontent.com` |设置`permissions: id-token: write`，然后使用`audience=https://huggingface.co`调用元数据端点。 [Docs](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect)。 |
 | **亚搏体育appGitLab CI** | `https://gitlab.com`（或您的自托管 URL）|在工作中声明`id_tokens: { HF_ID_TOKEN: { aud: https://huggingface.co } }`；阅读`$HF_ID_TOKEN`。 [Docs](https://docs.gitlab.com/ci/yaml/#id_tokens)。 |
 | **圆CI** | `https://oidc.circleci.com/org/<org-uuid>` |使用`$CIRCLE_OIDC_TOKEN_V2`（v2 允许您在项目设置中设置受众）。 [Docs](https://circleci.com/docs/openid-connect-tokens/)。 |
@@ -343,8 +384,10 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acm
 
 一旦您拥有 ID 令牌，跨提供商的交换调用是相同的 - 只有您在集线器端配置的**声明**有所不同。
 
-## 它是如何工作的1. 您的 CI 提供商会创建一个短暂的 **OIDC ID 令牌** 来描述作业（哪个存储库、哪个分支、哪个工作流程……）。
-2. 您的工作流程 `POST` 将该令牌连同 `resource`（它想要访问的存储库或用户名）一起发送给 `https://huggingface.co/oauth/token`。
+## 它是如何工作的
+
+1. 您的 CI 提供商会创建一个短暂的 **OIDC ID 令牌** 来描述作业（哪个存储库、哪个分支、哪个工作流程……）。
+2. 您的工作流程`POST`将该令牌连同`resource`（它想要访问的存储库或用户名）一起发送给`https://huggingface.co/oauth/token`。
 3. Hub 根据您为该资源配置的发布者检查令牌的签名和声明，并返回 Hugging Face 令牌。
 
 ```
@@ -357,20 +400,18 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acm
 
 ## API 参考
 
-**端点、请求和响应**
+**端点、请求和响应****端点：** `POST https://huggingface.co/oauth/token` 与 `Content-Type: application/json`。
 
-**端点：** `POST https://huggingface.co/oauth/token` 与 `Content-Type: application/json`。
-
-不需要客户端身份验证 - OIDC ID 令牌对请求进行身份验证。交换遵循[RFC 8693 — OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html)。
+不需要客户端身份验证 - OIDC ID 令牌对请求进行身份验证。兑换遵循[RFC 8693 — OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html)。
 
 **请求正文：**
 
-|领域 |必填|价值|
-| --- | --- | --- |
+|领域 |必填 |价值|
+| ---| ---| ---|
 | `grant_type` |是的 | `urn:ietf:params:oauth:grant-type:token-exchange` |
 | `subject_token_type` |是的 | `urn:ietf:params:oauth:token-type:id_token` |
 | `subject_token` |是的 |来自 CI 提供商的原始 OIDC ID 令牌 (JWT)。其`aud`声称**必须**是`https://huggingface.co`。 |
-| `resource` |是的 |用于用户范围令牌的 Hub 存储库（`namespace/name`、`datasets/namespace/name`、`spaces/namespace/name`、`kernels/namespace/name`、`buckets/namespace/name`）或 Hub **用户名**（无斜线）。 |
+| `resource` |是的 |用于用户范围令牌的 Hub 存储库（`namespace/name`、`datasets/namespace/name`、`spaces/namespace/name`、`kernels/namespace/name`、`buckets/namespace/name`）或 Hub **用户名**（无斜线）。使用服务帐户的用户名作为充当 [service account](#service-account-trusted-publishers) 的令牌。 |
 
 **成功响应：**
 
@@ -383,24 +424,26 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="your-hf-username" hf download acm
 }
 ```
 
-**错误** — 带有 OAuth 样式正文的 `400 Bad Request`：| `error` |为什么 |
-| --- | --- |
+**错误** — `400 Bad Request` 具有 OAuth 样式主体：
+
+| `error` |为什么 |
+| ---| ---|
 | `invalid_request` |参数丢失/格式错误，或 `resource` 格式错误。 |
 | `invalid_grant` |未找到存储库或用户；没有发行商与该发行人匹配；配置的声明不匹配；签名或观众检查失败；帐户被锁定。 |
 
 当 `hf` CLI 执行交换时，故障会显示 `error` 代码以及 `(Request ID: …)` — 在报告问题时包含该请求 ID，以便我们可以在日志中跟踪交换。
 
-## 安全模型
-
-- **令牌是短暂的。** 自交换之日起 60 分钟 — 时钟仅在您调用端点时启动，而不是在工作流程启动时启动。没有刷新令牌；长期工作应该重新调换。
+## 安全模型- **令牌是短暂的。** 自交换之日起 60 分钟 — 时钟仅在您调用端点时启动，而不是在工作流程启动时启动。没有刷新令牌；长期工作应该重新调换。
 - **回购代币是回购范围的。** `acme/awesome-model` 的代币不能触及 `acme/anything-else`。推送归因于合成的`[OIDC]`系统用户，并参考原始发行者和主题。来自只读发布者的令牌只能读取该存储库。
-- **用户令牌是只读的。** `gated-repos` 默认范围 - 没有写入，没有私人存储库，没有帐户管理。可选的 `inference-api` 范围添加了推理提供程序调用（记入您的帐户），但仍然没有写入或私有存储库访问权限。- **声明完全匹配，或者通过提供商预设需要的前缀**（GitHub 的`workflow_ref`）。没有正则表达式。
+- **用户令牌是只读的。** 默认情况下`gated-repos`范围 - 没有写入，没有私人存储库，没有帐户管理。可选的 `inference-api` 范围添加推理提供程序调用（向您的帐户计费），可选的 `request-gated-repos` 范围允许令牌提交门控存储库访问请求（每个请求仍由存储库所有者批准），但仍然没有写入或私有存储库访问权限。
+- **服务帐户令牌遵循相同的模型**，不同之处在于，像任何组织成员一样，它们无需访问请求即可读取组织的门控存储库（包括为组织成员门控的存储库，因为服务帐户是管理员）。它们仍然受到该组织的知识产权限制。- **声明完全匹配，或者通过提供商预设需要的前缀**（GitHub 的`workflow_ref`）。没有正则表达式。
 - **名称声明在首次使用时固定到 ID。** 第一次成功的交换记录每个名称声明背后的不可变 ID（例如 `repository` → `repository_id`），以后的交换必须匹配它。以相同名称重新创建已删除的存储库或组织的人无法使用您的发布商。如果您重新创建自己的 CI 存储库，请删除并重新添加发布者。
 - **审核日志。** 记录添加或删除发布者，并成功交换更新上次使用的时间。
 
 ## 另请参阅
 
 - [User Access Tokens](./security-tokens) — 人类和一次性脚本的正确选择
+- [Service Accounts](./enterprise-service-accounts) — 组织拥有的自动化身份
 - [OAuth / Sign in with HF](./oauth) — 相同的 `/oauth/token` 端点，用于交互流
 - [Managing Spaces with GitHub Actions](./spaces-github-actions)
 - [GitHub Actions integration for the Hub](./repositories-github-actions)

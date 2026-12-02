@@ -2,11 +2,11 @@
 
 # TinyLoRA：学习 13 个参数的推理
 
-[TinyLoRA](https://huggingface.co/papers/2602.04118) 是一种参数效率极高的微调技术，它建立在 [LoRA-XS](https://huggingface.co/papers/2405.17604) 方法的基础上，通过使用冻结权重的 SVD 分解并通过固定随机张量投影微小的可训练向量。当与 GRPO 等强化学习 (RL) 训练方法结合使用时，TinyLoRA 可以通过少至 1-13 个可训练参数实现有竞争力的性能。
+[TinyLoRA](https://huggingface.co/papers/2602.04118) 是一种参数效率极高的微调技术，它建立在 [LoRA-XS](https://huggingface.co/papers/2405.17604) 方法的基础上，通过使用冻结权重的 SVD 分解并通过固定随机张量投影微小的可训练向量。当与 GRPO 等强化学习 (RL) 训练方法相结合时，TinyLoRA 可以通过少至 1-13 个可训练参数实现有竞争力的性能。
 
-TinyLoRA 的关键创新在于用固定随机投影矩阵的加权和替换可训练的低秩矩阵 R：`R = Σᵢ vᵢ Pᵢ`，其中`v ∈ R^u` 是尺寸为 `u` 的微小可训练向量，`Pᵢ` 是固定随机矩阵。这极大地减少了可训练参数的数量，同时保持了有竞争力的性能。
+TinyLoRA 的关键创新在于用固定随机投影矩阵的加权和替换可训练的低秩矩阵 R：`R = Σᵢ vᵢ Pᵢ`，其中`v ∈ R^u` 是维度为 `u` 的微小可训练向量，`Pᵢ` 是固定随机矩阵。这极大地减少了可训练参数的数量，同时保持了有竞争力的性能。
 
-TinyLoRA 支持通过 `weight_tying` 参数进行权重绑定，这是一个介于 0.0 和 1.0 之间的比率，用于控制有多少模块共享相同的可训练向量 `v`。设置`weight_tying=0.0`（默认值）意味着不共享，而`weight_tying=1.0`意味着在所有目标模块之间完全共享——整个模型只需一个`u`可训练参数向量即可实现极高的参数效率。保存适配器参数时，可以通过在 `TinyLoraConfig` 上设置 `save_projection=False` 来避免存储随机投影矩阵。在这种情况下，这些矩阵将根据 `projection_seed` 参数中的固定随机种子进行恢复。这减少了检查点的大小，但我们不能保证所有设备和所有未来版本的 PyTorch 的可重复性。如果要确保再现性，请设置`save_projection=True`（这是默认值）。
+TinyLoRA 支持通过 `weight_tying` 参数进行权重绑定，这是一个介于 0.0 和 1.0 之间的比率，用于控制有多少模块共享相同的可训练向量 `v`。设置`weight_tying=0.0`（默认值）意味着不共享，而`weight_tying=1.0`意味着在所有目标模块之间完全共享——整个模型只需一个`u`可训练参数向量即可实现极高的参数效率。保存适配器参数时，可以通过在 `TinyLoraConfig` 上设置 `save_projection=False` 来避免存储随机投影矩阵。在这种情况下，这些矩阵将根据 `projection_seed` 参数中的固定随机种子进行恢复。这减少了检查点的大小，但我们不能保证所有设备和 PyTorch 的所有未来版本的可重复性。如果要确保重现性，请设置`save_projection=True`（这是默认值）。
 
 TinyLoRA 目前有以下限制：
 
@@ -33,7 +33,7 @@ TinyLoRA 目前有以下限制：
 peft.TinyLoraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 2, u: int = 64, weight_tying: float = 0.0, projection_seed: int = 42, save_projection: bool = True, init_v_bound: float = 0.02, target_modules: Optional[Union[list[str], str]] = None, tinylora_dropout: float = 0.0, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: Optional[list[str]] = None, init_weights: Union[bool, str] = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tinylora/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tinylora/config.py#L25)
 
 **参数：**r（`int`，*可选*，默认为`2`）：冻结 U、Sigma、V 分解的 SVD 等级。论文推荐r=2。
 
@@ -49,7 +49,7 @@ init_v_bound (`float`，*可选*，默认为`0.02`)：可训练向量 v 的统�
 
 tinylora_dropout（`float`，*可选*，默认为`0.0`）：TinyLoRA 层的 dropout 概率。
 
-fan_in_fan_out（`bool`，*可选*，默认为`False`）：如果要替换的图层存储像（fan_in，fan_out）这样的权重，则将此设置为True。例如，gpt-2 使用 `Conv1D` 来存储像 (fan_in, fan_out) 这样的权重。
+fan_in_fan_out（`bool`，*可选*，默认为`False`）：如果要替换的图层存储像（fan_in，fan_out）这样的权重，则将此设置为True。例如，gpt-2使用`Conv1D`来存储像(fan_in, fan_out)这样的权重。
 
 bias (`str`，*可选*，默认为`"none"`)：TinyLoRA 的偏置类型。可以是“无”、“全部”或“tinylora_only”。
 
@@ -57,11 +57,11 @@ module_to_save (`List[str]`, *可选*) ：除了 TinyLoRA 层之外要设置为�
 
 init_weights (`bool` | `Literal["uniform"]`，*可选*，默认为`True`)：如何初始化可训练向量v。传递`True`（默认）将v初始化为零，使适配器成为无操作（身份操作）。传递 `"uniform"` 使用 `[-init_v_bound, init_v_bound]` 中的统一随机值初始化 v。传递 `False` 会使 v 未初始化（对于高级用例）。Layers_to_transform (`Union[List[int], int]`, *可选*) ：要变换的图层索引。如果指定，则仅调整这些层。
 
-Layers_pattern (`Optional[Union[List[str], str]]`, *可选*) ：图层图案名称，仅在`layers_to_transform`与`None`不同时使用。
+Layers_pattern (`Optional[Union[List[str], str]]`, *可选*) ：图层图案名称，仅当`layers_to_transform`与`None`不同时使用。
 
-这是存储[TinyLoraModel](/docs/peft/v0.20.0/en/package_reference/tinylora#peft.TinyLoraModel)配置的配置类。
+这是存储[TinyLoraModel](/docs/peft/v0.22.0/en/package_reference/tinylora#peft.TinyLoraModel)配置的配置类。
 
-TinyLoRA 是一种参数极其高效的微调方法，基于论文《Learning to Reason in 13》
+TinyLoRA 是一种参数效率极高的微调方法，基于论文《Learning to Reason in 13》
 参数”（arXiv：2602.04118）。它使用冻结权重的 SVD 分解并投影一个微小的可训练向量
 通过固定的随机张量。
 
@@ -89,13 +89,13 @@ model = get_peft_model(base_model, config)
 peft.TinyLoraModel(model, config, adapter_name, low_cpu_mem_usage = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tinylora/model.py#L33)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tinylora/model.py#L33)
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
 
-config ([TinyLoraConfig](/docs/peft/v0.20.0/en/package_reference/tinylora#peft.TinyLoraConfig)) ：TinyLoRA 模型的配置。
+config ([TinyLoraConfig](/docs/peft/v0.22.0/en/package_reference/tinylora#peft.TinyLoraConfig)) ：TinyLoRA 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -120,8 +120,8 @@ TinyLoRA 模型。
 ```
 
 **属性**：
-- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([TinyLoraConfig](/docs/peft/v0.20.0/en/package_reference/tinylora#peft.TinyLoraConfig))：TinyLoRA 模型的配置。
+- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([TinyLoraConfig](/docs/peft/v0.22.0/en/package_reference/tinylora#peft.TinyLoraConfig))：TinyLoRA 模型的配置。
 
 #### 删除适配器[[peft.TinyLoraModel.delete_adapter]]
 
@@ -129,9 +129,9 @@ TinyLoRA 模型。
 delete_adapter(adapter_name: str)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tinylora/model.py#L284)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tinylora/model.py#L291)
 
 删除适配器并清理模型级共享 v 参数。
 
-### 配置
-https://huggingface.co/docs/peft/v0.20.0/package_reference/config.md
+### DEFT：文本到图像模型的分解高效微调
+https://huggingface.co/docs/peft/v0.22.0/package_reference/deft.md

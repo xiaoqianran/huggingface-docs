@@ -10,7 +10,7 @@ PEFT 通过 TIES 和 DARE 方法为 [merging LoRA adapters](../developer_guides/
 peft.utils.merge_utils.prune(tensor: Tensor, density: float, method: typing.Literal['magnitude', 'random'], rescale: bool = False)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/merge_utils.py#L75)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/merge_utils.py#L75)
 
 **参数：**
 
@@ -34,7 +34,7 @@ rescale (`bool`) --是否重新缩放结果以保留原始张量的期望值。
 peft.utils.merge_utils.calculate_majority_sign_mask(tensor: Tensor, method: typing.Literal['total', 'frequency'] = 'total')
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/merge_utils.py#L103)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/merge_utils.py#L103)
 
 **参数：**
 
@@ -54,7 +54,7 @@ method (`str`) -- 用于获取掩码的方法。应该是[“总数”，“频�
 peft.utils.merge_utils.disjoint_merge(task_tensors: Tensor, majority_sign_mask: Tensor)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/merge_utils.py#L128)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/merge_utils.py#L128)
 
 **参数：**task_tensors (`torch.Tensor`) -- 要合并的任务张量。
 
@@ -72,7 +72,7 @@ Majority_sign_mask (`torch.Tensor`) --任务张量中多数符号的掩码。
 peft.utils.merge_utils.task_arithmetic(task_tensors: list, weights: Tensor)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/merge_utils.py#L144)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/merge_utils.py#L144)
 
 **参数：**
 
@@ -92,7 +92,7 @@ task_tensors(`List[torch.Tensor]`) --要合并的任务张量。
 peft.utils.merge_utils.ties(task_tensors: list, weights: Tensor, density: float, majority_sign_method: typing.Literal['total', 'frequency'] = 'total')
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/merge_utils.py#L185)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/merge_utils.py#L185)
 
 **参数：**
 
@@ -110,13 +110,13 @@ Majority_sign_method (`str`) ：用于获取多数符号掩码的方法。应该
 
 使用 `ties` 合并任务张量。
 
-#### peft.utils.merge_utils.dare_线性[[peft.utils.merge_utils.dare_linear]]
+#### peft.utils.merge_utils.dare_线性[[peft.utils.merge_utils.dare_线性]]
 
 ```python
 peft.utils.merge_utils.dare_linear(task_tensors: list, weights: Tensor, density: float)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/merge_utils.py#L217)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/merge_utils.py#L217)
 
 **参数：**
 
@@ -136,7 +136,7 @@ task_tensors(`List[torch.Tensor]`) --要合并的任务张量。
 peft.utils.merge_utils.dare_ties(task_tensors: list, weights: Tensor, density: float, majority_sign_method: typing.Literal['total', 'frequency'] = 'total')
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/utils/merge_utils.py#L239)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/utils/merge_utils.py#L239)
 
 **参数：**
 
@@ -154,5 +154,5 @@ Majority_sign_method (`str`) ：用于获取多数符号掩码的方法。应该
 
 使用 `dare ties` 合并任务张量。
 
-### 可训练代币
-https://huggingface.co/docs/peft/v0.20.0/package_reference/trainable_tokens.md
+### Lily：跨层低阶互联适应
+https://huggingface.co/docs/peft/v0.22.0/package_reference/lily.md

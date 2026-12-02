@@ -10,6 +10,20 @@ LLaMA-Adapter：利用零初始注意力对语言模型进行高效微调
 
 论文摘要是：*我们提出了 LLaMA-Adapter，这是一种轻量级的适应方法，可以有效地将 LLaMA 微调为指令跟踪模型。使用 52K 自指令演示，LLaMA-Adapter 仅在冻结的 LLaMA 7B 模型上引入了 1.2M 可学习参数，并且在 8 个 A100 GPU 上进行微调的成本不到一小时。具体来说，我们采用一组可学习的适应提示，并将它们添加到更高转换器层的输入文本标记中。然后，提出了一种零门控的零初始注意机制，自适应地将新的教学线索注入LLaMA，同时有效地保留其预先训练的知识。通过高效的训练，LLaMA-Adapter 可以生成高质量的响应，可与具有完全微调的 7B 参数的 Alpaca 相媲美。此外，我们的方法可以简单地扩展到多模态输入，例如图像，用于图像条件 LLaMA，这在 ScienceQA 上实现了卓越的推理能力。我们在 https://github.com/ZrrSkywalker/LLaMA-Adapter* 发布了我们的代码。
 
+## 何时使用 Llama-Adapter
+
+在以下情况下，Llama-Adapter 是一个不错的选择：- 你想要一个非常小的检查站。仅训练并保存适应提示及其门，相当于`adapter_layers * (adapter_len * hidden_size + 1)`参数。
+- 您正在对受支持的模型（Llama、Mistral 或 GPT-2）进行指令调整，这是本文重点关注的用例。
+- 您想要为同一基本模型保留多个特定于任务的适配器，并使用 `set_adapter` 在它们之间切换。
+
+## 何时不使用 Llama-Adapter
+
+在以下情况下，Llama-Adapter 可能不是最佳选择：
+
+- 您的模型不是 Llama、Mistral 或 GPT-2 模型。其他架构提高了`ValueError`。请考虑使用[LoRA](./lora)。
+- 您需要零推理开销。适配器无法合并到基本权重中（不支持`merge_and_unload()`），因此每个适应层在推理时都会参与超过`adapter_len`的附加令牌。
+- 您希望多个适配器同时处于活动状态。只能有一个适配器处于活动状态，并且适配提示不能堆叠在同一个注意模块上。
+
 ## 基准概述
 
 <iframe
@@ -29,17 +43,17 @@ LLaMA-Adapter：利用零初始注意力对语言模型进行高效微调
 peft.AdaptionPromptConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, target_modules: str = None, adapter_len: int = None, adapter_layers: int = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adaption_prompt/config.py#L25)存储[AdaptionPromptModel](/docs/peft/v0.20.0/en/package_reference/llama_adapter#peft.AdaptionPromptModel)的配置。
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adaption_prompt/config.py#L25)
 
-## AdaptionPromptModel[[peft.AdaptionPromptModel]]
+存储[AdaptionPromptModel](/docs/peft/v0.22.0/en/package_reference/llama_adapter#peft.AdaptionPromptModel)的配置。
 
-#### peft.AdaptionPromptModel[[peft.AdaptionPromptModel]]
+## AdaptionPromptModel[[peft.AdaptionPromptModel]]#### peft.AdaptionPromptModel[[peft.AdaptionPromptModel]]
 
 ```python
 peft.AdaptionPromptModel(model, configs: dict, adapter_name: str)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adaption_prompt/model.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adaption_prompt/model.py#L27)
 
 实现适应提示，如 https://huggingface.co/papers/2303.16199 中所述。
 
@@ -61,17 +75,27 @@ peft.AdaptionPromptModel(model, configs: dict, adapter_name: str)
 add_adapter(adapter_name: str, config: AdaptionPromptConfig)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adaption_prompt/model.py#L60)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adaption_prompt/model.py#L62)
 
 添加具有给定名称和配置的适配器。
 
-####disable_adapter_layers[[peft.AdaptionPromptModel.disable_adapter_layers]]
+#### 删除适配器[[peft.AdaptionPromptModel.delete_adapter]]
 
 ```python
+delete_adapter(adapter_name: str)
+```
+
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adaption_prompt/model.py#L104)
+
+删除具有给定名称的适配器。
+
+####disable_adapter_layers[[peft.AdaptionPromptModel.disable_adapter_layers]]```python
 disable_adapter_layers()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adaption_prompt/model.py#L115)通过交换 AdaptedAttention 模块来禁用适配器层。
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adaption_prompt/model.py#L168)
+
+通过交换 AdaptedAttention 模块来禁用适配器层。
 
 ####enable_adapter_layers[[peft.AdaptionPromptModel.enable_adapter_layers]]
 
@@ -79,7 +103,7 @@ disable_adapter_layers()
 enable_adapter_layers()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adaption_prompt/model.py#L110)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adaption_prompt/model.py#L163)
 
 通过交换缓存的 AdaptedAttention 模块来启用适配器层。
 
@@ -89,9 +113,9 @@ enable_adapter_layers()
 set_adapter(adapter_name: str, inference_mode: bool = False)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/adaption_prompt/model.py#L95)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/adaption_prompt/model.py#L148)
 
 将模型设置为使用具有给定名称的适配器。
 
-### 洛拉
-https://huggingface.co/docs/peft/v0.20.0/package_reference/lora.md
+### PaCA：部分连接适配
+https://huggingface.co/docs/peft/v0.22.0/package_reference/paca.md

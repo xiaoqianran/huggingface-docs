@@ -46,13 +46,13 @@ PEANuT 目前有以下权衡：
 peft.PeanutConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 32, depth: int = 0, act_fn: str = 'relu', scaling: float = 1.0, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, modules_to_save: Optional[list[str]] = None, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, init_weights: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/peanut/config.py#L26)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/peanut/config.py#L26)
 
 **参数：**
 
 r (`int`) ：PEANuT 等级。这是适配器使用的隐藏尺寸。与 LoRA 等级类似，较大的`r`会增加适配器容量和可训练参数。
 
-深度 (`int`) ：PEANuT 中每个编码器/解码器侧的隐藏适配器层数。除了这些隐藏层之外，输入投影`A`和输出投影`B`始终存在。因此，`depth`必须是非负整数。  - `depth=0`：`A`、`B`。 - `depth=1`：`A`，一个编码器，一个解码器，`B`。 - `depth=2`：`A`，两个编码器，两个解码器，`B`。 - `depth=3`：`A`，三个编码器，三个解码器，`B`等。act_fn (`str`) ：PEANuT 网络中应用的非线性激活。这对应于普通 PyTorch 实现中的`non_linear`。默认为`"relu"`。支持`transformers.activations.ACT2FN`中可用的任何激活密钥，并且可以在不同的任务上表现更好。
+深度 (`int`) ：PEANuT 中每个编码器/解码器侧的隐藏适配器层数。除了这些隐藏层之外，输入投影`A`和输出投影`B`始终存在。因此，`depth`必须是非负整数。  - `depth=0`：`A`、`B`。 - `depth=1`：`A`，一个编码器，一个解码器，`B`。 - `depth=2`：`A`，两个编码器，两个解码器，`B`。 - `depth=3`：`A`，三个编码器，三个解码器，`B`等。act_fn (`str`)：PEANuT 网络中应用的非线性激活。这对应于普通 PyTorch 实现中的`non_linear`。默认为`"relu"`。支持`transformers.activations.ACT2FN`中可用的任何激活密钥，并且可以在不同的任务上表现更好。
 
 缩放 (`float`) ：在将 PEANuT 输出添加到冻结基础层输出之前，应用于 PEANuT 输出的标量乘法器。最终的适配器贡献是`scaling * (x @ delta_w)`。
 
@@ -60,13 +60,13 @@ target_modules (`Union[List[str], str]`, *可选*) ：要应用 PEANuT 的模块
 
 module_to_save (`List[str]`, *可选*) ：除 PEANuT 层之外的模块列表，要设置为可训练并保存在最终检查点中。
 
-except_modules (`Union[List[str], str]`, *可选*) ：不应用适配器的模块的名称。传递字符串时，将执行正则表达式匹配。传递字符串列表时，要么执行精确匹配，要么检查模块名称是否以任何传递的字符串结尾。Layers_to_transform (`Union[list[int], int]`, *可选*) ：要变换的图层索引。如果指定了此参数，PEFT 将仅转换此列表中指定的图层索引。如果传递单个整数，PEFT 将仅转换该索引处的图层。
+except_modules (`Union[List[str], str]`, *可选*) ：不应用适配器的模块的名称。传递字符串时，将执行正则表达式匹配。传递字符串列表时，要么执行精确匹配，要么检查模块名称是否以任何传递的字符串结尾。Layers_to_transform (`Union[list[int], int]`, *可选*) ：要变换的图层索引。如果指定了此参数，PEFT 将仅转换此列表中指定的图层索引。如果传递单个整数，PEFT 将仅转换该索引处的层。
 
-Layers_pattern (`Optional[Union[List[str], str]]`, *可选*) ：图层模式名称，仅在 `layers_to_transform` 不是 None 并且图层模式不在公共图层模式中时使用。
+Layers_pattern (`Optional[Union[List[str], str]]`, *可选*) ：图层模式名称，仅当`layers_to_transform`不是 None 并且图层模式不在公共图层模式中时使用。
 
 init_weights (`bool`) : 是否使用默认初始化方案初始化PEANuT适配器权重： - 如果`True`：除`B`之外的所有权重均使用Kaiminguniform初始化，`B`初始化为零。 - 如果`False`：所有权重（包括`B`）均使用 Kaiming 制服初始化。  将 `B` 初始化为零会使适配器以精确的无操作方式启动。
 
-这是存储[PeanutModel](/docs/peft/v0.20.0/en/package_reference/peanut#peft.PeanutModel)配置的配置类。
+这是存储[PeanutModel](/docs/peft/v0.22.0/en/package_reference/peanut#peft.PeanutModel)配置的配置类。
 
 注意事项：
 PEANuT 使用重量感知途径，其中增量重量以基本重量为条件。 `A` 适配器
@@ -79,13 +79,13 @@ PEANuT 使用重量感知途径，其中增量重量以基本重量为条件。 
 
 ```python
 peft.PeanutModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
-```[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/peanut/model.py#L28)
+```[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/peanut/model.py#L28)
 
 **参数：**
 
 model (`torch.nn.Module`) ：要适配的模型。
 
-config ([PeanutConfig](/docs/peft/v0.20.0/en/package_reference/peanut#peft.PeanutConfig)) ：PEANuT 模型的配置。
+config ([PeanutConfig](/docs/peft/v0.22.0/en/package_reference/peanut#peft.PeanutConfig)) ：PEANuT 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -98,8 +98,8 @@ PEANuT PEFT 模型。
 该方法在 https://arxiv.org/abs/2410.01870 中有详细描述。
 
 **属性**：
-- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([PeanutConfig](/docs/peft/v0.20.0/en/package_reference/peanut#peft.PeanutConfig))：PEANuT 模型的配置。
+- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([PeanutConfig](/docs/peft/v0.22.0/en/package_reference/peanut#peft.PeanutConfig))：PEANuT 模型的配置。
 
-### RandLora：大型模型的全秩参数高效微调
-https://huggingface.co/docs/peft/v0.20.0/package_reference/randlora.md
+### PEFT 集成功能
+https://huggingface.co/docs/peft/v0.22.0/package_reference/function.md

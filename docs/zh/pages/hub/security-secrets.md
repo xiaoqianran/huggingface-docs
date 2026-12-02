@@ -25,9 +25,11 @@ def call_inference(prompt: str) -> str:
 
 TruffleHog 可以验证跨多个服务工作的秘密，它不仅限于 Hugging Face 令牌。
 
-您可以选择退出来自 [your settings](https://huggingface.co/settings/notifications) 的电子邮件通知。
+您可以选择退出来自 [your settings](https://huggingface.co/settings/notifications) 的电子邮件通知。如果秘密是 Hugging Face 访问令牌并且存储库是公共的，则令牌将自动失效并停止工作。其所有者会收到一封电子邮件，或者组织管理员会收到 [service account](./enterprise-service-accounts) 令牌。从您的[Access Tokens settings](https://huggingface.co/settings/tokens)刷新它以获得新值。
 
-如果泄露的秘密是 Hugging Face 访问令牌，您可以立即使其失效 - 包括不属于您的令牌 - 请参阅[Revoking a leaked token](./security-tokens#revoking-a-leaked-token)。要从存储库及其历史记录中删除机密，请参阅[Removing Sensitive Data](./security-removing-sensitive-data)。
+如果泄露的秘密是 Hugging Face 访问令牌，您可以立即使其失效 - 包括不属于您的令牌 - 请参阅[Revoking a leaked token](./security-tokens#revoking-a-leaked-token)。
+
+要从存储库及其历史记录中删除机密，请参阅[Removing Sensitive Data](./security-removing-sensitive-data)。
 
 ### 保护人工智能
 https://huggingface.co/docs/hub/security-protectai.md

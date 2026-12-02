@@ -6,7 +6,7 @@
 
 论文摘要是：
 
-*大型语言模型（LLM）中的持续学习很容易出现灾难性遗忘，适应新任务会显着降低之前学习过的任务的性能。现有方法通常依赖于低秩、参数高效的更新，这限制了模型的表达能力并为每个任务引入额外的参数，从而导致可扩展性问题。为了解决这些限制，我们提出了一种利用自适应奇异值分解（SVD）的新颖的持续全面微调方法。我们的方法动态识别特定于任务的低秩参数子空间，并将更新限制为与先前任务相关的关键方向正交，从而有效地最小化干扰，而无需额外的参数开销或存储先前的任务梯度。我们评估使用编码器-解码器 (T5-Large) 和仅解码器 (LLaMA-2 7B) 模型在标准持续学习基准上广泛评估我们的方法，涵盖分类、生成和推理等各种任务。根据经验，我们的方法取得了最先进的结果，平均准确度比 O-LoRA 等最新基线高出 7%，并且通过将遗忘减少到几乎可以忽略不计的水平，在整个持续学习过程中显着保持了模型的一般语言能力、指令跟踪准确性和安全性。我们的自适应 SVD 框架有效地平衡了模型可塑性和知识保留，为大型语言模型中的持续学习场景提供了实用、有理论依据且计算可扩展的解决方案。*
+*大型语言模型（LLM）中的持续学习很容易出现灾难性遗忘，适应新任务会显着降低之前学习过的任务的性能。现有方法通常依赖于低秩、参数高效的更新，这限制了模型的表达能力并为每个任务引入额外的参数，从而导致可扩展性问题。为了解决这些限制，我们提出了一种利用自适应奇异值分解（SVD）的新颖的持续完全微调方法。我们的方法动态识别特定于任务的低秩参数子空间，并将更新限制为与先前任务相关的关键方向正交，从而有效地最小化干扰，而无需额外的参数开销或存储先前的任务梯度。我们评估使用编码器-解码器 (T5-Large) 和仅解码器 (LLaMA-2 7B) 模型在标准持续学习基准上广泛评估我们的方法，涵盖分类、生成和推理等各种任务。根据经验，我们的方法取得了最先进的结果，平均准确率比 O-LoRA 等最新基线高出 7%，并且通过将遗忘减少到几乎可以忽略不计的水平，在整个持续学习过程中显着保持了模型的一般语言能力、指令跟踪准确性和安全性。我们的自适应 SVD 框架有效地平衡了模型可塑性和知识保留，为大型语言模型中的持续学习场景提供了实用、有理论依据且计算可扩展的解决方案。*
 
 ## OSF 的工作原理
 
@@ -28,13 +28,13 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import OSFConfig, get_peft_model
 
 # Load base model
-model = AutoModelForCausalLM.from_pretrained("gpt2")
+model = AutoModelForCausalLM.from_pretrained("facebook/opt-125m")
 
 # Configure OSF
 config = OSFConfig(
-    target_modules=["c_attn", "c_proj"],  # Target attention layers
+    target_modules=["q_proj", "v_proj"],  # Target attention layers
     effective_rank=8,                     # Default rank for decomposition
-    rank_pattern={"c_attn": 16}          # Override rank for specific modules
+    rank_pattern={"q_proj": 16}           # Override rank for specific modules
 )
 
 # Apply OSF
@@ -43,8 +43,7 @@ model = get_peft_model(model, config)
 # Train as usual
 optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
 
-tokenizer = AutoTokenizer.from_pretrained("gpt2")
-tokenizer.pad_token = tokenizer.eos_token
+tokenizer = AutoTokenizer.from_pretrained("facebook/opt-125m")
 
 inputs = tokenizer("Hello world", return_tensors="pt", padding=True)
 loss = model(**inputs, labels=inputs.input_ids).loss
@@ -95,7 +94,7 @@ config = OSFConfig(effective_rank=0.8)  # preserve 80% of min_dim; train remaini
 config = OSFConfig(rank_pattern={"q_proj": 0.5})  # preserve 50% on q_proj, others use global/default
 ```
 
-注意：OSF 的 `effective_rank` 是保留（冻结）的等级，而不是可训练的等级。可训练等级等于`min(weight.shape) - effective_rank`。这与LoRA的`r`不同，后者直接指定可训练的等级。
+注意：OSF 的`effective_rank` 是保留（冻结）的等级，而不是可训练的等级。可训练等级等于`min(weight.shape) - effective_rank`。这与LoRA的`r`不同，后者直接指定可训练的等级。
 
 ## 持续学习的培训建议
 
@@ -193,7 +192,8 @@ OSF 可以与其他技术结合使用：
 
 ```python
 # Use with gradient checkpointing for memory efficiency
-model.gradient_checkpointing_enable()
+# note: use `model.gradient_checkpointing_enable()` for older Transformers versions
+model.activation_checkpointing_enable()
 
 # Apply weight decay selectively (regularizes low-rank factors to limit drift/overfitting in continual updates; keep small)
 optimizer = torch.optim.AdamW([
@@ -219,12 +219,12 @@ optimizer = torch.optim.AdamW([
 #### pft.OSFConfig[[peft.OSFConfig]]
 
 ```python
-peft.OSFConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, effective_rank: Optional[Union[int, float]] = None, target_modules: Optional[Union[list[str], str]] = None, rank_pattern: Optional[dict[str, Union[int, float]]] = None, init_weights: Optional[bool] = None, modules_to_save: Optional[list[str]] = None, target_svd_config: Optional[dict[str, int]] = None)
+peft.OSFConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, effective_rank: Optional[Union[int, float]] = None, target_modules: Optional[Union[list[str], str]] = None, rank_pattern: Optional[dict[str, Union[int, float]]] = None, init_weights: Optional[bool] = True, modules_to_save: Optional[list[str]] = None, target_svd_config: Optional[dict[str, int]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/osf/config.py#L11)**参数：**
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/osf/config.py#L11)**参数：**
 
-effective_rank（*int* 或 *float*，*可选*）：保留的 SVD 等级（“高”子空间）。 top-`effective_rank`奇异方向在任务中被冻结和保留；其余维度形成可训练的低秩子空间。如果*无*，则默认为每个目标模块较小重量尺寸的 50%。注意：这与 LoRA 的 *r*（可训练等级）不同。在 OSF 中，可训练排名为 *min(weight.shape) - effective_rank*。
+effective_rank（*int* 或 *float*，*可选*）：保留的 SVD 等级（“高”子空间）。 top-`effective_rank`奇异方向被冻结并跨任务保留；其余维度形成可训练的低秩子空间。如果*无*，则默认为每个目标模块较小重量尺寸的 50%。注意：这与 LoRA 的 *r*（可训练等级）不同。在 OSF 中，可训练排名为 *min(weight.shape) - effective_rank*。
 
 target_modules (*Union[list[str], str]*, *可选*) ：要应用 OSF 的模块的名称。可以是模块名称列表或*“全线性”*。
 
@@ -240,7 +240,7 @@ rank_pattern (*dict[str, int|float]*, *可选*) ：用于覆盖特定模块的 *
 peft.OSFModel(model, config, adapter_name, low_cpu_mem_usage: bool = False, state_dict: dict[str, torch.Tensor] | None = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/osf/model.py#L14)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/osf/model.py#L14)
 
 实现正交子空间微调的最小调谐器。
 
@@ -252,19 +252,9 @@ peft.OSFModel(model, config, adapter_name, low_cpu_mem_usage: bool = False, stat
 peft.tuners.osf.utils.decompose_weight_matrix(weight: torch.Tensor, top_k: int)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/osf/utils.py#L42)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/osf/utils.py#L41)
 
 执行 `weight` 的 SVD 并将其分成冻结和可训练的部分。
-
-#### peft.tuners.osf.utils.reconstruct_weight_matrix[[peft.tuners.osf.utils.reconstruct_weight_matrix]]
-
-```python
-peft.tuners.osf.utils.reconstruct_weight_matrix(svd_dict: dict[str, torch.Tensor])
-```
-
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/osf/utils.py#L62)
-
-从 SVD 分量重建权重矩阵。
 
 ### 梯度投影[[peft.tuners.osf.utils.project_gradient_to_orthogonal_space]]
 
@@ -274,9 +264,9 @@ peft.tuners.osf.utils.reconstruct_weight_matrix(svd_dict: dict[str, torch.Tensor
 peft.tuners.osf.utils.project_gradient_to_orthogonal_space(svd_dict: dict[str, Any])
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/osf/utils.py#L84)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/osf/utils.py#L61)
 
 将 `U_low` 和 `V_low` 的梯度投影为与高阶空间正交。
 
-### 广播电台
-https://huggingface.co/docs/peft/v0.20.0/package_reference/boft.md
+### PEANuT：使用权重感知神经调整器进行参数高效适应
+https://huggingface.co/docs/peft/v0.22.0/package_reference/peanut.md

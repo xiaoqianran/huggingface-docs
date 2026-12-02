@@ -12,7 +12,7 @@ PEFT 辅助函数的集合。
 peft.helpers.check_if_peft_model(model_name_or_path: str)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/helpers.py#L148)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/helpers.py#L145)
 
 **参数：**
 
@@ -29,10 +29,10 @@ model_name_or_path (`str`) ：要检查的模型 ID，可以是本地的或 Hugg
 #### peft.helpers.rescale_adapter_scale[[peft.helpers.rescale_adapter_scale]]
 
 ```python
-peft.helpers.rescale_adapter_scale(model, multiplier)
+peft.helpers.rescale_adapter_scale(model: Module, multiplier: float | int)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/helpers.py#L169)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/helpers.py#L166)
 
 **参数：**
 
@@ -53,8 +53,8 @@ multiplier (float 或 int) : 重新缩放 `scaling` 属性的乘数。必须是 
 了解详情）。如果训练之间存在分布变化，则可以提高模型的性能
 用于微调的数据，以及推理时使用的测试数据。
 
-警告：据报道，当使用Apple的MPS后端进行PyTorch时，需要添加短暂的睡眠
-退出上下文后，尺度完全恢复之前的时间。
+警告：据报道，当使用 Apple 的 MPS 后端进行 PyTorch 时，需要添加短暂睡眠
+退出环境后，尺度完全恢复之前的时间。
 
 示例：
 
@@ -74,7 +74,7 @@ multiplier (float 或 int) : 重新缩放 `scaling` 属性的乘数。必须是 
 peft.helpers.disable_input_dtype_casting(model: Module, active: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/helpers.py#L230)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/helpers.py#L227)
 
 **参数：**
 
@@ -90,7 +90,7 @@ active (bool) ：上下文管理器是活动的（默认）还是非活动的。
 peft.helpers.DoraCaching(enabled: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/helpers.py#L348)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/helpers.py#L347)
 
 用于启用 DoRA 缓存的上下文管理器，这会以内存为代价提高 DoRA 推理的速度。
 
@@ -117,19 +117,68 @@ peft.helpers.DoraCaching(enabled: bool = True)
 >>> output = model(inputs)
 ```
 
+## 为热插拔创建虚拟 LoRA 配置[[peft.helpers.create_dummy_lora_config]]
+
+有关工作流程和命令行脚本，请参阅[starting with a dummy adapter](hotswap#starting-with-a-dummy-adapter)。
+
+#### peft.helpers.create_dummy_lora_config[[peft.helpers.create_dummy_lora_config]]
+
+```python
+peft.helpers.create_dummy_lora_config(configs: Sequence)
+```
+
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/helpers.py#L570)
+
+**参数：**
+
+configs (`Sequence[LoraConfig]`) ：同一基本模型的兼容 LoRA 配置的非空序列。每个都必须有明确的、非空的`target_modules`；不支持字符串（包括正则表达式和`"all-linear"`）和推断目标。支持标准 LoRA 和 rsLoRA，无需额外保存模块、偏差或参数。
+
+**返回：** `LoraConfig`具有零输出初始化和统一最大等级的配置。
+
+**加薪：** ``TypeError`` or ``ValueError``
+
+- ``TypeError`` -- 
+  如果有任何配置不是 LoRA 配置。
+- ``ValueError`` -- 
+  如果未提供配置，或者其设置不受支持或不兼容。
+
+创建一个空操作 LoRA 配置，为热插拔保留容量。
+
+此辅助函数的目的是创建一个虚拟 LoRA 配置，可用于初始化 LoRA 模型
+在热插拔不同的 LoRA 适配器之前（请参阅
+https://huggingface.co/docs/peft/main/en/package_reference/hotswap）。热插拔的一个问题是第一个
+加载的 LoRA 适配器需要在所有层上安装 LoRA 权重，稍后热插拔的 LoRA 将安装该权重
+目标。如果这些 LoRA 的目标是分离层，则它们都不能充当第一个 LoRA。这个辅助函数
+创建一个虚拟 LoRA，其目标是所有单个 LoRA 层的联合。它还预先分配 LoRA
+具有足够大等级的权重。
+
+生成的 LoRA 配置不打算用于进一步培训。未加载基本模型或适配器重量。层过滤器和排除被删除以覆盖每个适配器，这
+可以在附加层上过度分配 LoRA 权重。
+
+用`get_peft_model`实例化结果，然后在编译前调用`prepare_model_for_compiled_hotswap`。的
+虚拟适配器被初始化为无操作，即不需要禁用它来在适配器上运行推理
+基础模型。
+
+请注意，某些 `LoraConfig` 参数不受支持，并且会导致错误。这是因为它不会
+可以将这些配置组合成一个虚拟配置。
+
+PEFT 存储库中有一个帮助程序脚本，用于从命令行创建虚拟 LoRA 配置：
+
+`python scripts/create-dummy-lora-for-hotswap.py adapter0 adapter1 [...] --output-dir dummy-lora`
+
 ## KappaTune 目标选择[[peft.helpers.KappaTuneSelector]]
 
 `KappaTuneSelector`和`find_kappa_target_modules`实现了[KappaTune paper](https://arxiv.org/abs/2506.16289)的通用目标选择过程。 
 
-该方法识别具有较高灵活性（较高输出微分熵）和较低专业化（对特定输入方向较低敏感度）的模块。
+该方法识别具有较高灵活性（较高输出微分熵）和较低专业化（对特定输入方向较低敏感度）的模块。这些特性使得所选模块成为减轻任何添加可训练参数的适应方法中灾难性遗忘的良好候选者，包括 LoRA、DoRA、LoHa、AdaLoRA，甚至直接微调原始权重。
 
-这些特性使得所选模块成为减轻任何添加可训练参数的适应方法中灾难性遗忘的良好候选者，包括 LoRA、DoRA、LoHa、AdaLoRA，甚至直接微调原始权重。#### peft.helpers.KappaTuneSelector[[peft.helpers.KappaTuneSelector]]
+#### peft.helpers.KappaTuneSelector[[peft.helpers.KappaTuneSelector]]
 
 ```python
-peft.helpers.KappaTuneSelector(model: Module, max_dim_size_to_analyze: int = 16384, moe_param_suffixes: typing.Optional[tuple[str, ...]] = None, show_progress: bool = True)
+peft.helpers.KappaTuneSelector(model: Module, max_dim_size_to_analyze: int = 16384, moe_param_suffixes: tuple[str, ...] | None = None, show_progress: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/helpers.py#L392)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/helpers.py#L391)
 
 用于计算每个模块/每个参数条件数并返回最佳 LoRA 目标的轻量级实用程序。
 
@@ -145,59 +194,22 @@ peft.helpers.KappaTuneSelector(model: Module, max_dim_size_to_analyze: int = 163
 #### peft.find_kappa_target_modules[[peft.find_kappa_target_modules]]
 
 ```python
-peft.find_kappa_target_modules(model: Module, top_p: float = 0.2, max_dim_size_to_analyze: int = 16384, moe_param_suffixes: typing.Optional[tuple[str, ...]] = None, show_progress: bool = True)
+peft.find_kappa_target_modules(model: Module, top_p: float = 0.2, max_dim_size_to_analyze: int = 16384, moe_param_suffixes: tuple[str, ...] | None = None, show_progress: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/helpers.py#L536)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/helpers.py#L526)
 
 **参数：**
 
 model (nn.Module) ：将分析其权重以获取条件数的基本模型。
 
-top_p（float，可选）：选择条件编号最低的候选模块/参数的顶部部分。
+top_p（float，可选）：选择条件编号最低的候选模块/参数的顶部部分。max_dim_size_to_analyze（int，可选）：通过 SVD 分析的最大矩阵维度的上限。默认为 16384。
 
-max_dim_size_to_analyze（int，可选）：通过 SVD 分析的最大矩阵维度的上限。默认为 16384。moe_param_suffixes （可选[tuple[str, ...]]，可选）：参数名称后缀，用于识别应通过`target_parameters`返回的融合MoE张量。如果没有，则使用合理的默认值。
+moe_param_suffixes （可选[tuple[str, ...]]，可选）：参数名称后缀，用于识别应通过 `target_parameters` 返回的融合 MoE 张量。如果没有，则使用合理的默认值。
 
 show_progress (bool, 可选) ：在跨候选张量/模块计算条件数（基于 SVD）时是否显示进度条。在 CI 或其他非交互式环境中禁用。默认为 True。
 
 用于 KappaTune 目标选择的一行便捷功能。返回 target_modules 和 target_parameters。
 
-### 维洛拉
-https://huggingface.co/docs/peft/v0.20.0/package_reference/lora_variant_velora.md
-
-### 维洛拉
-
-> [!注意]
-> 这是 LoRA 的一个变体，因此，除非本页另有说明，LoRA 的所有功能都适用于此方法。
-
-[VeLoRA](https://huggingface.co/papers/2405.17991) 是一种 LoRA 变体，它通过压缩前向传递中为 LoRA 保存的激活，然后在后向传递中重建它们以实现更新规则来减少训练内存。在 PEFT 中，VeLoRA 通过 [LoraConfig](/docs/peft/v0.20.0/en/package_reference/lora#peft.LoraConfig) 上的`velora_config` 参数配置为 LoRA 变体。
-
-```py
-from peft import LoraConfig, VeloraConfig
-
-config = LoraConfig(
-    target_modules=["q_proj", "v_proj"],
-    velora_config=VeloraConfig(
-        num_groups=64,
-        scale=0.2,
-        init_type="batch_average",
-    ),
-)
-```VeLoRA 应用于`target_modules` 选择的每个 LoRA 层。 `num_groups` 控制压缩前输入激活深度的分割方式。如果激活深度不能被 `num_groups` 整除，VeLoRA 会在内部填充分组表示，并在重建后删除填充。 `scale` 在向后传递过程中重新调整重建的激活，`init_type` 选择如何初始化投影。
-
-使用 `batch_average_once` 从第一个训练批次初始化投影，使用 `batch_average` 从每次训练前向传递更新投影，或使用 `random` 立即从随机归一化向量初始化投影。
-
-以下是 [MetaMathQA benchmark](https://github.com/huggingface/peft/tree/main/method_comparison/MetaMathQA) 的一些结果。
-
-|变体 |训练损失|最大内存 (GiB) |令牌/秒 |
-|---|---:|---:|---:|
-|洛拉 | 0.5427 | 0.5427 27.69 | 27.69 2366.2 | 2366.2
-| LoRA + GC | 0.5426 | 0.5426 13.17 | 13.17 1671.8 | 1671.8
-| LoRA+VeLoRA | 0.5427 | 0.5427 19.94 | 19.94 2057.6 | 2057.6
-
-#### 注意事项
-
-- VeLoRA 目前仅在标准 LoRA 线性层上受支持。
-
-### X-LoRA
-https://huggingface.co/docs/peft/v0.20.0/package_reference/xlora.md
+### VB-LoRA：使用向量库进行极端参数高效微调
+https://huggingface.co/docs/peft/v0.22.0/package_reference/vblora.md

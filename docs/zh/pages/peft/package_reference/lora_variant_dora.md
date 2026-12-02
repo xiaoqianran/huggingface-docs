@@ -3,7 +3,7 @@
 # 权重分解低阶适应（DoRA）
 
 > [!注意]
-> 这是 LoRA 的一个变体，因此，除非本页另有说明，LoRA 的所有功能都适用于此方法。
+> 这是 LoRA 的一个变体，因此，除非本页另有说明，LoRA 的所有可能功能都适用于此方法。
 
 该技术将权重的更新分解为两个部分：大小和方向。方向由普通 LoRA 处理，而幅度由单独的可学习参数处理。这可以提高 LoRA 的性能，尤其是在低级别时。有关 DoRA 的更多信息，请参阅 https://huggingface.co/papers/2402.09353。
 
@@ -34,7 +34,7 @@ model = PeftModel.from_pretrained(base_model, peft_model_id, ephemeral_gpu_offlo
 DoRA 针对评估模式下或 dropout 设置为 0 时的模型进行了优化（计算速度更快且占用内存更少）。我们重用
 当时的基本结果以获得加速。
 跑步[dora finetuning](https://github.com/huggingface/peft/blob/main/examples/dora_finetuning/dora_finetuning.py)
-在 4090 上使用 `CUDA_VISIBLE_DEVICES=0 ZE_AFFINITY_MASK=0 time python examples/dora_finetuning/dora_finetuning.py --quantize --lora_dropout 0 --batch_size 16 --eval_step 2 --use_dora`，梯度累积设置为 2，最大步长设置为 20，得到以下观察结果：| |没有优化|通过优化 |
+在 4090 上使用 `CUDA_VISIBLE_DEVICES=0 ZE_AFFINITY_MASK=0 time python examples/dora_finetuning/dora_finetuning.py --quantize --lora_dropout 0 --batch_size 16 --eval_step 2 --use_dora`，梯度累积设置为 2，最大步长设置为 20，得到以下观察结果：| |没有优化|通过优化|
 | :--: | :--: | :--: |
 |火车运行时间（秒）| 359.7298 | **279.2676** |
 |每秒训练样本 | 1.779 | 1.779 **2.292** |
@@ -62,6 +62,6 @@ with DoraCaching():
 ## 注意事项
 
 - DoRA 目前仅支持嵌入、线性和 Conv2d 层。
-- DoRA 比纯 LoRA 引入了更大的开销，因此建议合并权重进行推理，参见[LoraModel.merge_and_unload()](/docs/peft/v0.20.0/en/package_reference/tuners#peft.tuners.tuners_utils.BaseTuner.merge_and_unload)。
+- DoRA 比纯 LoRA 引入了更大的开销，因此建议合并权重进行推理，参见[LoraModel.merge_and_unload()](/docs/peft/v0.22.0/en/package_reference/tuners#peft.tuners.tuners_utils.BaseTuner.merge_and_unload)。
 - DoRA 应使用以位和字节量化的权重（“QDoRA”）。然而，在将 QDoRA 与 DeepSpeed Zero2 结合使用时，已报告出现问题。### OFT
-https://huggingface.co/docs/peft/v0.20.0/package_reference/oft.md
+https://huggingface.co/docs/peft/v0.22.0/package_reference/oft.md

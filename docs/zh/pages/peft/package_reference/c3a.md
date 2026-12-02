@@ -37,13 +37,13 @@ C3A目前有以下限制：
 peft.C3AConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, block_size: int = 256, target_modules: Optional[Union[list[str], str]] = None, bias: str = 'none', modules_to_save: Optional[list[str]] = None, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, block_size_pattern: Optional[dict] = <factory>, init_weights: Optional[Union[bool, Literal['gaussian', 'kaiming_uniform', 'xavier_uniform']]] = 'xavier_uniform')
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/c3a/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/c3a/config.py#L25)
 
 **参数：**block_size (`int`) ：C3A的块大小，必须能被目标层的输入大小和输出大小整除。如果您不知道应该使用什么 block_size，请将其设置为目标层所有输入和输出大小的最大公约数。增加这个值会导致参数减少。
 
 target_modules (`Union[list[str],str]`) ：要应用 C3A 的模块的名称。
 
-bias (`str`) ：C3A 的偏置类型。可以是“无”、“全部”或“c3a_only”。如果是“all”或“c​​3a_only”，则相应的偏差将在训练期间更新。请注意，这意味着即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。
+bias (`str`) ：C3A 的偏置类型。可以是“无”、“全部”或“c3a_only”。如果是“all”或“c​​3a_only”，则相应的偏差将在训练期间更新。请注意，这意味着，即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。
 
 module_to_save (`list[str]`) -- 除 C3A 层之外要设置为可训练并保存在最终检查点中的模块列表。
 
@@ -53,7 +53,7 @@ block_size_pattern (`dict`) ：从图层名称或正则表达式到 block_size �
 
 init_weights (`Union[bool, Literal["gaussian", "kaiming_uniform", "xavier_uniform"]]`) ：默认为“xavier_uniform”。将其设置为 `False` 也会使用“xavier_uniform”。要将权重设置为零（从而使 C3A 成为无操作），请将值设置为 `True`。
 
-这是存储[C3AModel](/docs/peft/v0.20.0/en/package_reference/c3a#peft.C3AModel)配置的配置类。
+这是存储[C3AModel](/docs/peft/v0.22.0/en/package_reference/c3a#peft.C3AModel)配置的配置类。
 
 ## C3AModel[[peft.C3AModel]]
 
@@ -63,13 +63,13 @@ init_weights (`Union[bool, Literal["gaussian", "kaiming_uniform", "xavier_unifor
 peft.C3AModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/c3a/model.py#L29)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/c3a/model.py#L29)
 
 **参数：**
 
 model (`torch.nn.Module`) ：要适配的模型。
 
-config ([C3AConfig](/docs/peft/v0.20.0/en/package_reference/c3a#peft.C3AConfig)) ：C3A模型的配置。
+config ([C3AConfig](/docs/peft/v0.22.0/en/package_reference/c3a#peft.C3AConfig)) ：C3A模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -82,6 +82,6 @@ C3A型号。
 该方法在 https://huggingface.co/papers/2407.19342 中有详细描述。
 
 **属性**：
-- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([C3AConfig](/docs/peft/v0.20.0/en/package_reference/c3a#peft.C3AConfig))：C3A模型的配置。### TinyLoRA：学习 13 个参数的推理
-https://huggingface.co/docs/peft/v0.20.0/package_reference/tinylora.md
+- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([C3AConfig](/docs/peft/v0.22.0/en/package_reference/c3a#peft.C3AConfig))：C3A模型的配置。### 石蒜
+https://huggingface.co/docs/peft/v0.22.0/package_reference/adapter_utils.md
