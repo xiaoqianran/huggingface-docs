@@ -66,5 +66,5 @@ print(tokenizer.batch_decode(res)[0])
 # 2. Imperial Palace East Garden: This beautiful garden has a large, flat path that's perfect for cycling. You can also visit the
 ```
 
-### Quantization concepts
-https://huggingface.co/docs/transformers/v5.24.1/quantization/concept_guide.md
+### AWQ
+https://huggingface.co/docs/transformers/v5.25.0/quantization/awq.md

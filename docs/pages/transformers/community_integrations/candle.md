@@ -26,5 +26,5 @@ let model = Model::new(args.use_flash_attn, &config, vb)?;
 
 - [Candle](https://github.com/huggingface/candle) documentation
 
-### Kernels
-https://huggingface.co/docs/transformers/v5.24.1/kernel_doc/overview.md
+### ExecuTorch
+https://huggingface.co/docs/transformers/v5.25.0/community_integrations/executorch.md

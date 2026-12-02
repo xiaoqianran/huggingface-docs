@@ -128,41 +128,49 @@ behavior.
 - [kernels lock](cli-lock) - Lock kernel versions in your project
 - [kernels download](cli-download) - Download locked kernels
 
-### Kernels
-https://huggingface.co/docs/kernels/main/index.md
+### kernels versions (deprecated)
+https://huggingface.co/docs/kernels/main/cli-versions.md
 
-# Kernels
+# kernels versions
 
-The Kernel Hub allows Python libraries and applications to load compute kernels
-directly from the [Hub](https://huggingface.co/). Kernels are a first-class
-repository type on the Hub, with dedicated pages that surface supported hardware
-and versions. To support dynamic loading, Hub kernels differ from traditional
-Python kernel packages in that they are made to be:
+> [!CAUTION] `kernels versions` is deprecated and will be removed in kernels
+> 0.20. Use [kernels variants](cli-variants) instead. To preserve the
+> existing behavior of listing all versions, use
+> `kernels variants <repo_id> --all-versions`.
 
-- **Portable**: a kernel can be loaded from paths outside `PYTHONPATH`.
-- **Unique**: multiple versions of the same kernel can be loaded in the same
-  Python process.
-- **Compatible**: `kernels` must support all recent versions of Python and the
-  different PyTorch build configurations (various CUDA versions and C++ ABIs).
-  Furthermore, older C library versions must be supported.
+Use `kernels versions` to list all available versions of a kernel on the Hub and
+marks compatible versions.
 
-Browse available kernels at
-[huggingface.co/kernels](https://huggingface.co/kernels).
+## Usage
 
-The Kernels project is divided into two parts:
+```bash
+kernels versions <repo_id>
+```
 
-- Builder: [`kernel-builder`](builder-cli) provides utilities to build,
-  package, and distribute compute kernels in a way that is compatible with the
-  Hugging Face Hub and `kernels`.
-- `kernels`: The [`kernels`](basic-usage) is a Python package that lets users
-  load compatible compute kernels from the Hub. Refer to the
-  [quickstart](basic-usage) to know more.
+## Examples
 
-If you're looking for a more involved "Why kernels?" answer, refer to
-[this page](./why_kernels).
+List versions of a kernel:
 
-The [talks page](./talks) page has links to talks on the Kernels project. The
-[blog page](./blog) collects blog posts on the Kernels project.
+```bash
+kernels versions kernels-community/activation
+```
 
-### Migrate from older versions
-https://huggingface.co/docs/kernels/main/migration.md
+## Example Output
+
+```text
+Version 1: torch210-metal-aarch64-darwin, torch28-cxx11-cu126-aarch64-linux, torch28-cxx11-cu129-aarch64-linux, torch28-cxx11-cu128-aarch64-linux, torch29-cxx11-cu130-x86_64-linux, torch27-cxx11-cu118-x86_64-linux, torch210-cxx11-cu130-x86_64-linux, torch29-cxx11-cu128-aarch64-linux, torch29-cxx11-cu130-aarch64-linux, torch27-cxx11-cu126-x86_64-linux, ✅ torch29-cxx11-cu126-x86_64-linux (compatible), torch27-cxx11-cu128-x86_64-linux, torch210-cxx11-cu126-x86_64-linux, torch29-metal-aarch64-darwin, torch27-cxx11-cu128-aarch64-linux, torch210-cu128-x86_64-windows, torch28-cxx11-cu128-x86_64-linux, torch28-cxx11-cu126-x86_64-linux, torch210-cxx11-cu128-x86_64-linux, torch29-cxx11-cu126-aarch64-linux, ✅ torch29-cxx11-cu128-x86_64-linux (preferred), torch28-cxx11-cu129-x86_64-linux
+```
+
+## Use Cases
+
+- Check which versions are available before locking dependencies
+- Find the latest version of a kernel
+- Identify version SHAs for pinning in `pyproject.toml`
+
+## See Also
+
+- [kernels lock](cli-lock) - Lock kernel versions in your project
+- [kernels download](cli-download) - Download locked kernels
+
+### kernels lock
+https://huggingface.co/docs/kernels/main/cli-lock.md

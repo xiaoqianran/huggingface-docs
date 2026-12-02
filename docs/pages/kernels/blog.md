@@ -12,6 +12,3 @@ This page lists blog posts on the Kernels project. See the full list tagged
 - [Mixture of Experts (MoEs) in Transformers](https://huggingface.co/blog/moe-transformers)
 
 This page will be kept updated.
-
-### kernels benchmark
-https://huggingface.co/docs/kernels/main/cli-benchmark.md

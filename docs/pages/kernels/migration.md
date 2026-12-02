@@ -230,5 +230,5 @@ class FastSiluAndMul(nn.Module):
 
 For more information, see the [layer documentation](layers).
 
-### kernels info
-https://huggingface.co/docs/kernels/main/cli-info.md
+### Kernels security
+https://huggingface.co/docs/kernels/main/security.md

@@ -69,5 +69,5 @@ kernel-builder skills add --claude --codex --opencode
 kernel-builder skills add --dest ~/my-skills --force
 ```
 
-### kernels versions
-https://huggingface.co/docs/kernels/main/cli-versions.md
+### Ship Triton autotune configurations
+https://huggingface.co/docs/kernels/main/builder/triton-autotune.md

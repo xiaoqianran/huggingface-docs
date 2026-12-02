@@ -78,5 +78,5 @@ Values of `-1` indicate unallocated blocks.
 - **Sequence 1** (32 cached tokens): cache in `KV_cache[0]` and `KV_cache[1]`. A second block is needed since 32 + 1 > 32.
 - **Sequence 2** (70 cached tokens): cache in `KV_cache[3]`, `KV_cache[5]`, and `KV_cache[6]`. Note that blocks are not necessarily contiguous, which is the key advantage of paged cache. The new token fits in the third block.
 
-### Extending the exporters
-https://huggingface.co/docs/transformers/v5.24.1/exporters_extend.md
+### Quantizing exports
+https://huggingface.co/docs/transformers/v5.25.0/exporters_quantization.md

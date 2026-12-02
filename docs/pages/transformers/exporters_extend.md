@@ -186,5 +186,5 @@ fundamentally non-exportable as-is (data-dependent control flow that can't be ve
 treated as forward arguments). Each entry carries a reason naming the model-side change needed. This
 list is also expected to shrink, not grow.
 
-### Customizing tokenizers
-https://huggingface.co/docs/transformers/v5.24.1/custom_tokenizers.md
+### Adding a new pipeline
+https://huggingface.co/docs/transformers/v5.25.0/add_new_pipeline.md

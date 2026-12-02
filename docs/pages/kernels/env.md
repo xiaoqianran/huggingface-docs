@@ -48,5 +48,5 @@ Disables kernel mappings for [`layers`](layers).
 
 Disable telemetry.
 
-### Blog posts
-https://huggingface.co/docs/kernels/main/blog.md
+### Projects using kernels
+https://huggingface.co/docs/kernels/main/integrating-kernels.md

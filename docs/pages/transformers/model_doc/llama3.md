@@ -62,5 +62,5 @@ Tips:
 
 A ton of cool resources are already available on the documentation page of [Llama2](./llama2), inviting contributors to add new resources curated for Llama3 here! 🤗
 
-### Sapiens2
-https://huggingface.co/docs/transformers/v5.24.1/model_doc/sapiens2.md
+### HGNet-V2
+https://huggingface.co/docs/transformers/v5.25.0/model_doc/hgnet_v2.md

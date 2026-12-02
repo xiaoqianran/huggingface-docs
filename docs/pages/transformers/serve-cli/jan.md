@@ -9,5 +9,5 @@ Go to **Settings > Model Providers**.
 
 Check the **Models** section (click **Refresh** if empty). Click **+** to add a specific model like Qwen/Qwen3-4B, or `<repo>:<file>.gguf` for a GGUF one.
 
-### Open WebUI
-https://huggingface.co/docs/transformers/v5.24.1/serve-cli/openweb_ui.md
+### WavLM
+https://huggingface.co/docs/transformers/v5.25.0/model_doc/wavlm.md

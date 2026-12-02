@@ -128,5 +128,5 @@ Below you can see the outputs.
          alt="Cats"
          style="height: 200px; object-fit: contain;">
 
-### Video-text-to-text
-https://huggingface.co/docs/transformers/v5.24.1/tasks/video_text_to_text.md
+### Question answering
+https://huggingface.co/docs/transformers/v5.25.0/tasks/question_answering.md

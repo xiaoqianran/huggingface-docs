@@ -73,6 +73,8 @@ use `ALL=1` when unsure whether indirect dependencies are covered.
 `model_type` defined in `models/bert`. Composite models that merely embed BERT are not run;
 use the default changed-files selection (or `ALL=1`) to include them.
 
+When your PR changes a model's outputs on purpose, see [Model integration contracts](./pr_checks#model-integration-contracts) to update its baselines.
+
 ## Pick a base test class
 
 Three base classes cover the most common model families. Pick the one that matches your model's modality.
@@ -477,5 +479,5 @@ class MyModelTest(CausalLMModelTest, unittest.TestCase):
 
 - Browse the [pytest](https://docs.pytest.org/en/latest/getting-started.html) docs for more about test selection, fixtures, logging, and more.
 
-### Callbacks
-https://huggingface.co/docs/transformers/v5.24.1/trainer_callbacks.md
+### Padding-free training
+https://huggingface.co/docs/transformers/v5.25.0/padding_free.md

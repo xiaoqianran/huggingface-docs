@@ -84,5 +84,5 @@ version-level values describe just the corresponding snapshot.
 - [kernels download](cli-download) - Download locked kernels
 - [Environment variables](env) - Configure cache locations
 
-### Projects using kernels
-https://huggingface.co/docs/kernels/main/integrating-kernels.md
+### kernels info
+https://huggingface.co/docs/kernels/main/cli-info.md

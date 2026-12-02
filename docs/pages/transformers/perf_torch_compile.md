@@ -59,5 +59,5 @@ Select **Subset** in the table below to switch between different GPUs, as well a
 
 - See the [torch.compile for training](./torch_compile) guide to learn how to use torch.compile for training.
 
-### Fine-tuning
-https://huggingface.co/docs/transformers/v5.24.1/training.md
+### Web server inference
+https://huggingface.co/docs/transformers/v5.25.0/pipeline_webserver.md

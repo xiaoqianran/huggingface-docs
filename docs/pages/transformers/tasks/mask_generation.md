@@ -104,9 +104,8 @@ processor = SamProcessor.from_pretrained("facebook/sam-vit-base")
 ```
 
 To do point prompting, pass the input point to the processor, then take the processor output
-and pass it to the model for inference. To post-process the model output, pass the outputs and
-`original_sizes` are taken from the processor's initial output. We need to pass these
-since the processor resizes the image, and the output needs to be extrapolated.
+and pass it to the model for inference. To post-process the model output, pass the outputs along with
+`original_sizes` and `reshaped_input_sizes` from the processor output. These are needed because the processor resizes the image, and the output needs to be extrapolated.
 
 ```python
 input_points = [[[2592, 1728]]] # point location of the bee
@@ -114,7 +113,9 @@ input_points = [[[2592, 1728]]] # point location of the bee
 inputs = processor(image, input_points=input_points, return_tensors="pt").to(device)
 with torch.no_grad():
     outputs = model(**inputs)
-masks = processor.image_processor.post_process_masks(outputs.pred_masks.cpu(), inputs["original_sizes"].cpu())
+masks = processor.image_processor.post_process_masks(
+    outputs.pred_masks.cpu(), inputs["original_sizes"].cpu(), inputs["reshaped_input_sizes"].cpu()
+)
 ```
 
 We can visualize the three masks in the `masks` output.
@@ -168,6 +169,7 @@ with torch.no_grad():
 mask = processor.image_processor.post_process_masks(
     outputs.pred_masks.cpu(),
     inputs["original_sizes"].cpu(),
+    inputs["reshaped_input_sizes"].cpu(),
 )[0][0][0].numpy()
 ```
 
@@ -528,5 +530,5 @@ Great improvement after only training for 20 epochs on a small dataset!
 
 ![SAM2 result after training](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/sam2_after_training.png)
 
-### Multiple choice
-https://huggingface.co/docs/transformers/v5.24.1/tasks/multiple_choice.md
+### Video classification
+https://huggingface.co/docs/transformers/v5.25.0/tasks/video_classification.md

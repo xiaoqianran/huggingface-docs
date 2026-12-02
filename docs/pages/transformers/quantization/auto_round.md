@@ -240,5 +240,5 @@ Special thanks to open-source low precision libraries such as AutoGPTQ, AutoAWQ,
 Contributions to [AutoRound](https://github.com/intel/auto-round/pulls) are welcome and greatly appreciated!
 Whether it's fixing bugs, improving documentation, adding new features, or suggesting improvements, your help is always valued.
 
-### Optimum
-https://huggingface.co/docs/transformers/v5.24.1/quantization/optimum.md
+### MXFP4
+https://huggingface.co/docs/transformers/v5.25.0/quantization/mxfp4.md

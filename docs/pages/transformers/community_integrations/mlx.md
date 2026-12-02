@@ -37,5 +37,5 @@ print(output)
 - [mlx-lm](https://github.com/ml-explore/mlx-lm) repository containing MLX LLM implementations
 - [mlx-vlm](https://github.com/Blaizzy/mlx-vlm) community library with VLM implementations
 
-### NeMo Automodel
-https://huggingface.co/docs/transformers/v5.24.1/community_integrations/nemo_automodel_pretraining.md
+### llama.cpp
+https://huggingface.co/docs/transformers/v5.25.0/community_integrations/llama_cpp.md

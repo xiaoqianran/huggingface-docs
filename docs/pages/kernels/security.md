@@ -224,5 +224,5 @@ This means that downloading a different revision or build variant of the same
 kernel will not collide with the existing receipt and will be verified as
 expected.
 
-### kernels lock
-https://huggingface.co/docs/kernels/main/cli-lock.md
+### FAQ
+https://huggingface.co/docs/kernels/main/faq.md

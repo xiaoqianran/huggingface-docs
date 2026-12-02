@@ -96,5 +96,5 @@ You can open any page of the documentation as a notebook in Colab (there is a bu
 
 More notebooks developed by the community are available [here](https://hf.co/docs/transformers/community#community-notebooks).
 
-### Web server inference
-https://huggingface.co/docs/transformers/v5.24.1/pipeline_webserver.md
+### Tracing model intermediate outputs
+https://huggingface.co/docs/transformers/v5.25.0/model_output_tracing.md

@@ -32,5 +32,5 @@ print(tokenizer.batch_decode(outputs, skip_special_tokens=True))
 
 Refer to [T5's documentation page](t5) for API reference, tips, code examples and notebooks.
 
-### Bamba
-https://huggingface.co/docs/transformers/v5.24.1/model_doc/bamba.md
+### NomicBERT
+https://huggingface.co/docs/transformers/v5.25.0/model_doc/nomic_bert.md

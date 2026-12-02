@@ -16,5 +16,5 @@ To use the server for speech-to-text, go to **Settings > Audio**.
 
 Start a chat and speak. The model transcribes your audio into the input field.
 
-### BARThez
-https://huggingface.co/docs/transformers/v5.24.1/model_doc/barthez.md
+### Jan
+https://huggingface.co/docs/transformers/v5.25.0/serve-cli/jan.md

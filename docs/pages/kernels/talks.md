@@ -8,5 +8,5 @@ This page lists talks on the Kernels project, delivered at different events:
 
 This page will be kept updated.
 
-### Why kernels?
-https://huggingface.co/docs/kernels/main/why_kernels.md
+### Blog posts
+https://huggingface.co/docs/kernels/main/blog.md

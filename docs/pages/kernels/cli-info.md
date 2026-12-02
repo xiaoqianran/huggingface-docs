@@ -115,5 +115,5 @@ example/a
   decisions
 - [kernels download](cli-download) - Download locked kernels
 
-### Lock kernel versions
-https://huggingface.co/docs/kernels/main/locking.md
+### kernels describe-api
+https://huggingface.co/docs/kernels/main/cli-describe-api.md

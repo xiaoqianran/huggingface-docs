@@ -10,7 +10,7 @@ layout element is, the quadrilateral that encloses it, and the logits the readin
 PP-DocLayoutV4 keeps the RT-DETR skeleton of its predecessor — an HGNetV2 backbone, an AIFI hybrid encoder and a
 deformable decoder — and changes three things:
 
-- **Quadrilaterals instead of masks.** [PPDocLayoutV3ForObjectDetection](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v3#transformers.PPDocLayoutV3ForObjectDetection) predicted a segmentation mask per query and
+- **Quadrilaterals instead of masks.** [PPDocLayoutV3ForObjectDetection](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v3#transformers.PPDocLayoutV3ForObjectDetection) predicted a segmentation mask per query and
   fitted a polygon to it. PP-DocLayoutV4 drops the mask branch entirely and directly regresses a four point quad,
   encoded as `[center_x, center_y, dx1, dy1, ..., dx4, dy4]` in sigmoid space. This handles skewed and perspective
   distorted documents without paying for a mask head, and the stride 4 backbone feature is no longer needed.
@@ -22,21 +22,37 @@ deformable decoder — and changes three things:
 
 The reading order is not decoded inside the model. `PPDocLayoutV4ForObjectDetection` returns the raw
 `relative_order_logits` and `successor_order_logits`, and
-[post_process_object_detection()](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ImageProcessor.post_process_object_detection) turns them into ranks by thresholding the successor
+[post_process_object_detection()](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ImageProcessor.post_process_object_detection) turns them into ranks by thresholding the successor
 matrix into a directed acyclic graph (DAG), breaking cycles, sorting each connected component topologically, and
 ordering the components by their relative order votes.
 
+## Page geometry prediction
+
+Geometry-enabled models predict page orientation, shear and perspective from the hybrid encoder features.
+Access `outputs.warp_params` or `results[0]["warp_params"]` after postprocessing. Their shapes are
+`(batch_size, 5)` and `(5,)`, respectively, with values `[rectifying_roll, quadrant_confidence, shear, kx, ky]`.
+Roll and shear are in degrees, with roll wrapped to `[-180, 180)`. The perspective parameters are expectations
+over the bins defined by `deform_kbins` and `deform_krange`.
+
+These parameters describe rectification relative to the input canvas. Postprocessing returns them unchanged,
+including when no detections pass the score threshold; it does not warp the image or its detected quadrilaterals.
+Geometry prediction is enabled by `deform_pred` in the model configuration and defaults to `False`.
+
 ## Usage
 
-Results returned by [post_process_object_detection()](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ImageProcessor.post_process_object_detection) are already sorted by reading
+The image processor uses torchvision bicubic interpolation on the input device, followed by rescaling.
+Uint8 inputs are rounded and clipped to `[0, 255]` before rescaling. Interpolation may differ slightly from
+PaddleX's OpenCV preprocessing, so model predictions may also differ slightly between the two backends.
+
+Results returned by [post_process_object_detection()](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ImageProcessor.post_process_object_detection) are already sorted by reading
 order. Each result carries `polygon_points` — a `(num_boxes, 4, 2)` tensor of the regressed corners in top-left,
 top-right, bottom-right, bottom-left order — plus `boxes`, the axis aligned rectangle enclosing each quad, and
-`order_seq`, the 0-based rank of each box. The [AutoModel](/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModel) example below prints `order_seq` directly, the others
+`order_seq`, the 0-based rank of each box. The [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel) example below prints `order_seq` directly, the others
 print the 1-based position in the sorted list, which is `order_seq + 1` unless one query was kept under several
 labels.
 
-[Pipeline](/docs/transformers/v5.24.1/en/main_classes/pipelines#transformers.Pipeline) preserves the reading order in the order of the returned list, but flattens each detection to a score, a
-label and an integer bounding box. Use the [AutoModel](/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModel) path below to get the quadrilaterals and `order_seq`.
+[Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) preserves the reading order in the order of the returned list, but flattens each detection to a score, a
+label and an integer bounding box. Use the [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel) path below to get the quadrilaterals and `order_seq`.
 
 ```python
 from transformers import pipeline
@@ -103,16 +119,16 @@ for result in results:
 transformers.PPDocLayoutV4ForObjectDetection(config: PPDocLayoutV4Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1649)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1728)
 
 **Parameters:**
 
-config ([PPDocLayoutV4Config](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([PPDocLayoutV4Config](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 PP-DocLayoutV4 Model (consisting of a backbone and encoder-decoder) outputting quadrilaterals, class logits and
 reading order logits, for tasks such as document layout analysis.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -126,7 +142,7 @@ and behavior.
 forward(pixel_values: Tensor, pixel_mask: typing.Optional[torch.LongTensor] = None, encoder_outputs: typing.Optional[torch.Tensor] = None, labels: list[dict] | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1667)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1746)
 
 **Parameters:**
 
@@ -144,7 +160,7 @@ A `PPDocLayoutV4ForObjectDetectionOutput` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
 elements depending on the configuration (`None`) and inputs.
 
-The [PPDocLayoutV4ForObjectDetection](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ForObjectDetection) forward method, overrides the `__call__` special method.
+The [PPDocLayoutV4ForObjectDetection](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ForObjectDetection) forward method, overrides the `__call__` special method.
 
 Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
 instance afterwards instead of this since the former takes care of running the pre and post processing steps while
@@ -153,7 +169,7 @@ the latter silently ignores them.
 - **logits** (`torch.Tensor` of shape `(batch_size, num_queries, config.num_labels)`) -- Classification logits (without no-object) for all queries.
 - **pred_boxes** (`torch.Tensor` of shape `(batch_size, num_queries, config.num_coords)`) -- Normalized quads for all queries, encoded as `[center_x, center_y, dx1, dy1, ..., dx4, dy4]` where the corner
   offsets are shifted by `+0.5`. Use
-  [post_process_object_detection()](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ImageProcessor.post_process_object_detection) to retrieve the unnormalized corners and their
+  [post_process_object_detection()](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ImageProcessor.post_process_object_detection) to retrieve the unnormalized corners and their
   enclosing boxes.
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, num_queries, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the decoder of the model.
 - **intermediate_hidden_states** (`torch.Tensor` of shape `(batch_size, config.decoder_layers, num_queries, hidden_size)`) -- Stacked intermediate hidden states (output of each layer of the decoder).
@@ -188,6 +204,8 @@ the latter silently ignores them.
 - **enc_outputs_class** (`torch.Tensor` of shape `(batch_size, sequence_length, config.num_labels)`) -- Class logits of every encoder proposal.
 - **enc_outputs_coord_logits** (`torch.Tensor` of shape `(batch_size, sequence_length, config.num_coords)`) -- Quad logits of every encoder proposal.
 - **denoising_meta_values** (`dict`, *optional*) -- Extra dictionary for the denoising related values.
+- **warp_params** (`torch.Tensor` of shape `(batch_size, 5)`, *optional*) -- Page geometry when `config.deform_pred=True`: rectifying roll in degrees in `[-180, 180)`, quadrant
+  confidence, shear in degrees, and perspective parameters kx and ky. Coordinates are canvas-relative.
 - **relative_order_logits** (`torch.Tensor` of shape `(batch_size, config.num_queries, config.num_queries)`) -- Pairwise relative reading order logits, after the optional S2R fusion. A positive `relative_order_logits[i, j]`
   means query `i` is read before query `j`.
 - **successor_order_logits** (`torch.Tensor` of shape `(batch_size, config.num_queries, config.num_queries)`) -- Pairwise direct successor (ROOR) logits. A positive `successor_order_logits[i, j]` means query `j` directly
@@ -241,15 +259,15 @@ Order 13: footer: 0.93 [339.27, 2255.7, 984.16, 2282.81]
 transformers.PPDocLayoutV4Model(config: PPDocLayoutV4Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1327)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1394)
 
 **Parameters:**
 
-config ([PPDocLayoutV4Config](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([PPDocLayoutV4Config](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 PP-DocLayoutV4 Model (consisting of a backbone and encoder-decoder) outputting raw hidden states without any head on top.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -263,7 +281,7 @@ and behavior.
 forward(pixel_values: Tensor, pixel_mask: typing.Optional[torch.LongTensor] = None, encoder_outputs: typing.Optional[torch.Tensor] = None, labels: list[dict] | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1465)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py#L1534)
 
 **Parameters:**
 
@@ -281,7 +299,7 @@ A `PPDocLayoutV4ModelOutput` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
 elements depending on the configuration (`None`) and inputs.
 
-The [PPDocLayoutV4Model](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4Model) forward method, overrides the `__call__` special method.
+The [PPDocLayoutV4Model](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4Model) forward method, overrides the `__call__` special method.
 
 Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
 instance afterwards instead of this since the former takes care of running the pre and post processing steps while
@@ -320,6 +338,8 @@ the latter silently ignores them.
 - **enc_outputs_class** (`torch.Tensor` of shape `(batch_size, sequence_length, config.num_labels)`) -- Class logits of every encoder proposal.
 - **enc_outputs_coord_logits** (`torch.Tensor` of shape `(batch_size, sequence_length, config.num_coords)`) -- Quad logits of every encoder proposal.
 - **denoising_meta_values** (`dict`, *optional*) -- Extra dictionary for the denoising related values.
+- **warp_params** (`torch.Tensor` of shape `(batch_size, 5)`, *optional*) -- Page geometry when `config.deform_pred=True`: rectifying roll in degrees in `[-180, 180)`, quadrant
+  confidence, shear in degrees, and perspective parameters kx and ky. Coordinates are canvas-relative.
 - **logits** (`torch.Tensor` of shape `(batch_size, num_queries, config.num_labels)`) -- Classification logits of the last decoder layer.
 - **relative_order_logits** (`torch.Tensor` of shape `(batch_size, config.num_queries, config.num_queries)`) -- Pairwise relative reading order logits, after the optional S2R fusion.
 - **successor_order_logits** (`torch.Tensor` of shape `(batch_size, config.num_queries, config.num_queries)`) -- Pairwise direct successor (ROOR) logits.
@@ -329,10 +349,10 @@ the latter silently ignores them.
 #### transformers.PPDocLayoutV4Config[[transformers.PPDocLayoutV4Config]]
 
 ```python
-transformers.PPDocLayoutV4Config(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, is_encoder_decoder: bool = True, initializer_range: float = 0.01, initializer_bias_prior_prob: float | None = None, layer_norm_eps: float = 1e-05, batch_norm_eps: float = 1e-05, tie_word_embeddings: bool = True, backbone_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None, freeze_backbone_batch_norms: bool = True, encoder_hidden_dim: int = 256, encoder_in_channels: list[int] | tuple[int, ...] = (512, 1024, 2048), feat_strides: list[int] | tuple[int, ...] = (8, 16, 32), encoder_layers: int = 1, encoder_ffn_dim: int = 1024, encoder_attention_heads: int = 8, dropout: float | int = 0.0, activation_dropout: float | int = 0.0, encode_proj_layers: list[int] | tuple[int, ...] = (2,), positional_encoding_temperature: int = 10000, encoder_activation_function: str = 'gelu', activation_function: str = 'silu', eval_size: list[int] | tuple[int, int] | None = None, normalize_before: bool = False, hidden_expansion: float = 1.0, num_queries: int = 300, decoder_in_channels: list[int] | tuple[int, ...] = (256, 256, 256), decoder_ffn_dim: int = 1024, num_feature_levels: int = 3, decoder_n_points: int = 4, decoder_layers: int = 6, decoder_attention_heads: int = 8, decoder_activation_function: str = 'relu', attention_dropout: float | int = 0.0, num_denoising: int = 100, anchor_image_size: list[int] | tuple[int, int] | None = None, disable_custom_kernels: bool = True, global_pointer_head_size: int = 64, gp_dropout_value: float | int = 0.1, hidden_size: int = 256, num_coords: int = 10, s2r_steps: int = 3, s2r_damping: float = 0.5, s2r_closure_weight_init: float = 0.0)
+transformers.PPDocLayoutV4Config(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, is_encoder_decoder: bool = True, initializer_range: float = 0.01, initializer_bias_prior_prob: float | None = None, layer_norm_eps: float = 1e-05, batch_norm_eps: float = 1e-05, tie_word_embeddings: bool = True, backbone_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None, freeze_backbone_batch_norms: bool = True, encoder_hidden_dim: int = 256, encoder_in_channels: list[int] | tuple[int, ...] = (512, 1024, 2048), feat_strides: list[int] | tuple[int, ...] = (8, 16, 32), encoder_layers: int = 1, encoder_ffn_dim: int = 1024, encoder_attention_heads: int = 8, dropout: float | int = 0.0, activation_dropout: float | int = 0.0, encode_proj_layers: list[int] | tuple[int, ...] = (2,), positional_encoding_temperature: int = 10000, encoder_activation_function: str = 'gelu', activation_function: str = 'silu', eval_size: list[int] | tuple[int, int] | None = None, normalize_before: bool = False, hidden_expansion: float = 1.0, num_queries: int = 300, decoder_in_channels: list[int] | tuple[int, ...] = (256, 256, 256), decoder_ffn_dim: int = 1024, num_feature_levels: int = 3, decoder_n_points: int = 4, decoder_layers: int = 6, decoder_attention_heads: int = 8, decoder_activation_function: str = 'relu', attention_dropout: float | int = 0.0, num_denoising: int = 100, anchor_image_size: list[int] | tuple[int, int] | None = None, disable_custom_kernels: bool = True, global_pointer_head_size: int = 64, gp_dropout_value: float | int = 0.1, hidden_size: int = 256, num_coords: int = 10, deform_pred: bool = False, deform_level: int = 1, deform_conv_width: int = 128, deform_kbins: int = 41, deform_krange: float = 1.5, s2r_steps: int = 3, s2r_damping: float = 0.5, s2r_closure_weight_init: float = 0.0)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/pp_doclayout_v4/configuration_pp_doclayout_v4.py#L30)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_doclayout_v4/configuration_pp_doclayout_v4.py#L30)
 
 **Parameters:**
 
@@ -414,6 +434,16 @@ hidden_size (`int`, *optional*, defaults to 256) : Dimension of the decoder laye
 
 num_coords (`int`, *optional*, defaults to 10) : Size of the box parameterization predicted by the bbox heads. PP-DocLayoutV4 regresses a four point quadrilateral encoded as `[center_x, center_y, dx1, dy1, dx2, dy2, dx3, dy3, dx4, dy4]` in sigmoid space, where the corner offsets are shifted by `+0.5`. Only `10` is supported.
 
+deform_pred (`bool`, *optional*, defaults to `False`) : Whether to predict page geometry. Disabled for compatibility with checkpoints without a geometry head.
+
+deform_level (`int`, *optional*, defaults to 1) : Encoder feature level consumed by the geometry head (the stride-16 feature by default).
+
+deform_conv_width (`int`, *optional*, defaults to 128) : Number of channels in the geometry head's dilated convolutions.
+
+deform_kbins (`int`, *optional*, defaults to 41) : Number of bins for each perspective parameter.
+
+deform_krange (`float`, *optional*, defaults to 1.5) : Symmetric range of the perspective bin centers.
+
 s2r_steps (`int`, *optional*, defaults to 3) : Number of propagation steps used to approximate the transitive closure of the successor matrix.
 
 s2r_damping (`float`, *optional*, defaults to 0.5) : Damping factor applied to every additional propagation step of the transitive closure.
@@ -424,8 +454,8 @@ This is the configuration class to store the configuration of a PPDocLayoutV4Mod
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [PaddlePaddle/PP-DocLayoutV4_safetensors](https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.24.1/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.24.1/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 Examples:
 
@@ -450,7 +480,7 @@ Examples:
 transformers.PPDocLayoutV4ImageProcessor(**kwargs: *<class 'transformers.processing_utils.ImagesKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/pp_doclayout_v4/image_processing_pp_doclayout_v4.py#L36)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_doclayout_v4/image_processing_pp_doclayout_v4.py#L36)
 
 **Parameters:**
 
@@ -492,31 +522,9 @@ return_tensors (`Annotated[str | ~utils.generic.TensorType | None, None]`, *kwar
 
 disable_grouping (`bool`, *kwargs*, *optional*) : Whether to disable grouping of images by size to process them individually and not in batches. If None, will be set to True if the images are on CPU, and False otherwise. This choice is based on empirical observations, as detailed here: https://github.com/huggingface/transformers/pull/38157
 
-image_seq_length (`int`, *kwargs*, *optional*) : The number of image tokens to be used for each image in the input. Added for backward compatibility but this should be set as a processor attribute in future models. Returns stacked tensors if set to `'pt'`, otherwise returns a list of tensors.
-
-disable_grouping (`bool`, *kwargs*, *optional*) : Whether to disable grouping of images by size to process them individually and not in batches. If None, will be set to True if the images are on CPU, and False otherwise. This choice is based on empirical observations, as detailed here: https://github.com/huggingface/transformers/pull/38157
-
-image_seq_length (`int`, *kwargs*, *optional*) : The number of image tokens to be used for each image in the input. Added for backward compatibility but this should be set as a processor attribute in future models. Returns stacked tensors if set to `'pt'`, otherwise returns a list of tensors.
-
-disable_grouping (`bool`, *kwargs*, *optional*) : Whether to disable grouping of images by size to process them individually and not in batches. If None, will be set to True if the images are on CPU, and False otherwise. This choice is based on empirical observations, as detailed here: https://github.com/huggingface/transformers/pull/38157
-
-image_seq_length (`int`, *kwargs*, *optional*) : The number of image tokens to be used for each image in the input. Added for backward compatibility but this should be set as a processor attribute in future models. Returns stacked tensors if set to `'pt'`, otherwise returns a list of tensors.
-
-disable_grouping (`bool`, *kwargs*, *optional*) : Whether to disable grouping of images by size to process them individually and not in batches. If None, will be set to True if the images are on CPU, and False otherwise. This choice is based on empirical observations, as detailed here: https://github.com/huggingface/transformers/pull/38157
-
 image_seq_length (`int`, *kwargs*, *optional*) : The number of image tokens to be used for each image in the input. Added for backward compatibility but this should be set as a processor attribute in future models.
 
-Returns stacked tensors if set to `'pt'`, otherwise returns a list of tensors. --
-
 Constructs a PPDocLayoutV4ImageProcessor image processor.
-
-disable_grouping (`bool`, *kwargs*, *optional*):
-Whether to disable grouping of images by size to process them individually and not in batches.
-If None, will be set to True if the images are on CPU, and False otherwise. This choice is based on
-empirical observations, as detailed here: https://github.com/huggingface/transformers/pull/38157
-image_seq_length (`int`, *kwargs*, *optional*):
-The number of image tokens to be used for each image in the input.
-Added for backward compatibility but this should be set as a processor attribute in future models.
 
 #### preprocess[[transformers.PPDocLayoutV4ImageProcessor.preprocess]]
 
@@ -524,7 +532,7 @@ Added for backward compatibility but this should be set as a processor attribute
 preprocess(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor']], *args, image_like_kwargs: dict[str, typing.Any] | None = None, **kwargs: *<class 'transformers.processing_utils.ImagesKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/image_processing_utils.py#L382)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/image_processing_utils.py#L393)
 
 **Parameters:**
 
@@ -586,7 +594,7 @@ Preprocess an image or a batch of images.
 post_process_object_detection(outputs, threshold: float = 0.5, target_sizes = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/pp_doclayout_v4/image_processing_pp_doclayout_v4.py#L121)
+[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_doclayout_v4/image_processing_pp_doclayout_v4.py#L123)
 
 **Parameters:**
 
@@ -602,9 +610,12 @@ A list of dictionaries, one per image, each containing the `scores`, `labels`, `
 `polygon_points` and `order_seq` predicted by the model. Predictions are sorted by reading order, so
 `order_seq` is non-decreasing (a query selected under several labels keeps a single rank).
 
-Converts the raw output of [PPDocLayoutV4ForObjectDetection](/docs/transformers/v5.24.1/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ForObjectDetection) into final quadrilaterals, enclosing boxes in
+Geometry-enabled models also return a page-level `warp_params` tensor with roll, quadrant confidence,
+shear, kx and ky, without rescaling or applying it to the detections.
+
+Converts the raw output of [PPDocLayoutV4ForObjectDetection](/docs/transformers/v5.25.0/en/model_doc/pp_doclayout_v4#transformers.PPDocLayoutV4ForObjectDetection) into final quadrilaterals, enclosing boxes in
 `(top_left_x, top_left_y, bottom_right_x, bottom_right_y)` format and reading order ranks. Only supports
 PyTorch.
 
-### Mistral
-https://huggingface.co/docs/transformers/v5.24.1/model_doc/mistral.md
+### GLM-OCR
+https://huggingface.co/docs/transformers/v5.25.0/model_doc/glm_ocr.md

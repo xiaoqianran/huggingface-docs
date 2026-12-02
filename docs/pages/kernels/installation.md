@@ -64,5 +64,5 @@ pip install "kernels[curated-xpu]"
 > Python versions before 3.15. Kernels are compiled with the stable ABI to
 > support a wide range of Python versions.
 
-### Kernel requirements
-https://huggingface.co/docs/kernels/main/kernel-requirements.md
+### Quickstart
+https://huggingface.co/docs/kernels/main/basic-usage.md

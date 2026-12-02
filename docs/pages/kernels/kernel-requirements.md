@@ -361,10 +361,10 @@ The ABI3 requirement can be checked with the ABI checker (see below).
 ### ABI checker
 
 The manylinux_2_28 and Python ABI 3.9 version requirements can be checked with
-`kernel-builder check-abi`:
+`kernels-tool check-abi`:
 
 ```bash
-$ kernel-builder check-abi examples/kernels/relu
+$ kernels-tool check-abi examples/kernels/relu
 🐍 Checking for compatibility with manylinux_2_28 and Python ABI version 3.9: /home/daniel/git/kernels/examples/kernels/relu/result/torch211-cpu-x86_64-linux/_relu_cpu_30dc0ae_dirty.abi3.so
 ✅ No compatibility issues found
 🐍 Checking for compatibility with manylinux_2_28 and Python ABI version 3.9: /home/daniel/git/kernels/examples/kernels/relu/result/torch211-cu126-x86_64-linux/_relu_cuda_30dc0ae_dirty.abi3.so
@@ -520,5 +520,5 @@ __all__ = ["SiluAndMul"]
 - Only modules from the Python standard library, Torch, or the kernel itself can
   be imported.
 
-### kernels describe-api
-https://huggingface.co/docs/kernels/main/cli-describe-api.md
+### Build variants
+https://huggingface.co/docs/kernels/main/builder/build-variants.md

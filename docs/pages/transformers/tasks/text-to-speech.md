@@ -634,5 +634,5 @@ Finally, it is essential to consider ethical considerations. Although TTS techno
 may also be used for malicious purposes, such as impersonating someone's voice without their knowledge or consent. Please
 use TTS judiciously and responsibly.
 
-### Visual document retrieval
-https://huggingface.co/docs/transformers/v5.24.1/tasks/visual_document_retrieval.md
+### Instance segmentation
+https://huggingface.co/docs/transformers/v5.25.0/tasks/instance_segmentation.md

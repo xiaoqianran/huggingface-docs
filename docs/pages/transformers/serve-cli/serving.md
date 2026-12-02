@@ -29,7 +29,11 @@ transformers serve
 
 ## v1/chat/completions
 
-The `v1/chat/completions` API is based on the [Chat Completions API](https://platform.openai.com/docs/api-reference/chat). It supports text, image, audio, and video requests for LLMs, VLMs, and multimodal models. Use it with `curl`, the [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient), or the [OpenAI](https://platform.openai.com/docs/quickstart) client.
+The `v1/chat/completions` API is based on the [Chat Completions API](https://platform.openai.com/docs/api-reference/chat). It supports text, image, audio, and video requests for LLMs, VLMs, and multimodal models. Use it with `curl`, the [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient), or the [OpenAI](https://platform.openai.com/docs/quickstart) client.
+
+Streamed text comes in chunks of one or more tokens, in `v1/chat/completions`, `v1/completions` and `v1/responses`: when a client reads more slowly than the model generates, the text waiting for it goes out in one chunk. The number of chunks of an answer depends on the load, so join the text of the chunks rather than counting them.
+
+A streamed answer of `v1/chat/completions` or `v1/completions` reports its token usage only when the request asks for it, with `stream_options={"include_usage": true}`, as in OpenAI's API. The usage then comes in a last chunk of its own, whose `choices` list is empty.
 
 ### Text-based completions
 
@@ -43,7 +47,7 @@ result = client.chat_completion(messages, model="Qwen/Qwen2.5-0.5B-Instruct", ma
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```shell
 The Transformers library is primarily known for its ability to create and manipulate large-scale language models [...]
@@ -62,7 +66,7 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```shell
 The Transformers library is primarily known for its ability to create and manipulate large-scale language models [...]
@@ -203,7 +207,7 @@ result = client.chat_completion(messages, model="Qwen/Qwen2.5-VL-7B-Instruct", m
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
@@ -235,7 +239,7 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
@@ -424,7 +428,7 @@ result = client.chat_completion(messages, model="google/gemma-4-E2B-it", max_tok
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
@@ -456,7 +460,7 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
@@ -662,7 +666,7 @@ result = client.chat_completion(messages, model="google/gemma-4-E2B-it", max_tok
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 The video captures a live music performance at a music festival or a large concert. There are several musicians on stage, including a central figure playing an acoustic guitar and singing. The foreground is filled with the backs of the audience, indicating a large crowd watching the show. The stage is dramatically lit with bright spotlights and blue and white stage lighting, with haze and smoke creating an immersive atmosphere.
@@ -691,7 +695,7 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.4.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 The video captures a live music performance at a music festival or a large concert. There are several musicians on stage, including a central figure playing an acoustic guitar and singing. The foreground is filled with the backs of the audience, indicating a large crowd watching the show. The stage is dramatically lit with bright spotlights and blue and white stage lighting, with haze and smoke creating an immersive atmosphere.
@@ -936,7 +940,7 @@ for chunk in stream:
 
 The [Responses API](https://platform.openai.com/docs/api-reference/responses) is OpenAI's latest API endpoint for generation. It supports stateful interactions and integrates built-in tools to extend a model's capabilities. OpenAI [recommends](https://platform.openai.com/docs/guides/migrate-to-responses) using the Responses API over the Chat Completions API for new projects.
 
-The `v1/responses` API supports text, image, audio, and video requests through the `curl` command and [OpenAI](https://platform.openai.com/docs/quickstart) client.
+The `v1/responses` API supports text, image, audio, and video requests through the `curl` command and [OpenAI](https://platform.openai.com/docs/quickstart) client. As in OpenAI's API, a request streams only when it sets `"stream": true`.
 
 ### Text-based responses
 
@@ -1485,7 +1489,7 @@ As of 2021, Paris has a population of approximately 2.8 million people.
 
 The `v1/systemone` endpoint answers typed questions about a shared `state`, following [TypeSafe’s System One API](https://api.typesafe.ai/openapi.json). Use it for decisions such as routing a support ticket, rating urgency, or choosing an action.
 
-Requests are answered by [DecisionPipeline](/docs/transformers/v5.24.1/en/main_classes/pipelines#transformers.DecisionPipeline) around the served model, so the endpoint and the pipeline build the same prompts and return the same answers. The model scores the allowed answers without generating text, in one forward pass per prompt. This endpoint supports autoregressive models with a chat template;
+Requests are answered by [DecisionPipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.DecisionPipeline) around the served model, so the endpoint and the pipeline build the same prompts and return the same answers. The model scores the allowed answers without generating text, in one forward pass per prompt. This endpoint supports autoregressive models with a chat template;
 
 Send a model, the state to evaluate, and questions keyed by name:
 
@@ -1557,7 +1561,7 @@ Answers use the same question names. For example:
 
 ```json
 {
-  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct@main",
   "answers": {
     "team": {"type": "choice", "choice": "technical", "probabilities": {"billing": 0.000006962256520637311, "technical": 0.999993085861206}, "confidence": 0.9999861717224121},
     "urgency": {"type": "score", "score": 1.6739138662815094, "legend": {"0": "low", "1": "medium", "2": "high"}, "probabilities": {"0": 0.0031353600788861513, "1": 0.31981542706489563, "2": 0.6770492196083069}, "confidence": 0.5108707791659981},
@@ -1575,7 +1579,7 @@ Answers use the same question names. For example:
 
 `state`, optional `instructions`, and descriptions can contain text or JSON objects and arrays. Each request accepts up to 64 questions, with at least one choice or score level per question and at most one per answer label (26 with the default `A`–`Z` labels).
 
-Questions are validated like [DecisionPipeline](/docs/transformers/v5.24.1/en/main_classes/pipelines#transformers.DecisionPipeline)'s, before the model is loaded. An invalid request returns a `422` whose message lists every invalid question, each with an example of a valid one, and suggests close matches for misspelled types and fields:
+Questions are validated like [DecisionPipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.DecisionPipeline)'s, before the model is loaded. An invalid request returns a `422` whose message lists every invalid question, each with an example of a valid one, and suggests close matches for misspelled types and fields:
 
 ```text
 Question 'team': expected a `type` among noul, choice, score, got type 'Choice'. Did you mean 'choice'?
@@ -1745,11 +1749,15 @@ The stream ends with exactly one terminal event, `ready` (success) or `error` (f
 
 ## Timeout
 
-`transformers serve` handles requests for any model. Each model loads on demand and stays in GPU memory. Models unload automatically after 300 seconds of inactivity to free GPU memory. Set `--model-timeout` to a different value in seconds, or `-1` to disable unloading.
+`transformers serve` handles requests for any model, named in each request. Each model loads on demand and stays in GPU memory. Models unload automatically after 300 seconds of inactivity to free GPU memory. Set `--model-timeout` to a different value in seconds, or `-1` to disable unloading. A model given on the command line (`transformers serve MODEL`) never unloads. Each model runs in a process of its own, so the server's process stays free to handle HTTP, tokenize prompts and decode tokens while it generates; unloading a model stops its process.
+
+If a model's process dies (a crash, or the system killing it for lack of memory), its requests fail, `/health` answers 503, and the server exits with an error, for whatever runs it (a script, systemd, Kubernetes) to start it again.
 
 ```shell
 transformers serve --model-timeout 400
 ```
+
+A prompt must leave room for an answer in the model's context: a longer prompt gets an error with error code 400. Only the prompt is checked: the answer isn't cut where the context ends. Set `--max-model-len` to lower the limit, which saves memory with models of a very long context.
 
 ### Loading examples
 
@@ -1819,7 +1827,7 @@ tools = [
 ]
 ```
 
-Customize generation by passing [GenerationConfig](/docs/transformers/v5.24.1/en/main_classes/text_generation#transformers.GenerationConfig) parameters to the `extra_body` argument in [create](https://platform.openai.com/docs/api-reference/responses/create).
+Customize generation by passing [GenerationConfig](/docs/transformers/v5.25.0/en/main_classes/text_generation#transformers.GenerationConfig) parameters to the `extra_body` argument in [create](https://platform.openai.com/docs/api-reference/responses/create).
 
 ```py
 generation_config = {
@@ -2092,6 +2100,14 @@ second = client.responses.create(
 print(second.output_text)
 ```
 
+## API servers
+
+The API server is the process that handles HTTP, renders and tokenizes prompts, and decodes and streams answers, on one CPU core. When it becomes the limit, with many concurrent clients of a small or fast model, run several with `--api-server-count`. They need a model on the command line, which they share: it's loaded once, in its own process. With `--continuous-batching`, the requests of all the API servers are batched together. If one of these processes stops, the server stops the others and exits with an error.
+
+```sh
+transformers serve Qwen/Qwen2.5-0.5B-Instruct --continuous-batching --api-server-count 2
+```
+
 ## Port forwarding
 
 Port forwarding lets you serve models from a remote server. Make sure you have SSH access to the server, then run this command on your local machine.
@@ -2110,5 +2126,5 @@ transformers serve Qwen/Qwen2.5-0.5B-Instruct \
   --dtype "bfloat16"
 ```
 
-### Jan
-https://huggingface.co/docs/transformers/v5.24.1/serve-cli/jan.md
+### Server optimizations
+https://huggingface.co/docs/transformers/v5.25.0/serve-cli/serving_optims.md

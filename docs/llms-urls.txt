@@ -902,7 +902,6 @@ https://huggingface.co/docs/kernels/builder/build-variants.md
 https://huggingface.co/docs/kernels/builder/build.md
 https://huggingface.co/docs/kernels/builder/design-nix-builder.md
 https://huggingface.co/docs/kernels/builder/design-overview.md
-https://huggingface.co/docs/kernels/builder/github-actions.md
 https://huggingface.co/docs/kernels/builder/ide-setup.md
 https://huggingface.co/docs/kernels/builder/local-dev.md
 https://huggingface.co/docs/kernels/builder/metal.md
@@ -919,7 +918,6 @@ https://huggingface.co/docs/kernels/cli-lock.md
 https://huggingface.co/docs/kernels/cli-skills.md
 https://huggingface.co/docs/kernels/cli-variants.md
 https://huggingface.co/docs/kernels/cli-verify-signature.md
-https://huggingface.co/docs/kernels/cli-versions.md
 https://huggingface.co/docs/kernels/cli.md
 https://huggingface.co/docs/kernels/env.md
 https://huggingface.co/docs/kernels/faq.md
@@ -1493,6 +1491,7 @@ https://huggingface.co/docs/transformers/internal/time_series_utils.md
 https://huggingface.co/docs/transformers/internal/tokenization_utils.md
 https://huggingface.co/docs/transformers/internal/trainer_utils.md
 https://huggingface.co/docs/transformers/kernel_doc/loading_kernels.md
+https://huggingface.co/docs/transformers/kernel_doc/overview.md
 https://huggingface.co/docs/transformers/kernel_doc/writing_kernels.md
 https://huggingface.co/docs/transformers/kernels.md
 https://huggingface.co/docs/transformers/kv_cache.md
@@ -1508,7 +1507,6 @@ https://huggingface.co/docs/transformers/main_classes/executorch.md
 https://huggingface.co/docs/transformers/main_classes/exporters.md
 https://huggingface.co/docs/transformers/main_classes/feature_extractor.md
 https://huggingface.co/docs/transformers/main_classes/image_processor.md
-https://huggingface.co/docs/transformers/main_classes/kernels.md
 https://huggingface.co/docs/transformers/main_classes/logging.md
 https://huggingface.co/docs/transformers/main_classes/model.md
 https://huggingface.co/docs/transformers/main_classes/optimizer_schedules.md
@@ -1646,6 +1644,7 @@ https://huggingface.co/docs/transformers/model_doc/encodec.md
 https://huggingface.co/docs/transformers/model_doc/encoder-decoder.md
 https://huggingface.co/docs/transformers/model_doc/eomt.md
 https://huggingface.co/docs/transformers/model_doc/eomt_dinov3.md
+https://huggingface.co/docs/transformers/model_doc/ergo.md
 https://huggingface.co/docs/transformers/model_doc/ernie.md
 https://huggingface.co/docs/transformers/model_doc/ernie4_5.md
 https://huggingface.co/docs/transformers/model_doc/ernie4_5_moe.md
@@ -1764,6 +1763,7 @@ https://huggingface.co/docs/transformers/model_doc/jev.md
 https://huggingface.co/docs/transformers/model_doc/jina_embeddings_v3.md
 https://huggingface.co/docs/transformers/model_doc/kimi_k25.md
 https://huggingface.co/docs/transformers/model_doc/kolibri1.md
+https://huggingface.co/docs/transformers/model_doc/kolibri1_1.md
 https://huggingface.co/docs/transformers/model_doc/kosmos-2.md
 https://huggingface.co/docs/transformers/model_doc/kosmos2_5.md
 https://huggingface.co/docs/transformers/model_doc/kyutai_speech_to_text.md
@@ -1792,6 +1792,7 @@ https://huggingface.co/docs/transformers/model_doc/llava.md
 https://huggingface.co/docs/transformers/model_doc/llava_next.md
 https://huggingface.co/docs/transformers/model_doc/llava_next_video.md
 https://huggingface.co/docs/transformers/model_doc/llava_onevision.md
+https://huggingface.co/docs/transformers/model_doc/llava_onevision1_5.md
 https://huggingface.co/docs/transformers/model_doc/longcat_flash.md
 https://huggingface.co/docs/transformers/model_doc/longformer.md
 https://huggingface.co/docs/transformers/model_doc/longt5.md
@@ -1815,6 +1816,7 @@ https://huggingface.co/docs/transformers/model_doc/mgp-str.md
 https://huggingface.co/docs/transformers/model_doc/mimi.md
 https://huggingface.co/docs/transformers/model_doc/mimo_v2_flash.md
 https://huggingface.co/docs/transformers/model_doc/minicpm3.md
+https://huggingface.co/docs/transformers/model_doc/minicpm5_moe.md
 https://huggingface.co/docs/transformers/model_doc/minicpm_ocr.md
 https://huggingface.co/docs/transformers/model_doc/minicpmv4_6.md
 https://huggingface.co/docs/transformers/model_doc/minicpmv4_7.md
@@ -1886,11 +1888,13 @@ https://huggingface.co/docs/transformers/model_doc/openai-gpt.md
 https://huggingface.co/docs/transformers/model_doc/openai_privacy_filter.md
 https://huggingface.co/docs/transformers/model_doc/opt.md
 https://huggingface.co/docs/transformers/model_doc/ovis2.md
+https://huggingface.co/docs/transformers/model_doc/ovis2_5.md
 https://huggingface.co/docs/transformers/model_doc/owlv2.md
 https://huggingface.co/docs/transformers/model_doc/owlvit.md
 https://huggingface.co/docs/transformers/model_doc/paddleocr_vl.md
 https://huggingface.co/docs/transformers/model_doc/paligemma.md
 https://huggingface.co/docs/transformers/model_doc/parakeet.md
+https://huggingface.co/docs/transformers/model_doc/param2moe.md
 https://huggingface.co/docs/transformers/model_doc/patchtsmixer.md
 https://huggingface.co/docs/transformers/model_doc/patchtst.md
 https://huggingface.co/docs/transformers/model_doc/pe_audio.md
@@ -1906,6 +1910,7 @@ https://huggingface.co/docs/transformers/model_doc/phi3.md
 https://huggingface.co/docs/transformers/model_doc/phimoe.md
 https://huggingface.co/docs/transformers/model_doc/phobert.md
 https://huggingface.co/docs/transformers/model_doc/pi0.md
+https://huggingface.co/docs/transformers/model_doc/pi05.md
 https://huggingface.co/docs/transformers/model_doc/pix2struct.md
 https://huggingface.co/docs/transformers/model_doc/pixio.md
 https://huggingface.co/docs/transformers/model_doc/pixtral.md
@@ -1945,7 +1950,6 @@ https://huggingface.co/docs/transformers/model_doc/qwen3.md
 https://huggingface.co/docs/transformers/model_doc/qwen3_5.md
 https://huggingface.co/docs/transformers/model_doc/qwen3_asr.md
 https://huggingface.co/docs/transformers/model_doc/qwen3_moe.md
-https://huggingface.co/docs/transformers/model_doc/qwen3_next.md
 https://huggingface.co/docs/transformers/model_doc/qwen3_omni_moe.md
 https://huggingface.co/docs/transformers/model_doc/qwen3_vl.md
 https://huggingface.co/docs/transformers/model_doc/qwen3_vl_moe.md
@@ -2136,6 +2140,7 @@ https://huggingface.co/docs/transformers/quantization/metal.md
 https://huggingface.co/docs/transformers/quantization/mxfp4.md
 https://huggingface.co/docs/transformers/quantization/nvfp4.md
 https://huggingface.co/docs/transformers/quantization/optimum.md
+https://huggingface.co/docs/transformers/quantization/overview.md
 https://huggingface.co/docs/transformers/quantization/quanto.md
 https://huggingface.co/docs/transformers/quantization/quark.md
 https://huggingface.co/docs/transformers/quantization/save.md

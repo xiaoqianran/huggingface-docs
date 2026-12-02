@@ -217,6 +217,7 @@ import torch
 
 from kernels.benchmark import Benchmark
 
+
 class ActivationBenchmark(Benchmark):
     seed = 0
 
@@ -284,5 +285,5 @@ fail to capture, fall back to eager timing. The mode used is recorded as
 - If `verify_<workload>()` exists and the outputs do not match, the command
   exits with an error.
 
-### Installation
-https://huggingface.co/docs/kernels/main/installation.md
+### kernels verify-signature
+https://huggingface.co/docs/kernels/main/cli-verify-signature.md

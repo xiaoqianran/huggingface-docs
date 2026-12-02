@@ -54,7 +54,7 @@ class ImageDistilTrainer(Trainer):
         self.temperature = temperature
         self.lambda_param = lambda_param
 
-    def compute_loss(self, student, inputs, return_outputs=False):
+    def compute_loss(self, student, inputs, return_outputs=False, num_items_in_batch=None):
         student_output = self.student(**inputs)
 
         with torch.no_grad():
@@ -99,7 +99,6 @@ training_args = TrainingArguments(
     metric_for_best_model="accuracy",
     push_to_hub=True,
     hub_strategy="every_save",
-    hub_model_id=repo_name,
     report_to="trackio",
     run_name="distillation",
     )
@@ -142,7 +141,7 @@ data_collator = DefaultDataCollator()
 trainer = ImageDistilTrainer(
     student_model=student_model,
     teacher_model=teacher_model,
-    training_args=training_args,
+    args=training_args,
     train_dataset=processed_datasets["train"],
     eval_dataset=processed_datasets["validation"],
     data_collator=data_collator,
@@ -167,5 +166,5 @@ trainer.evaluate(processed_datasets["test"])
 
 On test set, our model reaches 72 percent accuracy. To have a sanity check over efficiency of distillation, we also trained MobileNet on the beans dataset from scratch with the same hyperparameters and observed 63 percent accuracy on the test set. We invite the readers to try different pre-trained teacher models, student architectures, distillation parameters and report their findings. The training logs and checkpoints for distilled model can be found in [this repository](https://huggingface.co/merve/vit-mobilenet-beans-224), and MobileNetV2 trained from scratch can be found in this [repository](https://huggingface.co/merve/resnet-mobilenet-beans-5).
 
-### Keypoint Detection
-https://huggingface.co/docs/transformers/v5.24.1/tasks/keypoint_detection.md
+### Visual question answering
+https://huggingface.co/docs/transformers/v5.25.0/tasks/visual_question_answering.md

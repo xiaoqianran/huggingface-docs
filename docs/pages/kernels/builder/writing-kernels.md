@@ -512,6 +512,7 @@ import torch
 
 from ._ops import ops
 
+
 def mykernel(x: torch.Tensor, out: Optional[torch.Tensor] = None) -> torch.Tensor:
     if out is None:
         out = torch.empty_like(x)
@@ -717,5 +718,5 @@ The card will be filled automatically by the builder when using the
 `build` sub-directory inside the main kernel directory. It will be uploaded as
 `README.md` to the Hub.
 
-### Set up for Metal kernels
-https://huggingface.co/docs/kernels/main/builder/metal.md
+### Build with Nix
+https://huggingface.co/docs/kernels/main/builder/build.md

@@ -111,6 +111,7 @@ def _load_tuned_configs(N: int, K: int) -> Optional[Dict[int, Dict[str, int]]]:
     )
     return None
 
+
 def get_config(M: int, N: int, K: int) -> Dict[str, int]:
     tuned = _load_tuned_configs(N, K)
     if tuned:
@@ -177,5 +178,5 @@ GEMM is ~1.4× faster than the example's heuristic default (0.50 ms vs. 0.71 ms)
 — on par with cuBLAS for this shape. On an NVIDIA GB10, the same GEMM is ~1.6×
 faster with its tuned configuration (0.43 ms vs. 0.67 ms).
 
-### Architecture overview
-https://huggingface.co/docs/kernels/main/builder/design-overview.md
+### Kernel requirements
+https://huggingface.co/docs/kernels/main/kernel-requirements.md

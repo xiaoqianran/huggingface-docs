@@ -81,5 +81,5 @@ If you want to learn more about Nix, check out the following resources:
     NixOS-specific information.
   - Link: [NixOS Wiki](https://nixos.wiki/wiki/Main_Page)
 
-### Develop kernels with agents
-https://huggingface.co/docs/kernels/main/builder/agents-guide.md
+### Architecture overview
+https://huggingface.co/docs/kernels/main/builder/design-overview.md

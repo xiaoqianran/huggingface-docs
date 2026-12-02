@@ -94,5 +94,5 @@ ort_model.save_pretrained("onnx/")
 tokenizer.save_pretrained("onnx/")
 ```
 
-### Customizing models
-https://huggingface.co/docs/transformers/v5.24.1/custom_models.md
+### Ulysses sequence parallelism
+https://huggingface.co/docs/transformers/v5.25.0/deepspeed_alst.md

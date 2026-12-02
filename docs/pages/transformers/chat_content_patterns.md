@@ -181,5 +181,5 @@ message = [
 ]
 ```
 
-### NVIDIA GPU
-https://huggingface.co/docs/transformers/v5.24.1/nvidia_gpu.md
+### Optimizing LLMs for Speed and Memory
+https://huggingface.co/docs/transformers/v5.25.0/llm_tutorial_optimization.md

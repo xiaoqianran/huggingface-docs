@@ -84,5 +84,5 @@ $ LOCAL_KERNELS="kernels-community/activation=devel/activation:kernels-community
   python my_app.py
 ```
 
-### Secure your kernels
-https://huggingface.co/docs/kernels/main/builder/security.md
+### Set up your IDE
+https://huggingface.co/docs/kernels/main/builder/ide-setup.md

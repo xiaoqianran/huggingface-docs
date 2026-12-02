@@ -48,5 +48,5 @@ compute kernels available on the Hub.
 Feel free to open a PR enlisting your project to show how `kernels` is leveraged
 there.
 
-### Kernels security
-https://huggingface.co/docs/kernels/main/security.md
+### Migrate from older versions
+https://huggingface.co/docs/kernels/main/migration.md

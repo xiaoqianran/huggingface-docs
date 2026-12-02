@@ -149,7 +149,7 @@ Instantiate the data collator:
 ## Train
 
 > [!TIP]
-> If you aren't familiar with fine-tuning a model with the [Trainer](/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
+> If you aren't familiar with fine-tuning a model with the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
 
 Load the Audio Flamingo model. We use `bfloat16` precision and `device_map="auto"` for efficient memory usage:
 
@@ -158,7 +158,7 @@ Load the Audio Flamingo model. We use `bfloat16` precision and `device_map="auto
 >>> import torch
 >>> model = AudioFlamingo3ForConditionalGeneration.from_pretrained(
 ...     "nvidia/audio-flamingo-3-hf",
-...     torch_dtype=torch.bfloat16,
+...     dtype=torch.bfloat16,
 ...     device_map="auto",
 ... )
 ```
@@ -198,7 +198,7 @@ trainable params: 44,302,336 || all params: 8,311,517,696 || trainable%: 0.5330
 
 ### Setup training
 
-Define training hyperparameters in [TrainingArguments](/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments). Note that we use `max_steps` instead of epochs since we're using a streaming dataset:
+Define training hyperparameters in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments). Note that we use `max_steps` instead of epochs since we're using a streaming dataset:
 
 ```py
 >>> from transformers import TrainingArguments, Trainer
@@ -224,7 +224,7 @@ Define training hyperparameters in [TrainingArguments](/docs/transformers/v5.24.
 ... )
 ```
 
-Pass the training arguments to [Trainer](/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.Trainer) along with the model, datasets, and data collator:
+Pass the training arguments to [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) along with the model, datasets, and data collator:
 
 ```py
 >>> trainer = Trainer(
@@ -264,7 +264,7 @@ Load the fine-tuned model and processor:
 >>> import torch
 >>> base_model = AudioFlamingo3ForConditionalGeneration.from_pretrained(
 ...     "nvidia/audio-flamingo-3-hf",
-...     torch_dtype=torch.bfloat16,
+...     dtype=torch.bfloat16,
 ...     device_map="auto",
 ... )
 >>> model = PeftModel.from_pretrained(base_model, "audio-flamingo-3-hf-lora-finetuned")
@@ -316,7 +316,7 @@ Generate a response:
 
 ## Pipeline
 
-For quick inference, use the [Pipeline](/docs/transformers/v5.24.1/en/main_classes/pipelines#transformers.Pipeline) API with an `any-to-any` model. The example below uses [Voxtral](https://huggingface.co/mistralai/Voxtral-Mini-3B-2507), which accepts audio and text inputs and generates text. See the [any-to-any task guide](./any_to_any) for more examples.
+For quick inference, use the [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) API with an `any-to-any` model. The example below uses [Voxtral](https://huggingface.co/mistralai/Voxtral-Mini-3B-2507), which accepts audio and text inputs and generates text. See the [any-to-any task guide](./any_to_any) for more examples.
 
 ```python
 from transformers import pipeline
@@ -346,5 +346,5 @@ print(outputs[0]["generated_text"])
 - [PEFT documentation](https://huggingface.co/docs/peft) for more LoRA configuration options and other adapter methods.
 - [Audio Flamingo 3 model card](https://huggingface.co/nvidia/audio-flamingo-3-hf) for model-specific details and capabilities.
 
-### Masked language modeling
-https://huggingface.co/docs/transformers/v5.24.1/tasks/masked_language_modeling.md
+### Visual document retrieval
+https://huggingface.co/docs/transformers/v5.25.0/tasks/visual_document_retrieval.md

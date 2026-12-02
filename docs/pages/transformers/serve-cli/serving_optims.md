@@ -80,5 +80,5 @@ transformers serve \
   --dtype "bfloat16"
 ```
 
-### tiny-agents
-https://huggingface.co/docs/transformers/v5.24.1/serve-cli/tiny_agents.md
+### Open WebUI
+https://huggingface.co/docs/transformers/v5.25.0/serve-cli/openweb_ui.md

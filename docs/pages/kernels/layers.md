@@ -458,5 +458,5 @@ kernelized.funcs
 # {('layers.0.attn', 'apply_rotary_pos_emb'): KernelizedFunc(module=..., repo=FuncRepository(...))}
 ```
 
-### Overview
-https://huggingface.co/docs/kernels/main/cli.md
+### Lock kernel versions
+https://huggingface.co/docs/kernels/main/locking.md

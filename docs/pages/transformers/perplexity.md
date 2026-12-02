@@ -126,5 +126,5 @@ as the `19.93` reported in the GPT-2 paper. By using `stride = 512` and thereby 
 strategy, this jumps down to `16.44`. This is not only a more favorable score, but is calculated in a way that is
 closer to the true autoregressive decomposition of a sequence likelihood.
 
-### Sharing
-https://huggingface.co/docs/transformers/v5.24.1/model_sharing.md
+### Attention backends
+https://huggingface.co/docs/transformers/v5.25.0/attention_interface.md

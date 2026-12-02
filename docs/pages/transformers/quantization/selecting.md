@@ -83,5 +83,5 @@ The results group into three bit ranges.
 > [!TIP]
 > Benchmark accuracy and speed on your own task and hardware before you pick a method for production.
 
-### AutoRound
-https://huggingface.co/docs/transformers/v5.24.1/quantization/auto_round.md
+### EETQ
+https://huggingface.co/docs/transformers/v5.25.0/quantization/eetq.md

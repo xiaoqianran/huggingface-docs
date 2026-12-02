@@ -78,5 +78,5 @@ from kernels import load_kernel
 activation = load_kernel("kernels-community/activation")
 ```
 
-### Install agent skills
-https://huggingface.co/docs/kernels/main/cli-skills.md
+### Environment variables
+https://huggingface.co/docs/kernels/main/env.md
