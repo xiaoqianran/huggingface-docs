@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T04:15:56.507277+00:00",
+  "fetchedAt": "2026-12-03T08:53:55.823993+00:00",
   "method": "llms-full-split",
   "ok": 2278,
   "failed": 0,
@@ -5205,7 +5205,7 @@
     },
     {
       "rel": "hub/publisher-analytics.md",
-      "bytes": 6655,
+      "bytes": 6654,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/publisher-analytics.md",
       "track": "Hub",
@@ -5268,7 +5268,7 @@
     },
     {
       "rel": "hub/audit-logs-streaming.md",
-      "bytes": 17297,
+      "bytes": 17302,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/audit-logs-streaming.md",
       "track": "Hub",
@@ -6546,7 +6546,7 @@
     },
     {
       "rel": "hub/llms-full/storage-buckets.txt.md",
-      "bytes": 25351,
+      "bytes": 25805,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/llms-full/storage-buckets.txt",
       "track": "Hub",
@@ -6618,7 +6618,7 @@
     },
     {
       "rel": "hub/jobs-overview.md",
-      "bytes": 2907,
+      "bytes": 2908,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-overview.md",
       "track": "Hub",
@@ -6645,7 +6645,7 @@
     },
     {
       "rel": "hub/jobs-manage.md",
-      "bytes": 10710,
+      "bytes": 11042,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-manage.md",
       "track": "Hub",
@@ -6654,7 +6654,7 @@
     },
     {
       "rel": "hub/jobs-configuration.md",
-      "bytes": 27537,
+      "bytes": 27536,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-configuration.md",
       "track": "Hub",
@@ -6690,7 +6690,7 @@
     },
     {
       "rel": "hub/jobs-examples.md",
-      "bytes": 3117,
+      "bytes": 3341,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-examples.md",
       "track": "Hub",
@@ -6699,7 +6699,7 @@
     },
     {
       "rel": "hub/jobs-large-datasets.md",
-      "bytes": 8857,
+      "bytes": 8866,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-large-datasets.md",
       "track": "Hub",
@@ -6708,7 +6708,7 @@
     },
     {
       "rel": "hub/jobs-schedule.md",
-      "bytes": 5231,
+      "bytes": 5665,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-schedule.md",
       "track": "Hub",
@@ -6789,7 +6789,7 @@
     },
     {
       "rel": "hub/billing.md",
-      "bytes": 12271,
+      "bytes": 12988,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/billing.md",
       "track": "Hub",
@@ -6825,7 +6825,7 @@
     },
     {
       "rel": "hub/enterprise-blog-articles.md",
-      "bytes": 3956,
+      "bytes": 4449,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/enterprise-blog-articles.md",
       "track": "Hub",
@@ -7608,7 +7608,7 @@
     },
     {
       "rel": "inference-endpoints/guides/foundations.md",
-      "bytes": 6353,
+      "bytes": 6324,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-endpoints/guides/foundations.md",
       "track": "Inference Endpoints",
@@ -7626,7 +7626,7 @@
     },
     {
       "rel": "inference-endpoints/guides/mcp_server.md",
-      "bytes": 6528,
+      "bytes": 6517,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-endpoints/guides/mcp_server.md",
       "track": "Inference Endpoints",
@@ -7662,7 +7662,7 @@
     },
     {
       "rel": "inference-endpoints/guides/custom_router.md",
-      "bytes": 13528,
+      "bytes": 13466,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-endpoints/guides/custom_router.md",
       "track": "Inference Endpoints",
@@ -7770,7 +7770,7 @@
     },
     {
       "rel": "inference-endpoints/support/pricing.md",
-      "bytes": 10135,
+      "bytes": 7200,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-endpoints/support/pricing.md",
       "track": "Inference Endpoints",
@@ -7779,7 +7779,7 @@
     },
     {
       "rel": "inference-endpoints/support/faq.md",
-      "bytes": 6015,
+      "bytes": 6078,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-endpoints/support/faq.md",
       "track": "Inference Endpoints",
@@ -8355,7 +8355,7 @@
     },
     {
       "rel": "kernels/kernel-requirements.md",
-      "bytes": 19840,
+      "bytes": 19838,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/kernels/main/kernel-requirements.md",
       "track": "Kernels",
@@ -20559,7 +20559,7 @@
       "toc": 296,
       "found": 216,
       "written": 216,
-      "full_bytes": 1772939
+      "full_bytes": 1775619
     },
     {
       "pkg": "huggingface_hub",
@@ -20573,7 +20573,7 @@
       "toc": 25,
       "found": 25,
       "written": 25,
-      "full_bytes": 183865
+      "full_bytes": 180891
     },
     {
       "pkg": "inference-providers",
@@ -20587,7 +20587,7 @@
       "toc": 51,
       "found": 39,
       "written": 39,
-      "full_bytes": 291462
+      "full_bytes": 291460
     },
     {
       "pkg": "lerobot",

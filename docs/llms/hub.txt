@@ -10,11 +10,11 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Models](https://huggingface.co/docs/hub/llms-full/models.txt): 62 pages, 357 KB
 - [Datasets](https://huggingface.co/docs/hub/llms-full/datasets.txt): 49 pages, 351 KB
 - [Spaces](https://huggingface.co/docs/hub/llms-full/spaces.txt): 50 pages, 220 KB
-- [Storage Buckets](https://huggingface.co/docs/hub/llms-full/storage-buckets.txt): 6 pages, 77 KB
+- [Storage Buckets](https://huggingface.co/docs/hub/llms-full/storage-buckets.txt): 6 pages, 78 KB
 - [Container Images](https://huggingface.co/docs/hub/llms-full/container-images.txt): 2 pages, 6 KB
-- [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 110 KB
+- [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 111 KB
 - [Agents](https://huggingface.co/docs/hub/llms-full/agents.txt): 9 pages, 42 KB
-- [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 260 KB
+- [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 261 KB
 - [Optional](https://huggingface.co/docs/hub/llms-full/optional.txt): 4 pages, 36 KB
 
 ## Docs
@@ -319,7 +319,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Using Docker images](https://huggingface.co/docs/hub/jobs-images.md): Every Job runs inside a Docker image, which provides its software environment, including system tools and installed libraries.
 - [Serve Models](https://huggingface.co/docs/hub/jobs-serving.md): With exposed ports, a Job can act as a temporary inference server: start vLLM on a GPU flavor, point any OpenAI-compatible client at the job's URL, and cancel the job when you are done.
 - [Train Models](https://huggingface.co/docs/hub/jobs-training.md): This page shows how to fine-tune and train models on Jobs, with a library's script or your own.
-- [Examples & Tutorials](https://huggingface.co/docs/hub/jobs-examples.md): The launch commands for Transformers, TRL, Unsloth and Axolotl are on Train Models on Jobs.
+- [Examples & Tutorials](https://huggingface.co/docs/hub/jobs-examples.md): The launch commands for Transformers, TRL, Unsloth, Axolotl and Diffusers are on Train Models on Jobs.
 - [Process Large Datasets](https://huggingface.co/docs/hub/jobs-large-datasets.md): Every Job comes with a fixed amount of local disk, set by its hardware flavor (the Ephemeral Storage column, also shown by `hf jobs hardware`).
 - [Schedule Jobs](https://huggingface.co/docs/hub/jobs-schedule.md): Schedule and manage jobs that will run on HF infrastructure.
 - [Webhook Automation](https://huggingface.co/docs/hub/jobs-webhooks.md): Webhooks allow you to listen for new changes on specific repositories or buckets, or to all repositories belonging to particular set of users/organizations (not just your repos, but any repo) on…

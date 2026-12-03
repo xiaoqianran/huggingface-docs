@@ -58,7 +58,6 @@ curl -X POST "https://api.endpoints.huggingface.cloud/v2/endpoint/$NAMESPACE" \
     -d '{
       "name": "my-endpoint",
       "type": "private",
-      "provider": { "vendor": "aws", "region": "us-east-1" },
       "compute": {
         "accelerator": "gpu",
         "instanceType": "nvidia-l40s",
