@@ -55,6 +55,9 @@ hf buckets create my-bucket --private
 
 # Create a bucket under an organization
 hf buckets create my-org/shared-bucket
+
+# Create a bucket in a specific storage region (us or eu)
+hf buckets create my-org/shared-bucket --region eu
 ```
 
 ### 来自Python
@@ -70,7 +73,12 @@ create_bucket("my-bucket", private=True)
 
 # Create a bucket under an organization
 create_bucket("my-org/shared-bucket")
+
+# Create a bucket in a specific storage region ("us" or "eu")
+create_bucket("my-org/shared-bucket", region="eu")
 ```
+
+如果没有`--region`（Python 中的`region`），新存储桶将使用命名空间的默认[storage region](./storage-regions)（默认为美国）。选择`us`或`eu`需要[Team or Enterprise](https://huggingface.co/enterprise)计划。
 
 ### 改变可见性
 
@@ -91,17 +99,17 @@ update_bucket_settings("username/my-bucket", private=True)
 update_bucket_settings("username/my-bucket", private=False)
 ```
 
-有关完整的 Python API 参考（包括删除、移动和列出存储桶），请参阅 [⟦T27⟧ Buckets guide](https://huggingface.co/docs/huggingface_hub/guides/buckets)。
+有关完整的 Python API 参考（包括删除、移动和列出存储桶），请参阅 [⟦T31⟧ Buckets guide](https://huggingface.co/docs/huggingface_hub/guides/buckets)。
 
-## 浏览集线器上的存储桶
-
-每个存储桶在 Hub 上都有一个页面，您可以在其中浏览其内容、导航目录和查看文件详细信息。 Bucket 页面可在 `https://huggingface.co/buckets/<owner>/<bucket-name>` 获取。
+## 浏览集线器上的存储桶每个存储桶在 Hub 上都有一个页面，您可以在其中浏览其内容、导航目录和查看文件详细信息。 Bucket 页面可在 `https://huggingface.co/buckets/<owner>/<bucket-name>` 获取。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/buckets/buckets-file-browser.png)
 
-### 自述文件渲染如果存储桶中的目录包含 `README.md` 文件，Hub 会将其呈现在该目录页面上的文件列表下方。 This works both at the bucket root and inside any subdirectory — useful for documenting what a bucket contains, how data is organized, or how downstream tools should consume it.
+### 自述文件渲染
 
-### Listing from the CLI
+如果存储桶中的目录包含 `README.md` 文件，Hub 会将其呈现在该目录页面上的文件列表下方。这适用于存储桶根和任何子目录 - 对于记录存储桶包含的内容、数据的组织方式或下游工具应如何使用它非常有用。
+
+### 从 CLI 列出
 
 您还可以从 CLI 列出存储桶内容：
 
@@ -153,13 +161,13 @@ hf buckets list julien-c/my-training-bucket --tree -h -R
 ...
 ```
 
-## Managing Files
+## 管理文件
 
 您可以直接从 Hub 上的存储桶页面上传和下载文件，或使用 CLI 和 Python API 进行编程访问。使用 `hf://buckets/` 路径（例如 `hf://buckets/username/my-bucket/path/to/file`）引用存储桶文件。 `hf buckets cp` 命令处理单个文件传输，而 `hf buckets sync` 更适合目录。所有命令都双向工作——本地到远程和远程到本地。
 
-If your data already lives in a model, dataset, or Space repository (or another bucket), you can copy it **server-side** with `hf buckets cp` — no download or re-upload required. See [Copying files between repos and buckets](#copying-files-between-repos-and-buckets).
+如果您的数据已经存在于模型、数据集或空间存储库（或另一个存储桶）中，您可以使用 `hf buckets cp` 将其复制到**服务器端** — 无需下载或重新上传。参见[Copying files between repos and buckets](#copying-files-between-repos-and-buckets)。
 
-### Uploading filesFor quick uploads, you can drag and drop files directly on the bucket page in your browser. For programmatic use, `hf buckets cp` copies individual files into a bucket. The source is a local path and the destination is an `hf://buckets/` path. You can also pipe data from stdin, which is handy for programmatically generated content.
+### 上传文件为了快速上传，您可以将文件直接拖放到浏览器中的存储桶页面上。对于编程使用，`hf buckets cp` 将单个文件复制到存储桶中。源是本地路径，目标是`hf://buckets/`路径。您还可以从标准输入传输数据，这对于以编程方式生成的内容非常方便。
 
 **命令行界面：**
 ```bash
@@ -172,7 +180,7 @@ cat config.json | hf buckets cp - hf://buckets/username/my-bucket/config.json
 
 在 Python 中，使用 `batch_bucket_files` 在一次调用中上传一个或多个文件。每个条目都是`(local_path, remote_path)`的元组。
 
-**Python:**
+**Python：**
 ```python
 from huggingface_hub import batch_bucket_files
 
@@ -185,13 +193,13 @@ batch_bucket_files(
 )
 ```
 
-更多上传选项（原始字节、组合上传+删除等），请参阅[⟦T39⟧ upload guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#upload-files)。
+更多上传选项（原始字节、组合上传+删除等），请参阅[⟦T43⟧ upload guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#upload-files)。
 
 ### 下载文件
 
-You can download individual files directly from the bucket page on the Hub by clicking on them.对于编程访问，下载镜像了上传语法——交换 `hf buckets cp` 中的源和目标。您还可以使用 `-` 作为目标将文件流式传输到标准输出，这样您就可以将存储桶内容直接通过管道传输到其他工具中。
+您可以通过单击直接从 Hub 上的存储桶页面下载各个文件。对于编程访问，下载镜像了上传语法——交换 `hf buckets cp` 中的源和目标。您还可以使用 `-` 作为目标将文件流式传输到标准输出，这样您就可以将存储桶内容直接通过管道传输到其他工具中。
 
-**CLI:**
+**命令行界面：**
 ```bash
 # Download a single file
 hf buckets cp hf://buckets/username/my-bucket/models/model.safetensors ./model.safetensors
@@ -202,7 +210,7 @@ hf buckets cp hf://buckets/username/my-bucket/config.json - | jq .
 
 在 Python 中，将 `download_bucket_files` 与 `(remote_path, local_path)` 元组列表一起使用。
 
-**Python:**
+**Python：**
 ```python
 from huggingface_hub import download_bucket_files
 
@@ -215,7 +223,7 @@ download_bucket_files(
 )
 ```
 
-要使用预取元数据加快下载速度，请参阅 [⟦T44⟧ download guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#download-files)。
+要使用预取元数据加快下载速度，请参阅 [⟦T48⟧ download guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#download-files)。
 
 ### 同步目录`sync` 命令的工作方式类似于 `rsync` 或 `aws s3 sync` — 它比较源和目标，仅传输已更改的文件。这是保持本地目录和存储桶同步的最有效方法。默认情况下，`sync`仅添加和更新文件。传递 `--delete` 也可以删除目标中不再存在于源中的文件。使用 `--dry-run` 预览会发生什么，而无需实际传输任何内容。
 
@@ -253,7 +261,7 @@ sync_bucket("./data", "hf://buckets/username/my-bucket/data")
 sync_bucket("hf://buckets/username/my-bucket/data", "./data")
 ```
 
-`sync` 命令支持过滤（`--include`、`--exclude`）、比较模式（`--ignore-times`、`--existing`）以及用于在执行操作之前检查操作的**计划和应用**工作流程。有关完整的选项集，请参阅[⟦T58⟧ sync guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#sync-directories)。
+`sync` 命令支持过滤（`--include`、`--exclude`）、比较模式（`--ignore-times`、`--existing`）以及用于在执行操作之前检查操作的**计划和应用**工作流程。有关完整的选项集，请参阅[⟦T62⟧ sync guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#sync-directories)。
 
 ### 删除文件
 
@@ -278,7 +286,7 @@ from huggingface_hub import batch_bucket_files
 batch_bucket_files("username/my-bucket", delete=["old-model.bin", "logs/debug.log"])
 ```
 
-有关更多删除选项（基于模式的过滤、递归删除等），请参阅[⟦T61⟧ delete guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#delete-files)。
+有关更多删除选项（基于模式的过滤、递归删除等），请参阅[⟦T65⟧ delete guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#delete-files)。
 
 ### 在存储库和存储桶之间复制文件您可以将 [Xet](./xet/index) 跟踪的文件从任何存储库（模型、数据集、空间）或存储桶复制到目标存储桶，而无需重新上传数据。副本是服务器端的：仅迁移 Xet 内容哈希值，因此即使非常大的文件也会立即复制，这要归功于 [chunk-level deduplication](./xet/deduplication)。
 
@@ -311,7 +319,7 @@ api.copy_files(
 ### 文件元数据
 
 除了其内容之外，存储桶文件还可以存储修改时间（`mtime`，以毫秒为单位，加上可选的 `mtimeNanos`，从 0 到 999999）、`contentType` 和 POSIX `mode`（`st_mode`，十进制整数）。该模式允许文件系统工具（例如 [hf-mount](./storage-buckets-access#mount-as-a-local-filesystem) 持续存在 `chmod` 和符号链接）：- 权限位，例如`0o755` = `493`。
-- 可选的常规文件的文件类型位（`S_IFREG`、`0o100000`）或符号链接（`S_IFLNK`、`0o120000`）。符号链接是一个文件，其内容是链接目标。其他文件类型（例如目录）将被拒绝并显示 `400`；目录没有存储模式。
+- 可选的常规文件的文件类型位（`S_IFREG`，`0o100000`）或符号链接（`S_IFLNK`，`0o120000`）。符号链接是一个文件，其内容是链接目标。其他文件类型（例如目录）将被拒绝，并显示 `400`；目录没有存储模式。
 
 文件是用 `POST /api/buckets/<owner>/<bucket-name>/batch` 写入的，这是一个每行一个操作的 NDJSON 主体。 `addFile`、`copyFile` 和 `updateMetadata` 行必须位于 `deleteFile` 行之前：
 
@@ -323,7 +331,7 @@ api.copy_files(
 
 `addFile`和`copyFile`设置文件的整个状态：`mtime`和`mode`在省略时被清除，因此不了解模式并覆盖符号链接的客户端会将其转换为常规文件。 `updateMetadata` 仅更改您在现有文件上传递的字段（`mtime`、`mtimeNanos`、`contentType`、`mode`），而不触及其内容或 `uploadedAt`；响应的 `failed` 列表中报告缺少文件。
 
-读取时，`mode`在树和路径信息条目上返回，`/buckets/<owner>/<bucket-name>/resolve/<path>`在`X-File-Mode`标头（十进制）中发送它，Xet文件信息（`Accept: application/vnd.xet-fileinfo+json`）包括`mtime`、`mtimeNanos`和`mode`。
+读取时，在树和路径信息条目上返回`mode`，`/buckets/<owner>/<bucket-name>/resolve/<path>`在`X-File-Mode`标头（十进制）中发送它，Xet文件信息（`Accept: application/vnd.xet-fileinfo+json`）包括`mtime`，`mtimeNanos`和`mode`。
 
 ## 跟踪更改
 
@@ -332,7 +340,7 @@ api.copy_files(
 
 ### 直播关注
 
-`GET https://huggingface.co/api/buckets/<owner>/<bucket-name>/events` 将存储桶的文件更改流式传输为 [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)。该请求必须携带`Accept: text/event-stream`（否则将返回`400`），并且它需要与列出存储桶相同的读取访问权限 - 公共存储桶不需要令牌。有关完整参数和响应架构，请参阅[OpenAPI spec](https://huggingface.co/spaces/huggingface/openapi#tag/buckets/GET/api/buckets/{namespace}/{repo}/events)。
+`GET https://huggingface.co/api/buckets/<owner>/<bucket-name>/events` 将存储桶的文件更改流式传输为 [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)。该请求必须携带`Accept: text/event-stream`（否则返回`400`），并且它需要与列出存储桶相同的读取访问权限 - 公共存储桶不需要令牌。有关完整参数和响应架构，请参阅[OpenAPI spec](https://huggingface.co/spaces/huggingface/openapi#tag/buckets/GET/api/buckets/{namespace}/{repo}/events)。
 
 ```bash
 curl -N -H "Accept: text/event-stream" \
@@ -341,7 +349,7 @@ curl -N -H "Accept: text/event-stream" \
 ```
 
 > [!提示]
-> 在 Python 中，您不需要自己使用流。 [⟦T101⟧](/docs/huggingface_hub/guides/hf_file_system#keep-listings-fresh) 使用 `live_follow=True` 跟随它，因此当另一个进程更改存储桶时，其缓存的列表保持最新状态：
+> 在 Python 中，您不需要自己使用流。 [⟦T105⟧](/docs/huggingface_hub/guides/hf_file_system#keep-listings-fresh) 使用 `live_follow=True` 跟随它，因此当另一个进程更改存储桶时，其缓存的列表保持最新状态：
 >
 > ```python
 > from huggingface_hub import HfFileSystem
@@ -357,7 +365,7 @@ curl -N -H "Accept: text/event-stream" \
 | `ready` | `{"cursor": "..."}` |任何请求的重播均已完成，随后进行实时更改。                                         |
 | `changes` | `{"cursor": "...", "changes": [...]}` |一批文件更改在一个短窗口内合并。                                       |
 | `reset` | `{"reason": "cursor_too_old"}` |恢复点无法重播；流结束，您应该重新列出存储桶。       |
-| `reconnect` | `{"cursor": "..."}` |服务器故意关闭流；重新连接该光标。                      |`changes` 中的每个条目都有一个`path` 和一个`op`（`add`、`update` 或`delete`）。 `add` 或 `update` 还携带已更改的字段 — `size`、`xetHash`、`uploadedAt`、`mtime`、`mtimeNanos`、`mode` — 因此`update` 可以当文件以相同方式重新上传时，可以小到新的 `uploadedAt`，或者仅更改 [⟦T128⟧](#file-metadata) 的字段。 `contentType` 仅在更改它的 `update` 上发送。没有改变的字段被省略；当上传清除它们时，`mtime`/`mtimeNanos`/`mode`也可能是`null`，因此对待缺席和`null`一视同仁。
+| `reconnect` | `{"cursor": "..."}` |服务器故意关闭流；重新连接该光标。                      |`changes` 中的每个条目都有一个`path` 和一个`op`（`add`、`update` 或`delete`）。 `add` 或 `update` 还携带已更改的字段 — `size`、`xetHash`、`uploadedAt`、`mtime`、`mtimeNanos`、`mode` — 因此`update` 可以当文件以相同方式重新上传时，可以小到新的 `uploadedAt`，或者仅更改 [⟦T132⟧](#file-metadata) 的字段。 `contentType` 仅在更改它的 `update` 上发送。没有改变的字段被省略；当上传清除它们时，`mtime`/`mtimeNanos`/`mode`也可能是`null`，因此对待缺席和`null`一视同仁。
 
 ```
 event: ready
@@ -404,11 +412,11 @@ hf sync ./checkpoints hf://buckets/my-org/training-run-42/checkpoints
 
 请注意，在不重新上传的情况下将数据从存储桶传输到存储库尚不可用，但已在路线图上。
 
-### 代理存储人工智能代理需要临时存储来存储中间结果、工具输出、痕迹和工作内存。存储桶为这些数据提供了 Hub 原生位置：快速可变访问，无需 Git 开销，标准 Hugging Face 权限，并且可通过 Hub 生态系统中的 `hf://buckets/` 路径进行寻址。
+### 代理存储人工智能代理需要临时存储来存储中间结果、工具输出、痕迹和工作内存。存储桶为这些数据提供了 Hub 原生位置：无需 Git 开销的快速可变访问、标准 Hugging Face 权限，并且可通过 Hub 生态系统中的 `hf://buckets/` 路径进行寻址。
 
 ### 滚动备份
 
-存储桶非常适合维护滚动备份。使用基于 Git 的 [Dataset](./datasets) 存储库，删除过时的文件并不会释放存储空间 — Git 历史记录会保留每个过去的版本，因此您需要压缩提交或重写历史记录才能实际回收空间。使用存储桶，旧文件一旦删除就会真正消失，您只需为当前存储的内容付费。
+存储桶非常适合维护滚动备份。使用基于 Git 的 [Dataset](./datasets) 存储库，删除过时的文件并不会释放存储空间 - Git 历史记录会保留每个过去的版本，因此您需要压缩提交或重写历史记录才能实际回收空间。使用存储桶，旧文件一旦删除就会真正消失，您只需为当前存储的内容付费。
 
 ```bash
 # Sync today's backup, removing files that no longer exist locally

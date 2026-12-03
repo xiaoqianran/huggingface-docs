@@ -36,12 +36,16 @@
 - **探索人工智能科学或工程概念。**例如，[Uncensor any LLM with abliteration](https://huggingface.co/blog/mlabonne/abliteration)和[KV Caching Explained: Optimizing Transformer Inference Efficiency](https://huggingface.co/blog/not-lain/kv-caching)。
 - **宣布发布开源工件**，例如模型、数据集或工具。例如，[Welcome NVIDIA Cosmos 3](https://huggingface.co/blog/nvidia/cosmos-3-for-physical-ai)和[OlmoEarth v1.1](https://huggingface.co/blog/allenai/olmoearth-v1-1)。
 
-## 编辑文章
+我们正在寻找有关机器学习的高质量、长篇、技术性、原创性博客文章。低质量、非技术性、非原创和法学硕士生成的博客文章将从博客主页中隐藏。避免在帖子中宣传付费解决方案。
 
-- 在用户命名空间下发布的文章可以由原始作者和文章中列出的任何共同作者进行编辑。
+所有博客均受我们的 [content policy](https://huggingface.co/content-policy) 约束。我们保留删除任何不完全符合该政策的文章的权利，并完全取消其作者对该功能的访问权限。
+
+## 编辑文章- 在用户命名空间下发布的文章可以由原始作者和文章中列出的任何共同作者进行编辑。
 - 在组织命名空间下发布的文章可由具有 `write` 或 `admin` 角色的组织成员以及列为作者的 `contributor` 成员进行编辑。如果文章分配给资源组，则应用该资源组中的成员角色，而不是其组织角色。组织管理员可以随时进行编辑。
 
-## 链接到模型和数据集当博客文章提到模型或数据集，并且文章的作者（用户或组织）与存储库的所有者相同时，该文章将自动显示在该模型或数据集页面的侧边栏中 **“提及 [repo-id] 的文章”** 下。最多显示三篇最新的匹配文章。
+## 链接到模型和数据集
+
+当博客文章提到模型或数据集，并且文章的作者（用户或组织）与存储库的所有者相同时，该文章将自动显示在该模型或数据集页面的侧边栏中 **“提及 [repo-id] 的文章”** 下。最多显示三篇最新的匹配文章。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/blog-articles-mentioning-sidebar.png)
 

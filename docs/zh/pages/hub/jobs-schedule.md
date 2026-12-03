@@ -4,7 +4,7 @@
 
 安排和管理将在 HF 基础设施上运行的作业。
 
-将 `hf jobs uv run ` 或 `hf jobs run` 与`@annually`、`@yearly`、`@monthly`、`@weekly`、`@daily`、`@hourly` 的计划或 CRON 计划表达式（例如，`"0 9 * * 1"` 每天上午 9 点）一起使用星期一）：
+将 `hf jobs scheduled uv run` 或 `hf jobs scheduled run` 与`@annually`、`@yearly`、`@monthly`、`@weekly`、`@daily`、`@hourly` 的计划或 CRON 计划表达式（例如，`"0 9 * * 1"` 每天上午 9 点）一起使用星期一）：
 
 ```bash
 # Schedule a job that runs every hour
@@ -36,17 +36,24 @@
 
 通过`--suspend`创建暂停的计划作业，稍后使用`hf jobs scheduled resume`启动它。
 
-使用 `hf jobs scheduled ps`、`hf jobs scheduled inspect`、`hf jobs scheduled suspend`、`hf jobs scheduled resume`、`hf jobs scheduled reschedule`、`hf jobs scheduled trigger` 和 `hf jobs scheduled delete` 管理计划作业：
+使用 `hf jobs scheduled ps`、`hf jobs scheduled inspect`、`hf jobs scheduled labels`、`hf jobs scheduled suspend`、`hf jobs scheduled resume`、`hf jobs scheduled reschedule`、`hf jobs scheduled trigger` 和 `hf jobs scheduled delete` 管理计划作业：
 
-```python
+```bash
 # List your active scheduled jobs
 >>> hf jobs scheduled ps
 
 # List all your scheduled jobs (including suspended jobs)
 >>> hf jobs scheduled ps -a
 
+# Filter scheduled jobs by status, label, or name
+>>> hf jobs scheduled ps --status suspended
+>>> hf jobs scheduled ps --label env=prod --name hourly-task
+
 # Inspect the status of a job
 >>> hf jobs scheduled inspect <scheduled-job-id>
+
+# Update labels on a scheduled job (replaces existing labels; pass --name alone to rename)
+>>> hf jobs scheduled labels <scheduled-job-id> --label env=prod --label team=ml
 
 # Suspend (pause) a scheduled job
 >>> hf jobs scheduled suspend <scheduled-job-id>
@@ -105,7 +112,7 @@ Webhook 使用以下环境变量触发作业：
 - `WEBHOOK_ID`：交付的唯一标识符，在该交付的重试中保持稳定
 
 > [!警告]
-> Webhook 运行不会保留作业的卷或其秘密。传递Job需要的秘密，例如`HF_TOKEN`，与`create_webhook`中的`secrets=`。要从 Webhook 运行 UV 脚本，请使用 `hf jobs run <image> uv run <url>` 定义您的作业，否则 `hf jobs uv run` 会将脚本上传到 Webhook 运行没有的卷。
+> Webhook 运行不会保留作业的卷或其秘密。传递Job需要的秘密，例如`HF_TOKEN`，在`create_webhook`中使用`secrets=`。要从 Webhook 运行 UV 脚本，请使用 `hf jobs run <image> uv run <url>` 定义您的作业，否则 `hf jobs uv run` 会将脚本上传到 Webhook 运行没有的卷。
 
 Webhook 负载包含多个字段，以下是一些有用的字段：
 
@@ -118,10 +125,10 @@ Webhook 负载包含多个字段，以下是一些有用的字段：
   - headSha: string (not sent for buckets)
   - name: string
   - type: one of "dataset", "model", "space", "bucket"
-- updatedFiles: for bucket file changes, the list of added and deleted files
+- updatedFiles: for bucket file changes, the list of added, deleted, and metadata-updated files (action: "add", "delete", or "metadata")
 ```
 
-您可以在 [⟦T44⟧ Webhooks documentation](https://huggingface.co/docs/huggingface_hub/en/guides/webhooks) 中找到有关 webhook 的更多信息。
+您可以在 [⟦T45⟧ Webhooks documentation](https://huggingface.co/docs/huggingface_hub/en/guides/webhooks) 中找到有关 webhooks 的更多信息。
 
 ### 参考
 https://huggingface.co/docs/hub/jobs-reference.md

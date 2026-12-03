@@ -4,7 +4,7 @@
 
 ## 火车模型
 
-Transformers、TRL、Unsloth 和 Axolotl 的启动命令位于 [Train Models on Jobs](./jobs-training)。每一篇都链接到图书馆自己的指南。
+Transformers、TRL、Unsloth、Axolotl 和 Diffusers 的启动命令位于 [Train Models on Jobs](./jobs-training)。每一篇都链接到图书馆自己的指南。
 
 ## 大规模处理数据
 
@@ -32,7 +32,7 @@ hf skills add
 
 请参阅 [Hugging Face CLI for AI agents](./agents-cli) 了解每个代理的设置，并参阅 [Agent Skills](./agents-skills) 了解培训和其他工作流程技能。
 
-## 沙箱Jobs 的 [expose ports](./jobs-configuration#expose-ports) 功能使其非常适合构建沙箱，即代理和 LLM 应用程序使用的临时独立环境。
+## 沙箱Jobs 的 [expose ports](./jobs-configuration#expose-ports) 功能使其非常适合构建沙箱，即代理和 LLM 应用程序使用的临时独立环境。有关构建在作业之上的即用型选项，请参阅 `huggingface_hub` 中的实验性 [Sandboxes guide](https://huggingface.co/docs/huggingface_hub/guides/sandbox)（`hf sandbox` CLI 和 `Sandbox` Python API）。
 
 ## 社区教程和项目
 

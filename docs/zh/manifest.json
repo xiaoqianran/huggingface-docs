@@ -85,8 +85,8 @@
       "translatedAt": "2026-12-02T04:16:03.967Z"
     },
     "hub/billing.md": {
-      "hash": "990078238644b9a6f265322043d8adc9cb9aec25",
-      "translatedAt": "2026-11-30T20:08:36.637Z"
+      "hash": "0bbd868aa4d139261a57ce8da817d3553da96b4c",
+      "translatedAt": "2026-12-03T08:54:04.990Z"
     },
     "hub/collections.md": {
       "hash": "7ba5317842dd18f262c85c4c02578ad11634e614",
@@ -305,8 +305,8 @@
       "translatedAt": "2026-10-29T14:07:17.956Z"
     },
     "hub/enterprise-blog-articles.md": {
-      "hash": "942f22c1fbed055edc03f90cbcac950d5b415f88",
-      "translatedAt": "2026-11-30T20:10:00.995Z"
+      "hash": "a4a582a3db8b74b5fc7f4743330f36aa173cd492",
+      "translatedAt": "2026-12-03T08:53:57.886Z"
     },
     "hub/dduf.md": {
       "hash": "a7a45f4117096438b7ce51a2737a6851eba3df6c",
@@ -373,8 +373,8 @@
       "translatedAt": "2026-11-30T20:10:35.828Z"
     },
     "hub/jobs-examples.md": {
-      "hash": "fec2b432cf07c0b61138797f6d97a03021e09e2f",
-      "translatedAt": "2026-11-30T20:10:32.285Z"
+      "hash": "d7850120c641e116fc55dbf22f85e4c6659692d3",
+      "translatedAt": "2026-12-03T08:54:03.799Z"
     },
     "hub/enterprise.md": {
       "hash": "3d6ffd22e8e8fccc1aee0ef89b2e71dbf7c89490",
@@ -385,20 +385,20 @@
       "translatedAt": "2026-11-30T20:10:30.508Z"
     },
     "hub/jobs-manage.md": {
-      "hash": "11814a6fcdc5ed2a441f5fd5387303c3f4f0c7fd",
-      "translatedAt": "2026-11-30T20:10:46.965Z"
+      "hash": "804434878b622569160370cd0eddb6d50d89bbef",
+      "translatedAt": "2026-12-03T08:54:09.166Z"
     },
     "hub/jobs-large-datasets.md": {
-      "hash": "668b0740b1ac4185f783f816065c6663246dde8c",
-      "translatedAt": "2026-11-30T20:10:42.786Z"
+      "hash": "b8f8a5d2bd688c35493a258f9b343d33e221f3bf",
+      "translatedAt": "2026-12-03T08:54:06.757Z"
     },
     "hub/jobs-configuration.md": {
-      "hash": "c1c779dfe8d86b41be19466791b6c36b0399be82",
-      "translatedAt": "2026-11-30T20:10:41.429Z"
+      "hash": "a23cde26274f7cc203dc7b334708dcc855a8a1dd",
+      "translatedAt": "2026-12-03T08:54:05.849Z"
     },
     "hub/jobs-overview.md": {
-      "hash": "2a44a9dabe2ceebbfaaf4b9675254c32f94a1f8c",
-      "translatedAt": "2026-11-30T20:10:46.033Z"
+      "hash": "c74a699e93a52081202501fc604d374c8f9d3c30",
+      "translatedAt": "2026-12-03T08:54:07.264Z"
     },
     "hub/jobs-popular-images.md": {
       "hash": "4e385e5cfd86d3f7fae38b67222da018ec57d8d5",
@@ -409,8 +409,8 @@
       "translatedAt": "2026-11-30T20:10:50.856Z"
     },
     "hub/jobs-schedule.md": {
-      "hash": "9f18b44cac96f087e73e5041c940a2257fd6dd77",
-      "translatedAt": "2026-11-30T20:10:52.403Z"
+      "hash": "f43ef6f1a5dc4f3ec1f130d70f4955c861047dcb",
+      "translatedAt": "2026-12-03T08:54:08.558Z"
     },
     "hub/jobs-quickstart.md": {
       "hash": "bf2b3e81ee2967d73efa2635523846d29e452bd8",
@@ -617,8 +617,8 @@
       "translatedAt": "2026-11-12T15:55:10.289Z"
     },
     "hub/publisher-analytics.md": {
-      "hash": "20e6f4bb98938abe80997ff380bc3c754c4ad443",
-      "translatedAt": "2026-11-30T20:12:35.285Z"
+      "hash": "0516ed2823566dae1885c7c0a5e084385d3173da",
+      "translatedAt": "2026-12-03T08:54:12.525Z"
     },
     "hub/repositories-github-actions.md": {
       "hash": "980f45dda4f87a98a0518427b4e3c28819404192",
@@ -2061,8 +2061,8 @@
       "translatedAt": "2026-11-30T20:10:11.258Z"
     },
     "hub/audit-logs-streaming.md": {
-      "hash": "7cd6abde4418534bc519805ce40e30d4646a3540",
-      "translatedAt": "2026-11-30T20:08:20.799Z"
+      "hash": "56aa7f5a994de6997b7a2bab7ea23d17cc45b8bd",
+      "translatedAt": "2026-12-03T08:54:01.953Z"
     },
     "hub/llms-full/agents.txt.md": {
       "hash": "f5f6d76548f4671f7188663c0adcf778b70bfe36",
@@ -2097,8 +2097,8 @@
       "translatedAt": "2026-11-30T20:11:13.865Z"
     },
     "hub/llms-full/storage-buckets.txt.md": {
-      "hash": "8f7e5f0fd23dabbf47b3c94fe5bccd7850c7a570",
-      "translatedAt": "2026-11-30T20:11:30.223Z"
+      "hash": "8b79bbc5e67af80ee6f22c84356215e73be41c49",
+      "translatedAt": "2026-12-03T08:54:18.173Z"
     },
     "peft/package_reference/errors.md": {
       "hash": "2cb86bce3b21d649ae7ceb33011092749720fb44",
@@ -2121,10 +2121,10 @@
       "failed": true
     }
   },
-  "updatedAt": "2026-12-02T04:18:13.179Z",
+  "updatedAt": "2026-12-03T08:54:18.173Z",
   "stats": {
-    "translated": 55,
-    "skipped": 345,
+    "translated": 11,
+    "skipped": 389,
     "failed": 0,
     "total": 400
   }

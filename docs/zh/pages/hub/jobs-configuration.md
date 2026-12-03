@@ -123,11 +123,11 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 
 |变量|描述 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `OMP_NUM_THREADS` |设置为`CPU_CORES`。设置 OpenMP 和依赖库（例如 PyTorch、OpenBLAS（NumPy、SciPy）、MKL 或 NumExpr）的线程计数。在 GPU 和 Neuron 风格上未设置，其中`torchrun`、`accelerate launch` 和 vLLM 等启动器选择线程数。 || `PYTHON_CPU_COUNT` | Set to `CPU_CORES`.由 `os.cpu_count()` 和 `os.process_cpu_count()` 返回以反映分配给作业的核心。仅限 Python 3.13+：在旧版本上，请改为阅读 `CPU_CORES`。                                                                                |
+| `OMP_NUM_THREADS` |设置为`CPU_CORES`。设置 OpenMP 和依赖库（例如 PyTorch、OpenBLAS（NumPy、SciPy）、MKL 或 NumExpr）的线程计数。在 GPU 和 Neuron 风格上未设置，其中`torchrun`、`accelerate launch` 和 vLLM 等启动器选择线程数。 || `PYTHON_CPU_COUNT` |设置为`CPU_CORES`。由 `os.cpu_count()` 和 `os.process_cpu_count()` 返回以反映分配给作业的核心。仅限 Python 3.13+：在旧版本上，请改为阅读 `CPU_CORES`。                                                                                |
 
 除 `HF_NETWORK_GROUP_HOSTNAME` 和 `HF_NETWORK_GROUP_PREFIX` 之外，本节中的每个变量都是默认值：您在作业的环境变量 (`-e`) 或秘密 (`-s`) 中设置的值将替换它。
 
-### User-defined environment variables
+### 用户定义的环境变量
 
 您可以使用以下命令将环境变量传递给您的作业 
 
@@ -156,7 +156,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 > 使用此语法，可以从环境变量中检索机密。
 > 对于`HF_TOKEN`，如果未设置环境变量，它可能会读取位于 Hugging Face 主文件夹中的令牌文件。
 
-## Volumes
+## 卷
 
 使用 `-v` 或 `--volume` 将 Hugging Face 存储库（模型、数据集）、[Storage Buckets](./storage-buckets) 或本地目录作为卷装载到作业容器中。 Hub 源使用 `hf://` URL 方案：`hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro]`；本地目录直接作为源传递。> [!提示]
 > 由于装载的文件是延迟获取的，因此装载可以让作业处理远大于其本地磁盘的数据集。有关在作业上安装、流式传输和处理大数据的信息，请参阅[Process Large Datasets](./jobs-large-datasets)。
@@ -168,7 +168,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 |模型仓库 | `-v hf://openai/gpt-oss-120b:/model` |
 |数据集存储库 | `-v hf://datasets/stanfordnlp/imdb:/data` |
 |储物桶| `-v hf://buckets/username/my-bucket:/mnt` |
-|子文件夹| `-v hf://datasets/org/my-dataset/train:/data` |
+|子文件夹 | `-v hf://datasets/org/my-dataset/train:/data` |
 |本地目录| `-v ./training-data:/data` |
 
 然后使用已安装的卷作为容器内的本地目录：
@@ -224,7 +224,7 @@ job = run_job(
 
 ## 硬件风味
 
-使用 `flavor` 参数在 GPU 或 TPU 上运行作业。例如，要在 A10G GPU 上运行 PyTorch 作业：
+使用 `flavor` 参数在 CPU 或 GPU 上运行作业。例如，要在 A10G GPU 上运行 PyTorch 作业：
 
 ```bash
 >>> hf jobs uv run --with torch --flavor a10g-small python -c "import torch; print(f'This code ran with the following GPU: {torch.cuda.get_device_name()}')"
@@ -473,7 +473,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 重试在同一作业 ID 下再次从头开始运行该命令。要让重试从上次尝试停止的位置恢复，请将检查点写入已安装的存储桶并让您的脚本从中恢复。请参阅“在作业上训练模型”中的[After it ends](./jobs-training#after-it-ends)。
 
-## 命名空间使用 `--namespace` 参数在您的组织帐户下运行作业。确保您使用有权在您的组织帐户下启动和管理作业的令牌登录。
+## 命名空间使用 `--namespace` 参数在您的组织帐户下运行作业。确保您使用有权在组织帐户下启动和管理作业的令牌登录。
 
 ```bash
 >>> hf jobs uv run --namespace my-org-name python -c "print('Running in an org account')"
@@ -522,5 +522,5 @@ hf jobs labels <job_id> --name daily-report
 hf jobs labels <job_id> --clear
 ```
 
-### Using Docker images
+### 使用 Docker 镜像
 https://huggingface.co/docs/hub/jobs-images.md

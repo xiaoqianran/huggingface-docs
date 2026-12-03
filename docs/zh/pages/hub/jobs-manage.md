@@ -1,8 +1,8 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# Manage Jobs
+# 管理工作
 
-## List Jobs
+## 列出职位
 
 在“职位”页面或您的组织“职位”页面（用户/组织页面 > 设置 > 职位）中查找您的职位列表：
 
@@ -32,7 +32,7 @@ JOB ID       IMAGE/SPACE COMMAND         CREATED             STATUS
 >>> hf jobs ps --namespace <my-org-name>
 ```
 
-## Filter Jobs
+## 过滤职位
 
 您最常用的标签显示在作业列表上方，并显示使用每个标签的作业数量；单击一个进行过滤，或输入任何 `key=value` 标签：
 
@@ -90,7 +90,7 @@ JOB ID                   CPU % NUM CPU MEM % MEM USAGE        NET I/O         GP
 >>> hf jobs stats -f [job-ids]...
 ```
 
-## Inspect a Job您可以在 Job 页面中查看 Job 的状态日志：
+## 检查作业您可以在 Job 页面中查看 Job 的状态日志：
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/trl-sft-job-page.png)
 
@@ -132,6 +132,16 @@ Downloading setuptools (1.1MiB)
 ... 
 ```
 
+默认情况下，`hf jobs logs`打印当前可用的日志并退出。使用 `-f` (`--follow`) 实时流式传输日志直到作业完成，或使用 `--tail` (`-n`) 仅显示最后几行：
+
+```bash
+# Stream logs live
+>>> hf jobs logs -f <job_id>
+
+# Show only the last 20 lines (can be combined with -f)
+>>> hf jobs logs --tail 20 <job_id>
+```
+
 指定您的组织`namespace`来检查您组织下的作业：
 
 ```bash
@@ -168,7 +178,7 @@ hf jobs logs --namespace <my-org-name> <job_id>
 
 ## 坚持你的结果
 
-当作业结束时，作业的文件系统将被删除。在作业退出之前写下您想要在某处持久保存的任何内容：- **中间工件、检查点和日志 → 存储桶卷。** 安装存储桶并在安装路径下写入输出 - 有关示例，请参阅 [Volumes](./jobs-configuration#volumes)。创建作业时，卷安装将通过您的 Hugging Face 身份进行授权，因此您的脚本不需要令牌即可写入它们。
+当作业结束时，作业的文件系统将被删除。在作业退出之前写下您想要保存在持久位置的任何内容：- **中间工件、检查点和日志 → 存储桶卷。** 安装存储桶并在安装路径下写入输出 - 有关示例，请参阅 [Volumes](./jobs-configuration#volumes)。创建作业时，卷安装将通过您的 Hugging Face 身份进行授权，因此您的脚本不需要令牌即可写入它们。
 
 - **最终模型和数据集 → 推送到 Hub 存储库。** 作业没有 Hugging Face 令牌，除非您传递一个令牌，例如`--secrets HF_TOKEN`（裸表单自动解析为您登录的令牌）。如果您的脚本调用`push_to_hub()`或`create_repo()`，请确保令牌具有写入权限（细粒度令牌需要存储库写入和创建权限）。常见的失败模式是作业完成数小时的计算，然后在最终上传时出错，因为令牌无法写入 — 计算已完成，但结果未保存。
 
@@ -185,7 +195,7 @@ hf jobs logs --namespace <my-org-name> <job_id>
 您还可以查看日志的最后几行，以了解作业失败之前发生的情况。您可以在“作业”页面中或使用 CLI 来查看：
 
 ```bash
->>> hf jobs logs 69405cf51a39f67af5a41f29 | tail -n 10     
+>>> hf jobs logs --tail 10 69405cf51a39f67af5a41f29
  Downloaded nvidia-cudnn-cu12
  Downloaded torch
 Installed 66 packages in 226ms
@@ -242,7 +252,7 @@ hf jobs cancel --namespace <my-org-name> <job_id>
 
 ## MacOS 菜单栏
 
-在 MacOS [⟦T64⟧](https://github.com/drbh/hfjobs-menubar) 客户端中找到您的职位列表：
+在 MacOS [⟦T70⟧](https://github.com/drbh/hfjobs-menubar) 客户端中找到您的职位列表：
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-list.png)
 
