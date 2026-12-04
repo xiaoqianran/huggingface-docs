@@ -34,5 +34,5 @@ pip install -e .
 pip install -e ".[dev]"
 ```
 
-### RapidFire 人工智能集成
-https://huggingface.co/docs/trl/v1.9.2/rapidfire_integration.md
+### DPO 培训师
+https://huggingface.co/docs/trl/v1.19.0/dpo_trainer.md

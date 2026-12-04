@@ -22,7 +22,7 @@ Hugging Face Hub 原生支持来自 Claude Code、Codex、Pi、Hermes Agent 和 
 
 这些跟踪文件是开箱即用的，因此您可以上传它们，而无需先修改或转换它们。
 
-Hermes Agent 将当前会话存储在其会话数据库中。上传之前将要共享的会话导出为 JSONL：
+Hermes Agent 将当前会话存储在其会话数据库中。在上传之前将要共享的会话导出为 JSONL：
 
 ```bash
 hermes sessions export session.jsonl --session-id <session_id>
@@ -81,5 +81,5 @@ openrouter-traces/<date>/gen-<unix>-<id>-<timestamp>.json
 阅读这些痕迹时需要了解两件事：
 
 - 不存储图像。导出前从消息中打开路由器[strips multimodal content](https://openrouter.ai/docs/guides/features/broadcast/overview)，查看器在其位置显示`[image]`。
-- 某些请求可能丢失或没有内容。 OpenRouter 的采样率和 API 密钥过滤器限制发送到目的地的请求，而隐私模式会删除提示和完成内容。### 数据集下载统计
-https://huggingface.co/docs/hub/datasets-download-stats.md
+- 某些请求可能丢失或没有内容。 OpenRouter 的采样率和 API 密钥过滤器限制发送到目的地的请求，而隐私模式会删除提示和完成内容。### 形式证明（精益 4）
+https://huggingface.co/docs/hub/formal-proofs.md

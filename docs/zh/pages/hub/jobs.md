@@ -26,7 +26,7 @@ Webhook 可以 [trigger a Job](./jobs-webhooks) 而不是调用 URL。您创建�
 }
 ```
 
-因此，作业仅处理新文件，并且它可以在下载任何内容之前决定如何处理每个文件。每次运行都会重用作业的映像、命令、环境变量、硬件风格和超时。它无法获取作业的卷数或秘密。这就是为什么以下步骤从 URL 运行脚本并将令牌放在 Webhook 上的原因。
+因此，作业仅处理新文件，并且它可以在下载任何内容之前决定如何处理每个文件。每次运行都会重用作业的映像、命令、环境变量、硬件风格、超时和调度超时。它无法获取作业的卷数或秘密。这就是为什么以下步骤从 URL 运行脚本并将令牌放在 Webhook 上的原因。
 
 该作业将其结果写入**第二个存储桶**。如果它写入它监视的存储桶，它自己的输出将再次触发 Webhook。
 
@@ -82,7 +82,7 @@ hf webhooks create --job-id <job ID> --watch bucket:your-username/my-raw-files \
 hf buckets cp data.csv hf://buckets/your-username/my-raw-files/data.csv
 ```
 
-大约一分钟后，您的 [Jobs page](https://huggingface.co/settings/jobs) 上会出现一个作业。如果没有，请打开 [webhook settings](https://huggingface.co/settings/webhooks) 中 Webhook 的“活动”选项卡以查看交付情况，并使用 `hf jobs logs <job ID>` 读取作业的输出。当作业完成时，Parquet 文件位于第二个存储桶中：
+大约一分钟后，您的 [Jobs page](https://huggingface.co/settings/jobs) 上会出现一份工作。如果没有，请打开 [webhook settings](https://huggingface.co/settings/webhooks) 中 Webhook 的“活动”选项卡以查看交付情况，并使用 `hf jobs logs <job ID>` 读取作业的输出。当作业完成时，Parquet 文件位于第二个存储桶中：
 
 ```bash
 hf buckets ls your-username/my-parquet -R
@@ -93,7 +93,7 @@ data.csv/README.md
 data.csv/data/train-00000-of-00001.parquet
 ```
 
-要转换多个文件，请使用一个 `hf buckets sync` 上传它们。一起上传的文件通常作为一个事件到达，因此一项作业可转换所有文件，每个事件最多可转换 10,000 个文件。请参阅 [Webhooks](./webhooks#buckets) 了解整个铲斗有效负载以及超过该限制时会发生的情况。
+要转换多个文件，请使用一个 `hf buckets sync` 上传它们。一起上传的文件通常作为一个事件到达，因此一项作业可转换所有文件，每个事件最多可转换 10,000 个文件。请参阅 [Webhooks](./webhooks#buckets) 了解整个铲斗有效负载以及超出该限制时会发生的情况。
 
 ### 脚本的作用
 
@@ -108,7 +108,7 @@ for changed_file in event.get("updatedFiles", []):
         continue  # skip deletions and metadata-only changes
     path, size = changed_file["path"], changed_file["size"]
     ...  # convert the file (see the full script)
-```对于每个新文件，脚本会直接从存储桶 (`hf://buckets/...`) 中使用 `datasets` 加载它。如果文件大于作业可用磁盘的三分之一，则会进行流式传输而不是下载。然后，`push_to_hub` 将其作为 Parquet 写入输出存储桶，并具有内容定义的分块、页面索引和最多 100 MB 的行组。
+```对于每个新文件，脚本直接从存储桶 (`hf://buckets/...`) 中使用 `datasets` 加载它。如果文件大于作业可用磁盘的三分之一，则会进行流式传输而不是下载。然后，`push_to_hub` 将其作为 Parquet 写入输出存储桶，并具有内容定义的分块、页面索引和最多 100 MB 的行组。
 
 ## 使用该模式完成您自己的任务
 

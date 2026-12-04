@@ -31,7 +31,7 @@ Python 脚本和 Docker 镜像
 您可以使用多种工具来运行作业：
 
 * `hf` 命令行界面（请参阅 [CLI installation steps](https://huggingface.co/docs/huggingface_hub/main/en/guides/cli) 和 [Jobs CLI documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-jobs) 了解更多信息）
-* `huggingface_hub` Python 客户端（更多信息请参阅[⟦T4⟧ Jobs documentation](https://huggingface.co/docs/huggingface_hub/guides/jobs)）
+* `huggingface_hub` Python 客户端（有关更多信息，请参阅[⟦T4⟧ Jobs documentation](https://huggingface.co/docs/huggingface_hub/guides/jobs)）
 * Jobs HTTP API（请参阅[Jobs OpenAPI](https://huggingface-openapi.hf.space/#tag/jobs)了解更多信息）
 
 ## 运行任何工作负载
@@ -45,7 +45,7 @@ Python 脚本和 Docker 镜像
 + hf jobs uv run <script.py>
 ```
 
-### Docker 镜像将 `hf jobs run` 与 Docker 映像和要运行的命令结合使用。无论您使用的是 Python 还是其他语言，该映像都会提供您的工作负载所需的工具和库。选择一个 [existing image](./jobs-images)，使用由 [Docker Space](./spaces-sdks-docker) 构建的一个，或者构建您自己的。
+### Docker 镜像将 `hf jobs run` 与 Docker 映像和要运行的命令结合使用。无论您使用的是 Python 还是其他语言，该映像都会提供您的工作负载所需的工具和库。从公共 [Hugging Face Container Repo](./containers) (`cr.hf.co`) 中提取，使用另一个 [registry image](./jobs-images)，或使用 [Docker Space](./spaces-sdks-docker) 构建一个。
 
 ```diff
 - docker run <image> <command>

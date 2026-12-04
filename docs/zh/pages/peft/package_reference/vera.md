@@ -18,9 +18,9 @@ LoRA 通过为每个适应层学习两个小的低秩矩阵来更新冻结的基
 层。
 
 这就是为什么 VeRA 可以使用比 LoRA 更少的可训练参数。在论文中简化的参数计数中，LoRA
-与`2 * L_tuned * d_model * r`缩放，其中`L_tuned`是适应层数，`d_model`是模型
+使用 `2 * L_tuned * d_model * r` 进行缩放，其中 `L_tuned` 是适应层数，`d_model` 是模型
 维度，`r` 为秩。 VeRA 使用 `L_tuned * (d_model + r)` 进行缩放，因为大型低秩矩阵是
-共享和冻结，而仅训练较小的每层向量。保存适配器参数时，可以通过在 `VeraConfig` 上设置 `save_projection=False` 来避免存储低秩矩阵。在这种情况下，这些矩阵将根据 `projection_prng_key` 参数中的固定随机种子进行恢复。这减少了检查点的大小，但我们不能保证所有设备和所有未来版本的 PyTorch 的可重复性。如果要确保再现性，请设置`save_projection=True`（这是默认值）。
+共享和冻结，而仅训练较小的每层向量。保存适配器参数时，可以通过在 `VeraConfig` 上设置 `save_projection=False` 来避免存储低秩矩阵。在这种情况下，这些矩阵将根据 `projection_prng_key` 参数中的固定随机种子进行恢复。这减少了检查点的大小，但我们不能保证所有设备和所有未来版本的 PyTorch 的可重复性。如果要确保重现性，请设置`save_projection=True`（这是默认值）。
 
 为了处理不同形状的适应层，VeRA 使用每个维度所需的最大大小来初始化共享 A 和 B 矩阵。在前向传递过程中，给定层的子矩阵 A 和 B 被从这些共享矩阵中切出并按照论文中所述进行使用。例如，调整形状 (100, 20) 和 (80, 50) 的两个线性层将分别创建形状 (rank, 50) 和 (100, order) 的 A 和 B 矩阵。然后，为了适应形状 (100, 20) 的层，将提取形状 (rank, 20) 和 (100,rank) 的子矩阵 A 和 B。
 
@@ -63,7 +63,7 @@ VeRA 目前有以下限制：
 peft.VeraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 256, target_modules: Optional[Union[list[str], str]] = None, projection_prng_key: int = 0, save_projection: bool = True, vera_dropout: float = 0.0, d_initial: float = 0.1, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: Optional[list[str]] = None, init_weights: bool = True, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/vera/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/vera/config.py#L25)
 
 **参数：**
 
@@ -77,7 +77,7 @@ vera_dropout (`float`) ：Vera 层的 dropout 概率。
 
 d_initial (`float`，*可选*，默认为`0.1`)：初始化VeRA参数时使用的`vera_lambda_d`向量的初始值。建议使用较小的值（<=0.1）（参见论文中的表 6c）。
 
-fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这样的权重，则将此设置为 True。例如，gpt-2 使用 `Conv1D` 来存储 (fan_in, fan_out) 等权重，因此应将其设置为 `True`。bias (`str`) ：Vera 的偏置类型。可以是“无”、“全部”或“vera_only”。如果是“all”或“vera_only”，则相应的偏差将在训练期间更新。请注意，这意味着即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。
+fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这样的权重，则将此设置为 True。例如，gpt-2 使用 `Conv1D` 来存储 (fan_in, fan_out) 等权重，因此应将其设置为 `True`。bias (`str`) ：Vera 的偏置类型。可以是“无”、“全部”或“vera_only”。如果是“all”或“vera_only”，则相应的偏差将在训练期间更新。请注意，这意味着，即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。
 
 module_to_save (`List[str]`) ：除 Vera 层之外的模块列表，要设置为可训练并保存在最终检查点中。
 
@@ -87,7 +87,7 @@ Layers_to_transform (`Union[List[int],int]`) ：要变换的图层索引，如�
 
 Layers_pattern (`Optional[Union[List[str], str]]`) ：图层图案名称，仅当`layers_to_transform`与`None`不同时使用。这应该针对模型的 `nn.ModuleList`，通常称为 `'layers'` 或 `'h'`。
 
-这是存储[VeraModel](/docs/peft/v0.20.0/en/package_reference/vera#peft.VeraModel)配置的配置类。论文：https://huggingface.co/papers/2310.11454。
+这是存储[VeraModel](/docs/peft/v0.22.0/en/package_reference/vera#peft.VeraModel)配置的配置类。论文：https://huggingface.co/papers/2310.11454。
 
 ## VerAModel[[peft.VeraModel]]
 
@@ -97,13 +97,13 @@ Layers_pattern (`Optional[Union[List[str], str]]`) ：图层图案名称，仅�
 peft.VeraModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/vera/model.py#L78)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/vera/model.py#L78)
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
 
-config ([VeraConfig](/docs/peft/v0.20.0/en/package_reference/vera#peft.VeraConfig)) ：Vera 模型的配置。
+config ([VeraConfig](/docs/peft/v0.22.0/en/package_reference/vera#peft.VeraConfig)) ：Vera 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -127,8 +127,8 @@ low_cpu_mem_usage（`bool`，`optional`，默认为`False`）：在元设备上�
 ```
 
 **属性**：
-- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([VeraConfig](/docs/peft/v0.20.0/en/package_reference/vera#peft.VeraConfig))：Vera 模型的配置。
+- **model** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([VeraConfig](/docs/peft/v0.22.0/en/package_reference/vera#peft.VeraConfig))：Vera 模型的配置。
 
-### 道路
-https://huggingface.co/docs/peft/v0.20.0/package_reference/road.md
+### 可训练代币
+https://huggingface.co/docs/peft/v0.22.0/package_reference/trainable_tokens.md

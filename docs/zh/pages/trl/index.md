@@ -7,59 +7,111 @@ TRL 是一个全栈库，我们提供了一组工具来训练 Transformer 语言
 
 ## 🎉 新消息
 
-**🌍 多环境代理强化学习：** [⟦T0⟧](grpo_trainer) 现在支持每个示例环境选择和环境拥有的奖励 - 在一次运行中混合多个沙盒任务套件，并让每个环境使用 [Harbor](harbor) 和 [OpenEnv](openenv) 定义自己的评分。
-
-**🎯 KTO 现已稳定：** 在与 [⟦T2⟧](dpo_trainer) 进行完全对齐后，[⟦T1⟧](kto_trainer) 升级为稳定 API。
+**⚡ AsyncGRPOTrainer 现已稳定：** [AsyncGRPOTrainer](/docs/trl/v1.19.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer) 升级为稳定 API。通过将生成与训练分离，GRPO 的运行速度要快得多：vLLM 服务器在训练器更新模型时流式传输部署。
 
 ## 分类法
 
-以下是当前的 TRL 培训师列表，按方法类型组织（⚡️ = vLLM 支持；🧪 = 实验性）。
+以下是 TRL 培训师的概述，按成熟度和方法类型进行组织。
 
-### 网上方法
+#### 在线方法
 
-- [⟦T3⟧](grpo_trainer)⚡️
-- [⟦T4⟧](rloo_trainer)⚡️
-- [⟦T5⟧](online_dpo_trainer)🧪⚡️
-- [⟦T6⟧](nash_md_trainer)🧪⚡️
-- [⟦T7⟧](ppo_trainer)🧪
-- [⟦T8⟧](xpo_trainer)🧪⚡️
+- [⟦T0⟧](async_grpo_trainer)
+- [⟦T1⟧](grpo_trainer)
+- [⟦T2⟧](rloo_trainer)
 
-### 奖励建模
+#### 奖励建模
 
-- [⟦T9⟧](reward_trainer)
-- [⟦T10⟧](prm_trainer)🧪
+- [⟦T3⟧](reward_trainer)
 
-### 离线方法
+#### 离线方法
 
-- [⟦T11⟧](sft_trainer)
-- [⟦T12⟧](dpo_trainer)
-- [⟦T13⟧](kto_trainer)
-- [⟦T14⟧](bco_trainer)🧪
-- [⟦T15⟧](cpo_trainer)🧪
-- [⟦T16⟧](orpo_trainer)🧪
+- [⟦T4⟧](sft_trainer)
+- [⟦T5⟧](dpo_trainer)
+- [⟦T6⟧](kto_trainer)
 
-###知识蒸馏
+####知识蒸馏
 
-- [⟦T17⟧](gkd_trainer)🧪
-- [⟦T18⟧](minillm_trainer)🧪
+- [⟦T7⟧](distillation_trainer)
+
+### 实验性的
+
+#### 在线方法
+
+- [⟦T8⟧](a2po_trainer)
+- [⟦T9⟧](gmpo)
+- [⟦T10⟧](online_dpo_trainer)
+
+#### 离线方法
+
+- [BEMA for Reference Model](bema_for_reference_model)
+- [⟦T11⟧](cpo_trainer)
+- [⟦T12⟧](orpo_trainer)
+
+####知识蒸馏
+
+- [⟦T13⟧](async_distillation_trainer)
+- [⟦T14⟧](gkd_trainer)
+- [⟦T15⟧](gold_trainer)
+- [⟦T16⟧](iw_opd_trainer)
+- [⟦T17⟧](sdft_trainer)
+- [⟦T18⟧](sdpo_trainer)
 
 您还可以在[TRL Hugging Face organization](https://huggingface.co/trl-lib)中探索TRL相关的模型、数据集和演示。
 
-＃＃ 学习在 🤗 [smol course](https://github.com/huggingface/smol-course) 中使用 TRL 和其他库学习后期培训。
+## 学习
 
-## 内容
+在 🤗 [smol course](https://github.com/huggingface/smol-course) 中使用 TRL 和其他库学习后期培训。
 
-该文档分为以下部分：
+＃＃ 内容该文档分为以下部分：
 
 - **入门**：安装和快速入门指南。
 - **概念指南**：数据集格式、培训常见问题解答和理解日志。
 - **操作指南**：减少内存使用、加快训练速度、分配训练等。
-- **集成**：DeepSpeed、Liger Kernel、PEFT 等。
+- **集成**：DeepSpeed、PEFT 等。
 - **示例**：示例概述、社区教程等。
 - **API**：训练器、实用程序等。
 
-## 博客文章发布于 2026 年 3 月 27 日
-      TRL v1：当领域自身假设无效时保留的训练后库
+## 博客文章
+
+  
+    
+      
+      发布于 2026 年 11 月 13 日
+      AsyncGRPOTrainer 稳定：TRL 中的异步 RL
+    
+    
+      
+      发布于 2026 年 9 月 10 日
+      跨 HF 作业使用 LoRA 的异步 GRPO：存储桶、代理，无 NCCL
+    
+    
+      
+      发布于 2026 年 5 月 27 日
+      使用 Hub Bucket 运输数万亿个参数：TRL 中的 Delta Weight Sync
+    
+    
+      
+      发布于 2026 年 4 月 12 日
+      使用 TRL 将 100B+ 模型提炼速度提高 40 倍
+    
+    
+      
+      发布于 2026 年 3 月 31 日
+      TRL v1.0：专为随场移动而构建的训练后库
+    
+    
+      
+      发布于 2026 年 3 月 10 日
+      保持代币流动：来自 16 个开源 RL 库的经验教训
+    
+    
+      
+      发布于 2026 年 3 月 9 日Ulysses 序列并行性：使用百万令牌上下文进行训练
+    
+    
+      
+      发布于 2025 年 10 月 29 日
+      为任何模型系列解锁按策略蒸馏
     
     
       
@@ -98,18 +150,26 @@ TRL 是一个全栈库，我们提供了一组工具来训练 Transformer 语言
     
     
       
+      发布于 2024 年 1 月 10 日
+      使用 Unsloth 和 🤗 TRL 使 LLM 微调速度提高 2 倍
+    
+    
+      
       发布于 2023 年 9 月 29 日
       通过 TRL 使用 DDPO 微调稳定扩散模型
     
     
       
-      发布于 2023 年 8 月 8 日
-      使用 DPO 微调 Llama 2
+      发布于 2023 年 8 月 8 日使用 DPO 微调 Llama 2
     
     
       
       发布于 2023 年 4 月 5 日
-      StackLLaMA：使用 RLHF 训练 LLaMA 的实践指南发布于 2023 年 3 月 9 日
+      StackLLaMA：使用 RLHF 训练 LLaMA 的实践指南
+   
+    
+      
+      发布于 2023 年 3 月 9 日
       在 24GB 消费级 GPU 上使用 RLHF 微调 20B LLM
     
     
@@ -127,5 +187,5 @@ TRL 是一个全栈库，我们提供了一组工具来训练 Transformer 语言
       2025 年 10 月 30 日发表的演讲
       使用 TRL 进行微调
 
-### PPO 培训师
-https://huggingface.co/docs/trl/v1.9.2/ppo_trainer.md
+### 奖励功能
+https://huggingface.co/docs/trl/v1.19.0/rewards.md

@@ -1,125 +1,45 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 了解缓存
+# 缓存系统参考
 
-`huggingface_hub` 使用基于本地文件的缓存来存储从 Hub 下载的各个文件，并避免在存储库更新时再次下载未更改的文件。此外，`hf_xet`存储分片缓存和暂存数据以优化上传（请参阅[Xet caching](#xet-caching)）。
+缓存系统在v0.8.0中更新为中央缓存系统共享
+跨依赖于 Hub 的库。阅读[cache-system guide](../guides/manage-cache)
+有关 HF 缓存的详细介绍。
 
-> [!提示]
-> 本指南涵盖了`huggingface_hub`提供的特定于Python的缓存管理工具。有关 Hugging Face Hub 缓存系统如何工作的与语言无关的概述，请参阅 [Hub documentation on local caching](https://huggingface.co/docs/hub/local-cache)。
+## 助手
 
-## 基于文件的缓存
+### try_to_load_from_cache[[huggingface_hub.try_to_load_from_cache]]
 
-Hugging Face Hub 缓存系统旨在成为跨图书馆共享的中央缓存
-这取决于集线器。 v0.8.0 已更新，以防止重新下载相同的文件
-修订之间。
+#### Huggingface_hub.try_to_load_from_cache[[huggingface_hub.try_to_load_from_cache]]
 
-缓存系统设计如下：
-
-```
-<CACHE_DIR>
-├─ <MODELS>
-├─ <DATASETS>
-├─ <SPACES>
-├─ <KERNELS>
+```python
+huggingface_hub.try_to_load_from_cache(repo_id: str, filename: str, cache_dir: str | pathlib.Path | None = None, revision: str | None = None, repo_type: str | None = None)
 ```
 
-默认 `<CACHE_DIR>` 为 `~/.cache/huggingface/hub`。但是，可以使用所有方法上的 `cache_dir` 参数，或者通过指定 `HF_HOME` 或 `HF_HUB_CACHE` 环境变量来自定义它。
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/file_download.py#L1555)
 
-模型、数据集、空间和内核共享一个共同的根。这些存储库中的每一个都包含
-存储库类型、命名空间（组织或用户名）（如果存在）以及
-存储库名称：
+**参数：**
 
-```
-<CACHE_DIR>
-├─ models--julien-c--EsperBERTo-small
-├─ models--lysandrejik--arxiv-nlp
-├─ models--bert-base-cased
-├─ datasets--glue
-├─ datasets--huggingface--DataMeasurementsFiles
-├─ spaces--dalle-mini--dalle-mini
-```现在将从集线器下载所有文件在这些文件夹中。缓存可确保
-如果文件已存在且未更新，则不会下载两次；但如果更新的话
-如果您要求最新的文件，那么它将下载最新的文件（同时保留
-之前的文件完好无损，以防您再次需要）。
+cache_dir (`str` 或 `os.PathLike`) ：缓存文件所在的文件夹。
 
-为了实现这一点，所有文件夹都包含相同的骨架：
+repo_id (`str`) ：huggingface.co 上的存储库的 ID。
 
-```
-<CACHE_DIR>
-├─ datasets--glue
-│  ├─ refs
-│  ├─ blobs
-│  ├─ snapshots
-│  ├─ trees
-...
-```
+filename (`str`) ：要在`repo_id`内查找的文件名。
 
-每个文件夹均设计为包含以下内容：
+修订版（`str`，*可选*）：要使用的特定模型版本。如果未提供且未提供 `commit_hash`，则默认为 `"main"`。
 
-### 参考文献
+repo_type (`str`, *可选*) ：存储库的类型。默认为`"model"`。
 
-`refs` 文件夹包含指示给定参考的最新版本的文件。例如，
-如果我们之前从存储库的 `main` 分支获取了文件，则 `refs`
-文件夹将包含一个名为 `main` 的文件，该文件本身包含当前头的提交标识符。
+**返回：** `Optional[str]` 或 `_CACHED_NO_EXIST`
 
-如果 `main` 的最新提交以 `aaaaaa` 作为标识符，那么它将包含 `aaaaaa`。
+如果文件未缓存，将返回`None`。否则：
+- 缓存文件的确切路径（如果在缓存中找到）
+- 如果文件在给定的提交哈希中不存在，则一个特殊值`_CACHED_NO_EXIST`，并且这一事实是
+  缓存。
 
-如果同一个分支被更新为一个新的提交，并且以 `bbbbbb` 作为标识符，那么
-从该参考重新下载文件将更新 `refs/main` 文件以包含 `bbbbbb`。
+探索缓存以返回给定修订版的最新缓存文件（如果找到）。如果文件未缓存，此函数不会引发任何异常。
 
-### 斑点
-
-`blobs`文件夹包含我们下载的实际文件。每个文件的名称就是它们的哈希值。
-
-### 快照`snapshots` 文件夹包含指向上述 blob 的符号链接。它本身由几个文件夹组成：
-每个已知修订版一个！
-
-在上面的解释中，我们最初从 `aaaaaa` 版本中获取文件，然后再从
-`bbbbbb` 修订版。在这种情况下，`snapshots`文件夹中现在有两个文件夹：`aaaaaa`
-和`bbbbbb`。
-
-在每个文件夹中，都有包含我们下载的文件名称的实时符号链接。例如，
-如果我们下载了修订版 `aaaaaa` 的 `README.md` 文件，我们将拥有以下路径：
-
-```
-<CACHE_DIR>/<REPO_NAME>/snapshots/aaaaaa/README.md
-```
-
-该 `README.md` 文件实际上是链接到具有文件哈希值的 blob 的符号链接。
-
-通过以这种方式创建骨架，我们打开了文件共享机制：如果在
-修订版`bbbbbb`，它将具有相同的哈希值，并且不需要重新下载文件。
-
-### 树
-
-`trees` 文件夹缓存存储库在给定提交时包含的文件列表。提交是不可变的，因此它的文件列表永远不会改变。这意味着该列表可以永久缓存，无需再次针对集线器进行检查。每个缓存列表均以提交哈希命名并存储为 JSON 文件，例如 `trees/aaaaaa.json`。对于该提交时存储库中的每个文件，它都会记录下载该文件所需的内容：其路径、大小和哈希值。这与集线器返回的信息相同，但通常每个文件需要一次网络调用才能获取它。
-
-该缓存是由[snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download)写入的。第一次下载提交时，文件列表将被提取一次并保存在此处。下次下载相同的提交时，将从磁盘读取该列表，而不是再次获取。因此，当所有内容都已缓存时重新运行下载会花费一次网络调用：将分支或标记名称解析为提交哈希所需的网络调用。
-
-[snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download)和[hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download)都会读取此缓存以避免网络调用。当您下载带有提交哈希作为修订版的文件时（这正是 [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) 在内部对每个文件执行的操作），将从缓存文件列表中读取下载元数据，并跳过每个文件的网络调用。这意味着单个文件的 [hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) 也受益于早期 [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) 为同一提交保存的文件列表。因为缓存文件列表准确地描述了提交应该包含的内容，所以[snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download)还可以判断本地快照是否完整。如果无法访问集线器（您处于离线状态、连接失败或通过了 `local_files_only=True`）并且本地快照中缺少一些预期文件，[snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) 会引发 [IncompleteSnapshotError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.IncompleteSnapshotError) 而不是返回部分文件夹。在此之前，会以静默方式返回不完整的快照，这可能会让您在不知情的情况下处理丢失的文件。 `allow_patterns` 或 `ignore_patterns` 排除的文件不计为丢失。该异常通过其 `snapshot_path` 属性公开不完整快照的路径，因此您仍然可以在需要时找到部分缓存的文件。
-
-### .no_exist（高级）
-
-除了 `blobs`、`refs` 和 `snapshots` 文件夹之外，您还可能会找到 `.no_exist` 文件夹
-在你的缓存中。此文件夹跟踪您曾经尝试下载但不存在的文件
-在集线器上。其结构与 `snapshots` 文件夹相同，每个已知版本有 1 个子文件夹：
-
-```
-<CACHE_DIR>/<REPO_NAME>/.no_exist/aaaaaa/config_that_does_not_exist.json
-```与 `snapshots` 文件夹不同，文件是简单的空文件（没有符号链接）。在这个例子中，
-集线器上不存在修订版 `"aaaaaa"` 的文件 `"config_that_does_not_exist.json"`。
-由于它只存储空文件，因此该文件夹在磁盘使用方面可以忽略不计。
-
-现在您可能想知道，为什么这些信息如此相关？
-在某些情况下，框架会尝试加载模型的可选文件。拯救不存在
-可选文件的数量使得加载模型的速度更快，因为它为每个可能的可选文件节省了 1 个 HTTP 调用。
-例如，在 `transformers` 中，每个标记生成器都可以支持其他文件。
-第一次在计算机上加载分词器时，它将缓存存在哪些可选文件（以及
-事实并非如此）以使下一次初始化的加载时间更快。
-
-要测试文件是否在本地缓存（不发出任何 HTTP 请求），您可以使用 [try_to_load_from_cache()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.try_to_load_from_cache)
-帮手。它将返回文件路径（如果存在并缓存）、对象`_CACHED_NO_EXIST`（如果不存在）
-被缓存）或`None`（如果我们不知道）。
+示例：
 
 ```python
 from huggingface_hub import try_to_load_from_cache, _CACHED_NO_EXIST
@@ -136,227 +56,52 @@ else:
     ...
 ```
 
-### 实践中
+### cached_assets_path[[huggingface_hub.cached_assets_path]]
 
-实际上，您的缓存应类似于以下树：
+#### Huggingface_hub.cached_assets_path[[huggingface_hub.cached_assets_path]]
 
-```text
-    [  96]  .
-    └── [ 160]  models--julien-c--EsperBERTo-small
-        ├── [ 160]  blobs
-        │   ├── [321M]  403450e234d65943a7dcf7e05a771ce3c92faa84dd07db4ac20f592037a1e4bd
-        │   ├── [ 398]  7cb18dc9bafbfcf74629a4b760af1b160957a83e
-        │   └── [1.4K]  d7edf6bd2a681fb0175f7735299831ee1b22b812
-        ├── [  96]  refs
-        │   └── [  40]  main
-        ├── [ 128]  snapshots
-        │   ├── [ 128]  2439f60ef33a0d46d85da5001d52aeda5b00ce9f
-        │   │   ├── [  52]  README.md -> ../../blobs/d7edf6bd2a681fb0175f7735299831ee1b22b812
-        │   │   └── [  76]  pytorch_model.bin -> ../../blobs/403450e234d65943a7dcf7e05a771ce3c92faa84dd07db4ac20f592037a1e4bd
-        │   └── [ 128]  bbc77c8132af1cc5cf678da3f1ddf2de43606d48
-        │       ├── [  52]  README.md -> ../../blobs/7cb18dc9bafbfcf74629a4b760af1b160957a83e
-        │       └── [  76]  pytorch_model.bin -> ../../blobs/403450e234d65943a7dcf7e05a771ce3c92faa84dd07db4ac20f592037a1e4bd
-        └── [  96]  trees
-            ├── [ 521]  2439f60ef33a0d46d85da5001d52aeda5b00ce9f.json
-            └── [ 521]  bbc77c8132af1cc5cf678da3f1ddf2de43606d48.json
+```python
+huggingface_hub.cached_assets_path(library_name: str, namespace: str = 'default', subfolder: str = 'default', assets_dir: str | pathlib.Path | None = None)
 ```
 
-### CacheDIR.TAG`huggingface_hub` 自动创建一个
-缓存目录中的[⟦T76⟧](https://bford.info/cachedir/)文件。这个
-标签遵循*缓存目录标记标准*并告诉备份工具（例如Borg，
-Restic、rsync）该目录包含可重新下载的缓存数据，并且可以安全地
-从备份中排除。
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_assets.py#L19)
 
-### 限制
+**参数：**
 
-为了拥有高效的缓存系统，`huggingface-hub` 使用符号链接。然而，
-并非所有机器都支持符号链接。这是一个已知的限制，尤其是
-窗户。在这种情况下，`huggingface_hub`不使用`blobs/`目录，而是
-而是直接将文件存储在`snapshots/`目录中。此解决方法允许
-用户从 Hub 下载和缓存文件的方式完全相同。检查工具
-还支持删除缓存（见下文）。然而，缓存系统较少
-高效，因为如果多个版本的单个文件可能会被下载多次
-下载相同的存储库。
+library_name (`str`) ：将管理缓存文件夹的库的名称。示例：`"dataset"`。
 
-如果您想从 Windows 计算机上基于符号链接的缓存系统中受益，您可以
-要么需要 [activate Developer Mode](https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development)
-或以管理员身份运行Python。如果您想主动使用无符号链接缓存模式（例如，在不处理符号链接的共享文件系统上）
-好吧），您可以将 [⟦T81⟧](../package_reference/environment_variables#hfhubdisablesymlinks) 环境变量设置为 `1`。文件将被复制到`snapshots/`
-直接而不是符号链接到`blobs/`。
+命名空间（`str`，*可选*，默认为“default”）：数据所属的命名空间。示例：`"SQuAD"`。
 
-当不支持符号链接时，会向用户显示警告消息以提醒
-他们使用的是缓存系统的降级版本。可以禁用此警告
-通过将 `HF_HUB_DISABLE_SYMLINKS_WARNING` 环境变量设置为 true。
+子文件夹（`str`，*可选*，默认为“default”）：将存储数据的子文件夹。示例：`extracted`。
 
-### 跨存储库共享 blob
+assets_dir (`str`, `Path`, *可选*) ：缓存资源的文件夹路径。这不能与缓存 Hub 文件的文件夹相同。如果未提供，则默认为 `HF_HOME / "assets"`。也可以通过`HF_ASSETS_CACHE`环境变量进行设置。
 
-默认情况下，Xet 文件也会在存储库中进行重复数据删除。通过 `hf_xet` 下载的 Xet 文件会在 `<CACHE_DIR>/blobs/<prefix>/<xet_hash>` 存储一次，并且存储库的 `blobs/<etag>` 条目是其相对符号链接。当另一个存储库需要相同的文件时，它会获得符号链接而不是下载：不传输任何字节，也不使用额外的空间。快照布局不会改变。标记文件标识存储，因此绝不会触及不是由 `huggingface_hub` 创建的 `blobs` 目录。每个共享文件都有一个 `<xet_hash>.refs` 清单，列出了使用它的存储库 Blob。 `hf cache rm` 读取它以仅检查受删除影响的共享文件，`hf cache prune` 删除不再有缓存存储库使用的共享文件。清单只是一个提示：根据文件系统检查每个条目，并保留元数据丢失或不可读的文件。与破坏有效的缓存条目相比，清理更喜欢留下可回收的数据。
+**退货：**
 
-每个存储库的大小保持逻辑性，因此每个使用共享文件的存储库都会计算该共享文件。缓存范围的`size_on_disk`是物理的：每个共享文件都被计数一次，包括存储库不再使用的文件。
+缓存文件夹的路径 (`Path`)。
 
-较旧的客户端（`huggingface_hub`、`huggingface.js`、`hf-hub`、`llama.cpp`以及符号链接后面的任何内容）在同一存储库文件夹中继续正常阅读和下载。两个限制：
-- `huggingface_hub<=1.31` 将已删除的存储库的共享文件保留在存储中，其中 `hf cache ls` 标记它们，`hf cache prune` 删除它们。其他客户端的缓存删除工具可能会删除其他存储库仍在使用的共享文件； affected files are re-downloaded on next use.对 `hf cache rm`、`hf cache prune` 和程序化删除使用最新的 `huggingface_hub`。
-- 他们的缓存扫描器可能会将顶级 `blobs` 目录报告为未知条目。该存储需要基于符号链接的缓存布局，并被 `HF_HUB_DISABLE_XET=1` 禁用。 Any failure to share a file, such as an unsupported filesystem, a permission error, or a pre-existing unmarked `blobs` directory, silently falls back to regular repo-local storage. Set [⟦T108⟧](../package_reference/environment_variables#hfhubdisablesharedblobs) to opt out entirely.
+返回缓存任意文件的文件夹路径。
 
-## Pin a revision (advanced)
+`huggingface_hub` 提供了一个规范的文件夹路径来存储资源。这是
+建议将缓存集成到下游库中的方法，因为它将受益于
+内置工具可以正确扫描和删除缓存。从 Hub 缓存的文件和资产之间存在区别。文件来自
+Hub 以 git 感知方式缓存，并完全由 `huggingface_hub` 管理。参见
+[related documentation](https://huggingface.co/docs/huggingface_hub/how-to-cache)。
+下游库缓存的所有其他文件都被视为“资产”
+（从外部源下载的文件，从 .tar 存档中提取，经过预处理
+用于培训，...）。
 
-> [!提示]
-> If you are integrating the Hub in an ML library, a single [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) call is still the recommended approach: it resolves the revision once, downloads everything in parallel and caches the file listing. What follows is only useful for complex libraries that download and load many components separately (config, weights, tokenizer, processor, adapters, ...) and cannot use a single call.
+一旦生成文件夹路径，就保证它存在并且是一个目录。
+该路径基于 3 个深度级别：库名称、命名空间和
+子文件夹。这 3 个级别提供了灵活性，同时允许 `huggingface_hub`
+扫描/删除部分资源缓存时需要文件夹。在图书馆内，
+预计所有名称空间共享相同的子文件夹名称子集，但这
+不是强制性规则。然后下游库可以完全控制哪个文件
+在其缓存中采用的结构。命名空间和子文件夹是可选的（将
+默认为 `"default/"` 子文件夹），但库名称是强制性的，因为我们想要每个
+下游库来管理自己的缓存。
 
-当库逐一下载多个文件时，每次调用都必须再次将 `revision="main"` 解析为提交哈希。 This costs one HTTP call per file and, worse, two calls made a few seconds apart can land on two different commits if the repo is updated in between.
-
-[HfApi.resolve_revision()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision) 解析一次修订并返回 [ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision)：
-
-```py
->>> from huggingface_hub import resolve_revision
->>> revision = resolve_revision("openai-community/gpt2")
->>> revision
-ResolvedRevision(initial=None, resolved='607a30d783dfa663caf39e06633721c8d4cfcd7e')
-```[ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision) 是 `str` 子类，因此它可以传递给任何采用 `revision` 参数的 `huggingface_hub` 方法。它的字符串值是用户最初请求的（这里是`"main"`，因此是可读的错误消息），而`.resolved`保存提交哈希：
-
-```py
->>> revision == "main"
-True
->>> revision.resolved
-'607a30d783dfa663caf39e06633721c8d4cfcd7e'
-```
-
-下载帮助程序（[hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download)、[snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download)、[get_cached_repo_tree()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.get_cached_repo_tree)）检测[ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision)并直接使用提交哈希。每个文件都保证来自同一个提交，并且一旦文件被缓存，就根本不需要 HTTP 调用：
-
-```py
->>> from huggingface_hub import hf_hub_download
->>> config = hf_hub_download("openai-community/gpt2", "config.json", revision=revision)
->>> weights = hf_hub_download("openai-community/gpt2", "model.safetensors", revision=revision)
-```
-
-`revision` -> `commit hash` 映射也会写入缓存的 `refs/` 文件夹（请参阅 [Refs](#refs)）。这意味着，如果稍后无法到达集线器（离线模式、连接错误、超时、集线器停机），[HfApi.resolve_revision()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision) 会透明地回退到缓存的值。如果也没有缓存任何内容，则会引发 [RevisionResolutionError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.RevisionResolutionError)。提交哈希仅意味着它所针对的存储库的某些内容，下载帮助程序按原样使用它。因此 [ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision) 只能传递到它所解析的存储库。如果一个库还从另一个存储库（基本模型、适配器、位于其自己的存储库中的组件……）下载，则它需要为该存储库解析修订版本。只需将 [ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision) 传回 [HfApi.resolve_revision()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision)：它会记住它属于哪个存储库，并为新存储库再次解析最初请求的修订（此处为`"main"`）。
-
-```py
->>> other_revision = resolve_revision("openai-community/gpt2-medium", revision=revision)  # resolves "main" again
->>> other_revision.resolved
-'6dcaa7a952f72f9298047fd5137cd6e4f05f41da'
->>> config = hf_hub_download("openai-community/gpt2-medium", "config.json", revision=other_revision)
-```
-
-## Xet 缓存
-
-为了提供更高效的上传，`hf_xet`在现有的`huggingface_hub`缓存中添加了`xet`目录。它存储分片（一种将文件映射到块的数据结构）和用于上传重复数据删除和恢复的暂存数据。有关 Xet 存储系统的更多信息，请参阅此[section](https://huggingface.co/docs/hub/xet/index)。
-
-`hf_xet` 不再使用本地块缓存进行下载。设置 `HF_XET_CHUNK_CACHE_SIZE_BYTES` 不会启用它。下载的文件仍然缓存在[file-based cache](#file-based-caching)中。
-
-`xet`目录，默认位于`~/.cache/huggingface/xet`，可以通过[⟦T126⟧](../package_reference/environment_variables#hfxetcache)进行配置。它具有以下结构：
-
-```bash
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ shard-cache
-│  │  ├─ staging
-````environment_identifier` 目录是一个编码字符串（它可能在您的计算机上显示为 `https___cas_serv-tGqkUaZf_CBPHQ6h`）。这在开发过程中使用，允许本地和生产版本的缓存同时存在。从位于不同 [storage regions](https://huggingface.co/docs/hub/storage-regions) 的存储库下载时也会使用它。你可能会在`xet`目录中看到多个这样的条目，每个条目对应不同的环境，但它们的内部结构是相同的。 
-
-内部目录有以下用途：
-* `shard-cache` 包含在上传路径上使用的缓存分片。 
-* `staging`是一个旨在支持断点续传的工作空间。
-
-这些记录如下。
-
-分片缓存和暂存数据由 `hf_xet` 作为上传优化层进行管理。要管理下载的文件，请使用 `huggingface_hub` 基于文件的缓存 API。
-
-### `shard-cache`
-
-将内容上传到集线器时会使用此缓存。该目录是扁平的，仅包含分片文件，每个分片文件使用一个 ID 作为分片名称。 
-
-```sh
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ shard-cache
-│  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-│  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  ├─ ceeeb7ea4cf6c0a8d395a2cf9c08871211fbbd17b9b5dc1005811845307e6b8f.mdb
-│  │  │  ├─ e8535155b1b11ebd894c908e91a1e14e3461dddd1392695ddc90ae54a548d8b2.mdb
-```
-
-`shard-cache` 包含以下碎片：
-
-- 本地生成并成功上传至CAS
-- 作为全局重复数据删除算法的一部分从 CAS 下载分片提供文件和块之间的映射。在上传过程中，每个文件都会被分块并保存该块的哈希值。然后查询缓存中的每个分片。如果分片包含正在上传的本地文件中存在的块哈希，则可以丢弃该块，因为它已经存储在 CAS 中。 
-
-所有分片自下载之日起都有 3-4 周的有效期。过期的分片在上传时不会加载，并在过期后一周被删除。 
-
-### `staging`
-
-如果上传在新内容提交到存储库之前终止，您将需要恢复文件传输。但是，有可能在中断之前某些块已成功上传。 
-
-这样您就不必从头开始，`staging`目录在上传期间充当工作空间，存储成功上传块的元数据。 `staging`目录具有以下形状：
-
-```
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ staging
-│  │  │  ├─ shard-session
-│  │  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  │  ├─ xorb-metadata
-│  │  │  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-```当文件被处理并且块成功上传时，它们的元数据作为分片存储在`xorb-metadata`中。恢复上传会话后，将再次处理每个文件并查阅该目录中的分片。任何已成功上传的内容都会被跳过，并上传任何新内容（并保存其元数据）。 
-
-同时，`shard-session`存储已处理文件的文件和块信息。成功完成上传后，这些分片中的内容将移动到更持久的`shard-cache`。
-
-### 限制和限制
-
-`shard-cache` 的软限制为 16GB，可通过 [⟦T143⟧](../package_reference/environment_variables#hfxetshardcachesizelimit) 环境变量进行配置。没有用于管理此缓存的高级 API。
-
-分片缓存和暂存数据用于优化上传。要与资产本身交互，建议您使用[⟦T144⟧ cache system APIs](https://huggingface.co/docs/huggingface_hub/guides/manage-cache)。
-
-如果您需要回收 Xet 使用的空间或需要调试任何潜在的与缓存相关的问题，只需通过运行 `rm -rf ~/<cache_dir>/xet` 完全删除 `xet` 缓存，其中 `<cache_dir>` 是 Hugging Face 缓存的位置，通常为 `~/.cache/huggingface`
-
-示例`xet`缓存目录树：
-
-```sh
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ shard-cache
-│  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-│  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  ├─ ceeeb7ea4cf6c0a8d395a2cf9c08871211fbbd17b9b5dc1005811845307e6b8f.mdb
-│  │  │  ├─ e8535155b1b11ebd894c908e91a1e14e3461dddd1392695ddc90ae54a548d8b2.mdb
-│  │  ├─ staging
-│  │  │  ├─ shard-session
-│  │  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  │  ├─ xorb-metadata
-│  │  │  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-```
-
-要了解有关 Xet Storage 的更多信息，请参阅此[section](https://huggingface.co/docs/hub/xet/index)。
-
-## 缓存资源除了缓存来自 Hub 的文件外，下游库通常还需要缓存
-其他与 HF 相关但未由 `huggingface_hub` 直接处理的文件（例如：文件
-从 GitHub 下载，预处理数据，日志，...）。为了缓存这些文件，
-称为`assets`，可以使用[cached_assets_path()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.cached_assets_path)。这个小助手生成路径
-根据请求的库的名称以统一的方式存储在 HF 缓存中，并且
-可选的名称空间和子文件夹名称。目标是让每一个下游
-图书馆以自己的方式管理其资产（例如，结构上没有规则），只要它
-保留在正确的资产文件夹中。然后，这些库可以利用以下工具
-`huggingface_hub` 管理缓存，特别是扫描和删除部分内容
-来自 CLI 命令的资产。
-
-```py
-from huggingface_hub import cached_assets_path
-
-assets_path = cached_assets_path(library_name="datasets", namespace="SQuAD", subfolder="download")
-something_path = assets_path / "something.json" # Do anything you like in your assets folder !
-```
-
-> [!提示]
-> [cached_assets_path()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.cached_assets_path)是推荐的资产存储方式，但不是强制的。如果
-> 您的库已经使用了自己的缓存，请随意使用它！
-
-### 实践中的资产
-
-实际上，您的资源缓存应类似于以下树：
-
+预期树：
 ```text
     assets/
     └── datasets/
@@ -388,74 +133,41 @@ something_path = assets_path / "something.json" # Do anything you like in your a
                 └── (...)
 ```
 
-## 管理基于文件的缓存
+示例：
+```py
+>>> from huggingface_hub import cached_assets_path
 
-### 检查你的缓存目前，缓存的文件永远不会从本地目录中删除：当您下载时
-分支的新修订版，以前的文件将被保留，以备您再次需要它们。
-因此，检查缓存目录以了解哪个存储库会很有用
-并且修订占用了大部分磁盘空间。 `huggingface_hub`提供您可以的帮助
-从 `hf` CLI 或 Python 使用。
+>>> cached_assets_path(library_name="datasets", namespace="SQuAD", subfolder="download")
+PosixPath('/home/wauplin/.cache/huggingface/extra/datasets/SQuAD/download')
 
-**从终端检查缓存**
+>>> cached_assets_path(library_name="datasets", namespace="SQuAD", subfolder="extracted")
+PosixPath('/home/wauplin/.cache/huggingface/extra/datasets/SQuAD/extracted')
 
-运行 `hf cache ls` 来探索本地存储的内容。默认情况下该命令聚合
-按存储库的信息：
+>>> cached_assets_path(library_name="datasets", namespace="Helsinki-NLP/tatoeba_mt")
+PosixPath('/home/wauplin/.cache/huggingface/extra/datasets/Helsinki-NLP--tatoeba_mt/default')
 
-```text
-➜ hf cache ls
-ID                                   SIZE   LAST_ACCESSED LAST_MODIFIED REFS
------------------------------------- ------- ------------- ------------- -------------------
-dataset/glue                         116.3K 4 days ago     4 days ago     2.4.0 main 1.17.0
-dataset/google/fleurs                 64.9M 1 week ago     1 week ago     main refs/pr/1
-model/Jean-Baptiste/camembert-ner    441.0M 2 weeks ago    16 hours ago   main
-model/bert-base-cased                  1.9G 1 week ago     2 years ago
-model/t5-base                          10.1K 3 months ago   3 months ago   main
-model/t5-small                        970.7M 3 days ago     3 days ago     main refs/pr/1
-
-Found 6 repo(s) for a total of 12 revision(s) and 3.4G on disk.
+>>> cached_assets_path(library_name="datasets", assets_dir="/tmp/tmp123456")
+PosixPath('/tmp/tmp123456/datasets/default/default')
 ```
 
-添加 `--revisions` 列出每个缓存的快照和链式过滤器以关注哪些内容
-很重要。过滤器了解人类友好的大小和持续时间，因此诸如
-`size>1GB` 或 `accessed>30d` 开箱即用：
+### scan_cache_dir[[huggingface_hub.scan_cache_dir]]
 
-```text
-➜ hf cache ls --revisions --filter "size>1GB" --filter "accessed>30d"
-ID                                   REVISION            SIZE   LAST_MODIFIED REFS
------------------------------------- ------------------ ------- ------------- -------------------
-model/bert-base-cased                6d1d7a1a2a6cf4c2    1.9G  2 years ago
-model/t5-small                       1c610f6b3f5e7d8a    1.1G  3 months ago  main
+#### Huggingface_hub.scan_cache_dir[[huggingface_hub.scan_cache_dir]]
 
-Found 2 repo(s) for a total of 2 revision(s) and 3.0G on disk.
-```
+```python
+huggingface_hub.scan_cache_dir(cache_dir: str | pathlib.Path | None = None)
+```[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L680)
 
-需要机器友好的输出吗？使用`--format json`获取结构化对象。
-或者 `--quiet` 仅打印标识符（一个
-每行），这样您就可以将它们传输到其他工具中。使用 `--sort` 按 `accessed`、`modified`、`name` 或 `size` 对条目进行排序（附加 `:asc` 或 `:desc` 来控制顺序），并使用 `--limit` 将结果限制为前 N 个条目。将这些选项与
-`--cache-dir` 当您需要检查存储在 `HF_HOME` 之外的缓存时。**使用常用的shell工具进行过滤**
+**参数：**
 
-表格输出意味着您可以继续使用您已经知道的工具。例如，
-下面的代码片段找到与`t5-small`相关的每个缓存修订：
+cache_dir (`str` or `Path`, `optional`) ：要缓存的缓存目录。默认为默认 HF 缓存目录。
 
-```text
-➜ eval "hf cache ls --revisions" | grep "t5-small"
-model/t5-small                       1c610f6b3f5e7d8a    1.1G  3 months ago  main
-model/t5-small                       8f3ad1c90fed7a62    820.1M 2 weeks ago   refs/pr/1
-```
+扫描整个 HF 缓存系统并返回 [~HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) 结构。
 
-**从 Python 检查缓存**
-
-对于更高级的用法，请使用 [scan_cache_dir()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.scan_cache_dir)，这是由
-CLI 工具。
-
-您可以使用它来获取围绕 4 个数据类构建的详细报告：
-
-- [HFCacheInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo)：[scan_cache_dir()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.scan_cache_dir)返回的完整报告
-- [CachedRepoInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.CachedRepoInfo)：有关缓存存储库的信息
-- [CachedRevisionInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.CachedRevisionInfo)：有关存储库内缓存修订版（例如“快照”）的信息
-- [CachedFileInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.CachedFileInfo)：快照中缓存文件的信息
-
-这是一个简单的使用示例。详细信息请参阅参考资料。
+使用 `scan_cache_dir` 以编程方式扫描您的缓存系统。缓存
+将由仓库扫描仓库。如果存储库损坏，则会出现 [~CorruptedCacheException](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CorruptedCacheException)
+将在内部抛出，但在 [~HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) 中捕获并返回
+结构。只有有效的回购协议才能获得正确的报告。
 
 ```py
 >>> from huggingface_hub import scan_cache_dir
@@ -470,23 +182,17 @@ HFCacheInfo(
             repo_path=PosixPath(...),
             size_on_disk=970726914,
             nb_files=11,
-            last_accessed=1662971707.3567169,
-            last_modified=1662971107.3567169,
             revisions=frozenset({
                 CachedRevisionInfo(
                     commit_hash='d78aea13fa7ecd06c29e3e46195d6341255065d5',
                     size_on_disk=970726339,
                     snapshot_path=PosixPath(...),
-                    # No `last_accessed` as blobs are shared among revisions
-                    last_modified=1662971107.3567169,
                     files=frozenset({
                         CachedFileInfo(
                             file_name='config.json',
                             size_on_disk=1197
                             file_path=PosixPath(...),
                             blob_path=PosixPath(...),
-                            blob_last_accessed=1662971707.3567169,
-                            blob_last_modified=1662971107.3567169,
                         ),
                         CachedFileInfo(...),
                         ...
@@ -507,146 +213,411 @@ HFCacheInfo(
 )
 ```
 
-### 验证你的缓存
+您还可以使用以下命令直接从 `hf` 命令行打印详细报告：
+```text
+> hf cache ls
+ID                          SIZE     LAST_ACCESSED LAST_MODIFIED REFS
+--------------------------- -------- ------------- ------------- -----------
+dataset/nyu-mll/glue          157.4M 2 days ago    2 days ago    main script
+model/LiquidAI/LFM2-VL-1.6B     3.2G 4 days ago    4 days ago    main
+model/microsoft/UserLM-8b      32.1G 4 days ago    4 days ago    main
 
-`huggingface_hub` 可以验证您的缓存文件是否与集线器上的校验和匹配。使用 `hf cache verify` CLI 验证特定存储库的特定修订版的文件一致性：
-
-```bash
->>> hf cache verify meta-llama/Llama-3.2-1B-Instruct
-✅ Verified 13 file(s) for 'meta-llama/Llama-3.2-1B-Instruct' (model) in ~/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B-Instruct/snapshots/9213176726f574b556790deb65791e0c5aa438b6
-  All checksums match.
+Done in 0.0s. Scanned 6 repo(s) for a total of 3.4G.
+Got 1 warning(s) while scanning. Use -vvv to print details.
 ```
-
-验证特定的缓存版本：
-
-```bash
->>> hf cache verify meta-llama/Llama-3.1-8B-Instruct --revision 0e9e39f249a16976918f6564b8830bc894c89659
-```
-
-> [!提示]
-> 查看 [⟦T174⟧ CLI reference](../package_reference/cli#hf-cache-verify) 了解有关用法的更多详细信息和完整的选项列表。
-
-### 清理你的缓存扫描缓存很有趣，但接下来您真正想做的通常是
-删除一些部分以释放驱动器上的一些空间。这可以使用
-`hf cache rm` 和 `hf cache prune` CLI 命令。还可以通过编程方式使用
-来自的[delete_revisions()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions)和[delete_files()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_files)助手
-[HFCacheInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) 扫描缓存时返回的对象。
-
-**删除策略**
-
-要删除某些缓存，您需要传递要删除的修订版本列表。该工具将
-根据此列表定义释放空间的策略。它返回一个
-[DeleteCacheStrategy](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) 描述将删除哪些文件和文件夹的对象。
-[DeleteCacheStrategy](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) 可以告诉您预计释放多少空间。
-一旦您同意删除，您必须执行才能使删除生效。在
-为了避免差异，您无法手动编辑策略对象。
-
-删除修订的策略如下：
-
-- 包含修订符号链接的`snapshot`文件夹被删除。
-- 仅以要删除的修订为目标的 blob 文件也会被删除。
-- 如果修订版链接到 1 个或多个 `refs`，则引用将被删除。
-- 如果删除存储库中的所有修订，则整个缓存的存储库将被删除。使用 [delete_files()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_files) 删除单个文件遵循相同的逻辑：
-仅当没有其他缓存文件时，快照条目才会被删除，并且它们的 blob 才会被删除
-引用他们。保留引用和快照文件夹。
-
-> [!提示]
-> 修订哈希值在所有存储库中都是唯一的。 `hf cache rm` 因此接受
-> 存储库标识符（例如 `model/bert-base-uncased`）或裸版本哈希值；当
-> 传递哈希值，您不需要单独指定存储库。
 
 > [!警告]
-> 如果在缓存中找不到修订版本，它将被静默忽略。此外，如果一个文件
-> 或尝试删除时找不到文件夹，将记录警告但不会
-> 抛出错误。继续删除该文件中包含的其他路径
-> [DeleteCacheStrategy](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) 对象。
+> 加薪：
+>
+> `CacheNotFound`
+> 如果缓存目录不存在。
+>
+> [⟦T62⟧](https://docs.python.org/3/library/exceptions.html#ValueError)
+> 如果缓存目录是文件，而不是目录。
 
-**从终端清除缓存**
+返回：一个[~HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo)对象。
 
-使用 `hf cache rm` 从缓存中永久删除存储库或修订版本。通行证
-一个或多个存储库标识符（例如`model/bert-base-uncased`）或修订哈希值：
+## 数据结构
 
-```text
-➜ hf cache rm model/bert-base-cased
-About to delete 1 repo(s) totalling 1.9G.
-  - model/bert-base-cased (entire repo)
-Proceed with deletion? [y/N]: y
-Deleted 1 repo(s) and 1 revision(s); freed 1.9G.
+所有结构都是由[scan_cache_dir()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.scan_cache_dir)构建和返回的，并且是不可变的。
+
+### HFCacheInfo[[huggingface_hub.HFCacheInfo]]
+
+#### Huggingface_hub.HFCacheInfo[[huggingface_hub.HFCacheInfo]]
+
+```python
+huggingface_hub.HFCacheInfo(size_on_disk: int, repos: frozenset[huggingface_hub.utils._cache_manager.CachedRepoInfo], incomplete_files: frozenset[huggingface_hub.utils._cache_manager.CachedIncompleteFileInfo], warnings: list[huggingface_hub.errors.CorruptedCacheException], cache_dir: pathlib.Path | None = None)
 ```
 
-您还可以将 `hf cache rm` 与 `hf cache ls --quiet` 结合使用来批量删除过滤器识别的条目：
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L384)
 
-```bash
->>> hf cache rm $(hf cache ls --filter "accessed>1y" -q) -y
-About to delete 2 repo(s) totalling 5.31G.
-  - model/meta-llama/Llama-3.2-1B-Instruct (entire repo)
-  - model/hexgrad/Kokoro-82M (entire repo)
-Deleted 2 repo(s) and 2 revision(s); freed 5.31G.
+**参数：**size_on_disk (`int`) ：缓存系统的物理大小（以字节为单位）。跨存储库共享的 Blob 只计数一次，并且包括不再被任何存储库引用的仅存储共享 Blob。可以小于每个存储库大小的总和。
+
+repos (`frozenset[CachedRepoInfo]`) ：一组[~CachedRepoInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedRepoInfo)，描述扫描时在缓存系统上找到的所有有效缓存存储库。
+
+incomplete_files (`frozenset[CachedIncompleteFileInfo]`) ：一组 [~CachedIncompleteFileInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedIncompleteFileInfo) 描述因下载中断而留下的孤立 `*.incomplete` 文件。
+
+warnings (`list[CorruptedCacheException]`) ：扫描缓存时发生的[~CorruptedCacheException](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CorruptedCacheException)列表。捕获这些异常以便扫描可以继续。扫描中会跳过损坏的存储库。
+
+cache_dir (`Path` 或 `None`) ：扫描的缓存目录。
+
+冻结的数据结构保存有关整个缓存系统的信息。
+
+该数据结构由[scan_cache_dir()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.scan_cache_dir)返回并且是不可变的。
+
+> [!警告]
+> `size_on_disk` 仅考虑 blob，并且会跳过损坏的存储库。它是一个
+> 物理大小：与 `CachedRepoInfo.size_on_disk` 不同，它具有共享 blob
+> 对于引用它的每个存储库，共享 blob 在此仅计算一次。
+
+####删除文件[[huggingface_hub.HFCacheInfo.delete_files]]
+
+```python
+delete_files(*files: CachedFileInfo)
 ```
 
-在同一个调用中混合存储库和修订版本。添加`--dry-run`预览影响，
-或 `--yes` 在编写脚本时跳过确认提示：
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L536)
 
-```text
-➜ hf cache rm model/t5-small 8f3ad1c --dry-run
-About to delete 1 repo(s) and 1 revision(s) totalling 1.1G.
-  - model/t5-small:
-      8f3ad1c [main] 1.1G
-Dry run: no files were deleted.
-```要删除单个文件而不是整个存储库，例如一个 GGUF 量化，
-传递 `hf://` 文件 URI。该文件将从存储库的每个缓存版本中删除，并且
-仅当没有其他缓存文件仍然引用它时，它的 blob 才会被删除。修订保留
-可以使用，下次需要时会再次下载已删除的文件。路径必须匹配
-确切地说：不支持文件夹和全局模式。
+准备删除单个缓存文件的策略。仅删除快照条目。仅当没有其他缓存文件时才会删除 blob
+引用它，因此保留与其他修订共享的 blob。参考资料和快照
+即使快照最终为空，目录也会保留。删除整个
+修订或回购，使用[delete_revisions()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions)。
 
-```text
-➜ hf cache rm hf://models/unsloth/gemma-3-27b-it-GGUF/gemma-3-27b-it-Q4_K_M.gguf --dry-run
-About to delete 1 file(s) totalling 16.5G.
-  - model/unsloth/gemma-3-27b-it-GGUF@3f4b5c1d2e6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c/gemma-3-27b-it-Q4_K_M.gguf
-Dry run: no files were deleted.
-```
-
-在默认缓存位置之外工作时，将该命令与
-`--cache-dir PATH`。
-
-要批量清理缓存垃圾，请运行`hf cache prune`。它会自动删除分支或标签不再引用的修订、中断下载中剩余的 `.incomplete` 文件以及不再缓存存储库引用的共享 blob：
-
-```text
-➜ hf cache prune
-About to delete 3 unreferenced revision(s) and 2 incomplete download(s) (2.4G total).
-  - model/t5-small:
-      1c610f6b [refs/pr/1] 820.1M
-      d4ec9b72 [(detached)] 640.5M
-  - dataset/google/fleurs:
-      2b91c8dd [(detached)] 937.6M
-Proceed? [y/N]: y
-Deleted 3 unreferenced revision(s) and 2 incomplete download(s); freed 2.4G.
-```
-
-`.incomplete` 文件是下载中断时留下的部分 blob。他们是
-基于修订的扫描不会跟踪，因此 `hf cache ls` 仅用提示标记它们
-(`Found X incomplete download(s) ...`) 而`hf cache prune`实际上是命令
-删除它们。 `hf cache rm` 从不接触它们，除非它删除整个存储库。
-
-这两个命令都支持 `--dry-run`、`--yes` 和 `--cache-dir`，因此您可以预览、自动化、
-并根据需要定位备用缓存目录。**从 Python 中清理缓存**
-
-为了更加灵活，您还可以使用[delete_revisions()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions)方法
-以编程方式。这是一个简单的例子。详细信息请参阅参考资料。
-
+示例：
 ```py
 >>> from huggingface_hub import scan_cache_dir
-
->>> delete_strategy = scan_cache_dir().delete_revisions(
-...     "81fd1d6e7847c99f5862c9fb81387956d99ec7aa"
-...     "e2983b237dccf3ab4937c97fa717319a9ca1a96d",
-...     "6c0e6080953db56375760c0471a8c5f2929baf11",
-... )
->>> print("Will free " + delete_strategy.expected_freed_size_str)
-Will free 8.6G
-
+>>> cache_info = scan_cache_dir()
+>>> files = [
+...     file
+...     for repo in cache_info.repos
+...     if repo.repo_id == "org/model"
+...     for revision in repo.revisions
+...     for file in revision.files
+...     if file.file_name == "model-Q4_K_M.gguf"
+... ]
+>>> delete_strategy = cache_info.delete_files(*files)
+>>> print(f"Will free {delete_strategy.expected_freed_size_str}.")
+Will free 4.9G.
 >>> delete_strategy.execute()
 ```
 
-### 将任何 ML 框架与 Hub 集成
-https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/integrations.md
+#### delete_revisions[[huggingface_hub.HFCacheInfo.delete_revisions]]
+
+```python
+delete_revisions(*revisions: str)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L433)
+
+准备策略以删除本地缓存的一个或多个修订。
+
+输入修订可以是任何修订哈希。如果在
+本地缓存，会引发警告但不会引发错误。修订可以来自
+不同的缓存存储库，因为哈希值在存储库中是唯一的，
+
+示例：
+```py
+>>> from huggingface_hub import scan_cache_dir
+>>> cache_info = scan_cache_dir()
+>>> delete_strategy = cache_info.delete_revisions(
+...     "81fd1d6e7847c99f5862c9fb81387956d99ec7aa"
+... )
+>>> print(f"Will free {delete_strategy.expected_freed_size_str}.")
+Will free 7.9K.
+>>> delete_strategy.execute()
+```
+
+```py
+>>> from huggingface_hub import scan_cache_dir
+>>> scan_cache_dir().delete_revisions(
+...     "81fd1d6e7847c99f5862c9fb81387956d99ec7aa",
+...     "e2983b237dccf3ab4937c97fa717319a9ca1a96d",
+...     "6c0e6080953db56375760c0471a8c5f2929baf11",
+... ).execute()
+```
+
+> [!警告]
+> `delete_revisions` 返回一个 [DeleteCacheStrategy](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) 对象，需要
+> 被处决。 [DeleteCacheStrategy](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) 并不是要修改，而是
+> 允许在实际执行删除之前进行试运行。
+
+#### export_as_table[[huggingface_hub.HFCacheInfo.export_as_table]]
+
+```python
+export_as_table(verbosity: int = 0)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L585)
+
+**参数：**
+
+详细程度（`int`，*可选*）：详细程度。默认为 0。
+
+**返回：** `str`
+
+表作为字符串。
+
+从 [HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) 对象生成一个表。通过 `verbosity=0` 获取每个存储库包含一行和列的表
+“repo_id”、“repo_type”、“磁盘大小”、“nb_files”、“last_accessed”、“last_modified”、“refs”、“local_path”。
+
+通过 `verbosity=1` 获取一个表，每个存储库和修订包含一行（因此单个存储库可以出现多行），其中包含列
+“repo_id”、“repo_type”、“修订版”、“磁盘大小”、“nb_files”、“last_modified”、“refs”、“local_path”。
+
+示例：
+```py
+>>> from huggingface_hub.utils import scan_cache_dir
+
+>>> hf_cache_info = scan_cache_dir()
+HFCacheInfo(...)
+
+>>> print(hf_cache_info.export_as_table())
+REPO ID                                             REPO TYPE SIZE ON DISK NB FILES LAST_ACCESSED LAST_MODIFIED REFS LOCAL PATH
+--------------------------------------------------- --------- ------------ -------- ------------- ------------- ---- --------------------------------------------------------------------------------------------------
+roberta-base                                        model             2.7M        5 1 day ago     1 week ago    main ~/.cache/huggingface/hub/models--roberta-base
+suno/bark                                           model             8.8K        1 1 week ago    1 week ago    main ~/.cache/huggingface/hub/models--suno--bark
+t5-base                                             model           893.8M        4 4 days ago    7 months ago  main ~/.cache/huggingface/hub/models--t5-base
+t5-large                                            model             3.0G        4 5 weeks ago   5 months ago  main ~/.cache/huggingface/hub/models--t5-large
+
+>>> print(hf_cache_info.export_as_table(verbosity=1))
+REPO ID                                             REPO TYPE REVISION                                 SIZE ON DISK NB FILES LAST_MODIFIED REFS LOCAL PATH
+--------------------------------------------------- --------- ---------------------------------------- ------------ -------- ------------- ---- -----------------------------------------------------------------------------------------------------------------------------------------------------
+roberta-base                                        model     e2da8e2f811d1448a5b465c236feacd80ffbac7b         2.7M        5 1 week ago    main ~/.cache/huggingface/hub/models--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b
+suno/bark                                           model     70a8a7d34168586dc5d028fa9666aceade177992         8.8K        1 1 week ago    main ~/.cache/huggingface/hub/models--suno--bark/snapshots/70a8a7d34168586dc5d028fa9666aceade177992
+t5-base                                             model     a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1       893.8M        4 7 months ago  main ~/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1
+t5-large                                            model     150ebc2c4b72291e770f58e6057481c8d2ed331a         3.0G        4 5 months ago  main ~/.cache/huggingface/hub/models--t5-large/snapshots/150ebc2c4b72291e770f58e6057481c8d2ed331a
+```
+
+### CachedRepoInfo[[huggingface_hub.CachedRepoInfo]]
+
+#### Huggingface_hub.CachedRepoInfo[[huggingface_hub.CachedRepoInfo]]
+
+```python
+huggingface_hub.CachedRepoInfo(repo_id: str, repo_type: typing.Literal['model', 'dataset', 'space', 'kernel'], repo_path: Path, size_on_disk: int, nb_files: int, revisions: frozenset[huggingface_hub.utils._cache_manager.CachedRevisionInfo], last_accessed: float, last_modified: float)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L176)
+
+**参数：**
+
+repo_id (`str`) ：集线器上存储库的存储库 ID。示例：`"google/fleurs"`。
+
+repo_type (`Literal["dataset", "model", "space", "kernel"]`) ：缓存存储库的类型。
+
+repo_path (`Path`) ：缓存存储库的本地路径。
+
+size_on_disk (`int`) ：缓存存储库中 blob 文件大小的总和。
+
+nb_files (`int`) ：缓存存储库中的 blob 文件总数。
+
+revisions (`frozenset[CachedRevisionInfo]`) ：描述存储库中缓存的所有修订的一组[~CachedRevisionInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedRevisionInfo)。
+
+last_accessed (`float`) ：上次访问存储库的 blob 文件的时间戳。
+
+last_modified (`float`) ：上次修改/创建存储库的 blob 文件的时间戳。冻结的数据结构保存有关缓存存储库的信息。
+
+> [!警告]
+> `size_on_disk` 不一定是所有修订大小的总和，因为
+> 重复的文件。此外，只考虑斑点，而不考虑（可以忽略不计的）
+> 文件夹和符号链接的大小。
+
+> [!警告]
+> `last_accessed` 和 `last_modified` 可靠性可能取决于您所使用的操作系统。
+> 参见[python documentation](https://docs.python.org/3/library/os.html#os.stat_result)
+> 了解更多详情。
+
+#### size_on_disk_str[[huggingface_hub.CachedRepoInfo.size_on_disk_str]]
+
+```python
+size_on_disk_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L238)
+
+（属性）作为人类可读字符串的 blob 文件大小总和。
+
+示例：“42.2K”。
+
+#### 参考文献[[huggingface_hub.CachedRepoInfo.refs]]
+
+```python
+refs()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L252)
+
+（属性）`refs`和修订数据结构之间的映射。
+
+### CachedRevisionInfo[[huggingface_hub.CachedRevisionInfo]]
+
+#### Huggingface_hub.CachedRevisionInfo[[huggingface_hub.CachedRevisionInfo]]
+
+```python
+huggingface_hub.CachedRevisionInfo(commit_hash: str, snapshot_path: Path, size_on_disk: int, files: frozenset[huggingface_hub.utils._cache_manager.CachedFileInfo], refs: frozenset[str], last_modified: float)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L105)
+
+**参数：**
+
+commit_hash (`str`) ：修订版的哈希值（唯一）。示例：`"9338f7b671827df886678df2bdd7cc7b4f36dffd"`。
+
+snapshot_path (`Path`) ：`snapshots`文件夹中修订目录的路径。它包含与 Hub 上的存储库完全相同的树结构。
+
+files : (`frozenset[CachedFileInfo]`)：一组[~CachedFileInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedFileInfo)，描述快照中包含的所有文件。refs (`frozenset[str]`) ：指向此修订版的`refs`集。如果修订版没有`refs`，则视为分离。例如：`{"main", "2.4.0"}` 或 `{"refs/pr/1"}`。
+
+size_on_disk (`int`) ：修订版符号链接的 blob 文件大小的总和。
+
+last_modified (`float`) ：上次创建/修改修订版的时间戳。
+
+冻结数据结构保存有关修订的信息。
+
+修订版本对应于 `snapshots` 文件夹中的一个文件夹，并填充有
+与 Hub 上的存储库完全相同的树结构，但仅包含符号链接。一个
+修订版可以被 1 个或多个 `refs` 引用，也可以“分离”（无引用）。
+
+> [!警告]
+> `last_accessed` 无法在单个修订版上正确确定为 blob 文件
+> 在各个修订版之间共享。
+
+> [!警告]
+> `size_on_disk` 不一定是所有文件大小的总和，因为可能
+> 重复的文件。此外，只考虑斑点，而不考虑（可以忽略不计的）
+> 文件夹和符号链接的大小。
+
+#### size_on_disk_str[[huggingface_hub.CachedRevisionInfo.size_on_disk_str]]
+
+```python
+size_on_disk_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L158)
+
+（属性）作为人类可读字符串的 blob 文件大小总和。
+
+示例：“42.2K”。
+
+#### nb_files[[huggingface_hub.CachedRevisionInfo.nb_files]]
+
+```python
+nb_files()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L167)（属性）修订版中的文件总数。
+
+### CachedFileInfo[[huggingface_hub.CachedFileInfo]]
+
+#### Huggingface_hub.CachedFileInfo[[huggingface_hub.CachedFileInfo]]
+
+```python
+huggingface_hub.CachedFileInfo(file_name: str, file_path: Path, blob_path: Path, size_on_disk: int, blob_last_accessed: float, blob_last_modified: float)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L40)
+
+**参数：**
+
+file_name (`str`) ：文件的名称。示例：`config.json`。
+
+file_path (`Path`) ：`snapshots`目录中的文件路径。文件路径是一个符号链接，引用 `blobs` 文件夹中的 blob。
+
+blob_path (`Path`) ：`file_path`引用的存储库本地 blob 条目的路径。 Blob 条目本身可以是指向缓存范围共享 Blob 存储的符号链接。
+
+size_on_disk (`int`) ：blob 文件的大小（以字节为单位）。
+
+blob_last_accessed (`float`) ：上次访问 blob 文件的时间戳（来自任何修订版）。
+
+blob_last_modified (`float`) ：上次修改/创建 blob 文件的时间戳。
+
+冻结的数据结构保存有关单个缓存文件的信息。
+
+> [!警告]
+> `blob_last_accessed` 和 `blob_last_modified` 可靠性可能取决于您使用的操作系统
+> 正在使用。参见[python documentation](https://docs.python.org/3/library/os.html#os.stat_result)
+> 了解更多详情。
+
+#### size_on_disk_str[[huggingface_hub.CachedFileInfo.size_on_disk_str]]
+
+```python
+size_on_disk_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L94)
+
+（属性）作为人类可读字符串的 blob 文件的大小。
+
+示例：“42.2K”。### CachedIncompleteFileInfo[[huggingface_hub.CachedIncompleteFileInfo]]
+
+#### Huggingface_hub.CachedIncompleteFileInfo[[huggingface_hub.CachedIncompleteFileInfo]]
+
+```python
+huggingface_hub.CachedIncompleteFileInfo(file_path: Path, size_on_disk: int)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L365)
+
+**参数：**
+
+file_path (`Path`) : `blobs`文件夹中`.incomplete`文件的路径。
+
+size_on_disk (`int`) ：部分下载的文件的大小（以字节为单位）。
+
+冻结的数据结构保存有关单个不完整下载的信息。
+
+中断的下载会留下 `<cache>/<repo>/blobs/<etag>.incomplete` 文件。
+这些不是任何已提交修订的一部分，因此它们由
+[scan_cache_dir()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.scan_cache_dir)。
+
+### DeleteCacheStrategy[[huggingface_hub.DeleteCacheStrategy]]
+
+#### Huggingface_hub.DeleteCacheStrategy[[huggingface_hub.DeleteCacheStrategy]]
+
+```python
+huggingface_hub.DeleteCacheStrategy(expected_freed_size: int, blobs: frozenset[pathlib.Path], refs: frozenset[pathlib.Path], repos: frozenset[pathlib.Path], snapshots: frozenset[pathlib.Path], files: frozenset[pathlib.Path] = frozenset(), cache_dir: pathlib.Path | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L261)
+
+**参数：**
+
+Expected_freed_size (`float`) ：执行策略后预期释放的大小。
+
+blob (`frozenset[Path]`) ：要删除的 blob 文件路径集。
+
+refs (`frozenset[Path]`) ：要删除的参考文件路径集。
+
+repos (`frozenset[Path]`) ：要删除的整个仓库路径集。
+
+snapshots (`frozenset[Path]`) ：要删除的快照集（符号链接目录）。
+
+文件（`frozenset[Path]`，*可选*）：要删除的单个快照条目集。仅当在 `blobs` 中列出时，它们的 blob 才会被删除。cache_dir（`Path`或`None`）：计算策略的缓存目录。用于收集由删除操作删除的存储库本地符号链接引用的共享 blob。
+
+冻结数据结构保存删除缓存修订或文件的策略。
+
+该对象并不意味着以编程方式实例化，而是由
+[delete_revisions()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions) 或 [delete_files()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_files)。参见
+使用示例的文档。
+
+#### Expected_freed_size_str[[huggingface_hub.DeleteCacheStrategy.expected_freed_size_str]]
+
+```python
+expected_freed_size_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L295)
+
+（属性）将作为人类可读字符串释放的预期大小。
+
+示例：“42.2K”。
+
+## 例外情况
+
+### CorruptedCacheException[[huggingface_hub.CorruptedCacheException]]
+
+#### Huggingface_hub.CorruptedCacheException[[huggingface_hub.CorruptedCacheException]]
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L22)
+
+Huggingface 缓存系统中任何意外结构的例外情况。
+
+### 回购卡和回购卡数据
+https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cards.md

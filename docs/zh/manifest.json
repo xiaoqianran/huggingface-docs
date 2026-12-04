@@ -29,8 +29,8 @@
       "translatedAt": "2026-11-30T20:07:58.664Z"
     },
     "hub/agent-traces.md": {
-      "hash": "d5dee2972ee77da05fd0ec5bece4e551b8d03c60",
-      "translatedAt": "2026-12-02T04:16:00.238Z"
+      "hash": "80aebd53b96d951d670b8765356c15608b26921d",
+      "translatedAt": "2026-12-04T15:48:43.474Z"
     },
     "hub/index.md": {
       "hash": "f3ebde60692c5fea0143fbe5e79a4ffe2e5ccd1a",
@@ -289,8 +289,8 @@
       "translatedAt": "2026-11-30T20:09:52.480Z"
     },
     "hub/download-analytics.md": {
-      "hash": "7e314dbddd4f093b1719c238cb638e8c1dcce1c8",
-      "translatedAt": "2026-11-30T20:10:03.179Z"
+      "hash": "d92a2ed36f187c6d2c07374c869bbc0d21898f56",
+      "translatedAt": "2026-12-04T15:48:47.004Z"
     },
     "hub/diffusers.md": {
       "hash": "87761d39057e2161f9d64a5922cb3bb22d9f42d0",
@@ -393,12 +393,12 @@
       "translatedAt": "2026-12-03T08:54:06.757Z"
     },
     "hub/jobs-configuration.md": {
-      "hash": "a23cde26274f7cc203dc7b334708dcc855a8a1dd",
-      "translatedAt": "2026-12-03T08:54:05.849Z"
+      "hash": "be19be51891a6fdaedccdb4435a95df6cc0762fb",
+      "translatedAt": "2026-12-04T15:48:55.195Z"
     },
     "hub/jobs-overview.md": {
-      "hash": "c74a699e93a52081202501fc604d374c8f9d3c30",
-      "translatedAt": "2026-12-03T08:54:07.264Z"
+      "hash": "24a8d08ede710d37499a8c9c31381f690a72ae3a",
+      "translatedAt": "2026-12-04T15:48:49.345Z"
     },
     "hub/jobs-popular-images.md": {
       "hash": "4e385e5cfd86d3f7fae38b67222da018ec57d8d5",
@@ -421,8 +421,8 @@
       "translatedAt": "2026-10-29T14:08:00.832Z"
     },
     "hub/jobs.md": {
-      "hash": "2c711ba0e7886ff2ee38370da4cac69e47ba1fd4",
-      "translatedAt": "2026-11-30T20:10:58.552Z"
+      "hash": "ac8ad4a4ea2d3f17d954b4c44d15fd3e9a6b5938",
+      "translatedAt": "2026-12-04T15:48:56.866Z"
     },
     "hub/jobs-serving.md": {
       "hash": "88819881f9527d978c67af42fb4ad2968e2ff805",
@@ -489,8 +489,8 @@
       "translatedAt": "2026-11-30T20:11:44.689Z"
     },
     "hub/model-cards.md": {
-      "hash": "73c07a2df10d664d8f99d6ec1f058aff6d868fa1",
-      "translatedAt": "2026-11-30T20:12:00.729Z"
+      "hash": "de15957dd679e5ac0b033360b27e7f66494705f4",
+      "translatedAt": "2026-12-04T15:49:14.746Z"
     },
     "hub/model-release-checklist.md": {
       "hash": "e646cf1b6a9ad65785821474afdc163950d1beb6",
@@ -525,8 +525,8 @@
       "translatedAt": "2026-10-29T14:08:52.072Z"
     },
     "hub/models-the-hub.md": {
-      "hash": "2003956c8551a486b677a4df322597e39108595f",
-      "translatedAt": "2026-11-30T20:12:13.434Z"
+      "hash": "0df5a07d91d9ef8d4807a0983cecaba37e941801",
+      "translatedAt": "2026-12-04T15:49:00.853Z"
     },
     "hub/models-gated.md": {
       "hash": "7e827444dd2435862d2e9f3b1770285e795219ad",
@@ -581,8 +581,8 @@
       "translatedAt": "2026-10-29T14:09:07.262Z"
     },
     "hub/organizations-security.md": {
-      "hash": "5eeaa64fd15708b1ec25fba905d28998bedb25a8",
-      "translatedAt": "2026-10-29T14:09:10.856Z"
+      "hash": "a2ba1ff84cd7c4c0b8368c35f605584a046a2be7",
+      "translatedAt": "2026-12-04T15:49:14.883Z"
     },
     "hub/organizations.md": {
       "hash": "13c928f8d70c760e2d31b6ed0a83009f2e1c9445",
@@ -645,8 +645,8 @@
       "translatedAt": "2026-10-29T14:09:31.852Z"
     },
     "hub/repositories-settings.md": {
-      "hash": "2a480e7fcf8f54b5e90d78b7a0a4a6af4db43a82",
-      "translatedAt": "2026-11-30T20:12:49.612Z"
+      "hash": "5e0083e9caf506b2fedd3626cb6c79227b5b7519",
+      "translatedAt": "2026-12-04T15:49:12.754Z"
     },
     "hub/repositories-licenses.md": {
       "hash": "2dde4da1f59f1c896580b7bd5355014411a5982b",
@@ -997,8 +997,8 @@
       "translatedAt": "2026-11-30T20:14:19.821Z"
     },
     "hub/storage-buckets-integrations.md": {
-      "hash": "41437af44fe38c4fb1e4f147878179107bf9d09e",
-      "translatedAt": "2026-11-30T20:14:29.174Z"
+      "hash": "4cfa219d544211b4058750c9ed7a8d2cd4f9a7fd",
+      "translatedAt": "2026-12-04T15:49:26.195Z"
     },
     "hub/storage-buckets-security.md": {
       "hash": "03f5a2ee6155e191ee4f65ebd8aec40c6843b5b2",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "5e75aca627b0ad456c883f998d8bc4c72ca38b3e",
-      "translatedAt": "2026-12-02T04:16:18.336Z"
+      "hash": "0b786326e7b26374486ebef5723a87fb0a98fa78",
+      "translatedAt": "2026-12-04T15:49:43.331Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -1073,44 +1073,44 @@
       "translatedAt": "2026-10-29T14:11:25.489Z"
     },
     "huggingface_hub/guides/overview.md": {
-      "hash": "7567947bb86a6f1cc7d32fddbd32a277f04dd670",
-      "translatedAt": "2026-11-26T17:40:14.837Z"
+      "hash": "f89402c91a8b92f921c4490d079d636601a8164e",
+      "translatedAt": "2026-12-04T15:49:15.355Z"
     },
     "huggingface_hub/index.md": {
-      "hash": "e6411e26b747a14d4dd35ea4f359227440cace3b",
-      "translatedAt": "2026-11-26T17:40:17.164Z"
+      "hash": "2c0ddb00ebce5ef43d53007f730cb62968df0ed8",
+      "translatedAt": "2026-12-04T15:49:32.911Z"
     },
     "huggingface_hub/package_reference/overview.md": {
       "hash": "e2b087fbe6de6a848f8c94d92a4622d8886cbd86",
       "translatedAt": "2026-11-26T17:40:19.262Z"
     },
     "huggingface_hub/concepts/git_vs_http.md": {
-      "hash": "c187c73eb10a98918ab9ffb84cb90a3a55aa0013",
-      "translatedAt": "2026-11-26T17:40:22.152Z"
+      "hash": "1fc61fb426a63d4984e5f69e106b7c592c1f8de4",
+      "translatedAt": "2026-12-04T15:49:34.382Z"
     },
     "huggingface_hub/installation.md": {
-      "hash": "b944c9da3ef20ce7b7e4dd0d4566fc0bdd2bae74",
-      "translatedAt": "2026-11-26T17:40:20.852Z"
+      "hash": "17c3e252fde0a8d41b04413887f50ceb853fd26e",
+      "translatedAt": "2026-12-04T15:49:31.896Z"
     },
     "hub/xet/using-xet-storage.md": {
       "hash": "cd8f1219ac1a87be4af5737acb2124d27de48f97",
       "translatedAt": "2026-11-30T20:15:08.993Z"
     },
     "huggingface_hub/concepts/migration.md": {
-      "hash": "ddea16ab9cb3d0a8ec6cc358c977ac625cf413ae",
-      "translatedAt": "2026-11-26T17:40:30.594Z"
+      "hash": "5f8f3a850a4ea1832c4a6fff46683fa69c243dd7",
+      "translatedAt": "2026-12-04T15:49:44.449Z"
     },
     "huggingface_hub/guides/buckets.md": {
-      "hash": "43f89f99d566da8d25481749aeceb2188b5533e6",
-      "translatedAt": "2026-11-26T17:40:29.398Z"
+      "hash": "0587acc4f1f275a7a534ecb35686b1533c4fb49a",
+      "translatedAt": "2026-12-04T15:49:52.275Z"
     },
     "huggingface_hub/guides/cli-extensions.md": {
-      "hash": "c484a4be83d0bb35e0def298cbae46434ef684c1",
-      "translatedAt": "2026-11-26T17:40:38.175Z"
+      "hash": "f088b9cdb34cc0e17ef15cb6e73e14cafde497ee",
+      "translatedAt": "2026-12-04T15:50:09.751Z"
     },
     "huggingface_hub/guides/collections.md": {
-      "hash": "673a5ff8a3c30a28deb0ea2bca8048541d112034",
-      "translatedAt": "2026-11-26T17:40:43.786Z"
+      "hash": "497cabcd9ab2e8826a4515b02f7b5030c2d19af5",
+      "translatedAt": "2026-12-04T15:50:12.629Z"
     },
     "huggingface_hub/guides/community.md": {
       "hash": "eb6d28e2688aa8280b799b9b440e1698be6e81c0",
@@ -1121,68 +1121,68 @@
       "translatedAt": "2026-11-26T17:40:59.573Z"
     },
     "huggingface_hub/concepts/sandbox.md": {
-      "hash": "32bfaad87a14fe3ae06295c42924c1ae7c7fc1e0",
-      "translatedAt": "2026-11-26T17:40:57.952Z"
+      "hash": "0c1d4176472c76c74cc8a6373ed8ddaaf7588b81",
+      "translatedAt": "2026-12-04T15:50:02.445Z"
     },
     "huggingface_hub/guides/download.md": {
-      "hash": "d0d5766712b4133d265c50540e5a4baa56e868c1",
-      "translatedAt": "2026-11-26T17:40:54.426Z"
+      "hash": "2ce27e8905b8c7ad6d62682c0b8ababa4e50d94b",
+      "translatedAt": "2026-12-04T15:50:23.183Z"
     },
     "huggingface_hub/guides/inference_endpoints.md": {
-      "hash": "90ed20a86f5d787faf6fd3977f31aea7be24e367",
-      "translatedAt": "2026-11-26T17:41:09.346Z"
+      "hash": "1bc4610eca0a18036e6e4423e42ce268ac3936ad",
+      "translatedAt": "2026-12-04T15:50:35.485Z"
     },
     "huggingface_hub/guides/integrations.md": {
       "hash": "9c4d099d2758760029b902ab95f6d3b09cd65734",
       "translatedAt": "2026-11-26T17:41:25.840Z"
     },
     "huggingface_hub/guides/inference.md": {
-      "hash": "3c87723d4d0909ff6d58c736e08202d27be609d7",
-      "translatedAt": "2026-11-26T17:41:14.071Z"
+      "hash": "c367350d99ec1b4bbb712e18a906c10cd6be7f1a",
+      "translatedAt": "2026-12-04T15:51:22.875Z"
     },
     "huggingface_hub/guides/jobs.md": {
-      "hash": "3e1db035d86e993c8af9a24a88461b83dfdf84f3",
-      "translatedAt": "2026-11-26T17:41:38.769Z"
+      "hash": "45161a9c4ec344d691517e9d9cbdac77e4c0092e",
+      "translatedAt": "2026-12-04T15:50:27.808Z"
     },
     "huggingface_hub/guides/model-cards.md": {
-      "hash": "371f735a44d704624c7517bc138336b30a445e92",
-      "translatedAt": "2026-11-26T17:41:45.169Z"
+      "hash": "4db02b29ae13d9718863e165fa35656066901cbc",
+      "translatedAt": "2026-12-04T15:50:41.053Z"
     },
     "huggingface_hub/guides/manage-spaces.md": {
-      "hash": "f4bccced8412e6a348408fd899c556c2af3e28b7",
-      "translatedAt": "2026-11-26T17:41:47.886Z"
+      "hash": "d6c118e2a50845fd5be5b2a2fe032e775b42b699",
+      "translatedAt": "2026-12-04T15:50:54.349Z"
     },
     "huggingface_hub/guides/cli.md": {
       "hash": "b6cbaa08414f7487a5a6075d83280e14521db2b3",
       "translatedAt": "2026-11-26T17:41:32.978Z"
     },
     "huggingface_hub/guides/search.md": {
-      "hash": "a967cd68b1b27670aa1512cdc4fd03047133eb04",
-      "translatedAt": "2026-11-26T17:41:59.455Z"
+      "hash": "457b5f199e21ed9a6db9dba4c16b5b9b20b9bf17",
+      "translatedAt": "2026-12-04T15:51:00.056Z"
     },
     "huggingface_hub/guides/repository.md": {
-      "hash": "8a05f635a7c0064e1b462e6db4898e69995370cd",
-      "translatedAt": "2026-11-26T17:41:56.637Z"
+      "hash": "5ab032acab999389ed13688f2f1c4b3a78454115",
+      "translatedAt": "2026-12-04T15:50:57.818Z"
     },
     "huggingface_hub/guides/sandbox.md": {
-      "hash": "8486ac9083f98ab159be43186b7ba578ab3a2bdc",
-      "translatedAt": "2026-11-26T17:42:05.852Z"
+      "hash": "20b0bd4de4e2cc93c7a493d99f8d69f6d8d8ee69",
+      "translatedAt": "2026-12-04T15:51:02.755Z"
     },
     "huggingface_hub/guides/manage-cache.md": {
-      "hash": "2c547aba6029c9d2bb5c474e69ecc74391dcd742",
-      "translatedAt": "2026-11-26T17:41:58.897Z"
+      "hash": "249f5a21de4545925a1cda297b027b3d89e40c2c",
+      "translatedAt": "2026-12-04T15:50:38.069Z"
     },
     "huggingface_hub/package_reference/authentication.md": {
-      "hash": "68152e21cb0681b82f6e125dba0986e581010847",
-      "translatedAt": "2026-11-26T17:42:14.142Z"
+      "hash": "049f53841072f1f95c8b76205f00a2f9c46092ec",
+      "translatedAt": "2026-12-04T15:51:15.271Z"
     },
     "huggingface_hub/guides/webhooks.md": {
-      "hash": "35a7dd06e45375de6262b8ef07c690ab0daf13eb",
-      "translatedAt": "2026-11-26T17:42:10.705Z"
+      "hash": "b47aceb961327b4ddfc77bcde349bffc71023ce1",
+      "translatedAt": "2026-12-04T15:51:08.100Z"
     },
     "huggingface_hub/guides/upload.md": {
-      "hash": "bde3fbae2632e8635216f1f4b240a434251cf624",
-      "translatedAt": "2026-11-26T17:42:23.290Z"
+      "hash": "02b8a7f0bc6a5e0b80cd26a4612f2339b1ac3bc2",
+      "translatedAt": "2026-12-04T15:52:28.770Z"
     },
     "huggingface_hub/package_reference/cache.md": {
       "hash": "cc1b1b551447e83249828e04f303f33281d0df4e",
@@ -1193,8 +1193,8 @@
       "translatedAt": "2026-11-26T17:42:30.180Z"
     },
     "huggingface_hub/package_reference/community.md": {
-      "hash": "8bcecc70956931d32e40e821ffa1d8514c36efd0",
-      "translatedAt": "2026-11-26T17:42:39.628Z"
+      "hash": "2e405f755e05852f76a260d4a9bc8e92fa6d9577",
+      "translatedAt": "2026-12-04T15:51:26.585Z"
     },
     "huggingface_hub/package_reference/dataclasses.md": {
       "hash": "9e1dfda8153883b27d04cbf04d14ba85936a0d3c",
@@ -1205,76 +1205,76 @@
       "translatedAt": "2026-11-26T17:42:40.766Z"
     },
     "huggingface_hub/package_reference/environment_variables.md": {
-      "hash": "77885975b1b5a3c0bcc5246284b875435e21401d",
-      "translatedAt": "2026-11-26T17:42:59.905Z"
+      "hash": "2d8b5980f276685670145192bbca63fe945d3948",
+      "translatedAt": "2026-12-04T15:51:47.781Z"
     },
     "huggingface_hub/package_reference/file_download.md": {
-      "hash": "dea48e520e70d2f657d002b37c5944f381fbff6b",
-      "translatedAt": "2026-11-26T17:43:10.552Z"
+      "hash": "40e2849def03fee3a218dc32b8aa8a30c4c1d11a",
+      "translatedAt": "2026-12-04T15:51:48.003Z"
     },
     "huggingface_hub/package_reference/hf_file_system.md": {
       "hash": "780eb1fb3bff78d912934ca8c8a3a0de55f97046",
       "translatedAt": "2026-11-26T17:43:21.785Z"
     },
     "huggingface_hub/package_reference/hf_uris.md": {
-      "hash": "33fcacc88c585b25bc03797ac2031db11895deb2",
-      "translatedAt": "2026-11-26T17:43:35.520Z"
+      "hash": "8e20656062966e3570809312ea8507d31c606925",
+      "translatedAt": "2026-12-04T15:51:57.828Z"
     },
     "huggingface_hub/package_reference/inference_endpoints.md": {
-      "hash": "64d1ec81f3656e6fdfd963b1ad4df79999b25d38",
-      "translatedAt": "2026-11-26T17:45:44.899Z"
+      "hash": "9ed68d014548dc7c29a048aa5a262090f66671b0",
+      "translatedAt": "2026-12-04T15:51:59.373Z"
     },
     "huggingface_hub/package_reference/inference_types.md": {
       "hash": "75ed6ac764a65d94249f0083ce3cc962454c1421",
       "translatedAt": "2026-11-26T17:46:13.238Z"
     },
     "huggingface_hub/package_reference/jobs.md": {
-      "hash": "10008074f907edd7d92da399108cffd321030523",
-      "translatedAt": "2026-11-26T17:46:06.146Z"
+      "hash": "9689b1e78cc1c4e3bc6b74f0187279763f15b614",
+      "translatedAt": "2026-12-04T15:52:10.812Z"
     },
     "huggingface_hub/package_reference/mcp.md": {
-      "hash": "7a0fadcd59c9e66d034513c1183947546b1a2ac1",
-      "translatedAt": "2026-11-26T17:46:13.832Z"
+      "hash": "3d26aa3dc6448ef972fa67c55eb0bbda546b2865",
+      "translatedAt": "2026-12-04T15:52:10.011Z"
     },
     "huggingface_hub/package_reference/mixins.md": {
-      "hash": "124c9bce42b1b907a0dfa16eae97b5f38ac469fc",
-      "translatedAt": "2026-11-26T17:46:28.887Z"
+      "hash": "e5b0020556e45a890b9ecdd823df67644edd679e",
+      "translatedAt": "2026-12-04T15:52:39.775Z"
     },
     "huggingface_hub/package_reference/oauth.md": {
-      "hash": "140792f3b173480a07ba6b3470b4cab296a2bb08",
-      "translatedAt": "2026-11-26T17:46:20.457Z"
+      "hash": "346febc8c748971081ed910c85132da6d67321ff",
+      "translatedAt": "2026-12-04T15:52:15.000Z"
     },
     "huggingface_hub/package_reference/sandbox.md": {
-      "hash": "a0cafa7c0e0e7c49f2130af17c2076d72671493c",
-      "translatedAt": "2026-11-26T17:46:41.821Z"
+      "hash": "08ca0450827f8fea4c810e8c8d3cd312236a8945",
+      "translatedAt": "2026-12-04T15:52:32.489Z"
     },
     "huggingface_hub/package_reference/inference_client.md": {
       "hash": "ff0c425510dc5c704eeba69b13c6327dca43dc31",
       "translatedAt": "2026-11-26T17:45:26.891Z"
     },
     "huggingface_hub/package_reference/cli.md": {
-      "hash": "d9a7bfa60ccae7be2be5e5242ee9228a3430ff9e",
-      "translatedAt": "2026-11-26T17:45:57.950Z"
+      "hash": "0fb8d891aea35d558a672f62a6276b7a0dbba93f",
+      "translatedAt": "2026-12-04T15:51:31.162Z"
     },
     "huggingface_hub/package_reference/space_runtime.md": {
-      "hash": "f935e8ac1dbf262f908b84d8b60e689d55692540",
-      "translatedAt": "2026-11-26T17:46:46.238Z"
+      "hash": "e98ccc7cc8ba9b015b1d379b1edca681a2f071e5",
+      "translatedAt": "2026-12-04T15:52:39.776Z"
     },
     "huggingface_hub/package_reference/serialization.md": {
-      "hash": "1dbb38de4e9653de6ebbf0686a3028383f82279f",
-      "translatedAt": "2026-11-26T17:46:56.721Z"
+      "hash": "f86228fd3213f81630bace505cdf0f892f9f66f4",
+      "translatedAt": "2026-12-04T15:52:58.911Z"
     },
     "huggingface_hub/package_reference/tensorboard.md": {
-      "hash": "bc5f0cfc0e16e34a39946a1823d3f4e6099145a9",
-      "translatedAt": "2026-11-26T17:46:50.095Z"
+      "hash": "7c40152044352a5a86f7df70341620c73dfcf3b6",
+      "translatedAt": "2026-12-04T15:52:47.141Z"
     },
     "huggingface_hub/package_reference/webhooks_server.md": {
       "hash": "fcbf292b7710fefd5cfa9154accd479b15be4a04",
       "translatedAt": "2026-11-26T17:47:05.913Z"
     },
     "huggingface_hub/quick-start.md": {
-      "hash": "c9ca89fccbafd97876cab3675f8003763df8ad11",
-      "translatedAt": "2026-11-26T17:47:16.290Z"
+      "hash": "764beee461fe6bc51315b2b2a9bd42bb5f218515",
+      "translatedAt": "2026-12-04T15:52:52.605Z"
     },
     "accelerate/basic_tutorials/install.md": {
       "hash": "2a94bc602eb036d4129c563a0371a1acfd2a5021",
@@ -1297,8 +1297,8 @@
       "translatedAt": "2026-11-17T16:49:42.869Z"
     },
     "cli/index.md": {
-      "hash": "a587da8ad95519ae96ebb2db58767000a13750b9",
-      "translatedAt": "2026-11-26T17:47:18.824Z"
+      "hash": "8f4564cd9e84a3663de811a839108215ccf1a415",
+      "translatedAt": "2026-12-04T15:53:43.143Z"
     },
     "accelerate/basic_tutorials/migration.md": {
       "hash": "0d8251cfff5162f59b08fffd615284fc76c1cc3e",
@@ -1373,8 +1373,8 @@
       "translatedAt": "2026-11-17T16:50:12.973Z"
     },
     "huggingface_hub/package_reference/utilities.md": {
-      "hash": "97c0584a2df9471b262583f40fb18a36152f9dcf",
-      "translatedAt": "2026-11-26T17:47:15.321Z"
+      "hash": "07ad272d40cfc426bb62a4fdbe97d17d30954bad",
+      "translatedAt": "2026-12-04T15:53:04.992Z"
     },
     "accelerate/package_reference/deepspeed.md": {
       "hash": "203435458a76f5e341423591b67f350dc0a203ce",
@@ -1785,8 +1785,8 @@
       "translatedAt": "2026-12-02T04:17:59.182Z"
     },
     "peft/package_reference/trainable_tokens.md": {
-      "hash": "fe6bcd1cbdede6317cf23f53eab515cfca7de978",
-      "translatedAt": "2026-08-11T13:58:28.660Z"
+      "hash": "4da0bc9d2861388c64481c4d66670f0f6fa60db5",
+      "translatedAt": "2026-12-04T15:53:02.789Z"
     },
     "peft/package_reference/tinylora.md": {
       "hash": "cf85cf329fd03bbdc6f0ea9f4e2fcc4ab92949c1",
@@ -1797,48 +1797,48 @@
       "translatedAt": "2026-12-02T04:18:06.746Z"
     },
     "peft/package_reference/unilora.md": {
-      "hash": "a1f68a136d5a2d9824a057ae21bf2f357f9face1",
-      "translatedAt": "2026-08-11T13:58:30.916Z"
+      "hash": "ba5780ab456dd0588f5cf221f298871c14648b11",
+      "translatedAt": "2026-12-04T15:53:11.549Z"
     },
     "peft/package_reference/tuners.md": {
-      "hash": "9b1184e25ad7543fa54e633a192120dff5b29673",
-      "translatedAt": "2026-08-11T13:58:32.572Z"
+      "hash": "90a2cbefeabbb96ccc7884ab335fd34953bda592",
+      "translatedAt": "2026-12-04T15:53:11.368Z"
     },
     "peft/package_reference/vblora.md": {
-      "hash": "a3e6b61752cbf73635bb2d318a02952e1dccfcd0",
-      "translatedAt": "2026-08-11T13:58:32.868Z"
+      "hash": "361f2b46e8c1f2f0db7ec5979a935a484017d128",
+      "translatedAt": "2026-12-04T15:53:19.307Z"
     },
     "peft/package_reference/vera.md": {
-      "hash": "1103464b8a28c0dcbd4deddaa320aa5467d7705b",
-      "translatedAt": "2026-08-11T13:58:34.071Z"
+      "hash": "54163a9daecc6a719fd0e1f89b8f97a0f08283d4",
+      "translatedAt": "2026-12-04T15:53:19.435Z"
     },
     "peft/quickstart.md": {
-      "hash": "95f73f9fc47bf9503b26ec2c1ef9de8a04c3195f",
-      "translatedAt": "2026-08-11T13:58:34.332Z"
+      "hash": "f091534de118592cfd7813c910ead863494119ad",
+      "translatedAt": "2026-12-04T15:53:37.143Z"
     },
     "peft/package_reference/waveft.md": {
-      "hash": "b3069494574402a5bfd7ba638181cda3e8cdd83f",
-      "translatedAt": "2026-08-11T13:58:34.870Z"
+      "hash": "8a110b9c0a19df7e1069657f251a3625b49c4a53",
+      "translatedAt": "2026-12-04T15:53:27.311Z"
     },
     "trl/installation.md": {
-      "hash": "fa94f28edc84f457ada22945a4e5b9de201c5050",
-      "translatedAt": "2026-08-11T13:58:35.058Z"
+      "hash": "79190ebb76f64713a20127da4a1df47bbc8c212d",
+      "translatedAt": "2026-12-04T15:53:31.742Z"
     },
     "peft/package_reference/xlora.md": {
-      "hash": "f64e8de39b8304f3f2a826372c40259b71266b95",
-      "translatedAt": "2026-08-11T13:58:35.889Z"
+      "hash": "13df1b13cb12ee08b19a2c86b405d4343010d146",
+      "translatedAt": "2026-12-04T15:53:27.167Z"
     },
     "trl/index.md": {
-      "hash": "40e81d61f9a3f0095c768af216abd0d7e50529d0",
-      "translatedAt": "2026-08-11T13:58:36.160Z"
+      "hash": "874ed046b22dff14ca834bcec37aea619300b340",
+      "translatedAt": "2026-12-04T15:53:30.909Z"
     },
     "peft/package_reference/lora.md": {
       "hash": "6b6e44558e3e37a1346af1eebeffeba112313f5c",
       "translatedAt": "2026-12-02T04:18:13.179Z"
     },
     "trl/a2po_trainer.md": {
-      "hash": "05abbbca0ac6d76b98a15a3c059fea9e65a881fc",
-      "translatedAt": "2026-08-11T13:58:39.765Z"
+      "hash": "c00aeee547db7dce988d863a8a592f3aa47a6cdb",
+      "translatedAt": "2026-12-04T15:53:38.094Z"
     },
     "trl/bco_trainer.md": {
       "hash": "c4431a180194ffca5cc01820373de3f95c9c3a09",
@@ -2001,16 +2001,16 @@
       "translatedAt": "2026-08-11T13:59:27.535Z"
     },
     "hub/jobs-images.md": {
-      "hash": "6af18b1fa4cd6db5cf686e270164c7d3a3f507ea",
-      "translatedAt": "2026-11-30T20:10:42.725Z"
+      "hash": "ef2804202b2a1bcbd02a52b6f9eaa6d73bad9129",
+      "translatedAt": "2026-12-04T15:48:51.528Z"
     },
     "huggingface_hub/concepts/migration_v2.md": {
-      "hash": "758cae679d4c6a1823151b68a3e597a8a9e224d4",
-      "translatedAt": "2026-11-26T17:40:21.824Z"
+      "hash": "6f92fac19e2c7490cb8951f7240b941b3af94cb9",
+      "translatedAt": "2026-12-04T15:49:34.728Z"
     },
     "hub/jobs-training.md": {
-      "hash": "396107a367851581851605e874f2099cf2f5616e",
-      "translatedAt": "2026-11-30T20:11:08.171Z"
+      "hash": "def6bb4a5cc23ec655e4f916be83180e1164a228",
+      "translatedAt": "2026-12-04T15:49:00.856Z"
     },
     "hub/webhooks-guide-bucket-jobs.md": {
       "hash": "8ce861949f4bcdf61837e541d53f9b8629af01fc",
@@ -2057,8 +2057,8 @@
       "translatedAt": "2026-11-30T20:12:16.305Z"
     },
     "hub/enterprise-nightwatch.md": {
-      "hash": "2c4a68b84ff48051b14f5e92d601febdac774e43",
-      "translatedAt": "2026-11-30T20:10:11.258Z"
+      "hash": "36941bd915da8a87de438b7afc40d8f81eed01fe",
+      "translatedAt": "2026-12-04T15:48:41.056Z"
     },
     "hub/audit-logs-streaming.md": {
       "hash": "56aa7f5a994de6997b7a2bab7ea23d17cc45b8bd",
@@ -2119,12 +2119,32 @@
       "hash": "877f5e4f250996f2e5561fce54420090af5d9919",
       "translatedAt": "2026-11-30T20:17:21.002Z",
       "failed": true
+    },
+    "hub/containers-access.md": {
+      "hash": "6d56a313216a937b92a1bf04f75374afbd754a15",
+      "translatedAt": "2026-12-04T15:48:39.827Z"
+    },
+    "hub/formal-proofs.md": {
+      "hash": "4e39de8e406b5459b1c24873993e08ba7702e91e",
+      "translatedAt": "2026-12-04T15:48:43.353Z"
+    },
+    "huggingface_hub/llms-full/how-to-guides.txt.md": {
+      "hash": "de4da30d33384166091d73106770896d9ac34dc6",
+      "translatedAt": "2026-12-04T15:51:09.315Z"
+    },
+    "peft/package_reference/warnings.md": {
+      "hash": "e3c6c8e3a0c2b74f5c24234199048838be42770d",
+      "translatedAt": "2026-12-04T15:53:21.197Z"
+    },
+    "trl/amd_gpus.md": {
+      "hash": "41afdd6cd9786994116d45e729e112405a003f17",
+      "translatedAt": "2026-12-04T15:53:38.093Z"
     }
   },
-  "updatedAt": "2026-12-03T08:54:18.173Z",
+  "updatedAt": "2026-12-04T15:53:43.143Z",
   "stats": {
-    "translated": 11,
-    "skipped": 389,
+    "translated": 70,
+    "skipped": 330,
     "failed": 0,
     "total": 400
   }

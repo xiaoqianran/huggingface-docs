@@ -1,223 +1,182 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 与讨论和 Pull 请求交互
+# 与讨论和 Pull 请求互动
 
-查看[HfApi](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi)文档页面以获取启用方法的参考
-与 Hub 上的 Pull 请求和讨论进行交互。
+`huggingface_hub` 库提供了一个 Python 接口来与 Hub 上的 Pull 请求和讨论进行交互。
+参观[the dedicated documentation page](https://huggingface.co/docs/hub/repositories-pull-requests-discussions)
+更深入地了解 Hub 上的讨论和拉取请求是什么，以及它们在幕后如何工作。
 
-- [get_repo_discussions()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_repo_discussions)
-- [get_discussion_details()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_discussion_details)
-- [create_discussion()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_discussion)
-- [create_pull_request()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_pull_request)
-- [rename_discussion()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.rename_discussion)
-- [comment_discussion()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.comment_discussion)
-- [edit_discussion_comment()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.edit_discussion_comment)
-- [change_discussion_status()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.change_discussion_status)
-- [merge_pull_request()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.merge_pull_request)
+## 从中心检索讨论和拉取请求
 
-## 数据结构[[huggingface_hub.Discussion]]
-
-#### Huggingface_hub.Discussion[[huggingface_hub.Discussion]]
+`HfApi` 类允许您检索给定存储库上的讨论和拉取请求：
 
 ```python
-huggingface_hub.Discussion(title: str, status: typing.Literal['open', 'closed', 'merged', 'draft'], num: int, repo_id: str, repo_type: str, author: str, is_pull_request: bool, created_at: datetime, endpoint: str)
+>>> from huggingface_hub import get_repo_discussions
+>>> for discussion in get_repo_discussions(repo_id="bigscience/bloom"):
+...     print(f"{discussion.num} - {discussion.title}, pr: {discussion.is_pull_request}")
+
+# 11 - Add Flax weights, pr: True
+# 10 - Update README.md, pr: True
+# 9 - Training languages in the model card, pr: True
+# 8 - Update tokenizer_config.json, pr: True
+# 7 - Slurm training script, pr: False
+[...]
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L20)
-
-**参数：**
-
-title (`str`) : 讨论/拉取请求的标题
-
-status (`str`) ：讨论/拉取请求的状态。它必须是以下之一： * `"open"` * `"closed"` * `"merged"` （仅适用于 Pull 请求） * `"draft"` （仅适用于 Pull 请求）
-
-num (`int`) ：讨论/拉取请求的数量。
-
-repo_id (`str`) ：打开讨论/拉取请求的存储库的 ID (`"{namespace}/{repo_name}"`)。
-
-repo_type (`str`) ：打开讨论/拉取请求的存储库的类型。可能的值为：`"model"`、`"dataset"`、`"space"`。
-
-作者 (`str`) ：讨论/拉取请求作者的用户名。如果用户此后已被删除，则可以是`"deleted"`。
-
-is_pull_request (`bool`) ：这是否是拉取请求。
-
-created_at (`datetime`) ：创建讨论/拉取请求的`datetime`。端点（`str`）：集线器的端点。默认为 https://huggingface.co。
-
-git_reference (`str`, *可选*) ：（属性）如果这是拉取请求，则可以推送更改的 Git 引用，否则为 `None`。
-
-url (`str`) ：（属性）Hub 上讨论的 URL。
-
-集线器上的讨论或拉取请求。
-
-该数据类不打算直接实例化。
-
-#### Huggingface_hub.DiscussionWithDetails[[huggingface_hub.DiscussionWithDetails]]
+`HfApi.get_repo_discussions` 支持按作者、类型（Pull Request 或 Discussion）和状态（`open` 或 `closed`）进行过滤：
 
 ```python
-huggingface_hub.DiscussionWithDetails(title: str, status: typing.Literal['open', 'closed', 'merged', 'draft'], num: int, repo_id: str, repo_type: str, author: str, is_pull_request: bool, created_at: datetime, endpoint: str, events: list, conflicting_files: list[str] | bool | None, target_branch: str | None, merge_commit_oid: str | None, diff: str | None, diff_url: str | None = None)
+>>> from huggingface_hub import get_repo_discussions
+>>> for discussion in get_repo_discussions(
+...    repo_id="bigscience/bloom",
+...    author="ArthurZ",
+...    discussion_type="pull_request",
+...    discussion_status="open",
+... ):
+...     print(f"{discussion.num} - {discussion.title} by {discussion.author}, pr: {discussion.is_pull_request}")
+
+# 19 - Add Flax weights by ArthurZ, pr: True
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L88)
-
-**参数：**
-
-title (`str`) : 讨论/拉取请求的标题
-
-status (`str`) ：讨论/拉取请求的状态。它可以是以下之一： * `"open"` * `"closed"` * `"merged"` （仅适用于 Pull 请求） * `"draft"` （仅适用于 Pull 请求）
-
-num (`int`) ：讨论/拉取请求的数量。
-
-repo_id (`str`) ：打开讨论/拉取请求的存储库的 ID (`"{namespace}/{repo_name}"`)。
-
-repo_type (`str`) ：打开讨论/拉取请求的存储库的类型。可能的值为：`"model"`、`"dataset"`、`"space"`。
-
-作者 (`str`) ：讨论/拉取请求作者的用户名。如果用户此后已被删除，则可以是`"deleted"`。
-
-is_pull_request (`bool`) ：这是否是拉取请求。created_at (`datetime`) ：创建讨论/拉取请求的`datetime`。
-
-events (`list` of [DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent)) ：此讨论或 Pull 请求中的 `DiscussionEvents` 列表。
-
-冲突文件（`Union[list[str], bool, None]`，*可选*）：冲突文件列表（如果这是拉取请求）。 `None` 如果 `self.is_pull_request` 是 `False`。 `True` 如果存在冲突文件但无法检索列表。
-
-target_branch (`str`, *可选*) ：如果这是拉取请求，则要将更改合并到的分支。 `None` 如果 `self.is_pull_request` 是 `False`。
-
-merge_commit_oid (`str`, *可选*) ：如果这是合并的拉取请求，则将其设置为合并提交的 OID / SHA，否则为 `None`。
-
-diff (`str`, *可选*) ：如果这是 Pull Request 则为 git diff，否则为 `None`。
-
-diff_url (`str`, *可选*) ：如果这是拉取请求，则获取 git diff 的 URL，否则为 `None`。
-
-端点（`str`）：集线器的端点。默认为 https://huggingface.co。
-
-git_reference (`str`, *可选*) ：（属性）如果这是拉取请求，则可以推送更改的 Git 引用，否则为 `None`。
-
-url (`str`) ：（属性）Hub 上讨论的 URL。
-
-[Discussion](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.Discussion) 的子类。
-
-#### Huggingface_hub.DiscussionEvent[[huggingface_hub.DiscussionEvent]]
+`HfApi.get_repo_discussions` 返回一个 [generator](https://docs.python.org/3.7/howto/functional.html#generators)，产生
+[Discussion](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.Discussion) 对象。要将所有讨论放在一个列表中，请运行：
 
 ```python
-huggingface_hub.DiscussionEvent(id: str, type: str, created_at: datetime, author: str, _event: dict)
+>>> from huggingface_hub import get_repo_discussions
+>>> discussions_list = list(get_repo_discussions(repo_id="bert-base-uncased"))
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L158)**参数：**
-
-id (`str`) ：事件的ID。十六进制字符串。
-
-type (`str`) ：事件的类型。
-
-created_at (`datetime`) ：一个[⟦T71⟧](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime)对象，保存事件的创建时间戳。
-
-作者 (`str`) ：讨论/拉取请求作者的用户名。如果此后用户已被删除，则可以是`"deleted"`。
-
-讨论或拉取请求中的事件。
-
-使用具体类：
-* [DiscussionComment](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionComment)
-* [DiscussionStatusChange](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionStatusChange)
-* [DiscussionCommit](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionCommit)
-* [DiscussionTitleChange](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionTitleChange)
-
-#### Huggingface_hub.DiscussionComment[[huggingface_hub.DiscussionComment]]
+[HfApi.get_repo_discussions()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_repo_discussions) 返回的 [Discussion](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.Discussion) 对象包含以下内容的高级概述：
+讨论或拉取请求。您还可以使用[HfApi.get_discussion_details()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_discussion_details)获取更详细的信息：
 
 ```python
-huggingface_hub.DiscussionComment(id: str, type: str, created_at: datetime, author: str, _event: dict, content: str, edited: bool, hidden: bool)
+>>> from huggingface_hub import get_discussion_details
+
+>>> get_discussion_details(
+...     repo_id="bigscience/bloom",
+...     discussion_num=2
+... )
+DiscussionWithDetails(
+    num=2,
+    author='meg',
+    title='Updates the BLOOM model card to sync with the updated https://github.com/bigscience-workshop/model_card',
+    status='merged',
+    is_pull_request=True,
+    events=[
+        DiscussionComment(type='comment', author='meg', ...),
+        DiscussionCommit(type='commit', author='meg', summary='Updates the BLOOM model card to sync with the updated https://github.com/bigscience-workshop/model_card', oid='bec8ba3575dbd338dea1dc36044e8d54aba46c50'),
+        DiscussionStatusChange(type='status-change', author='christopher', ...),
+    ],
+    conflicting_files=[],
+    target_branch='refs/heads/main',
+    merge_commit_oid='472cdd092313db8be202416a1282155d14988c30',
+    diff=None,
+)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L191)
+[HfApi.get_discussion_details()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_discussion_details) 返回一个 [DiscussionWithDetails](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionWithDetails) 对象，它是 [Discussion](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.Discussion) 的子类
+有关讨论或拉取请求的更多详细信息。信息包括所有评论、状态更改、
+并通过 `DiscussionWithDetails.events` 重命名讨论。
 
-**参数：**
+如果是 Pull 请求，您可以使用 `DiscussionWithDetails.diff` 检索原始 git diff。所有的提交
+Pull 请求列在`DiscussionWithDetails.events` 中。## 以编程方式创建和编辑讨论或拉取请求
 
-id (`str`) ：事件的 ID。十六进制字符串。
+[HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) 类还提供了创建和编辑讨论和拉取请求的方法。
+您将需要一个[access token](https://huggingface.co/docs/hub/security-tokens)来创建和编辑讨论
+或拉取请求。
 
-type (`str`) ：事件的类型。
+对 Hub 上的存储库提出更改建议的最简单方法是通过 [create_commit()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_commit) API：只需
+将`create_pr`参数设置为`True`。此参数也可用于包装 [create_commit()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_commit) 的其他方法：
 
-created_at (`datetime`) ：一个[⟦T77⟧](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime)对象，保存事件的创建时间戳。
-
-作者 (`str`) ：讨论/拉取请求作者的用户名。如果此后用户已被删除，则可以是`"deleted"`。
-
-content (`str`) : 评论的原始 Markdown 内容。提及、链接和图像不会呈现。
-
-已编辑(`bool`)：此评论是否已被编辑。
-
-hidden (`bool`) : 该评论是否被隐藏。
-
-讨论/拉取请求中的评论。
-
-[DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent) 的子类。#### Huggingface_hub.DiscussionStatusChange[[huggingface_hub.DiscussionStatusChange]]
+    * [upload_file()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file)
+    * [upload_folder()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder)
+    * [delete_file()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.delete_file)
+    * [delete_folder()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.delete_folder)
+    * [metadata_update()](/docs/huggingface_hub/v2.6.0/en/package_reference/cards#huggingface_hub.metadata_update)
 
 ```python
-huggingface_hub.DiscussionStatusChange(id: str, type: str, created_at: datetime, author: str, _event: dict, new_status: str)
+>>> from huggingface_hub import metadata_update
+
+>>> metadata_update(
+...     repo_id="username/repo_name",
+...     metadata={"tags": ["computer-vision", "awesome-model"]},
+...     create_pr=True,
+... )
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L246)
-
-**参数：**
-
-id (`str`) ：事件的ID。十六进制字符串。
-
-type (`str`) ：事件的类型。
-
-created_at (`datetime`) ：一个[⟦T86⟧](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime)对象，保存事件的创建时间戳。
-
-作者 (`str`) ：讨论/拉取请求作者的用户名。如果此后用户已被删除，则可以是`"deleted"`。
-
-new_status (`str`) ：更改后讨论/拉取请求的状态。它可以是以下之一： * `"open"` * `"closed"` * `"merged"` （仅适用于拉取请求）
-
-讨论/拉取请求中的状态更改。
-
-[DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent) 的子类。
-
-#### Huggingface_hub.DiscussionCommit[[huggingface_hub.DiscussionCommit]]
+您还可以使用 [HfApi.create_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_discussion)（分别为 [HfApi.create_pull_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_pull_request)）在存储库上创建讨论（分别为 Pull 请求）。
+如果您需要在本地处理更改，以这种方式打开拉取请求可能会很有用。以这种方式打开的 Pull 请求将处于 `"draft"` 模式。
 
 ```python
-huggingface_hub.DiscussionCommit(id: str, type: str, created_at: datetime, author: str, _event: dict, summary: str, oid: str)
+>>> from huggingface_hub import create_discussion, create_pull_request
+
+>>> create_discussion(
+...     repo_id="username/repo-name",
+...     title="Hi from the huggingface_hub library!",
+...     token="<insert your access token here>",
+... )
+DiscussionWithDetails(...)
+
+>>> create_pull_request(
+...     repo_id="username/repo-name",
+...     title="Hi from the huggingface_hub library!",
+...     token="<insert your access token here>",
+... )
+DiscussionWithDetails(..., is_pull_request=True)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L274)
+管理 Pull 请求和讨论可以完全使用 [HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) 类来完成。例如：
 
-**参数：**
+    * [comment_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.comment_discussion) 添加评论
+    * [edit_discussion_comment()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.edit_discussion_comment) 编辑评论
+    * [rename_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.rename_discussion) 重命名讨论或 Pull 请求
+    * [change_discussion_status()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.change_discussion_status) 打开或关闭讨论/拉取请求
+    * [merge_pull_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.merge_pull_request) 合并 Pull 请求
+    * [upload_attachment()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_attachment) 上传图像或视频并将其 URL 嵌入描述或评论中请访问 [HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) 文档页面，获取所有可用方法的详尽参考。
 
-id (`str`) ：事件的 ID。十六进制字符串。
+## 从 CLI 管理讨论和拉取请求
 
-type (`str`) ：事件的类型。
+上述所有操作也可以通过 `hf discussions` 从命令行进行。这对于
+脚本、CI 管道或快速交互，无需编写 Python 代码。
 
-created_at (`datetime`) ：一个[⟦T96⟧](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime)对象，保存事件的创建时间戳。
+```bash
+# List open discussions and PRs on a repo
+hf discussions list bigscience/bloom
 
-作者 (`str`) ：讨论/拉取请求作者的用户名。如果此后用户已被删除，则可以是`"deleted"`。
+# List discussions on a dataset repo
+hf discussions list nebius/SWE-rebench-V2 --type dataset
 
-摘要 (`str`) ：提交的摘要。
+# Get info for a specific discussion, including its comment thread
+hf discussions info bigscience/bloom 2
 
-oid (`str`) ：提交的 OID / SHA，作为十六进制字符串。
+# Create a new discussion
+hf discussions create username/repo-name --title "Bug report" --body "Description here"
 
-拉取请求中的提交。[DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent) 的子类。
+# Create a pull request
+hf discussions create username/repo-name --title "Fix typo" --pull-request
 
-#### Huggingface_hub.DiscussionTitleChange[[huggingface_hub.DiscussionTitleChange]]
+# Comment on a discussion or PR
+hf discussions comment username/repo-name 5 --body "LGTM!"
 
-```python
-huggingface_hub.DiscussionTitleChange(id: str, type: str, created_at: datetime, author: str, _event: dict, old_title: str, new_title: str)
+# Attach a screenshot to a comment
+hf discussions comment username/repo-name 5 --body "Here is the fix:" --attach screenshot.png
+
+# Merge a pull request
+hf discussions merge username/repo-name 5 --yes
+
+# Show the diff of a pull request
+hf discussions diff username/repo-name 5
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L301)
+有关选项的完整列表，请运行 `hf discussions --help` 或参阅 [CLI reference](./cli#hf-discussions)。
 
-**参数：**
+## 将更改推送到拉取请求
 
-id (`str`) ：事件的 ID。十六进制字符串。
+*即将推出！*
 
-type (`str`) ：事件的类型。
+## 另请参阅
 
-created_at (`datetime`) ：一个[⟦T104⟧](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime)对象，保存事件的创建时间戳。
+如需更详细的参考，请访问 [Discussions and Pull Requests](../package_reference/community) 和 [hf_api](../package_reference/hf_api) 文档页面。
 
-作者 (`str`) ：讨论/拉取请求作者的用户名。如果此后用户已被删除，则可以是`"deleted"`。
-
-old_title (`str`) ：讨论/拉取请求的先前标题。
-
-new_title (`str`) ：新标题。
-
-讨论/拉取请求中的重命名事件。
-
-[DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent) 的子类。
-
-### 身份验证
-https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/authentication.md
+### 收藏
+https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/collections.md

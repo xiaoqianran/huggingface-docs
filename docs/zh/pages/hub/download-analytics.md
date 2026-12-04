@@ -89,7 +89,7 @@ https://huggingface.co/docs/hub/rate-limits.md
 
 以下是基于您的计划的当前费率限制（25 年 9 月）：
 
-|计划|应用程序接口 |旋转变压器 |页数 |
+|计划|应用程序接口 |旋转变压器|页数 |
 | ---------------------------------------------------------------------------------- | -------- | ---------| ------ |
 |匿名用户（每个 IP 地址）|第 500 章3,000 \* | | 3,000 100 \* | 100
 |免费用户| 1,000 \* | | 1,000 5,000 \* | | 5,000第200章
@@ -112,7 +112,7 @@ https://huggingface.co/docs/hub/rate-limits.md
 
 这是用户受到速率限制的首要原因，并且是一个非常容易解决的问题。
 
-尽管通过了`HF_TOKEN`，如果您仍然受到费率限制，您可以：- 将您的请求分散在更长的时间内
+尽管通过了`HF_TOKEN`，如果您仍然受到费率限制，您可以：- 将您的请求分散到更长的时间内
 - 尽可能用解析器调用替换集线器 API 调用（解析器速率限制更高且更优化）。
 - 升级到 PRO、Team 或 Enterprise。
 
@@ -137,7 +137,7 @@ Hub Python 库[⟦T14⟧](https://huggingface.co/docs/huggingface_hub/index)（�
 
 ## 速率限制和下载带宽
 
-速率限制限制了您可以发出的请求数量。您的用户或组织计划还包括单独的 [egress allowance](./download-analytics#egress-overview)，它限制您通过 Hugging Face CDN 下载的数据量。
+速率限制限制了您可以发出的请求数量。您的用户或组织计划还包括单独的 [egress allowance](./download-analytics#egress-overview)，它限制您通过 HF CDN 下载的数据量。
 
 ### 博客文章
 https://huggingface.co/docs/hub/enterprise-blog-articles.md

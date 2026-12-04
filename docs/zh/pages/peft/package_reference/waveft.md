@@ -29,7 +29,7 @@ WaveFT目前有以下限制：
 peft.WaveFTConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, n_frequency: int = 2592, scaling: float = 25.0, wavelet_family: str = 'db1', use_idwt: bool = True, random_loc_seed: int = 777, fan_in_fan_out: bool = False, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, bias: str = 'none', modules_to_save: Optional[list[str]] = None, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None, n_frequency_pattern: Optional[dict] = <factory>, proportional_parameters: bool = False, init_weights: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/waveft/config.py#L27)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/waveft/config.py#L27)
 
 **参数：**n_Frequency (`int`)：离散小波变换 (DWT) 的可学习小波系数的数量。 'n_Frequency' 是一个大于 0 且小于或等于原始权重矩阵 (d_out * d_in) 中元素总数的整数。该参数直接控制每个适应层的可训练参数的数量。较高的“n_频率”通常会带来更好的性能，但也会增加 GPU 内存使用量，对训练速度影响较小。
 
@@ -39,9 +39,9 @@ wavelet_family (`str`) ：用于 DWT 和逆 DWT (IDWT) 的小波族（例如 'db
 
 random_loc_seed (`int`) ：用于确定全小波系数矩阵中`n_frequency`可学习小波系数的随机位置的种子。
 
-target_modules (`Union[list[str],str]`) ：模块名称列表或标识要与 WaveFT 适配的模块的正则表达式。例如，`['q_proj', 'v_proj']`或`'.*decoder.*(SelfAttention|EncDecAttention).*(q|v)$'`。目前仅支持线性图层 (`torch.nn.Linear`)。
+target_modules (`Union[list[str],str]`) ：模块名称列表或标识要与 WaveFT 适配的模块的正则表达式。例如，`['q_proj', 'v_proj']`或`'.*decoder.*(SelfAttention|EncDecAttention).*(q|v)$'`。目前，仅支持线性层（`torch.nn.Linear`）。
 
-except_modules (`Optional[Union[List[str], str]]`) ：要从 WaveFT 适配中排除的模块名称列表或正则表达式。
+except_modules (`Optional[Union[List[str], str]]`) ：模块名称列表或要从 WaveFT 适配中排除的模块的正则表达式。
 
 fan_in_fan_out (`bool`) ：如果要替换的层的权重以`(fan_in, fan_out)`格式存储，则设置为`True`。默认为`False`。偏差 (`str`) ：WaveFT 的偏差类型。可以是“无”、“全部”或“waveft_only”。 （“fourier_only”可能是一个拼写错误，如果它暗示仅对调整后的参数有偏差，则已更正为“waveft_only”）如果“waveft_only”，则偏差仅添加到 WaveFT 组件。如果为“全部”，则偏差将添加到基础组件和 WaveFT 组件中。如果为“none”，则不会添加新的偏差。
 
@@ -53,9 +53,9 @@ Layers_pattern (`Optional[Union[List[str], str]]`) ：图层名称的模式，�
 
 n_Frequency_pattern (`dict`) ：将层名称（或正则表达式）映射到特定`n_frequency`值的字典，覆盖全局`n_frequency`。示例：`{"model.decoder.layers.0.encoder_attn.k_proj": 1000}`。init_weights (`bool`) ：可学习小波系数（谱）的初始化策略。如果`True`（默认），系数将初始化为零。如果`False`，则系数根据按小因子缩放的标准正态分布进行初始化。
 
-比例参数（`bool`）：如果`True`，则`n_frequency`按比例分配给每层的`input_dim * output_dim`。默认为 `False`。注意：包含此选项是为了实验的彻底性，以便研究人员能够重现论文结果，而不是为了实际实用性，因为尚未确定有益的方案。
+比例参数（`bool`）：如果`True`，则`n_frequency`按比例分配给每层的`input_dim * output_dim`。默认为`False`。注意：包含此选项是为了实验的彻底性，以便研究人员能够重现论文结果，而不是为了实际实用性，因为尚未确定有益的方案。
 
-这是存储[WaveFTModel](/docs/peft/v0.20.0/en/package_reference/waveft#peft.WaveFTModel)配置的配置类。它用于定义
+这是存储[WaveFTModel](/docs/peft/v0.22.0/en/package_reference/waveft#peft.WaveFTModel)配置的配置类。它用于定义
 基于小波的微调 (WaveFT) 的参数，这是一种利用小波变换稀疏性的方法
 用于预训练模型的参数高效微调。
 
@@ -67,7 +67,42 @@ n_Frequency_pattern (`dict`) ：将层名称（或正则表达式）映射到特
 peft.WaveFTModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/waveft/model.py#L30)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/waveft/model.py#L30)
 
-### VerA：基于向量的随机矩阵适应
-https://huggingface.co/docs/peft/v0.20.0/package_reference/vera.md
+### 维洛拉
+https://huggingface.co/docs/peft/v0.22.0/package_reference/lora_variant_velora.md
+
+### 维洛拉
+
+> [!注意]
+> 这是 LoRA 的一个变体，因此，除非本页另有说明，LoRA 的所有可能功能都适用于此方法。[VeLoRA](https://huggingface.co/papers/2405.17991) 是一种 LoRA 变体，它通过压缩前向传递中为 LoRA 保存的激活，然后在后向传递中重建它们以实现更新规则来减少训练内存。在 PEFT 中，VeLoRA 通过 [LoraConfig](/docs/peft/v0.22.0/en/package_reference/lora#peft.LoraConfig) 上的 `velora_config` 参数配置为 LoRA 变体。
+
+```py
+from peft import LoraConfig, VeloraConfig
+
+config = LoraConfig(
+    target_modules=["q_proj", "v_proj"],
+    velora_config=VeloraConfig(
+        num_groups=64,
+        scale=0.2,
+        init_type="batch_average",
+    ),
+)
+```
+
+VeLoRA 应用于`target_modules`选择的每个LoRA层。 `num_groups` 控制压缩前输入激活深度的分割方式。如果激活深度不能被 `num_groups` 整除，VeLoRA 会在内部填充分组表示，并在重建后删除填充。 `scale` 在向后传递过程中重新调整重建的激活，`init_type` 选择如何初始化投影。
+
+使用 `batch_average_once` 从第一个训练批次初始化投影，使用 `batch_average` 从每个训练前向传递更新投影，或使用 `random` 立即从随机归一化向量初始化投影。
+
+以下是 [MetaMathQA benchmark](https://github.com/huggingface/peft/tree/main/method_comparison/MetaMathQA) 的一些结果。
+
+|变体 |训练损失|最大内存 (GiB) |令牌/秒 |
+|---|---:|---:|---:|
+|洛拉 | 0.5427 | 0.5427 27.69 | 27.69 2366.2 | 2366.2
+| LoRA + GC | 0.5426 | 0.5426 13.17 | 13.17 1671.8 | 1671.8
+| LoRA+VeLoRA | 0.5427 | 0.5427 19.94 | 19.94 2057.6 | 2057.6
+
+#### 注意事项- VeLoRA 目前仅在标准 LoRA 线性层上受支持。
+
+### 洛拉
+https://huggingface.co/docs/peft/v0.22.0/package_reference/lora.md

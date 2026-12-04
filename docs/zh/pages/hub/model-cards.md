@@ -231,7 +231,7 @@ model-index:
 
 ![arxiv:2609.19969 tag on a model page, expanded to show the paper title, View paper page and List models citing this paper](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-arxiv-tag.png)
 
-该中心还在模型页面的右侧边栏中列出了最多五篇链接的论文：
+该中心还在模型页面的右侧栏中列出了最多五篇链接的论文：
 
 ![Papers for victor/Flash-8B-GGUF section in the right sidebar of a model page, listing two linked papers with their arXiv ID, publication date and upvotes](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-papers.png)
 
@@ -249,7 +249,7 @@ model-index:
 
 ### 我可以向我的模型添加自定义标签吗？
 
-是的，您可以将自定义标签添加到模型中，方法是将它们添加到模型卡元数据中的 `tags` 字段。元数据 UI 会建议一些流行的标签，但您可以添加任何您想要的标签。例如，您可以通过添加 `finance` 标签来表明您的模型专注于金融。### 如何表明我的模型并不适合所有受众
+是的，您可以通过将自定义标签添加到模型卡元数据中的 `tags` 字段来将自定义标签添加到模型中。元数据 UI 会建议一些流行的标签，但您可以添加任何您想要的标签。例如，您可以通过添加 `finance` 标签来表明您的模型专注于金融。### 如何表明我的模型并不适合所有受众
 
 您可以将 `not-for-all-audiences` 标签添加到模型卡元数据中。当此标签存在时，模型页面上将显示一条消息，指示该模型并不适合所有受众。用户可以点击此消息来查看型号卡。
 
@@ -306,7 +306,7 @@ https://huggingface.co/docs/hub/model-cards-co2.md
 
 ## 为什么计算我的模型的碳排放量是有益的？
 
-训练 ML 模型通常是能源密集型的，并且会产生大量的碳足迹，如[Strubell et al.](https://arxiv.org/abs/1906.02243)所述。因此，“跟踪”和“报告”模型的排放量以更好地了解我们领域的环境影响非常重要。
+训练机器学习模型通常是能源密集型的，并且会产生大量的碳足迹。因此，跟踪和报告模型的排放量以更好地了解我们领域的环境影响非常重要。
 
 ## 关于我的模型的碳足迹，我应该包含哪些信息？如果可以的话，您应该包含以下信息：
 - 模型的训练地点（就位置而言）
@@ -333,9 +333,9 @@ co2_eq_emissions:
 
 考虑到计算硬件、位置、使用情况和训练时间，您可以估算模型产生的二氧化碳量。
 
-数学很简单！ ➕
+数学很简单！
 
-首先，您获取用于培训的电网的“碳强度”——这是每千瓦时电力产生的二氧化碳量。碳强度取决于硬件的位置以及该位置使用的[energy mix](https://electricitymap.org/)——无论是太阳能🌞、风能🌬️和水力💧等可再生能源，还是煤炭⚫和天然气💨等不可再生能源。用于训练的可再生能源越多，碳强度就越低！然后，您可以使用 `pynvml` 库获取训练期间 GPU 的功耗。
+首先，获取用于训练的电网的碳强度——即使用千瓦时电力产生的二氧化碳量。碳强度取决于硬件的位置以及该位置使用的[energy mix](https://electricitymap.org/)——无论是太阳能🌞、风能🌬️和水力💧等可再生能源，还是煤炭⚫和天然气💨等不可再生能源。用于训练的可再生能源越多，碳强度就越低！然后，您可以使用 `pynvml` 库获取训练期间 GPU 的功耗。
 
 最后，将功耗和碳强度乘以模型的训练时间，即可估算出二氧化碳排放量。
 
@@ -349,9 +349,9 @@ co2_eq_emissions:
 co2_eq_emissions: 
   emissions: 1.2345
 ```
-在模型卡元数据中，其中 `1.2345` 是以 **克** 为单位的排放值。 
+在模型卡元数据中，其中 `1.2345` 是以**克**为单位的排放值。 
 
-要了解有关变形金刚的碳足迹的更多信息，请查看[video](https://www.youtube.com/watch?v=ftWlj4FBHTg)，拥抱脸部课程的一部分！
+要了解有关变形金刚碳足迹的更多信息，请查看[video](https://www.youtube.com/watch?v=ftWlj4FBHTg)，这是拥抱脸部课程的一部分！
 
 ### 卡组件
 https://huggingface.co/docs/hub/model-cards-components.md

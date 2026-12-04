@@ -63,9 +63,18 @@ https://huggingface.co/docs/hub/storage-limits.md
 
 † 在某些情况下，额外的存储补助可用于高影响力的开源工作，而付费计划确实无法满足需求。联系我们并提供社区影响的证据（点赞、下载、引用）。
 
+### 什么对存储使用有影响
+
+对于 Git 支持的存储库（模型、数据集、空间和内核），存储使用量是以下各项的总和：
+
+- 大文件：使用 Xet 存储的文件，包括历史记录仍然引用的以前版本。
+- Git：存储库本身，意味着常规（非大）文件、提交和其余历史记录。两者都计入存储库和您帐户的存储使用量和限制。要查看存储库的存储如何在两者之间划分，请打开其**设置**页面并查看“存储使用情况”部分。
+
 ### 公共存储附加组件
 
-付费计划（PRO、团队或企业）的用户可以订阅**公共存储附加组件**，以在其计划的基本限制之上获得额外的公共存储。|存储附加组件 |价格|每 TB |
+付费计划（PRO、团队或企业）的用户可以订阅**公共存储附加组件**，以在其计划的基本限制之上获得额外的公共存储。
+
+|存储附加组件 |价格|每 TB |
 | -------------- | -------------- | ---------------- |
 | 1TB | 12 美元/月 | 12 美元/TB/月 |
 | 5TB | 60 美元/月 | 12 美元/TB/月 |
@@ -73,19 +82,19 @@ https://huggingface.co/docs/hub/storage-limits.md
 | 20TB | 240 美元/月 | 12 美元/TB/月 |
 | 50TB | 500 美元/月 | 10 美元/TB/月 |
 
-您可以从您的帐户或组织的**计费**设置页面订阅或更改您的级别。升级立即生效；降级计划于下月初生效。如果您需要更多存储空间，可以[contact us](https://huggingface.co/contact/sales)利用[custom large-scale pricing](https://huggingface.co/pricing#storage)。
+您可以从您的帐户或组织的**账单**设置页面订阅或更改您的级别。升级立即生效；降级计划于下月初生效。如果您需要更多存储空间，可以[contact us](https://huggingface.co/contact/sales)利用[custom large-scale pricing](https://huggingface.co/pricing#storage)。
 
-### 私人存储 按量付费
-
-除了 [PRO](https://huggingface.co/subscribe/pro) 和 [Team or Enterprise Organizations](https://huggingface.co/enterprise) 中包含的 1TB（或每个席位 1TB）私人存储之外，额外的私人存储将以即用即付模式通过您的付款方式收取费用，基本价格为 18 美元/TB/月。
-通过我们的客户经理可以为大批量提供额外折扣：
+### 私人存储 按量付费除了 [PRO](https://huggingface.co/subscribe/pro) 和 [Team or Enterprise Organizations](https://huggingface.co/enterprise) 中包含的 1TB（或每个席位 1TB）私人存储之外，额外的私人存储将以即用即付模式通过您的付款方式收取费用，基本价格为 18 美元/TB/月。
+通过我们的客户经理，大批量可享受额外折扣：
 
 |卷 |价格（私人回购）|
 | ------ | -------------------- |
 |基地| 18 美元/TB/月 |
 | 50TB+ | 16 美元/TB/月 |
 | 200TB+ | 14 美元/TB/月 |
-| 500TB+ | 12 美元/TB/月 |请参阅我们的[billing doc](./billing)了解更多详情，或在[huggingface.co/pricing](https://huggingface.co/pricing#storage)查看最新定价。
+| 500TB+ | 12 美元/TB/月 |
+
+请参阅我们的[billing doc](./billing)了解更多详情，或在[huggingface.co/pricing](https://huggingface.co/pricing#storage)查看最新定价。
 
 ## 存储库限制和建议
 
@@ -95,9 +104,9 @@ https://huggingface.co/docs/hub/storage-limits.md
 除了帐户（用户或组织）级别的存储限制之外，在处理特定 Git 支持的存储库中的大量数据时，还需要注意一些限制。考虑到传输数据所需的时间，
 无论是在 hf.co 上还是在本地工作时，上传/推送在流程结束时失败或体验降级可能会非常烦人。在下一节中，我们将描述有关如何最好地构建大型存储库的建议。
 
-### 建议
+### 建议我们收集了一系列有关构建存储库的提示和建议。如果您正在寻找更实用的技巧，请查看[this guide](https://huggingface.co/docs/huggingface_hub/main/en/guides/upload#tips-and-tricks-for-large-uploads)，了解如何使用 Python 库上传大量数据。
 
-我们收集了一系列有关构建存储库的提示和建议。如果您正在寻找更实用的技巧，请查看[this guide](https://huggingface.co/docs/huggingface_hub/main/en/guides/upload#tips-and-tricks-for-large-uploads)，了解如何使用 Python 库上传大量数据。|特点|推荐|提示 |
+|特点|推荐|提示 |
 | ---------------- | ------------------ | ------------------------------------------------------------------ |
 |回购规模 | - |升级您的 [storage plan](#storage-plans) 或联系我们获取大型存储库（TB 级数据）|
 |每个存储库的文件 | <100k              | merge data into fewer files                            |
@@ -198,11 +207,11 @@ To delete a PR ref, open the closed or merged PR and look for the storage notice
 
 super-squash 操作将整个 Git 历史记录压缩为一次提交。当您需要从不使用的旧 LFS 版本回收存储时，请考虑使用 super-squash。此操作只能通过[Hub Python Library](https://huggingface.co/docs/huggingface_hub/main/en/package_reference/hf_api#huggingface_hub.HfApi.super_squash_history)或API进行。
 
-⚠️ **重要**：这是一个无法撤消的破坏性操作，提交历史记录将永久丢失，并且 **LFS 文件历史记录将被删除**
+⚠️ **重要**：这是一个无法撤消的破坏性操作，提交历史记录将永久丢失，并且 **LFS 文件历史记录将被删除**压缩操作不会立即对您的存储配额产生影响，并将在 36 小时内反映在您的配额中。
 
-压缩操作不会立即对您的存储配额产生影响，并将在 36 小时内反映在您的配额中。
+### 高级：跟踪 LFS 文件引用
 
-### 高级：跟踪 LFS 文件引用当您在存储库的“列出大文件”中找到 LFS 文件但不知道它来自哪里时，您可以使用 git log 命令使用其 SHA-256 OID 跟踪其历史记录： 
+当您在存储库的“列出大文件”中找到 LFS 文件但不知道它来自哪里时，您可以使用 git log 命令使用其 SHA-256 OID 跟踪其历史记录： 
 
 ```bash
 git log --all -p -S <SHA-256-OID>

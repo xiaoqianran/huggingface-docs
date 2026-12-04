@@ -1,81 +1,158 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# 搜索中心
+# 搜索模型
+>>> hf 型号 ls --搜索“lora”
 
-在本教程中，您将学习如何使用`huggingface_hub`在Hub上搜索模型、数据集和空间。
+# 按作者过滤
+>>> hf 模型 ls --作者 Qwen
 
-## 如何列出存储库？
+# 按管道标签过滤
+>>> hf models ls --pipeline-tag 摘要
 
-`huggingface_hub` 库包含一个 HTTP 客户端 [HfApi](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi) 来与集线器交互。
-除此之外，它还可以列出存储在 Hub 上的模型、数据集和空间：
+# 按参数数量过滤
+>>> hf 型号 ls --num-parameters 最小值：6B，最大值：128B
 
-```py
->>> from huggingface_hub import HfApi
->>> api = HfApi()
->>> models = api.list_models()
+# 仅非门控模型
+>>> hf 模型 ls --no-gate --author google
+
+# 仅可由给定应用程序运行的模型
+>>> hf 模型 ls --apps llama.cpp
+
+# 按下载量排序
+>>> hf models ls --sort downloads --limit 10
 ```
 
-[list_models()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.list_models) 的输出是存储在 Hub 上的模型的迭代器。
-
-同样，您可以使用 [list_datasets()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.list_datasets) 列出数据集，使用 [list_spaces()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.list_spaces) 列出空间。
-
-## 如何过滤存储库？
-
-列出存储库很棒，但现在您可能想要过滤搜索。
-列表助手有几个属性，例如：
-- `filter`
-- `author`
-- `search`
-- `num_parameters`
-- ...
-
-让我们看一个示例，获取 Hub 上进行图像分类、已在 imagenet 数据集上进行训练并与 PyTorch 一起运行的所有模型。
-
-```py
-models = hf_api.list_models(filter=["image-classification", "pytorch", "imagenet"])
-```
-
-您还可以使用与 Hub UI 相同的范围语法按参数计数过滤模型：
-
-```py
-models = hf_api.list_models(num_parameters="min:6B,max:128B")
-```
-
-过滤时，您还可以对模型进行排序并仅获取最靠前的结果。例如，
-以下示例获取 Hub 上下载次数最多的前 5 个数据集：
-
-```py
->>> list(list_datasets(sort="downloads", limit=5))
-[DatasetInfo(
-	id='argilla/databricks-dolly-15k-curated-en',
-	author='argilla',
-	sha='4dcd1dedbe148307a833c931b21ca456a1fc4281',
-	last_modified=datetime.datetime(2023, 10, 2, 12, 32, 53, tzinfo=datetime.timezone.utc),
-	private=False,
-	downloads=8889377,
-	(...)
-```要探索 Hub 上的可用过滤器，请访问 [models](https://huggingface.co/models) 和 [datasets](https://huggingface.co/datasets) 页面
-在浏览器中搜索一些参数并查看 URL 中的值。
-
-## 使用 CLI
-
-您还可以使用 `hf` 命令行界面列出和搜索模型、数据集和空间：
+When called with a model ID, `hf models ls` lists files in that model repo:
 
 ```bash
-# List models
->>> hf models ls --search "llama" --sort downloads --limit 5
+# 列出模型存储库中的文件
+>>> hf 型号 ls meta-llama/Llama-3.2-1B-Instruct
 
-# List datasets
->>> hf datasets ls --author Qwen
+# 递归列出文件
+>>> hf 型号 ls meta-llama/Llama-3.2-1B-Instruct -R
 
-# List Spaces
->>> hf spaces ls --search "3d"
+# 具有人类可读大小的树视图
+>>> hf 模型 ls meta-llama/Llama-3.2-1B-Instruct --tree -h
 
-# Get info about a specific model
->>> hf models info Lightricks/LTX-2
+# 列出特定版本的文件
+>>> hf 模型 ls meta-llama/Llama-3.2-1B-Instruct --revision main
 ```
 
-欲了解更多详情，请参阅[CLI guide](./cli#hf-models)。
+### Get model info
 
-### 命令行界面 (CLI)
-https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/cli.md
+```bash
+>>> 高频型号信息 Lightricks/LTX-2
+```
+
+Use `--expand` to fetch additional properties like `downloads`, `likes`, `tags`, etc.
+
+### Get model card
+
+Use `hf models card` to fetch the model card (README) for a model. By default, prints the full card content to stdout.
+
+```bash
+# 全卡（元数据+文本）
+>>> hf 型号卡 google/gemma-4-31B-it
+
+# 只是元数据（来自 YAML frontmatter）
+>>> hf 型号卡 google/gemma-4-31B-it --metadata
+
+# JSON 格式的元数据（对于脚本和代理很有用）
+>>> hf 型号卡 google/gemma-4-31B-it --metadata --format json# 只是文本正文（没有 YAML frontmatter）
+>>> hf 型号卡 google/gemma-4-31B-it --text
+```
+
+## hf datasets
+
+Use `hf datasets` to list datasets on the Hub and get detailed information about a specific dataset.
+
+### List datasets
+
+```bash
+# 列出趋势数据集
+>>> hf 数据集 ls
+
+# 搜索数据集
+>>> hf 数据集 ls --搜索“代码”
+
+# 列出官方基准数据集
+>>> hf 数据集 ls --filter benchmark:official
+
+# 按下载量排序
+>>> hf 数据集 ls --sort downloads --limit 10
+```
+
+When called with a dataset ID, `hf datasets ls` lists files in that dataset repo:
+
+```bash
+# 列出数据集存储库中的文件
+>>> hf 数据集 ls HuggingFaceFW/fineweb
+
+# 以人类可读的大小递归列出文件
+>>> hf 数据集 ls HuggingFaceFW/fineweb -R -h
+
+# 树视图
+>>> hf 数据集 ls HuggingFaceFW/fineweb --tree
+```
+
+### List a dataset leaderboard
+
+Use `hf datasets leaderboard` to show model scores submitted to a benchmark dataset, so you can find the best models for a task or compare models by benchmark scores.
+
+```bash
+>>> hf 数据集排行榜 SWE-bench/SWE-bench_Verified
+>>> hf 数据集排行榜 SWE-bench/SWE-bench_Verified --limit 5 --format json
+```
+
+### Get dataset info
+
+```bash
+>>> hf 数据集信息 HuggingFaceFW/fineweb
+```
+
+### Get dataset card
+
+Use `hf datasets card` to fetch the dataset card (README) for a dataset. By default, prints the full card content to stdout.
+
+```bash
+# 全卡（元数据+文本）
+>>> hf 数据集卡 HuggingFaceFW/fineweb
+
+# 只是元数据（来自 YAML frontmatter）
+>>> hf 数据集卡 HuggingFaceFW/fineweb --metadata
+
+# JSON 格式的元数据（对于脚本和代理很有用）
+>>> hf 数据集卡 HuggingFaceFW/fineweb --metadata --format json# 只是文本正文（没有 YAML frontmatter）
+>>> hf 数据集卡 HuggingFaceFW/fineweb --text
+```
+
+### List parquet URLs
+
+Use `hf datasets parquet` to discover parquet file URLs for a dataset before writing SQL queries.
+Datasets on the Hub are auto-converted to Parquet on the backend by the Dataset Viewer service (for eligible datasets).
+See the [Parquet conversion guide](https://huggingface.co/docs/dataset-viewer/parquet) for details.
+
+```bash
+>>> hf 数据集镶木地板 cfahlgren1/hub-stats
+>>> hf 数据集 parquet cfahlgren1/hub-stats --subset models
+>>> hf 数据集 parquet cfahlgren1/hub-stats --split train
+>>> hf 数据集镶木地板 cfahlgren1/hub-stats --format json
+```
+
+The default table output includes subset, split, and parquet file URL from the Hub API.
+
+### Run SQL on dataset parquet
+
+Use `hf datasets sql` to execute raw SQL queries with DuckDB against dataset parquet files.
+Query them directly with `hf_dataset(...)`.
+
+```bash
+>>> hf datasets sql "SELECT COUNT(*) AS rows FROM hf_dataset('cfahlgren1/hub-stats', config:='models');"
+>>> hf 数据集 sql "SELECT * FROM hf_dataset('cfahlgren1/hub-stats', config:='models') LIMIT 5" --format json
+```
+
+Install DuckDB first if needed:
+
+```bash
+# Python 包
+>>> pip 安装 duckdb

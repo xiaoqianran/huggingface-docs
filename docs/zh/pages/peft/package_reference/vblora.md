@@ -8,7 +8,7 @@
 
 论文摘要是：*随着大型语言模型的采用增加以及对每个用户或每个任务模型定制的需求的增长，参数高效微调（PEFT）方法，例如低秩适应（LoRA）及其变体，会产生大量的存储和传输成本。为了进一步减少存储的参数，我们引入了“分而共享”范例，通过向量库全局共享参数，打破了跨矩阵维度、模块和层的低秩分解的障碍。作为 LoRA 范式的实例，我们提出的 VB-LoRA 将共享向量库中的 LoRA 的所有低秩矩阵与可微分的 top-k 混合模块组合在一起。与最先进的 PEFT 方法相比，VB-LoRA 实现了极高的参数效率，同时保持了可比或更好的性能。大量实验证明了 VB-LoRA 在自然语言理解、自然语言生成和指令调优任务方面的有效性。在微调 Llama2-13B 模型时，VB-LoRA 仅使用 LoRA 存储参数的 0.4%，却取得了优异的结果。*
 
-## 使用提示- VB-LoRA 利用稀疏 top-k 模块来学习共享机制。保存适配器参数时，可以通过在`VBLoRAConfig`中设置`save_only_topk_weights = True`来仅保存前k个权重及其索引，也可以通过将其设置为`False`来保存所有可训练的logits。启用`save_only_topk_weights = True`可大幅减少存储空间；例如，在Llama2-7B中，存储文件大小从308MB减少到2.5MB。请注意，使用`save_only_topk_weights = True`保存的模型仅用于合并或推理，不能用于恢复训练。
+## 使用提示- VB-LoRA 利用稀疏 top-k 模块来学习共享机制。保存适配器参数时，可以通过在`VBLoRAConfig`中设置`save_only_topk_weights = True`来仅保存top-k权重及其索引，也可以通过将其设置为`False`来保存所有可训练的logits。启用`save_only_topk_weights = True`可大幅减少存储空间；例如，在Llama2-7B中，存储文件大小从308MB减少到2.5MB。请注意，使用`save_only_topk_weights = True`保存的模型仅用于合并或推理，不能用于恢复训练。
 
 - VB-LoRA有两组训练参数：向量库参数和logit参数。在实践中，我们发现logit参数需要较高的学习率，而向量库参数需要较低的学习率。使用 AdamW 优化器时，logits 的典型学习率为 0.01，矢量库参数的典型学习率为 0.001。
 
@@ -31,7 +31,7 @@
 peft.VBLoRAConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 4, num_vectors: int = 256, vector_length: int = 256, topk: int = 2, target_modules: Optional[Union[list[str], str]] = None, exclude_modules: Optional[Union[list[str], str]] = None, save_only_topk_weights: bool = False, vblora_dropout: float = 0.0, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: Optional[list[str]] = None, init_vector_bank_bound: float = 0.02, init_logits_std: float = 0.1, layers_to_transform: Optional[Union[list[int], int]] = None, layers_pattern: Optional[Union[list[str], str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/vblora/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/vblora/config.py#L25)
 
 **参数：**
 
@@ -49,7 +49,7 @@ vblora_dropout (`float`)：VBLoRA 层的 dropout 概率。
 
 fan_in_fan_out (`bool`) ：如果要替换的层存储像 (fan_in, fan_out) 这样的权重，则将此设置为 True。例如，gpt-2 使用 `Conv1D` 来存储 (fan_in, fan_out) 等权重，因此应将其设置为 `True`。
 
-bias (`str`) ：VBLoRA 的偏置类型。可以是“无”、“全部”或“vblora_only”。如果是“all”或“vblora_only”，则相应的偏差将在训练期间更新。请注意，这意味着即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。module_to_save (`List[str]`) ：除了 VBLoRA 层之外的模块列表，要设置为可训练并保存在最终检查点中。
+bias (`str`) ：VBLoRA 的偏置类型。可以是“无”、“全部”或“vblora_only”。如果是“all”或“vblora_only”，则相应的偏差将在训练期间更新。请注意，这意味着，即使禁用适配器，模型也不会产生与没有适应的基本模型相同的输出。module_to_save (`List[str]`) ：除了 VBLoRA 层之外的模块列表，要设置为可训练并保存在最终检查点中。
 
 init_vector_bank_bound (`float`) ：向量库以 -init_vector_bank_bound 和 init_vector_bank_bound 之间的均匀分布进行初始化。避免用全零初始化向量库以防止零梯度。较小的值（例如 0.02）通常是有效的。使用较大的值进行初始化可能会导致训练不稳定。
 
@@ -59,7 +59,7 @@ Layers_to_transform (`Union[List[int],int]`) ：要变换的图层索引。如�
 
 Layers_pattern (`Optional[Union[List[str], str]]`) ：图层图案名称，仅当`layers_to_transform`与`None`不同时使用。这应该针对模型的 `nn.ModuleList`，通常称为 `'layers'` 或 `'h'`。
 
-这是存储[VBLoRAModel](/docs/peft/v0.20.0/en/package_reference/vblora#peft.VBLoRAModel)配置的配置类。
+这是存储[VBLoRAModel](/docs/peft/v0.22.0/en/package_reference/vblora#peft.VBLoRAModel)配置的配置类。
 
 论文：https://huggingface.co/papers/2405.15179## VBLoRAModel[[peft.VBLoRAModel]]
 
@@ -69,13 +69,13 @@ Layers_pattern (`Optional[Union[List[str], str]]`) ：图层图案名称，仅�
 peft.VBLoRAModel(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/vblora/model.py#L29)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/vblora/model.py#L29)
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) ：要适配的模型。
 
-config ([VBLoRAConfig](/docs/peft/v0.20.0/en/package_reference/vblora#peft.VBLoRAConfig)) ：VBLoRA 模型的配置。
+config ([VBLoRAConfig](/docs/peft/v0.22.0/en/package_reference/vblora#peft.VBLoRAConfig)) ：VBLoRA 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，默认为`"default"`。
 
@@ -108,8 +108,8 @@ VBLoRA 模型。
 ```
 
 **属性**：
-- **模型** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
-- **peft_config** ([VBLoRAConfig](/docs/peft/v0.20.0/en/package_reference/vblora#peft.VBLoRAConfig))：VBLoRAConfig 模型的配置。
+- **模型** ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.23.0/en/main_classes/model#transformers.PreTrainedModel)) -- 要适配的模型。
+- **peft_config** ([VBLoRAConfig](/docs/peft/v0.22.0/en/package_reference/vblora#peft.VBLoRAConfig))：VBLoRAConfig 模型的配置。
 
 #### get_nb_savable_parameters[[peft.VBLoRAModel.get_nb_savable_parameters]]
 
@@ -117,7 +117,7 @@ VBLoRA 模型。
 get_nb_savable_parameters(adapter = 'default')
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/vblora/model.py#L157)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/vblora/model.py#L158)
 
 返回可保存的 VB-LoRA 参数的数量和其他可保存的参数。
 
@@ -127,9 +127,9 @@ get_nb_savable_parameters(adapter = 'default')
 print_savable_parameters()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/vblora/model.py#L193)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/vblora/model.py#L194)
 
 打印可保存的 VB-LoRA 参数数量和可保存参数总数。
 
-### PEFT 集成功能
-https://huggingface.co/docs/peft/v0.20.0/package_reference/function.md
+### 乐哈
+https://huggingface.co/docs/peft/v0.22.0/package_reference/loha.md

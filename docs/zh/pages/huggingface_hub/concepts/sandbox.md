@@ -63,20 +63,20 @@ token  = HMAC-SHA256(key=your_hf_token, msg="hf-sandbox:" + nonce)
 ### 令牌范围每个**作业**都会生成一个随机数，因此派生的令牌是一个*作业*凭证。在专用模式下，工作是沙箱，因此两者是一致的。在池模式下，作业是主机，主机拥有许多沙箱 - 因此池化沙箱会获得自己的第二个、更窄的凭证：
 
 |资质证书 |如何导出|授权|
-| ---| ---| --- |
+| --- | --- | --- |
 | **专用沙箱令牌** |工作标签中的`HMAC(hf_token, nonce)` |那个沙箱（这是整个工作）|
 | **池主机令牌** |来自主机作业标签的`HMAC(hf_token, nonce)` |池管理：创建、列出和删除该主机上的沙箱，并恢复其令牌 |
 | **池化沙箱代币** |随机 256 位，由每个沙箱的主机服务器铸造 |那个沙箱——不是兄弟，也不是泳池|
 
 客户端自动使用窄的：`pool.create()`在创建响应中接收它，`Sandbox.connect("<host>.<id>")`使用主机令牌恢复它，`proxy_headers`分发沙箱的令牌而不是主机的令牌（在您读取它的那一刻解析HF承载，因此长期存在的句柄不会分发过时的句柄） - 这些标头通常最终出现在浏览器或WebSocket客户端中，因此他们应该授予对一个沙箱的访问权限，仅此而已。这对于泄漏意味着什么：**池化沙箱令牌**会损害该沙箱。 **主机令牌**会损害主机 - 主机上的每个沙箱（当前和未来）以及其管理路由 - 因此请将其视为池的管理凭据。您的命名空间的成员持有不同的 HF 令牌，无法派生您的令牌，但请参阅 [Known limitations](#known-limitations) 了解如何将令牌“传递”到错误的位置。
 
-客户端需要一个非空的沙箱范围的令牌来进行池化操作并拒绝
+客户端需要一个非空沙箱范围的令牌来进行池化操作并拒绝
 不提供的主机。它永远不会替代主机管理凭据。
 在使用此 API 之前，请升级客户端并回收旧的池主机。
 
 ## 专用沙箱 (`Sandbox.create`)
 
-简单的模型：**每个沙箱一个作业**。作业是一个真正的虚拟机，因此这提供了最强的隔离（虚拟机级别），支持包括 GPU 在内的任何硬件风格，并且是相互不信任的代码的正确选择。它的 API 路由位于`/v1/*`，文件路径在容器文件系统上是绝对的。 `kill()` 只是取消作业。专用沙箱为您提供的边界位于**作业与其外部的所有内容**之间。在虚拟机内部，您的代码和 `sbx-server` 都以 root 身份在同一个容器中运行：`sbx-server` 不会沙箱它为您运行的命令，它仅通过 HTTP 公开它。因此，一旦您不信任的代码在专用沙箱中执行，请将该虚拟机（包括其控制平面）视为属于该代码：它可以杀死或替换服务器，然后您在该沙箱中执行的任何操作都将受到其摆布。每个不受信任的工作负载使用一个专用沙箱，并在完成后使用`kill()`，而不是跨信任边界重复使用一个沙箱。
+简单的模型：**每个沙箱一个作业**。作业是一个真正的虚拟机，因此这提供了最强的隔离（虚拟机级别），支持包括 GPU 在内的任何硬件风格，并且是相互不信任的代码的正确选择。它的 API 路由位于 `/v1/*`，文件路径在容器文件系统上是绝对的。 `kill()` 只是取消作业。专用沙箱为您提供的边界位于**作业与其外部的所有内容**之间。在虚拟机内部，您的代码和 `sbx-server` 都以 root 身份在同一个容器中运行：`sbx-server` 不会沙箱它为您运行的命令，它仅通过 HTTP 公开它。因此，一旦您不信任的代码在专用沙箱中执行，请将该虚拟机（包括其控制平面）视为属于该代码：它可以杀死或替换服务器，然后您在该沙箱中执行的任何操作都将受到其摆布。每个不受信任的工作负载使用一个专用沙箱，并在完成后使用`kill()`，而不是跨信任边界重复使用一个沙箱。
 
 ```mermaid
 sequenceDiagram
@@ -97,10 +97,10 @@ sequenceDiagram
 > 共享虚拟机内的规则集，而不是其自己的虚拟机，并且其主机运行特权控制平面
 > 它的所有沙箱都与之对话。使用池以低廉的成本扇出“您自己的”代码。为了互相
 > 不信任工作负载 — 任何您不允许读取其他沙箱文件的内容 — 使用
-> [Sandbox.create()](/docs/huggingface_hub/v2.5.0/en/package_reference/sandbox#huggingface_hub.Sandbox.create)，它为每个工作负载提供了自己的虚拟机。参见
+> [Sandbox.create()](/docs/huggingface_hub/v2.6.0/en/package_reference/sandbox#huggingface_hub.Sandbox.create)，它为每个工作负载提供了自己的虚拟机。参见
 > [Known limitations](#known-limitations) 了解具体差距。
 
-典型的强化学习部署或工具执行沙箱需要几 MB 的 RAM 和一个核心持续几秒钟。为每个 2 个 vCPU 的虚拟机和 6 秒的冷启动付费——并触发 1000 个虚拟机的调度突发——是错误的交易。因此，[SandboxPool](/docs/huggingface_hub/v2.5.0/en/package_reference/sandbox#huggingface_hub.SandboxPool)将一个作业作为主机运行，并在其中复用许多沙箱。
+典型的 RL 部署或工具执行沙箱需要几 MB 的 RAM 和一个核心持续几秒钟。为每个 2 个 vCPU 的虚拟机和 6 秒的冷启动付费——并触发 1000 个虚拟机的调度突发——是错误的交易。因此，[SandboxPool](/docs/huggingface_hub/v2.6.0/en/package_reference/sandbox#huggingface_hub.SandboxPool)作为主机运行一个作业，并在其中复用许多沙箱。
 
 池化沙箱不是嵌套的虚拟机或容器。这是经典的 Unix 多用户原语：
 
@@ -148,7 +148,7 @@ flowchart TB
 > **为什么这不能替代虚拟机。** Landlock 和 uid 隔离适用于同一虚拟机内的工作负载
 > 信任边界。由于池化沙箱共享内核、虚拟机和控制平面，因此可以保护每个人
 > 不保证跨沙箱攻击；资源和一些进程列表元数据也保持共享。为了互相
-> 不受信任的代码，或者对于 GPU，使用 [Sandbox.create()](/docs/huggingface_hub/v2.5.0/en/package_reference/sandbox#huggingface_hub.Sandbox.create)，它为每个沙箱提供了自己的 VM。
+> 不受信任的代码，或者对于 GPU，使用[Sandbox.create()](/docs/huggingface_hub/v2.6.0/en/package_reference/sandbox#huggingface_hub.Sandbox.create)，它为每个沙箱提供了自己的 VM。
 
 ### 池中的文件模型
 
@@ -190,12 +190,12 @@ flowchart TD
 
 ## 网络政策
 
-作业始终具有网络访问权限，容器内的代码无法删除它：没有`CAP_NET_ADMIN`，也无法创建网络命名空间。但沙箱服务器会自行启动每个命令，因此它可以使网络远离这些命令，而且只能远离它们。服务器保持自己的连接，因此它仍然为 API 提供服务。卷由平台安装在容器外部，因此它们也可以继续工作。专用沙箱从其作业的 `SBX_NETWORK` 变量获取其策略。池化沙箱在创建请求中获取它，因此主机上的每个沙箱可以有不同的策略。在这两种情况下，服务器都会发回策略，然后客户端对其进行检查。较旧的服务器会忽略该策略，因此客户端会拒绝它，而不是分发具有网络访问权限的沙箱。
+作业始终具有网络访问权限，容器内的代码无法删除它：没有`CAP_NET_ADMIN`，也无法创建网络命名空间。但沙箱服务器会自行启动每个命令，因此它可以使网络远离这些命令，而且只能远离它们。服务器保持自己的连接，因此它仍然为 API 提供服务。卷由平台安装在容器外部，因此它们也可以继续工作。A dedicated sandbox gets its policy from the `SBX_NETWORK` variable of its Job.池化沙箱在创建请求中获取它，因此主机上的每个沙箱可以有不同的策略。 In both cases, the server sends the policy back, and the client checks it. An older server ignores the policy, so the client refuses it instead of handing out a sandbox with network access.
 
-在命令启动之前，服务器会对其应用两个内核限制。两者都被每个子进程继承，并且都不能被删除，即使是沙箱内的root：
+Before a command starts, the server applies two kernel restrictions to it. Both are inherited by every child process, and neither can be removed, even by root inside the sandbox:
 
-- **seccomp 过滤器** 决定哪些套接字可以存在。允许 Unix 和 netlink 套接字。 IPv4 和 IPv6 仅允许用于 TCP，因此拒绝 UDP（和 DNS）、ICMP 和原始套接字。该过滤器还拒绝 `io_uring`、TCP Fast Open 和 `ptrace`，这可以绕过其他检查。
-- **内锁**规则拒绝每个 TCP `connect()`，包括`127.0.0.1`。侦听端口仍然有效，因此 [port proxy](../guides/sandbox#reaching-a-server-inside-a-sandbox) 仍然可以到达专用沙箱中的服务器。有了`network="none"`，就这样了。通过白名单，服务器通过一个小型管理程序启动每个命令：在沙箱内运行的服务器二进制文件的第二个副本，作为命令的父级。 seccomp 过滤器将命令的 TCP 套接字调用交给管理程序。主管会自行创建每个套接字，以便稍后可以连接同一个套接字。在 `connect()` 上，它读取目的地并根据允许列表进行检查。如果匹配，则主管将套接字连接到它检查的地址，而不是沙箱内存中的地址。否则，调用会失败并显示“权限被拒绝”。主管共享命令的限制和进程组，因此超时或终止也会停止它。
+- A **seccomp filter** decides which sockets can exist.允许 Unix 和 netlink 套接字。 IPv4 and IPv6 are allowed for TCP only, so UDP (and DNS), ICMP and raw sockets are refused. The filter also refuses `io_uring`, TCP Fast Open and `ptrace`, which could get around the other checks.
+- A **Landlock** rule refuses every TCP `connect()`, including to `127.0.0.1`.侦听端口仍然有效，因此 [port proxy](../guides/sandbox#reaching-a-server-inside-a-sandbox) 仍然可以到达专用沙箱中的服务器。有了`network="none"`，就这样了。通过白名单，服务器通过一个小型管理程序启动每个命令：在沙箱内运行的服务器二进制文件的第二个副本，作为命令的父级。 seccomp 过滤器将命令的 TCP 套接字调用交给管理程序。主管会自行创建每个套接字，以便稍后可以连接同一个套接字。在 `connect()` 上，它读取目的地并根据允许列表进行检查。如果匹配，则主管将套接字连接到它检查的地址，而不是沙箱内存中的地址。否则，调用将失败并显示“权限被拒绝”。主管共享命令的限制和进程组，因此超时或终止也会停止它。
 
 创建沙箱时，服务器会一次性解析允许列表中的主机名。服务器将它们写入`/etc/hosts`。然后，沙箱可以在没有 DNS 的情况下解析它们，并到达允许列表所保留的相同地址。
 
@@ -247,7 +247,7 @@ flowchart TD
 
 **池（共享/主机模式）：**
 
-| N个沙箱 |主机（50/主机）|提供+创造一切|执行所有 |杀死所有 |总计 |
+| N个沙箱 |主机（50/主机）|提供+创造一切|执行所有|杀死所有|总计 |
 | ----------- | ---------------- | ---------------------------------- | ----------- | -------- | ---------|
 | 100 | 100 2 | 6.1秒| 1.5秒| 0.6秒| **8.2秒** |
 | 1000 | 1000 20 | 7.4秒| 4.2秒| 4.2秒| **15.8 秒** |在约 16 秒内创建、执行和终止 1000 个沙箱，大约需要一台主机冷启动（约 6 秒），并在所有沙箱上摊销 — 总计约 **$0.0009**（20 × `cpu-basic`），而每个沙箱一个作业的约 0.06 美元和 1000 个虚拟机调度突发。服务器端创建/执行/删除每个〜1ms；预算完全是网络往返。
@@ -258,10 +258,10 @@ flowchart TD
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 |以就业为基础，无新服务 |继承计费、硬件、权限；适用于任何图像 |
 |静态 Rust 二进制文件，在启动时下载 |没有Python/pip；大约 6 秒的冷启动 vs 基于 pip 的引导程序的 30-90 秒 |
-|手卷HTTP/1.1 |最小框架缓冲分块响应并中断实时流传输（已验证）||无状态 HMAC 身份验证 |从任何地方重新连接；派生代币，而不是 HF 代币本身（每个作业的范围 - 请参阅[Token scope](#token-scope)）|
+|手卷HTTP/1.1 |最小框架缓冲分块响应并中断实时流传输（已验证）||无状态 HMAC 身份验证 |从任何地方重新连接；派生代币而不是 HF 代币本身（每个作业的范围 - 请参阅[Token scope](#token-scope)）|
 | `run()` 在非零退出时加注（`check=False` 选择退出）| “运行代码，查看错误”循环的最佳 DX（E2B 样式）|
 | `idle_timeout` 看门狗代替客户端清理 |持久沙箱是一项功能；泄密者仍死不瞑目
 | Pools = uid + Landlock，服务器权威能力，无本地状态 |快速同用户扇出；并发下正确；可在任何地方重新安装|
 
-### Git 与 HTTP 范例
-https://huggingface.co/docs/huggingface_hub/v2.5.0/concepts/git_vs_http.md
+### 迁移到huggingface_hub v2.0
+https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/migration_v2.md

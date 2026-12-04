@@ -26,7 +26,7 @@ config = UniLoraConfig(
 )
 
 peft_model = get_peft_model(model, config)
-peft_model.print_trainable_parameters()
+peft_model.print_healthcheck()
 ```
 
 ## 重要参数
@@ -36,7 +36,7 @@ peft_model.print_trainable_parameters()
 `theta_d_length` 控制共享 UniLoRA 矢量库的长度。这是共享的主要可训练存储
 预计的适配器条目。
 
-`proj_seed` 控制`theta_d` 中固定投影的确定性索引生成。重复使用相同的种子和
+`proj_seed` 控制到 `theta_d` 的固定投影的确定性索引生成。重复使用相同的种子和
 配置使生成的适配器索引可重现。
 
 `target_modules` 选择哪些模块接收 UniLoRA 适配器。使用模块后缀，例如 `["q_proj", "v_proj"]`、a
@@ -65,10 +65,10 @@ height="1000"
 #### peft.UniLoraConfig[[peft.UniLoraConfig]]
 
 ```python
-peft.UniLoraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 4, proj_seed: int = 42, theta_d_length: int = 256, target_modules: typing.Union[str, list[str], NoneType] = None, unilora_dropout: float = 0.0, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: typing.Optional[list[str]] = None, init_theta_d_bound: float = 0.02, init_weights: bool = True, save_indices: bool = False, layers_to_transform: typing.Union[list[int], int, NoneType] = None, layers_pattern: typing.Union[str, list[str], NoneType] = None)
+peft.UniLoraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, r: int = 4, proj_seed: int = 42, theta_d_length: int = 256, target_modules: list[str] | str | None = None, unilora_dropout: float = 0.0, fan_in_fan_out: bool = False, bias: str = 'none', modules_to_save: list[str] | None = None, init_theta_d_bound: float = 0.02, init_weights: bool = True, save_indices: bool = False, layers_to_transform: list[int] | int | None = None, layers_pattern: list[str] | str | None = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/unilora/config.py#L23)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/unilora/config.py#L23)
 
 **参数：**
 
@@ -82,7 +82,7 @@ unilora_dropout (`float`) ：在 UniLora 层中应用的 Dropout 概率。
 
 fan_in_fan_out (`bool`) ：替换层是否以（fan_in，fan_out）格式存储权重。对于使用 Conv1D 层的模型（例如 GPT-2），应将其设置为 True。
 
-bias (`str`) ：指定哪些偏差项是可训练的： - 'none'：没有偏差参数更新 - 'all'：更新所有偏差参数 - 'unilora_only'：仅更新 UniLora 层内的偏差 注意：即使禁用适配器，启用偏差更新也会更改模型输出。module_to_save (`list[str]`, *可选*) ：应保持可训练并保存在最终检查点的附加模块（UniLora 层之外）。这通常用于特定于任务的头，例如分类器。
+bias (`str`) ：指定哪些偏差项是可训练的： - 'none'：没有偏差参数被更新 - 'all'：所有偏差参数都被更新 - 'unilora_only'：只有 UniLora 层内的偏差被更新 注意：即使适配器被禁用，启用偏差更新也会改变模型输出。module_to_save (`list[str]`, *可选*) ：应保持可训练并保存在最终检查点的附加模块（UniLora 层之外）。这通常用于特定于任务的头，例如分类器。
 
 init_theta_d_bound (`float`) ：UniLora 向量库的初始化边界。向量从 [-init_theta_d_bound, init_theta_d_bound] 中均匀采样。避免用零初始化以防止梯度消失。建议使用较小的值（例如 0.02）以实现稳定的训练。
 
@@ -109,7 +109,7 @@ Uni-LoRA：您只需要一个向量 https://arxiv.org/abs/2506.00799
 peft.UniLoraModel(model, config, adapter_name, low_cpu_mem_usage: bool = False, state_dict: dict[str, torch.Tensor] | None = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/unilora/model.py#L31)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/unilora/model.py#L31)
 
 围绕预训练模型创建 UniLora 适配器。
 
@@ -119,7 +119,7 @@ peft.UniLoraModel(model, config, adapter_name, low_cpu_mem_usage: bool = False, 
 generate_index(lora_param_count: int, theta_d_length: int, proj_seed: int)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/unilora/model.py#L127)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/unilora/model.py#L128)
 
 将确定性 `theta_d` 索引分配给扁平化的 UniLora 参数空间。一个简单的 `np.random.choice(np.arange(theta_d_length), size=lora_param_count)` 对每个位置进行采样
 独立，这可能会留下一些`theta_d`条目未用于较小的适配器。 UniLora 相反使用
@@ -127,5 +127,5 @@ generate_index(lora_param_count: int, theta_d_length: int, proj_seed: int)
 是扁平化的 LoRA 参数计数，`d` 是 `theta_d_length`。这使每个索引的标准化保持稳定
 同时仍然用 `proj_seed` 打乱作业。
 
-### 块对角 LoRA，用于消除张量并行 LoRA 服务中的通信开销
-https://huggingface.co/docs/peft/v0.20.0/package_reference/lora_variant_bdlora.md
+### 格洛拉
+https://huggingface.co/docs/peft/v0.22.0/package_reference/glora.md

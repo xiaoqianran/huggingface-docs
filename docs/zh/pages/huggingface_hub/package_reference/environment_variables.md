@@ -2,7 +2,7 @@
 
 # 环境变量
 
-`huggingface_hub`可以使用环境变量进行配置。
+`huggingface_hub` 可以使用环境变量进行配置。
 
 如果您不熟悉环境变量，这里有关于它们的通用文章
 [on macOS and Linux](https://linuxize.com/post/how-to-set-and-list-environment-variables-in-linux/)
@@ -41,7 +41,7 @@
 
 ### HF_XET_CACHE
 
-配置 Xet 存储其分片缓存的位置并在本地上传暂存数据。更多详情请参见[Xet caching](../guides/manage-cache#xet-caching)。默认为 `"$HF_HOME/xet"`（例如默认为 `"~/.cache/huggingface/xet"`）。
+配置 Xet 存储其分片缓存的位置并在本地上传暂存数据。更多详情请参阅[Xet caching](../guides/manage-cache#xet-caching)。默认为 `"$HF_HOME/xet"`（例如默认为 `"~/.cache/huggingface/xet"`）。
 
 ### HF_ASSETS_CACHE
 
@@ -60,7 +60,7 @@
 
 ### HF_TOKEN_PATH
 
-配置 `huggingface_hub` 应存储用户访问令牌的位置。默认为`"$HF_HOME/token"`（例如默认为`~/.cache/huggingface/token`）。
+配置 `huggingface_hub` 应存储用户访问令牌的位置。默认为 `"$HF_HOME/token"`（例如默认为 `~/.cache/huggingface/token`）。
 
 ### HF_HUB_VERBOSITY
 
@@ -80,10 +80,10 @@
 ## Xet 
 
 ### 其他 Xet 环境变量
-* [⟦T22⟧](../package_reference/environment_variables#hfhubdisablexet)
-* [⟦T23⟧](../package_reference/environment_variables#hfxetcache)
-* [⟦T24⟧](../package_reference/environment_variables#hfxethighperformance)
-* [⟦T25⟧](../package_reference/environment_variables#hfxetreconstructwritesequentially)
+* [⟦T34⟧](../package_reference/environment_variables#hfhubdisablexet)
+* [⟦T35⟧](../package_reference/environment_variables#hfxetcache)
+* [⟦T36⟧](../package_reference/environment_variables#hfxethighperformance)
+* [⟦T37⟧](../package_reference/environment_variables#hfxetreconstructwritesequentially)
 
 ### HF_XET_CHUNK_CACHE_SIZE_BYTES
 
@@ -109,17 +109,17 @@
 
 ### HF_HUB_OFFLINE
 
-如果设置，则不会对 Hugging Face Hub 进行 HTTP 调用。如果您尝试下载文件，则只会访问缓存的文件。如果未检测到缓存文件，则会引发错误。如果您的网络速度较慢并且您不关心文件的最新版本，这非常有用。如果`HF_HUB_OFFLINE=1`设置为环境变量，并且调用[HfApi](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi)的任何方法，都会引发[OfflineModeIsEnabled](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.OfflineModeIsEnabled)异常。
+如果设置，则不会对 Hugging Face Hub 进行 HTTP 调用。如果您尝试下载文件，则只会访问缓存的文件。如果未检测到缓存文件，则会引发错误。如果您的网络速度较慢并且您不关心文件的最新版本，这非常有用。如果`HF_HUB_OFFLINE=1`设置为环境变量并且调用[HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi)的任何方法，都会引发[OfflineModeIsEnabled](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.OfflineModeIsEnabled)异常。
 
 **注意：** 即使缓存了文件的最新版本，调用 `hf_hub_download` 仍然会触发 HTTP 请求来检查新版本是否可用。设置 `HF_HUB_OFFLINE=1` 将跳过此调用，从而加快加载时间。
 
-如果你想检查离线模式是否启用，你可以使用[is_offline_mode()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.is_offline_mode)助手。
+如果您想检查离线模式是否启用，可以使用[is_offline_mode()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.is_offline_mode)助手。
 
 ### HF_HUB_DISABLE_IMPLICIT_TOKEN
 
 并非每个向集线器发出的请求都必须进行身份验证。例如，请求
 `"gpt2"`型号详情无需认证。但是，如果用户是
-[logged in](../package_reference/login)，默认行为是始终发送令牌
+[logged in](./authentication)，默认行为是始终发送令牌
 为了在访问私有或门控存储库时减轻用户体验（永远不会出现 HTTP 401 Unauthorized）。为了保护隐私，您可以
 通过设置 `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` 禁用此行为。在这种情况下，
 令牌将仅针对“写访问”调用发送（例如：创建提交）。
@@ -156,9 +156,9 @@
 如果您正在使用实验性功能，请告诉我们！您的反馈可以帮助我们设计和改进它。
 
 ### HF_HUB_DISABLE_TELEMETRY默认情况下，HF 库（`transformers`、`datasets`、`gradio`、..）收集一些数据，以监控使用情况、调试问题并帮助确定功能的优先级。
-每个库定义了自己的策略（即要监视的使用情况），但核心实现发生在`huggingface_hub`（请参阅`send_telemetry`）。
+每个库定义了自己的策略（即监视哪些使用情况），但核心实现发生在`huggingface_hub`（请参阅`send_telemetry`）。
 
-您可以将 `HF_HUB_DISABLE_TELEMETRY=1` 设置为环境变量以全局禁用遥测。
+您可以将 `HF_HUB_DISABLE_TELEMETRY=1` 设置为环境变量以全局禁用遥测。这还会禁用 `hf_xet` 发送到 Xet 存储服务的传输性能报告。
 
 ### HF_HUB_DISABLE_UPDATE_CHECK
 
@@ -170,14 +170,14 @@
 
 ### HF_HUB_DISABLE_XET
 
-设置为禁用使用 `hf-xet`，即使它在您的 Python 环境中可用。这是因为如果找到`hf-xet`，它将自动使用，这允许显式禁用其使用。如果您要禁用 Xet，请考虑 [filing an issue and including the diagnostics](https://github.com/huggingface/xet-core?tab=readme-ov-file#issues-diagnostics--debugging) 信息，以帮助我们了解为什么 Xet 不适合您。
+设置为禁用使用 `hf-xet`，即使它在您的 Python 环境中可用。这是因为如果找到`hf-xet`，它将自动使用，这允许显式禁用其使用。如果您要禁用 Xet，请考虑 [filing an issue and including the diagnostics](https://github.com/huggingface/xet-core?tab=readme-ov-file#issues-diagnostics--debugging) 信息，以帮助我们了解 Xet 为何不适合您。
 
 ### HF_HUB_ENABLE_HF_TRANSFER
 
 > [!警告]
 > 这是一个已弃用的环境变量。
 > 现在 Hugging Face Hub 完全由 Xet 存储后端提供支持，所有文件传输都通过 `hf-xet` 二进制包进行。它使用基于块的重复数据删除策略提供高效的传输，并与`huggingface_hub`无缝集成。
-> 这意味着`hf_transfer`不能再使用了。如果您对更高的性能感兴趣，请查看[⟦T69⟧ section](#hf_xet_high_performance)
+> 这意味着`hf_transfer`不能再使用了。如果您对更高的性能感兴趣，请查看[⟦T82⟧ section](#hf_xet_high_performance)
 
 ### HF_HUB_DISABLE_SHARED_BLOBS设置为 `1` 以禁用缓存范围的共享 blob 存储。默认情况下，成功下载的 Xet 文件存储在 `<CACHE_DIR>/blobs/<prefix>/<xet_hash>` 中并符号链接到存储库缓存中，因此相同的文件在存储库中仅存储在磁盘上一次，并且可以重复使用而无需重新获取。默认情况下启用此优化，但如果 Xet 不可用（例如，如果设置了 `HF_HUB_DISABLE_XET=1`）或本地不支持符号链接，则会禁用此优化。在这些情况下，它会默默地退回到常规存储库本地存储。详情请参阅[caching guide](../guides/manage-cache#shared-blobs-across-repos)。
 
@@ -203,7 +203,7 @@
 
 ## 来自外部工具
 
-某些环境变量并非特定于 `huggingface_hub`，但在设置时仍会考虑在内。
+某些环境变量并非特定于`huggingface_hub`，但在设置时仍会考虑在内。
 
 ### 请勿追踪
 
@@ -218,9 +218,321 @@
 
 仅当`HF_HOME`未设置时使用！
 
-这是配置[user-specific non-essential (cached) data should be written](https://wiki.archlinux.org/title/XDG_Base_Directory)的默认方式
+这是默认的配置方式[user-specific non-essential (cached) data should be written](https://wiki.archlinux.org/title/XDG_Base_Directory)
 在 Linux 机器上。
 
 如果未设置`HF_HOME`，则默认主页将为`"$XDG_CACHE_HOME/huggingface"`
-`"~/.cache/huggingface"`。### 存储卡
-https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/cards.md
+`"~/.cache/huggingface"`。### 拥抱 Face Hub API
+https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/hf_api.md
+
+# HfApi 客户端
+
+以下是 `HfApi` 类的文档，该类充当 Hugging Face Hub API 的 Python 包装器。
+
+`HfApi` 中的所有方法也可以直接从包的根目录访问。下面详细介绍这两种方法。
+
+使用 root 方法更简单，但 [HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) 类为您提供了更大的灵活性。
+特别是，您可以传递一个将在所有 HTTP 调用中重复使用的令牌。这是不同的
+来自 `hf auth login` 或 [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login)，因为令牌未保留在计算机上。
+还可以提供不同的端点或配置自定义用户代理。
+
+```python
+from huggingface_hub import HfApi, list_models
+
+# Use root method
+models = list_models()
+
+# Or configure a HfApi client
+hf_api = HfApi(
+    endpoint="https://huggingface.co", # Can be a Private Hub endpoint.
+    token="hf_xxx", # Token is not persisted on the machine.
+)
+models = hf_api.list_models()
+```
+
+## HfApi[[huggingface_hub.HfApi]]
+
+#### Huggingface_hub.HfApi[[huggingface_hub.HfApi]]
+
+```python
+huggingface_hub.HfApi(endpoint: str | None = None, token: str | bool | None = None, library_name: str | None = None, library_version: str | None = None, user_agent: dict | str | None = None, headers: dict[str, str] | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L2295)
+
+**参数：**
+
+端点（`str`，*可选*）：集线器的端点。默认为<https://huggingface.co>。
+
+令牌（`bool` 或 `str`，*可选*）：有效的用户访问令牌（字符串）。 Defaults to the locally saved token, which is the recommended method for authentication (see https://huggingface.co/docs/huggingface_hub/quick-start#authentication).要禁用身份验证，请传递`False`。library_name (`str`, *可选*) ：发出 HTTP 请求的库的名称。 Will be added to the user-agent header.示例：`"transformers"`。
+
+library_version (`str`, *可选*) ：发出 HTTP 请求的库的版本。 Will be added to the user-agent header.示例：`"4.24.0"`。
+
+user_agent (`str`, `dict`, *可选*) ：字典或单个字符串形式的用户代理信息。它将包含有关已安装软件包的信息来完成。
+
+headers (`dict`, *可选*) ：随每个请求发送的附加标头。示例：`{"X-My-Header": "value"}`。此处传递的标头优先于默认标头。
+
+客户端通过 HTTP 与 Hugging Face Hub 交互。
+
+客户端使用所有请求中使用的一些高级设置进行初始化
+发送到集线器（HF 端点、身份验证、用户代理...）。使用`HfApi`
+客户端是首选但不是强制性的，因为它的所有公共方法都是公开的
+directly at the root of `huggingface_hub`.
+
+####接受_访问_请求[[huggingface_hub.HfApi.accept_access_request]]
+
+```python
+accept_access_request(repo_id: str, user: str | None = None, request_id: str | None = None, repo_type: str | None = None, token: bool | str | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L11275)
+
+**参数：**
+
+repo_id (`str`) : 接受访问请求的repo的id。user (`str`, *可选*) : 应接受访问请求的用户的用户名。必须提供 `user` 或 `request_id` 之一。
+
+request_id (`str`, *可选*) : 接受的访问请求的id（参见`AccessRequest`）。当存储库配置为不共享请求者的用户名时，这是必需的。必须提供 `user` 或 `request_id` 之一。
+
+repo_type (`str`, *可选*) ：接受访问请求的存储库的类型。必须是 `model`、`dataset` 或 `space` 之一。默认为`model`。
+
+令牌（`bool` 或 `str`，*可选*）：有效的用户访问令牌（字符串）。默认为本地保存的令牌，这是推荐的身份验证方法（请参阅 https://huggingface.co/docs/huggingface_hub/quick-start#authentication）。要禁用身份验证，请传递`False`。
+
+**加薪：** `HfHubHTTPError`- `HfHubHTTPError` -- 
+  如果存储库没有门控，则为 HTTP 400。
+- `HfHubHTTPError` -- 
+  如果您对存储库只有只读访问权限，则为 HTTP 403。如果您没有 `write`，可能会出现这种情况
+  或存储库所属组织中的`admin`角色，或者如果您传递了`read`令牌。
+- `HfHubHTTPError` -- 
+  如果集线器上不存在用户，则返回 HTTP 404。
+- `HfHubHTTPError` -- 
+  如果找不到用户访问请求，则返回 HTTP 404。
+- `HfHubHTTPError` -- 
+  如果用户访问请求已在接受列表中，则返回 HTTP 404。
+
+接受用户对给定门控存储库的访问请求。
+
+一旦请求被接受，用户将能够下载存储库的任何文件并访问社区
+选项卡。如果审批模式为自动，则无需手动接受请求。接受的请求可以是
+使用[cancel_access_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.cancel_access_request)和[reject_access_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.reject_access_request)随时取消或拒绝。
+
+有关门控存储库的更多信息，请参阅 https://huggingface.co/docs/hub/models-ated。
+
+#### add_collection_item[[huggingface_hub.HfApi.add_collection_item]]
+
+```python
+add_collection_item(collection_slug: str, item_id: str, item_type: CollectionItemType_T, note: str | None = None, exists_ok: bool = False, token: bool | str | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L10822)
+
+**参数：**
+
+collection_slug (`str`) ：要更新的集合的 Slug。示例：`"TheBloke/recent-models-64f9a55bb3115b4f513ec026"`。item_id (`str`) ：要添加到集合中的项目的 ID。使用存储库/空间/数据集的 repo_id，论文的论文 id，另一个集合的 slug（例如 `"moonshotai/kimi-k2"`）或存储桶 id（例如 `"namespace/bucket-name"`）。
+
+item_type (`str`) ：要添加的项目的类型。可以是 `"model"`、`"dataset"`、`"space"`、`"paper"`、`"collection"` 或 `"bucket"` 之一。
+
+note (`str`, *可选*) ：附加到集合中的项目的注释。注释的最大长度为 500 个字符。
+
+contains_ok (`bool`, *可选*) ：如果`True`，如果项目已存在，则不会引发错误。
+
+令牌（`bool` 或 `str`，*可选*）：有效的用户访问令牌（字符串）。默认为本地保存的令牌，这是推荐的身份验证方法（请参阅 https://huggingface.co/docs/huggingface_hub/quick-start#authentication）。要禁用身份验证，请传递`False`。
+
+**加薪：** `HfHubHTTPError`- `HfHubHTTPError` -- 
+  如果您对存储库只有只读访问权限，则为 HTTP 403。如果您没有 `write`，可能会出现这种情况
+  或存储库所属组织中的`admin`角色，或者如果您传递了`read`令牌。
+- `HfHubHTTPError` -- 
+  如果您尝试添加到集合中的项目在集线器上不存在，则会出现 HTTP 404。
+- `HfHubHTTPError` -- 
+  如果您尝试添加到集合中的项目已在集合中（且存在_ok = False），则 HTTP 409
+
+将项目添加到 Hub 上的集合中。
+
+返回：[Collection](/docs/huggingface_hub/v2.6.0/en/package_reference/collections#huggingface_hub.Collection)
+
+示例：
+
+```py
+>>> from huggingface_hub import add_collection_item
+>>> collection = add_collection_item(
+...     collection_slug="davanstrien/climate-64f99dc2a5067f6b65531bab",
+...     item_id="pierre-loic/climate-news-articles",
+...     item_type="dataset"
+... )
+>>> collection.items[-1].item_id
+"pierre-loic/climate-news-articles"
+# ^item got added to the collection on last position
+
+# Add item with a note
+>>> add_collection_item(
+...     collection_slug="davanstrien/climate-64f99dc2a5067f6b65531bab",
+...     item_id="datasets/climate_fever",
+...     item_type="dataset",
+...     note="This dataset adopts the FEVER methodology that consists of 1,535 real-world claims regarding climate-change collected on the internet."
+... )
+(...)
+```
+
+#### add_space_secret[[huggingface_hub.HfApi.add_space_secret]]
+
+```python
+add_space_secret(repo_id: str, key: str, value: str, description: str | None = None, token: bool | str | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L8324)
+
+**参数：**
+
+repo_id (`str`) ：要更新的存储库的 ID。示例：`"bigcode/in-the-stack"`。
+
+key (`str`) ：秘密密钥。示例：`"GITHUB_API_KEY"`
+
+value (`str`) ：秘密值。示例：`"your_github_api_key"`。
+
+描述（`str`，*可选*）：秘密描述。示例：`"Github API key to access the Github API"`。
+
+令牌（`bool` 或 `str`，*可选*）：有效的用户访问令牌（字符串）。默认为本地保存的令牌，这是推荐的身份验证方法（请参阅 https://huggingface.co/docs/huggingface_hub/quick-start#authentication）。要禁用身份验证，请传递`False`。
+
+添加或更新空间中的秘密。秘密允许为空间设置秘密密钥或令牌，而无需对其进行硬编码。
+有关更多详细信息，请参阅 https://huggingface.co/docs/hub/spaces-overview#managing-secrets。
+
+#### add_space_variable[[huggingface_hub.HfApi.add_space_variable]]
+
+```python
+add_space_variable(repo_id: str, key: str, value: str, description: str | None = None, token: bool | str | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L8450)
+
+**参数：**
+
+repo_id (`str`) ：要更新的存储库的 ID。示例：`"bigcode/in-the-stack"`。
+
+key (`str`) : 可变键。示例：`"MODEL_REPO_ID"`
+
+value (`str`) ：变量值。示例：`"the_model_repo_id"`。
+
+描述 (`str`) ：变量的描述。示例：`"Model Repo ID of the implemented model"`。
+
+令牌（`bool` 或 `str`，*可选*）：有效的用户访问令牌（字符串）。默认为本地保存的令牌，这是推荐的身份验证方法（请参阅 https://huggingface.co/docs/huggingface_hub/quick-start#authentication）。要禁用身份验证，请传递`False`。
+
+添加或更新空间中的变量。
+
+变量允许将环境变量设置为空间，而无需对其进行硬编码。
+有关更多详细信息，请参阅 https://huggingface.co/docs/hub/spaces-overview#managing-secrets-and-environment-variables
+
+#### 分配资源组项目[[huggingface_hub.HfApi.分配资源组项目]]
+
+```python
+assign_resource_group_item(resource_group_id: str, item_id: str, item_type: ResourceGroupItemType_T = 'model', token: bool | str | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L5099)
+
+**参数：**resource_group_id (`str`) ：资源组的 ID，为 24 个字符的十六进制字符串。
+
+item_id (`str`) ：项目的 ID：存储库 ID (`"my-org/my-model"`)、集合 slug (`"my-org/my-collection-64f9a55bb3115b4f513ec026"`) 或博客文章 ID (`"my-org/my-post"`)。
+
+item_type (`str`, *可选*) ：项目的类型。 `"model"`（默认）、`"dataset"`、`"space"`、`"bucket"`、`"container"`、`"collection"` 或 `"blog"` 之一。
+
+令牌（`bool` 或 `str`，*可选*）：有效的用户访问令牌（字符串）。默认为本地保存的令牌，这是推荐的身份验证方法（请参阅 https://huggingface.co/docs/huggingface_hub/quick-start#authentication）。要禁用身份验证，请传递`False`。
+
+将组织拥有的项目分配给资源组。
+
+一项最多属于一个资源组：分配已在组中的一项会将其移至该资源组
+一。将项目添加到组需要该组中的管理员、编写者或贡献者角色。将其移出
+其当前组需要成为该组或组织的管理员。细粒度的代币需要
+组织的“写入资源组”权限。
+
+要了解有关资源组的更多信息，请参阅 https://huggingface.co/docs/hub/en/security-resource-groups。
+
+示例：
+
+```py
+>>> from huggingface_hub import assign_resource_group_item
+>>> assign_resource_group_item("66980ecfc1e12a49c8f0e42d", "my-org/my-model")
+>>> assign_resource_group_item("66980ecfc1e12a49c8f0e42d", "my-org/my-data", item_type="dataset")
+```#### auth_check[[huggingface_hub.HfApi.auth_check]]
+
+```python
+auth_check(repo_id: str, repo_type: str | None = None, token: bool | str | None = None, write: bool = False)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L12668)
+
+**参数：**
+
+repo_id (`str`) ：要检查访问权限的存储库。格式应为`"user/repo_name"`。示例：`"user/my-cool-model"`。 
+
+repo_type (`str`, *可选*) ：存储库的类型。应为 `"model"`、`"dataset"` 或 `"space"` 之一。如果不指定，默认为`"model"`。 
+
+令牌（`Union[bool, str, None]`，*可选*）：有效的用户访问令牌。如果未提供，将使用本地保存的令牌，这是推荐的身份验证方法。设置为 `False` 以禁用身份验证。请参阅：https://huggingface.co/docs/huggingface_hub/quick-start#authentication。 
+
+write (`bool`, *可选*) ：如果`True`，则检查用户是否具有存储库的内容写入权限。如果`False`（默认），则仅检查读取访问权限。
+
+**加薪：** [RepositoryNotFoundError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.RepositoryNotFoundError) 或 [GatedRepoError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.GatedRepoError)
+
+- [RepositoryNotFoundError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.RepositoryNotFoundError) -- 
+  如果存储库不存在、是私有的或用户无权访问，则会引发该异常。这个可以
+  如果 `repo_id` 或 `repo_type` 不正确或者存储库是私有的但用户
+  未经过身份验证。
+
+- [GatedRepoError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.GatedRepoError) -- 
+  如果存储库存在但被限制且用户无权访问它，则会引发该异常。检查提供的用户令牌是否有权访问 Hugging Face Hub 上的特定存储库。
+
+此方法验证通过提供的令牌进行身份验证的用户是否有权访问指定的
+存储库。如果找不到存储库或者用户缺乏访问它所需的权限，
+该方法引发适当的异常。
+
+示例：
+
+检查用户是否有权访问存储库：
+
+```python
+>>> from huggingface_hub import auth_check
+>>> from huggingface_hub.utils import GatedRepoError, RepositoryNotFoundError
+
+try:
+    auth_check("user/my-cool-model")
+except GatedRepoError:
+    # Handle gated repository error
+    print("You do not have permission to access this gated repository.")
+except RepositoryNotFoundError:
+    # Handle repository not found error
+    print("The repository was not found or you do not have access.")
+```
+
+在这个例子中：
+- 如果用户具有访问权限，则该方法成功完成。
+- 如果存储库被限制或不存在，则会引发适当的异常，允许用户
+来相应地处理它们。
+
+####batch_bucket_files[[huggingface_hub.HfApi.batch_bucket_files]]
+
+```python
+batch_bucket_files(bucket_id: str, add: list[tuple[str | Path | bytes, str]] | None = None, copy: list[tuple[str, str, str, str]] | None = None, delete: list[str] | None = None, token: str | bool | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/hf_api.py#L15384)
+
+**参数：**
+
+bucket_id (`str`) ：存储桶的 ID（例如 `"username/my-bucket"`）。
+
+add (`list` of `tuple`, *可选*) : 要上传的文件。每个元素都是一个 `(source, destination)` 元组，其中 `source` 是本地文件（`str` 或 `Path`）或原始 `bytes` 内容的路径，`destination` 是存储桶中的路径。copy (`list` of `tuple`, *可选*) ：通过 xet 哈希复制的文件。每个元素都是一个 `(source_repo_type, source_repo_id, xet_hash, destination)` 元组，其中： - `source_repo_type` 是源存储库的类型：`"model"`、`"dataset"`、`"space"` 或 `"bucket"`。 - `source_repo_id` 是源存储库或存储桶的 ID（例如 `"username/my-model"`）。 - `xet_hash` 是要复制的文件的 xet 哈希值。 - `destination` 是桶中的目标路径。这是服务器端操作 - 不会下载或重新上传数据。
+
+delete (`list` of `str`, *可选*) : 要从存储桶中删除的文件的路径。
+
+令牌（`bool` 或 `str`，*可选*）：有效的用户访问令牌（字符串）。默认为本地保存的令牌，这是推荐的身份验证方法（请参阅 https://huggingface.co/docs/huggingface_hub/quick-start#authentication）。要禁用身份验证，请传递`False`。
+
+**加薪：** `BucketBatchError`
+
+- `BucketBatchError` -- 
+  如果服务器报告某些操作失败。每次操作完成后都会引发错误
+  已发送，因此该批次的其他操作已应用。
+
+添加、复制和/或删除存储桶中的文件。
+
+这是一个非事务性操作。如果过程中出现错误，可能是某些文件已经上传，
+复制或删除，而其他人则没有。示例：
+````蟒蛇
+>>>从huggingface_hub导入batch_bucket_files

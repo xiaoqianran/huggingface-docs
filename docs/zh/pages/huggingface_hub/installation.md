@@ -96,7 +96,7 @@ Python 还将搜索您克隆的文件夹`./huggingface_hub/`。
 
 ## 安装 Hugging Face CLI 
 
-使用我们的单行安装程序来设置 `hf` CLI，而无需接触您的 Python 环境：
+使用我们的一行安装程序来设置 `hf` CLI，而无需接触您的 Python 环境：
 
 在 macOS 和 Linux 上：
 
@@ -158,5 +158,5 @@ Task: text-generation
 ## 后续步骤一旦`huggingface_hub`正确安装在你的机器上，你可能想要
 [configure environment variables](package_reference/environment_variables) 或 [check one of our guides](guides/overview) 开始。
 
-### Mixins 和序列化方法
-https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/mixins.md
+### 概述
+https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/overview.md

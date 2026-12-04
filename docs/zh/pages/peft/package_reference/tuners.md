@@ -2,7 +2,7 @@
 
 # 调音器
 
-调谐器（或适配器）是可以插入`torch.nn.Module`的模块。 `BaseTuner` 其他调谐器的基类，并提供共享方法和属性来准备适配器配置并用适配器模块替换目标模块。 `BaseTunerLayer`是适配器层的基类。它提供了用于管理适配器的方法和属性，例如激活和禁用适配器。
+调谐器（或适配器）是可以插入`torch.nn.Module`的模块。 `BaseTuner` 其他调谐器的基类，并提供共享方法和属性来准备适配器配置并用适配器模块替换目标模块。 `BaseTunerLayer` 是适配器层的基类。它提供了用于管理适配器的方法和属性，例如激活和禁用适配器。
 
 ## BaseTuner[[peft.tuners.tuners_utils.BaseTuner]]
 
@@ -12,7 +12,7 @@
 peft.tuners.tuners_utils.BaseTuner(model, peft_config: Union[PeftConfig, dict[str, PeftConfig]], adapter_name: str, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L236)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L269)
 
 **参数：**
 
@@ -26,12 +26,12 @@ config (`dict[str, Any]`) ：模型配置对象，它应该是`str`到`Any`对�
 
 Targeted_pa​​rameter_names (`list[str]`) ：实际适配的参数名称列表。如果您想快速仔细检查 `config.target_parameters` 是否指定正确，这对于检查非常有用。
 
-prefix (`str`) ：PEFT 方法特定的唯一前缀。例如。 `"lora_"` 适用于 LoRA。
+prefix (`str`) ：PEFT 方法特定的唯一前缀。例如。 `"lora_"` 用于 LoRA。
 
 基本调谐器模型，为可注入到的所有调谐器提供通用方法和属性
 torch.nn.模块
 
-要添加新的 Tuner 类，需要重写以下方法：
+为了添加一个新的 Tuner 类，需要重写以下方法：
 
 - **_prepare_adapter_config**：
   最终准备适配器配置的私有方法，例如字段 `target_modules` 的情况
@@ -48,7 +48,7 @@ torch.nn.模块
 delete_adapter(adapter_name: str)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L537)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L613)
 
 **参数：**
 
@@ -62,7 +62,7 @@ adapter_name (str) ：要删除的适配器的名称。
 disable_adapter_layers()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L513)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L589)
 
 就地禁用所有适配器。
 
@@ -74,7 +74,7 @@ disable_adapter_layers()
 enable_adapter_layers()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L530)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L606)
 
 就地启用所有适配器
 
@@ -84,7 +84,7 @@ enable_adapter_layers()
 get_model_config(model: nn.Module)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1279)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1443)
 
 **参数：**
 
@@ -101,17 +101,17 @@ default (`dict|None`, *可选*) --：如果模型没有配置属性，则返回�
 inject_adapter(model: nn.Module, adapter_name: str, autocast_adapter_dtype: bool = True, low_cpu_mem_usage: bool = False, state_dict: Optional[dict[str, torch.Tensor]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L753)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L843)
 
 **参数：**
 
 model (`nn.Module`) ：要调整的模型。
 
-adapter_name (`str`) ：适配器名称。autocast_adapter_dtype (`bool`, *可选*) ：是否自动转换适配器数据类型。默认为 `True`。
+adapter_name (`str`) ：适配器名称。autocast_adapter_dtype (`bool`, *可选*) ：是否自动转换适配器数据类型。默认为`True`。
 
 low_cpu_mem_usage（`bool`，`optional`，默认为`False`）：在元设备上创建空适配器权重。对于加快加载过程很有用。
 
-state_dict（`dict`，*可选*，默认为`None`）：如果此处传递state_dict，则将根据state_dict的条目注入适配器。当 PEFT 方法的确切 `target_modules` 未知时，这可能很有用，例如因为检查点是在没有元数据的情况下创建的。请注意，不使用 state_dict 中的值，仅使用键来确定应调整的正确层。
+state_dict（`dict`，*可选*，默认为`None`）：如果在这里传递state_dict，则将根据state_dict的条目注入适配器。当 PEFT 方法的确切 `target_modules` 未知时，这可能很有用，例如因为检查点是在没有元数据的情况下创建的。请注意，不使用 state_dict 中的值，仅使用键来确定应调整的正确层。
 
 创建适配器层并用适配器层替换目标模块。该方法在下面调用
 如果通过了非提示调整适配器类，则通过 `peft.mapping.get_peft_model` 进行遮罩。
@@ -124,11 +124,11 @@ state_dict（`dict`，*可选*，默认为`None`）：如果此处传递state_di
 merge_adapter(adapter_names: Optional[list[str]] = None, safe_merge: bool = False)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1227)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1385)
 
 **参数：**adapter_names (`list[str]`, *可选*) ：应合并的适配器名称列表。如果`None`，所有活动适配器将被合并。默认为`None`。
 
-safe_merge (`bool`, *可选*) ：如果`True`，合并操作将在原始权重的副本中执行，并在合并权重之前检查 NaN。如果您想检查合并操作是否会产生 NaN，这很有用。默认为 `False`。
+safe_merge (`bool`, *可选*) ：如果`True`，合并操作将在原始权重的副本中执行，并在合并权重之前检查 NaN。如果您想检查合并操作是否会产生 NaN，这非常有用。默认为 `False`。
 
 此方法将适配器层合并到基础模型中。
 
@@ -136,19 +136,24 @@ safe_merge (`bool`, *可选*) ：如果`True`，合并操作将在原始权重�
 内存，这是取消适配器合并所需的。为了合并适配器权重而不保留它们
 记忆中请拨打`merge_and_unload`。
 
+一旦层合并了适配器权重，其前向传递仅使用这些权重。因此，如果
+`adapter_names`不覆盖所有活动适配器，其余活动适配器默默不应用，
+即使它们仍然被报告为活跃的。合并所有活动适配器或调用 `unmerge_adapter`
+首先。请注意，计划在 v1.0 版本中更改此行为。
+
 #### merge_and_unload[[peft.tuners.tuners_utils.BaseTuner.merge_and_unload]]
 
 ```python
 merge_and_unload(progressbar: bool = False, safe_merge: bool = False, adapter_names: Optional[list[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L696)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L786)
 
-**参数：**
+**参数：**Progressbar (`bool`) ：是否显示指示卸载和合并过程的进度条（默认值：False）。
 
-Progressbar (`bool`) ：是否显示指示卸载和合并过程的进度条（默认值：False）。
+safe_merge (`bool`) ：是否激活安全合并检查以检查适配器权重中是否存在潜在的 Nan。
 
-safe_merge (`bool`) ：是否激活安全合并检查以检查适配器权重中是否存在潜在的 Nan。adapter_names (`List[str]`, *可选*) ：应合并的适配器名称列表。如果没有，所有活动适配器将被合并。默认为 `None`。
+adapter_names (`List[str]`, *可选*) ：应合并的适配器名称列表。如果没有，所有活动适配器将被合并。默认为 `None`。
 
 此方法将适配器层合并到基础模型中。
 
@@ -176,7 +181,7 @@ safe_merge (`bool`) ：是否激活安全合并检查以检查适配器权重中
 set_adapter(adapter_name: str | list[str], inference_mode: bool = False)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1265)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1429)
 
 **参数：**
 
@@ -192,21 +197,21 @@ inference_mode (bool, 可选) ：是否应冻结激活的适配器（即`require
 set_requires_grad(adapter_names: str | Sequence[str], requires_grad: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L553)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L630)
 
-**参数：**
-
-适配器名称（`str`或`Sequence[str]`）：应启用/禁用其渐变的适配器的名称。
+**参数：**适配器名称（`str`或`Sequence[str]`）：应启用/禁用其渐变的适配器的名称。
 
 require_grad (`bool`, *可选*) ：是否启用（`True`，默认）或禁用（`False`）。
 
-启用或禁用给定适配器上的梯度。####支持_lora_conversion[[peft.tuners.tuners_utils.BaseTuner.supports_lora_conversion]]
+启用或禁用给定适配器上的梯度。
+
+####支持_lora_conversion[[peft.tuners.tuners_utils.BaseTuner.supports_lora_conversion]]
 
 ```python
 supports_lora_conversion(adapter_name: str = 'default')
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1388)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1552)
 
 该型号的适配器是否可以转为LoRA。
 
@@ -218,7 +223,7 @@ supports_lora_conversion(adapter_name: str = 'default')
 unload()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L734)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L824)
 
 通过删除所有 PEFT 模块返回基本模型。
 
@@ -230,7 +235,7 @@ unload()
 unmerge_adapter()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1256)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1420)
 
 此方法从基础模型中取消合并所有合并的适配器层。
 
@@ -242,21 +247,21 @@ unmerge_adapter()
 peft.tuners.tuners_utils.BaseTunerLayer()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1408)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1918)
 
-**参数：**
-
-is_pluggable (`bool`, *可选*) : 适配器层是否可以插入任何pytorch模块
+**参数：**is_pluggable (`bool`, *可选*) : 适配器层是否可以插入任何pytorch模块
 
 active_adapters (Union[List`str`, `str`], *可选*) ：活动适配器的名称。
 
-一个调谐器层 mixin，为所有调谐器提供通用方法和属性。#### 删除适配器[[peft.tuners.tuners_utils.BaseTunerLayer.delete_adapter]]
+一个调谐器层 mixin，为所有调谐器提供通用方法和属性。
+
+#### 删除适配器[[peft.tuners.tuners_utils.BaseTunerLayer.delete_adapter]]
 
 ```python
 delete_adapter(adapter_name: str)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1645)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L2179)
 
 **参数：**
 
@@ -275,7 +280,7 @@ adapter_name (`str`) : 要删除的适配器的名称
 enable_adapters(enabled: bool)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1564)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L2093)
 
 **参数：**
 
@@ -285,13 +290,39 @@ enabled (bool) : True 表示启用适配器，False 表示禁用适配器
 
 负责为适配器权重设置 require_grad 标志。
 
-#### get_base_layer[[peft.tuners.tuners_utils.BaseTunerLayer.get_base_layer]]
+#### get_additive_delta[[peft.tuners.tuners_utils.BaseTunerLayer.get_additive_delta]]
 
 ```python
+get_additive_delta(adapter_name: str = 'default')
+```
+
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L2351)
+
+**参数：**adapter_name (`str`) ：适配器的名称。默认为`"default"`。
+
+返回给定适配器的附加增量权重 W' - W，其中 W 是基本权重，W' 是权重
+将适配器合并到基本重量后。这意味着合并的权重可以通过以下方式重建
+`base_weight + module.get_additive_delta(adapter_name)`。
+
+对于附加 PEFT 方法（例如 LoRA、LoKr、LoHa），这相当于 `get_delta_weight`。对于乘法
+方法（例如OFT、BOFT），该方法构造有效权重W'并减去基础权重W。
+
+在合并任何适配器时调用此方法会引发 `ValueError`，因为合并会修改基本权重，
+这将使返回值取决于当前合并的适配器。首先取消合并适配器。
+
+返回的张量具有适配器层权重的 dtype（例如 LoRA 的 `lora_A`），而不是
+基层重量。这是转换后的 LoRA 适配器将使用的 dtype。
+
+`convert_to_lora` 使用结果来执行基于 SVD 的适配器近似作为 LoRA 适配器。
+
+默认情况下，这会引发 `NotImplementedError`。支持此功能的 PEFT 方法应该覆盖
+`_get_additive_delta` 返回附加增量的方法。
+
+#### get_base_layer[[peft.tuners.tuners_utils.BaseTunerLayer.get_base_layer]]```python
 get_base_layer()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1438)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1948)
 
 （递归地）获取base_layer。
 
@@ -303,9 +334,11 @@ get_base_layer()
 get_base_weight()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1450)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1960)
 
-返回基础层的权重。如果权重被量化的话，这可以解决潜在的反量化问题。
+返回基础层的权重。
+
+如果权重被量化，这可以解决潜在的反量化问题。
 
 #### set_adapter[[peft.tuners.tuners_utils.BaseTunerLayer.set_adapter]]
 
@@ -313,7 +346,7 @@ get_base_weight()
 set_adapter(adapter_names: str | list[str], inference_mode: bool = False)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1609)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L2138)
 
 **参数：**
 
@@ -332,7 +365,7 @@ inference_mode 为 True。
 set_base_weight(weight_data: torch.Tensor)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1459)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L1969)
 
 将基础层的基础权重设置为新张量
 
@@ -344,25 +377,41 @@ set_base_weight(weight_data: torch.Tensor)
 set_requires_grad(adapter_names: str | Sequence[str], requires_grad: bool = True)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1689)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L2223)
 
-**参数：**
-
-适配器名称（`str`或`Sequence[str]`）：应启用/禁用其渐变的适配器的名称。
+**参数：**适配器名称（`str`或`Sequence[str]`）：应启用/禁用其渐变的适配器的名称。
 
 require_grad (`bool`, *可选*) ：是否启用（`True`，默认）或禁用（`False`）。
 
 启用或禁用给定适配器上的梯度。
 
-####supports_lora_conversion[[peft.tuners.tuners_utils.BaseTunerLayer.supports_lora_conversion]]```python
+#### set_training[[peft.tuners.tuners_utils.BaseTunerLayer.set_training]]
+
+```python
+set_training(adapter_names: str | Sequence[str], training: bool = True)
+```
+
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L2074)
+
+**参数：**
+
+适配器名称（`str`或`Sequence[str]`）：应更新训练模式的适配器的名称。
+
+训练（`bool`，*可选*）：是否启用（`True`，默认）或禁用（`False`）训练模式。
+
+启用或禁用给定适配器模块上的训练模式。
+
+####supports_lora_conversion[[peft.tuners.tuners_utils.BaseTunerLayer.supports_lora_conversion]]
+
+```python
 supports_lora_conversion(adapter_name: str = 'default')
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/tuners_utils.py#L1794)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/tuners_utils.py#L2343)
 
 该层类型是否可以转换为LoRA。
 
 通常，如果 PEFT 方法是可加的，即 W' = W_base + delta_weight，则此方法有效。
 
-### 情境感知提示调整：利用对抗性方法推进情境学习
-https://huggingface.co/docs/peft/v0.20.0/package_reference/cpt.md
+### 辅助方法
+https://huggingface.co/docs/peft/v0.22.0/package_reference/helpers.md

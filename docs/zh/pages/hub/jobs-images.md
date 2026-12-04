@@ -2,7 +2,7 @@
 
 # 使用 Docker 镜像
 
-每个作业都在 Docker 映像内运行，该映像提供其软件环境，包括系统工具和安装的库。使用`hf jobs run`，您可以提供图像和命令。使用 `hf jobs uv run`，uv 为您的脚本准备 Python 环境，并且乔布斯会选择默认图像，除非您指定图像。
+每个作业都在 Docker 映像内运行，该映像提供其软件环境，包括系统工具和安装的库。使用`hf jobs run`，您可以提供图像和命令。使用 `hf jobs uv run`，uv 为您的脚本准备 Python 环境，除非您指定，否则乔布斯会选择默认图像。
 
 ## 选择如何运行您的工作负载
 
@@ -14,11 +14,11 @@
 |使用镜像中已安装的工具或Python包 | `hf jobs run IMAGE COMMAND` |
 |使用 uv 管理的依赖项和其他系统工具运行脚本 | `hf jobs uv run --image IMAGE script.py` |
 
-默认图像包括Python和uv。有关当前默认图像和可用选项，请参阅[UV Jobs configuration](./jobs-configuration#uv-jobs)。您可以使用 Docker Hub 或 [build and host your own image with a Docker Space](#build-your-own-image-with-a-docker-space) 等注册表中的现有映像。
+默认图像包括Python和uv。有关当前默认图像和可用选项，请参阅[UV Jobs configuration](./jobs-configuration#uv-jobs)。您可以从 [Hugging Face Container Repos](./containers) (`cr.hf.co`) 或其他注册表（例如 Docker Hub 和 `ghcr.io` 或 [build an image with a Docker Space](#build-your-own-image-with-a-docker-space)）运行公共映像。
 
 ## 使用现成的图像
 
-将 `hf jobs run` 与图像和在其中运行的命令一起使用。来自 Docker Hub 或其他注册表的任何公共映像都可以使用，包括特定标签。从小事开始：
+将 `hf jobs run` 与图像和在其中运行的命令一起使用。来自 [Hugging Face Container Repos](./containers) (`cr.hf.co`)、Docker Hub 或其他注册表的任何公共映像都可以使用，包括特定标签。从小事开始：
 
 ```bash
 hf jobs run ubuntu echo 'Hello from the cloud!'
@@ -61,11 +61,20 @@ hf jobs run --flavor t4-small --timeout 10m \
 
 例如，vLLM 脚本可能需要带有 CUDA 工具的映像，同时使用 uv 安装其自己声明的 Python 依赖项。系统工具仍然必须与 uv 安装的软件包兼容。
 
-如果您想直接使用图像预装的 PyTorch、TRL 或 vLLM，请使用 `hf jobs run`。如果您还需要 uv 安装额外的依赖项，请参阅[Reuse the image's packages and add dependencies with uv](#reuse-the-images-packages-and-add-dependencies-with-uv)。
+如果您想直接使用镜像预装的 PyTorch、TRL 或 vLLM，请使用 `hf jobs run`。如果您还需要 uv 安装额外的依赖项，请参阅[Reuse the image's packages and add dependencies with uv](#reuse-the-images-packages-and-add-dependencies-with-uv)。
 
-## 使用 Docker Space 构建您自己的镜像
+## 托管您自己的图像
 
-Docker Space 可以使用您的工作负载所需的工具（包括您自己的脚本）构建和托管映像，并且该映像可以是私有的，无需注册帐户。例如，在Python镜像中添加FFmpeg，准备处理音频或视频的环境。
+将自定义镜像推送到`cr.hf.co`上的公共[Hugging Face Container Repo](./containers)（使用`hf container`或`docker push`），或拉取公共容器存储库（例如[vllm/vllm](https://huggingface.co/containers/vllm/vllm)），并将镜像引用传递给`hf jobs run`：
+
+```bash
+hf jobs run --flavor cpu-basic --timeout 5m \
+    cr.hf.co/vllm/vllm:v0.34.0 -- python3 -c "import vllm; print(vllm.__version__)"
+```
+
+容器存储库位于您的账户或组织中，靠近您的模型、数据集和存储桶，并保持标记版本固定，直到您删除它们。请参阅 [Container Repos](./containers) 创建存储库和推送图像。
+
+## 使用 Docker Space 构建您自己的镜像Docker Space 可以使用您的工作负载所需的工具（包括您自己的脚本）构建和托管映像，并且该映像可以是私有的，无需注册帐户。例如，在Python镜像中添加FFmpeg，准备处理音频或视频的环境。
 
 创建一个 [Docker Space](./spaces-sdks-docker#setting-up-docker-spaces) 并将此 `Dockerfile` 添加到其存储库的根目录中：
 
@@ -83,7 +92,9 @@ USER user
 
 # Check that FFmpeg is available.
 CMD ["ffmpeg", "-version"]
-````FROM` 提供 Python。 FFmpeg 不包含在此基础映像中，因此 `RUN` 在构建时安装它。 `useradd` 创建一个用户，其主目录和 UID `1000`，与 [Docker Spaces](./spaces-sdks-docker#permissions) 匹配； `USER` 以该用户身份运行命令。 `CMD` 设置一个默认命令，这里检查FFmpeg的安装情况。
+```
+
+`FROM` 提供 Python。 FFmpeg 不包含在此基础映像中，因此 `RUN` 在构建时安装它。 `useradd` 创建一个用户，其主目录和 UID `1000`，与 [Docker Spaces](./spaces-sdks-docker#permissions) 匹配； `USER` 以该用户身份运行命令。 `CMD` 设置一个默认命令，这里检查FFmpeg的安装情况。
 
 提交文件并等待空间的构建日志显示镜像已推送。然后传递您通常放置图像名称的空间 URL，将 `YOUR_USERNAME/video-tools` 替换为您的空间 ID：
 
@@ -92,10 +103,10 @@ hf jobs run --flavor cpu-basic --timeout 5m \
     hf.co/spaces/YOUR_USERNAME/video-tools -- ffmpeg -version
 ```
 
-该版本显示在作业日志中。在空间 URL 之后提供不同的命令，以将 FFmpeg 或 Python 用于您的工作负载。要在映像中包含您自己的脚本，请将一行（例如 `COPY --chown=user:user process.py /app/process.py`）添加到 Dockerfile 中并运行 `python /app/process.py`。有关安装数据和保存结果，请参阅[input and output files](#run-your-own-script-with-input-and-output-files)。
+该版本显示在作业日志中。在空间 URL 之后提供不同的命令，以将 FFmpeg 或 Python 用于您的工作负载。要在映像中包含您自己的脚本，请将一行（例如 `COPY --chown=user:user process.py /app/process.py`）添加到 Dockerfile 中并运行 `python /app/process.py`。有关安装数据和保存结果的信息，请参阅[input and output files](#run-your-own-script-with-input-and-output-files)。> [!注意]
+> 此示例打印版本并退出，因此 Space 在构建后显示运行时错误。这很好：作业只需要构建的映像，而不是正在运行的空间。
 
-> [!注意]
-> 此示例打印版本并退出，因此 Space 在构建后显示运行时错误。这很好：作业只需要构建的映像，而不是正在运行的空间。> [!提示]
+> [!提示]
 > 空间的构建图像不保证保持可拉动。它可能会因注册表维护或区域移动而丢失。如果作业报告未找到映像，请在工厂重新启动 Space 以重建它。作业始终使用最新版本，因此新的提交也会替换该映像。
 
 ## 示例图像
@@ -106,9 +117,9 @@ hf jobs run --flavor cpu-basic --timeout 5m \
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel` |上例中使用的 PyTorch 和 CUDA 开发环境。            |
 | `huggingface/trl` |用于训练后和相关 Python 工作负载的 TRL、Transformers、PyTorch 和 uv。 |
-| `vllm/vllm-openai` |用于 LLM 推理的 vLLM、uv 和 CUDA 工具。                                      |
+| `vllm/vllm-openai` |用于 LLM 推理的 vLLM、uv 和 CUDA 工具。                                      |使用 `hf jobs run` 通过镜像已安装的软件包运行命令。对于`hf jobs uv run`，检查图像是否安装了uv并按照上面的[environment guidance](#use-an-image-with-uv)进行操作。浏览 [Examples & Tutorials](./jobs-examples) 以了解要运行和适应的工作负载。
 
-使用 `hf jobs run` 来运行带有镜像已安装软件包的命令。对于`hf jobs uv run`，检查图像是否安装了uv并按照上面的[environment guidance](#use-an-image-with-uv)进行操作。浏览 [Examples & Tutorials](./jobs-examples) 以了解要运行和适应的工作负载。## 重用图像的包并使用 uv 添加依赖项
+## 重用图像的包并使用 uv 添加依赖项
 
 框架映像提供预安装的软件包，这些软件包可能会很慢或难以构建，例如 PyTorch、vLLM 及其 CUDA 扩展。您的脚本可能仍然需要额外的 Python 包 - 例如，加载特定的数据格式或跟踪实验。
 
@@ -122,11 +133,11 @@ hf jobs uv run \
     -e PYTHONPATH=/usr/local/lib/python3.12/dist-packages \
     -s HF_TOKEN \
     generate-responses.py
-```
-
-- `--python` 使用图像解释器创建 uv 环境，匹配其编译扩展使用的 Python 版本。它本身不会公开图像的包。
+```- `--python` 使用图像解释器创建 uv 环境，匹配其编译扩展使用的 Python 版本。它本身不会公开图像的包。
 - `-e PYTHONPATH=...` 使 `import vllm` 解析为该运行的图像的预构建版本。
-- 修剪您的 `# /// script` 依赖关系以适应图像_缺乏_的内容。 `PYTHONPATH` 在 uv 环境之前被搜索，因此图像会遮蔽标头为同一包声明的任何内容 - 包括您固定的较新版本。您保留的依赖项仍然可以传递地引入这些包； uv 不使用 `PYTHONPATH` 来满足依赖解析。每个图像的路径不同，因此在 `cpu-basic` 上探测它们，而不是硬编码：
+- 修剪您的 `# /// script` 依赖项以适应图像_缺乏_的内容。 `PYTHONPATH` 在 uv 环境之前被搜索，因此图像会遮蔽标头为同一包声明的任何内容 - 包括您固定的较新版本。您保留的依赖项仍然可以传递地引入这些包； uv 不使用 `PYTHONPATH` 来满足依赖解析。
+
+每个图像的路径不同，因此在 `cpu-basic` 上探测它们，而不是硬编码：
 
 ```bash
 hf jobs run --flavor cpu-basic vllm/vllm-openai bash -c 'which python3; which uv; python3 -m pip show vllm | grep Location'
@@ -153,11 +164,9 @@ hf jobs uv run \
     -e PYTHONPATH=/opt/conda/lib/python3.11/site-packages \
     -s HF_TOKEN \
     train.py
-```
+```这些命令使用 `generate-responses.py` 和 `train.py` 作为您自己的脚本的名称。
 
-这些命令使用 `generate-responses.py` 和 `train.py` 作为您自己的脚本的名称。
-
-## Troubleshooting
+## 故障排除
 
 ### 使用 GPU 库的框架图像
 
@@ -171,7 +180,9 @@ RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn'
 
 ```bash
 hf jobs uv run --image vllm/vllm-openai --flavor l4x4 -s HF_TOKEN generate-responses.py
-```uv 仍然会单独解析并安装您的脚本依赖项。该映像提供系统工具，但不保证解析的 Python 包与其兼容。
+```
+
+uv 仍然会单独解析并安装您的脚本依赖项。该映像提供系统工具，但不保证解析的 Python 包与其兼容。
 
 ### 服务模型
 https://huggingface.co/docs/hub/jobs-serving.md

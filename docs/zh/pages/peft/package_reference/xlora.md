@@ -10,11 +10,11 @@ X-LoRA 的独特之处在于其多功能性：它可以应用于任何带有 LoR
 
 ![Token-by-token scalings](https://github.com/EricLBuehler/xlora/raw/master/res/token_by_token_scalings.gif)
 
-对于每个步骤，X-LoRA 要求基础模型运行两次：首先，在没有任何 LoRA 适配器的情况下获取隐藏状态，其次，隐藏状态用于计算应用于 LoRA 适配器的缩放比例，并且模型第二次运行。第二次运行的输出是模型步骤的结果。最终，X-LoRA 允许模型通过双前向传递方案反映其知识，并动态地重新配置架构。
+对于每个步骤，X-LoRA 要求基本模型运行两次：首先，在没有任何 LoRA 适配器的情况下获取隐藏状态，其次，隐藏状态用于计算应用于 LoRA 适配器的缩放比例，并且模型第二次运行。第二次运行的输出是模型步骤的结果。最终，X-LoRA 允许模型通过双前向传递方案反映其知识，并动态地重新配置架构。
 
 论文摘要是：
 
-*我们报告了专家策略的混合，使用基于低秩适应（LoRA）的深层逐层标记级方法来创建微调的大型语言模型。从一组预先训练的 LoRA 适配器开始，我们的门控策略使用隐藏状态动态混合适应层，从而允许生成的 X-LoRA 模型利用不同的功能并创建以前从未使用过的深层分层组合来解决任务。该设计的灵感来自于普遍性和多样性的生物学原理，其中神经网络构建块可以在不同的层次表现形式中重复使用。因此，X-LoRA模型可以轻松地实现任何现有的大型语言模型（LLM），而无需修改底层结构。我们开发了定制的 X-LoRA 模型，该模型提供科学功能，包括正向/反向分析任务和增强的推理能力，重点关注生物材料分析、蛋白质力学和设计。这项工作的影响包括获得具有强大领域知识和跨知识领域集成能力的易于扩展和适应性强的模型。我们拥有生物学、数学、推理、仿生材料、力学和材料、化学、蛋白质生物物理学、力学和基于分子特性的量子力学方面的专家，开展一系列以物理学为重点的案例研究。我们研究知识回忆、蛋白质力学正向/反向任务、蛋白质设计、对抗性代理建模（包括本体知识图构建）以及分子设计。该模型不仅能够对蛋白质的纳米力学特性或量子力学分子特性进行定量预测，还能对结果进行推理并正确预测解释不同分子行为的可能机制。*。
+*我们报告了混合专家策略，使用基于低秩适应（LoRA）的深层逐层标记级方法来创建微调的大型语言模型。从一组预先训练的 LoRA 适配器开始，我们的门控策略使用隐藏状态动态混合适应层，从而允许生成的 X-LoRA 模型利用不同的功能并创建以前从未使用过的深层分层组合来解决任务。该设计的灵感来自于普遍性和多样性的生物学原理，其中神经网络构建块可以在不同的层次表现形式中重复使用。因此，X-LoRA模型可以轻松地实现任何现有的大型语言模型（LLM），而不需要修改底层结构。我们开发了定制的 X-LoRA 模型，该模型提供科学功能，包括正向/反向分析任务和增强的推理能力，重点关注生物材料分析、蛋白质力学和设计。这项工作的影响包括获得具有强大领域知识和跨知识领域集成能力的易于扩展和适应性强的模型。我们拥有生物学、数学、推理、仿生材料、力学和材料、化学、蛋白质生物物理学、力学和基于分子特性的量子力学方面的专家，开展一系列以物理为重点的案例研究。我们研究知识回忆、蛋白质力学正向/反向任务、蛋白质设计、对抗性代理建模（包括本体知识图构建）以及分子设计。该模型不仅能够对蛋白质的纳米力学特性或量子力学分子特性进行定量预测，还能对结果进行推理并正确预测解释不同分子行为的可能机制。*。
 
 请将 X-LoRA 引用为：
 ```bibtex
@@ -45,7 +45,7 @@ X-LoRA 的独特之处在于其多功能性：它可以应用于任何带有 LoR
 peft.XLoraConfig(task_type: Optional[Union[str, TaskType]] = None, peft_type: Optional[Union[str, PeftType]] = None, auto_mapping: Optional[dict] = None, peft_version: Optional[str] = None, base_model_name_or_path: Optional[str] = None, revision: Optional[str] = None, inference_mode: bool = False, hidden_size: int = None, adapters: dict[str, str] = None, enable_softmax: bool = True, enable_softmax_topk: bool = False, layerwise_scalings: bool = False, xlora_depth: int = 1, xlora_size: int = 2048, xlora_dropout_p: float = 0.2, use_trainable_adapters: bool = False, softmax_temperature: float = 1.0, top_k_lora: Optional[int] = None, scaling_pass_value: float = 0.0, global_scaling_weight: float = 1.0)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/config.py#L25)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/config.py#L25)
 
 **参数：**
 
@@ -67,7 +67,7 @@ xlora_size (`int`，*可选*，默认为2048)：X-LoRA分类器的隐藏大小�
 
 use_trainable_adapters（`bool`，*可选*，默认为 False）：使适配器可训练。
 
-scaling_pass_value (`float`，*可选*，默认为0)：缩放通道值。
+scaling_pass_value（`float`，*可选*，默认为0）：缩放通道值。
 
 global_scaling_weight (`float`，*可选*，默认为 1) ：每个 LoRA 适配器的输出相乘的权重。
 
@@ -83,13 +83,13 @@ global_scaling_weight (`float`，*可选*，默认为 1) ：每个 LoRA 适配�
 peft.XLoraModel(model: nn.Module, config: Union[dict[str, XLoraConfig], XLoraConfig], adapter_name: str, torch_device: Optional[str] = None, ephemeral_gpu_offload: bool = False, autocast_adapter_dtype: bool = True, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L156)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L156)
 
 **参数：**
 
 model (`torch.nn.Module`) ：要适配的模型。
 
-config ([XLoraConfig](/docs/peft/v0.20.0/en/package_reference/xlora#peft.XLoraConfig)) ：Lora 模型的配置。
+config ([XLoraConfig](/docs/peft/v0.22.0/en/package_reference/xlora#peft.XLoraConfig)) ：Lora 模型的配置。
 
 adapter_name (`str`) ：适配器的名称，不影响 LoRA 适配器名称。
 
@@ -136,7 +136,7 @@ X-LoRA 模型。
 clear_scalings_log()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L511)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L518)
 
 清除缩放日志。
 
@@ -146,7 +146,7 @@ clear_scalings_log()
 disable_scalings_logging()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L504)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L511)
 
 禁用缩放日志记录，而不清除日志。
 
@@ -156,7 +156,7 @@ disable_scalings_logging()
 enable_scalings_logging()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L497)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L504)
 
 启用缩放日志记录。
 
@@ -166,7 +166,7 @@ enable_scalings_logging()
 get_bucketed_scalings_log()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L518)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L525)
 
 返回分桶缩放，按 seq_len 分桶。每个值由位置（第一个）和
 相关的张量。这些位置与相关的张量配对，并给出缩放中的位置
@@ -178,7 +178,7 @@ get_bucketed_scalings_log()
 get_global_scaling_weight()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L474)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L481)
 
 获取全局 LoRA 权重。
 
@@ -188,7 +188,7 @@ get_global_scaling_weight()
 get_latest_scalings()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L481)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L488)
 
 返回最新的缩放预测，如果没有预测缩放，则返回 None。张量的形状
 （batch_size、seq_len、n_layers、n_classes）。
@@ -199,7 +199,7 @@ get_latest_scalings()
 get_scalings_log()
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L488)返回包含缩放日志的列表的浅表副本（仅复制列表本身而不复制张量）。
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L495)返回包含缩放日志的列表的浅表副本（仅复制列表本身而不复制张量）。
 编辑列表不会更改基础日志。张量的形状为 (batch_size, seq_len, n_layers,
 n_类）。 seq_len 的暗度可能随输入维度的不同而变化。
 
@@ -209,7 +209,7 @@ n_类）。 seq_len 的暗度可能随输入维度的不同而变化。
 set_global_scaling_weight(weight: float)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L458)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L465)
 
 设置全局 LoRA 权重，这是一个与每个 LoRA 适配器的输出相乘的标量。默认情况下为 1。
 反映在配置中。
@@ -220,7 +220,7 @@ set_global_scaling_weight(weight: float)
 set_scaling_pass_value(value: float | None)
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L466)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L473)
 
 设置缩放通道值，即在缩放通道期间设置缩放的值。如果值为 None，则
 缩放传递值将为 1/n，其中 n 是适配器的数量。
@@ -231,10 +231,10 @@ set_scaling_pass_value(value: float | None)
 set_topk_lora(value: Optional[int])
 ```
 
-[Source](https://github.com/huggingface/peft/blob/v0.20.0/src/peft/tuners/xlora/model.py#L450)
+[Source](https://github.com/huggingface/peft/blob/v0.22.0/src/peft/tuners/xlora/model.py#L457)
 
 稀疏选择指定的 top_k LoRA 专家，而不是默认的密集方法。设置为 None 以使用密集。
 这反映在配置中。
 
-### PEANuT：使用权重感知神经调整器进行参数高效适应
-https://huggingface.co/docs/peft/v0.20.0/package_reference/peanut.md
+### 情境感知提示调整：利用对抗性方法推进情境学习
+https://huggingface.co/docs/peft/v0.22.0/package_reference/cpt.md
