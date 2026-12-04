@@ -12,7 +12,7 @@ For more details about authentication, check out [this section](../quick-start#a
 huggingface_hub.login(token: str | None = None, add_to_git_credential: bool = False, skip_if_logged_in: bool = True)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/_login.py#L62)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/_login.py#L62)
 
 **Parameters:**
 
@@ -20,7 +20,7 @@ token (`str`, *optional*) : User access token to generate from https://huggingfa
 
 add_to_git_credential (`bool`, defaults to `False`) : If `True`, token will be set as git credential. If no git credential helper is configured, a warning will be displayed to the user. Only used when `token` is provided; ignored by the browser-based flow.
 
-skip_if_logged_in (`bool`, defaults to `True`) : If `True`, do not prompt for token if user is already logged in. Set to `False` to force re-login. In CLI, use `--force` instead.
+skip_if_logged_in (`bool`, defaults to `True`) : If `True`, do not prompt for token if user is already logged in. Set to `False` to log in again. The new token is saved alongside the existing ones and becomes the active one. `hf auth login` always logs in again.
 
 **Raises:** ``ValueError`` or `DeviceCodeError`
 
@@ -41,13 +41,13 @@ authenticate: open a URL, enter a short code, and the token is retrieved and sav
 In a terminal, you can also choose to paste an existing access token instead.
 
 To log in from outside of a script, one can also use `hf auth login` which is
-a cli command that wraps [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login).
+a cli command that wraps [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login).
 
 > [!TIP]
-> When the token is not passed, [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login) will automatically detect if the script runs
+> When the token is not passed, [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login) will automatically detect if the script runs
 > in a notebook or not. However, this detection might not be accurate due to the
 > variety of notebooks that exists nowadays. If that is the case, you can always force
-> the UI by using [notebook_login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.notebook_login) or [interpreter_login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.interpreter_login).
+> the UI by using [notebook_login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.notebook_login) or [interpreter_login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.interpreter_login).
 
 ## interpreter_login[[huggingface_hub.interpreter_login]]
 
@@ -57,19 +57,19 @@ a cli command that wraps [login()](/docs/huggingface_hub/v2.5.0/en/package_refer
 huggingface_hub.interpreter_login(skip_if_logged_in: bool = True)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/_login.py#L323)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/_login.py#L324)
 
 **Parameters:**
 
-skip_if_logged_in (`bool`, defaults to `True`) : If `True`, do not prompt for token if user is already logged in. Set to `False` to force re-login. In CLI, use `--force` instead.
+skip_if_logged_in (`bool`, defaults to `True`) : If `True`, do not prompt for token if user is already logged in. Set to `False` to log in again. The new token is saved alongside the existing ones and becomes the active one. `hf auth login` always logs in again.
 
 Displays a prompt to log in to the HF website and store the token.
 
-This is equivalent to [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login) without passing a token when not run in a notebook.
-[interpreter_login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.interpreter_login) is useful if you want to force the use of the terminal prompt
+This is equivalent to [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login) without passing a token when not run in a notebook.
+[interpreter_login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.interpreter_login) is useful if you want to force the use of the terminal prompt
 instead of a notebook flow.
 
-For more details, see [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login).
+For more details, see [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login).
 
 ## notebook_login[[huggingface_hub.notebook_login]]
 
@@ -79,19 +79,19 @@ For more details, see [login()](/docs/huggingface_hub/v2.5.0/en/package_referenc
 huggingface_hub.notebook_login(skip_if_logged_in: bool = True)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/_login.py#L374)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/_login.py#L389)
 
 **Parameters:**
 
-skip_if_logged_in (`bool`, defaults to `True`) : If `True`, do not prompt for token if user is already logged in. Set to `False` to force re-login. In CLI, use `--force` instead.
+skip_if_logged_in (`bool`, defaults to `True`) : If `True`, do not prompt for token if user is already logged in. Set to `False` to log in again. The new token is saved alongside the existing ones and becomes the active one. `hf auth login` always logs in again.
 
 Displays a prompt to log in to the HF website and store the token.
 
-This is equivalent to [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login) without passing a token when run in a notebook.
-[notebook_login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.notebook_login) is useful if you want to force the use of the notebook flow
+This is equivalent to [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login) without passing a token when run in a notebook.
+[notebook_login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.notebook_login) is useful if you want to force the use of the notebook flow
 instead of a prompt in the terminal.
 
-For more details, see [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login).
+For more details, see [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login).
 
 ## logout[[huggingface_hub.logout]]
 
@@ -101,7 +101,7 @@ For more details, see [login()](/docs/huggingface_hub/v2.5.0/en/package_referenc
 huggingface_hub.logout(token_name: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/_login.py#L125)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/_login.py#L126)
 
 **Parameters:**
 
@@ -124,7 +124,7 @@ Token is deleted from the machine and removed from git credential.
 huggingface_hub.auth_switch(token_name: str, add_to_git_credential: bool = False)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/_login.py#L201)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/_login.py#L202)
 
 **Parameters:**
 
@@ -147,7 +147,7 @@ Switch to a different access token.
 huggingface_hub.auth_list()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/_login.py#L230)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/_login.py#L231)
 
 List all stored access tokens.
 
@@ -156,10 +156,10 @@ List all stored access tokens.
 #### huggingface_hub.revoke_tokens[[huggingface_hub.revoke_tokens]]
 
 ```python
-huggingface_hub.revoke_tokens(tokens: list)
+huggingface_hub.revoke_tokens(tokens: list[str])
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/_login.py#L167)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/_login.py#L168)
 
 **Parameters:**
 
@@ -180,5 +180,5 @@ Example:
 >>> revoke_tokens(["hf_xxx"])
 ```
 
-### Create a CLI extension
-https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/cli-extensions.md
+### Environment variables
+https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/environment_variables.md

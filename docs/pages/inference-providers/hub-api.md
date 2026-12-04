@@ -74,6 +74,10 @@ Repeat `--inference-provider` to match models served by any of several providers
 
 To find an inference provider for a specific model, request the `inference` attribute in the model info endpoint:
 
+<inferencesnippet>
+
+<curl>
+
 ```sh
 # Get google/gemma-3-27b-it inference status (warm)
 ~ curl -s https://huggingface.co/api/models/google/gemma-3-27b-it?expand[]=inference
@@ -83,6 +87,9 @@ To find an inference provider for a specific model, request the `inference` attr
 "inference": "warm"
 }
 ```
+</curl>
+
+<python>
 
 In the `huggingface_hub`, use `model_info` with the expand parameter:
 
@@ -94,7 +101,15 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 'warm'
 ```
 
+</python>
+
+</inferencesnippet>
+
 Inference status is either "warm" or undefined:
+
+<inferencesnippet>
+
+<curl>
 
 ```sh
 # Get inference status (no inference)
@@ -105,6 +120,10 @@ Inference status is either "warm" or undefined:
 }
 ```
 
+</curl>
+
+<python>
+
 In the `huggingface_hub`, use `model_info` with the expand parameter:
 
 ```py
@@ -114,6 +133,10 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 >>> info.inference
 None
 ```
+
+</python>
+
+</inferencesnippet>
 
 ## List OpenAI-compatible models
 
@@ -224,6 +247,10 @@ These metrics are the same provider performance signals shown in the [provider c
 
 If you are interested by a specific model and want to check the list of providers serving it, you can request the `inferenceProviderMapping` attribute in the model info endpoint:
 
+<inferencesnippet>
+
+<curl>
+
 ```sh
 # List google/gemma-3-27b-it providers
 ~ curl -s https://huggingface.co/api/models/google/gemma-3-27b-it?expand[]=inferenceProviderMapping
@@ -246,6 +273,9 @@ If you are interested by a specific model and want to check the list of provider
     }
 }
 ```
+</curl>
+
+<python>
 
 In the `huggingface_hub`, use `model_info` with the expand parameter:
 
@@ -260,7 +290,11 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 }
 ```
 
+</python>
+
+</inferencesnippet>
+
 Each provider serving the model shows a status (`staging` or `live`), the related task (here, `conversational`) and the providerId. In practice, this information is relevant for the JS and Python clients.
 
-### Security & Compliance
-https://huggingface.co/docs/inference-providers/security.md
+### Providers
+https://huggingface.co/docs/inference-providers/providers.md

@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-03T08:53:55.823993+00:00",
+  "fetchedAt": "2026-12-04T15:48:38.048517+00:00",
   "method": "llms-full-split",
-  "ok": 2278,
+  "ok": 2258,
   "failed": 0,
   "pages": [
     {
@@ -921,7 +921,7 @@
     },
     {
       "rel": "cli/index.md",
-      "bytes": 110953,
+      "bytes": 114609,
       "source": "llms-full",
       "url": "https://huggingface.co/docs/cli",
       "track": "CLI",
@@ -5232,7 +5232,7 @@
     },
     {
       "rel": "hub/download-analytics.md",
-      "bytes": 9869,
+      "bytes": 9859,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/download-analytics.md",
       "track": "Hub",
@@ -5250,7 +5250,7 @@
     },
     {
       "rel": "hub/enterprise-nightwatch.md",
-      "bytes": 2641,
+      "bytes": 2726,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/enterprise-nightwatch.md",
       "track": "Hub",
@@ -5295,7 +5295,7 @@
     },
     {
       "rel": "hub/repositories-settings.md",
-      "bytes": 20468,
+      "bytes": 21023,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/repositories-settings.md",
       "track": "Hub",
@@ -5421,7 +5421,7 @@
     },
     {
       "rel": "hub/jobs.md",
-      "bytes": 8617,
+      "bytes": 8637,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs.md",
       "track": "Hub",
@@ -5439,7 +5439,7 @@
     },
     {
       "rel": "hub/models-the-hub.md",
-      "bytes": 10489,
+      "bytes": 10438,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/models-the-hub.md",
       "track": "Hub",
@@ -5493,7 +5493,7 @@
     },
     {
       "rel": "hub/model-cards.md",
-      "bytes": 29494,
+      "bytes": 29415,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/model-cards.md",
       "track": "Hub",
@@ -5844,12 +5844,21 @@
     },
     {
       "rel": "hub/agent-traces.md",
-      "bytes": 6638,
+      "bytes": 6627,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/agent-traces.md",
       "track": "Hub",
       "package": "hub",
       "title": "Agent Traces"
+    },
+    {
+      "rel": "hub/formal-proofs.md",
+      "bytes": 3210,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/hub/formal-proofs.md",
+      "track": "Hub",
+      "package": "hub",
+      "title": "Formal Proofs (Lean 4)"
     },
     {
       "rel": "hub/datasets-download-stats.md",
@@ -6582,7 +6591,7 @@
     },
     {
       "rel": "hub/storage-buckets-integrations.md",
-      "bytes": 11823,
+      "bytes": 24785,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/storage-buckets-integrations.md",
       "track": "Hub",
@@ -6590,22 +6599,13 @@
       "title": "Bucket Integrations"
     },
     {
-      "rel": "hub/llms-full/container-images.txt.md",
-      "bytes": 4283,
+      "rel": "hub/containers-access.md",
+      "bytes": 1901,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/hub/llms-full/container-images.txt",
+      "url": "https://huggingface.co/docs/hub/containers-access.md",
       "track": "Hub",
       "package": "hub",
-      "title": "Container Images"
-    },
-    {
-      "rel": "hub/container-images.md",
-      "bytes": 1337,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/hub/container-images.md",
-      "track": "Hub",
-      "package": "hub",
-      "title": "Container Images"
+      "title": "Access Control"
     },
     {
       "rel": "hub/llms-full/jobs.txt.md",
@@ -6618,7 +6618,7 @@
     },
     {
       "rel": "hub/jobs-overview.md",
-      "bytes": 2908,
+      "bytes": 2967,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-overview.md",
       "track": "Hub",
@@ -6654,7 +6654,7 @@
     },
     {
       "rel": "hub/jobs-configuration.md",
-      "bytes": 27536,
+      "bytes": 28137,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-configuration.md",
       "track": "Hub",
@@ -6663,7 +6663,7 @@
     },
     {
       "rel": "hub/jobs-images.md",
-      "bytes": 12376,
+      "bytes": 13168,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-images.md",
       "track": "Hub",
@@ -6681,7 +6681,7 @@
     },
     {
       "rel": "hub/jobs-training.md",
-      "bytes": 17763,
+      "bytes": 17774,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-training.md",
       "track": "Hub",
@@ -6870,7 +6870,7 @@
     },
     {
       "rel": "hub/xet/security.md",
-      "bytes": 33318,
+      "bytes": 33469,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/xet/security.md",
       "track": "Hub",
@@ -6905,13 +6905,13 @@
       "title": "Git over SSH"
     },
     {
-      "rel": "hub/container-images-access.md",
+      "rel": "hub/organizations-security.md",
       "bytes": 16660,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/hub/container-images-access.md",
+      "url": "https://huggingface.co/docs/hub/organizations-security.md",
       "track": "Hub",
       "package": "hub",
-      "title": "Access Control"
+      "title": "Access Control in Organizations"
     },
     {
       "rel": "hub/programmatic-user-access-control.md",
@@ -7085,481 +7085,364 @@
       "title": "User Studies"
     },
     {
-      "rel": "huggingface_hub/index.md",
-      "bytes": 2178,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/index.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "\ud83e\udd17 Hub client library"
-    },
-    {
       "rel": "huggingface_hub/quick-start.md",
-      "bytes": 8905,
+      "bytes": 8705,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/quick-start.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/quick-start.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
       "title": "Quickstart"
     },
     {
       "rel": "huggingface_hub/installation.md",
-      "bytes": 6952,
+      "bytes": 6921,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/installation.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/installation.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
       "title": "Installation"
     },
     {
-      "rel": "huggingface_hub/package_reference/mixins.md",
-      "bytes": 19986,
+      "rel": "huggingface_hub/llms-full/how-to-guides.txt.md",
+      "bytes": 1693,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/mixins.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Mixins & serialization methods"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/dataclasses.md",
-      "bytes": 14315,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/dataclasses.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Strict Dataclasses"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/jobs.md",
-      "bytes": 9044,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/jobs.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Jobs"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/mcp.md",
-      "bytes": 8924,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/mcp.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "MCP Client"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/hf_file_system.md",
-      "bytes": 14947,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/hf_file_system.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Filesystem API"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/overview.md",
-      "bytes": 217,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/overview.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Overview"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/oauth.md",
-      "bytes": 8629,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/oauth.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "OAuth and FastAPI"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/environment_variables.md",
-      "bytes": 14660,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/environment_variables.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Environment variables"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/cards.md",
-      "bytes": 42389,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/cards.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Repository Cards"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/utilities.md",
-      "bytes": 44825,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/utilities.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Utilities"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/tensorboard.md",
-      "bytes": 4672,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/tensorboard.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "TensorBoard logger"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/cli.md",
-      "bytes": 206927,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/cli.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "WARNING"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/cache.md",
-      "bytes": 27743,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/cache.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Cache-system reference"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/hf_uris.md",
-      "bytes": 19524,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/hf_uris.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "HF URIs"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/file_download.md",
-      "bytes": 25677,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/file_download.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Downloading files"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/sandbox.md",
-      "bytes": 24272,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/sandbox.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Sandboxes"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/inference_endpoints.md",
-      "bytes": 26010,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/inference_endpoints.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Inference Endpoints"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/serialization.md",
-      "bytes": 39592,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/serialization.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Serialization"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/inference_types.md",
-      "bytes": 73399,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/inference_types.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Inference types"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/space_runtime.md",
-      "bytes": 8146,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/space_runtime.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Managing your Space runtime"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/webhooks_server.md",
-      "bytes": 11530,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/webhooks_server.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Webhooks Server"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/inference_client.md",
-      "bytes": 218876,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/inference_client.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Inference"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/collections.md",
-      "bytes": 3764,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/collections.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Managing collections"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/hf_api.md",
-      "bytes": 433460,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/hf_api.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "HfApi Client"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/community.md",
-      "bytes": 11590,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/community.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Interacting with Discussions and Pull Requests"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/authentication.md",
-      "bytes": 7916,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/authentication.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Authentication"
-    },
-    {
-      "rel": "huggingface_hub/guides/cli-extensions.md",
-      "bytes": 9943,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/cli-extensions.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Create a CLI extension"
-    },
-    {
-      "rel": "huggingface_hub/guides/jobs.md",
-      "bytes": 37523,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/jobs.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Run and manage Jobs"
-    },
-    {
-      "rel": "huggingface_hub/guides/hf_file_system.md",
-      "bytes": 11060,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/hf_file_system.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Interact with the Hub through the Filesystem API"
-    },
-    {
-      "rel": "huggingface_hub/guides/overview.md",
-      "bytes": 3764,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/overview.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/llms-full/how-to-guides.txt",
       "track": "Hub Client",
       "package": "huggingface_hub",
       "title": "How-to guides"
     },
     {
-      "rel": "huggingface_hub/guides/upload.md",
-      "bytes": 33419,
+      "rel": "huggingface_hub/guides/download.md",
+      "bytes": 48771,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/upload.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/download.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Upload files to the Hub"
-    },
-    {
-      "rel": "huggingface_hub/guides/search.md",
-      "bytes": 2825,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/search.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Search the Hub"
-    },
-    {
-      "rel": "huggingface_hub/guides/cli.md",
-      "bytes": 111034,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/cli.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Command Line Interface (CLI)"
+      "title": "Download files"
     },
     {
       "rel": "huggingface_hub/guides/buckets.md",
-      "bytes": 26412,
+      "bytes": 26410,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/buckets.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/buckets.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
       "title": "Buckets"
     },
     {
-      "rel": "huggingface_hub/guides/webhooks.md",
-      "bytes": 15776,
+      "rel": "huggingface_hub/package_reference/cli.md",
+      "bytes": 38277,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/webhooks.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cli.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Webhooks"
+      "title": "CLI"
     },
     {
-      "rel": "huggingface_hub/guides/sandbox.md",
-      "bytes": 21311,
+      "rel": "huggingface_hub/guides/search.md",
+      "bytes": 4471,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/sandbox.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/search.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Sandboxes"
+      "title": "Search"
+    },
+    {
+      "rel": "huggingface_hub/index.md",
+      "bytes": 45326,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/index.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Home"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/jobs.md",
+      "bytes": 26637,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/jobs.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Jobs"
+    },
+    {
+      "rel": "huggingface_hub/guides/cli-extensions.md",
+      "bytes": 69969,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/cli-extensions.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Create a CLI extension"
     },
     {
       "rel": "huggingface_hub/guides/inference_endpoints.md",
-      "bytes": 26980,
+      "bytes": 65262,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/inference_endpoints.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/inference_endpoints.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
       "title": "Inference Endpoints"
     },
     {
-      "rel": "huggingface_hub/guides/download.md",
-      "bytes": 15349,
+      "rel": "huggingface_hub/guides/sandbox.md",
+      "bytes": 21295,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/download.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/sandbox.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Download files from the Hub"
+      "title": "Sandboxes"
     },
     {
-      "rel": "huggingface_hub/guides/manage-cache.md",
-      "bytes": 40484,
+      "rel": "huggingface_hub/package_reference/community.md",
+      "bytes": 9602,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/manage-cache.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/community.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Understand caching"
-    },
-    {
-      "rel": "huggingface_hub/guides/integrations.md",
-      "bytes": 23445,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/integrations.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Integrate any ML framework with the Hub"
-    },
-    {
-      "rel": "huggingface_hub/guides/manage-spaces.md",
-      "bytes": 22274,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/manage-spaces.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Manage your Space"
+      "title": "Discussions and Pull Requests"
     },
     {
       "rel": "huggingface_hub/guides/collections.md",
-      "bytes": 11340,
+      "bytes": 51937,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/collections.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/collections.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
       "title": "Collections"
     },
     {
       "rel": "huggingface_hub/guides/model-cards.md",
-      "bytes": 10979,
+      "bytes": 11022,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/model-cards.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/model-cards.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Create and share Model Cards"
+      "title": "Model Cards"
     },
     {
-      "rel": "huggingface_hub/guides/repository.md",
-      "bytes": 16855,
+      "rel": "huggingface_hub/guides/manage-spaces.md",
+      "bytes": 45933,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/repository.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/manage-spaces.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Create and manage a repository"
+      "title": "Manage your Space"
     },
     {
-      "rel": "huggingface_hub/guides/community.md",
-      "bytes": 9613,
+      "rel": "huggingface_hub/guides/webhooks.md",
+      "bytes": 15903,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/community.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/webhooks.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Interact with Discussions and Pull Requests"
+      "title": "Webhooks"
     },
     {
-      "rel": "huggingface_hub/guides/inference.md",
-      "bytes": 26839,
+      "rel": "huggingface_hub/concepts/git_vs_http.md",
+      "bytes": 3878,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/inference.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/git_vs_http.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Run Inference on servers"
-    },
-    {
-      "rel": "huggingface_hub/concepts/migration.md",
-      "bytes": 12078,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/concepts/migration.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Migrating to huggingface_hub v1.0"
-    },
-    {
-      "rel": "huggingface_hub/concepts/migration_v2.md",
-      "bytes": 3080,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/concepts/migration_v2.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Migrating to huggingface_hub v2.0"
+      "title": "Git vs HTTP paradigm"
     },
     {
       "rel": "huggingface_hub/concepts/sandbox.md",
-      "bytes": 32438,
+      "bytes": 32452,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/concepts/sandbox.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/sandbox.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
       "title": "Sandboxes under the hood"
     },
     {
-      "rel": "huggingface_hub/concepts/git_vs_http.md",
-      "bytes": 3777,
+      "rel": "huggingface_hub/concepts/migration_v2.md",
+      "bytes": 3091,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.5.0/concepts/git_vs_http.md",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/migration_v2.md",
       "track": "Hub Client",
       "package": "huggingface_hub",
-      "title": "Git vs HTTP paradigm"
+      "title": "Migrating to huggingface_hub v2.0"
+    },
+    {
+      "rel": "huggingface_hub/concepts/migration.md",
+      "bytes": 12058,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/migration.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Migrating to huggingface_hub v1.0"
+    },
+    {
+      "rel": "huggingface_hub/guides/overview.md",
+      "bytes": 223,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/overview.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Overview"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/authentication.md",
+      "bytes": 8190,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/authentication.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Authentication"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/environment_variables.md",
+      "bytes": 32159,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/environment_variables.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Environment variables"
+    },
+    {
+      "rel": "huggingface_hub/guides/upload.md",
+      "bytes": 654696,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/upload.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Upload files"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/file_download.md",
+      "bytes": 25721,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/file_download.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Downloading files"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/mixins.md",
+      "bytes": 94435,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/mixins.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Mixins & serialization methods"
+    },
+    {
+      "rel": "huggingface_hub/guides/inference.md",
+      "bytes": 217571,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/inference.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Inference"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/inference_endpoints.md",
+      "bytes": 26895,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/inference_endpoints.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Inference Endpoints"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/mcp.md",
+      "bytes": 23866,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/mcp.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "MCP Client"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/hf_uris.md",
+      "bytes": 19544,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/hf_uris.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "HF URIs"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/utilities.md",
+      "bytes": 56535,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/utilities.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Utilities"
+    },
+    {
+      "rel": "huggingface_hub/guides/manage-cache.md",
+      "bytes": 28112,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/manage-cache.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Cache"
+    },
+    {
+      "rel": "huggingface_hub/guides/repository.md",
+      "bytes": 42579,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/repository.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Repository"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/space_runtime.md",
+      "bytes": 11914,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/space_runtime.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Space runtime"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/tensorboard.md",
+      "bytes": 16217,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/tensorboard.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "TensorBoard logger"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/serialization.md",
+      "bytes": 54279,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/serialization.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Serialization"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/oauth.md",
+      "bytes": 8595,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/oauth.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "OAuth"
+    },
+    {
+      "rel": "huggingface_hub/guides/jobs.md",
+      "bytes": 9170,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/jobs.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Jobs"
+    },
+    {
+      "rel": "huggingface_hub/package_reference/sandbox.md",
+      "bytes": 24155,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/sandbox.md",
+      "track": "Hub Client",
+      "package": "huggingface_hub",
+      "title": "Sandboxes"
     },
     {
       "rel": "inference-endpoints/index.md",
@@ -7779,7 +7662,7 @@
     },
     {
       "rel": "inference-endpoints/support/faq.md",
-      "bytes": 6078,
+      "bytes": 6063,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-endpoints/support/faq.md",
       "track": "Inference Endpoints",
@@ -7788,7 +7671,7 @@
     },
     {
       "rel": "inference-providers/index.md",
-      "bytes": 21804,
+      "bytes": 34166,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/index.md",
       "track": "Inference Providers",
@@ -7796,44 +7679,8 @@
       "title": "Inference Providers"
     },
     {
-      "rel": "inference-providers/routing.md",
-      "bytes": 2287,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/routing.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Routing and Providers"
-    },
-    {
-      "rel": "inference-providers/hub-integration.md",
-      "bytes": 2317,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/hub-integration.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Hub Integration"
-    },
-    {
-      "rel": "inference-providers/providers.md",
-      "bytes": 2598,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/providers.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Providers"
-    },
-    {
-      "rel": "inference-providers/prompt-caching.md",
-      "bytes": 1559,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/prompt-caching.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Prompt Caching"
-    },
-    {
       "rel": "inference-providers/pricing.md",
-      "bytes": 10196,
+      "bytes": 10721,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/pricing.md",
       "track": "Inference Providers",
@@ -7841,35 +7688,35 @@
       "title": "Pricing and Billing"
     },
     {
-      "rel": "inference-providers/hub-api.md",
-      "bytes": 8574,
+      "rel": "inference-providers/routing.md",
+      "bytes": 5345,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+      "url": "https://huggingface.co/docs/inference-providers/routing.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Hub API"
+      "title": "Routing and Providers"
     },
     {
       "rel": "inference-providers/security.md",
-      "bytes": 911,
+      "bytes": 23603,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/security.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Security & Compliance"
+      "title": "Security"
     },
     {
-      "rel": "inference-providers/guides/first-api-call.md",
-      "bytes": 8728,
+      "rel": "inference-providers/guides/responses-api.md",
+      "bytes": 18935,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/first-api-call.md",
+      "url": "https://huggingface.co/docs/inference-providers/guides/responses-api.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Your First Inference Provider Call"
+      "title": "Responses API (beta)"
     },
     {
       "rel": "inference-providers/guides/messages-api.md",
-      "bytes": 6553,
+      "bytes": 23075,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/guides/messages-api.md",
       "track": "Inference Providers",
@@ -7878,111 +7725,57 @@
     },
     {
       "rel": "inference-providers/guides/structured-output.md",
-      "bytes": 15165,
+      "bytes": 15245,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/guides/structured-output.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Structured Outputs with Inference Providers"
+      "title": "Structured Outputs"
     },
     {
-      "rel": "inference-providers/guides/building-first-app.md",
-      "bytes": 18628,
+      "rel": "inference-providers/prompt-caching.md",
+      "bytes": 71175,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/building-first-app.md",
+      "url": "https://huggingface.co/docs/inference-providers/prompt-caching.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Building Your First AI App with Inference Providers"
+      "title": "Prompt Caching"
     },
     {
-      "rel": "inference-providers/guides/coding-environment.md",
-      "bytes": 14375,
+      "rel": "inference-providers/llms-full/integrations.txt.md",
+      "bytes": 10552,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/coding-environment.md",
+      "url": "https://huggingface.co/docs/inference-providers/llms-full/integrations.txt",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Use Coding Environment with Inference Providers"
+      "title": "Integrations"
     },
     {
-      "rel": "inference-providers/guides/github-actions-code-review.md",
-      "bytes": 7014,
+      "rel": "inference-providers/integrations/adding-integration.md",
+      "bytes": 1505,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/github-actions-code-review.md",
+      "url": "https://huggingface.co/docs/inference-providers/integrations/adding-integration.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Automating Code Review with GitHub Actions"
+      "title": "Add Your Integration"
     },
     {
-      "rel": "inference-providers/guides/gpt-oss.md",
-      "bytes": 15007,
+      "rel": "inference-providers/integrations/claude-code.md",
+      "bytes": 4851,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/gpt-oss.md",
+      "url": "https://huggingface.co/docs/inference-providers/integrations/claude-code.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "How to use OpenAI gpt-oss"
+      "title": "Claude Code"
     },
     {
-      "rel": "inference-providers/guides/function-calling.md",
-      "bytes": 16294,
+      "rel": "inference-providers/integrations/codex.md",
+      "bytes": 3956,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/function-calling.md",
+      "url": "https://huggingface.co/docs/inference-providers/integrations/codex.md",
       "track": "Inference Providers",
       "package": "inference-providers",
-      "title": "Function Calling with Inference Providers"
-    },
-    {
-      "rel": "inference-providers/guides/image-editor.md",
-      "bytes": 11489,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/image-editor.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Building an AI Image Editor with Gradio and Inference Providers"
-    },
-    {
-      "rel": "inference-providers/guides/evaluation-inspect-ai.md",
-      "bytes": 13568,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/evaluation-inspect-ai.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Evaluating models with Inspect"
-    },
-    {
-      "rel": "inference-providers/guides/responses-api.md",
-      "bytes": 18370,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/guides/responses-api.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Responses API (beta)"
-    },
-    {
-      "rel": "inference-providers/tasks/index.md",
-      "bytes": 105846,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/tasks/index.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "API Reference"
-    },
-    {
-      "rel": "inference-providers/integrations/index.md",
-      "bytes": 10544,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/integrations/index.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Integrations Overview"
-    },
-    {
-      "rel": "inference-providers/integrations/datadesigner.md",
-      "bytes": 3782,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/integrations/datadesigner.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "NeMo Data Designer"
+      "title": "Codex"
     },
     {
       "rel": "inference-providers/integrations/opencode.md",
@@ -7995,7 +7788,7 @@
     },
     {
       "rel": "inference-providers/integrations/pi.md",
-      "bytes": 2134,
+      "bytes": 2148,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/integrations/pi.md",
       "track": "Inference Providers",
@@ -8003,53 +7796,8 @@
       "title": "Pi"
     },
     {
-      "rel": "inference-providers/integrations/codex.md",
-      "bytes": 3962,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/integrations/codex.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Codex"
-    },
-    {
-      "rel": "inference-providers/integrations/claude-code.md",
-      "bytes": 4861,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/integrations/claude-code.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Claude Code"
-    },
-    {
-      "rel": "inference-providers/integrations/macwhisper.md",
-      "bytes": 2371,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/integrations/macwhisper.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "MacWhisper"
-    },
-    {
-      "rel": "inference-providers/integrations/vscode.md",
-      "bytes": 1974,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/integrations/vscode.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "\ud83e\udd17 Use Hugging Face Inference Providers with GitHub Copilot Chat in VS Code"
-    },
-    {
-      "rel": "inference-providers/integrations/adding-integration.md",
-      "bytes": 1507,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/inference-providers/integrations/adding-integration.md",
-      "track": "Inference Providers",
-      "package": "inference-providers",
-      "title": "Add Your Integration"
-    },
-    {
       "rel": "inference-providers/integrations/hermes-agent.md",
-      "bytes": 1520,
+      "bytes": 3562,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/integrations/hermes-agent.md",
       "track": "Inference Providers",
@@ -8057,13 +7805,85 @@
       "title": "Hermes Agent"
     },
     {
+      "rel": "inference-providers/integrations/datadesigner.md",
+      "bytes": 3786,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/integrations/datadesigner.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "NeMo Data Designer"
+    },
+    {
+      "rel": "inference-providers/integrations/macwhisper.md",
+      "bytes": 2313,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/integrations/macwhisper.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "MacWhisper"
+    },
+    {
       "rel": "inference-providers/integrations/visionagents.md",
-      "bytes": 3165,
+      "bytes": 12235,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/integrations/visionagents.md",
       "track": "Inference Providers",
       "package": "inference-providers",
       "title": "Vision Agents"
+    },
+    {
+      "rel": "inference-providers/guides/building-first-app.md",
+      "bytes": 18871,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/guides/building-first-app.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Building Your First AI App"
+    },
+    {
+      "rel": "inference-providers/guides/gpt-oss.md",
+      "bytes": 26987,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/guides/gpt-oss.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "How to use OpenAI gpt-oss"
+    },
+    {
+      "rel": "inference-providers/guides/github-actions-code-review.md",
+      "bytes": 35624,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/guides/github-actions-code-review.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Automating Code Review with GitHub Actions"
+    },
+    {
+      "rel": "inference-providers/llms-full/reference.txt.md",
+      "bytes": 2672,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/llms-full/reference.txt",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Reference"
+    },
+    {
+      "rel": "inference-providers/hub-api.md",
+      "bytes": 8798,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Hub API"
+    },
+    {
+      "rel": "inference-providers/providers.md",
+      "bytes": 4948,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/providers.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Providers"
     },
     {
       "rel": "kernels/index.md",
@@ -8247,7 +8067,7 @@
     },
     {
       "rel": "kernels/cli-benchmark.md",
-      "bytes": 11559,
+      "bytes": 13540,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/kernels/main/cli-benchmark.md",
       "track": "Kernels",
@@ -8265,7 +8085,7 @@
     },
     {
       "rel": "kernels/builder/writing-kernels.md",
-      "bytes": 26535,
+      "bytes": 27206,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/kernels/main/builder/writing-kernels.md",
       "track": "Kernels",
@@ -8364,7 +8184,7 @@
     },
     {
       "rel": "kernels/builder/build-variants.md",
-      "bytes": 3310,
+      "bytes": 3735,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/kernels/main/builder/build-variants.md",
       "track": "Kernels",
@@ -20531,7 +20351,7 @@
       "toc": 0,
       "found": 1,
       "written": 1,
-      "full_bytes": 110409
+      "full_bytes": 114063
     },
     {
       "pkg": "dataset-viewer",
@@ -20556,38 +20376,38 @@
     },
     {
       "pkg": "hub",
-      "toc": 296,
+      "toc": 297,
       "found": 216,
       "written": 216,
-      "full_bytes": 1775619
+      "full_bytes": 1790821
     },
     {
       "pkg": "huggingface_hub",
-      "toc": 53,
-      "found": 53,
-      "written": 53,
-      "full_bytes": 1870872
+      "toc": 57,
+      "found": 40,
+      "written": 40,
+      "full_bytes": 1916027
     },
     {
       "pkg": "inference-endpoints",
       "toc": 25,
       "found": 25,
       "written": 25,
-      "full_bytes": 180891
+      "full_bytes": 180876
     },
     {
       "pkg": "inference-providers",
-      "toc": 51,
-      "found": 31,
-      "written": 31,
-      "full_bytes": 344783
+      "toc": 57,
+      "found": 24,
+      "written": 24,
+      "full_bytes": 347539
     },
     {
       "pkg": "kernels",
       "toc": 51,
       "found": 39,
       "written": 39,
-      "full_bytes": 291460
+      "full_bytes": 294537
     },
     {
       "pkg": "lerobot",

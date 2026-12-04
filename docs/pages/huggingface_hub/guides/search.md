@@ -1,81 +1,160 @@
-# Search the Hub
+# Search for models
+>>> hf models ls --search "lora"
 
-In this tutorial, you will learn how to search models, datasets and spaces on the Hub using `huggingface_hub`.
+# Filter by author
+>>> hf models ls --author Qwen
 
-## How to list repositories ?
+# Filter by pipeline tag
+>>> hf models ls --pipeline-tag summarization
 
-`huggingface_hub` library includes an HTTP client [HfApi](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi) to interact with the Hub.
-Among other things, it can list models, datasets and spaces stored on the Hub:
+# Filter by parameter count
+>>> hf models ls --num-parameters min:6B,max:128B
 
-```py
->>> from huggingface_hub import HfApi
->>> api = HfApi()
->>> models = api.list_models()
+# Only non-gated models
+>>> hf models ls --no-gated --author google
+
+# Only models runnable by a given app
+>>> hf models ls --apps llama.cpp
+
+# Sort by downloads
+>>> hf models ls --sort downloads --limit 10
 ```
 
-The output of [list_models()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.list_models) is an iterator over the models stored on the Hub.
-
-Similarly, you can use [list_datasets()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.list_datasets) to list datasets and [list_spaces()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.list_spaces) to list Spaces.
-
-## How to filter repositories ?
-
-Listing repositories is great but now you might want to filter your search.
-The list helpers have several attributes like:
-- `filter`
-- `author`
-- `search`
-- `num_parameters`
-- ...
-
-Let's see an example to get all models on the Hub that does image classification, have been trained on the imagenet dataset and that runs with PyTorch.
-
-```py
-models = hf_api.list_models(filter=["image-classification", "pytorch", "imagenet"])
-```
-
-You can also filter models by parameter count using the same range syntax as the Hub UI:
-
-```py
-models = hf_api.list_models(num_parameters="min:6B,max:128B")
-```
-
-While filtering, you can also sort the models and take only the top results. For example,
-the following example fetches the top 5 most downloaded datasets on the Hub:
-
-```py
->>> list(list_datasets(sort="downloads", limit=5))
-[DatasetInfo(
-	id='argilla/databricks-dolly-15k-curated-en',
-	author='argilla',
-	sha='4dcd1dedbe148307a833c931b21ca456a1fc4281',
-	last_modified=datetime.datetime(2023, 10, 2, 12, 32, 53, tzinfo=datetime.timezone.utc),
-	private=False,
-	downloads=8889377,
-	(...)
-```
-
-To explore available filters on the Hub, visit [models](https://huggingface.co/models) and [datasets](https://huggingface.co/datasets) pages
-in your browser, search for some parameters and look at the values in the URL.
-
-## Using the CLI
-
-You can also list and search for models, datasets, and Spaces using the `hf` command-line interface:
+When called with a model ID, `hf models ls` lists files in that model repo:
 
 ```bash
-# List models
->>> hf models ls --search "llama" --sort downloads --limit 5
+# List files in a model repo
+>>> hf models ls meta-llama/Llama-3.2-1B-Instruct
 
-# List datasets
->>> hf datasets ls --author Qwen
+# List files recursively
+>>> hf models ls meta-llama/Llama-3.2-1B-Instruct -R
 
-# List Spaces
->>> hf spaces ls --search "3d"
+# Tree view with human-readable sizes
+>>> hf models ls meta-llama/Llama-3.2-1B-Instruct --tree -h
 
-# Get info about a specific model
+# List files at a specific revision
+>>> hf models ls meta-llama/Llama-3.2-1B-Instruct --revision main
+```
+
+### Get model info
+
+```bash
 >>> hf models info Lightricks/LTX-2
 ```
 
-For more details, see the [CLI guide](./cli#hf-models).
+Use `--expand` to fetch additional properties like `downloads`, `likes`, `tags`, etc.
 
-### Command Line Interface (CLI)
-https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/cli.md
+### Get model card
+
+Use `hf models card` to fetch the model card (README) for a model. By default, prints the full card content to stdout.
+
+```bash
+# Full card (metadata + text)
+>>> hf models card google/gemma-4-31B-it
+
+# Just the metadata (from the YAML frontmatter)
+>>> hf models card google/gemma-4-31B-it --metadata
+
+# Metadata as JSON (useful for scripting and agents)
+>>> hf models card google/gemma-4-31B-it --metadata --format json
+
+# Just the text body (no YAML frontmatter)
+>>> hf models card google/gemma-4-31B-it --text
+```
+
+## hf datasets
+
+Use `hf datasets` to list datasets on the Hub and get detailed information about a specific dataset.
+
+### List datasets
+
+```bash
+# List trending datasets
+>>> hf datasets ls
+
+# Search for datasets
+>>> hf datasets ls --search "code"
+
+# List official benchmark datasets
+>>> hf datasets ls --filter benchmark:official
+
+# Sort by downloads
+>>> hf datasets ls --sort downloads --limit 10
+```
+
+When called with a dataset ID, `hf datasets ls` lists files in that dataset repo:
+
+```bash
+# List files in a dataset repo
+>>> hf datasets ls HuggingFaceFW/fineweb
+
+# List files recursively with human-readable sizes
+>>> hf datasets ls HuggingFaceFW/fineweb -R -h
+
+# Tree view
+>>> hf datasets ls HuggingFaceFW/fineweb --tree
+```
+
+### List a dataset leaderboard
+
+Use `hf datasets leaderboard` to show model scores submitted to a benchmark dataset, so you can find the best models for a task or compare models by benchmark scores.
+
+```bash
+>>> hf datasets leaderboard SWE-bench/SWE-bench_Verified
+>>> hf datasets leaderboard SWE-bench/SWE-bench_Verified --limit 5 --format json
+```
+
+### Get dataset info
+
+```bash
+>>> hf datasets info HuggingFaceFW/fineweb
+```
+
+### Get dataset card
+
+Use `hf datasets card` to fetch the dataset card (README) for a dataset. By default, prints the full card content to stdout.
+
+```bash
+# Full card (metadata + text)
+>>> hf datasets card HuggingFaceFW/fineweb
+
+# Just the metadata (from the YAML frontmatter)
+>>> hf datasets card HuggingFaceFW/fineweb --metadata
+
+# Metadata as JSON (useful for scripting and agents)
+>>> hf datasets card HuggingFaceFW/fineweb --metadata --format json
+
+# Just the text body (no YAML frontmatter)
+>>> hf datasets card HuggingFaceFW/fineweb --text
+```
+
+### List parquet URLs
+
+Use `hf datasets parquet` to discover parquet file URLs for a dataset before writing SQL queries.
+Datasets on the Hub are auto-converted to Parquet on the backend by the Dataset Viewer service (for eligible datasets).
+See the [Parquet conversion guide](https://huggingface.co/docs/dataset-viewer/parquet) for details.
+
+```bash
+>>> hf datasets parquet cfahlgren1/hub-stats
+>>> hf datasets parquet cfahlgren1/hub-stats --subset models
+>>> hf datasets parquet cfahlgren1/hub-stats --split train
+>>> hf datasets parquet cfahlgren1/hub-stats --format json
+```
+
+The default table output includes subset, split, and parquet file URL from the Hub API.
+
+### Run SQL on dataset parquet
+
+Use `hf datasets sql` to execute raw SQL queries with DuckDB against dataset parquet files.
+Query them directly with `hf_dataset(...)`.
+
+```bash
+>>> hf datasets sql "SELECT COUNT(*) AS rows FROM hf_dataset('cfahlgren1/hub-stats', config:='models');"
+>>> hf datasets sql "SELECT * FROM hf_dataset('cfahlgren1/hub-stats', config:='models') LIMIT 5" --format json
+```
+
+Install DuckDB first if needed:
+
+```bash
+# Python package
+>>> pip install duckdb

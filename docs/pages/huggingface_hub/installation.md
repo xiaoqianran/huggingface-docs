@@ -164,5 +164,5 @@ a solution.
 Once `huggingface_hub` is properly installed on your machine, you might want to
 [configure environment variables](package_reference/environment_variables) or [check one of our guides](guides/overview) to get started.
 
-### Mixins & serialization methods
-https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/mixins.md
+### Overview
+https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/overview.md

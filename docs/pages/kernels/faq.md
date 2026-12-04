@@ -171,7 +171,7 @@ If the kernel has any (transitive) dependencies, they will be checked as well.
 kernels.get_kernel_variants(repo_id: str, revision: str | None = None, version: int | None = None, backend: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/variants.py#L886)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/variants.py#L910)
 
 **Parameters:**
 
@@ -392,7 +392,7 @@ Implement `resolve(api=..., backend=..., kernel=...)` to return a
 kernels.resolve.Resolver(*args, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L271)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L287)
 
 Locate a build variant for a kernel dependency.
 
@@ -402,7 +402,7 @@ Locate a build variant for a kernel dependency.
 resolve(api: HfApi, backend: str | None, kernel: KernelDependency)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L274)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L290)
 
 Resolve a kernel dependency to a location.
 
@@ -416,7 +416,7 @@ Returns `None` when the kernel cannot be resolved.
 kernels.resolve.SequentialResolver(resolvers: list[kernels._internals.resolver.Resolver])
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L284)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L300)
 
 Sequential kernel solver.
 
@@ -430,7 +430,7 @@ This solver tries the embedded solvers sequentially until one succeeds.
 kernels.resolve.RepoPathsResolver(local_kernels: dict[str, pathlib.Path])
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L478)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L494)
 
 Path-based kernel solver.
 
@@ -444,7 +444,7 @@ This solver uses a repo ID to path mapping to solve kernel dependencies.
 kernels.resolve.KernelPathsResolver(kernel_paths: KernelPaths)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L461)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L477)
 
 Path-based kernel solver.
 
@@ -459,7 +459,7 @@ dependencies.
 kernels.resolve.HubResolver(trust_remote_code: bool | list[str])
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L303)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L319)
 
 Hugging Face Hub kernel solver.
 
@@ -473,7 +473,7 @@ This solver solves a kernel dependency by finding the kernel on the Hub.
 kernels.resolve.HubCacheResolver(trust_remote_code: bool | list[str])
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L373)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L389)
 
 Hugging Face Hub cache kernel solver.
 
@@ -488,7 +488,7 @@ cache. The kernel must already be present in the cache.
 kernels.resolve.LockedHubResolver(kernel_locks: KernelLocks, trust_remote_code: bool | list[str])
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L410)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L426)
 
 Lock file Hugging Face Hub kernel solver.
 
@@ -502,7 +502,7 @@ This solver uses a lock file to solve kernel dependencies from the Hub.
 kernels.resolve.LockedHubCacheResolver(kernel_locks: KernelLocks, trust_remote_code: bool | list[str])
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L433)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L449)
 
 Lock file Hugging Face Hub cache kernel solver.
 
@@ -662,7 +662,7 @@ Get the kernel paths.
 kernels.resolve.LocalKernel(variant_path: Path, metadata: Metadata, origin: RemoteKernel | None = None)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L30)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L40)
 
 A kernel that can be loaded from a local path.
 
@@ -675,7 +675,7 @@ otherwise it will point to the remote kernel that was intalled.
 get_file(filename: str, api: HfApi)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L46)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L56)
 
 Return the local path of a file in this build variant.
 
@@ -687,7 +687,7 @@ Return the local path of a file in this build variant.
 kernels.resolve.RemoteKernel(repo_id: str, revision: Oid, metadata: Metadata, variant: kernels._internals.variants.ArchVariant | kernels._internals.variants.NoarchVariant | kernels._internals.variants.SdkVariant)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L56)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L66)
 
 A kernel that can be loaded from a remote path.
 
@@ -697,7 +697,7 @@ A kernel that can be loaded from a remote path.
 get_file(filename: str, api: HfApi)
 ```
 
-[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L68)
+[Source](https://github.com/huggingface/kernels/blob/main/kernels/src/kernels/_internals/resolver.py#L78)
 
 Download one file from this variant at the resolved commit.
 

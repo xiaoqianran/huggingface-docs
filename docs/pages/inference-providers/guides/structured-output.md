@@ -56,6 +56,8 @@ This simple schema ensures we'll always get the paper's title and a concise summ
 
 Now that we have our schema defined, let's set up the client to communicate with the inference providers. We'll show you two approaches: the Hugging Face Hub client (which gives you direct access to all Inference Providers) and the OpenAI client (which works through OpenAI-compatible endpoints).
 
+**Option: huggingface_hub**
+
 Install the Hugging Face Hub python package:
 
 ```bash
@@ -75,6 +77,8 @@ client = InferenceClient(
 )
 
 ```
+
+**Option: openai**
 
 Install the OpenAI python package:
 
@@ -106,6 +110,8 @@ client = OpenAI(
 Now let's extract structured information from a research paper. We'll send the paper content to the model along with our schema, and get back perfectly structured data.
 
 For this example, we'll analyze a famous AI research paper. The model will read the paper and extract the key information according to our predefined schema.
+
+**Option: huggingface_hub**
 
 Here's how to generate structured outputs with the Hugging Face Hub client:
 
@@ -164,6 +170,8 @@ structured_data = response.choices[0].message.content
 print(structured_data)
 ```
 
+**Option: openai**
+
 Here's how to generate structured outputs with the OpenAI client:
 
 ```python
@@ -192,6 +200,8 @@ completion = client.beta.chat.completions.parse(
 
 Both approaches guarantee that your response will match the specified schema. Here's how to access and use the structured data:
 
+**Option: huggingface_hub**
+
 The Hugging Face Hub client returns a `ChatCompletion` object, which contains the response from the model as a string. Use the `json.loads` function to parse the response and get the structured data.
 
 ```python
@@ -206,6 +216,8 @@ analysis = json.loads(structured_data)
 print(f"Title: {analysis['title']}")
 print(f"Abstract Summary: {analysis['abstract_summary']}")
 ```
+
+**Option: openai**
 
 The OpenAI client returns a `ChatCompletion` object, which contains the response from the model as a Python object. Access the structured data using the `title` and `abstract_summary` attributes of the `PaperAnalysis` class.
 
@@ -235,7 +247,9 @@ You can now confidently process this data without worrying about parsing errors 
 
 Here's a complete script that you can run immediately to see structured outputs in action:
 
-Click to expand complete script
+**Click to expand complete script**
+
+**Option: huggingface_hub**
 
 ```python
 import os
@@ -250,17 +264,17 @@ from typing import List
 
 def analyze_paper_structured():
     """Complete example of structured output for research paper analysis."""
-    
+
     # Initialize the client
     client = InferenceClient(
         provider="auto",  # default routing
         api_key=os.environ["HF_TOKEN"],
     )
-    
+
     # Example paper text (you can replace this with any research paper)
     paper_text = """
     Title: Attention Is All You Need
-    
+
     Abstract: The dominant sequence transduction models are based on complex recurrent 
     or convolutional neural networks that include an encoder and a decoder. The best 
     performing models also connect the encoder and decoder through an attention mechanism. 
@@ -268,12 +282,12 @@ def analyze_paper_structured():
     attention mechanisms, dispensing with recurrence and convolutions entirely. 
     Experiments on two machine translation tasks show these models to be superior 
     in quality while being more parallelizable and requiring significantly less time to train.
-    
+
     Introduction: Recurrent neural networks, long short-term memory and gated recurrent 
     neural networks in particular, have been firmly established as state of the art approaches 
     in sequence modeling and transduction problems such as language modeling and machine translation.
     """
-    
+
     # Define the response format (JSON Schema)
     class PaperAnalysis(BaseModel):
         title: str
@@ -287,7 +301,7 @@ def analyze_paper_structured():
             "strict": True,
         },
     }
-    
+
     # Define your messages
     messages = [
         {
@@ -299,20 +313,20 @@ def analyze_paper_structured():
             "content": paper_text
         }
     ]
-    
+
     # Generate structured output
     response = client.chat_completion(
         messages=messages,
         response_format=response_format,
         model="Qwen/Qwen3-32B",
     )
-    
+
     # The response is guaranteed to match your schema
     structured_data = response.choices[0].message.content
-    
+
     # Parse and display results
     analysis = json.loads(structured_data)
-    
+
     print(f"Title: {analysis['title']}")
     print(f"Abstract Summary: {analysis['abstract_summary']}")
 
@@ -320,6 +334,8 @@ if __name__ == "__main__":
     # Make sure you have set your HF_TOKEN environment variable
     analyze_paper_structured()
 ```
+
+**Option: openai**
 
 ```python
 import os
@@ -337,17 +353,17 @@ class PaperAnalysis(BaseModel):
 
 def analyze_paper_structured():
     """Complete example of structured output for research paper analysis."""
-    
+
     # Initialize the OpenAI client (works with Inference Providers)
     client = OpenAI(
         base_url="https://router.huggingface.co/v1",
         api_key=os.environ["HF_TOKEN"]
     )
-    
+
     # Example paper text (you can replace this with any research paper)
     paper_text = """
     Title: Attention Is All You Need
-    
+
     Abstract: The dominant sequence transduction models are based on complex recurrent 
     or convolutional neural networks that include an encoder and a decoder. The best 
     performing models also connect the encoder and decoder through an attention mechanism. 
@@ -355,12 +371,12 @@ def analyze_paper_structured():
     attention mechanisms, dispensing with recurrence and convolutions entirely. 
     Experiments on two machine translation tasks show these models to be superior 
     in quality while being more parallelizable and requiring significantly less time to train.
-    
+
     Introduction: Recurrent neural networks, long short-term memory and gated recurrent 
     neural networks in particular, have been firmly established as state of the art approaches 
     in sequence modeling and transduction problems such as language modeling and machine translation.
     """
-    
+
     # Define the response format (JSON Schema)
     # Generate structured output
     messages = [
@@ -373,16 +389,16 @@ def analyze_paper_structured():
             "content": paper_text,
         },
     ]
-    
+
     completion = client.beta.chat.completions.parse(
         model="thinkingmachines/Inkling-2-Mini",
         messages=messages,
         response_format=PaperAnalysis,
     )
-    
+
     # Get the parsed response as a Python object
     analysis = completion.choices[0].message.parsed
-    
+
     print(f"Title: {analysis.title}")
     print(f"Abstract Summary: {analysis.abstract_summary}")
 ```
@@ -396,5 +412,5 @@ Now that you understand structured outputs, you probably want to build an applic
 - **Complex schemas**: Building domain-specific schemas for your use case.
 - **Performance optimization**: Choosing the right provider for your structured output needs.
 
-### Building Your First AI App with Inference Providers
-https://huggingface.co/docs/inference-providers/guides/building-first-app.md
+### Prompt Caching
+https://huggingface.co/docs/inference-providers/prompt-caching.md

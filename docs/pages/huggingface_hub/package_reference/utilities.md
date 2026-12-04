@@ -39,7 +39,7 @@ The levels should be understood as follows:
 huggingface_hub.utils.logging.get_verbosity()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L103)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L103)
 
 **Returns:**
 
@@ -63,7 +63,7 @@ Return the current level for the HuggingFace Hub's root logger.
 huggingface_hub.utils.logging.set_verbosity(verbosity: int)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L122)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L122)
 
 **Parameters:**
 
@@ -77,7 +77,7 @@ Sets the level for the HuggingFace Hub's root logger.
 huggingface_hub.utils.logging.set_verbosity_info()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L134)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L134)
 
 Sets the verbosity to `logging.INFO`.
 
@@ -87,7 +87,7 @@ Sets the verbosity to `logging.INFO`.
 huggingface_hub.utils.logging.set_verbosity_debug()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L148)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L148)
 
 Sets the verbosity to `logging.DEBUG`.
 
@@ -97,7 +97,7 @@ Sets the verbosity to `logging.DEBUG`.
 huggingface_hub.utils.logging.set_verbosity_warning()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L141)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L141)
 
 Sets the verbosity to `logging.WARNING`.
 
@@ -107,7 +107,7 @@ Sets the verbosity to `logging.WARNING`.
 huggingface_hub.utils.logging.set_verbosity_error()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L155)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L155)
 
 Sets the verbosity to `logging.ERROR`.
 
@@ -117,7 +117,7 @@ Sets the verbosity to `logging.ERROR`.
 huggingface_hub.utils.logging.disable_propagation()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L162)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L162)
 
 Disable propagation of the library log outputs. Note that log propagation is
 disabled by default.
@@ -128,7 +128,7 @@ disabled by default.
 huggingface_hub.utils.logging.enable_propagation()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L170)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L170)
 
 Enable propagation of the library log outputs. Please disable the
 HuggingFace Hub's default handler to prevent double logging if the root
@@ -145,7 +145,7 @@ Using these shouldn't be necessary if you use `huggingface_hub` and you don't mo
 huggingface_hub.utils.logging.get_logger(name: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/logging.py#L78)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/logging.py#L78)
 
 **Parameters:**
 
@@ -170,8 +170,8 @@ when downloading or uploading files). `huggingface_hub` exposes a `tqdm` wrapper
 consistent way across the library.
 
 By default, progress bars are enabled. You can disable them globally by setting `HF_HUB_DISABLE_PROGRESS_BARS`
-environment variable. You can also enable/disable them using [enable_progress_bars()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.utils.enable_progress_bars) and
-[disable_progress_bars](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.utils.disable_progress_bars). If set, the environment variable has priority on the helpers.
+environment variable. You can also enable/disable them using [enable_progress_bars()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.utils.enable_progress_bars) and
+[disable_progress_bars](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.utils.disable_progress_bars). If set, the environment variable has priority on the helpers.
 
 ```py
 >>> from huggingface_hub import snapshot_download
@@ -226,7 +226,7 @@ You can also enable or disable progress bars for specific groups. This allows yo
 huggingface_hub.utils.are_progress_bars_disabled(name: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/tqdm.py#L191)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/tqdm.py#L191)
 
 **Parameters:**
 
@@ -250,7 +250,7 @@ settings.
 huggingface_hub.utils.disable_progress_bars(name: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/tqdm.py#L109)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/tqdm.py#L109)
 
 **Parameters:**
 
@@ -279,7 +279,7 @@ with disable_progress_bars():     # disables for the block, re-enables on exit
 huggingface_hub.utils.enable_progress_bars(name: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/tqdm.py#L159)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/tqdm.py#L159)
 
 **Parameters:**
 
@@ -300,26 +300,26 @@ environment setting.
 > [!TIP]
 > In `huggingface_hub` v0.x, HTTP requests were handled with `requests`, and configuration was done via `configure_http_backend`. Since we now use `httpx2`, configuration works differently: you must provide a factory function that takes no arguments and returns an `httpx2.Client`. You can review the [default implementation here](https://github.com/huggingface/huggingface_hub/blob/main/src/huggingface_hub/utils/_http.py) to see which parameters are used by default.
 
-In some setups, you may need to control how HTTP requests are made, for example when working behind a proxy. The `huggingface_hub` library allows you to configure this globally with [set_client_factory()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.set_client_factory). After configuration, all requests to the Hub will use your custom settings. Since `huggingface_hub` relies on `httpx2.Client` under the hood, you can check the [`httpx2` documentation](https://httpx2.pydantic.dev/advanced/clients/) for details on available parameters.
+In some setups, you may need to control how HTTP requests are made, for example when working behind a proxy. The `huggingface_hub` library allows you to configure this globally with [set_client_factory()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.set_client_factory). After configuration, all requests to the Hub will use your custom settings. Since `huggingface_hub` relies on `httpx2.Client` under the hood, you can check the [`httpx2` documentation](https://httpx2.pydantic.dev/advanced/clients/) for details on available parameters.
 
-If you are building a third-party library and need to make direct requests to the Hub, use [get_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_session) to obtain a correctly configured `httpx2` client. Replace any direct `httpx2.get(...)` calls with `get_session().get(...)` to ensure proper behavior.
+If you are building a third-party library and need to make direct requests to the Hub, use [get_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_session) to obtain a correctly configured `httpx2` client. Replace any direct `httpx2.get(...)` calls with `get_session().get(...)` to ensure proper behavior.
 
 #### huggingface_hub.set_client_factory[[huggingface_hub.set_client_factory]]
 
 ```python
-huggingface_hub.set_client_factory(client_factory: Callable)
+huggingface_hub.set_client_factory(client_factory: collections.abc.Callable[[], httpx2.Client])
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_http.py#L373)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_http.py#L373)
 
 Set the HTTP client factory to be used by `huggingface_hub`.
 
-The client factory is a method that returns a `httpx2.Client` object. On the first call to [get_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_session) the client factory
+The client factory is a method that returns a `httpx2.Client` object. On the first call to [get_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_session) the client factory
 will be used to create a new `httpx2.Client` object that will be shared between all calls made by `huggingface_hub`.
 
 This can be useful if you are running your scripts in a specific environment requiring custom configuration (e.g. custom proxy or certifications).
 
-Use [get_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_session) to get a correctly configured `httpx2.Client`.
+Use [get_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_session) to get a correctly configured `httpx2.Client`.
 
 #### huggingface_hub.get_session[[huggingface_hub.get_session]]
 
@@ -327,15 +327,15 @@ Use [get_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#
 huggingface_hub.get_session()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_http.py#L406)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_http.py#L406)
 
 Get a `httpx2.Client` object, using the transport factory from the user.
 
 This client is shared between all calls made by `huggingface_hub`. Therefore you should not close it manually.
 
-Use [set_client_factory()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.set_client_factory) to customize the `httpx2.Client`.
+Use [set_client_factory()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.set_client_factory) to customize the `httpx2.Client`.
 
-In rare cases, you may want to manually close the current session (for example, after a transient `SSLError`). You can do this with [close_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.close_session). A new session will automatically be created on the next call to [get_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_session).
+In rare cases, you may want to manually close the current session (for example, after a transient `SSLError`). You can do this with [close_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.close_session). A new session will automatically be created on the next call to [get_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_session).
 
 Sessions are always closed automatically when the process exits.
 
@@ -345,29 +345,29 @@ Sessions are always closed automatically when the process exits.
 huggingface_hub.close_session()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_http.py#L435)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_http.py#L435)
 
 Close the global `httpx2.Client` used by `huggingface_hub`.
 
-If a Client is closed, it will be recreated on the next call to [get_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_session).
+If a Client is closed, it will be recreated on the next call to [get_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_session).
 
 Can be useful if e.g. an SSL certificate has been updated.
 
-For async code, use [set_async_client_factory()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.set_async_client_factory) to configure an `httpx2.AsyncClient` and [get_async_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_async_session) to retrieve one.
+For async code, use [set_async_client_factory()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.set_async_client_factory) to configure an `httpx2.AsyncClient` and [get_async_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_async_session) to retrieve one.
 
 #### huggingface_hub.set_async_client_factory[[huggingface_hub.set_async_client_factory]]
 
 ```python
-huggingface_hub.set_async_client_factory(async_client_factory: Callable)
+huggingface_hub.set_async_client_factory(async_client_factory: collections.abc.Callable[[], httpx2.AsyncClient])
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_http.py#L390)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_http.py#L390)
 
 Set the HTTP async client factory to be used by `huggingface_hub`.
 
 The async client factory is a method that returns a `httpx2.AsyncClient` object.
 This can be useful if you are running your scripts in a specific environment requiring custom configuration (e.g. custom proxy or certifications).
-Use [get_async_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_async_session) to get a correctly configured `httpx2.AsyncClient`.
+Use [get_async_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_async_session) to get a correctly configured `httpx2.AsyncClient`.
 
 > [!WARNING]
 > Contrary to the `httpx2.Client` that is shared between all calls made by `huggingface_hub`, the `httpx2.AsyncClient` is not shared.
@@ -379,11 +379,11 @@ Use [get_async_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/util
 huggingface_hub.get_async_session()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_http.py#L422)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_http.py#L422)
 
 Return a `httpx2.AsyncClient` object, using the transport factory from the user.
 
-Use [set_async_client_factory()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.set_async_client_factory) to customize the `httpx2.AsyncClient`.
+Use [set_async_client_factory()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.set_async_client_factory) to customize the `httpx2.AsyncClient`.
 
 > [!WARNING]
 > Contrary to the `httpx2.Client` that is shared between all calls made by `huggingface_hub`, the `httpx2.AsyncClient` is not shared.
@@ -408,7 +408,7 @@ except httpx.HTTPError:
 This is mostly useful for third-party libraries built on top of `huggingface_hub`. `huggingface_hub` v1.x is built on [`httpx`](https://www.python-httpx.org/), while v2.x is built on [`httpx2`](https://httpx2.pydantic.dev/) (its successor, distributed as a separate package). Importing the module from `huggingface_hub.utils` instead of importing `httpx` directly means you always get the version that `huggingface_hub` actually uses, and your library stays compatible with both major versions. See [this issue](https://github.com/huggingface/huggingface_hub/issues/4802) for more details about the migration plan.
 
 > [!WARNING]
-> Only use this if you need `httpx` types or exceptions (e.g. to catch errors). To make requests to the Hub, use [get_session()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.get_session) as described above.
+> Only use this if you need `httpx` types or exceptions (e.g. to catch errors). To make requests to the Hub, use [get_session()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.get_session) as described above.
 
 ## Handle HTTP errors
 
@@ -417,7 +417,7 @@ This is mostly useful for third-party libraries built on top of `huggingface_hub
 
 ### Raise for status[[huggingface_hub.hf_raise_for_status]]
 
-[hf_raise_for_status()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.hf_raise_for_status) is meant to be the central method to "raise for status" from any
+[hf_raise_for_status()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.hf_raise_for_status) is meant to be the central method to "raise for status" from any
 request made to the Hub. It wraps the base `httpx2.Response.raise_for_status` to provide
 additional information. Any `HTTPError` thrown is converted into a `HfHubHTTPError`.
 
@@ -442,7 +442,7 @@ except HfHubHTTPError as e:
 huggingface_hub.hf_raise_for_status(response: Response, endpoint_name: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_http.py#L827)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_http.py#L838)
 
 **Parameters:**
 
@@ -451,30 +451,30 @@ response (`Response`) : Response from the server.
 endpoint_name (`str`, *optional*) : Name of the endpoint that has been called. If provided, the error message will be more complete.
 
 Internal version of `response.raise_for_status()` that will refine a potential HTTPError.
-Raised exception will be an instance of [HfHubHTTPError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.HfHubHTTPError).
+Raised exception will be an instance of [HfHubHTTPError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.HfHubHTTPError).
 
 This helper is meant to be the unique method to raise_for_status when making a call to the Hugging Face Hub.
 
 > [!WARNING]
 > Raises when the request has failed:
 >
->     - [RepositoryNotFoundError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.RepositoryNotFoundError)
+>     - [RepositoryNotFoundError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.RepositoryNotFoundError)
 >         If the repository to download from cannot be found. This may be because it
 >         doesn't exist, because `repo_type` is not set correctly, or because the repo
 >         is `private` and you do not have access.
->     - [GatedRepoError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.GatedRepoError)
+>     - [GatedRepoError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.GatedRepoError)
 >         If the repository exists but is gated and the user is not on the authorized
 >         list.
->     - [RevisionNotFoundError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.RevisionNotFoundError)
+>     - [RevisionNotFoundError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.RevisionNotFoundError)
 >         If the repository exists but the revision couldn't be found.
->     - [EntryNotFoundError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.EntryNotFoundError)
+>     - [EntryNotFoundError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.EntryNotFoundError)
 >         If the repository exists but the entry (e.g. the requested file) couldn't be
 >         find.
->     - [EgressLimitError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.EgressLimitError)
+>     - [EgressLimitError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.EgressLimitError)
 >         If the account reached its egress (download) allowance.
->     - [BadRequestError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.BadRequestError)
+>     - [BadRequestError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.BadRequestError)
 >         If request failed with a HTTP 400 BadRequest error.
->     - [HfHubHTTPError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.HfHubHTTPError)
+>     - [HfHubHTTPError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.HfHubHTTPError)
 >         If request failed for a reason not listed above.
 
 ### Check offline mode[[huggingface_hub.is_offline_mode]]
@@ -487,7 +487,7 @@ You can programmatically check if offline mode is enabled using `is_offline_mode
 huggingface_hub.is_offline_mode()
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/constants.py#L197)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/constants.py#L197)
 
 Returns whether we are in offline mode for the Hub.
 
@@ -520,7 +520,7 @@ user as possible.
 huggingface_hub.errors.HfHubHTTPError(message: str, response: Response, server_message: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L90)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L90)
 
 HTTPError to inherit from for any custom HTTP Error raised in HF Hub.
 
@@ -556,7 +556,7 @@ ate_commit` expects the repository to exist.")
 append_to_message(additional_message: str)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L137)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L137)
 
 Append additional information to the `HfHubHTTPError` initial message.
 
@@ -568,7 +568,7 @@ Append additional information to the `HfHubHTTPError` initial message.
 huggingface_hub.errors.RepositoryNotFoundError(message: str, response: Response, server_message: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L313)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L313)
 
 **Parameters:**
 
@@ -601,7 +601,7 @@ Invalid username or password.
 huggingface_hub.errors.GatedRepoError(message: str, response: Response, server_message: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L343)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L343)
 
 Raised when trying to access a gated repository for which the user is not on the
 authorized list.
@@ -629,7 +629,7 @@ Visit https://huggingface.co/ardent-figment/gated-model to ask for access.
 huggingface_hub.errors.EgressLimitError(message: str, response: Response, server_message: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L386)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L386)
 
 Raised when the Hub refuses a request because the account reached its egress (download) allowance.
 
@@ -655,7 +655,7 @@ You've downloaded (...) over the last 30 days, compared to your account's egress
 huggingface_hub.errors.RevisionNotFoundError(message: str, response: Response, server_message: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L409)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L409)
 
 **Parameters:**
 
@@ -681,9 +681,9 @@ Revision Not Found for url: https://huggingface.co/bert-base-cased/resolve/%3Cno
 
 #### huggingface_hub.errors.RevisionResolutionError[[huggingface_hub.errors.RevisionResolutionError]]
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L436)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L436)
 
-Raised by [HfApi.resolve_revision()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision) when a revision cannot be resolved to a commit hash: the Hub could not be
+Raised by [HfApi.resolve_revision()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision) when a revision cannot be resolved to a commit hash: the Hub could not be
 reached (offline mode, connection error, timeout, Hub downtime, ...) and no matching entry was found in the
 local cache.
 
@@ -695,7 +695,7 @@ local cache.
 huggingface_hub.errors.BadRequestError(message: str, response: Response, server_message: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L527)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L527)
 
 Raised by `hf_raise_for_status` when the server returns a HTTP 400 error.
 
@@ -711,7 +711,7 @@ huggingface_hub.errors.BadRequestError: Bad request for check endpoint: {details
 
 #### huggingface_hub.errors.EntryNotFoundError[[huggingface_hub.errors.EntryNotFoundError]]
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L445)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L445)
 
 Raised when entry not found, either locally or remotely.
 
@@ -735,7 +735,7 @@ huggingface_hub.utils.errors.LocalEntryNotFoundError (...)
 huggingface_hub.errors.RemoteEntryNotFoundError(message: str, response: Response, server_message: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L463)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L463)
 
 **Parameters:**
 
@@ -765,7 +765,7 @@ Entry Not Found for url: https://huggingface.co/bert-base-cased/resolve/main/%3C
 huggingface_hub.errors.LocalEntryNotFoundError(message: str)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L490)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L490)
 
 Raised when trying to access a file or snapshot that is not on the disk when network is
 disabled or unavailable (connection issue). The entry may exist on the Hub.
@@ -787,9 +787,9 @@ huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files 
 huggingface_hub.errors.IncompleteSnapshotError(message: str, snapshot_path: str)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L509)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L509)
 
-Raised by [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) when the Hub cannot be reached (offline, connection issue, or
+Raised by [snapshot_download()](/docs/huggingface_hub/v2.6.0/en/package_reference/file_download#huggingface_hub.snapshot_download) when the Hub cannot be reached (offline, connection issue, or
 `local_files_only=True`) and the cached snapshot is known to be incomplete: some files listed in
 the repository's cached tree listing are missing from the local snapshot.
 
@@ -802,17 +802,17 @@ the latest cached files even though they are known to be incomplete.
 
 #### huggingface_hub.errors.CachedRepoTreeNotFoundError[[huggingface_hub.errors.CachedRepoTreeNotFoundError]]
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L26)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L26)
 
-Raised by [get_cached_repo_tree()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.get_cached_repo_tree) when no tree listing is cached for the requested revision.
+Raised by [get_cached_repo_tree()](/docs/huggingface_hub/v2.6.0/en/package_reference/file_download#huggingface_hub.get_cached_repo_tree) when no tree listing is cached for the requested revision.
 
-The tree listing is populated as a side effect of [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download).
+The tree listing is populated as a side effect of [snapshot_download()](/docs/huggingface_hub/v2.6.0/en/package_reference/file_download#huggingface_hub.snapshot_download).
 
 #### OfflineModeIsEnabled[[huggingface_hub.errors.OfflineModeIsEnabled]]
 
 #### huggingface_hub.errors.OfflineModeIsEnabled[[huggingface_hub.errors.OfflineModeIsEnabled]]
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L86)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L86)
 
 Raised when a request is made but `HF_HUB_OFFLINE=1` is set as environment variable.
 
@@ -831,7 +831,7 @@ Data is sent in a separate thread to reduce as much as possible the impact for u
 huggingface_hub.utils.send_telemetry(topic: str, library_name: str | None = None, library_version: str | None = None, user_agent: dict | str | None = None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_telemetry.py#L19)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_telemetry.py#L19)
 
 **Parameters:**
 
@@ -879,11 +879,11 @@ to validate type hints but with more limited features.
 
 ### Generic decorator
 
-[validate_hf_hub_args()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.utils.validate_hf_hub_args) is a generic decorator to encapsulate
+[validate_hf_hub_args()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.utils.validate_hf_hub_args) is a generic decorator to encapsulate
 methods that have arguments following `huggingface_hub`'s naming. By default, all
 arguments that has a validator implemented will be validated.
 
-If an input is not valid, a [HFValidationError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.HFValidationError) is thrown. Only
+If an input is not valid, a [HFValidationError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.HFValidationError) is thrown. Only
 the first non-valid value throws an error and stops the validation process.
 
 Usage:
@@ -913,11 +913,11 @@ huggingface_hub.utils._validators.HFValidationError: Cannot have -- or .. in rep
 huggingface_hub.utils.validate_hf_hub_args(fn: ~CallableT)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_validators.py#L42)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_validators.py#L42)
 
-**Raises:** [HFValidationError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.HFValidationError)
+**Raises:** [HFValidationError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.HFValidationError)
 
-- [HFValidationError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.HFValidationError) -- 
+- [HFValidationError](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.errors.HFValidationError) -- 
   If an input is not valid.
 
 Validate values received as argument for any public method of `huggingface_hub`.
@@ -926,7 +926,7 @@ The goal of this decorator is to harmonize validation of arguments reused
 everywhere. By default, all defined validators are tested.
 
 Validators:
-- [validate_repo_id()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.utils.validate_repo_id): `repo_id` must be `"repo_name"`
+- [validate_repo_id()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.utils.validate_repo_id): `repo_id` must be `"repo_name"`
   or `"namespace/repo_name"`. Namespace is a username or an organization.
 - `~utils.smoothly_deprecate_legacy_arguments`: Ignore `proxies` when downloading files (should be set globally).
 
@@ -952,7 +952,7 @@ huggingface_hub.utils._validators.HFValidationError: Cannot have -- or .. in rep
 
 #### huggingface_hub.errors.HFValidationError[[huggingface_hub.errors.HFValidationError]]
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/errors.py#L217)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L217)
 
 Generic exception thrown by `huggingface_hub` validators.
 
@@ -971,7 +971,7 @@ validated.
 huggingface_hub.utils.validate_repo_id(repo_id: str | None)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_validators.py#L94)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_validators.py#L94)
 
 Validate `repo_id` is valid.
 
@@ -1009,10 +1009,10 @@ Not exactly a validator, but ran as well.
 #### huggingface_hub.utils._validators.smoothly_deprecate_legacy_arguments[[huggingface_hub.utils._validators.smoothly_deprecate_legacy_arguments]]
 
 ```python
-huggingface_hub.utils._validators.smoothly_deprecate_legacy_arguments(fn_name: str, kwargs: dict)
+huggingface_hub.utils._validators.smoothly_deprecate_legacy_arguments(fn_name: str, kwargs: dict[str, typing.Any])
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/utils/_validators.py#L152)
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_validators.py#L152)
 
 Smoothly deprecate legacy arguments in the `huggingface_hub` codebase.
 
@@ -1022,12 +1022,12 @@ The goal is to avoid breaking existing code while guiding the user to the new wa
 List of deprecated arguments:
 - `proxies`:
   To set up proxies, user must either use the HTTP_PROXY environment variable or configure the `httpx2.Client`
-  manually using the [set_client_factory()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.set_client_factory) function.
+  manually using the [set_client_factory()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.set_client_factory) function.
 
   In huggingface_hub 0.x, `proxies` was a dictionary directly passed to `requests.request`.
   Since huggingface_hub 1.x, per-request `proxies` are no longer supported.
   In particular, it is not possible to configure proxies on a per-request basis. The solution is to configure
-  it globally using the [set_client_factory()](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.set_client_factory) function or using the HTTP_PROXY environment variable.
+  it globally using the [set_client_factory()](/docs/huggingface_hub/v2.6.0/en/package_reference/utilities#huggingface_hub.set_client_factory) function or using the HTTP_PROXY environment variable.
 
   For more details, see:
   - https://httpx2.pydantic.dev/advanced/proxies/
@@ -1036,5 +1036,237 @@ List of deprecated arguments:
 - `force_filename`: deprecated without replacement. Filename is always the same as on the Hub.
 - `local_dir_use_symlinks`: deprecated without replacement. Downloading to a local directory does not use symlinks anymore.
 
-### TensorBoard logger
-https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/tensorboard.md
+### Discussions and Pull Requests
+https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/community.md
+
+# Interacting with Discussions and Pull Requests
+
+Check the [HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) documentation page for the reference of methods enabling
+interaction with Pull Requests and Discussions on the Hub.
+
+- [get_repo_discussions()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_repo_discussions)
+- [get_discussion_details()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_discussion_details)
+- [create_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_discussion)
+- [create_pull_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_pull_request)
+- [rename_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.rename_discussion)
+- [comment_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.comment_discussion)
+- [edit_discussion_comment()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.edit_discussion_comment)
+- [change_discussion_status()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.change_discussion_status)
+- [merge_pull_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.merge_pull_request)
+
+## Data structures[[huggingface_hub.Discussion]]
+
+#### huggingface_hub.Discussion[[huggingface_hub.Discussion]]
+
+```python
+huggingface_hub.Discussion(title: str, status: typing.Literal['open', 'closed', 'merged', 'draft'], num: int, repo_id: str, repo_type: str, author: str, is_pull_request: bool, created_at: datetime, endpoint: str)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/community.py#L20)
+
+**Parameters:**
+
+title (`str`) : The title of the Discussion / Pull Request
+
+status (`str`) : The status of the Discussion / Pull Request. It must be one of: * `"open"` * `"closed"` * `"merged"` (only for Pull Requests ) * `"draft"` (only for Pull Requests )
+
+num (`int`) : The number of the Discussion / Pull Request.
+
+repo_id (`str`) : The id (`"{namespace}/{repo_name}"`) of the repo on which the Discussion / Pull Request was open.
+
+repo_type (`str`) : The type of the repo on which the Discussion / Pull Request was open. Possible values are: `"model"`, `"dataset"`, `"space"`.
+
+author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+
+is_pull_request (`bool`) : Whether or not this is a Pull Request.
+
+created_at (`datetime`) : The `datetime` of creation of the Discussion / Pull Request.
+
+endpoint (`str`) : Endpoint of the Hub. Default is https://huggingface.co.
+
+git_reference (`str`, *optional*) : (property) Git reference to which changes can be pushed if this is a Pull Request, `None` otherwise.
+
+url (`str`) : (property) URL of the discussion on the Hub.
+
+A Discussion or Pull Request on the Hub.
+
+This dataclass is not intended to be instantiated directly.
+
+#### huggingface_hub.DiscussionWithDetails[[huggingface_hub.DiscussionWithDetails]]
+
+```python
+huggingface_hub.DiscussionWithDetails(title: str, status: typing.Literal['open', 'closed', 'merged', 'draft'], num: int, repo_id: str, repo_type: str, author: str, is_pull_request: bool, created_at: datetime, endpoint: str, events: list['DiscussionEvent'], conflicting_files: list[str] | bool | None, target_branch: str | None, merge_commit_oid: str | None, diff: str | None, diff_url: str | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/community.py#L88)
+
+**Parameters:**
+
+title (`str`) : The title of the Discussion / Pull Request
+
+status (`str`) : The status of the Discussion / Pull Request. It can be one of: * `"open"` * `"closed"` * `"merged"` (only for Pull Requests ) * `"draft"` (only for Pull Requests )
+
+num (`int`) : The number of the Discussion / Pull Request.
+
+repo_id (`str`) : The id (`"{namespace}/{repo_name}"`) of the repo on which the Discussion / Pull Request was open.
+
+repo_type (`str`) : The type of the repo on which the Discussion / Pull Request was open. Possible values are: `"model"`, `"dataset"`, `"space"`.
+
+author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+
+is_pull_request (`bool`) : Whether or not this is a Pull Request.
+
+created_at (`datetime`) : The `datetime` of creation of the Discussion / Pull Request.
+
+events (`list` of [DiscussionEvent](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionEvent)) : The list of `DiscussionEvents` in this Discussion or Pull Request.
+
+conflicting_files (`Union[list[str], bool, None]`, *optional*) : A list of conflicting files if this is a Pull Request. `None` if `self.is_pull_request` is `False`. `True` if there are conflicting files but the list can't be retrieved.
+
+target_branch (`str`, *optional*) : The branch into which changes are to be merged if this is a Pull Request . `None`  if `self.is_pull_request` is `False`.
+
+merge_commit_oid (`str`, *optional*) : If this is a merged Pull Request , this is set to the OID / SHA of the merge commit, `None` otherwise.
+
+diff (`str`, *optional*) : The git diff if this is a Pull Request , `None` otherwise.
+
+diff_url (`str`, *optional*) : URL to fetch the git diff if this is a Pull Request, `None` otherwise.
+
+endpoint (`str`) : Endpoint of the Hub. Default is https://huggingface.co.
+
+git_reference (`str`, *optional*) : (property) Git reference to which changes can be pushed if this is a Pull Request, `None` otherwise.
+
+url (`str`) : (property) URL of the discussion on the Hub.
+
+Subclass of [Discussion](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.Discussion).
+
+#### huggingface_hub.DiscussionEvent[[huggingface_hub.DiscussionEvent]]
+
+```python
+huggingface_hub.DiscussionEvent(id: str, type: str, created_at: datetime, author: str, _event: dict)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/community.py#L158)
+
+**Parameters:**
+
+id (`str`) : The ID of the event. An hexadecimal string.
+
+type (`str`) : The type of the event.
+
+created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+
+author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+
+An event in a Discussion or Pull Request.
+
+Use concrete classes:
+* [DiscussionComment](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionComment)
+* [DiscussionStatusChange](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionStatusChange)
+* [DiscussionCommit](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionCommit)
+* [DiscussionTitleChange](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionTitleChange)
+
+#### huggingface_hub.DiscussionComment[[huggingface_hub.DiscussionComment]]
+
+```python
+huggingface_hub.DiscussionComment(id: str, type: str, created_at: datetime, author: str, _event: dict, content: str, edited: bool, hidden: bool)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/community.py#L191)
+
+**Parameters:**
+
+id (`str`) : The ID of the event. An hexadecimal string.
+
+type (`str`) : The type of the event.
+
+created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+
+author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+
+content (`str`) : The raw markdown content of the comment. Mentions, links and images are not rendered.
+
+edited (`bool`) : Whether or not this comment has been edited.
+
+hidden (`bool`) : Whether or not this comment has been hidden.
+
+A comment in a Discussion / Pull Request.
+
+Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
+
+#### huggingface_hub.DiscussionStatusChange[[huggingface_hub.DiscussionStatusChange]]
+
+```python
+huggingface_hub.DiscussionStatusChange(id: str, type: str, created_at: datetime, author: str, _event: dict, new_status: str)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/community.py#L246)
+
+**Parameters:**
+
+id (`str`) : The ID of the event. An hexadecimal string.
+
+type (`str`) : The type of the event.
+
+created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+
+author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+
+new_status (`str`) : The status of the Discussion / Pull Request after the change. It can be one of: * `"open"` * `"closed"` * `"merged"` (only for Pull Requests )
+
+A change of status in a Discussion / Pull Request.
+
+Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
+
+#### huggingface_hub.DiscussionCommit[[huggingface_hub.DiscussionCommit]]
+
+```python
+huggingface_hub.DiscussionCommit(id: str, type: str, created_at: datetime, author: str, _event: dict, summary: str, oid: str)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/community.py#L274)
+
+**Parameters:**
+
+id (`str`) : The ID of the event. An hexadecimal string.
+
+type (`str`) : The type of the event.
+
+created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+
+author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+
+summary (`str`) : The summary of the commit.
+
+oid (`str`) : The OID / SHA of the commit, as a hexadecimal string.
+
+A commit in a Pull Request.
+
+Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
+
+#### huggingface_hub.DiscussionTitleChange[[huggingface_hub.DiscussionTitleChange]]
+
+```python
+huggingface_hub.DiscussionTitleChange(id: str, type: str, created_at: datetime, author: str, _event: dict, old_title: str, new_title: str)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/community.py#L301)
+
+**Parameters:**
+
+id (`str`) : The ID of the event. An hexadecimal string.
+
+type (`str`) : The type of the event.
+
+created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+
+author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+
+old_title (`str`) : The previous title for the Discussion / Pull Request.
+
+new_title (`str`) : The new title.
+
+A rename event in a Discussion / Pull Request.
+
+Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
+
+### Cache-system reference
+https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cache.md

@@ -1,25 +1,25 @@
 # Hugging Face Hub documentation
 
-> The Hugging Face Hub is the reference AI platform for open ML.
+> The Hugging Face Hub is the reference platform for open Artificial Intelligence.
 
 Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/hub/llms-full.txt) (1.7 MB), and the text of each section in:
 
 - [Docs](https://huggingface.co/docs/hub/llms-full/docs.txt): 2 pages, 13 KB
 - [Team & Enterprise Plans](https://huggingface.co/docs/hub/llms-full/team-enterprise-plans.txt): 18 pages, 116 KB
-- [Repositories](https://huggingface.co/docs/hub/llms-full/repositories.txt): 24 pages, 174 KB
+- [Repositories](https://huggingface.co/docs/hub/llms-full/repositories.txt): 24 pages, 175 KB
 - [Models](https://huggingface.co/docs/hub/llms-full/models.txt): 62 pages, 357 KB
-- [Datasets](https://huggingface.co/docs/hub/llms-full/datasets.txt): 49 pages, 351 KB
+- [Datasets](https://huggingface.co/docs/hub/llms-full/datasets.txt): 50 pages, 354 KB
 - [Spaces](https://huggingface.co/docs/hub/llms-full/spaces.txt): 50 pages, 220 KB
 - [Storage Buckets](https://huggingface.co/docs/hub/llms-full/storage-buckets.txt): 6 pages, 78 KB
-- [Container Images](https://huggingface.co/docs/hub/llms-full/container-images.txt): 2 pages, 6 KB
-- [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 111 KB
+- [Containers](https://huggingface.co/docs/hub/llms-full/containers.txt): 2 pages, 15 KB
+- [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 113 KB
 - [Agents](https://huggingface.co/docs/hub/llms-full/agents.txt): 9 pages, 42 KB
 - [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 261 KB
 - [Optional](https://huggingface.co/docs/hub/llms-full/optional.txt): 4 pages, 36 KB
 
 ## Docs
 
-- [🤗 Hugging Face Hub](https://huggingface.co/docs/hub/index.md): The Hugging Face Hub is the reference AI platform for open ML.
+- [🤗 Hugging Face Hub](https://huggingface.co/docs/hub/index.md): The Hugging Face Hub is the reference platform for open Artificial Intelligence.
 - [PRO Plan](https://huggingface.co/docs/hub/pro.md): The PRO subscription unlocks essential features for serious users, including:
 
 ## Team & Enterprise Plans
@@ -98,7 +98,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 ### Model Cards
 
 - [Model Cards](https://huggingface.co/docs/hub/model-cards.md): Model cards are files that accompany the models and provide handy information.
-- [Carbon Emissions](https://huggingface.co/docs/hub/model-cards-co2.md): Training ML models is often energy-intensive and can produce a substantial carbon footprint, as described by Strubell et al..
+- [Carbon Emissions](https://huggingface.co/docs/hub/model-cards-co2.md): Training ML models is often energy-intensive and can produce a substantial carbon footprint.
 - [Card Components](https://huggingface.co/docs/hub/model-cards-components.md): Model Card Components are special elements that you can inject directly into your Model Card markdown to display powerful custom components in your model page.
 
 ### Integrated Libraries
@@ -172,6 +172,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Downloading Datasets](https://huggingface.co/docs/hub/datasets-downloading.md): If a dataset on the Hub is tied to a supported library, loading the dataset can be done in just a few lines.
 - [Streaming Datasets](https://huggingface.co/docs/hub/datasets-streaming.md): If a dataset on the Hub is compatible with a supported library that allows streaming from Hugging Face, streaming the dataset can be done in just a few lines.
 - [Agent Traces](https://huggingface.co/docs/hub/agent-traces.md): Agent traces from Claude Code, Codex, Pi, Hermes Agent, and Factory Droid are natively supported on the Hugging Face Hub.
+- [Formal Proofs (Lean 4)](https://huggingface.co/docs/hub/formal-proofs.md): The Hub natively renders Lean 4 (`.lean`) files in all repos, with a Statements view, an Outline sidebar, and Lean 4 syntax highlighting.
 - [Datasets Download Stats](https://huggingface.co/docs/hub/datasets-download-stats.md): Counting the number of downloads for datasets is not a trivial task, as a single dataset repository might contain multiple files, from multiple subsets and splits (e.g. train/validation/test) and…
 
 ### Uploading Datasets
@@ -303,10 +304,10 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Bucket Integrations](https://huggingface.co/docs/hub/storage-buckets-integrations.md): Most tools can already use a bucket, in one of two ways:
 - [Bucket Security](https://huggingface.co/docs/hub/storage-buckets-security.md): Storage Buckets are built on the same infrastructure that powers the Hugging Face Hub, with enterprise-grade security and compliance built in.
 
-## Container Images
+## Containers
 
-- [Container Images](https://huggingface.co/docs/hub/container-images.md): Container Images are a repo type on the Hugging Face Hub for Docker and other OCI images.
-- [Access Control](https://huggingface.co/docs/hub/container-images-access.md): Who can pull and push an image follows the repository's visibility and each member's role in the organization: anyone can pull a public image, only members can pull a private one, and pushing needs…
+- [Containers](https://huggingface.co/docs/hub/containers.md): Container Repos are a repo type on the Hugging Face Hub for Docker and other OCI images, served by the Hugging Face container registry, `cr.hf.co`, and powered by the Xet storage backend.
+- [Access Control](https://huggingface.co/docs/hub/containers-access.md): Who can pull and push an image follows the repository's visibility and each member's role in the organization: anyone can pull from a public repository, only members from a private one, and pushing…
 
 ## Jobs
 

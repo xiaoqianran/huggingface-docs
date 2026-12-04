@@ -324,7 +324,7 @@ https://huggingface.co/docs/hub/model-cards-co2.md
 
 ## Why is it beneficial to calculate the carbon emissions of my model?
 
-Training ML models is often energy-intensive and can produce a substantial carbon footprint, as described by [Strubell et al.](https://arxiv.org/abs/1906.02243). It's therefore important to *track* and *report* the emissions of models to get a better idea of the environmental impacts of our field.
+Training ML models is often energy-intensive and can produce a substantial carbon footprint. It's therefore important to track and report the emissions of models to get a better idea of the environmental impacts of our field.
 
 ## What information should I include about the carbon footprint of my model?
 
@@ -353,9 +353,9 @@ co2_eq_emissions:
 
 Considering the computing hardware, location, usage, and training time, you can estimate how much CO2 the model produced.
 
-The math is pretty simple! ➕
+The math is pretty simple!
 
-First, you take the *carbon intensity* of the electric grid used for the training -- this is how much CO2 is produced by KwH of electricity used. The carbon intensity depends on the location of the hardware and the [energy mix](https://electricitymap.org/) used at that location -- whether it's renewable energy like solar 🌞, wind 🌬️ and hydro 💧, or non-renewable energy like coal ⚫ and natural gas 💨. The more renewable energy gets used for training, the less carbon-intensive it is!
+First, you take the carbon intensity of the electric grid used for the training -- this is how much CO2 is produced by KwH of electricity used. The carbon intensity depends on the location of the hardware and the [energy mix](https://electricitymap.org/) used at that location -- whether it's renewable energy like solar 🌞, wind 🌬️ and hydro 💧, or non-renewable energy like coal ⚫ and natural gas 💨. The more renewable energy gets used for training, the less carbon-intensive it is!
 
 Then, you take the power consumption of the GPUs during training using the `pynvml` library.
 

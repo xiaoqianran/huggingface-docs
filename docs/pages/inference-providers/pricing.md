@@ -35,15 +35,14 @@ View detailed usage information for Inference Providers directly from your setti
 
 The same detailed view is available for organizations subscribed to a paid plan under the organization's settings.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/ip-billing-light.png)
 
 ### Retrieve organization usage via the API
 
 > [!WARNING]
-> This feature is part of the Enterprise plan and above.
+> This feature is part of the [Enterprise](https://huggingface.co/enterprise) plan and above.
 
-Organizations can also retrieve their Inference Providers usage programmatically using the dedicated API endpoint. It returns a daily time series of usage broken down by member, model, and provider, including the number of requests, the cost (in cents), and input, output, and cached input token counts (token counts are only reported for chat completions). Costs are rounded to the nearest cent for each row, so very small amounts may show as 0 and the sum of rows may differ slightly from your invoice. Requests appear in the results up to 2 hours after they are made.
+Organizations can also retrieve their Inference Providers usage programmatically using the [dedicated API endpoint](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/{name}/billing/usage/inference). It returns a daily time series of usage broken down by member, model, and provider, including the number of requests, the cost (in cents), and input, output, and cached input token counts (token counts are only reported for chat completions). Costs are rounded to the nearest cent for each row, so very small amounts may show as 0 and the sum of rows may differ slightly from your invoice. Requests appear in the results up to 2 hours after they are made.
 
 Use a token with permission to read the organization's billing to call it:
 
@@ -72,8 +71,9 @@ Team & Enterprise organizations receive a pool of free usage credits based on th
 
 When a request is billed to an organization, the providers enabled or disabled in the organization's settings apply instead of the requesting user's personal settings. For example, if an organization disables a provider, requests billed to that organization will not be routed to it, even if the user has it enabled in their own settings. Explicitly requesting a provider that is disabled by the organization returns an error.
 
-    
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers/enterprise-org-settings-light.png)
+
+**Option: huggingface_hub**
 
 To bill your organization, use the `bill_to` parameter when initializing the client.
 
@@ -94,6 +94,8 @@ completion = client.chat.completions.create(
 
 print(completion.choices[0].message)
 ```
+
+**Option: openai**
 
 To bill your organization when using OpenAI's Python client, set the `X-HF-Bill-To` header using `extra_headers` on the `completions.create` method call.
 
@@ -120,6 +122,8 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message)
 ```
 
+**Option: requests**
+
 To bill your organization when making direct HTTP requests, include the `X-HF-Bill-To` header.
 
 ```python
@@ -144,6 +148,8 @@ print(response.json()["choices"][0]["message"])
 
 Similarly in JavaScript:
 
+**Option: huggingface.js**
+
 If you are using the JavaScript `InferenceClient`, you can set the `billTo` attribute at a client level to bill your organization.
 
 ```js
@@ -163,6 +169,8 @@ const completion = await client.chat.completions.create({
 
 console.log(completion.choices[0].message.content);
 ```
+
+**Option: openai**
 
 To bill your organization with the OpenAI JavaScript client, set the `X-HF-Bill-To` header using the `defaultHeaders` option on the `completions.create` method call.
 
@@ -194,6 +202,8 @@ const completion = await client.chat.completions.create(
 console.log(completion.choices[0].message.content);
 ```
 
+**Option: fetch**
+
 When using `fetch`, include the `X-HF-Bill-To` header to bill your organization.
 
 ```js
@@ -222,5 +232,5 @@ const response = await fetch(
 console.log(await response.json());
 ```
 
-### Hub API
-https://huggingface.co/docs/inference-providers/hub-api.md
+### Routing and Providers
+https://huggingface.co/docs/inference-providers/routing.md

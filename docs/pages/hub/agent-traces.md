@@ -87,5 +87,5 @@ Two things to know when reading these traces:
 - Images are not stored. OpenRouter [strips multimodal content](https://openrouter.ai/docs/guides/features/broadcast/overview) from the messages before exporting, and the viewer shows `[image]` in its place.
 - Some requests may be missing or have no content. OpenRouter's sampling rate and API key filters limit which requests are sent to a destination, and Privacy Mode removes the prompt and completion content.
 
-### Datasets Download Stats
-https://huggingface.co/docs/hub/datasets-download-stats.md
+### Formal Proofs (Lean 4)
+https://huggingface.co/docs/hub/formal-proofs.md

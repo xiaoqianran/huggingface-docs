@@ -1,7 +1,100 @@
 # Inference Providers
 
-    
-    
+> Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup.
+
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (339 KB), and the text of each section in:
+
+- [Get Started](https://huggingface.co/docs/inference-providers/llms-full/get-started.txt): 2 pages, 33 KB
+- [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 7 KB
+- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 25 pages, 152 KB
+- [Integrations](https://huggingface.co/docs/inference-providers/llms-full/integrations.txt): 11 pages, 40 KB
+- [Tutorials](https://huggingface.co/docs/inference-providers/llms-full/tutorials.txt): 7 pages, 90 KB
+- [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 17 KB
+
+## Get Started
+
+- [Inference Providers](https://huggingface.co/docs/inference-providers/index.md): Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup.
+- [Pricing and Billing](https://huggingface.co/docs/inference-providers/pricing.md): Access 200+ models from leading AI inference providers with centralized, transparent, pay-as-you-go pricing.
+
+## Concepts
+
+- [Routing and Providers](https://huggingface.co/docs/inference-providers/routing.md): Every request goes through the Hugging Face router, which handles authentication and billing.
+- [Hub Integration and Settings](https://huggingface.co/docs/inference-providers/hub-integration.md): Inference Providers is tightly integrated with the Hugging Face Hub.
+- [Security](https://huggingface.co/docs/inference-providers/security.md): Hugging Face does not store any user data for training purposes.
+
+## Capabilities
+
+- [Chat Completion](https://huggingface.co/docs/inference-providers/tasks/chat-completion.md): Generate a response given a list of messages in a conversational context, supporting both conversational Language Models (LLMs) and conversational Vision-Language Models (VLMs).
+- [Responses API (beta)](https://huggingface.co/docs/inference-providers/guides/responses-api.md): The Responses API (from OpenAI) provides a unified interface for model interactions with Hugging Face Inference Providers.
+- [Messages API](https://huggingface.co/docs/inference-providers/guides/messages-api.md): The Messages API (from Anthropic) lets you call Inference Providers with the Anthropic SDKs.
+- [Tool Calling](https://huggingface.co/docs/inference-providers/guides/function-calling.md): Function calling enables language models to interact with external tools and APIs by generating structured function calls based on user input.
+- [Structured Outputs](https://huggingface.co/docs/inference-providers/guides/structured-output.md): In this guide, we'll show you how to use Inference Providers to generate structured outputs that follow a specific JSON schema.
+- [Prompt Caching](https://huggingface.co/docs/inference-providers/prompt-caching.md): Agents resend the same long prompt on every turn: the system prompt, the tools and the conversation so far.
+- [Embeddings](https://huggingface.co/docs/inference-providers/tasks/feature-extraction.md): Feature extraction is the task of converting a text into a vector (often called "embedding").
+- [Text to Image](https://huggingface.co/docs/inference-providers/tasks/text-to-image.md): Generate an image based on a given text prompt.
+- [Text to Video](https://huggingface.co/docs/inference-providers/tasks/text-to-video.md): Generate an video based on a given text prompt.
+- [Speech to Text](https://huggingface.co/docs/inference-providers/tasks/automatic-speech-recognition.md): Automatic Speech Recognition (ASR), also known as Speech to Text (STT), is the task of transcribing a given audio to text.
+
+### Other Tasks
+
+- [Audio Classification](https://huggingface.co/docs/inference-providers/tasks/audio-classification.md): Audio classification is the task of assigning a label or class to a given audio.
+- [Fill Mask](https://huggingface.co/docs/inference-providers/tasks/fill-mask.md): Mask filling is the task of predicting the right word (token to be precise) in the middle of a sequence.
+- [Image Classification](https://huggingface.co/docs/inference-providers/tasks/image-classification.md): Image classification is the task of assigning a label or class to an entire image.
+- [Image Segmentation](https://huggingface.co/docs/inference-providers/tasks/image-segmentation.md): Image Segmentation divides an image into segments where each pixel in the image is mapped to an object.
+- [Image-Text to Text](https://huggingface.co/docs/inference-providers/tasks/image-text-to-text.md): Image-text-to-text models take in an image and text prompt and output text.
+- [Image to Image](https://huggingface.co/docs/inference-providers/tasks/image-to-image.md): Image-to-image is the task of transforming a source image to match the characteristics of a target image or a target image domain.
+- [Object Detection](https://huggingface.co/docs/inference-providers/tasks/object-detection.md): Object Detection models allow users to identify objects of certain defined classes.
+- [Question Answering](https://huggingface.co/docs/inference-providers/tasks/question-answering.md): Question Answering models can retrieve the answer to a question from a given text, which is useful for searching for an answer in a document.
+- [Summarization](https://huggingface.co/docs/inference-providers/tasks/summarization.md): Summarization is the task of producing a shorter version of a document while preserving its important information.
+- [Table Question Answering](https://huggingface.co/docs/inference-providers/tasks/table-question-answering.md): Table Question Answering (Table QA) is the answering a question about an information on a given table.
+- [Text Classification](https://huggingface.co/docs/inference-providers/tasks/text-classification.md): Text Classification is the task of assigning a label or class to a given text.
+- [Text Generation](https://huggingface.co/docs/inference-providers/tasks/text-generation.md): Generate text based on a prompt.
+- [Token Classification](https://huggingface.co/docs/inference-providers/tasks/token-classification.md): Token classification is a task in which a label is assigned to some tokens in a text.
+- [Translation](https://huggingface.co/docs/inference-providers/tasks/translation.md): Translation is the task of converting text from one language to another.
+- [Zero Shot Classification](https://huggingface.co/docs/inference-providers/tasks/zero-shot-classification.md): Zero-shot text classification is super useful to try out classification with zero code, you simply pass a sentence/paragraph and the possible labels for that sentence, and you get a result.
+
+## Integrations
+
+- [Overview](https://huggingface.co/docs/inference-providers/integrations/index.md): Hugging Face Inference Providers plugs into the tools you already use, from coding agents like Claude Code, Codex, and OpenCode to LLM frameworks, evaluation suites, and IDEs.
+- [Add Your Integration](https://huggingface.co/docs/inference-providers/integrations/adding-integration.md): Building a tool that works with Hugging Face Inference Providers?
+
+### Coding Agents
+
+- [Claude Code](https://huggingface.co/docs/inference-providers/integrations/claude-code.md): Claude Code is Anthropic's agentic coding tool that lives in your terminal.
+- [Codex](https://huggingface.co/docs/inference-providers/integrations/codex.md): Codex is OpenAI's agentic coding CLI that runs in your terminal, reads and edits your codebase, runs commands, and handles multi-step development tasks.
+- [OpenCode](https://huggingface.co/docs/inference-providers/integrations/opencode.md): OpenCode is an AI coding agent built for the terminal that helps with code review, refactoring, testing, and general development tasks.
+- [Pi](https://huggingface.co/docs/inference-providers/integrations/pi.md): Pi is a minimalist, extensible terminal-based coding assistant designed to adapt to your workflows rather than the other way around.
+- [Hermes Agent](https://huggingface.co/docs/inference-providers/integrations/hermes-agent.md): Hermes Agent is an open-source AI agent CLI by Nous Research for coding, research, and development tasks in the terminal.
+- [VS Code with GitHub Copilot](https://huggingface.co/docs/inference-providers/integrations/vscode.md): Use frontier open LLMs like Kimi K2, DeepSeek V3.1, GLM 4.5 and more in VS Code with GitHub Copilot Chat powered by Hugging Face Inference Providers 🔥
+
+### Apps and Libraries
+
+- [NeMo Data Designer](https://huggingface.co/docs/inference-providers/integrations/datadesigner.md): DataDesigner is NVIDIA NeMo's framework for generating high-quality synthetic datasets using LLMs.
+- [MacWhisper](https://huggingface.co/docs/inference-providers/integrations/macwhisper.md): MacWhisper is a native macOS application that lets you transcribe audio using Whisper models locally on your Mac, with no technical setup required.
+- [Vision Agents](https://huggingface.co/docs/inference-providers/integrations/visionagents.md): Vision Agents is an SDK for building real-time AI applications with support for text and vision language models, streaming responses, and video understanding.
+
+## Tutorials
+
+- [Your First API Call](https://huggingface.co/docs/inference-providers/guides/first-api-call.md): In this guide we're going to help you make your first API call with Inference Providers.
+- [Building Your First AI App](https://huggingface.co/docs/inference-providers/guides/building-first-app.md): You've learned the basics and understand the provider ecosystem.
+- [How to use OpenAI gpt-oss](https://huggingface.co/docs/inference-providers/guides/gpt-oss.md): This guide walks you through using OpenAI's latest gpt-oss models with Hugging Face Inference Providers, which is the same infra that powers the official OpenAI playground (gpt-oss.com).
+- [Build an Image Editor](https://huggingface.co/docs/inference-providers/guides/image-editor.md): In this guide, we'll build an AI-powered image editor that lets users upload images and edit them using natural language prompts.
+- [Automating Code Review with GitHub Actions](https://huggingface.co/docs/inference-providers/guides/github-actions-code-review.md): OpenCode is an AI coding agent that runs in your terminal and can work with open models via Hugging Face Inference Providers.
+- [Agentic Coding Environments with OpenEnv](https://huggingface.co/docs/inference-providers/guides/coding-environment.md): OpenEnv is an open standard for Agentic environments where AI models can interact with tasks like coding, browsing the web, playing games, or trading in a stock market.
+- [Evaluating Models with Inspect](https://huggingface.co/docs/inference-providers/guides/evaluation-inspect-ai.md): In this guide, we'll learn how to evaluate models using Inspect, an open-source framework for language model evaluations created by the UK AI Security Institute.
+
+## Reference
+
+- [API Reference](https://huggingface.co/docs/inference-providers/tasks/index.md): Generate a response given a list of messages in a conversational context.
+- [Hub API](https://huggingface.co/docs/inference-providers/hub-api.md): The Hub provides a few APIs to interact with Inference Providers.
+- [Providers](https://huggingface.co/docs/inference-providers/providers.md): Inference Providers sends each request to a provider serving the model.
+
+### Inference Providers
+https://huggingface.co/docs/inference-providers/index.md
+
+# Inference Providers
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers/Inference-providers-banner-light.png)
 
 Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup. Routing is powered by [OpenRouter](https://openrouter.ai), the unified interface for LLMs trusted by millions: each request goes to a provider serving the model, and switches to another one automatically if it's down or rate limited.
 
@@ -11,26 +104,11 @@ One Hugging Face token gives you the whole stack: [storage](https://huggingface.
 
 Using a coding agent? Point it at Inference Providers to run [the latest open models available](https://huggingface.co/models?inference_provider=all) with a single Hugging Face token. Pick your tool below to jump straight to its setup guide.
 
-    
-        
-        OpenCode
-    
-    
-        
-        Pi
-    
-    
-        
-        Codex
-    
-    
-        
-        Claude Code
-    
-    
-        
-        Hermes Agent
-    
+- [OpenCode](./integrations/opencode)
+- [Pi](./integrations/pi)
+- [Codex](./integrations/codex)
+- [Claude Code](./integrations/claude-code)
+- [Hermes Agent](./integrations/hermes-agent)
 
 ## Why Choose Inference Providers?
 
@@ -70,6 +148,8 @@ We'll walk through a practical example using [deepseek-ai/DeepSeek-V4.1-Flash](h
 
 Before diving into integration, explore models interactively with our [Inference Playground](https://huggingface.co/playground). Test different [chat completion models](http://huggingface.co/models?inference_provider=all&sort=trending&other=conversational) with your prompts and compare responses to find the perfect fit for your use case.
 
+[![Inference Playground thumbnail](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/9_Tgf0Tv65srhBirZQMTp.png)](https://huggingface.co/playground)
+
 Prefer the terminal? Run `hf models ls --warm` with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list) to list every model served by at least one provider, and add `--json` for scripts and agents. See the [Hub API](./hub-api) page for the full set of filters.
 
 ### Authentication
@@ -87,6 +167,8 @@ Whether you prefer our native clients, want OpenAI compatibility, or need direct
 #### Python
 
 Here are three ways to integrate Inference Providers into your Python applications, from high-level convenience to low-level control:
+
+**Option: huggingface_hub**
 
 For convenience, the `huggingface_hub` library provides an [`InferenceClient`](https://huggingface.co/docs/huggingface_hub/guides/inference) that automatically handles provider selection and request routing.
 
@@ -124,6 +206,8 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message)
 ```
 
+**Option: openai**
+
 If you're already using OpenAI's Python client, then you need a **drop-in OpenAI replacement**. Just swap-out the base URL to instantly access hundreds of additional open-weights models through our provider network.
 
 The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
@@ -151,6 +235,8 @@ completion = client.chat.completions.create(
     ],
 )
 ```
+
+**Option: requests**
 
 For maximum control and interoperability with custom frameworks, use our OpenAI-compatible REST API directly.
 
@@ -183,6 +269,8 @@ print(response.json()["choices"][0]["message"])
 #### JavaScript
 
 Integrate Inference Providers into your JavaScript applications with these flexible approaches:
+
+**Option: huggingface.js**
 
 Our JavaScript SDK provides a convenient interface with automatic provider selection and TypeScript support.
 
@@ -218,6 +306,8 @@ const chatCompletion = await client.chatCompletion({
 console.log(chatCompletion.choices[0].message);
 ```
 
+**Option: openai**
+
 If you're already using OpenAI's JavaScript client, then you need a **drop-in OpenAI replacement**. Just swap-out the base URL to instantly access hundreds of additional open-weights models through our provider network.
 
 The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
@@ -246,6 +336,8 @@ const completion = await client.chat.completions.create({
 
 console.log(completion.choices[0].message.content);
 ```
+
+**Option: fetch**
 
 For lightweight applications or custom implementations, use our REST API directly with standard fetch.
 
@@ -368,6 +460,8 @@ Because the API acts as a proxy, the exact HTTP request may vary between provide
 
 When using the Hugging Face inference clients (JavaScript or Python), you can explicitly specify a provider or let the system choose automatically. The client then formats the HTTP request to match the selected provider's API requirements.
 
+**Option: javascript**
+
 ```javascript
 import { InferenceClient } from "@huggingface/inference";
 
@@ -388,6 +482,8 @@ await client.chatCompletion({
   messages: [{ role: "user", content: "Hello!" }],
 });
 ```
+
+**Option: python**
 
 ```python
 import os
@@ -428,6 +524,8 @@ You can change that policy by adding a suffix to the model name:
 
 **Note**: This OpenAI-compatible endpoint is currently available for chat completion tasks only. For other tasks like text-to-image, embeddings, or speech processing, use the Hugging Face inference clients shown above.
 
+**Option: javascript**
+
 ```javascript
 import { OpenAI } from "openai";
 
@@ -441,6 +539,8 @@ const completion = await client.chat.completions.create({
   messages: [{ role: "user", content: "Hello!" }],
 });
 ```
+
+**Option: python**
 
 ```python
 import os
@@ -513,5 +613,5 @@ Now that you understand the basics, explore these resources to make the most of 
 - **[Hub API](./hub-api)**: Advanced API features and configuration
 - **[API Reference](./tasks/index)**: Complete parameter documentation for all supported tasks
 
-### Routing and Providers
-https://huggingface.co/docs/inference-providers/routing.md
+### Pricing and Billing
+https://huggingface.co/docs/inference-providers/pricing.md

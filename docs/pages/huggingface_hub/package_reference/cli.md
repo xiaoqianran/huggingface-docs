@@ -1,5935 +1,909 @@
-# WARNING
-# This entire file has been generated from the `hf` CLI implementation.
-# To re-generate the code, run `make style` or `python ./utils/generate_cli_reference.py --update`.
-# WARNING
--->
+# Command Line Interface (CLI)
 
-# `hf`
+The `huggingface_hub` Python package comes with a built-in CLI called `hf`. This tool allows you to interact with the Hugging Face Hub directly from a terminal. For example, you can log in to your account, create a repository, upload and download files, etc. It also comes with handy features to configure your machine or manage your cache. In this guide, we will have a look at the main features of the CLI and how to use them.
 
-Hugging Face Hub CLI
+> [!TIP]
+> This guide covers the most important features of the `hf` CLI.
+> For a complete reference of all commands and options, see the [CLI reference](../package_reference/cli).
 
-**Usage**:
+> [!TIP]
+> Using the `hf` CLI with AI agents? Install the Skill and check out the [Hugging Face CLI for AI Agents](https://huggingface.co/docs/hub/agents-cli) guide.
+> ```bash
+> # works with Claude Code, Codex, Cursor, OpenCode, Pi and any agent that loads skills from `.agents/skills`
+> hf skills add
+> ```
+> The standalone installer installs it for you (see below), and `hf update` refreshes it.
 
-```console
-$ hf [OPTIONS] [COMMAND] [ARGS]...
-```
-
-**Options**:
-
-* `--skills`: Print the `hf-cli` SKILL.md to stdout (alias for `hf skills preview`).
-* `--install-completion`: Install completion for the current shell.
-* `--show-completion`: Show completion for the current shell, to copy it or customize the installation.
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `auth`: Manage authentication (login, logout, etc.).
-* `buckets`: Commands to interact with buckets.
-* `cache`: Manage local cache directory.
-* `collections`: Interact with collections on the Hub.
-* `cp`: Copy files between local paths, repositories, and buckets.
-* `datasets`: Interact with datasets on the Hub.
-* `discussions`: Manage discussions and pull requests on the Hub.
-* `download`: Download files from the Hub.
-* `endpoints`: Manage Hugging Face Inference Endpoints.
-* `env`: Print information about the environment.
-* `extensions`: Manage hf CLI extensions. [alias: ext]
-* `jobs`: Run and manage Jobs on the Hub.
-* `lfs-enable-largefiles`: Configure your repository to enable upload of files > 5GB.
-* `lfs-multipart-upload`: Internal git-lfs custom transfer agent for multipart uploads.
-* `models`: Interact with models on the Hub.
-* `papers`: Interact with papers on the Hub.
-* `repos`: Manage repos on the Hub.
-* `sandbox`: Run and manage experimental sandboxes on Hugging Face Jobs.
-* `skills`: Manage skills for AI assistants.
-* `spaces`: Interact with spaces on the Hub.
-* `sync`: Sync files between local directory and a bucket.
-* `update`: Update the `hf` CLI to the latest version.
-* `upload`: Upload a file or a folder to the Hub.
-* `version`: Print information about the hf version.
-* `webhooks`: Manage webhooks on the Hub.
-
-## Formatting options
-
-Most commands accept these flags. Each command section says whether it does.
-
-* `--format [auto|human|agent|json|quiet]`: Output format. Defaults to 'auto' which picks 'agent' or 'human' based on the terminal.
-* `--json`: JSON output. Equivalent to '--format json'.
-* `-q, --quiet`: Quiet output (one ID per line). Equivalent to '--format quiet'.
-* `--no-truncate`: Do not truncate scalar values in human tables (list/dict columns stay shortened).
-
-## `hf auth`
-
-Manage authentication (login, logout, etc.).
-
-**Usage**:
-
-```console
-$ hf auth [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `list`: List all stored access tokens. [alias: ls]
-* `login`: Login from your browser, or using a token from huggingface.co/settings/tokens.
-* `logout`: Logout from a specific token.
-* `revoke`: Revoke access tokens, e.g. leaked ones.
-* `switch`: Switch between access tokens.
-* `token`: Print the current access token to stdout.
-* `whoami`: Find out which huggingface.co account you are logged in as.
-
-### `hf auth list`
-
-List all stored access tokens. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf auth list [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf auth list
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf auth login`
-
-Login from your browser, or using a token from huggingface.co/settings/tokens.
-
-**Usage**:
-
-```console
-$ hf auth login [OPTIONS]
-```
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--add-to-git-credential / --no-add-to-git-credential`: Save to git credential helper. Useful only if you plan to run git commands directly.  [default: no-add-to-git-credential]
-* `--force / --no-force`: Force re-login even if already logged in.  [default: no-force]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf auth login
-  $ hf auth login --token $HF_TOKEN
-  $ hf auth login --token $HF_TOKEN --add-to-git-credential
-  $ hf auth login --force
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf auth logout`
-
-Logout from a specific token.
-
-**Usage**:
-
-```console
-$ hf auth logout [OPTIONS]
-```
-
-**Options**:
-
-* `--token-name TEXT`: Name of token to logout
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf auth logout
-  $ hf auth logout --token-name my-token
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf auth revoke`
-
-Revoke access tokens, e.g. leaked ones. No authentication needed: the owner of each token is notified by email.
-
-**Usage**:
-
-```console
-$ hf auth revoke [OPTIONS] TOKENS...
-```
-
-**Arguments**:
-
-* `TOKENS...`: The token(s) to revoke.  [required]
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf auth revoke hf_xxx
-  $ hf auth revoke hf_xxx hf_yyy
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf auth switch`
-
-Switch between access tokens.
-
-**Usage**:
-
-```console
-$ hf auth switch [OPTIONS]
-```
-
-**Options**:
-
-* `--token-name TEXT`: Name of the token to switch to
-* `--add-to-git-credential / --no-add-to-git-credential`: Save to git credential helper. Useful only if you plan to run git commands directly.  [default: no-add-to-git-credential]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf auth switch
-  $ hf auth switch --token-name my-token
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf auth token`
-
-Print the current access token to stdout.
-
-**Usage**:
-
-```console
-$ hf auth token [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf auth token
-  $ hf auth token | xargs curl -H 'Authorization: Bearer {}'
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf auth whoami`
-
-Find out which huggingface.co account you are logged in as.
-
-**Usage**:
-
-```console
-$ hf auth whoami [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf auth whoami
-  $ hf auth whoami --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf buckets`
-
-Commands to interact with buckets.
-
-**Usage**:
-
-```console
-$ hf buckets [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `cp`: Copy files between local paths, repositories, and buckets.
-* `create`: Create a new bucket.
-* `delete`: Delete a bucket.
-* `info`: Get info about a bucket.
-* `list`: List buckets or files in a bucket. [alias: ls]
-* `move`: Move (rename) a bucket to a new name or namespace.
-* `remove`: Remove files from a bucket. [alias: rm]
-* `settings`: Update bucket settings (visibility).
-* `sync`: Sync files between local directory and a bucket.
-
-### `hf buckets cp`
-
-Copy files between local paths, repositories, and buckets.
-
-Handles uploads (local/stdin -> repo/bucket), downloads (repo/bucket -> local/stdout) and
-remote-to-remote copies (repo/bucket -> repo/bucket). Bucket-to-repo and local-to-local
-copies are not supported. For directories, use `hf upload`/`hf download` (repos) or
-`hf buckets sync` (buckets). Remote-to-remote copies only work within the same storage
-region (https://huggingface.co/docs/hub/storage-regions).
-
-**Usage**:
-
-```console
-$ hf buckets cp [OPTIONS] SRC [DST]
-```
-
-**Arguments**:
-
-* `SRC`: Source: local file, hf:// URI (repo or bucket), or - for stdin.  [required]
-* `[DST]`: Destination: local path, hf:// URI (repo or bucket), or - for stdout.
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets cp hf://buckets/username/my-bucket/config.json config.json
-  $ hf buckets cp hf://buckets/username/my-bucket/data.csv data/
-  $ hf buckets cp hf://buckets/username/my-bucket/config.json -
-  $ hf buckets cp model.safetensors hf://buckets/username/my-bucket/model.safetensors
-  $ hf buckets cp config.json hf://buckets/username/my-bucket/logs/
-  $ hf buckets cp - hf://buckets/username/my-bucket/config.json
-  $ hf buckets cp hf://buckets/username/my-bucket/data.csv hf://buckets/username/dest-bucket/
-  $ hf buckets cp hf://buckets/username/source-bucket/logs/ hf://buckets/username/dest-bucket/logs/
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets create`
-
-Create a new bucket.
-
-**Usage**:
-
-```console
-$ hf buckets create [OPTIONS] BUCKET_ID
-```
-
-**Arguments**:
-
-* `BUCKET_ID`: Bucket ID: bucket_name, namespace/bucket_name, or hf://buckets/namespace/bucket_name  [required]
-
-**Options**:
-
-* `--private`: Create a private bucket.
-* `--region [us|eu]`: Cloud region in which to create the bucket. Can be one of 'us' or 'eu'. Requires Team plan or above.
-* `--exist-ok`: Do not raise an error if the bucket already exists.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets create my-bucket
-  $ hf buckets create user/my-bucket
-  $ hf buckets create hf://buckets/user/my-bucket
-  $ hf buckets create user/my-bucket --private
-  $ hf buckets create user/my-bucket --exist-ok
-  $ hf buckets create user/my-bucket --region us
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets delete`
-
-Delete a bucket.
-
-This deletes the entire bucket and all its contents. Use `hf buckets rm` to remove individual files.
-
-**Usage**:
-
-```console
-$ hf buckets delete [OPTIONS] BUCKET_ID
-```
-
-**Arguments**:
-
-* `BUCKET_ID`: Bucket ID: namespace/bucket_name or hf://buckets/namespace/bucket_name  [required]
-
-**Options**:
-
-* `-y, --yes`: Skip confirmation prompt.
-* `--missing-ok`: Do not raise an error if the bucket does not exist.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets delete user/my-bucket
-  $ hf buckets delete hf://buckets/user/my-bucket
-  $ hf buckets delete user/my-bucket --yes
-  $ hf buckets delete user/my-bucket --missing-ok
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets info`
-
-Get info about a bucket.
-
-**Usage**:
-
-```console
-$ hf buckets info [OPTIONS] BUCKET_ID
-```
-
-**Arguments**:
-
-* `BUCKET_ID`: Bucket ID: namespace/bucket_name or hf://buckets/namespace/bucket_name  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets info user/my-bucket
-  $ hf buckets info hf://buckets/user/my-bucket
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets list`
-
-List buckets or files in a bucket. [alias: ls]
-
-When called with no argument or a namespace, lists buckets.
-When called with a bucket ID (namespace/bucket_name), lists files in the bucket.
-
-**Usage**:
-
-```console
-$ hf buckets list [OPTIONS] [ARGUMENT]
-```
-
-**Arguments**:
-
-* `[ARGUMENT]`: Namespace (user or org) to list buckets, or bucket ID (namespace/bucket_name(/prefix) or hf://buckets/...) to list files.
-
-**Options**:
-
-* `-h, --human-readable`: Show sizes in human readable format.
-* `--tree`: List files in tree format (only for listing files).
-* `-R, --recursive`: List files recursively (only for listing files).
-* `--search TEXT`: Search query.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets list
-  $ hf buckets list huggingface
-  $ hf buckets list --search "my-prefix"
-  $ hf buckets list user/my-bucket
-  $ hf buckets list user/my-bucket -R
-  $ hf buckets list user/my-bucket -h
-  $ hf buckets list user/my-bucket --tree
-  $ hf buckets list user/my-bucket --tree -h
-  $ hf buckets list hf://buckets/user/my-bucket
-  $ hf buckets list user/my-bucket/sub -R
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets move`
-
-Move (rename) a bucket to a new name or namespace.
-
-**Usage**:
-
-```console
-$ hf buckets move [OPTIONS] FROM_ID TO_ID
-```
-
-**Arguments**:
-
-* `FROM_ID`: Source bucket ID: namespace/bucket_name or hf://buckets/namespace/bucket_name  [required]
-* `TO_ID`: Destination bucket ID: namespace/bucket_name or hf://buckets/namespace/bucket_name  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets move user/old-bucket user/new-bucket
-  $ hf buckets move user/my-bucket my-org/my-bucket
-  $ hf buckets move hf://buckets/user/old-bucket hf://buckets/user/new-bucket
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets remove`
-
-Remove files from a bucket. [alias: rm]
-
-To delete an entire bucket, use `hf buckets delete` instead.
-
-**Usage**:
-
-```console
-$ hf buckets remove [OPTIONS] ARGUMENT
-```
-
-**Arguments**:
-
-* `ARGUMENT`: Bucket path: namespace/bucket_name/path or hf://buckets/namespace/bucket_name/path. With --recursive, namespace/bucket_name is also accepted to target all files.  [required]
-
-**Options**:
-
-* `-R, --recursive`: Remove files recursively under the given prefix.
-* `-y, --yes`: Skip confirmation prompt.
-* `--dry-run`: Preview what would be deleted without actually deleting.
-* `--include TEXT`: Include only files matching pattern (can specify multiple). Requires --recursive.
-* `--exclude TEXT`: Exclude files matching pattern (can specify multiple). Requires --recursive.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets remove user/my-bucket/file.txt
-  $ hf buckets rm hf://buckets/user/my-bucket/file.txt
-  $ hf buckets rm user/my-bucket/logs/ --recursive
-  $ hf buckets rm user/my-bucket --recursive --include "*.tmp"
-  $ hf buckets rm user/my-bucket/data/ --recursive --dry-run
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets settings`
-
-Update bucket settings (visibility).
-
-**Usage**:
-
-```console
-$ hf buckets settings [OPTIONS] BUCKET_ID
-```
-
-**Arguments**:
-
-* `BUCKET_ID`: Bucket ID: namespace/bucket_name or hf://buckets/namespace/bucket_name  [required]
-
-**Options**:
-
-* `--private`: Make the bucket private.
-* `--public`: Make the bucket public.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets settings user/my-bucket --private
-  $ hf buckets settings user/my-bucket --public
-  $ hf buckets settings hf://buckets/user/my-bucket --private
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf buckets sync`
-
-Sync files between local directory and a bucket.
-
-**Usage**:
-
-```console
-$ hf buckets sync [OPTIONS] [SOURCE] [DEST]
-```
-
-**Arguments**:
-
-* `[SOURCE]`: Source path: local directory or hf://buckets/namespace/bucket_name(/prefix)
-* `[DEST]`: Destination path: local directory or hf://buckets/namespace/bucket_name(/prefix)
-
-**Options**:
-
-* `--delete / --no-delete`: Delete destination files not present in source.  [default: no-delete]
-* `--ignore-times`: Skip files only based on size, ignoring modification times.
-* `--ignore-sizes`: Skip files only based on modification times, ignoring sizes.
-* `--plan TEXT`: Save sync plan to JSONL file for review instead of executing.
-* `--apply TEXT`: Apply a previously saved plan file.
-* `--dry-run`: Print sync plan to stdout as JSONL without executing.
-* `--include TEXT`: Include files matching pattern (can specify multiple).
-* `--exclude TEXT`: Exclude files matching pattern (can specify multiple).
-* `--filter-from TEXT`: Read include/exclude patterns from file.
-* `--existing`: Skip creating new files on receiver (only update existing files).
-* `--ignore-existing`: Skip updating files that exist on receiver (only create new files).
-* `-v, --verbose`: Show detailed logging with reasoning.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf buckets sync ./data hf://buckets/user/my-bucket
-  $ hf buckets sync hf://buckets/user/my-bucket ./data
-  $ hf buckets sync ./data hf://buckets/user/my-bucket --delete
-  $ hf buckets sync hf://buckets/user/my-bucket ./data --include "*.safetensors" --exclude "*.tmp"
-  $ hf buckets sync ./data hf://buckets/user/my-bucket --plan sync-plan.jsonl
-  $ hf buckets sync --apply sync-plan.jsonl
-  $ hf buckets sync ./data hf://buckets/user/my-bucket --dry-run
-  $ hf buckets sync ./data hf://buckets/user/my-bucket --dry-run | jq .
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf cache`
-
-Manage local cache directory.
-
-**Usage**:
-
-```console
-$ hf cache [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `list`: List cached repositories or revisions. [alias: ls]
-* `prune`: Remove detached revisions and incomplete downloads from the cache.
-* `rm`: Remove cached repositories, revisions or files.
-* `verify`: Verify checksums for a single repo revision from cache or a local directory.
-
-### `hf cache list`
-
-List cached repositories or revisions. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf cache list [OPTIONS]
-```
-
-**Options**:
-
-* `--cache-dir TEXT`: Cache directory to scan (defaults to Hugging Face cache).
-* `--revisions / --no-revisions`: Include revisions in the output instead of aggregated repositories.  [default: no-revisions]
-* `-f, --filter TEXT`: Filter entries (e.g. 'size>1GB', 'type=model', 'accessed>7d'). Can be used multiple times.
-* `--sort [accessed|accessed:asc|accessed:desc|modified|modified:asc|modified:desc|name|name:asc|name:desc|size|size:asc|size:desc]`: Sort entries by key. Supported keys: 'accessed', 'modified', 'name', 'size'. Append ':asc' or ':desc' to explicitly set the order (e.g., 'modified:asc'). Defaults: 'accessed', 'modified', 'size' default to 'desc' (newest/biggest first); 'name' defaults to 'asc' (alphabetical).
-* `--limit INTEGER`: Limit the number of results returned. Returns only the top N entries after sorting.
-* `--show-warnings / --no-show-warnings`: Show warnings about cache inconsistencies.  [default: no-show-warnings]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf cache ls
-  $ hf cache ls --revisions
-  $ hf cache ls --filter "size>1GB" --limit 20
-  $ hf cache ls --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf cache prune`
-
-Remove detached revisions and incomplete downloads from the cache.
-
-**Usage**:
-
-```console
-$ hf cache prune [OPTIONS]
-```
-
-**Options**:
-
-* `--cache-dir TEXT`: Cache directory to scan (defaults to Hugging Face cache).
-* `-y, --yes`: Skip confirmation prompt.
-* `--dry-run / --no-dry-run`: Preview deletions without removing anything.  [default: no-dry-run]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf cache prune
-  $ hf cache prune --dry-run
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf cache rm`
-
-Remove cached repositories, revisions or files.
-
-**Usage**:
-
-```console
-$ hf cache rm [OPTIONS] TARGETS...
-```
-
-**Arguments**:
-
-* `TARGETS...`: One or more repo IDs (e.g. model/bert-base-uncased), hf:// URIs (repo or file), or revision hashes to delete.  [required]
-
-**Options**:
-
-* `--cache-dir TEXT`: Cache directory to scan (defaults to Hugging Face cache).
-* `-y, --yes`: Skip confirmation prompt.
-* `--dry-run / --no-dry-run`: Preview deletions without removing anything.  [default: no-dry-run]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf cache rm model/gpt2
-  $ hf cache rm hf://models/openai-community/gpt2
-  $ hf cache rm hf://models/openai-community/gpt2/model.safetensors
-  $ hf cache rm 
-  $ hf cache rm model/gpt2 --dry-run
-  $ hf cache rm model/gpt2 --yes
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf cache verify`
-
-Verify checksums for a single repo revision from cache or a local directory.
-
-Examples:
-  - Verify main revision in cache: `hf cache verify gpt2`
-  - Verify specific revision: `hf cache verify gpt2 --revision refs/pr/1`
-  - Verify dataset: `hf cache verify karpathy/fineweb-edu-100b-shuffle --repo-type dataset`
-  - Verify local dir: `hf cache verify deepseek-ai/DeepSeek-OCR --local-dir /path/to/repo`
-
-**Usage**:
-
-```console
-$ hf cache verify [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--cache-dir TEXT`: Cache directory to use when verifying files from cache (defaults to Hugging Face cache).
-* `--local-dir TEXT`: If set, verify files under this directory instead of the cache.
-* `--fail-on-missing-files`: Fail if some files exist on the remote but are missing locally.
-* `--fail-on-extra-files`: Fail if some files exist locally but are not present on the remote revision.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf cache verify gpt2
-  $ hf cache verify gpt2 --revision refs/pr/1
-  $ hf cache verify my-dataset --repo-type dataset
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf collections`
-
-Interact with collections on the Hub.
-
-**Usage**:
-
-```console
-$ hf collections [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `add-item`: Add an item to a collection.
-* `create`: Create a new collection on the Hub.
-* `delete`: Delete a collection from the Hub.
-* `delete-item`: Delete an item from a collection.
-* `info`: Get info about a collection on the Hub.
-* `list`: List collections on the Hub. [alias: ls]
-* `update`: Update a collection's metadata on the Hub.
-* `update-item`: Update an item in a collection.
-
-### `hf collections add-item`
-
-Add an item to a collection.
-
-**Usage**:
-
-```console
-$ hf collections add-item [OPTIONS] COLLECTION_SLUG ITEM_ID ITEM_TYPE:{model|dataset|space|paper|collection|bucket}
-```
-
-**Arguments**:
-
-* `COLLECTION_SLUG`: The collection slug (e.g., 'username/collection-slug').  [required]
-* `ITEM_ID`: The ID of the item to add (repo_id for repos, paper ID for papers).  [required]
-* `ITEM_TYPE:{model|dataset|space|paper|collection|bucket}`: The type of item (model, dataset, space, paper, collection, or bucket).  [required]
-
-**Options**:
-
-* `--note TEXT`: A note to attach to the item (max 500 characters).
-* `--exists-ok / --no-exists-ok`: Do not raise an error if the item is already in the collection.  [default: no-exists-ok]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf collections add-item username/my-collection moonshotai/kimi-k2 model
-  $ hf collections add-item username/my-collection Qwen/DeepPlanning dataset --note "Useful dataset"
-  $ hf collections add-item username/my-collection Tongyi-MAI/Z-Image space
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf collections create`
-
-Create a new collection on the Hub.
-
-**Usage**:
-
-```console
-$ hf collections create [OPTIONS] TITLE
-```
-
-**Arguments**:
-
-* `TITLE`: The title of the collection.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace (username or organization). Defaults to the authenticated user.
-* `--description TEXT`: A description for the collection (max 150 characters).
-* `--private / --no-private`: Create a private collection.  [default: no-private]
-* `--exists-ok / --no-exists-ok`: Do not raise an error if the collection already exists.  [default: no-exists-ok]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf collections create "My Models"
-  $ hf collections create "My Models" --description "A collection of my favorite models" --private
-  $ hf collections create "Org Collection" --namespace my-org
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf collections delete`
-
-Delete a collection from the Hub.
-
-**Usage**:
-
-```console
-$ hf collections delete [OPTIONS] COLLECTION_SLUG
-```
-
-**Arguments**:
-
-* `COLLECTION_SLUG`: The collection slug (e.g., 'username/collection-slug').  [required]
-
-**Options**:
-
-* `--missing-ok / --no-missing-ok`: Do not raise an error if the collection doesn't exist.  [default: no-missing-ok]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf collections delete username/my-collection
-  $ hf collections delete username/my-collection --missing-ok
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf collections delete-item`
-
-Delete an item from a collection.
-
-**Usage**:
-
-```console
-$ hf collections delete-item [OPTIONS] COLLECTION_SLUG ITEM_OBJECT_ID
-```
-
-**Arguments**:
-
-* `COLLECTION_SLUG`: The collection slug (e.g., 'username/collection-slug').  [required]
-* `ITEM_OBJECT_ID`: The ID of the item in the collection (retrieved from `item_object_id` field returned by 'hf collections info'.  [required]
-
-**Options**:
-
-* `--missing-ok / --no-missing-ok`: Do not raise an error if the item doesn't exist.  [default: no-missing-ok]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-### `hf collections info`
-
-Get info about a collection on the Hub.
-
-**Usage**:
-
-```console
-$ hf collections info [OPTIONS] COLLECTION_SLUG
-```
-
-**Arguments**:
-
-* `COLLECTION_SLUG`: The collection slug (e.g., 'username/collection-slug').  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf collections info username/my-collection-slug
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf collections list`
-
-List collections on the Hub. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf collections list [OPTIONS]
-```
-
-**Options**:
-
-* `--owner TEXT`: Filter by owner username or organization.
-* `--item TEXT`: Filter collections containing a specific item (e.g., "models/gpt2", "datasets/squad", "papers/2311.12983").
-* `--sort [lastModified|trending|upvotes]`: Sort results by last modified, trending, or upvotes.
-* `--limit INTEGER`: Limit the number of results.  [default: 10]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf collections ls
-  $ hf collections ls --owner nvidia
-  $ hf collections ls --item models/teknium/OpenHermes-2.5-Mistral-7B --limit 10
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf collections update`
-
-Update a collection's metadata on the Hub.
-
-**Usage**:
-
-```console
-$ hf collections update [OPTIONS] COLLECTION_SLUG
-```
-
-**Arguments**:
-
-* `COLLECTION_SLUG`: The collection slug (e.g., 'username/collection-slug').  [required]
-
-**Options**:
-
-* `--title TEXT`: The new title for the collection.
-* `--description TEXT`: The new description for the collection (max 150 characters).
-* `--position INTEGER`: The new position of the collection in the owner's list.
-* `--private / --no-private`: Whether the collection should be private.
-* `--theme TEXT`: The theme color for the collection (e.g., 'green', 'blue').
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf collections update username/my-collection --title "New Title"
-  $ hf collections update username/my-collection --description "Updated description"
-  $ hf collections update username/my-collection --private --theme green
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf collections update-item`
-
-Update an item in a collection.
-
-**Usage**:
-
-```console
-$ hf collections update-item [OPTIONS] COLLECTION_SLUG ITEM_OBJECT_ID
-```
-
-**Arguments**:
-
-* `COLLECTION_SLUG`: The collection slug (e.g., 'username/collection-slug').  [required]
-* `ITEM_OBJECT_ID`: The ID of the item in the collection (from 'item_object_id' field, not the repo_id).  [required]
-
-**Options**:
-
-* `--note TEXT`: A new note for the item (max 500 characters).
-* `--position INTEGER`: The new position of the item in the collection.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf collections update-item username/my-collection ITEM_OBJECT_ID --note "Updated note"
-  $ hf collections update-item username/my-collection ITEM_OBJECT_ID --position 0
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf cp`
-
-Copy files between local paths, repositories, and buckets.
-
-Handles uploads (local/stdin -> repo/bucket), downloads (repo/bucket -> local/stdout) and
-remote-to-remote copies (repo/bucket -> repo/bucket). Bucket-to-repo and local-to-local
-copies are not supported. For directories, use `hf upload`/`hf download` (repos) or
-`hf buckets sync` (buckets). Remote-to-remote copies only work within the same storage
-region (https://huggingface.co/docs/hub/storage-regions).
-
-**Usage**:
-
-```console
-$ hf cp [OPTIONS] SRC [DST]
-```
-
-**Arguments**:
-
-* `SRC`: Source: local file, hf:// URI (repo or bucket), or - for stdin.  [required]
-* `[DST]`: Destination: local path, hf:// URI (repo or bucket), or - for stdout.
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf cp hf://username/my-model/config.json
-  $ hf cp hf://username/my-model/config.json ./config.json
-  $ hf cp hf://datasets/username/my-dataset/data.csv ./data/
-  $ hf cp hf://buckets/username/my-bucket/config.json -
-  $ hf cp ./model.safetensors hf://username/my-model/model.safetensors
-  $ hf cp ./config.json hf://buckets/username/my-bucket/logs/
-  $ hf cp - hf://buckets/username/my-bucket/config.json
-  $ hf cp hf://username/source-model/ hf://username/dest-model/
-  $ hf cp hf://datasets/username/my-dataset/processed/ hf://buckets/username/my-bucket/processed/
-  $ hf cp hf://buckets/username/my-bucket/logs/ hf://buckets/username/archive-bucket/  # copies contents only
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf datasets`
-
-Interact with datasets on the Hub.
-
-**Usage**:
-
-```console
-$ hf datasets [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `card`: Get the dataset card (README) for a dataset on the Hub.
-* `info`: Get info about a dataset on the Hub.
-* `leaderboard`: List model scores from a dataset leaderboard.
-* `list`: List datasets on the Hub, or files in a dataset repo. [alias: ls]
-* `parquet`: List parquet file URLs available for a dataset.
-* `sql`: Execute a raw SQL query with DuckDB against dataset parquet URLs.
-
-### `hf datasets card`
-
-Get the dataset card (README) for a dataset on the Hub.
-
-**Usage**:
-
-```console
-$ hf datasets card [OPTIONS] DATASET_ID
-```
-
-**Arguments**:
-
-* `DATASET_ID`: The dataset ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--metadata`: Output only the metadata from the card.
-* `--text`: Output only the text body (no metadata).
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf datasets card HuggingFaceFW/fineweb
-  $ hf datasets card HuggingFaceFW/fineweb --metadata
-  $ hf datasets card HuggingFaceFW/fineweb --metadata --format json
-  $ hf datasets card HuggingFaceFW/fineweb --text
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf datasets info`
-
-Get info about a dataset on the Hub.
-
-**Usage**:
-
-```console
-$ hf datasets info [OPTIONS] DATASET_ID
-```
-
-**Arguments**:
-
-* `DATASET_ID`: The dataset ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--expand TEXT`: Comma-separated properties to return. When used, only the listed properties (and id) are returned. Example: '--expand=downloads,likes,tags'. Valid: author, cardData, citation, createdAt, description, disabled, downloads, downloadsAllTime, gated, lastModified, likes, mainSize, paperswithcode_id, private, resourceGroup, sha, siblings, tags, trendingScore, usedStorage.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf datasets info HuggingFaceFW/fineweb
-  $ hf datasets info my-dataset --expand downloads,likes,tags
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf datasets leaderboard`
-
-List model scores from a dataset leaderboard. This command helps find the best models for a task or compare models by benchmark scores. Use 'hf datasets ls --filter benchmark:official' to list available leaderboards.
-
-**Usage**:
-
-```console
-$ hf datasets leaderboard [OPTIONS] DATASET_ID
-```
-
-**Arguments**:
-
-* `DATASET_ID`: The benchmark dataset ID (e.g. `SWE-bench/SWE-bench_Verified`).  [required]
-
-**Options**:
-
-* `--limit INTEGER`: Limit the number of results.  [default: 20]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf datasets leaderboard SWE-bench/SWE-bench_Verified
-  $ hf datasets leaderboard SWE-bench/SWE-bench_Verified --limit 5 --format json
-  $ hf datasets ls --filter benchmark:official  # list available leaderboards
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf datasets list`
-
-List datasets on the Hub, or files in a dataset repo. [alias: ls]
-
-When called with no argument, lists datasets on the Hub.
-When called with a dataset ID, lists files in that dataset repo.
-
-**Usage**:
-
-```console
-$ hf datasets list [OPTIONS] [REPO_ID]
-```
-
-**Arguments**:
-
-* `[REPO_ID]`: Dataset ID (e.g. `username/repo-name`) to list files from. If omitted, lists datasets.
-
-**Options**:
-
-* `--search TEXT`: Search query.
-* `--author TEXT`: Filter by author or organization.
-* `--filter TEXT`: Filter by tags (e.g. 'text-classification'). Can be used multiple times.
-* `--sort [created_at|downloads|last_modified|likes|trending_score]`: Sort results.
-* `--limit INTEGER`: Limit the number of results.  [default: 30]
-* `--expand TEXT`: Comma-separated properties to return. When used, only the listed properties (and id) are returned. Example: '--expand=downloads,likes,tags'. Valid: author, cardData, citation, createdAt, description, disabled, downloads, downloadsAllTime, gated, lastModified, likes, mainSize, paperswithcode_id, private, resourceGroup, sha, siblings, tags, trendingScore, usedStorage.
-* `-h, --human-readable`: Show sizes in human readable format (only for listing files).
-* `--tree`: List files in tree format (only for listing files).
-* `-R, --recursive`: List files recursively (only for listing files).
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf datasets ls
-  $ hf datasets ls --sort downloads --limit 10
-  $ hf datasets ls --search "code"
-  $ hf datasets ls --filter benchmark:official
-  $ hf datasets ls HuggingFaceFW/fineweb
-  $ hf datasets ls HuggingFaceFW/fineweb -R
-  $ hf datasets ls HuggingFaceFW/fineweb --tree -h
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf datasets parquet`
-
-List parquet file URLs available for a dataset.
-
-**Usage**:
-
-```console
-$ hf datasets parquet [OPTIONS] DATASET_ID
-```
-
-**Arguments**:
-
-* `DATASET_ID`: The dataset ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--subset TEXT`: Filter parquet entries by subset/config.
-* `--split TEXT`: Filter parquet entries by split.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf datasets parquet cfahlgren1/hub-stats
-  $ hf datasets parquet cfahlgren1/hub-stats --subset models
-  $ hf datasets parquet cfahlgren1/hub-stats --split train
-  $ hf datasets parquet cfahlgren1/hub-stats --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf datasets sql`
-
-Execute a raw SQL query with DuckDB against dataset parquet URLs.
-
-**Usage**:
-
-```console
-$ hf datasets sql [OPTIONS] SQL
-```
-
-**Arguments**:
-
-* `SQL`: Raw SQL query to execute.  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf datasets sql "SELECT COUNT(*) AS rows FROM hf_dataset('cfahlgren1/hub-stats', config:='models')"
-  $ hf datasets sql "SELECT * FROM hf_dataset('cfahlgren1/hub-stats', config:='models') LIMIT 5" --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf discussions`
-
-Manage discussions and pull requests on the Hub.
-
-**Usage**:
-
-```console
-$ hf discussions [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `close`: Close a discussion or pull request.
-* `comment`: Comment on a discussion or pull request.
-* `create`: Create a new discussion or pull request on a repo.
-* `diff`: Show the diff of a pull request.
-* `edit`: Edit an existing comment on a discussion or pull request.
-* `info`: Get info about a discussion or pull request.
-* `list`: List discussions and pull requests on a repo. [alias: ls]
-* `merge`: Merge a pull request.
-* `rename`: Rename a discussion or pull request.
-* `reopen`: Reopen a closed discussion or pull request.
-
-### `hf discussions close`
-
-Close a discussion or pull request.
-
-**Usage**:
-
-```console
-$ hf discussions close [OPTIONS] REPO_ID NUM
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-
-**Options**:
-
-* `--comment TEXT`: An optional comment to post when closing.
-* `-y, --yes`: Skip confirmation prompt.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions close username/my-model 5
-  $ hf discussions close username/my-model 5 --comment "Closing as resolved."
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions comment`
-
-Comment on a discussion or pull request.
-
-**Usage**:
-
-```console
-$ hf discussions comment [OPTIONS] REPO_ID NUM
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-
-**Options**:
-
-* `--body TEXT`: The comment text (supports Markdown).
-* `--body-file PATH`: Read the comment from a file. Use '-' for stdin.
-* `--attach TEXT`: Attach an image, video or audio file, as 'FILE' or 'FILE#alt text'. A '![alt](FILE)' reference in the body is replaced by the uploaded file, other files are appended. Can be used multiple times.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions comment username/my-model 5 --body "Thanks for reporting!"
-  $ hf discussions comment username/my-model 5 --body "LGTM!"
-  $ hf discussions comment username/my-model 5 --body "Here is a demo:" --attach demo.mp4
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions create`
-
-Create a new discussion or pull request on a repo.
-
-**Usage**:
-
-```console
-$ hf discussions create [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `--title TEXT`: The title of the discussion or pull request.  [required]
-* `--body TEXT`: The description (supports Markdown).
-* `--body-file PATH`: Read the description from a file. Use '-' for stdin.
-* `--pull-request, --pr`: Create a pull request instead of a discussion.
-* `--attach TEXT`: Attach an image, video or audio file, as 'FILE' or 'FILE#alt text'. A '![alt](FILE)' reference in the body is replaced by the uploaded file, other files are appended. Can be used multiple times.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions create username/my-model --title "Bug report"
-  $ hf discussions create username/my-model --title "Feature request" --body "Please add X"
-  $ hf discussions create username/my-model --title "Fix typo" --pull-request
-  $ hf discussions create username/my-dataset --type dataset --title "Data quality issue"
-  $ hf discussions create username/my-model --title "Fix rendering" --pr --attach "./before.png#Before the fix" --attach ./after.png
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions diff`
-
-Show the diff of a pull request.
-
-**Usage**:
-
-```console
-$ hf discussions diff [OPTIONS] REPO_ID NUM
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions diff username/my-model 5
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions edit`
-
-Edit an existing comment on a discussion or pull request.
-
-**Usage**:
-
-```console
-$ hf discussions edit [OPTIONS] REPO_ID NUM COMMENT_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-* `COMMENT_ID`: The ID of the comment to edit (see 'hf discussions info ... --format json').  [required]
-
-**Options**:
-
-* `--body TEXT`: The new comment text (supports Markdown).
-* `--body-file PATH`: Read the new comment from a file. Use '-' for stdin.
-* `--attach TEXT`: Attach an image, video or audio file, as 'FILE' or 'FILE#alt text'. A '![alt](FILE)' reference in the body is replaced by the uploaded file, other files are appended. Can be used multiple times.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions edit username/my-model 5 abc123 --body "Updated comment."
-  $ hf discussions edit username/my-model 5 abc123 --body-file fixed.md
-  $ hf discussions edit username/my-model 5 abc123 --body "Fixed: ![result](./after.png)" --attach ./after.png
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions info`
-
-Get info about a discussion or pull request.
-
-**Usage**:
-
-```console
-$ hf discussions info [OPTIONS] REPO_ID NUM
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions info username/my-model 5
-  $ hf discussions info username/my-model 5 --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions list`
-
-List discussions and pull requests on a repo. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf discussions list [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `-s, --status [open|closed|merged|draft|all]`: Filter by status (open, closed, merged, draft, all).  [default: open]
-* `-k, --kind [all|discussion|pull_request]`: Filter by kind (discussion, pull_request, all).  [default: all]
-* `--author TEXT`: Filter by author or organization.
-* `--limit INTEGER`: Limit the number of results.  [default: 30]
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions list username/my-model
-  $ hf discussions list username/my-model --kind pull_request --status merged
-  $ hf discussions list username/my-dataset --type dataset --status closed
-  $ hf discussions list username/my-model --author alice --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions merge`
-
-Merge a pull request.
-
-**Usage**:
-
-```console
-$ hf discussions merge [OPTIONS] REPO_ID NUM
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-
-**Options**:
-
-* `--comment TEXT`: An optional comment to post when merging.
-* `-y, --yes`: Skip confirmation prompt.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions merge username/my-model 5
-  $ hf discussions merge username/my-model 5 --comment "Merging, thanks!"
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions rename`
-
-Rename a discussion or pull request.
-
-**Usage**:
-
-```console
-$ hf discussions rename [OPTIONS] REPO_ID NUM NEW_TITLE
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-* `NEW_TITLE`: The new title.  [required]
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions rename username/my-model 5 "Updated title"
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf discussions reopen`
-
-Reopen a closed discussion or pull request.
-
-**Usage**:
-
-```console
-$ hf discussions reopen [OPTIONS] REPO_ID NUM
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `NUM`: The discussion or pull request number.  [required]
-
-**Options**:
-
-* `--comment TEXT`: An optional comment to post when reopening.
-* `-y, --yes`: Skip confirmation prompt.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf discussions reopen username/my-model 5
-  $ hf discussions reopen username/my-model 5 --comment "Reopening for further investigation."
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf download`
-
-Download files from the Hub.
-
-**Usage**:
-
-```console
-$ hf download [OPTIONS] REPO_ID [FILENAMES]...
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `[FILENAMES]...`: Files to download (e.g. `config.json`, `data/metadata.jsonl`).
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: (model)]
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--include TEXT`: Glob patterns to include from files to download. eg: *.json
-* `--exclude TEXT`: Glob patterns to exclude from files to download.
-* `--cache-dir TEXT`: Directory where to save files.
-* `--local-dir TEXT`: If set, the downloaded file will be placed under this directory. Check out https://huggingface.co/docs/huggingface_hub/guides/download#download-files-to-a-local-folder for more details.
-* `--force-download / --no-force-download`: If True, the files will be downloaded even if they are already cached.  [default: no-force-download]
-* `--dry-run / --no-dry-run`: If True, perform a dry run without actually downloading the file.  [default: no-dry-run]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--max-workers INTEGER`: Maximum number of workers to use for downloading files. Default is 8.  [default: 8]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf download meta-llama/Llama-3.2-1B-Instruct
-  $ hf download meta-llama/Llama-3.2-1B-Instruct config.json tokenizer.json
-  $ hf download meta-llama/Llama-3.2-1B-Instruct --include "*.safetensors" --exclude "*.bin"
-  $ hf download meta-llama/Llama-3.2-1B-Instruct --local-dir ./models/llama
-  $ hf download HuggingFaceM4/FineVision art/ --repo-type dataset
-  $ hf download hf://datasets/HuggingFaceH4/ultrachat_200k
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf endpoints`
-
-Manage Hugging Face Inference Endpoints.
-
-**Usage**:
-
-```console
-$ hf endpoints [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `catalog`: Interact with the Inference Endpoints catalog.
-* `delete`: Delete an Inference Endpoint permanently.
-* `deploy`: Deploy an Inference Endpoint from a Hub repository.
-* `describe`: Get information about an existing endpoint.
-* `hardware`: List the hardware available to deploy an Inference Endpoint on.
-* `list`: Lists all Inference Endpoints for the given namespace. [alias: ls]
-* `list-catalog`: List the models available in the Model Catalog.
-* `pause`: Pause an Inference Endpoint.
-* `resume`: Resume an Inference Endpoint.
-* `scale-to-zero`: Scale an Inference Endpoint to zero.
-* `update`: Update an existing endpoint.
-
-### `hf endpoints catalog`
-
-Interact with the Inference Endpoints catalog.
-
-**Usage**:
-
-```console
-$ hf endpoints catalog [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `deploy`: Deploy an Inference Endpoint from the Model Catalog.
-* `list`: List the models available in the Model Catalog. [alias: ls]
-
-#### `hf endpoints catalog deploy`
-
-Deploy an Inference Endpoint from the Model Catalog.
-
-Catalog models are deployed through a recipe: a hardware and engine combination that has been tested for them.
-Pass --repo to deploy the default recipe of a model, optionally narrowed down with --accelerator and
---gguf-file, or pass --recipe to deploy an exact recipe listed by `hf endpoints catalog ls`.
-
-**Usage**:
-
-```console
-$ hf endpoints catalog deploy [OPTIONS]
-```
-
-**Options**:
-
-* `--repo TEXT`: The name of the model repository associated with the Inference Endpoint (e.g. 'openai/gpt-oss-120b'). Deploys its default recipe. Mutually exclusive with --recipe.
-* `--recipe TEXT`: The id of the catalog recipe to deploy, as listed by 'hf endpoints catalog ls'. Mutually exclusive with --repo.
-* `--name TEXT`: Endpoint name.
-* `--accelerator [cpu|gpu|neuron]`: The hardware accelerator to be used for inference. Only with --repo.
-* `--gguf-file TEXT`: The GGUF file to deploy, for models that have one recipe per quant. Only with --repo.
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints catalog deploy --repo meta-llama/Llama-3.2-1B-Instruct
-  $ hf endpoints catalog deploy --recipe sizzling-biryani-g4xsi1ac
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf endpoints catalog list`
-
-List the models available in the Model Catalog. [alias: ls]
-
-One row per recipe, i.e. per tested way of deploying a model. Deploy one with
-`hf endpoints catalog deploy --recipe <RECIPE_ID>`.
-
-**Usage**:
-
-```console
-$ hf endpoints catalog list [OPTIONS]
-```
-
-**Options**:
-
-* `--accelerator [cpu|gpu|neuron]`: Only show recipes running on this accelerator.
-* `--engine [llamacpp|sglang|tei|vllm]`: Only show recipes running this inference engine.
-* `--license TEXT`: Only show models under this license (e.g. 'Apache 2.0').
-* `--task TEXT`: Only show models for this task (e.g. 'text-generation').
-* `--search TEXT`: Search query.
-* `--limit INTEGER`: Limit the number of models to return.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints catalog ls
-  $ hf endpoints catalog ls --engine vllm
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints delete`
-
-Delete an Inference Endpoint permanently.
-
-**Usage**:
-
-```console
-$ hf endpoints delete [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Endpoint name.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--yes`: Skip confirmation prompts.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints delete my-endpoint
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints deploy`
-
-Deploy an Inference Endpoint from a Hub repository.
-
-Run `hf endpoints hardware` to list the valid `--vendor`, `--region`, `--accelerator`, `--instance-type` and
-`--instance-size` combinations.
-
-**Usage**:
-
-```console
-$ hf endpoints deploy [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Endpoint name.  [required]
-
-**Options**:
-
-* `--repo TEXT`: The name of the model repository associated with the Inference Endpoint (e.g. 'openai/gpt-oss-120b').  [required]
-* `--framework TEXT`: The machine learning framework used for the model (e.g. 'vllm').  [required]
-* `--accelerator TEXT`: The hardware accelerator to be used for inference (e.g. 'cpu').  [required]
-* `--instance-size TEXT`: The size or type of the instance to be used for hosting the model (e.g. 'x4').  [required]
-* `--instance-type TEXT`: The cloud instance type where the Inference Endpoint will be deployed (e.g. 'intel-icl').  [required]
-* `--region TEXT`: The cloud region in which the Inference Endpoint will be created (e.g. 'us-east-1').  [required]
-* `--vendor TEXT`: The cloud provider or vendor where the Inference Endpoint will be hosted (e.g. 'aws').  [required]
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--task TEXT`: The task on which to deploy the model (e.g. 'text-classification').
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--min-replica INTEGER`: The minimum number of replicas (instances) to keep running for the Inference Endpoint.  [default: 1]
-* `--max-replica INTEGER`: The maximum number of replicas (instances) to scale to for the Inference Endpoint.  [default: 1]
-* `--scale-to-zero-timeout INTEGER`: The duration in minutes before an inactive endpoint is scaled to zero.
-* `--scaling-metric [pendingRequests|hardwareUsage]`: The metric reference for scaling.
-* `--scaling-threshold FLOAT`: The scaling metric threshold used to trigger a scale up. Ignored when scaling metric is not provided.
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--custom-image TEXT`: Docker image URL for the container to run (e.g. 'nexagi/sglang:v0.5.12'). Requires '--framework custom'.
-* `--engine [custom|hf-serve|llamacpp|sglang|tei|tgi|tgi-neuron|vllm|vllm-neuron]`: Managed engine image to run --custom-image with (e.g. 'vllm'). Defaults to an arbitrary container.
-* `--health-route TEXT`: Health check route exposed by the container (e.g. '/health'). Requires --custom-image.
-* `--port INTEGER`: Port the container listens on (e.g. 30000). Requires --custom-image.
-* `--container-registry-username TEXT`: Username used to authenticate with the registry hosting --custom-image.
-* `--container-registry-password TEXT`: Optional password used to authenticate with the registry hosting --custom-image.
-* `--tensor-parallel-size INTEGER`: Number of accelerators to shard a single model copy across (vLLM and SGLang engines only).
-* `--data-parallel-size INTEGER`: Number of model copies to run, one per accelerator (vLLM engine only).
-* `--container-command TEXT`: Override the container entrypoint, as a quoted string split into tokens (e.g. "python -m sglang.launch_server").
-* `--container-args TEXT`: Arguments appended to the container entrypoint, as a quoted string split into tokens (e.g. "--tp 8 --reasoning-parser qwen3").
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--type [public|authenticated|private]`: Endpoint access type. Defaults to 'authenticated' (token-gated, publicly reachable).
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints deploy my-endpoint --repo gpt2 --framework pytorch ...
-  $ hf endpoints deploy my-endpoint --repo openai/gpt-oss-120b --framework custom --engine vllm --custom-image vllm/vllm-openai:v0.23.0 --tensor-parallel-size 8 ...
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints describe`
-
-Get information about an existing endpoint.
-
-**Usage**:
-
-```console
-$ hf endpoints describe [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Endpoint name.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints describe my-endpoint
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints hardware`
-
-List the hardware available to deploy an Inference Endpoint on.
-
-Only the hardware the namespace can deploy on right now is listed: a usable status, and enough accelerator
-quota left for one replica. Use `--all` to list every combination the API returns.
-
-Quota is per namespace, so pass the same `--namespace` you will pass to `hf endpoints deploy`. Prices are in
-USD, per replica per hour.
-
-**Usage**:
-
-```console
-$ hf endpoints hardware [OPTIONS]
-```
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--vendor TEXT`: Only show hardware hosted by this cloud provider (e.g. 'aws').
-* `--region TEXT`: Only show hardware available in this cloud region (e.g. 'us-east-1').
-* `--accelerator TEXT`: Only show hardware with this accelerator (e.g. 'cpu', 'gpu', 'neuron').
-* `--instance-type TEXT`: Only show hardware of this instance type (e.g. 'nvidia-l4').
-* `-a, --all`: Also show hardware that cannot be deployed on right now (unavailable, deprecated or out of quota).
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints hardware
-  $ hf endpoints hardware --vendor aws --accelerator gpu
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints list`
-
-Lists all Inference Endpoints for the given namespace. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf endpoints list [OPTIONS]
-```
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints ls
-  $ hf endpoints ls --namespace my-org
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints list-catalog`
-
-List the models available in the Model Catalog.
-
-One row per recipe, i.e. per tested way of deploying a model. Deploy one with
-`hf endpoints catalog deploy --recipe <RECIPE_ID>`.
-
-**Usage**:
-
-```console
-$ hf endpoints list-catalog [OPTIONS]
-```
-
-**Options**:
-
-* `--accelerator [cpu|gpu|neuron]`: Only show recipes running on this accelerator.
-* `--engine [llamacpp|sglang|tei|vllm]`: Only show recipes running this inference engine.
-* `--license TEXT`: Only show models under this license (e.g. 'Apache 2.0').
-* `--task TEXT`: Only show models for this task (e.g. 'text-generation').
-* `--search TEXT`: Search query.
-* `--limit INTEGER`: Limit the number of models to return.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-### `hf endpoints pause`
-
-Pause an Inference Endpoint.
-
-**Usage**:
-
-```console
-$ hf endpoints pause [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Endpoint name.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints pause my-endpoint
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints resume`
-
-Resume an Inference Endpoint.
-
-**Usage**:
-
-```console
-$ hf endpoints resume [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Endpoint name.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--fail-if-already-running`: If `True`, the method will raise an error if the Inference Endpoint is already running.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints resume my-endpoint
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints scale-to-zero`
-
-Scale an Inference Endpoint to zero.
-
-**Usage**:
-
-```console
-$ hf endpoints scale-to-zero [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Endpoint name.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints scale-to-zero my-endpoint
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf endpoints update`
-
-Update an existing endpoint.
-
-**Usage**:
-
-```console
-$ hf endpoints update [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Endpoint name.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace associated with the Inference Endpoint. Defaults to the current user's namespace.
-* `--repo TEXT`: The name of the model repository associated with the Inference Endpoint (e.g. 'openai/gpt-oss-120b').
-* `--accelerator TEXT`: The hardware accelerator to be used for inference (e.g. 'cpu').
-* `--instance-size TEXT`: The size or type of the instance to be used for hosting the model (e.g. 'x4').
-* `--instance-type TEXT`: The cloud instance type where the Inference Endpoint will be deployed (e.g. 'intel-icl').
-* `--framework TEXT`: The machine learning framework used for the model (e.g. 'custom').
-* `--revision TEXT`: The specific model revision to deploy on the Inference Endpoint (e.g. '6c0e6080953db56375760c0471a8c5f2929baf11').
-* `--task TEXT`: The task on which to deploy the model (e.g. 'text-classification').
-* `--custom-image TEXT`: Docker image URL for the container to run (e.g. 'nexagi/sglang:v0.5.12'). Replaces the image currently configured on the endpoint rather than patching it, so pass the engine and container settings you want to keep along with it, run 'hf endpoints describe NAME' first to see them.
-* `--engine [custom|hf-serve|llamacpp|sglang|tei|tgi|tgi-neuron|vllm|vllm-neuron]`: Managed engine image to run --custom-image with (e.g. 'vllm'). Defaults to an arbitrary container.
-* `--health-route TEXT`: Health check route exposed by the container (e.g. '/health'). Requires --custom-image.
-* `--port INTEGER`: Port the container listens on (e.g. 30000). Requires --custom-image.
-* `--tensor-parallel-size INTEGER`: Number of accelerators to shard a single model copy across (vLLM and SGLang engines only).
-* `--data-parallel-size INTEGER`: Number of model copies to run, one per accelerator (vLLM engine only).
-* `--container-command TEXT`: Override the container entrypoint, as a quoted string split into tokens (e.g. "python -m sglang.launch_server"). Replaces the current value; pass an empty string to clear it.
-* `--container-args TEXT`: Arguments appended to the container entrypoint, as a quoted string split into tokens (e.g. "--enable-auto-tool-choice --tool-call-parser lfm2"). Replaces the arguments currently set on the endpoint rather than adding to them, so include the ones you want to keep, run 'hf endpoints describe NAME' first to see them. Pass an empty string to clear them.
-* `--min-replica INTEGER`: The minimum number of replicas (instances) to keep running for the Inference Endpoint.
-* `--max-replica INTEGER`: The maximum number of replicas (instances) to scale to for the Inference Endpoint.
-* `--scale-to-zero-timeout INTEGER`: The duration in minutes before an inactive endpoint is scaled to zero.
-* `--scaling-metric [pendingRequests|hardwareUsage]`: The metric reference for scaling.
-* `--scaling-threshold FLOAT`: The scaling metric threshold used to trigger a scale up. Ignored when scaling metric is not provided.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf endpoints update my-endpoint --min-replica 2
-  $ hf endpoints update my-endpoint --tensor-parallel-size 8
-  $ hf endpoints update my-endpoint --container-args "--enable-auto-tool-choice --tool-call-parser lfm2"
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf env`
-
-Print information about the environment.
-
-**Usage**:
-
-```console
-$ hf env [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-## `hf extensions`
-
-Manage hf CLI extensions. [alias: ext]
-
-Security Warning: extensions are third-party executables or Python packages. Install only from sources you trust.
-
-**Usage**:
-
-```console
-$ hf extensions [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `exec`: Execute an installed extension.
-* `install`: Install an extension from a public GitHub repository.
-* `list`: List installed extension commands. [alias: ls]
-* `remove`: Remove an installed extension. [alias: rm]
-* `search`: Search extensions available on GitHub (tagged with 'hf-extension' topic).
-* `update`: Update installed extension(s) to their latest version.
-
-### `hf extensions exec`
-
-Execute an installed extension.
-
-**Usage**:
-
-```console
-$ hf extensions exec [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Extension name (with or without `hf-` prefix).  [required]
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf extensions exec claude -- --help
-  $ hf extensions exec claude --model zai-org/GLM-5
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf extensions install`
-
-Install an extension from a public GitHub repository.
-
-Security warning: this installs a third-party executable or Python package.
-Install only from sources you trust.
-
-**Usage**:
-
-```console
-$ hf extensions install [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: GitHub extension repository in `[OWNER/]hf-<name>` format.  [required]
-
-**Options**:
-
-* `--force`: Overwrite if already installed.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf extensions install hf-claude
-  $ hf extensions install hanouticelina/hf-claude
-  $ hf extensions install alvarobartt/hf-mem
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf extensions list`
-
-List installed extension commands. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf extensions list [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf extensions list
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf extensions remove`
-
-Remove an installed extension. [alias: rm]
-
-**Usage**:
-
-```console
-$ hf extensions remove [OPTIONS] NAME
-```
-
-**Arguments**:
-
-* `NAME`: Extension name to remove (with or without `hf-` prefix).  [required]
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf extensions remove claude
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf extensions search`
-
-Search extensions available on GitHub (tagged with 'hf-extension' topic).
-
-**Usage**:
-
-```console
-$ hf extensions search [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf extensions search
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf extensions update`
-
-Update installed extension(s) to their latest version.
-
-**Usage**:
-
-```console
-$ hf extensions update [OPTIONS] [NAME]
-```
-
-**Arguments**:
-
-* `[NAME]`: Extension to update (with or without `hf-` prefix, optionally as `OWNER/hf-<name>`). If omitted, all installed extensions are checked and the outdated ones are updated.
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf extensions update
-  $ hf extensions update hf-claude
-  $ hf extensions update alvarobartt/hf-mem
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf jobs`
-
-Run and manage Jobs on the Hub.
-
-**Usage**:
-
-```console
-$ hf jobs [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `cancel`: Cancel a Job
-* `expose`: Replace exposed ports on a running Job.
-* `hardware`: List available hardware options for Jobs
-* `inspect`: Display detailed information on one or more Jobs
-* `labels`: Update labels on a Job.
-* `list`: List Jobs. [alias: ls, ps]
-* `logs`: Fetch the logs of a Job.
-* `rerun`: Run a new Job with an existing Job's spec.
-* `run`: Run a Job.
-* `scheduled`: Create and manage scheduled Jobs on the Hub.
-* `ssh`: SSH into a running Job.
-* `stats`: Fetch the resource usage statistics and metrics of Jobs.
-* `uv`: Run UV scripts (Python with inline dependencies) on HF infrastructure.
-* `wait`: Wait for one or more Jobs to reach a terminal state.
-
-### `hf jobs cancel`
-
-Cancel a Job
-
-**Usage**:
-
-```console
-$ hf jobs cancel [OPTIONS] JOB_ID
-```
-
-**Arguments**:
-
-* `JOB_ID`: Job ID (or 'namespace/job_id')  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs cancel 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs expose`
-
-Replace exposed ports on a running Job.
-
-**Usage**:
-
-```console
-$ hf jobs expose [OPTIONS] JOB_ID [PORTS]...
-```
-
-**Arguments**:
-
-* `JOB_ID`: Job ID (or 'namespace/job_id')  [required]
-* `[PORTS]...`: Ports to expose through the jobs proxy. Access requires an HF token with read access to the job's namespace.
-
-**Options**:
-
-* `--public INTEGER`: Expose a port without authentication. Repeat the flag for multiple ports. No need to also pass the port as a positional argument.
-* `--clear`: Close all exposed ports.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs expose  8000
-  $ hf jobs expose  8000 --public 9000
-  $ hf jobs expose  --clear
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs hardware`
-
-List available hardware options for Jobs
-
-**Usage**:
-
-```console
-$ hf jobs hardware [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs hardware
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs inspect`
-
-Display detailed information on one or more Jobs
-
-**Usage**:
-
-```console
-$ hf jobs inspect [OPTIONS] JOB_IDS...
-```
-
-**Arguments**:
-
-* `JOB_IDS...`: Job IDs to inspect (or 'namespace/job_id')  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs inspect 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs labels`
-
-Update labels on a Job. Passing --label replaces all existing labels; passing --name alone keeps them.
-
-**Usage**:
-
-```console
-$ hf jobs labels [OPTIONS] JOB_ID
-```
-
-**Arguments**:
-
-* `JOB_ID`: Job ID (or 'namespace/job_id')  [required]
-
-**Options**:
-
-* `--name TEXT`: Name the Job. Stored as the `name` label. Names do not have to be unique. Defaults to the image or script name plus a short hash of the resolved launch configuration.
-* `-l, --label TEXT`: Set labels. E.g. --label KEY=VALUE or --label LABEL
-* `--clear`: Remove all labels from the job.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs labels  --name training-v2
-  $ hf jobs labels  --label env=prod --label team=ml
-  $ hf jobs labels  --clear
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs list | ls | ps`
-
-List Jobs.
-
-Use `--status` to filter by status (see [JobStage](/docs/huggingface_hub/v2.5.0/en/package_reference/jobs#huggingface_hub.JobStage) for possible values) and `--label` to filter by `key=value`
-labels. A Job must match every filter to be listed.
-
-**Usage**:
-
-```console
-$ hf jobs list | ls | ps [OPTIONS]
-```
-
-**Options**:
-
-* `-a, --all`: Show all Jobs (default shows running and scheduling). Cannot be combined with --status.
-* `--status [COMPLETED|CANCELED|ERROR|DELETED|SCHEDULING|RUNNING]`: Only show Jobs with the given status. Comma-separated or repeated, e.g. `--status running,scheduling`.
-* `-l, --label TEXT`: Only show Jobs with the given `key=value` label. Repeat to require several labels, e.g. `--label env=prod --label team=ml`.
-* `--name TEXT`: Only show Jobs with the given name (shortcut for `--label name=NAME`).
-* `--limit INTEGER`: Maximum number of Jobs to display. Set to 0 to show all (no limit).  [default: 100]
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs ls
-  $ hf jobs ls -a
-  $ hf jobs ls --status running,scheduling
-  $ hf jobs ls --name training-v2
-  $ hf jobs ls --label env=prod --label team=ml
-  $ hf jobs ls --all --label hf-sandbox=1
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs logs`
-
-Fetch the logs of a Job.
-
-By default, prints currently available logs and exits (non-blocking).
-Use --follow/-f to stream logs in real-time until the job completes.
-Use --tail/-n to limit the number of lines returned (server-side when supported).
-
-Note: following exits when the log stream ends, regardless of whether the Job
-succeeded or failed. Run `hf jobs inspect <job_id>` to check the final status.
-
-**Usage**:
-
-```console
-$ hf jobs logs [OPTIONS] JOB_ID
-```
-
-**Arguments**:
-
-* `JOB_ID`: Job ID (or 'namespace/job_id')  [required]
-
-**Options**:
-
-* `-f, --follow`: Follow log output (stream until the job completes). Without this flag, only currently available logs are printed.
-* `-n, --tail INTEGER`: Number of lines to show from the end of the logs. When combined with --follow, starts streaming from the last N lines.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs logs 
-  $ hf jobs logs -f 
-  $ hf jobs logs --tail 20 
-  $ hf jobs logs -f --tail 100 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs rerun`
-
-Run a new Job with an existing Job's spec.
-
-**Usage**:
-
-```console
-$ hf jobs rerun [OPTIONS] JOB_ID
-```
-
-**Arguments**:
-
-* `JOB_ID`: Job ID (or 'namespace/job_id')  [required]
-
-**Options**:
-
-* `-d, --detach`: Run the Job in the background and print the Job ID.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs rerun 
-  $ hf jobs rerun --detach 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs run`
-
-Run a Job.
-
-**Usage**:
-
-```console
-$ hf jobs run [OPTIONS] IMAGE COMMAND...
-```
-
-**Arguments**:
-
-* `IMAGE`: The Docker image to use.  [required]
-* `COMMAND...`: The command to run.  [required]
-
-**Options**:
-
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--name TEXT`: Name the Job. Stored as the `name` label. Names do not have to be unique. Defaults to the image or script name plus a short hash of the resolved launch configuration.
-* `-l, --label TEXT`: Set labels. E.g. --label KEY=VALUE or --label LABEL
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro|:rw] or LOCAL_DIR:/MOUNT_PATH[:ro|:rw]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. A local directory source is first synced to a bucket and mounted read-only by default. E.g. -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro or -v ./inputs:/inputs
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--flavor [cpu-basic|cpu-upgrade|cpu-performance|cpu-xl|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|h200|h200x2|h200x4|h200x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Flavor for the hardware. Run 'hf jobs hardware' to list available flavors. Defaults to `cpu-basic`.
-* `--timeout TEXT`: Max duration: int with s (seconds, default), m (minutes), h (hours) or d (days).
-* `--attempts INTEGER RANGE`: Maximum attempts, including the first run. Defaults to 1.  [x>=1]
-* `-d, --detach`: Run the Job in the background and print the Job ID.
-* `--dry-run`: Print the resolved Job configuration without submitting the Job.
-* `--expose INTEGER`: Expose a container port through the jobs proxy. Repeat the flag for multiple ports (e.g. `--expose 8000 --expose 8001`). Each exposed port is reachable on the public jobs domain; access requires an HF token with read access to the job's namespace.
-* `--expose-public INTEGER`: Expose a container port through the jobs proxy without authentication. Repeat the flag for multiple ports. No need to also pass the port with `--expose`.
-* `--ssh`: Make the job's container reachable over SSH. Connect with `hf jobs ssh <job_id>`. Requires an SSH public key registered on https://huggingface.co/settings/keys.
-* `--network-group TEXT`: Join a network group. Jobs in the same namespace and resource group sharing a group are placed together and reach each other on every port. Inside each member, `$HF_NETWORK_GROUP_HOSTNAME` resolves to every member. Lowercase alphanumerics and dashes, 46 characters max.
-* `--network-alias TEXT`: Claim an alias in the network group. Members reach the jobs claiming it at `${HF_NETWORK_GROUP_PREFIX}<alias>`. Repeat the flag for several aliases. Lowercase alphanumerics and dashes, 34 characters max, unique within the job. Requires `--network-group`.
-* `--resource-group-id TEXT`: The ID of the resource group to create the Job in. Used to control access to resources within an organization and for cost attribution/spending-limit features.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--format [agent|auto|human|json|quiet]`: Output format. Defaults to 'auto' which picks 'agent' or 'human' based on the terminal.
-* `--json`: JSON output. Equivalent to '--format json'.
-* `-q, --quiet`: Quiet output (one ID per line). Equivalent to '--format quiet'.
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf jobs run --name hello-world python:3.12 python -c 'print("Hello!")'
-  $ hf jobs run --detach python:3.12 python script.py
-  $ hf jobs run -e FOO=foo python:3.12 python script.py
-  $ hf jobs run --secrets HF_TOKEN python:3.12 python script.py
-  $ hf jobs run -v hf://org/my-model:/data -v hf://buckets/org/b:/mnt python:3.12 python script.py
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs scheduled`
-
-Create and manage scheduled Jobs on the Hub.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `delete`: Delete a scheduled Job.
-* `inspect`: Display detailed information on one or more scheduled Jobs
-* `labels`: Update labels on a scheduled Job.
-* `list`: List scheduled Jobs. [alias: ls, ps]
-* `reschedule`: Change when a scheduled Job runs.
-* `resume`: Resume (unpause) a scheduled Job.
-* `run`: Schedule a Job.
-* `suspend`: Suspend (pause) a scheduled Job.
-* `trigger`: Trigger a scheduled Job to run immediately (does not change the schedule).
-* `uv`: Schedule UV scripts on HF infrastructure.
-
-#### `hf jobs scheduled delete`
-
-Delete a scheduled Job.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled delete [OPTIONS] SCHEDULED_JOB_ID
-```
-
-**Arguments**:
-
-* `SCHEDULED_JOB_ID`: Scheduled Job ID (or 'namespace/scheduled_job_id')  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled delete 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled inspect`
-
-Display detailed information on one or more scheduled Jobs
-
-**Usage**:
-
-```console
-$ hf jobs scheduled inspect [OPTIONS] SCHEDULED_JOB_IDS...
-```
-
-**Arguments**:
-
-* `SCHEDULED_JOB_IDS...`: Scheduled Job IDs to inspect (or 'namespace/scheduled_job_id')  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled inspect 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled labels`
-
-Update labels on a scheduled Job. Passing --label replaces all existing labels; passing --name alone keeps them.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled labels [OPTIONS] SCHEDULED_JOB_ID
-```
-
-**Arguments**:
-
-* `SCHEDULED_JOB_ID`: Scheduled Job ID (or 'namespace/scheduled_job_id')  [required]
-
-**Options**:
-
-* `--name TEXT`: Name the Job. Stored as the `name` label. Names do not have to be unique. Defaults to the image or script name plus a short hash of the resolved launch configuration.
-* `-l, --label TEXT`: Set labels. E.g. --label KEY=VALUE or --label LABEL
-* `--clear`: Remove all labels from the scheduled job.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled labels  --name daily-script
-  $ hf jobs scheduled labels  --label env=prod --label team=ml
-  $ hf jobs scheduled labels  --clear
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled list | ls | ps`
-
-List scheduled Jobs.
-
-Use `--status` to filter by status (`active` or `suspended`) and `--label` to filter by `key=value` labels.
-A scheduled Job must match every filter to be listed.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled list | ls | ps [OPTIONS]
-```
-
-**Options**:
-
-* `-a, --all`: Show all scheduled Jobs (default hides suspended). Cannot be combined with --status.
-* `--status [active|suspended]`: Only show scheduled Jobs with the given status. Comma-separated or repeated, e.g. `--status suspended`.
-* `-l, --label TEXT`: Only show scheduled Jobs with the given `key=value` label. Repeat to require several labels, e.g. `--label env=prod --label team=ml`.
-* `--name TEXT`: Only show scheduled Jobs with the given name (shortcut for `--label name=NAME`).
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled ls
-  $ hf jobs scheduled ls -a
-  $ hf jobs scheduled ls --status suspended
-  $ hf jobs scheduled ls --name daily-script
-  $ hf jobs scheduled ls --label env=prod --label team=ml
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled reschedule`
-
-Change when a scheduled Job runs.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled reschedule [OPTIONS] SCHEDULED_JOB_ID SCHEDULE
-```
-
-**Arguments**:
-
-* `SCHEDULED_JOB_ID`: Scheduled Job ID (or 'namespace/scheduled_job_id')  [required]
-* `SCHEDULE`: One of @annually, @yearly, @monthly, @weekly, @daily, @hourly, or a CRON schedule expression.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled reschedule  "0 9 * * 1"
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled resume`
-
-Resume (unpause) a scheduled Job.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled resume [OPTIONS] SCHEDULED_JOB_ID
-```
-
-**Arguments**:
-
-* `SCHEDULED_JOB_ID`: Scheduled Job ID (or 'namespace/scheduled_job_id')  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled resume 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled run`
-
-Schedule a Job.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled run [OPTIONS] SCHEDULE IMAGE COMMAND...
-```
-
-**Arguments**:
-
-* `SCHEDULE`: One of @annually, @yearly, @monthly, @weekly, @daily, @hourly, or a CRON schedule expression.  [required]
-* `IMAGE`: The Docker image to use.  [required]
-* `COMMAND...`: The command to run.  [required]
-
-**Options**:
-
-* `--suspend / --no-suspend`: Suspend (pause) the scheduled Job
-* `--concurrency / --no-concurrency`: Allow multiple instances of this Job to run concurrently
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--name TEXT`: Name the Job. Stored as the `name` label. Names do not have to be unique. Defaults to the image or script name plus a short hash of the resolved launch configuration.
-* `-l, --label TEXT`: Set labels. E.g. --label KEY=VALUE or --label LABEL
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro|:rw] or LOCAL_DIR:/MOUNT_PATH[:ro|:rw]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. A local directory source is first synced to a bucket and mounted read-only by default. E.g. -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro or -v ./inputs:/inputs
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--flavor [cpu-basic|cpu-upgrade|cpu-performance|cpu-xl|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|h200|h200x2|h200x4|h200x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Flavor for the hardware. Run 'hf jobs hardware' to list available flavors. Defaults to `cpu-basic`.
-* `--timeout TEXT`: Max duration: int with s (seconds, default), m (minutes), h (hours) or d (days).
-* `--attempts INTEGER RANGE`: Maximum attempts, including the first run. Defaults to 1.  [x>=1]
-* `--dry-run`: Print the resolved Job configuration without submitting the Job.
-* `--expose INTEGER`: Expose a container port through the jobs proxy. Repeat the flag for multiple ports (e.g. `--expose 8000 --expose 8001`). Each exposed port is reachable on the public jobs domain; access requires an HF token with read access to the job's namespace.
-* `--expose-public INTEGER`: Expose a container port through the jobs proxy without authentication. Repeat the flag for multiple ports. No need to also pass the port with `--expose`.
-* `--resource-group-id TEXT`: The ID of the resource group to create the Job in. Used to control access to resources within an organization and for cost attribution/spending-limit features.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--format [agent|auto|human|json|quiet]`: Output format. Defaults to 'auto' which picks 'agent' or 'human' based on the terminal.
-* `--json`: JSON output. Equivalent to '--format json'.
-* `-q, --quiet`: Quiet output (one ID per line). Equivalent to '--format quiet'.
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf jobs scheduled run "0 0 * * *" --name daily-script python:3.12 python script.py
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled suspend`
-
-Suspend (pause) a scheduled Job.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled suspend [OPTIONS] SCHEDULED_JOB_ID
-```
-
-**Arguments**:
-
-* `SCHEDULED_JOB_ID`: Scheduled Job ID (or 'namespace/scheduled_job_id')  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled suspend 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled trigger`
-
-Trigger a scheduled Job to run immediately (does not change the schedule).
-
-**Usage**:
-
-```console
-$ hf jobs scheduled trigger [OPTIONS] SCHEDULED_JOB_ID
-```
-
-**Arguments**:
-
-* `SCHEDULED_JOB_ID`: Scheduled Job ID (or 'namespace/scheduled_job_id')  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs scheduled trigger 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf jobs scheduled uv`
-
-Schedule UV scripts on HF infrastructure.
-
-**Usage**:
-
-```console
-$ hf jobs scheduled uv [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `run`: Run a UV script (local file or URL) on HF infrastructure
-
-##### `hf jobs scheduled uv run`
-
-Run a UV script (local file or URL) on HF infrastructure
-
-**Usage**:
-
-```console
-$ hf jobs scheduled uv run [OPTIONS] SCHEDULE SCRIPT [SCRIPT_ARGS]...
-```
-
-**Arguments**:
-
-* `SCHEDULE`: One of @annually, @yearly, @monthly, @weekly, @daily, @hourly, or a CRON schedule expression.  [required]
-* `SCRIPT`: UV script to run (local file or URL)  [required]
-* `[SCRIPT_ARGS]...`: Arguments for the script
-
-**Options**:
-
-* `--suspend / --no-suspend`: Suspend (pause) the scheduled Job
-* `--concurrency / --no-concurrency`: Allow multiple instances of this Job to run concurrently
-* `--image TEXT`: Use a custom Docker image with `uv` installed.
-* `--flavor [cpu-basic|cpu-upgrade|cpu-performance|cpu-xl|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|h200|h200x2|h200x4|h200x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Flavor for the hardware. Run 'hf jobs hardware' to list available flavors. Defaults to `cpu-basic`.
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--name TEXT`: Name the Job. Stored as the `name` label. Names do not have to be unique. Defaults to the image or script name plus a short hash of the resolved launch configuration.
-* `-l, --label TEXT`: Set labels. E.g. --label KEY=VALUE or --label LABEL
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro|:rw] or LOCAL_DIR:/MOUNT_PATH[:ro|:rw]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. A local directory source is first synced to a bucket and mounted read-only by default. E.g. -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro or -v ./inputs:/inputs
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--timeout TEXT`: Max duration: int with s (seconds, default), m (minutes), h (hours) or d (days).
-* `--attempts INTEGER RANGE`: Maximum attempts, including the first run. Defaults to 1.  [x>=1]
-* `--dry-run`: Print the resolved Job configuration without submitting the Job.
-* `--expose INTEGER`: Expose a container port through the jobs proxy. Repeat the flag for multiple ports (e.g. `--expose 8000 --expose 8001`). Each exposed port is reachable on the public jobs domain; access requires an HF token with read access to the job's namespace.
-* `--expose-public INTEGER`: Expose a container port through the jobs proxy without authentication. Repeat the flag for multiple ports. No need to also pass the port with `--expose`.
-* `--resource-group-id TEXT`: The ID of the resource group to create the Job in. Used to control access to resources within an organization and for cost attribution/spending-limit features.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--with TEXT`: Run with the given packages installed
-* `-p, --python TEXT`: The Python interpreter to use for the run environment
-* `--format [agent|auto|human|json|quiet]`: Output format. Defaults to 'auto' which picks 'agent' or 'human' based on the terminal.
-* `--json`: JSON output. Equivalent to '--format json'.
-* `-q, --quiet`: Quiet output (one ID per line). Equivalent to '--format quiet'.
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf jobs scheduled uv run "0 0 * * *" --name daily-script script.py
-  $ hf jobs scheduled uv run "0 0 * * *" script.py --with pandas
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs ssh`
-
-SSH into a running Job.
-
-If the Job is not yet running, waits until it reaches the RUNNING state before
-connecting. Requires the Job to be started with SSH enabled (`hf jobs run --ssh ...`)
-and your SSH public key to be registered at https://huggingface.co/settings/keys.
-
-**Usage**:
-
-```console
-$ hf jobs ssh [OPTIONS] JOB_ID
-```
-
-**Arguments**:
-
-* `JOB_ID`: Job ID (or 'namespace/job_id')  [required]
-
-**Options**:
-
-* `-i, --identity-file PATH`: Path to the SSH identity file (forwarded to `ssh -i`).
-* `--dry-run`: Print the SSH command instead of running it.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs ssh 
-  $ hf jobs ssh  --dry-run
-  $ hf jobs ssh  -i ~/.ssh/id_ed25519
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs stats`
-
-Fetch the resource usage statistics and metrics of Jobs.
-
-By default, prints a snapshot of the current stats and exits (non-blocking).
-Use --follow/-f to display live stats until the Jobs complete.
-
-**Usage**:
-
-```console
-$ hf jobs stats [OPTIONS] [JOB_IDS]...
-```
-
-**Arguments**:
-
-* `[JOB_IDS]...`: Job IDs (or 'namespace/job_id')
-
-**Options**:
-
-* `-f, --follow`: Follow stats output (live view until the Jobs complete). Without this flag, a single snapshot is printed.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs stats
-  $ hf jobs stats 
-  $ hf jobs stats -f 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs uv`
-
-Run UV scripts (Python with inline dependencies) on HF infrastructure.
-
-**Usage**:
-
-```console
-$ hf jobs uv [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `run`: Run a UV script (local file or URL) on HF infrastructure
-
-#### `hf jobs uv run`
-
-Run a UV script (local file or URL) on HF infrastructure
-
-**Usage**:
-
-```console
-$ hf jobs uv run [OPTIONS] SCRIPT [SCRIPT_ARGS]...
-```
-
-**Arguments**:
-
-* `SCRIPT`: UV script to run (local file or URL)  [required]
-* `[SCRIPT_ARGS]...`: Arguments for the script
-
-**Options**:
-
-* `--image TEXT`: Use a custom Docker image with `uv` installed.
-* `--flavor [cpu-basic|cpu-upgrade|cpu-performance|cpu-xl|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|h200|h200x2|h200x4|h200x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Flavor for the hardware. Run 'hf jobs hardware' to list available flavors. Defaults to `cpu-basic`.
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--name TEXT`: Name the Job. Stored as the `name` label. Names do not have to be unique. Defaults to the image or script name plus a short hash of the resolved launch configuration.
-* `-l, --label TEXT`: Set labels. E.g. --label KEY=VALUE or --label LABEL
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro|:rw] or LOCAL_DIR:/MOUNT_PATH[:ro|:rw]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. A local directory source is first synced to a bucket and mounted read-only by default. E.g. -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro or -v ./inputs:/inputs
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--timeout TEXT`: Max duration: int with s (seconds, default), m (minutes), h (hours) or d (days).
-* `--attempts INTEGER RANGE`: Maximum attempts, including the first run. Defaults to 1.  [x>=1]
-* `-d, --detach`: Run the Job in the background and print the Job ID.
-* `--dry-run`: Print the resolved Job configuration without submitting the Job.
-* `--expose INTEGER`: Expose a container port through the jobs proxy. Repeat the flag for multiple ports (e.g. `--expose 8000 --expose 8001`). Each exposed port is reachable on the public jobs domain; access requires an HF token with read access to the job's namespace.
-* `--expose-public INTEGER`: Expose a container port through the jobs proxy without authentication. Repeat the flag for multiple ports. No need to also pass the port with `--expose`.
-* `--ssh`: Make the job's container reachable over SSH. Connect with `hf jobs ssh <job_id>`. Requires an SSH public key registered on https://huggingface.co/settings/keys.
-* `--network-group TEXT`: Join a network group. Jobs in the same namespace and resource group sharing a group are placed together and reach each other on every port. Inside each member, `$HF_NETWORK_GROUP_HOSTNAME` resolves to every member. Lowercase alphanumerics and dashes, 46 characters max.
-* `--network-alias TEXT`: Claim an alias in the network group. Members reach the jobs claiming it at `${HF_NETWORK_GROUP_PREFIX}<alias>`. Repeat the flag for several aliases. Lowercase alphanumerics and dashes, 34 characters max, unique within the job. Requires `--network-group`.
-* `--resource-group-id TEXT`: The ID of the resource group to create the Job in. Used to control access to resources within an organization and for cost attribution/spending-limit features.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--with TEXT`: Run with the given packages installed
-* `-p, --python TEXT`: The Python interpreter to use for the run environment
-* `--format [agent|auto|human|json|quiet]`: Output format. Defaults to 'auto' which picks 'agent' or 'human' based on the terminal.
-* `--json`: JSON output. Equivalent to '--format json'.
-* `-q, --quiet`: Quiet output (one ID per line). Equivalent to '--format quiet'.
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf jobs uv run --name my-script my_script.py
-  $ hf jobs uv run --detach my_script.py
-  $ hf jobs uv run --flavor a10g-small ml_training.py
-  $ hf jobs uv run --with transformers train.py
-  $ hf jobs uv run -v hf://org/my-model:/data -v hf://buckets/org/b:/mnt script.py
-  $ hf jobs uv run --dry-run script.py
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf jobs wait`
-
-Wait for one or more Jobs to reach a terminal state.
-
-Blocks until every Job has finished, then exits with code 0 if all Jobs completed
-successfully, or a non-zero exit code if any Job was canceled, errored or deleted.
-
-All Jobs must belong to the same namespace.
-
-**Usage**:
-
-```console
-$ hf jobs wait [OPTIONS] JOB_IDS...
-```
-
-**Arguments**:
-
-* `JOB_IDS...`: Job IDs to wait for (or 'namespace/job_id').  [required]
-
-**Options**:
-
-* `--timeout TEXT`: Max time to wait: int with s (seconds, default), m (minutes), h (hours) or d (days).
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf jobs wait 
-  $ hf jobs wait  
-  $ hf jobs ls -q | xargs hf jobs wait
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf lfs-enable-largefiles`
-
-Configure your repository to enable upload of files > 5GB.
-
-This command sets up git-lfs to use the custom multipart transfer agent
-which enables efficient uploading of large files in chunks.
-
-**Usage**:
-
-```console
-$ hf lfs-enable-largefiles [OPTIONS] PATH
-```
-
-**Arguments**:
-
-* `PATH`: Local path to repository you want to configure.  [required]
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-## `hf lfs-multipart-upload`
-
-Internal git-lfs custom transfer agent for multipart uploads.
-
-This function implements the custom transfer protocol for git-lfs multipart uploads.
-Handles chunked uploads of large files to Hugging Face Hub.
-
-**Usage**:
-
-```console
-$ hf lfs-multipart-upload [OPTIONS]
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-## `hf models`
-
-Interact with models on the Hub.
-
-**Usage**:
-
-```console
-$ hf models [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `card`: Get the model card (README) for a model on the Hub.
-* `info`: Get info about a model on the Hub.
-* `list`: List models on the Hub, or files in a model repo. [alias: ls]
-
-### `hf models card`
-
-Get the model card (README) for a model on the Hub.
-
-**Usage**:
-
-```console
-$ hf models card [OPTIONS] MODEL_ID
-```
-
-**Arguments**:
-
-* `MODEL_ID`: The model ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--metadata`: Output only the metadata from the card.
-* `--text`: Output only the text body (no metadata).
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf models card google/gemma-4-31B-it
-  $ hf models card google/gemma-4-31B-it --metadata
-  $ hf models card google/gemma-4-31B-it --metadata --format json
-  $ hf models card google/gemma-4-31B-it --text
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf models info`
-
-Get info about a model on the Hub.
-
-**Usage**:
-
-```console
-$ hf models info [OPTIONS] MODEL_ID
-```
-
-**Arguments**:
-
-* `MODEL_ID`: The model ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--expand TEXT`: Comma-separated properties to return. When used, only the listed properties (and id) are returned. Example: '--expand=downloads,likes,tags'. Valid: author, baseModels, cardData, childrenModelCount, config, createdAt, disabled, downloads, downloadsAllTime, evalResults, gated, gguf, inference, inferenceProviderMapping, lastModified, library_name, likes, mask_token, model-index, pipeline_tag, private, resourceGroup, safetensors, sha, siblings, spaces, tags, transformersInfo, trendingScore, usedStorage, widgetData.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf models info meta-llama/Llama-3.2-1B-Instruct
-  $ hf models info Qwen/Qwen3.5-9B --expand downloads,likes,tags
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf models list`
-
-List models on the Hub, or files in a model repo. [alias: ls]
-
-When called with no argument, lists models on the Hub.
-When called with a model ID, lists files in that model repo.
-
-**Usage**:
-
-```console
-$ hf models list [OPTIONS] [REPO_ID]
-```
-
-**Arguments**:
-
-* `[REPO_ID]`: Model ID (e.g. `username/repo-name`) to list files from. If omitted, lists models.
-
-**Options**:
-
-* `--search TEXT`: Search query.
-* `--author TEXT`: Filter by author or organization.
-* `--filter TEXT`: Filter by tags (e.g. 'text-classification'). Can be used multiple times.
-* `--pipeline-tag TEXT`: Filter by pipeline tag (canonical task), e.g. 'summarization'.
-* `--gated / --no-gated`: Filter by gated status. '--gated' for gated only, '--no-gated' for non-gated only.
-* `--apps TEXT`: Filter by app(s) that can run the model, e.g. 'ollama' or 'vllm'.
-* `--num-parameters TEXT`: Filter by parameter count, e.g. 'min:6B,max:128B'.
-* `--inference-provider [baseten|cerebras|cohere|deepinfra|fal-ai|featherless-ai|fireworks-ai|groq|hf-inference|novita|nscale|openai|ovhcloud|publicai|replicate|scaleway|together|wavespeed|zai-org]`: Filter by inference provider(s) serving the model, e.g. 'fireworks-ai'.
-* `--warm`: Only list models currently served by at least one inference provider.
-* `--sort [created_at|downloads|last_modified|likes|trending_score]`: Sort results.
-* `--limit INTEGER`: Limit the number of results.  [default: 30]
-* `--expand TEXT`: Comma-separated properties to return. When used, only the listed properties (and id) are returned. Example: '--expand=downloads,likes,tags'. Valid: author, baseModels, cardData, childrenModelCount, config, createdAt, disabled, downloads, downloadsAllTime, evalResults, gated, gguf, inference, inferenceProviderMapping, lastModified, library_name, likes, mask_token, model-index, pipeline_tag, private, resourceGroup, safetensors, sha, siblings, spaces, tags, transformersInfo, trendingScore, usedStorage, widgetData.
-* `-h, --human-readable`: Show sizes in human readable format (only for listing files).
-* `--tree`: List files in tree format (only for listing files).
-* `-R, --recursive`: List files recursively (only for listing files).
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf models ls --sort downloads --limit 10
-  $ hf models ls --search "llama" --author meta-llama
-  $ hf models ls --pipeline-tag text-generation --warm
-  $ hf models ls --num-parameters min:6B,max:128B --sort likes
-  $ hf models ls --no-gated --author google
-  $ hf models ls --apps llama.cpp --apps vllm
-  $ hf models ls --inference-provider fireworks-ai --sort downloads
-  $ hf models ls --warm --search llama
-  $ hf models ls meta-llama/Llama-3.2-1B-Instruct
-  $ hf models ls meta-llama/Llama-3.2-1B-Instruct -R
-  $ hf models ls meta-llama/Llama-3.2-1B-Instruct --tree -h
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf papers`
-
-Interact with papers on the Hub.
-
-**Usage**:
-
-```console
-$ hf papers [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `info`: Get info about a paper on the Hub.
-* `list`: List daily papers on the Hub. [alias: ls]
-* `read`: Read a paper as markdown.
-* `search`: Search papers on the Hub.
-
-### `hf papers info`
-
-Get info about a paper on the Hub.
-
-**Usage**:
-
-```console
-$ hf papers info [OPTIONS] PAPER_ID
-```
-
-**Arguments**:
-
-* `PAPER_ID`: The arXiv paper ID (e.g. '2502.08025').  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf papers info 2601.15621
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf papers list`
-
-List daily papers on the Hub. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf papers list [OPTIONS]
-```
-
-**Options**:
-
-* `--date TEXT`: Date in ISO format (YYYY-MM-DD) or 'today'.
-* `--week TEXT`: ISO week to filter by, e.g. '2025-W09'.
-* `--month TEXT`: Month to filter by in ISO format (YYYY-MM), e.g. '2025-02'.
-* `--submitter TEXT`: Filter by username of the submitter.
-* `--sort [publishedAt|trending]`: Sort results.
-* `--limit INTEGER`: Limit the number of results.  [default: 50]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf papers ls
-  $ hf papers ls --sort trending
-  $ hf papers ls --date 2025-01-23
-  $ hf papers ls --week 2025-W09
-  $ hf papers ls --submitter akhaliq
-  $ hf papers ls --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf papers read`
-
-Read a paper as markdown.
-
-**Usage**:
-
-```console
-$ hf papers read [OPTIONS] PAPER_ID
-```
-
-**Arguments**:
-
-* `PAPER_ID`: The arXiv paper ID (e.g. '2502.08025').  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf papers read 2601.15621
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf papers search`
-
-Search papers on the Hub.
-
-**Usage**:
-
-```console
-$ hf papers search [OPTIONS] QUERY
-```
-
-**Arguments**:
-
-* `QUERY`: Search query string.  [required]
-
-**Options**:
-
-* `--limit INTEGER`: Limit the number of results.  [default: 20]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf papers search "vision language"
-  $ hf papers search "attention mechanism" --limit 10
-  $ hf papers search "diffusion" --format json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf repos`
-
-Manage repos on the Hub.
-
-**Usage**:
-
-```console
-$ hf repos [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `branch`: Manage branches for a repo on the Hub.
-* `cp`: Copy files between local paths, repositories, and buckets.
-* `create`: Create a new repo on the Hub.
-* `delete`: Delete a repo from the Hub.
-* `delete-files`: Delete files from a repo on the Hub.
-* `duplicate`: Duplicate a repo on the Hub (model, dataset, or Space).
-* `list`: List all repos (models, datasets, spaces, buckets) with storage info. [alias: ls]
-* `move`: Move a repository from a namespace to another namespace.
-* `settings`: Update the settings of a repository.
-* `tag`: Manage tags for a repo on the Hub.
-
-### `hf repos branch`
-
-Manage branches for a repo on the Hub.
-
-**Usage**:
-
-```console
-$ hf repos branch [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `create`: Create a new branch for a repo on the Hub.
-* `delete`: Delete a branch from a repo on the Hub.
-
-#### `hf repos branch create`
-
-Create a new branch for a repo on the Hub.
-
-**Usage**:
-
-```console
-$ hf repos branch create [OPTIONS] REPO_ID BRANCH
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `BRANCH`: The name of the branch to create.  [required]
-
-**Options**:
-
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--exist-ok / --no-exist-ok`: If set to True, do not raise an error if branch already exists.  [default: no-exist-ok]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos branch create my-model dev
-  $ hf repos branch create my-model dev --revision abc123
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf repos branch delete`
-
-Delete a branch from a repo on the Hub.
-
-**Usage**:
-
-```console
-$ hf repos branch delete [OPTIONS] REPO_ID BRANCH
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `BRANCH`: The name of the branch to delete.  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos branch delete my-model dev
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos cp`
-
-Copy files between local paths, repositories, and buckets.
-
-Handles uploads (local/stdin -> repo/bucket), downloads (repo/bucket -> local/stdout) and
-remote-to-remote copies (repo/bucket -> repo/bucket). Bucket-to-repo and local-to-local
-copies are not supported. For directories, use `hf upload`/`hf download` (repos) or
-`hf buckets sync` (buckets). Remote-to-remote copies only work within the same storage
-region (https://huggingface.co/docs/hub/storage-regions).
-
-**Usage**:
-
-```console
-$ hf repos cp [OPTIONS] SRC [DST]
-```
-
-**Arguments**:
-
-* `SRC`: Source: local file, hf:// URI (repo or bucket), or - for stdin.  [required]
-* `[DST]`: Destination: local path, hf:// URI (repo or bucket), or - for stdout.
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos cp hf://username/my-model/config.json config.json
-  $ hf repos cp hf://datasets/username/my-dataset/data.csv data/
-  $ hf repos cp hf://username/my-model/config.json -
-  $ hf repos cp model.safetensors hf://username/my-model/model.safetensors
-  $ hf repos cp config.json hf://username/my-model/logs/
-  $ hf repos cp - hf://username/my-model/config.json
-  $ hf repos cp hf://username/source-model/config.json hf://username/dest-model/config.json
-  $ hf repos cp hf://datasets/username/my-dataset/processed/ hf://datasets/username/dest-dataset/processed/
-  $ hf repos cp hf://username/my-model/logs/ hf://username/archive-model/logs/
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos create`
-
-Create a new repo on the Hub.
-
-**Usage**:
-
-```console
-$ hf repos create [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--sdk, --space-sdk TEXT`: Hugging Face Spaces SDK type. Required when --type is set to 'space'.
-* `--template TEXT`: Create a Space from an official template. Pass a template repo id (e.g. 'SpacesExamples/jupyterlab') or its short name (e.g. 'JupyterLab'). List available templates with `hf spaces templates`. Spaces only.
-* `--private / --no-private`: Whether to create a private repo if repo doesn't exist on the Hub. Ignored if the repo already exists.
-* `--public`: Whether to make the repo public. Ignored if the repo already exists.
-* `--protected`: Whether to make the Space protected (Spaces only). Ignored if the repo already exists.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--exist-ok / --no-exist-ok`: Do not raise an error if repo already exists.  [default: no-exist-ok]
-* `--resource-group-id TEXT`: Resource group in which to create the repo. Resource groups is only available for Enterprise Hub organizations.
-* `--region [us|eu]`: Cloud region in which to create the repo. Can be one of 'us' or 'eu'. Requires Team plan or above.
-* `--flavor [cpu-basic|cpu-upgrade|zero-a10g|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Space hardware flavor (e.g. 'cpu-basic', 't4-medium', 'l4x4'). Only for Spaces.
-* `--sleep-time INTEGER`: Seconds of inactivity before the Space is put to sleep. Use -1 to disable. Only for Spaces.
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. E.g. -v hf://org/m:/data or -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos create my-model
-  $ hf repos create my-dataset --repo-type dataset --private
-  $ hf repos create my-space --type space --sdk gradio --flavor t4-medium --secrets HF_TOKEN -e THEME=dark --protected
-  $ hf repos create my-jupyterlab --type space --template SpacesExamples/jupyterlab
-  $ hf repos create my-space --type space --sdk gradio -v hf://org/my-model:/models -v hf://buckets/org/b:/data
-  $ hf repos create my-model --region us
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos delete`
-
-Delete a repo from the Hub. This is an irreversible operation.
-
-**Usage**:
-
-```console
-$ hf repos delete [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--missing-ok / --no-missing-ok`: If set to True, do not raise an error if repo does not exist.  [default: no-missing-ok]
-* `-y, --yes`: Answer Yes to prompt automatically.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos delete my-model
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos delete-files`
-
-Delete files from a repo on the Hub.
-
-**Usage**:
-
-```console
-$ hf repos delete-files [OPTIONS] REPO_ID PATTERNS...
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `PATTERNS...`: Glob patterns to match files to delete. Based on fnmatch, '*' matches files recursively.  [required]
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--commit-message TEXT`: The summary / title / first line of the generated commit.
-* `--commit-description TEXT`: The description of the generated commit.
-* `--create-pr / --no-create-pr`: Whether to create a new Pull Request for these changes.  [default: no-create-pr]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos delete-files my-model file.txt
-  $ hf repos delete-files my-model "*.json"
-  $ hf repos delete-files my-model folder/
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos duplicate`
-
-Duplicate a repo on the Hub (model, dataset, or Space).
-
-**Usage**:
-
-```console
-$ hf repos duplicate [OPTIONS] FROM_ID [TO_ID]
-```
-
-**Arguments**:
-
-* `FROM_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `[TO_ID]`: Destination repo ID (e.g. `myorg/my-copy`). Defaults to your namespace with the same repo name.
-
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--private / --no-private`: Whether to create a private repo if repo doesn't exist on the Hub. Ignored if the repo already exists.
-* `--public`: Whether to make the repo public. Ignored if the repo already exists.
-* `--protected`: Whether to make the Space protected (Spaces only). Ignored if the repo already exists.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--exist-ok / --no-exist-ok`: Do not raise an error if repo already exists.  [default: no-exist-ok]
-* `--resource-group-id TEXT`: Resource group in which to create the new repo. Resource groups is only available for Enterprise Hub organizations.
-* `--flavor [cpu-basic|cpu-upgrade|zero-a10g|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Space hardware flavor (e.g. 'cpu-basic', 't4-medium', 'l4x4'). Only for Spaces.
-* `--sleep-time INTEGER`: Seconds of inactivity before the Space is put to sleep. Use -1 to disable. Only for Spaces.
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. E.g. -v hf://org/m:/data or -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos duplicate openai/gdpval --type dataset
-  $ hf repos duplicate multimodalart/dreambooth-training my-dreambooth --type space --flavor l4x4 --secrets HF_TOKEN --private
-  $ hf repos duplicate org/my-space my-space --type space -v hf://org/my-model:/models -v hf://buckets/org/b:/data
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos list`
-
-List all repos (models, datasets, spaces, buckets) with storage info. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf repos list [OPTIONS]
-```
-
-**Options**:
-
-* `--namespace TEXT`: Organization name. If not provided, lists repos for the authenticated user.
-* `--type, --repo-type [model|dataset|space|bucket]`: Filter by repository type (model, dataset, space, or bucket).
-* `--search TEXT`: Search query.
-* `--limit INTEGER`: Limit the number of results.  [default: 30]
-* `--explore`: Explore your repos as an interactive 3D city.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos ls
-  $ hf repos ls --explore
-  $ hf repos ls --namespace my-org --search bert
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos move`
-
-Move a repository from a namespace to another namespace.
-
-**Usage**:
-
-```console
-$ hf repos move [OPTIONS] FROM_ID TO_ID
-```
-
-**Arguments**:
-
-* `FROM_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `TO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos move old-namespace/my-model new-namespace/my-model
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos settings`
-
-Update the settings of a repository.
-
-**Usage**:
-
-```console
-$ hf repos settings [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `--gated [auto|manual|false]`: The gated status for the repository.
-* `--private / --no-private`: Make the repo private.
-* `--public`: Make the repo public.
-* `--protected`: Make the Space protected (Spaces only).
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos settings my-model --private
-  $ hf repos settings my-model --gated auto
-  $ hf repos settings my-space --repo-type space --protected
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf repos tag`
-
-Manage tags for a repo on the Hub.
-
-**Usage**:
-
-```console
-$ hf repos tag [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `create`: Create a tag for a repo.
-* `delete`: Delete a tag for a repo.
-* `list`: List tags for a repo. [alias: ls]
-
-#### `hf repos tag create`
-
-Create a tag for a repo.
-
-**Usage**:
-
-```console
-$ hf repos tag create [OPTIONS] REPO_ID TAG
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `TAG`: The name of the tag to create.  [required]
-
-**Options**:
-
-* `-m, --message TEXT`: The description of the tag to create.
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos tag create my-model v1.0
-  $ hf repos tag create my-model v1.0 -m "First release"
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf repos tag delete`
-
-Delete a tag for a repo.
-
-**Usage**:
-
-```console
-$ hf repos tag delete [OPTIONS] REPO_ID TAG
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `TAG`: The name of the tag to delete.  [required]
-
-**Options**:
-
-* `-y, --yes`: Answer Yes to prompt automatically
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos tag delete my-model v1.0
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf repos tag list`
-
-List tags for a repo. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf repos tag list [OPTIONS] REPO_ID
-```
-
-**Arguments**:
-
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: model]
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf repos tag list my-model
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf sandbox`
-
-Run and manage experimental sandboxes on Hugging Face Jobs.
-
-**Usage**:
-
-```console
-$ hf sandbox [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `cp`: Copy a file between the local machine and a sandbox (docker-style).
-* `create`: Create a sandbox: a dedicated VM by default, or a cheap shared one with `--pool`.
-* `exec`: Run a command in a sandbox, streaming output.
-* `kill`: Terminate a sandbox, a whole shared host, or everything (--all).
-* `pool`: Warm host VM pools and spawn experimental shared sandboxes for workloads within the same trust boundary.
-* `process`: List and stop background processes running in a sandbox.
-* `spawn`: Start a long-running command in the background and return its pid (don't wait).
-
-### `hf sandbox cp`
-
-Copy a file between the local machine and a sandbox (docker-style).
-
-**Usage**:
-
-```console
-$ hf sandbox cp [OPTIONS] SRC DST
-```
-
-**Arguments**:
-
-* `SRC`: Source: a local path or :.  [required]
-* `DST`: Destination: a local path or :.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox cp data.csv :/data/data.csv
-  $ hf sandbox cp :/app/result.json result.json
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf sandbox create`
-
-Create a sandbox: a dedicated VM by default, or a cheap shared one with `--pool`.
-
-Env and idle-timeout apply to the sandbox in both modes. With `--pool`, the image and
-flavor come from the pool, so passing them here is an error; `--secrets` is also
-rejected since pooled sandboxes have no encrypted-secrets channel (use `--env`). Define
-a pool first with `hf sandbox pool create`.
-
-**Usage**:
-
-```console
-$ hf sandbox create [OPTIONS] [IMAGE]
-```
-
-**Arguments**:
-
-* `[IMAGE]`: Docker image (needs /bin/sh).
-
-**Options**:
-
-* `--pool TEXT`: Spawn a cheap shared sandbox in this pool (from `hf sandbox pool create`).
-* `--flavor [cpu-basic|cpu-upgrade|cpu-performance|cpu-xl|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|h200|h200x2|h200x4|h200x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Flavor for the hardware. Run 'hf jobs hardware' to list available flavors. Defaults to `cpu-basic`.
-* `--idle-timeout TEXT`: Auto-terminate the sandbox after this much inactivity (e.g. '10m'). Defaults to 10m.
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `-l, --label TEXT`: Set labels. E.g. --label KEY=VALUE or --label LABEL
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. E.g. -v hf://org/m:/data or -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--forward-hf-token`: Inject your HF token as HF_TOKEN in the sandbox.
-* `--network TEXT`: Restrict outbound access: 'none' (no network), or a comma-separated allowlist of IP ranges, IPs and hostnames with optional ports (e.g. '10.0.0.0/8,203.0.113.10:443,huggingface.co'). Only TCP is allowed.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox create
-  $ hf sandbox create ubuntu:24.04
-  $ hf sandbox create --flavor a10g-small
-  $ hf sandbox create --label controller-run=run-42
-  $ hf sandbox create --network none
-  $ hf sandbox create --network 10.0.0.0/8,huggingface.co
-  $ hf sandbox create --pool pool-ab12cd34ef56 --env LOG_LEVEL=debug
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf sandbox exec`
-
-Run a command in a sandbox, streaming output. Exits with the command's exit code.
-
-To start a long-running command in the background instead of waiting for it, use
-`hf sandbox spawn`.
-
-**Usage**:
-
-```console
-$ hf sandbox exec [OPTIONS] SANDBOX_ID COMMAND...
-```
-
-**Arguments**:
-
-* `SANDBOX_ID`: The sandbox id as printed by `hf sandbox create`.  [required]
-* `COMMAND...`: The command to run.  [required]
-
-**Options**:
-
-* `-w, --workdir TEXT`: Working directory.
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--timeout FLOAT`: Kill the command after this many seconds.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf sandbox exec  -- python -c "print(42)"
-  $ hf sandbox exec -w /app  -- pytest -x
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf sandbox kill`
-
-Terminate a sandbox, a whole shared host, or everything (--all).
-
-**Usage**:
-
-```console
-$ hf sandbox kill [OPTIONS] [SANDBOX_ID]
-```
-
-**Arguments**:
-
-* `[SANDBOX_ID]`: The sandbox or host id to terminate.
-
-**Options**:
-
-* `--all`: Terminate every sandbox and host in the namespace.
-* `-y, --yes`: Answer Yes to prompts automatically.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox kill 
-  $ hf sandbox kill    # kills a whole shared host (all its sandboxes)
-  $ hf sandbox kill --all
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf sandbox pool`
-
-Warm host VM pools and spawn experimental shared sandboxes for workloads within the same trust boundary.
-
-**Usage**:
-
-```console
-$ hf sandbox pool [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `create`: Warm a pool: boot one host VM now, tagged so it can be found later by its pool id.
-* `delete`: Terminate every host VM of a pool (and therefore all its sandboxes). [alias: rm]
-* `ls`: List running sandbox pools (grouped from their host VMs). [alias: list]
-
-#### `hf sandbox pool create`
-
-Warm a pool: boot one host VM now, tagged so it can be found later by its pool id.
-
-**Usage**:
-
-```console
-$ hf sandbox pool create [OPTIONS] [IMAGE]
-```
-
-**Arguments**:
-
-* `[IMAGE]`: Docker image for the hosts (needs /bin/sh).
-
-**Options**:
-
-* `--flavor [cpu-basic|cpu-upgrade|cpu-performance|cpu-xl|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|h200|h200x2|h200x4|h200x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Flavor for the hardware. Run 'hf jobs hardware' to list available flavors. Defaults to `cpu-basic`.
-* `--per-host INTEGER RANGE`: Sandboxes packed per host VM (default 50).  [default: 50; x>=1]
-* `--max-hosts INTEGER RANGE`: Optional cap on the number of host VMs.  [x>=1]
-* `--idle-timeout TEXT`: Shut a host down once it has had no sandboxes for this long (e.g. '10m'). Defaults to 10m.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox pool create
-  $ hf sandbox pool create python:3.12 --flavor cpu-basic
-  $ hf sandbox pool create --per-host 50 --idle-timeout 30m
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf sandbox pool delete`
-
-Terminate every host VM of a pool (and therefore all its sandboxes). [alias: rm]
-
-**Usage**:
-
-```console
-$ hf sandbox pool delete [OPTIONS] POOL_ID
-```
-
-**Arguments**:
-
-* `POOL_ID`: Pool id to delete.  [required]
-
-**Options**:
-
-* `-y, --yes`: Answer Yes to prompts automatically.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox pool delete 
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf sandbox pool ls`
-
-List running sandbox pools (grouped from their host VMs). [alias: list]
-
-**Usage**:
-
-```console
-$ hf sandbox pool ls [OPTIONS]
-```
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox pool ls
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf sandbox process`
-
-List and stop background processes running in a sandbox.
-
-**Usage**:
-
-```console
-$ hf sandbox process [OPTIONS] COMMAND [ARGS]...
-```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `kill`: Stop a background process running in a sandbox.
-* `ls`: List the background processes running in a sandbox (started with `hf sandbox spawn`). [alias: list]
-
-#### `hf sandbox process kill`
-
-Stop a background process running in a sandbox.
-
-**Usage**:
-
-```console
-$ hf sandbox process kill [OPTIONS] SANDBOX_ID PID
-```
-
-**Arguments**:
-
-* `SANDBOX_ID`: The sandbox id as printed by `hf sandbox create`.  [required]
-* `PID`: The pid as printed by `hf sandbox process ls`.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox process kill  
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf sandbox process ls`
-
-List the background processes running in a sandbox (started with `hf sandbox spawn`). [alias: list]
-
-**Usage**:
-
-```console
-$ hf sandbox process ls [OPTIONS] SANDBOX_ID
-```
-
-**Arguments**:
-
-* `SANDBOX_ID`: The sandbox id as printed by `hf sandbox create`.  [required]
-
-**Options**:
-
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf sandbox process ls 
+## Getting started
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+### Standalone installer (Recommended)
 
-### `hf sandbox spawn`
+You can install the `hf` CLI with a single command:
 
-Start a long-running command in the background and return its pid (don't wait).
+On macOS and Linux:
 
-List a sandbox's processes with `hf sandbox process ls` and stop one with
-`hf sandbox process kill`.
-
-**Usage**:
-
-```console
-$ hf sandbox spawn [OPTIONS] SANDBOX_ID COMMAND...
+```bash
+>>> curl -LsSf https://hf.co/cli/install.sh | bash
 ```
-
-**Arguments**:
-
-* `SANDBOX_ID`: The sandbox id as printed by `hf sandbox create`.  [required]
-* `COMMAND...`: The command to run in the background.  [required]
-
-**Options**:
-
-* `-w, --workdir TEXT`: Working directory.
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--namespace TEXT`: The namespace where the job will be running. Defaults to the current user's namespace.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Examples
-  $ hf sandbox spawn  -- python -m http.server 8000
-  $ hf sandbox spawn -w /app  -- uvicorn app:app
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
 
-## `hf skills`
+On Windows:
 
-Manage skills for AI assistants.
-
-**Usage**:
-
-```console
-$ hf skills [OPTIONS] COMMAND [ARGS]...
+```powershell
+>>> powershell -ExecutionPolicy ByPass -c "irm https://hf.co/cli/install.ps1 | iex"
 ```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `add`: Install a Hugging Face skill for an AI assistant.
-* `list`: List available skills from the Hugging Face marketplace. [alias: ls]
-* `preview`: Print the generated `hf-cli` SKILL.md to stdout.
-* `update`: Update installed Hugging Face marketplace skills.
-
-### `hf skills add`
-
-Install a Hugging Face skill for an AI assistant.
 
-The default `hf-cli` skill is generated locally from the installed CLI version;
-other skills are downloaded from the Hugging Face marketplace.
-Default location is in the current directory (.agents/skills) or user-level (~/.agents/skills).
-The skill is also symlinked into Claude Code's skills directory (`.claude/skills` or `~/.claude/skills`,
-honoring `CLAUDE_CONFIG_DIR` when set), unless `--dest` is used.
+The installer also installs the [`hf-cli` skill](https://huggingface.co/docs/hub/agents-cli) globally, for Claude Code and any agent reading `~/.agents/skills`. Pass `--exclude-skill` to skip it:
 
-**Usage**:
-
-```console
-$ hf skills add [OPTIONS] [NAME]
+```bash
+>>> curl -LsSf https://hf.co/cli/install.sh | bash -s -- --exclude-skill
 ```
-
-**Arguments**:
-
-* `[NAME]`: Marketplace skill name.
-
-**Options**:
-
-* `-g, --global`: Install globally (user-level) instead of in the current project directory.
-* `--dest PATH`: Install into a custom destination (path to skills directory).
-* `--force`: Overwrite existing skills in the destination.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf skills add
-  $ hf skills add huggingface-gradio --dest=~/my-skills
-  $ hf skills add --global
-  $ hf skills add huggingface-gradio --global
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
 
-### `hf skills list`
-
-List available skills from the Hugging Face marketplace. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf skills list [OPTIONS]
+```powershell
+>>> powershell -ExecutionPolicy ByPass -c "& ([scriptblock]::Create((irm https://hf.co/cli/install.ps1))) -ExcludeSkill"
 ```
-
-**Options**:
 
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+Once installed, you can check that the CLI is correctly set up:
 
-Also accepts the global [formatting options](#formatting-options).
+```bash
+>>> hf --help
+Usage: hf [OPTIONS] COMMAND [ARGS]...
 
-Examples
-  $ hf skills list
-  $ hf skills list --format json
+  Hugging Face Hub CLI
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+Options:
+  --skills              Print the `hf-cli` SKILL.md to stdout (alias for `hf skills preview`).
+  --install-completion  Install completion for the current shell.
+  --show-completion     Show completion for the current shell, to copy it or customize the installation.
+  -h, --help            Show this message and exit.
 
-### `hf skills preview`
+Main commands:
+  auth                 Manage authentication (login, logout, etc.).
+  buckets              Commands to interact with buckets.
+  cache                Manage local cache directory.
+  collections          Interact with collections on the Hub.
+  datasets             Interact with datasets on the Hub.
+  download             Download files from the Hub.
+  endpoints            Manage Hugging Face Inference Endpoints.
+  extensions           Manage hf CLI extensions.
+  jobs                 Run and manage Jobs on the Hub.
+  models               Interact with models on the Hub.
+  papers               Interact with papers on the Hub.
+  repos                Manage repos on the Hub.
+  skills               Manage skills for AI assistants.
+  spaces               Interact with spaces on the Hub.
+  sync                 Sync files between local directory and a bucket.
+  upload               Upload a file or a folder to the Hub.
 
-Print the generated `hf-cli` SKILL.md to stdout.
-
-**Usage**:
-
-```console
-$ hf skills preview [OPTIONS]
+Help commands:
+  env      Print information about the environment.
+  version  Print information about the hf version.
 ```
 
-**Options**:
+If the CLI is correctly installed, you should see a list of all the options available in the CLI. If you get an error message such as `command not found: hf`, please refer to the [Installation](../installation) guide.
 
-* `--help`: Show this message and exit.
+> [!TIP]
+> The `--help` option is very convenient for getting more details about a command. You can use it anytime to list all available options and their details. For example, `hf upload --help` provides more information on how to upload files using the CLI.
 
-Also accepts the global [formatting options](#formatting-options).
+### Using uv
 
-### `hf skills update`
+The easiest way to use the `hf` CLI is with [`uvx`](https://docs.astral.sh/uv/concepts/tools/). It always runs the latest version in an isolated environment - no installation needed!
 
-Update installed Hugging Face marketplace skills.
+Make sure `uv` is installed first. See the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for instructions.
 
-**Usage**:
+Then use the CLI directly:
 
-```console
-$ hf skills update [OPTIONS] [NAME]
+```bash
+>>> uvx hf auth login
+>>> uvx hf download
+>>> uvx hf ...
 ```
-
-**Arguments**:
-
-* `[NAME]`: Optional installed skill name to update.
 
-**Options**:
+> [!TIP]
+> `uvx hf` uses the [`hf` PyPI package](https://pypi.org/project/hf/).
 
-* `-g, --global`: Use global skills directories instead of the current project.
-* `--dest PATH`: Update skills in a custom skills directory.
-* `--help`: Show this message and exit.
+### Install with pip
 
-Also accepts the global [formatting options](#formatting-options).
+The CLI is also shipped with the core `huggingface_hub` package:
 
-Examples
-  $ hf skills update
-  $ hf skills update hf-cli
-  $ hf skills update huggingface-gradio --dest=~/my-skills
-  $ hf skills update -g
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-## `hf spaces`
-
-Interact with spaces on the Hub.
-
-**Usage**:
-
-```console
-$ hf spaces [OPTIONS] COMMAND [ARGS]...
+```bash
+>>> pip install -U "huggingface_hub"
 ```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
 
-* `card`: Get the Space card (README) for a Space on the Hub.
-* `dev-mode`: Enable or disable dev mode on a Space.
-* `hardware`: List available hardware options for Spaces.
-* `hot-reload`: Hot-reload any Python file of a Space without a full rebuild + restart.
-* `info`: Get info about a space on the Hub.
-* `list`: List spaces on the Hub, or files in a space repo. [alias: ls]
-* `logs`: Fetch the run or build logs of a Space.
-* `pause`: Pause a Space.
-* `restart`: Restart a Space.
-* `search`: Search spaces on the Hub using semantic search.
-* `secrets`: Manage secrets for a Space on the Hub.
-* `settings`: Update the settings of a Space.
-* `ssh`: SSH into a Space's Dev Mode container.
-* `templates`: List the available Space templates.
-* `variables`: Manage environment variables for a Space on the Hub.
-* `volumes`: Manage volumes for a Space on the Hub.
-* `wait`: Wait for a Space to finish building/starting.
-* `zero-gpu`: Manage your ZeroGPU usage on the Hub.
+### Using Homebrew
 
-### `hf spaces card`
+You can also install the CLI using [Homebrew](https://brew.sh/):
 
-Get the Space card (README) for a Space on the Hub.
-
-**Usage**:
-
-```console
-$ hf spaces card [OPTIONS] SPACE_ID
+```bash
+>>> brew install hf
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--metadata`: Output only the metadata from the card.
-* `--text`: Output only the text body (no metadata).
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces card mteb/leaderboard
-  $ hf spaces card mteb/leaderboard --metadata
-  $ hf spaces card mteb/leaderboard --metadata --format json
-  $ hf spaces card mteb/leaderboard --text
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+Check out the Homebrew huggingface page [here](https://formulae.brew.sh/formula/hf) for more details.
 
-### `hf spaces dev-mode`
+### Updating
 
-Enable or disable dev mode on a Space.
+To upgrade to the latest version, run:
 
-Spaces Dev Mode eases the debugging of your application and makes iterating on Spaces faster by allowing you to
-restart your application without stopping the Space container itself. Enabling dev mode requires a PRO or Team &
-Enterprise plan. Disabling it (`--stop`) is always allowed.
-
-See docs: https://huggingface.co/docs/hub/spaces-dev-mode
-
-**Usage**:
-
-```console
-$ hf spaces dev-mode [OPTIONS] SPACE_ID
+```bash
+>>> hf update
 ```
-
-**Arguments**:
 
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
+This detects how `hf` was installed (Homebrew, standalone installer, or pip) and runs the matching update command. If the `hf-cli` skill is installed globally, it is refreshed as well so agents see the new command surface. If it isn't, it stays uninstalled: updating never brings it back if you skipped or removed it.
 
-**Options**:
+By default, the CLI also prints a one-line yellow warning to stderr when a newer version is available on PyPI. To silence it (e.g. in offline CI), set `HF_HUB_DISABLE_UPDATE_CHECK=1`.
 
-* `--stop / --no-stop`: Stop dev mode.  [default: no-stop]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+## Output formatting
 
-Also accepts the global [formatting options](#formatting-options).
+Most `hf` commands accept the same set of global formatting flags. They are documented in a dedicated `Formatting options` section in every `--help` page, and can be added to any command without having to declare them per-command:
 
-Examples
-  $ hf spaces dev-mode my-user-name/deepsite
+| Flag | Equivalent | Description |
+| ---- | ---------- | ----------- |
+| `--format <value>` | — | Pick the output format explicitly. Accepted values: `auto` (default), `human`, `agent`, `json`, `quiet`. |
+| `--json` | `--format json` | Print structured JSON. Useful for piping into `jq` or other scripts. |
+| `-q`, `--quiet` | `--format quiet` | Print only IDs (one per line). Useful for piping IDs into other commands. |
+| `--no-truncate` | — | Show full values in human tables instead of shortening long values with `...`. The table may overflow the terminal width. Use `--format json` for structured output of list/dict columns. |
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+`auto` (the default) picks `human` for an interactive terminal and `agent` when the CLI is invoked by an AI agent. `human` adds colors and pretty tables; `agent` produces tab-separated values without truncation; `json` emits a compact JSON object or array. Mixing two output-mode flags (e.g. `--json` together with `--format human`) raises a usage error.
 
-### `hf spaces hardware`
+Human tables auto-fit your terminal width: the widest columns are shortened only when the natural widths overflow the screen (so on a wide terminal you usually see full values without `...`). Pass `--no-truncate` to force full values regardless of width; use `--format json` for structured output of list/dict columns.
 
-List available hardware options for Spaces.
+```bash
+# JSON output for scripting
+>>> hf models ls --search bert --limit 2 --json | jq '.[].id'
 
-**Usage**:
-
-```console
-$ hf spaces hardware [OPTIONS]
+# IDs only, one per line
+>>> hf collections ls --owner nvidia -q
+nvidia/nemotron-supervised-fine-tuning-69eab9824c9120a3a3b1e25e
+nvidia/nvidia-nemotron-v3-69388dda16167bb1607171ea
 ```
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
 
-Examples
-  $ hf spaces hardware
+> [!TIP]
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+## hf auth login
 
-### `hf spaces hot-reload`
+In many cases, you must be logged in to a Hugging Face account to interact with the Hub (download private repos, upload files, create PRs, etc.). To do so, run the following command in your terminal:
 
-Hot-reload any Python file of a Space without a full rebuild + restart.
-
-⚠ This feature is experimental ⚠
-
-Only works with Gradio SDK (6.1+)
-Opens an interactive editor unless --local-file/-f is specified.
-
-This command patches the live Python process using https://github.com/breuleux/jurigged
-(AST-based diffing, in-place function updates, etc.), integrated with Gradio's native hot-reload support
-(meaning that Gradio demo object changes are reflected in the UI)
-
-The command creates a remote commit.
-If you are working from a local clone, run `git pull --autostash` afterwards
-to bring the commit back and keep your local git state in sync.
-
-**Usage**:
-
-```console
-$ hf spaces hot-reload [OPTIONS] SPACE_ID [FILENAME]
+```bash
+>>> hf auth login
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-* `[FILENAME]`: Path to the Python file in the Space repository. Can be omitted when --local-file is specified and path in repository matches.
 
-**Options**:
+If you are already logged in, the command logs you in again: the new token is saved alongside the existing ones and becomes the active one. Use `hf auth switch` to switch back.
 
-* `-f, --local-file PATH`: Path of local file. Interactive editor mode if not specified
-* `--skip-checks / --no-skip-checks`: Skip hot-reload compatibility checks.  [default: no-skip-checks]
-* `--skip-summary / --no-skip-summary`: Skip summary display after hot-reload is triggered  [default: no-skip-summary]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+By default, the command logs you in with your browser: it prints a URL and a short code. Open the URL, enter the code, approve the request, and the CLI retrieves and saves an access token on your machine. The token expires after a while but is refreshed automatically as long as you keep using it.
 
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces hot-reload username/repo-name app.py     # Open an interactive editor to the remote app.py file
-  $ hf spaces hot-reload username/repo-name -f app.py  # Take local version from ./app.py and patch app.py remotely
-  $ hf spaces hot-reload username/repo-name app.py -f src/app.py # Take local version from ./src/app.py
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf spaces info`
-
-Get info about a space on the Hub.
-
-**Usage**:
-
-```console
-$ hf spaces info [OPTIONS] SPACE_ID
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
+? How would you like to log in?  [Use arrows, Enter to confirm]
+> Log in with your browser
+  Paste an access token
 
-**Options**:
+    Open this URL in your browser:
+        https://huggingface.co/oauth/device
 
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--expand TEXT`: Comma-separated properties to return. When used, only the listed properties (and id) are returned. Example: '--expand=likes,tags'. Valid: author, cardData, createdAt, datasets, disabled, lastModified, likes, models, private, region, resourceGroup, runtime, sdk, sha, siblings, subdomain, tags, trendingScore, usedStorage, visibility.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+    And enter the code: ABCD-EFGH
 
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces info enzostvs/deepsite
-  $ hf spaces info gradio/theme_builder --expand sdk,runtime,likes
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf spaces list`
-
-List spaces on the Hub, or files in a space repo. [alias: ls]
-
-When called with no argument, lists spaces on the Hub.
-When called with a space ID, lists files in that space repo.
-
-**Usage**:
-
-```console
-$ hf spaces list [OPTIONS] [REPO_ID]
+    Waiting for authorization...
+Token is valid.
+The token `oauth-wauplin` has been saved to /home/wauplin/.cache/huggingface/stored_tokens
+Your token has been saved to /home/wauplin/.cache/huggingface/token
+Login successful.
 ```
-
-**Arguments**:
 
-* `[REPO_ID]`: Space ID (e.g. `username/repo-name`) to list files from. If omitted, lists spaces.
+You can also choose to paste a [User Access Token](https://huggingface.co/docs/hub/security-tokens) generated from your [Settings page](https://huggingface.co/settings/tokens), either interactively (select *Paste an access token*) or directly from the command line. To be more secure, we recommend passing your token as an environment variable to avoid pasting it in your command history.
 
-**Options**:
-
-* `--search TEXT`: Search query.
-* `--author TEXT`: Filter by author or organization.
-* `--filter TEXT`: Filter by tags (e.g. 'text-classification'). Can be used multiple times.
-* `--sort [created_at|last_modified|likes|trending_score]`: Sort results.
-* `--limit INTEGER`: Limit the number of results.  [default: 30]
-* `--expand TEXT`: Comma-separated properties to return. When used, only the listed properties (and id) are returned. Example: '--expand=likes,tags'. Valid: author, cardData, createdAt, datasets, disabled, lastModified, likes, models, private, region, resourceGroup, runtime, sdk, sha, siblings, subdomain, tags, trendingScore, usedStorage, visibility.
-* `-h, --human-readable`: Show sizes in human readable format (only for listing files).
-* `--tree`: List files in tree format (only for listing files).
-* `-R, --recursive`: List files recursively (only for listing files).
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces ls --limit 10
-  $ hf spaces ls --search "chatbot" --author huggingface
-  $ hf spaces ls victor/deepsite
-  $ hf spaces ls victor/deepsite -R
-  $ hf spaces ls victor/deepsite --tree -h
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf spaces logs`
-
-Fetch the run or build logs of a Space.
-
-By default, prints currently available run logs and exits (non-blocking, like
-`docker logs`). Use --follow/-f to stream until the server closes the stream.
-Use --build to see the container build logs instead (useful when a Space is
-stuck in BUILD_ERROR).
-
-**Usage**:
-
-```console
-$ hf spaces logs [OPTIONS] SPACE_ID
+```bash
+# Or using an environment variable
+>>> hf auth login --token $HF_TOKEN --add-to-git-credential
+Token is valid (permission: write).
+The token `token_name` has been saved to /home/wauplin/.cache/huggingface/stored_tokens
+Your token has been saved in your configured git credential helpers (store).
+Your token has been saved to /home/wauplin/.cache/huggingface/token
+Login successful
+The current active token is: `token_name`
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--build`: Fetch the container build logs instead of the run logs. Useful when a Space is stuck in BUILD_ERROR.
-* `-f, --follow`: Follow log output (stream until the server closes the stream). Without this flag, only currently available logs are printed.
-* `-n, --tail INTEGER`: Number of lines to show from the end of the logs.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces logs username/my-space
-  $ hf spaces logs username/my-space --build
-  $ hf spaces logs -f username/my-space
-  $ hf spaces logs -n 50 username/my-space
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
 
-### `hf spaces pause`
+When run by an AI agent (auto-detected, or with `--format agent`), the command never prompts: it runs the browser flow and prints plain instructions the agent can relay to its user, then waits for the authorization:
 
-Pause a Space.
-
-**Usage**:
-
-```console
-$ hf spaces pause [OPTIONS] SPACE_ID
+```bash
+>>> hf auth login --format agent
+Ask the user to open https://huggingface.co/oauth/device in a browser and enter the code ABCD-EFGH. The code expires in 900 seconds. Waiting for authorization...
+Login successful: logged in as wauplin (token saved as 'oauth-wauplin').
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces pause username/my-space
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+`hf auth login` is interactive, so `--format json` and `--format quiet` are not supported: pass `--token` for scripted, non-interactive logins.
 
-### `hf spaces restart`
+For more details about authentication, check out [this section](../quick-start#authentication).
 
-Restart a Space.
+## hf auth whoami
 
-**Usage**:
+If you want to know if you are logged in, you can use `hf auth whoami`. It prints your username and the organizations you are a part of on the Hub:
 
-```console
-$ hf spaces restart [OPTIONS] SPACE_ID
+```bash
+>>> hf auth whoami
+✓ Logged in
+  user: Wauplin
+  orgs: huggingface,hf-internal-testing,templates
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--factory-reboot`: Rebuild the Space from scratch without using the build cache.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces restart username/my-space
-  $ hf spaces restart username/my-space --factory-reboot
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf spaces search`
 
-Search spaces on the Hub using semantic search.
+Use `--raw` to print the raw whoami response from the Hub as JSON, including the token's role and fine-grained permissions (`auth.accessToken`) when applicable:
 
-**Usage**:
-
-```console
-$ hf spaces search [OPTIONS] QUERY
+```bash
+>>> hf auth whoami --raw
+{
+  "type": "user",
+  "name": "Wauplin",
+  ...
+  "auth": {
+    "type": "access_token",
+    "accessToken": {
+      "displayName": "my-token",
+      "role": "fineGrained",
+      "fineGrained": {...}
+    }
+  }
+}
 ```
-
-**Arguments**:
-
-* `QUERY`: Search query.  [required]
-
-**Options**:
 
-* `--filter TEXT`: Filter by tags (e.g. 'text-classification'). Can be used multiple times.
-* `--sdk TEXT`: Filter by SDK (e.g. gradio, docker, static).
-* `--include-non-running / --no-include-non-running`: Include non-running spaces in results.  [default: no-include-non-running]
-* `--description / --no-description`: Show AI-generated descriptions.  [default: no-description]
-* `--limit INTEGER`: Limit the number of results.  [default: 10]
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+If you are not logged in, an error message will be printed.
 
-Also accepts the global [formatting options](#formatting-options).
+## hf auth logout
 
-Examples
-  $ hf spaces search "generate image"
-  $ hf spaces search "identify objects in pictures" --sdk gradio --limit 5
-  $ hf spaces search "remove background from photo" --description --json
+This command logs you out. In practice, it will delete all tokens stored on your machine. If you want to remove a specific token, you can specify the token name as an argument.
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+This command will not log you out if you are logged in using the `HF_TOKEN` environment variable (see [reference](../package_reference/environment_variables#hftoken)). If that is the case, you must unset the environment variable in your machine configuration.
 
-### `hf spaces secrets`
+## hf auth revoke
 
-Manage secrets for a Space on the Hub.
+If you come across a leaked token (in a repo, a log, a pasted snippet…), you can revoke it right away with `hf auth revoke`. Anyone holding the raw value of a token can revoke it: you don't need to be logged in, and the owner of the token gets an email. Your own token is never sent with this request.
 
-**Usage**:
-
-```console
-$ hf spaces secrets [OPTIONS] COMMAND [ARGS]...
+```bash
+>>> hf auth revoke hf_xxx hf_yyy
+✓ Revocation requested for 2 token(s)
+  count: 2
 ```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
 
-* `add`: Add or update secrets for a Space.
-* `delete`: Remove a secret from a Space.
-* `list`: List secrets for a Space. [alias: ls]
+The Hub doesn't say whether a token existed: any valid token passed to the command is revoked. The same is available in Python with [revoke_tokens()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.revoke_tokens).
 
-#### `hf spaces secrets add`
+## hf download
 
-Add or update secrets for a Space.
+Use the `hf download` command to download files from the Hub directly. Internally, it uses the same [hf_hub_download()](/docs/huggingface_hub/v2.6.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) and [snapshot_download()](/docs/huggingface_hub/v2.6.0/en/package_reference/file_download#huggingface_hub.snapshot_download) helpers described in the [Download](./download) guide and prints the returned path to the terminal. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
 
-**Usage**:
-
-```console
-$ hf spaces secrets add [OPTIONS] SPACE_ID
+```bash
+hf download --help
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces secrets add username/my-space -s HF_TOKEN
-  $ hf spaces secrets add username/my-space -s OPENAI_API_KEY=sk-... -s ANTHROPIC_API_KEY=sk-...
-  $ hf spaces secrets add username/my-space --secrets-file .env.secrets
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
 
-#### `hf spaces secrets delete`
+### Download a single file
 
-Remove a secret from a Space.
+To download a single file from a repo, simply provide the repo_id and filename as follows:
 
-**Usage**:
-
-```console
-$ hf spaces secrets delete [OPTIONS] SPACE_ID KEY
+```bash
+>>> hf download gpt2 config.json
+downloading https://huggingface.co/gpt2/resolve/main/config.json to /home/wauplin/.cache/huggingface/hub/tmpwrq8dm5o
+(…)ingface.co/gpt2/resolve/main/config.json: 100%|██████████████████████████████████| 665/665 [00:00<00:00, 2.49MB/s]
+/home/wauplin/.cache/huggingface/hub/models--gpt2/snapshots/11c5a3d5811f50298f278a704980280950aedb10/config.json
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-* `KEY`: Name of the secret to remove.  [required]
-
-**Options**:
-
-* `-y, --yes`: Answer Yes to prompt automatically.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces secrets delete username/my-space HF_TOKEN
-  $ hf spaces secrets delete username/my-space HF_TOKEN --yes
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
 
-#### `hf spaces secrets list`
+The command will always print on the last line the path to the file on your local machine.
 
-List secrets for a Space. Secret values are write-only and not returned. [alias: ls]
+To download a file located in a subdirectory of the repo, you should provide the path of the file in the repo in posix format like this:
 
-**Usage**:
-
-```console
-$ hf spaces secrets list [OPTIONS] SPACE_ID
+```bash
+>>> hf download HiDream-ai/HiDream-I1-Full text_encoder/model.safetensors
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces secrets ls username/my-space
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
 
-### `hf spaces settings`
+### Download an entire repository
 
-Update the settings of a Space.
+In some cases, you just want to download all the files from a repository. This can be done by just specifying the repo id:
 
-**Usage**:
-
-```console
-$ hf spaces settings [OPTIONS] SPACE_ID
+```bash
+>>> hf download HuggingFaceH4/zephyr-7b-beta
+Fetching 23 files:   0%|                                                | 0/23 [00:00<?, ?it/s]
+...
+...
+/home/wauplin/.cache/huggingface/hub/models--HuggingFaceH4--zephyr-7b-beta/snapshots/3bac358730f8806e5c3dc7c7e19eb36e045bf720
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--sleep-time INTEGER`: Idle time in seconds after which the Space goes to sleep. Use -1 to never sleep. Only available on upgraded hardware.
-* `--hardware [cpu-basic|cpu-upgrade|zero-a10g|t4-small|t4-medium|l4x1|l4x4|l40sx1|l40sx4|l40sx8|a10g-small|a10g-large|a10g-largex2|a10g-largex4|a100-large|a100x4|a100x8|rtx-pro-6000|rtx-pro-6000x2|rtx-pro-6000x4|rtx-pro-6000x8]`: Space hardware flavor (e.g. 'cpu-basic', 't4-medium', 'l4x4'). Run 'hf spaces hardware' to list available options.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces settings username/my-space --sleep-time 300
-  $ hf spaces settings username/my-space --hardware t4-medium
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
 
-### `hf spaces ssh`
+### Download multiple files
 
-SSH into a Space's Dev Mode container.
+You can also download a subset of the files from a repository with a single command. This can be done in two ways. If you already have a precise list of the files you want to download, you can simply provide them sequentially:
 
-Requires Dev Mode to be running on the Space and your SSH public key to be registered at https://huggingface.co/settings/keys.
-
-See: https://huggingface.co/docs/hub/spaces-dev-mode
-
-**Usage**:
-
-```console
-$ hf spaces ssh [OPTIONS] SPACE_ID
+```bash
+>>> hf download gpt2 config.json model.safetensors
+Fetching 2 files:   0%|                                                                        | 0/2 [00:00<?, ?it/s]
+downloading https://huggingface.co/gpt2/resolve/11c5a3d5811f50298f278a704980280950aedb10/model.safetensors to /home/wauplin/.cache/huggingface/hub/tmpdachpl3o
+(…)8f278a7049802950aedb10/model.safetensors: 100%|██████████████████████████████| 8.09k/8.09k [00:00<00:00, 40.5MB/s]
+Fetching 2 files: 100%|████████████████████████████████████████████████████████████████| 2/2 [00:00<00:00,  3.76it/s]
+/home/wauplin/.cache/huggingface/hub/models--gpt2/snapshots/11c5a3d5811f50298f278a704980280950aedb10
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `-i, --identity-file PATH`: Path to the SSH identity file (forwarded to `ssh -i`).
-* `--dry-run`: Print the SSH command instead of running it.
-* `--auto`: Enable Dev Mode without prompting if not already enabled.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
 
-Examples
-  $ hf spaces ssh username/my-space
-  $ hf spaces ssh username/my-space --dry-run
-  $ hf spaces ssh username/my-space -i ~/.ssh/id_ed25519
-  $ hf spaces ssh username/my-space --auto
+The other approach is to provide patterns to filter which files you want to download using `--include` and `--exclude`. For example, if you want to download all safetensors files from [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0), except the files in FP16 precision:
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf spaces templates`
-
-List the available Space templates.
-
-The `repo_id` (or `name`) of a template can be passed to `hf repos create --template ...` to
-create a new Space from that template.
-
-**Usage**:
-
-```console
-$ hf spaces templates [OPTIONS]
+```bash
+>>> hf download stabilityai/stable-diffusion-xl-base-1.0 --include "*.safetensors" --exclude "*.fp16.*"*
+Fetching 8 files:   0%|                                                                         | 0/8 [00:00<?, ?it/s]
+...
+...
+Fetching 8 files: 100%|█████████████████████████████████████████████████████████████████████████| 8/8 (...)
+/home/wauplin/.cache/huggingface/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b
 ```
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
 
-Examples
-  $ hf spaces templates
+### Download a dataset, a Space or a kernel
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+The examples above show how to download from a model repository. To download a dataset, a Space or a kernel, use the `--repo-type` option:
 
-### `hf spaces variables`
+```bash
+# https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k
+>>> hf download HuggingFaceH4/ultrachat_200k --repo-type dataset
 
-Manage environment variables for a Space on the Hub.
+# https://huggingface.co/spaces/HuggingFaceH4/zephyr-chat
+>>> hf download HuggingFaceH4/zephyr-chat --repo-type space
 
-**Usage**:
-
-```console
-$ hf spaces variables [OPTIONS] COMMAND [ARGS]...
+...
 ```
-
-**Options**:
-
-* `--help`: Show this message and exit.
-
-**Commands**:
 
-* `add`: Add or update environment variables for a Space.
-* `delete`: Remove an environment variable from a Space.
-* `list`: List environment variables for a Space. [alias: ls]
+### Download a specific revision
 
-#### `hf spaces variables add`
+The examples above show how to download from the latest commit on the main branch. To download from a specific revision (commit hash, branch name or tag), use the `--revision` option:
 
-Add or update environment variables for a Space.
-
-**Usage**:
-
-```console
-$ hf spaces variables add [OPTIONS] SPACE_ID
+```bash
+>>> hf download bigcode/the-stack --repo-type dataset --revision v1.1
+...
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
 
-**Options**:
+### Use an hf:// URI
 
-* `-e, --env TEXT`: Set environment variables. E.g. --env ENV=value
-* `--env-file TEXT`: Read in a file of environment variables. Use `-` to read them from stdin.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+Instead of passing the repo type, revision and file path as separate arguments and options, you can provide a single `hf://` URI. The URI encodes everything at once, following the grammar `hf://[<TYPE>/]<ID>[@<REVISION>][/<PATH>]` (see the [HF URIs reference](../package_reference/hf_uris) for the full syntax):
 
-Also accepts the global [formatting options](#formatting-options).
+```bash
+# Equivalent to: hf download bigcode/the-stack --repo-type dataset --revision v1.1
+>>> hf download hf://datasets/bigcode/the-stack@v1.1
 
-Examples
-  $ hf spaces variables add username/my-space -e DEBUG=1
-  $ hf spaces variables add username/my-space -e MODEL_ID=gpt2 -e MAX_TOKENS=512
-  $ hf spaces variables add username/my-space --env-file .env
+# Download a single file from a specific revision
+>>> hf download hf://datasets/HuggingFaceM4/FineVision@refs/pr/1/data/train.parquet
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+# Download a subfolder (note the trailing slash)
+>>> hf download hf://datasets/HuggingFaceM4/FineVision/art/
 
-#### `hf spaces variables delete`
-
-Remove an environment variable from a Space.
-
-**Usage**:
-
-```console
-$ hf spaces variables delete [OPTIONS] SPACE_ID KEY
+# A bare id still works and defaults to a model repo
+>>> hf download hf://openai-community/gpt2/config.json
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-* `KEY`: Name of the variable to remove.  [required]
-
-**Options**:
-
-* `-y, --yes`: Answer Yes to prompt automatically.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
 
-Examples
-  $ hf spaces variables delete username/my-space DEBUG
-  $ hf spaces variables delete username/my-space DEBUG --yes
+When a URI is given, `--repo-type` and `--revision` cannot be set as well since they are already part of the URI (an error is raised otherwise), and a file path embedded in the URI cannot be combined with positional filenames. A trailing `/` on the path denotes a subfolder (as with the positional argument). Branch names that contain a `/` must be URL-encoded as `%2F` (e.g. `hf://my-org/my-model@feature%2Ffoo`).
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+### Download to a local folder
 
-#### `hf spaces variables list`
+The recommended (and default) way to download files from the Hub is to use the cache-system. However, in some cases you want to download files and move them to a specific folder. This is useful to get a workflow closer to what git commands offer. You can do that using the `--local-dir` option.
 
-List environment variables for a Space. [alias: ls]
+A `.cache/huggingface/` folder is created at the root of your local directory containing metadata about the downloaded files. This prevents re-downloading files if they're already up-to-date. If the metadata has changed, then the new file version is downloaded. This makes the `local-dir` optimized for pulling only the latest changes.
 
-**Usage**:
+> [!TIP]
+> For more details on how downloading to a local file works, check out the [download](./download#download-files-to-a-local-folder) guide.
 
-```console
-$ hf spaces variables list [OPTIONS] SPACE_ID
+```bash
+>>> hf download adept/fuyu-8b model-00001-of-00002.safetensors --local-dir fuyu
+...
+fuyu/model-00001-of-00002.safetensors
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces variables ls username/my-space
-
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-### `hf spaces volumes`
 
-Manage volumes for a Space on the Hub.
+### Dry-run mode
 
-**Usage**:
+In some cases, you would like to check which files would be downloaded before actually downloading them. You can check this using the `--dry-run` parameter. It lists all files to download on the repo and checks whether they are already downloaded or not. This gives an idea of how many files have to be downloaded and their sizes.
 
-```console
-$ hf spaces volumes [OPTIONS] COMMAND [ARGS]...
+```sh
+>>> hf download openai-community/gpt2 --dry-run
+[dry-run] Fetching 26 files: 100%|█████████████| 26/26 [00:04<00:00,  6.26it/s]
+[dry-run] Will download 11 files (out of 26) totalling 5.6G.
+File                              Bytes to download
+--------------------------------- -----------------
+.gitattributes                    -
+64-8bits.tflite                   125.2M
+64-fp16.tflite                    248.3M
+64.tflite                         495.8M
+README.md                         -
+config.json                       -
+flax_model.msgpack                497.8M
+generation_config.json            -
+merges.txt                        -
+model.safetensors                 548.1M
+onnx/config.json                  -
+onnx/decoder_model.onnx           653.7M
+onnx/decoder_model_merged.onnx    655.2M
+onnx/decoder_with_past_model.onnx 653.7M
+onnx/generation_config.json       -
+onnx/merges.txt                   -
+onnx/special_tokens_map.json      -
+onnx/tokenizer.json               -
+onnx/tokenizer_config.json        -
+onnx/vocab.json                   -
+pytorch_model.bin                 548.1M
+rust_model.ot                     702.5M
+tf_model.h5                       497.9M
+tokenizer.json                    -
+tokenizer_config.json             -
+vocab.json                        -
 ```
 
-**Options**:
+For more details, check out the [download guide](./download#dry-run-mode).
 
-* `--help`: Show this message and exit.
+### Specify cache directory
 
-**Commands**:
+If not using `--local-dir`, all files will be downloaded by default to the cache directory defined by the `HF_HOME` [environment variable](../package_reference/environment_variables#hfhome). You can specify a custom cache using `--cache-dir`:
 
-* `delete`: Remove all volumes from a Space.
-* `list`: List volumes mounted in a Space. [alias: ls]
-* `set`: Set (replace) volumes for a Space.
-
-#### `hf spaces volumes delete`
-
-Remove all volumes from a Space.
-
-**Usage**:
-
-```console
-$ hf spaces volumes delete [OPTIONS] SPACE_ID
+```bash
+>>> hf download adept/fuyu-8b --cache-dir ./path/to/cache
+...
+./path/to/cache/models--adept--fuyu-8b/snapshots/ddcacbcf5fdf9cc59ff01f6be6d6662624d9c745
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `-y, --yes`: Answer Yes to prompt automatically.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
 
-Also accepts the global [formatting options](#formatting-options).
+### Specify a token
 
-Examples
-  $ hf spaces volumes delete username/my-space
-  $ hf spaces volumes delete username/my-space --yes
+To access private or gated repositories, you must use a token. By default, the token saved locally (using `hf auth login`) will be used. If you want to authenticate explicitly, use the `--token` option:
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf spaces volumes list`
-
-List volumes mounted in a Space. [alias: ls]
-
-**Usage**:
-
-```console
-$ hf spaces volumes list [OPTIONS] SPACE_ID
+```bash
+>>> hf download gpt2 config.json --token=hf_****
+/home/wauplin/.cache/huggingface/hub/models--gpt2/snapshots/11c5a3d5811f50298f278a704980280950aedb10/config.json
 ```
-
-**Arguments**:
-
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
 
-Also accepts the global [formatting options](#formatting-options).
+### Quiet mode
 
-Examples
-  $ hf spaces volumes ls username/my-space
+By default, the `hf download` command will be verbose. It will print details such as warning messages, information about the downloaded files, and progress bars. If you want to silence all of this, use the `--quiet` option. Only the last line (i.e. the path to the downloaded files) is printed. This can prove useful if you want to pass the output to another command in a script.
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
-
-#### `hf spaces volumes set`
+```bash
+>>> hf download gpt2 --quiet
+/home/wauplin/.cache/huggingface/hub/models--gpt2/snapshots/11c5a3d5811f50298f278a704980280950aedb10
+```
 
-Set (replace) volumes for a Space.
+### Download timeout
 
-**Usage**:
+On machines with slow connections, you might encounter timeout issues like this one:
 
-```console
-$ hf spaces volumes set [OPTIONS] SPACE_ID
+```bash
+`httpx2.TimeoutException: (TimeoutException("HTTPSConnectionPool(host='cdn-lfs-us-1.huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: a33d910c-84c6-4514-8362-c705e2039d38)')`
 ```
 
-**Arguments**:
+To mitigate this issue, you can set the `HF_HUB_DOWNLOAD_TIMEOUT` environment variable to a higher value (default is 10):
 
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
-
-**Options**:
+```bash
+export HF_HUB_DOWNLOAD_TIMEOUT=30
+```
 
-* `-v, --volume TEXT`: Mount one or more volumes. Format: hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro]. TYPE is one of: models, datasets, spaces, buckets. TYPE defaults to models if omitted. models, datasets and spaces are always mounted read-only. buckets are read+write by default. E.g. -v hf://org/m:/data or -v hf://datasets/org/ds:/data or -v hf://buckets/org/b:/mnt:ro
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+For more details, check out the [environment variables reference](../package_reference/environment_variables#hfhubdownloadtimeout). And rerun your download command.
 
-Also accepts the global [formatting options](#formatting-options).
+## hf upload
 
-Examples
-  $ hf spaces volumes set username/my-space -v hf://models/username/my-model:/models
-  $ hf spaces volumes set username/my-space -v hf://buckets/username/my-bucket:/data -v hf://datasets/username/my-dataset:/datasets:ro
+Use the `hf upload` command to upload files to the Hub directly. Internally, it uses the same [upload_file()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) and [upload_folder()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder) helpers described in the [Upload](./upload) guide. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+```bash
+>>> hf upload --help
+```
 
-### `hf spaces wait`
+### Upload an entire folder
 
-Wait for a Space to finish building/starting.
+The default usage for this command is:
 
-Blocks until the Space leaves an intermediate stage (BUILDING, APP_STARTING, etc.)
-and reaches a settled stage. Exits with code 0 if the Space is RUNNING,
-or a non-zero exit code otherwise (e.g. BUILD_ERROR, RUNTIME_ERROR).
+```bash
+# Usage:  hf upload [repo_id] [local_path] [path_in_repo]
+```
 
-**Usage**:
+To upload the current directory at the root of the repo, use:
 
-```console
-$ hf spaces wait [OPTIONS] SPACE_ID
+```bash
+>>> hf upload my-cool-model . .
+https://huggingface.co/Wauplin/my-cool-model/tree/main/
 ```
 
-**Arguments**:
+> [!TIP]
+> If the repo doesn't exist yet, it will be created automatically.
 
-* `SPACE_ID`: The space ID (e.g. `username/repo-name`).  [required]
+You can also upload a specific folder:
 
-**Options**:
-
-* `--timeout TEXT`: Max time to wait: int with s (seconds, default), m (minutes), h (hours) or d (days).
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+```bash
+>>> hf upload my-cool-model ./models .
+https://huggingface.co/Wauplin/my-cool-model/tree/main/
+```
 
-Also accepts the global [formatting options](#formatting-options).
+Finally, you can upload a folder to a specific destination on the repo:
 
-Examples
-  $ hf spaces wait username/my-space
-  $ hf spaces wait username/my-space --timeout 5m
+```bash
+>>> hf upload my-cool-model ./path/to/curated/data /data/train
+https://huggingface.co/Wauplin/my-cool-model/tree/main/data/train
+```
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+### Upload a single file
 
-### `hf spaces zero-gpu`
+You can also upload a single file by setting `local_path` to point to a file on your machine. If that's the case, `path_in_repo` is optional and will default to the name of your local file:
 
-Manage your ZeroGPU usage on the Hub.
+```bash
+>>> hf upload Wauplin/my-cool-model ./models/model.safetensors
+https://huggingface.co/Wauplin/my-cool-model/blob/main/model.safetensors
+```
 
-**Usage**:
+If you want to upload a single file to a specific directory, set `path_in_repo` accordingly:
 
-```console
-$ hf spaces zero-gpu [OPTIONS] COMMAND [ARGS]...
+```bash
+>>> hf upload Wauplin/my-cool-model ./models/model.safetensors /vae/model.safetensors
+https://huggingface.co/Wauplin/my-cool-model/blob/main/vae/model.safetensors
 ```
 
-**Options**:
+### Upload multiple files
 
-* `--help`: Show this message and exit.
+To upload multiple files from a folder at once without uploading the entire folder, use the `--include` and `--exclude` patterns. It can also be combined with the `--delete` option to delete files on the repo while uploading new ones. In the example below, we sync the local Space by deleting remote files and uploading all files except the ones in `/logs`:
 
-**Commands**:
+```bash
+# Sync local Space with Hub (upload new files except from logs/, delete removed files)
+>>> hf upload Wauplin/space-example --repo-type=space --exclude="/logs/*" --delete="*" --commit-message="Sync local Space with Hub"
+...
+```
 
-* `quota`: Show your ZeroGPU quota (remaining GPU time and reset date).
+### Upload to a dataset or Space
 
-#### `hf spaces zero-gpu quota`
+To upload to a dataset or a Space, use the `--repo-type` option:
 
-Show your ZeroGPU quota (remaining GPU time and reset date).
+```bash
+>>> hf upload Wauplin/my-cool-dataset ./data /train --repo-type=dataset
+...
+```
 
-Values are in GPU-seconds. With `--quiet`, only the remaining GPU-seconds are printed.
+### Upload to an organization
 
-**Usage**:
+To upload content to a repo owned by an organization instead of a personal repo, you must explicitly specify it in the `repo_id`:
 
-```console
-$ hf spaces zero-gpu quota [OPTIONS]
+```bash
+>>> hf upload MyCoolOrganization/my-cool-model . .
+https://huggingface.co/MyCoolOrganization/my-cool-model/tree/main/
 ```
 
-**Options**:
+### Upload to a specific revision
 
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+By default, files are uploaded to the `main` branch. If you want to upload files to another branch or reference, use the `--revision` option:
 
-Also accepts the global [formatting options](#formatting-options).
-
-Examples
-  $ hf spaces zero-gpu quota
-  $ hf spaces zero-gpu quota --format json
+```bash
+# Upload files to a PR
+>>> hf upload bigcode/the-stack . . --repo-type dataset --revision refs/pr/104
+...
+```
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+**Note:** if `revision` does not exist and `--create-pr` is not set, a branch will be created automatically from the `main` branch.
 
-## `hf sync`
+### Use an hf:// URI
 
-Sync files between local directory and a bucket.
+As with `hf download`, the destination can be expressed as a single `hf://` URI following the grammar `hf://[<TYPE>/]<ID>[@<REVISION>][/<PATH>]` (see the [HF URIs reference](../package_reference/hf_uris) for the full syntax). The repo type, revision and `path_in_repo` are all read from the URI:
 
-**Usage**:
+```bash
+# Equivalent to: hf upload Wauplin/my-cool-dataset ./train.csv data/train.csv --repo-type dataset --revision my-branch
+>>> hf upload hf://datasets/Wauplin/my-cool-dataset@my-branch/data/train.csv ./train.csv
 
-```console
-$ hf sync [OPTIONS] [SOURCE] [DEST]
+# Upload a whole folder to the root of a model repo
+>>> hf upload hf://Wauplin/my-cool-model ./models
 ```
-
-**Arguments**:
-
-* `[SOURCE]`: Source path: local directory or hf://buckets/namespace/bucket_name(/prefix)
-* `[DEST]`: Destination path: local directory or hf://buckets/namespace/bucket_name(/prefix)
 
-**Options**:
+When a URI is given, `--repo-type` and `--revision` cannot be set as well since they are already part of the URI (an error is raised otherwise), and a path embedded in the URI cannot be combined with the `path_in_repo` argument.
 
-* `--delete / --no-delete`: Delete destination files not present in source.  [default: no-delete]
-* `--ignore-times`: Skip files only based on size, ignoring modification times.
-* `--ignore-sizes`: Skip files only based on modification times, ignoring sizes.
-* `--plan TEXT`: Save sync plan to JSONL file for review instead of executing.
-* `--apply TEXT`: Apply a previously saved plan file.
-* `--dry-run`: Print sync plan to stdout as JSONL without executing.
-* `--include TEXT`: Include files matching pattern (can specify multiple).
-* `--exclude TEXT`: Exclude files matching pattern (can specify multiple).
-* `--filter-from TEXT`: Read include/exclude patterns from file.
-* `--existing`: Skip creating new files on receiver (only update existing files).
-* `--ignore-existing`: Skip updating files that exist on receiver (only create new files).
-* `-v, --verbose`: Show detailed logging with reasoning.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+### Upload and create a PR
 
-Also accepts the global [formatting options](#formatting-options).
+If you don't have the permission to push to a repo, you must open a PR and let the authors know about the changes you want to make. This can be done by setting the `--create-pr` option:
 
-## `hf update`
+```bash
+# Create a PR and upload the files to it
+>>> hf upload bigcode/the-stack . . --repo-type dataset --revision refs/pr/104
+https://huggingface.co/datasets/bigcode/the-stack/blob/refs%2Fpr%2F104/
+```
 
-Update the `hf` CLI to the latest version.
+### Upload at regular intervals
 
-**Usage**:
+In some cases, you might want to push regular updates to a repo. For example, this is useful if you're training a model and you want to upload the logs folder every 10 minutes. You can do this using the `--every` option:
 
-```console
-$ hf update [OPTIONS]
+```bash
+# Upload new logs every 10 minutes
+hf upload training-model logs/ --every=10
 ```
-
-**Options**:
 
-* `--help`: Show this message and exit.
+### Specify a commit message
 
-Also accepts the global [formatting options](#formatting-options).
+Use the `--commit-message` and `--commit-description` to set a custom message and description for your commit instead of the default one
 
-## `hf upload`
-
-Upload a file or a folder to the Hub.
+```bash
+>>> hf upload Wauplin/my-cool-model ./models . --commit-message="Epoch 34/50" --commit-description="Val accuracy: 68%. Check tensorboard for more details."
+...
+https://huggingface.co/Wauplin/my-cool-model/tree/main
+```
 
-Folders with many files are split into several commits. If a folder upload is interrupted, re-run the same command
-to resume it.
+### Specify a token
 
-**Usage**:
+To upload files, you must use a token. By default, the token saved locally (using `hf auth login`) will be used. If you want to authenticate explicitly, use the `--token` option:
 
-```console
-$ hf upload [OPTIONS] REPO_ID [LOCAL_PATH] [PATH_IN_REPO]
+```bash
+>>> hf upload Wauplin/my-cool-model ./models . --token=hf_****
+...
+https://huggingface.co/Wauplin/my-cool-model/tree/main
 ```
 
-**Arguments**:
+### Quiet mode
 
-* `REPO_ID`: The ID of the repo (e.g. `username/repo-name` or `spaces/username/repo-name`).  [required]
-* `[LOCAL_PATH]`: Local path to the file or folder to upload. Wildcard patterns are supported. Defaults to current directory.
-* `[PATH_IN_REPO]`: Path of the file or folder in the repo. Defaults to the relative path of the file or folder.
+By default, the `hf upload` command will be verbose. It will print details such as warning messages, information about the uploaded files, and progress bars. If you want to silence all of this, use the `--quiet` option. Only the last line (i.e. the URL to the uploaded files) is printed. This can prove useful if you want to pass the output to another command in a script.
 
-**Options**:
-
-* `--type, --repo-type [model|dataset|space|kernel]`: The type of repository (model, dataset, space, or kernel).  [default: (model)]
-* `--revision TEXT`: Git revision id which can be a branch name, a tag, or a commit hash.
-* `--private / --no-private`: Whether to create a private repo if repo doesn't exist on the Hub. Ignored if the repo already exists.
-* `--include TEXT`: Glob patterns to match files to upload.
-* `--exclude TEXT`: Glob patterns to exclude from files to upload.
-* `--delete TEXT`: Glob patterns for file to be deleted from the repo while committing.
-* `--commit-message TEXT`: The summary / title / first line of the generated commit.
-* `--commit-description TEXT`: The description of the generated commit.
-* `--create-pr / --no-create-pr`: Whether to upload content as a new Pull Request.  [default: no-create-pr]
-* `--every FLOAT`: If set, a background job is scheduled to create commits every `every` minutes.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+```bash
+>>> hf upload Wauplin/my-cool-model ./models . --quiet
+https://huggingface.co/Wauplin/my-cool-model/tree/main
+```
 
-Also accepts the global [formatting options](#formatting-options).
+## hf buckets
 
-Examples
-  $ hf upload my-cool-model . .
-  $ hf upload Wauplin/my-cool-model ./models/model.safetensors
-  $ hf upload Wauplin/my-cool-dataset ./data /train --repo-type=dataset
-  $ hf upload Wauplin/my-cool-model ./models . --commit-message="Epoch 34/50" --commit-description="Val accuracy: 68%"
-  $ hf upload bigcode/the-stack . . --repo-type dataset --create-pr
+Use `hf buckets` to manage buckets on the Hugging Face Hub. Buckets provide S3-like object storage on Hugging Face, powered by the Xet storage backend. Unlike repositories (which are git-based and track file history), buckets are remote object storage containers designed for large-scale files with content-addressable deduplication. They are designed for use cases where you need simple, fast, mutable storage such as storing training checkpoints, logs, intermediate artifacts, or any large collection of files that doesn't need version control. In the examples below, we will walk through the most common use cases. For a complete guide, see the [Buckets guide](./buckets).
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+### Create a bucket
 
-## `hf version`
+To create a new bucket, use `hf buckets create`. The bucket will be created under your namespace by default:
 
-Print information about the hf version.
+```bash
+>>> hf buckets create my-bucket
+```
 
-**Usage**:
+You can also create a private bucket using the `--private` flag:
 
-```console
-$ hf version [OPTIONS]
+```bash
+>>> hf buckets create my-bucket --private
 ```
-
-**Options**:
 
-* `--help`: Show this message and exit.
+### List and inspect buckets
 
-Also accepts the global [formatting options](#formatting-options).
+To list all your buckets, use `hf buckets list` (or its shorthand `hf buckets ls`). You can also list buckets in a specific organization:
 
-## `hf webhooks`
+```bash
+>>> hf buckets list
+ID                   PRIVATE       SIZE TOTAL_FILES CREATED_AT
+-------------------- ------- ---------- ----------- ----------
+username/my-bucket                   32           5 2026-02-16
+username/checkpoints         117609095         700 2026-02-13
+username/logs                321757477        2000 2026-02-13
 
-Manage webhooks on the Hub.
+# Human-readable sizes
+>>> hf buckets list -h
+ID                   PRIVATE     SIZE TOTAL_FILES CREATED_AT
+-------------------- ------- -------- ----------- ----------
+username/my-bucket               32 B           5 2026-02-16
+username/checkpoints         117.6 MB         700 2026-02-13
+username/logs                321.8 MB        2000 2026-02-13
 
-**Usage**:
+# List buckets in a specific namespace
+>>> hf buckets ls my-org
 
-```console
-$ hf webhooks [OPTIONS] COMMAND [ARGS]...
+# Filter buckets by name
+>>> hf buckets list --search "checkpoint"
 ```
 
-**Options**:
+To get detailed information about a specific bucket (returned as JSON), use `hf buckets info`:
 
-* `--help`: Show this message and exit.
-
-**Commands**:
-
-* `create`: Create a new webhook.
-* `delete`: Delete a webhook permanently.
-* `disable`: Disable an active webhook.
-* `enable`: Enable a disabled webhook.
-* `info`: Show full details for a single webhook.
-* `list`: List all webhooks for the current user. [alias: ls]
-* `update`: Update an existing webhook.
-
-### `hf webhooks create`
+```bash
+>>> hf buckets info username/my-bucket
+{
+  "id": "username/my-bucket",
+  "private": false,
+  "created_at": "2026-02-16T15:28:32+00:00",
+  "size": 32,
+  "total_files": 5
+}
+```
 
-Create a new webhook.
+### Change bucket visibility
 
-Provide either --url (to ping a remote server) or --job-id (to trigger a Job), but not both.
-The source Job's secrets are not copied to the webhook: pass them again with --secrets / --secrets-file.
+To switch a bucket between private and public, use `hf buckets settings`:
 
-**Usage**:
+```bash
+# Make a bucket private
+>>> hf buckets settings username/my-bucket --private
 
-```console
-$ hf webhooks create [OPTIONS]
+# Make it public again
+>>> hf buckets settings username/my-bucket --public
 ```
 
-**Options**:
+### Delete a bucket
 
-* `--watch TEXT`: Item to watch, in 'type:name' format (e.g. 'model:bert-base-uncased'). Repeatable.  [required]
-* `--url TEXT`: URL to send webhook payloads to. Mutually exclusive with --job-id.
-* `--job-id TEXT`: ID of a Job to trigger (from job.id) instead of pinging a URL. Mutually exclusive with --url.
-* `--domain [repo|discussion]`: Domain to watch: 'repo' or 'discussion'. Repeatable. Defaults to all domains.
-* `--secret TEXT`: Optional secret used to sign webhook payloads.
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+To delete a bucket, use `hf buckets delete`. You will be prompted for confirmation unless you pass `--yes`:
 
-Also accepts the global [formatting options](#formatting-options).
+```bash
+>>> hf buckets delete username/my-bucket --yes
+```
 
-Examples
-  $ hf webhooks create --url https://example.com/hook --watch model:bert-base-uncased
-  $ hf webhooks create --url https://example.com/hook --watch org:HuggingFace --watch model:gpt2 --domain repo
-  $ hf webhooks create --job-id 687f911eaea852de79c4a50a --watch user:julien-c
-  $ hf webhooks create --job-id 687f911eaea852de79c4a50a --watch bucket:my-org/my-bucket --secrets HF_TOKEN
+### Remove files
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+Use `hf buckets remove` (or its shorthand `hf buckets rm`) to remove files from a bucket.
 
-### `hf webhooks delete`
+To remove a single file, specify its path:
 
-Delete a webhook permanently.
+```bash
+>>> hf buckets rm username/my-bucket/old-model.bin
+```
 
-**Usage**:
+To remove all files under a prefix, use `--recursive`:
 
-```console
-$ hf webhooks delete [OPTIONS] WEBHOOK_ID
+```bash
+>>> hf buckets rm username/my-bucket/logs/ --recursive
 ```
 
-**Arguments**:
+You can also target all files in a bucket without a prefix:
 
-* `WEBHOOK_ID`: The ID of the webhook to delete.  [required]
+```bash
+>>> hf buckets rm username/my-bucket --recursive --include "*.tmp"
+```
 
-**Options**:
+Use `--dry-run` to preview what would be deleted without actually deleting anything:
 
-* `-y, --yes`: Skip confirmation prompt.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+```bash
+>>> hf buckets rm username/my-bucket/checkpoints/ --recursive --dry-run
+```
 
-Also accepts the global [formatting options](#formatting-options).
+### Browse files
 
-Examples
-  $ hf webhooks delete abc123
-  $ hf webhooks delete abc123 --yes
+Use `hf buckets list` with a bucket ID to list files in a bucket:
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+```bash
+>>> hf buckets list username/my-bucket
+        2048  2026-01-15 10:30:00  big.bin
+           5  2026-01-15 10:30:00  file.txt
+              2026-01-15 10:30:00  sub/
+```
 
-### `hf webhooks disable`
+Add `-R` for a recursive listing and `-h` for human-readable file sizes and short dates. You can also display an ASCII tree view with `--tree`, or use `--tree --quiet` for a clean tree without metadata:
 
-Disable an active webhook.
+```bash
+# Recursive with human-readable sizes
+>>> hf buckets list username/my-bucket -R -h
+      2.0 KB         Jan 15 10:30  big.bin
+         5 B         Jan 15 10:30  file.txt
+        14 B         Jan 15 10:30  sub/nested.txt
+         4 B         Jan 15 10:30  sub/deep/file.txt
 
-**Usage**:
+# Tree with human-readable sizes
+>>> hf buckets list username/my-bucket --tree -h -R
+2.0 KB  Jan 15 10:30  ├── big.bin
+   5 B  Jan 15 10:30  ├── file.txt
+                      └── sub/
+                          ├── deep/
+   4 B  Jan 15 10:30  │       └── file.txt
+  14 B  Jan 15 10:30  └── nested.txt
 
-```console
-$ hf webhooks disable [OPTIONS] WEBHOOK_ID
+# Clean tree without metadata
+>>> hf buckets list username/my-bucket --tree --quiet -R
+├── big.bin
+├── file.txt
+└── sub/
+    ├── deep/
+    │   └── file.txt
+    └── nested.txt
 ```
-
-**Arguments**:
-
-* `WEBHOOK_ID`: The ID of the webhook to disable.  [required]
-
-**Options**:
 
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+To filter by prefix, append the prefix to the bucket path:
 
-Also accepts the global [formatting options](#formatting-options).
+```bash
+>>> hf buckets list username/my-bucket/sub -R
+```
 
-Examples
-  $ hf webhooks disable abc123
+### Copy files
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+Use `hf cp` to copy a single file between your local machine, repositories, and buckets. The source and destination can each be a local path, an `hf://` URI (repo or bucket), or `-` (stdin/stdout).
 
-### `hf webhooks enable`
+> [!TIP]
+> `hf cp` accepts both repositories and buckets. The grouped commands restrict the remote endpoint: use `hf repos cp` for a repository or `hf buckets cp` for a bucket. For downloads, the source determines which command to use. For uploads and copies between Hub locations, use the destination.
 
-Enable a disabled webhook.
+To upload a file (local → repo or bucket):
 
-**Usage**:
+```bash
+# To a repository
+>>> hf cp ./model.safetensors hf://username/my-model/model.safetensors
 
-```console
-$ hf webhooks enable [OPTIONS] WEBHOOK_ID
+# To a bucket (uses the local filename when the destination ends with /)
+>>> hf cp ./data.csv hf://buckets/username/my-bucket/logs/
 ```
-
-**Arguments**:
 
-* `WEBHOOK_ID`: The ID of the webhook to enable.  [required]
+To download a file (repo or bucket → local):
 
-**Options**:
+```bash
+# From a repository
+>>> hf cp hf://datasets/username/my-dataset@refs/pr/1/data.csv ./data.csv
 
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+# From a bucket, to the current directory (destination omitted)
+>>> hf cp hf://buckets/username/my-bucket/config.json
+```
 
-Also accepts the global [formatting options](#formatting-options).
+You can also stream to stdout or from stdin using `-`:
 
-Examples
-  $ hf webhooks enable abc123
+```bash
+# Download to stdout
+>>> hf cp hf://buckets/username/my-bucket/config.json - | jq .
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+# Upload from stdin
+>>> echo "hello" | hf cp - hf://username/my-model/hello.txt
+```
 
-### `hf webhooks info`
+To copy between two locations on the Hub (repo/bucket → repo/bucket):
 
-Show full details for a single webhook.
+```bash
+# Repo to repo
+>>> hf cp hf://username/source-model/config.json hf://username/dest-model/config.json
 
-**Usage**:
+# Repo to bucket
+>>> hf cp hf://datasets/username/my-dataset/data/train/ hf://buckets/username/my-bucket/datasets/train/
 
-```console
-$ hf webhooks info [OPTIONS] WEBHOOK_ID
+# Bucket to bucket
+>>> hf cp hf://buckets/username/source-bucket/logs/ hf://buckets/username/archive-bucket/logs/
 ```
 
-**Arguments**:
+When copying folders between two Hub locations, a trailing `/` on the source path controls whether the folder itself is nested or only its contents are copied (rsync-style):
 
-* `WEBHOOK_ID`: The ID of the webhook.  [required]
+```bash
+# Without trailing slash: "logs" dir is nested => archive/logs/...
+>>> hf cp hf://buckets/username/my-bucket/logs hf://buckets/username/archive-bucket/
 
-**Options**:
-
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
-
-Also accepts the global [formatting options](#formatting-options).
+# With trailing slash: only contents of "logs" are copied => archive/...
+>>> hf cp hf://buckets/username/my-bucket/logs/ hf://buckets/username/archive-bucket/
+```
 
-Examples
-  $ hf webhooks info abc123
+Notes:
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+- `hf cp` copies a single file when a local path is involved. To copy whole directories to/from local, use `hf upload`/`hf download` (repos) or `hf buckets sync` (buckets).
+- Bucket-to-repo copy is not yet supported.
+- Local-to-local copy is not supported (use your shell's `cp`).
+- Copies between two Hub locations only work within the same [storage region](https://huggingface.co/docs/hub/storage-regions).
 
-### `hf webhooks list`
+### Sync directories
 
-List all webhooks for the current user. [alias: ls]
+Use `hf buckets sync` to synchronize directories between your local machine and a bucket. It compares source and destination and transfers only changed files.
 
-**Usage**:
+To upload a local directory to a bucket:
 
-```console
-$ hf webhooks list [OPTIONS]
+```bash
+>>> hf buckets sync ./data hf://buckets/username/my-bucket
 ```
 
-**Options**:
+To download from a bucket to a local directory:
 
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+```bash
+>>> hf buckets sync hf://buckets/username/my-bucket ./data
+```
 
-Also accepts the global [formatting options](#formatting-options).
+Use `--delete` to remove destination files that are not present in the source:
 
-Examples
-  $ hf webhooks ls
-  $ hf webhooks ls --format json
-  $ hf webhooks ls --format quiet
+```bash
+>>> hf buckets sync ./data hf://buckets/username/my-bucket --delete
+```
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+You can filter which files to sync using `--include` and `--exclude` patterns:
 
-### `hf webhooks update`
+```bash
+>>> hf buckets sync ./data hf://buckets/username/my-bucket --include "*.safetensors" --exclude "*.tmp"
+```
 
-Update an existing webhook.
+To only update existing files (skip new ones), use `--existing`. To only create new files (skip existing ones), use `--ignore-existing`:
 
-Provide the complete watched list, domains and destination, including values that have not changed.
-Provide either --url or --job-id.
+```bash
+>>> hf buckets sync ./data hf://buckets/username/my-bucket --existing
+>>> hf buckets sync ./data hf://buckets/username/my-bucket --ignore-existing
+```
 
-Job secrets passed with --secrets replace stored values with the same name; others are kept.
+For extra safety, you can generate a plan for review before executing, and then apply it:
 
-**Usage**:
+```bash
+# Generate a plan
+>>> hf buckets sync ./data hf://buckets/username/my-bucket --plan sync-plan.jsonl
 
-```console
-$ hf webhooks update [OPTIONS] WEBHOOK_ID
+# Review and apply the plan
+>>> hf buckets sync --apply sync-plan.jsonl
 ```
 
-**Arguments**:
+Use `--dry-run` to print the sync plan as JSONL to stdout without executing anything. This is handy for piping into `jq` or other tools:
 
-* `WEBHOOK_ID`: The ID of the webhook to update.  [required]
-
-**Options**:
+```bash
+>>> hf buckets sync ./data hf://buckets/username/my-bucket --dry-run | jq .
+```
 
-* `--watch TEXT`: Complete list of items to watch, in type:name format. Repeatable.  [required]
-* `--domain [repo|discussion]`: Complete list of domains to watch: repo or discussion. Repeatable.  [required]
-* `--url TEXT`: New URL to send webhook payloads to.
-* `--job-id TEXT`: ID of the source Job to trigger (can be the current one). Required with --secrets / --secrets-file.
-* `--secret TEXT`: New secret used to sign webhook payloads.
-* `-s, --secrets TEXT`: Set secret environment variables. Prefer `--secrets SECRET` to read the value from your environment (e.g. `--secrets HF_TOKEN` to pass your Hugging Face token); `--secrets SECRET=value` puts the value in your shell history.
-* `--secrets-file TEXT`: Read in a file of secret environment variables. Use `-` to read them from stdin.
-* `--token TEXT`: A User Access Token generated from https://huggingface.co/settings/tokens.
-* `--help`: Show this message and exit.
+> [!TIP]
+> `hf sync` is a convenient top-level alias for `hf buckets sync`. See the [Buckets guide](./buckets#sync-directories) for full details on all sync options.
 
-Also accepts the global [formatting options](#formatting-options).
+## hf models
 
-Examples
-  $ hf webhooks update abc123 --url https://new-url.com/hook --watch model:gpt2 --domain repo
-  $ hf webhooks update abc123 --url https://example.com/hook --watch user:julien-c --domain repo --secret newsecret
-  $ hf webhooks update abc123 --job-id 687f911eaea852de79c4a50a --watch user:julien-c --domain repo --secrets HF_TOKEN
+Use `hf models` to list models on the Hub and get detailed information about a specific model.
 
-Learn more
-  Use `hf <command> --help` for more information about a command.
-  Read the documentation at https://huggingface.co/docs/huggingface_hub/en/guides/cli
+### List models
 
-### Cache-system reference
-https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/cache.md
+```bash
+# List trending models
+>>> hf models ls

@@ -1,133 +1,45 @@
-# Understand caching
+# Cache-system reference
 
-`huggingface_hub` uses a local file-based cache to store individual files downloaded from the Hub and avoid downloading unchanged files again when a repo gets updated. In addition, `hf_xet` stores a shard cache and staging data to optimize uploads (see [Xet caching](#xet-caching)).
+The caching system was updated in v0.8.0 to become the central cache-system shared
+across libraries that depend on the Hub. Read the [cache-system guide](../guides/manage-cache)
+for a detailed presentation of caching at HF.
 
-> [!TIP]
-> This guide covers the Python-specific cache management tools provided by `huggingface_hub`. For a language-agnostic overview of how the Hugging Face Hub cache system works, see the [Hub documentation on local caching](https://huggingface.co/docs/hub/local-cache).
+## Helpers
 
-## File-based caching
+### try_to_load_from_cache[[huggingface_hub.try_to_load_from_cache]]
 
-The Hugging Face Hub cache-system is designed to be the central cache shared across libraries
-that depend on the Hub. It has been updated in v0.8.0 to prevent re-downloading same files
-between revisions.
+#### huggingface_hub.try_to_load_from_cache[[huggingface_hub.try_to_load_from_cache]]
 
-The caching system is designed as follows:
-
-```
-<CACHE_DIR>
-├─ <MODELS>
-├─ <DATASETS>
-├─ <SPACES>
-├─ <KERNELS>
+```python
+huggingface_hub.try_to_load_from_cache(repo_id: str, filename: str, cache_dir: str | pathlib.Path | None = None, revision: str | None = None, repo_type: str | None = None)
 ```
 
-The default `<CACHE_DIR>` is `~/.cache/huggingface/hub`. However, it is customizable with the `cache_dir` argument on all methods, or by specifying either `HF_HOME` or `HF_HUB_CACHE` environment variable.
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/file_download.py#L1555)
 
-Models, datasets, spaces and kernels share a common root. Each of these repositories contains the
-repository type, the namespace (organization or username) if it exists and the
-repository name:
+**Parameters:**
 
-```
-<CACHE_DIR>
-├─ models--julien-c--EsperBERTo-small
-├─ models--lysandrejik--arxiv-nlp
-├─ models--bert-base-cased
-├─ datasets--glue
-├─ datasets--huggingface--DataMeasurementsFiles
-├─ spaces--dalle-mini--dalle-mini
-```
+cache_dir (`str` or `os.PathLike`) : The folder where the cached files lie.
 
-It is within these folders that all files will now be downloaded from the Hub. Caching ensures that
-a file isn't downloaded twice if it already exists and wasn't updated; but if it was updated,
-and you're asking for the latest file, then it will download the latest file (while keeping
-the previous file intact in case you need it again).
+repo_id (`str`) : The ID of the repo on huggingface.co.
 
-In order to achieve this, all folders contain the same skeleton:
+filename (`str`) : The filename to look for inside `repo_id`.
 
-```
-<CACHE_DIR>
-├─ datasets--glue
-│  ├─ refs
-│  ├─ blobs
-│  ├─ snapshots
-│  ├─ trees
-...
-```
+revision (`str`, *optional*) : The specific model version to use. Will default to `"main"` if it's not provided and no `commit_hash` is provided either.
 
-Each folder is designed to contain the following:
+repo_type (`str`, *optional*) : The type of the repository. Will default to `"model"`.
 
-### Refs
+**Returns:** `Optional[str]` or `_CACHED_NO_EXIST`
 
-The `refs` folder contains files which indicates the latest revision of the given reference. For example,
-if we have previously fetched a file from the `main` branch of a repository, the `refs`
-folder will contain a file named `main`, which will itself contain the commit identifier of the current head.
+Will return `None` if the file was not cached. Otherwise:
+- The exact path to the cached file if it's found in the cache
+- A special value `_CACHED_NO_EXIST` if the file does not exist at the given commit hash and this fact was
+  cached.
 
-If the latest commit of `main` has `aaaaaa` as identifier, then it will contain `aaaaaa`.
+Explores the cache to return the latest cached file for a given revision if found.
 
-If that same branch gets updated with a new commit, that has `bbbbbb` as an identifier, then
-re-downloading a file from that reference will update the `refs/main` file to contain `bbbbbb`.
+This function will not raise any exception if the file in not cached.
 
-### Blobs
-
-The `blobs` folder contains the actual files that we have downloaded. The name of each file is their hash.
-
-### Snapshots
-
-The `snapshots` folder contains symlinks to the blobs mentioned above. It is itself made up of several folders:
-one per known revision!
-
-In the explanation above, we had initially fetched a file from the `aaaaaa` revision, before fetching a file from
-the `bbbbbb` revision. In this situation, we would now have two folders in the `snapshots` folder: `aaaaaa`
-and `bbbbbb`.
-
-In each of these folders, live symlinks that have the names of the files that we have downloaded. For example,
-if we had downloaded the `README.md` file at revision `aaaaaa`, we would have the following path:
-
-```
-<CACHE_DIR>/<REPO_NAME>/snapshots/aaaaaa/README.md
-```
-
-That `README.md` file is actually a symlink linking to the blob that has the hash of the file.
-
-By creating the skeleton this way we open the mechanism to file sharing: if the same file was fetched in
-revision `bbbbbb`, it would have the same hash and the file would not need to be re-downloaded.
-
-### Trees
-
-The `trees` folder caches the list of files that a repository contains at a given commit. A commit is immutable, so its file list never changes. This means the list can be cached forever without ever needing to be checked again against the Hub.
-
-Each cached list is named after a commit hash and stored as a JSON file, for example `trees/aaaaaa.json`. For every file in the repository at that commit, it records what is needed to download the file: its path, its size and its hash. This is the same information the Hub would otherwise return, but it normally costs one network call per file to fetch it.
-
-This cache is written by [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download). The first time you download a commit, the file list is fetched once and saved here. The next time you download the same commit, the list is read from disk instead of being fetched again. As a result, re-running a download when everything is already cached costs a single network call: the one needed to resolve the branch or tag name into a commit hash.
-
-Both [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) and [hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) read this cache to avoid network calls. When you download a file with a commit hash as revision (this is exactly what [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) does internally for every file), the download metadata is read from the cached file list and the per-file network call is skipped. This means a [hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) for a single file also benefits from a file list that an earlier [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) saved for the same commit.
-
-Because the cached file list describes exactly what a commit should contain, [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) can also tell whether a local snapshot is complete. If the Hub cannot be reached (you are offline, the connection fails, or you passed `local_files_only=True`) and some expected files are missing from the local snapshot, [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) raises [IncompleteSnapshotError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.IncompleteSnapshotError) instead of returning a partial folder. Before this, an incomplete snapshot was returned silently, which could leave you working with missing files without knowing it. Files excluded by `allow_patterns` or `ignore_patterns` are not counted as missing. The exception exposes the path to the incomplete snapshot via its `snapshot_path` attribute, so you can still locate the partially cached files if needed.
-
-### .no_exist (advanced)
-
-In addition to the `blobs`, `refs` and `snapshots` folders, you might also find a `.no_exist` folder
-in your cache. This folder keeps track of files that you've tried to download once but don't exist
-on the Hub. Its structure is the same as the `snapshots` folder with 1 subfolder per known revision:
-
-```
-<CACHE_DIR>/<REPO_NAME>/.no_exist/aaaaaa/config_that_does_not_exist.json
-```
-
-Unlike the `snapshots` folder, files are simple empty files (no symlinks). In this example,
-the file `"config_that_does_not_exist.json"` does not exist on the Hub for the revision `"aaaaaa"`.
-As it only stores empty files, this folder is neglectable in term of disk usage.
-
-So now you might wonder, why is this information even relevant?
-In some cases, a framework tries to load optional files for a model. Saving the non-existence
-of optional files makes it faster to load a model as it saves 1 HTTP call per possible optional file.
-This is for example the case in `transformers` where each tokenizer can support additional files.
-The first time you load the tokenizer on your machine, it will cache which optional files exist (and
-which doesn't) to make the loading time faster for the next initializations.
-
-To test if a file is cached locally (without making any HTTP request), you can use the [try_to_load_from_cache()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.try_to_load_from_cache)
-helper. It will either return the filepath (if exists and cached), the object `_CACHED_NO_EXIST` (if non-existence
-is cached) or `None` (if we don't know).
+Example:
 
 ```python
 from huggingface_hub import try_to_load_from_cache, _CACHED_NO_EXIST
@@ -144,247 +56,54 @@ else:
     ...
 ```
 
-### In practice
+### cached_assets_path[[huggingface_hub.cached_assets_path]]
 
-In practice, your cache should look like the following tree:
+#### huggingface_hub.cached_assets_path[[huggingface_hub.cached_assets_path]]
 
-```text
-    [  96]  .
-    └── [ 160]  models--julien-c--EsperBERTo-small
-        ├── [ 160]  blobs
-        │   ├── [321M]  403450e234d65943a7dcf7e05a771ce3c92faa84dd07db4ac20f592037a1e4bd
-        │   ├── [ 398]  7cb18dc9bafbfcf74629a4b760af1b160957a83e
-        │   └── [1.4K]  d7edf6bd2a681fb0175f7735299831ee1b22b812
-        ├── [  96]  refs
-        │   └── [  40]  main
-        ├── [ 128]  snapshots
-        │   ├── [ 128]  2439f60ef33a0d46d85da5001d52aeda5b00ce9f
-        │   │   ├── [  52]  README.md -> ../../blobs/d7edf6bd2a681fb0175f7735299831ee1b22b812
-        │   │   └── [  76]  pytorch_model.bin -> ../../blobs/403450e234d65943a7dcf7e05a771ce3c92faa84dd07db4ac20f592037a1e4bd
-        │   └── [ 128]  bbc77c8132af1cc5cf678da3f1ddf2de43606d48
-        │       ├── [  52]  README.md -> ../../blobs/7cb18dc9bafbfcf74629a4b760af1b160957a83e
-        │       └── [  76]  pytorch_model.bin -> ../../blobs/403450e234d65943a7dcf7e05a771ce3c92faa84dd07db4ac20f592037a1e4bd
-        └── [  96]  trees
-            ├── [ 521]  2439f60ef33a0d46d85da5001d52aeda5b00ce9f.json
-            └── [ 521]  bbc77c8132af1cc5cf678da3f1ddf2de43606d48.json
+```python
+huggingface_hub.cached_assets_path(library_name: str, namespace: str = 'default', subfolder: str = 'default', assets_dir: str | pathlib.Path | None = None)
 ```
 
-### CACHEDIR.TAG
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_assets.py#L19)
 
-`huggingface_hub` automatically creates a
-[`CACHEDIR.TAG`](https://bford.info/cachedir/) file inside the cache directory. This
-tag follows the *Cache Directory Tagging Standard* and tells backup tools (e.g. Borg,
-restic, rsync) that the directory contains re-downloadable cache data and can safely be
-excluded from backups.
+**Parameters:**
 
-### Limitations
+library_name (`str`) : Name of the library that will manage the cache folder. Example: `"dataset"`.
 
-In order to have an efficient cache-system, `huggingface-hub` uses symlinks. However,
-symlinks are not supported on all machines. This is a known limitation especially on
-Windows. When this is the case, `huggingface_hub` does not use the `blobs/` directory but
-directly stores the files in the `snapshots/` directory instead. This workaround allows
-users to download and cache files from the Hub exactly the same way. Tools to inspect
-and delete the cache (see below) are also supported. However, the cache-system is less
-efficient as a single file might be downloaded several times if multiple revisions of
-the same repo are downloaded.
+namespace (`str`, *optional*, defaults to "default") : Namespace to which the data belongs. Example: `"SQuAD"`.
 
-If you want to benefit from the symlink-based cache-system on a Windows machine, you
-either need to [activate Developer Mode](https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development)
-or to run Python as an administrator.
+subfolder (`str`, *optional*, defaults to "default") : Subfolder in which the data will be stored. Example: `extracted`.
 
-If you want to proactively use the no-symlink cache mode (e.g. on a shared filesystem that doesn't handle symlinks
-well), you can set the [`HF_HUB_DISABLE_SYMLINKS`](../package_reference/environment_variables#hfhubdisablesymlinks) environment variable to `1`. Files will be copied into `snapshots/`
-directly instead of symlinking to `blobs/`.
+assets_dir (`str`, `Path`, *optional*) : Path to the folder where assets are cached. This must not be the same folder where Hub files are cached. Defaults to `HF_HOME / "assets"` if not provided. Can also be set with `HF_ASSETS_CACHE` environment variable.
 
-When symlinks are not supported, a warning message is displayed to the user to alert
-them they are using a degraded version of the cache-system. This warning can be disabled
-by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable to true.
+**Returns:**
 
-### Shared blobs across repos
+Path to the cache folder (`Path`).
 
-By default, Xet files are also deduplicated across repos. A Xet file downloaded through `hf_xet` is stored once at `<CACHE_DIR>/blobs/<prefix>/<xet_hash>`, and the repo's `blobs/<etag>` entry is a relative symlink to it. When another repo needs the same file, it gets a symlink instead of a download: no bytes are transferred and no extra space is used. The snapshot layout does not change. A marker file identifies the store, so a `blobs` directory that was not created by `huggingface_hub` is never touched.
+Return a folder path to cache arbitrary files.
 
-Each shared file has a `<xet_hash>.refs` manifest listing the repo blobs that use it. `hf cache rm` reads it to check only the shared files affected by a deletion, and `hf cache prune` removes shared files that no cached repo uses anymore. The manifest is only a hint: every entry is checked against the filesystem, and a file with missing or unreadable metadata is kept. Cleanup prefers leaving reclaimable data behind over breaking a valid cache entry.
+`huggingface_hub` provides a canonical folder path to store assets. This is the
+recommended way to integrate cache in a downstream library as it will benefit from
+the builtins tools to scan and delete the cache properly.
 
-Per-repo sizes stay logical, so a shared file is counted for every repo that uses it. The cache-wide `size_on_disk` is physical: each shared file is counted once, including files no repo uses anymore.
+The distinction is made between files cached from the Hub and assets. Files from the
+Hub are cached in a git-aware manner and entirely managed by `huggingface_hub`. See
+[related documentation](https://huggingface.co/docs/huggingface_hub/how-to-cache).
+All other files that a downstream library caches are considered to be "assets"
+(files downloaded from external sources, extracted from a .tar archive, preprocessed
+for training,...).
 
-Older clients (`huggingface_hub`, `huggingface.js`, `hf-hub`, `llama.cpp`, and anything that follows symlinks) keep reading and downloading normally, in the same repo folders. Two limitations:
-- `huggingface_hub<=1.31` leaves a deleted repo's shared files in the store, where `hf cache ls` flags them and `hf cache prune` removes them. Other clients' cache deletion tools may instead delete a shared file still used by other repos; affected files are re-downloaded on next use. Use an up-to-date `huggingface_hub` for `hf cache rm`, `hf cache prune`, and programmatic deletion.
-- Their cache scanners may report the top-level `blobs` directory as an unknown entry.
+Once the folder path is generated, it is guaranteed to exist and to be a directory.
+The path is based on 3 levels of depth: the library name, a namespace and a
+subfolder. Those 3 levels grants flexibility while allowing `huggingface_hub` to
+expect folders when scanning/deleting parts of the assets cache. Within a library,
+it is expected that all namespaces share the same subset of subfolder names but this
+is not a mandatory rule. The downstream library has then full control on which file
+structure to adopt within its cache. Namespace and subfolder are optional (would
+default to a `"default/"` subfolder) but library name is mandatory as we want every
+downstream library to manage its own cache.
 
-The store requires the symlink-based cache layout and is disabled by `HF_HUB_DISABLE_XET=1`. Any failure to share a file, such as an unsupported filesystem, a permission error, or a pre-existing unmarked `blobs` directory, silently falls back to regular repo-local storage. Set [`HF_HUB_DISABLE_SHARED_BLOBS=1`](../package_reference/environment_variables#hfhubdisablesharedblobs) to opt out entirely.
-
-## Pin a revision (advanced)
-
-> [!TIP]
-> If you are integrating the Hub in an ML library, a single [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download) call is still the recommended approach: it resolves the revision once, downloads everything in parallel and caches the file listing. What follows is only useful for complex libraries that download and load many components separately (config, weights, tokenizer, processor, adapters, ...) and cannot use a single call.
-
-When a library downloads several files one by one, each call has to resolve `revision="main"` into a commit hash again. This costs one HTTP call per file and, worse, two calls made a few seconds apart can land on two different commits if the repo is updated in between.
-
-[HfApi.resolve_revision()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision) resolves the revision once and returns a [ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision):
-
-```py
->>> from huggingface_hub import resolve_revision
->>> revision = resolve_revision("openai-community/gpt2")
->>> revision
-ResolvedRevision(initial=None, resolved='607a30d783dfa663caf39e06633721c8d4cfcd7e')
-```
-
-[ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision) is a `str` subclass, so it can be passed to any `huggingface_hub` method taking a `revision` argument. Its string value is what the user initially requested (`"main"` here, hence readable error messages), while `.resolved` holds the commit hash:
-
-```py
->>> revision == "main"
-True
->>> revision.resolved
-'607a30d783dfa663caf39e06633721c8d4cfcd7e'
-```
-
-Download helpers ([hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download), [snapshot_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.snapshot_download), [get_cached_repo_tree()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.get_cached_repo_tree)) detect a [ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision) and use the commit hash directly. Every file is guaranteed to come from the same commit, and once the files are cached no HTTP call is needed at all:
-
-```py
->>> from huggingface_hub import hf_hub_download
->>> config = hf_hub_download("openai-community/gpt2", "config.json", revision=revision)
->>> weights = hf_hub_download("openai-community/gpt2", "model.safetensors", revision=revision)
-```
-
-The `revision` -> `commit hash` mapping is also written to the `refs/` folder of the cache (see [Refs](#refs)). This means that if the Hub cannot be reached later on (offline mode, connection error, timeout, Hub downtime), [HfApi.resolve_revision()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision) transparently falls back to the cached value. If nothing is cached either, a [RevisionResolutionError](/docs/huggingface_hub/v2.5.0/en/package_reference/utilities#huggingface_hub.errors.RevisionResolutionError) is raised.
-
-A commit hash only means something for the repo it was resolved against, and download helpers use it as is. So a [ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision) must only be passed to the repo it was resolved for. If a library also downloads from another repo (a base model, an adapter, a component living in its own repo, ...), it needs a revision resolved for that repo. Just pass the [ResolvedRevision](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.ResolvedRevision) back to [HfApi.resolve_revision()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.resolve_revision): it remembers which repo it belongs to and resolves the revision initially requested (`"main"` here) again for the new repo.
-
-```py
->>> other_revision = resolve_revision("openai-community/gpt2-medium", revision=revision)  # resolves "main" again
->>> other_revision.resolved
-'6dcaa7a952f72f9298047fd5137cd6e4f05f41da'
->>> config = hf_hub_download("openai-community/gpt2-medium", "config.json", revision=other_revision)
-```
-
-## Xet caching
-
-To provide more efficient uploads, `hf_xet` adds a `xet` directory to the existing `huggingface_hub` cache. It stores shards (a data structure that maps files to chunks) and staging data used for upload deduplication and resumption. For more information on the Xet Storage system, see this [section](https://huggingface.co/docs/hub/xet/index).
-
-`hf_xet` no longer uses a local chunk cache for downloads. Setting `HF_XET_CHUNK_CACHE_SIZE_BYTES` does not enable one. Downloaded files are still cached in the [file-based cache](#file-based-caching).
-
-The `xet` directory, located at `~/.cache/huggingface/xet` by default, can be configured with [`HF_XET_CACHE`](../package_reference/environment_variables#hfxetcache). It has the following structure:
-
-```bash
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ shard-cache
-│  │  ├─ staging
-```
-
-The `environment_identifier` directory is an encoded string (it may appear on your machine as `https___cas_serv-tGqkUaZf_CBPHQ6h`). This is used during development allowing for local and production versions of the cache to exist alongside each other simultaneously. It is also used when downloading from repositories that reside in different [storage regions](https://huggingface.co/docs/hub/storage-regions). You may see multiple such entries in the `xet` directory, each corresponding to a different environment, but their internal structure is the same. 
-
-The internal directories serve the following purposes:
-* `shard-cache` contains cached shards that are utilized on the upload path. 
-* `staging` is a workspace designed to support resumable uploads.
-
-These are documented below.
-
-The shard cache and staging data are managed by `hf_xet` as an optimization layer for uploads. To manage downloaded files, use the `huggingface_hub` file-based cache APIs.
-
-### `shard-cache`
-
-This cache is used when uploading content to the Hub. The directory is flat, comprising only of shard files, each using an ID for the shard name. 
-
-```sh
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ shard-cache
-│  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-│  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  ├─ ceeeb7ea4cf6c0a8d395a2cf9c08871211fbbd17b9b5dc1005811845307e6b8f.mdb
-│  │  │  ├─ e8535155b1b11ebd894c908e91a1e14e3461dddd1392695ddc90ae54a548d8b2.mdb
-```
-
-The `shard-cache` contains shards that are:
-
-- Locally generated and successfully uploaded to the CAS
-- Downloaded from CAS as part of the global deduplication algorithm
-
-Shards provide a mapping between files and chunks. During uploads, each file is chunked and the hash of the chunk is saved. Every shard in the cache is then consulted. If a shard contains a chunk hash that is present in the local file being uploaded, then that chunk can be discarded as it is already stored in CAS. 
-
-All shards have an expiration date of 3-4 weeks from when they are downloaded. Shards that are expired are not loaded during upload and are deleted one week after expiration. 
-
-### `staging`
-
-When an upload terminates before the new content has been committed to the repository, you will need to resume the file transfer. However, it is possible that some chunks were successfully uploaded prior to the interruption. 
-
-So that you do not have to restart from the beginning, the `staging` directory acts as a workspace during uploads, storing metadata for successfully uploaded chunks. The `staging` directory has the following shape:
-
-```
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ staging
-│  │  │  ├─ shard-session
-│  │  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  │  ├─ xorb-metadata
-│  │  │  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-```
-
-As files are processed and chunks successfully uploaded, their metadata is stored in `xorb-metadata` as a shard. Upon resuming an upload session, each file is processed again and the shards in this directory are consulted. Any content that was successfully uploaded is skipped, and any new content is uploaded (and its metadata saved). 
-
-Meanwhile, `shard-session` stores file and chunk information for processed files. On successful completion of an upload, the content from these shards is moved to the more persistent `shard-cache`.
-
-### Limits and Limitations
-
-The `shard-cache` has a soft limit of 16GB, configurable through the [`HF_XET_SHARD_CACHE_SIZE_LIMIT`](../package_reference/environment_variables#hfxetshardcachesizelimit) environment variable. There is no high-level API for managing this cache.
-
-The shard cache and staging data are used to optimize uploads. To interact with the assets themselves, it’s recommended that you use the [`huggingface_hub` cache system APIs](https://huggingface.co/docs/huggingface_hub/guides/manage-cache).
-
-If you need to reclaim the space utilized by Xet or need to debug any potential cache-related issues, simply remove the `xet` cache entirely by running `rm -rf ~/<cache_dir>/xet` where `<cache_dir>` is the location of your Hugging Face cache, typically `~/.cache/huggingface`
-
-Example `xet` cache directory tree:
-
-```sh
-<CACHE_DIR>
-├─ xet
-│  ├─ environment_identifier
-│  │  ├─ shard-cache
-│  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-│  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  ├─ ceeeb7ea4cf6c0a8d395a2cf9c08871211fbbd17b9b5dc1005811845307e6b8f.mdb
-│  │  │  ├─ e8535155b1b11ebd894c908e91a1e14e3461dddd1392695ddc90ae54a548d8b2.mdb
-│  │  ├─ staging
-│  │  │  ├─ shard-session
-│  │  │  │  ├─ 906ee184dc1cd0615164a89ed64e8147b3fdccd1163d80d794c66814b3b09992.mdb
-│  │  │  │  ├─ xorb-metadata
-│  │  │  │  │  ├─ 1fe4ffd5cf0c3375f1ef9aec5016cf773ccc5ca294293d3f92d92771dacfc15d.mdb
-```
-
-To learn more about Xet Storage, see this [section](https://huggingface.co/docs/hub/xet/index).
-
-## Caching assets
-
-In addition to caching files from the Hub, downstream libraries often requires to cache
-other files related to HF but not handled directly by `huggingface_hub` (example: file
-downloaded from GitHub, preprocessed data, logs,...). In order to cache those files,
-called `assets`, one can use [cached_assets_path()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.cached_assets_path). This small helper generates paths
-in the HF cache in a unified way based on the name of the library requesting it and
-optionally on a namespace and a subfolder name. The goal is to let every downstream
-libraries manage its assets its own way (e.g. no rule on the structure) as long as it
-stays in the right assets folder. Those libraries can then leverage tools from
-`huggingface_hub` to manage the cache, in particular scanning and deleting parts of the
-assets from a CLI command.
-
-```py
-from huggingface_hub import cached_assets_path
-
-assets_path = cached_assets_path(library_name="datasets", namespace="SQuAD", subfolder="download")
-something_path = assets_path / "something.json" # Do anything you like in your assets folder !
-```
-
-> [!TIP]
-> [cached_assets_path()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.cached_assets_path) is the recommended way to store assets but is not mandatory. If
-> your library already uses its own cache, feel free to use it!
-
-### Assets in practice
-
-In practice, your assets cache should look like the following tree:
-
+Expected tree:
 ```text
     assets/
     └── datasets/
@@ -416,78 +135,43 @@ In practice, your assets cache should look like the following tree:
                 └── (...)
 ```
 
-## Manage your file-based cache
+Example:
+```py
+>>> from huggingface_hub import cached_assets_path
 
-### Inspect your cache
+>>> cached_assets_path(library_name="datasets", namespace="SQuAD", subfolder="download")
+PosixPath('/home/wauplin/.cache/huggingface/extra/datasets/SQuAD/download')
 
-At the moment, cached files are never deleted from your local directory: when you download
-a new revision of a branch, previous files are kept in case you need them again.
-Therefore it can be useful to inspect your cache directory in order to know which repos
-and revisions are taking the most disk space. `huggingface_hub` provides helpers you can
-use from the `hf` CLI or from Python.
+>>> cached_assets_path(library_name="datasets", namespace="SQuAD", subfolder="extracted")
+PosixPath('/home/wauplin/.cache/huggingface/extra/datasets/SQuAD/extracted')
 
-**Inspect cache from the terminal**
+>>> cached_assets_path(library_name="datasets", namespace="Helsinki-NLP/tatoeba_mt")
+PosixPath('/home/wauplin/.cache/huggingface/extra/datasets/Helsinki-NLP--tatoeba_mt/default')
 
-Run `hf cache ls` to explore what is stored locally. By default the command aggregates
-information by repository:
-
-```text
-➜ hf cache ls
-ID                                   SIZE   LAST_ACCESSED LAST_MODIFIED REFS
------------------------------------- ------- ------------- ------------- -------------------
-dataset/glue                         116.3K 4 days ago     4 days ago     2.4.0 main 1.17.0
-dataset/google/fleurs                 64.9M 1 week ago     1 week ago     main refs/pr/1
-model/Jean-Baptiste/camembert-ner    441.0M 2 weeks ago    16 hours ago   main
-model/bert-base-cased                  1.9G 1 week ago     2 years ago
-model/t5-base                          10.1K 3 months ago   3 months ago   main
-model/t5-small                        970.7M 3 days ago     3 days ago     main refs/pr/1
-
-Found 6 repo(s) for a total of 12 revision(s) and 3.4G on disk.
+>>> cached_assets_path(library_name="datasets", assets_dir="/tmp/tmp123456")
+PosixPath('/tmp/tmp123456/datasets/default/default')
 ```
 
-Add `--revisions` to list every cached snapshot and chain filters to focus on what
-matters. Filters understand human-friendly sizes and durations, so expressions such as
-`size>1GB` or `accessed>30d` work out of the box:
+### scan_cache_dir[[huggingface_hub.scan_cache_dir]]
 
-```text
-➜ hf cache ls --revisions --filter "size>1GB" --filter "accessed>30d"
-ID                                   REVISION            SIZE   LAST_MODIFIED REFS
------------------------------------- ------------------ ------- ------------- -------------------
-model/bert-base-cased                6d1d7a1a2a6cf4c2    1.9G  2 years ago
-model/t5-small                       1c610f6b3f5e7d8a    1.1G  3 months ago  main
+#### huggingface_hub.scan_cache_dir[[huggingface_hub.scan_cache_dir]]
 
-Found 2 repo(s) for a total of 2 revision(s) and 3.0G on disk.
+```python
+huggingface_hub.scan_cache_dir(cache_dir: str | pathlib.Path | None = None)
 ```
 
-Need machine-friendly output? Use `--format json` to get structured objects.
-Alternatively `--quiet` prints only identifiers (one
-per line) so you can pipe them into other tooling. Use `--sort` to order entries by `accessed`, `modified`, `name`, or `size` (append `:asc` or `:desc` to control order), and `--limit` to restrict results to the top N entries. Combine these options with
-`--cache-dir` when you need to inspect a cache stored outside of `HF_HOME`.
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L680)
 
-**Filter with common shell tools**
+**Parameters:**
 
-Tabular output means you can keep using the tooling you already know. For instance, the
-snippet below finds every cached revision related to `t5-small`:
+cache_dir (`str` or `Path`, `optional`) : Cache directory to cache. Defaults to the default HF cache directory.
 
-```text
-➜ eval "hf cache ls --revisions" | grep "t5-small"
-model/t5-small                       1c610f6b3f5e7d8a    1.1G  3 months ago  main
-model/t5-small                       8f3ad1c90fed7a62    820.1M 2 weeks ago   refs/pr/1
-```
+Scan the entire HF cache-system and return a [~HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) structure.
 
-**Inspect cache from Python**
-
-For a more advanced usage, use [scan_cache_dir()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.scan_cache_dir) which is the python utility called by
-the CLI tool.
-
-You can use it to get a detailed report structured around 4 dataclasses:
-
-- [HFCacheInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo): complete report returned by [scan_cache_dir()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.scan_cache_dir)
-- [CachedRepoInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.CachedRepoInfo): information about a cached repo
-- [CachedRevisionInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.CachedRevisionInfo): information about a cached revision (e.g. "snapshot") inside a repo
-- [CachedFileInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.CachedFileInfo): information about a cached file in a snapshot
-
-Here is a simple usage example. See reference for details.
+Use `scan_cache_dir` in order to programmatically scan your cache-system. The cache
+will be scanned repo by repo. If a repo is corrupted, a [~CorruptedCacheException](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CorruptedCacheException)
+will be thrown internally but captured and returned in the [~HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo)
+structure. Only valid repos get a proper report.
 
 ```py
 >>> from huggingface_hub import scan_cache_dir
@@ -502,23 +186,17 @@ HFCacheInfo(
             repo_path=PosixPath(...),
             size_on_disk=970726914,
             nb_files=11,
-            last_accessed=1662971707.3567169,
-            last_modified=1662971107.3567169,
             revisions=frozenset({
                 CachedRevisionInfo(
                     commit_hash='d78aea13fa7ecd06c29e3e46195d6341255065d5',
                     size_on_disk=970726339,
                     snapshot_path=PosixPath(...),
-                    # No `last_accessed` as blobs are shared among revisions
-                    last_modified=1662971107.3567169,
                     files=frozenset({
                         CachedFileInfo(
                             file_name='config.json',
                             size_on_disk=1197
                             file_path=PosixPath(...),
                             blob_path=PosixPath(...),
-                            blob_last_accessed=1662971707.3567169,
-                            blob_last_modified=1662971107.3567169,
                         ),
                         CachedFileInfo(...),
                         ...
@@ -539,154 +217,427 @@ HFCacheInfo(
 )
 ```
 
-### Verify your cache
+You can also print a detailed report directly from the `hf` command line using:
+```text
+> hf cache ls
+ID                          SIZE     LAST_ACCESSED LAST_MODIFIED REFS
+--------------------------- -------- ------------- ------------- -----------
+dataset/nyu-mll/glue          157.4M 2 days ago    2 days ago    main script
+model/LiquidAI/LFM2-VL-1.6B     3.2G 4 days ago    4 days ago    main
+model/microsoft/UserLM-8b      32.1G 4 days ago    4 days ago    main
 
-`huggingface_hub` can verify that your cached files match the checksums on the Hub. Use `hf cache verify` CLI to validate file consistency for a specific revision of a specific repository:
-
-```bash
->>> hf cache verify meta-llama/Llama-3.2-1B-Instruct
-✅ Verified 13 file(s) for 'meta-llama/Llama-3.2-1B-Instruct' (model) in ~/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B-Instruct/snapshots/9213176726f574b556790deb65791e0c5aa438b6
-  All checksums match.
+Done in 0.0s. Scanned 6 repo(s) for a total of 3.4G.
+Got 1 warning(s) while scanning. Use -vvv to print details.
 ```
-
-Verify a specific cached revision:
-
-```bash
->>> hf cache verify meta-llama/Llama-3.1-8B-Instruct --revision 0e9e39f249a16976918f6564b8830bc894c89659
-```
-
-> [!TIP]
-> Check the [`hf cache verify` CLI reference](../package_reference/cli#hf-cache-verify) for more details about the usage and a complete list of options.
-
-### Clean your cache
-
-Scanning your cache is interesting but what you really want to do next is usually to
-delete some portions to free up some space on your drive. This is possible using the
-`hf cache rm` and `hf cache prune` CLI commands. One can also programmatically use the
-[delete_revisions()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions) and [delete_files()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_files) helpers from the
-[HFCacheInfo](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) object returned when scanning the cache.
-
-**Delete strategy**
-
-To delete some cache, you need to pass a list of revisions to delete. The tool will
-define a strategy to free up the space based on this list. It returns a
-[DeleteCacheStrategy](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) object that describes which files and folders will be deleted.
-The [DeleteCacheStrategy](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) allows give you how much space is expected to be freed.
-Once you agree with the deletion, you must execute it to make the deletion effective. In
-order to avoid discrepancies, you cannot edit a strategy object manually.
-
-The strategy to delete revisions is the following:
-
-- the `snapshot` folder containing the revision symlinks is deleted.
-- blobs files that are targeted only by revisions to be deleted are deleted as well.
-- if a revision is linked to 1 or more `refs`, references are deleted.
-- if all revisions from a repo are deleted, the entire cached repository is deleted.
-
-Deleting individual files with [delete_files()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_files) follows the same logic: the
-snapshot entries are removed, and their blobs are deleted only if no other cached file
-references them. Refs and snapshot folders are kept.
-
-> [!TIP]
-> Revision hashes are unique across all repositories. `hf cache rm` therefore accepts either
-> a repo identifier (for example `model/bert-base-uncased`) or a bare revision hash; when
-> passing a hash you don't need to specify the repo separately.
 
 > [!WARNING]
-> If a revision is not found in the cache, it will be silently ignored. Besides, if a file
-> or folder cannot be found while trying to delete it, a warning will be logged but no
-> error is thrown. The deletion continues for other paths contained in the
-> [DeleteCacheStrategy](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) object.
+> Raises:
+>
+>     `CacheNotFound`
+>       If the cache directory does not exist.
+>
+>     [`ValueError`](https://docs.python.org/3/library/exceptions.html#ValueError)
+>       If the cache directory is a file, instead of a directory.
 
-**Clean cache from the terminal**
+Returns: a [~HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) object.
 
-Use `hf cache rm` to permanently delete repositories or revisions from your cache. Pass
-one or more repo identifiers (for example `model/bert-base-uncased`) or revision hashes:
+## Data structures
 
-```text
-➜ hf cache rm model/bert-base-cased
-About to delete 1 repo(s) totalling 1.9G.
-  - model/bert-base-cased (entire repo)
-Proceed with deletion? [y/N]: y
-Deleted 1 repo(s) and 1 revision(s); freed 1.9G.
+All structures are built and returned by [scan_cache_dir()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.scan_cache_dir) and are immutable.
+
+### HFCacheInfo[[huggingface_hub.HFCacheInfo]]
+
+#### huggingface_hub.HFCacheInfo[[huggingface_hub.HFCacheInfo]]
+
+```python
+huggingface_hub.HFCacheInfo(size_on_disk: int, repos: frozenset[huggingface_hub.utils._cache_manager.CachedRepoInfo], incomplete_files: frozenset[huggingface_hub.utils._cache_manager.CachedIncompleteFileInfo], warnings: list[huggingface_hub.errors.CorruptedCacheException], cache_dir: pathlib.Path | None = None)
 ```
 
-You can also use `hf cache rm` in combination with `hf cache ls --quiet` to bulk-delete entries identified by a filter:
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L384)
 
-```bash
->>> hf cache rm $(hf cache ls --filter "accessed>1y" -q) -y
-About to delete 2 repo(s) totalling 5.31G.
-  - model/meta-llama/Llama-3.2-1B-Instruct (entire repo)
-  - model/hexgrad/Kokoro-82M (entire repo)
-Deleted 2 repo(s) and 2 revision(s); freed 5.31G.
+**Parameters:**
+
+size_on_disk (`int`) : Physical size of the cache-system in bytes. A blob shared across repos is counted once, and store-only shared blobs no longer referenced by any repo are included. Can be smaller than the sum of the per-repo sizes.
+
+repos (`frozenset[CachedRepoInfo]`) : Set of [~CachedRepoInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedRepoInfo) describing all valid cached repos found on the cache-system while scanning.
+
+incomplete_files (`frozenset[CachedIncompleteFileInfo]`) : Set of [~CachedIncompleteFileInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedIncompleteFileInfo) describing orphaned `*.incomplete` files left behind by interrupted downloads.
+
+warnings (`list[CorruptedCacheException]`) : List of [~CorruptedCacheException](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CorruptedCacheException) that occurred while scanning the cache. Those exceptions are captured so that the scan can continue. Corrupted repos are skipped from the scan.
+
+cache_dir (`Path` or `None`) : Cache directory that was scanned.
+
+Frozen data structure holding information about the entire cache-system.
+
+This data structure is returned by [scan_cache_dir()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.scan_cache_dir) and is immutable.
+
+> [!WARNING]
+> `size_on_disk` only accounts for blobs, and corrupted repos are skipped. It is a
+> physical size: unlike `CachedRepoInfo.size_on_disk`, which attributes a shared blob
+> to every repo referencing it, a shared blob is counted here only once.
+
+#### delete_files[[huggingface_hub.HFCacheInfo.delete_files]]
+
+```python
+delete_files(*files: CachedFileInfo)
 ```
 
-Mix repositories and revisions in the same call. Add `--dry-run` to preview the impact,
-or `--yes` to skip the confirmation prompt when scripting:
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L536)
 
-```text
-➜ hf cache rm model/t5-small 8f3ad1c --dry-run
-About to delete 1 repo(s) and 1 revision(s) totalling 1.1G.
-  - model/t5-small:
-      8f3ad1c [main] 1.1G
-Dry run: no files were deleted.
-```
+Prepare the strategy to delete individual cached files.
 
-To remove a single file instead of a whole repository, for example one GGUF quantization,
-pass an `hf://` file URI. The file is removed from every cached revision of the repo, and
-its blob is deleted only if no other cached file still references it. The revision stays
-usable, and a deleted file is downloaded again the next time it is needed. Paths must match
-exactly: folders and glob patterns are not supported.
+Only the snapshot entries are removed. A blob is deleted only if no other cached file
+references it, so blobs shared with other revisions are kept. Refs and snapshot
+directories are kept as well, even if a snapshot ends up empty. To delete whole
+revisions or repos, use [delete_revisions()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions).
 
-```text
-➜ hf cache rm hf://models/unsloth/gemma-3-27b-it-GGUF/gemma-3-27b-it-Q4_K_M.gguf --dry-run
-About to delete 1 file(s) totalling 16.5G.
-  - model/unsloth/gemma-3-27b-it-GGUF@3f4b5c1d2e6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c/gemma-3-27b-it-Q4_K_M.gguf
-Dry run: no files were deleted.
-```
-
-When working outside the default cache location, pair the command with
-`--cache-dir PATH`.
-
-To clean up cache garbage in bulk, run `hf cache prune`. It automatically deletes revisions that are no longer referenced by a branch or tag, leftover `.incomplete` files from interrupted downloads, and shared blobs that no cached repo references anymore:
-
-```text
-➜ hf cache prune
-About to delete 3 unreferenced revision(s) and 2 incomplete download(s) (2.4G total).
-  - model/t5-small:
-      1c610f6b [refs/pr/1] 820.1M
-      d4ec9b72 [(detached)] 640.5M
-  - dataset/google/fleurs:
-      2b91c8dd [(detached)] 937.6M
-Proceed? [y/N]: y
-Deleted 3 unreferenced revision(s) and 2 incomplete download(s); freed 2.4G.
-```
-
-`.incomplete` files are partial blobs left behind when a download is interrupted. They are
-not tracked by the revision-based scan, so `hf cache ls` only flags them with a hint
-(`Found X incomplete download(s) ...`) while `hf cache prune` is the command that actually
-removes them. `hf cache rm` never touches them, except when it deletes an entire repo.
-
-Both commands support `--dry-run`, `--yes`, and `--cache-dir` so you can preview, automate,
-and target alternate cache directories as needed.
-
-**Clean cache from Python**
-
-For more flexibility, you can also use the [delete_revisions()](/docs/huggingface_hub/v2.5.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions) method
-programmatically. Here is a simple example. See reference for details.
-
+Example:
 ```py
 >>> from huggingface_hub import scan_cache_dir
-
->>> delete_strategy = scan_cache_dir().delete_revisions(
-...     "81fd1d6e7847c99f5862c9fb81387956d99ec7aa"
-...     "e2983b237dccf3ab4937c97fa717319a9ca1a96d",
-...     "6c0e6080953db56375760c0471a8c5f2929baf11",
-... )
->>> print("Will free " + delete_strategy.expected_freed_size_str)
-Will free 8.6G
-
+>>> cache_info = scan_cache_dir()
+>>> files = [
+...     file
+...     for repo in cache_info.repos
+...     if repo.repo_id == "org/model"
+...     for revision in repo.revisions
+...     for file in revision.files
+...     if file.file_name == "model-Q4_K_M.gguf"
+... ]
+>>> delete_strategy = cache_info.delete_files(*files)
+>>> print(f"Will free {delete_strategy.expected_freed_size_str}.")
+Will free 4.9G.
 >>> delete_strategy.execute()
 ```
 
-### Integrate any ML framework with the Hub
-https://huggingface.co/docs/huggingface_hub/v2.5.0/guides/integrations.md
+#### delete_revisions[[huggingface_hub.HFCacheInfo.delete_revisions]]
+
+```python
+delete_revisions(*revisions: str)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L433)
+
+Prepare the strategy to delete one or more revisions cached locally.
+
+Input revisions can be any revision hash. If a revision hash is not found in the
+local cache, a warning is thrown but no error is raised. Revisions can be from
+different cached repos since hashes are unique across repos,
+
+Examples:
+```py
+>>> from huggingface_hub import scan_cache_dir
+>>> cache_info = scan_cache_dir()
+>>> delete_strategy = cache_info.delete_revisions(
+...     "81fd1d6e7847c99f5862c9fb81387956d99ec7aa"
+... )
+>>> print(f"Will free {delete_strategy.expected_freed_size_str}.")
+Will free 7.9K.
+>>> delete_strategy.execute()
+```
+
+```py
+>>> from huggingface_hub import scan_cache_dir
+>>> scan_cache_dir().delete_revisions(
+...     "81fd1d6e7847c99f5862c9fb81387956d99ec7aa",
+...     "e2983b237dccf3ab4937c97fa717319a9ca1a96d",
+...     "6c0e6080953db56375760c0471a8c5f2929baf11",
+... ).execute()
+```
+
+> [!WARNING]
+> `delete_revisions` returns a [DeleteCacheStrategy](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) object that needs to
+> be executed. The [DeleteCacheStrategy](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.DeleteCacheStrategy) is not meant to be modified but
+> allows having a dry run before actually executing the deletion.
+
+#### export_as_table[[huggingface_hub.HFCacheInfo.export_as_table]]
+
+```python
+export_as_table(verbosity: int = 0)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L585)
+
+**Parameters:**
+
+verbosity (`int`, *optional*) : The verbosity level. Defaults to 0.
+
+**Returns:** `str`
+
+The table as a string.
+
+Generate a table from the [HFCacheInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo) object.
+
+Pass `verbosity=0` to get a table with a single row per repo, with columns
+"repo_id", "repo_type", "size_on_disk", "nb_files", "last_accessed", "last_modified", "refs", "local_path".
+
+Pass `verbosity=1` to get a table with a row per repo and revision (thus multiple rows can appear for a single repo), with columns
+"repo_id", "repo_type", "revision", "size_on_disk", "nb_files", "last_modified", "refs", "local_path".
+
+Example:
+```py
+>>> from huggingface_hub.utils import scan_cache_dir
+
+>>> hf_cache_info = scan_cache_dir()
+HFCacheInfo(...)
+
+>>> print(hf_cache_info.export_as_table())
+REPO ID                                             REPO TYPE SIZE ON DISK NB FILES LAST_ACCESSED LAST_MODIFIED REFS LOCAL PATH
+--------------------------------------------------- --------- ------------ -------- ------------- ------------- ---- --------------------------------------------------------------------------------------------------
+roberta-base                                        model             2.7M        5 1 day ago     1 week ago    main ~/.cache/huggingface/hub/models--roberta-base
+suno/bark                                           model             8.8K        1 1 week ago    1 week ago    main ~/.cache/huggingface/hub/models--suno--bark
+t5-base                                             model           893.8M        4 4 days ago    7 months ago  main ~/.cache/huggingface/hub/models--t5-base
+t5-large                                            model             3.0G        4 5 weeks ago   5 months ago  main ~/.cache/huggingface/hub/models--t5-large
+
+>>> print(hf_cache_info.export_as_table(verbosity=1))
+REPO ID                                             REPO TYPE REVISION                                 SIZE ON DISK NB FILES LAST_MODIFIED REFS LOCAL PATH
+--------------------------------------------------- --------- ---------------------------------------- ------------ -------- ------------- ---- -----------------------------------------------------------------------------------------------------------------------------------------------------
+roberta-base                                        model     e2da8e2f811d1448a5b465c236feacd80ffbac7b         2.7M        5 1 week ago    main ~/.cache/huggingface/hub/models--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b
+suno/bark                                           model     70a8a7d34168586dc5d028fa9666aceade177992         8.8K        1 1 week ago    main ~/.cache/huggingface/hub/models--suno--bark/snapshots/70a8a7d34168586dc5d028fa9666aceade177992
+t5-base                                             model     a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1       893.8M        4 7 months ago  main ~/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1
+t5-large                                            model     150ebc2c4b72291e770f58e6057481c8d2ed331a         3.0G        4 5 months ago  main ~/.cache/huggingface/hub/models--t5-large/snapshots/150ebc2c4b72291e770f58e6057481c8d2ed331a
+```
+
+### CachedRepoInfo[[huggingface_hub.CachedRepoInfo]]
+
+#### huggingface_hub.CachedRepoInfo[[huggingface_hub.CachedRepoInfo]]
+
+```python
+huggingface_hub.CachedRepoInfo(repo_id: str, repo_type: typing.Literal['model', 'dataset', 'space', 'kernel'], repo_path: Path, size_on_disk: int, nb_files: int, revisions: frozenset[huggingface_hub.utils._cache_manager.CachedRevisionInfo], last_accessed: float, last_modified: float)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L176)
+
+**Parameters:**
+
+repo_id (`str`) : Repo id of the repo on the Hub. Example: `"google/fleurs"`.
+
+repo_type (`Literal["dataset", "model", "space", "kernel"]`) : Type of the cached repo.
+
+repo_path (`Path`) : Local path to the cached repo.
+
+size_on_disk (`int`) : Sum of the blob file sizes in the cached repo.
+
+nb_files (`int`) : Total number of blob files in the cached repo.
+
+revisions (`frozenset[CachedRevisionInfo]`) : Set of [~CachedRevisionInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedRevisionInfo) describing all revisions cached in the repo.
+
+last_accessed (`float`) : Timestamp of the last time a blob file of the repo has been accessed.
+
+last_modified (`float`) : Timestamp of the last time a blob file of the repo has been modified/created.
+
+Frozen data structure holding information about a cached repository.
+
+> [!WARNING]
+> `size_on_disk` is not necessarily the sum of all revisions sizes because of
+> duplicated files. Besides, only blobs are taken into account, not the (negligible)
+> size of folders and symlinks.
+
+> [!WARNING]
+> `last_accessed` and `last_modified` reliability can depend on the OS you are using.
+> See [python documentation](https://docs.python.org/3/library/os.html#os.stat_result)
+> for more details.
+
+#### size_on_disk_str[[huggingface_hub.CachedRepoInfo.size_on_disk_str]]
+
+```python
+size_on_disk_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L238)
+
+(property) Sum of the blob file sizes as a human-readable string.
+
+Example: "42.2K".
+
+#### refs[[huggingface_hub.CachedRepoInfo.refs]]
+
+```python
+refs()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L252)
+
+(property) Mapping between `refs` and revision data structures.
+
+### CachedRevisionInfo[[huggingface_hub.CachedRevisionInfo]]
+
+#### huggingface_hub.CachedRevisionInfo[[huggingface_hub.CachedRevisionInfo]]
+
+```python
+huggingface_hub.CachedRevisionInfo(commit_hash: str, snapshot_path: Path, size_on_disk: int, files: frozenset[huggingface_hub.utils._cache_manager.CachedFileInfo], refs: frozenset[str], last_modified: float)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L105)
+
+**Parameters:**
+
+commit_hash (`str`) : Hash of the revision (unique). Example: `"9338f7b671827df886678df2bdd7cc7b4f36dffd"`.
+
+snapshot_path (`Path`) : Path to the revision directory in the `snapshots` folder. It contains the exact tree structure as the repo on the Hub.
+
+files : (`frozenset[CachedFileInfo]`): Set of [~CachedFileInfo](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.CachedFileInfo) describing all files contained in the snapshot.
+
+refs (`frozenset[str]`) : Set of `refs` pointing to this revision. If the revision has no `refs`, it is considered detached. Example: `{"main", "2.4.0"}` or `{"refs/pr/1"}`.
+
+size_on_disk (`int`) : Sum of the blob file sizes that are symlink-ed by the revision.
+
+last_modified (`float`) : Timestamp of the last time the revision has been created/modified.
+
+Frozen data structure holding information about a revision.
+
+A revision correspond to a folder in the `snapshots` folder and is populated with
+the exact tree structure as the repo on the Hub but contains only symlinks. A
+revision can be either referenced by 1 or more `refs` or be "detached" (no refs).
+
+> [!WARNING]
+> `last_accessed` cannot be determined correctly on a single revision as blob files
+> are shared across revisions.
+
+> [!WARNING]
+> `size_on_disk` is not necessarily the sum of all file sizes because of possible
+> duplicated files. Besides, only blobs are taken into account, not the (negligible)
+> size of folders and symlinks.
+
+#### size_on_disk_str[[huggingface_hub.CachedRevisionInfo.size_on_disk_str]]
+
+```python
+size_on_disk_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L158)
+
+(property) Sum of the blob file sizes as a human-readable string.
+
+Example: "42.2K".
+
+#### nb_files[[huggingface_hub.CachedRevisionInfo.nb_files]]
+
+```python
+nb_files()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L167)
+
+(property) Total number of files in the revision.
+
+### CachedFileInfo[[huggingface_hub.CachedFileInfo]]
+
+#### huggingface_hub.CachedFileInfo[[huggingface_hub.CachedFileInfo]]
+
+```python
+huggingface_hub.CachedFileInfo(file_name: str, file_path: Path, blob_path: Path, size_on_disk: int, blob_last_accessed: float, blob_last_modified: float)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L40)
+
+**Parameters:**
+
+file_name (`str`) : Name of the file. Example: `config.json`.
+
+file_path (`Path`) : Path of the file in the `snapshots` directory. The file path is a symlink referring to a blob in the `blobs` folder.
+
+blob_path (`Path`) : Path of the repo-local blob entry referenced by `file_path`. The blob entry can itself be a symlink to the cache-wide shared blob store.
+
+size_on_disk (`int`) : Size of the blob file in bytes.
+
+blob_last_accessed (`float`) : Timestamp of the last time the blob file has been accessed (from any revision).
+
+blob_last_modified (`float`) : Timestamp of the last time the blob file has been modified/created.
+
+Frozen data structure holding information about a single cached file.
+
+> [!WARNING]
+> `blob_last_accessed` and `blob_last_modified` reliability can depend on the OS you
+> are using. See [python documentation](https://docs.python.org/3/library/os.html#os.stat_result)
+> for more details.
+
+#### size_on_disk_str[[huggingface_hub.CachedFileInfo.size_on_disk_str]]
+
+```python
+size_on_disk_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L94)
+
+(property) Size of the blob file as a human-readable string.
+
+Example: "42.2K".
+
+### CachedIncompleteFileInfo[[huggingface_hub.CachedIncompleteFileInfo]]
+
+#### huggingface_hub.CachedIncompleteFileInfo[[huggingface_hub.CachedIncompleteFileInfo]]
+
+```python
+huggingface_hub.CachedIncompleteFileInfo(file_path: Path, size_on_disk: int)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L365)
+
+**Parameters:**
+
+file_path (`Path`) : Path of the `.incomplete` file in the `blobs` folder.
+
+size_on_disk (`int`) : Size of the partially-downloaded file in bytes.
+
+Frozen data structure holding information about a single incomplete download.
+
+Interrupted downloads leave `<cache>/<repo>/blobs/<etag>.incomplete` files behind.
+These are not part of any committed revision, so they are surfaced separately by
+[scan_cache_dir()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.scan_cache_dir).
+
+### DeleteCacheStrategy[[huggingface_hub.DeleteCacheStrategy]]
+
+#### huggingface_hub.DeleteCacheStrategy[[huggingface_hub.DeleteCacheStrategy]]
+
+```python
+huggingface_hub.DeleteCacheStrategy(expected_freed_size: int, blobs: frozenset[pathlib.Path], refs: frozenset[pathlib.Path], repos: frozenset[pathlib.Path], snapshots: frozenset[pathlib.Path], files: frozenset[pathlib.Path] = frozenset(), cache_dir: pathlib.Path | None = None)
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L261)
+
+**Parameters:**
+
+expected_freed_size (`float`) : Expected freed size once strategy is executed.
+
+blobs (`frozenset[Path]`) : Set of blob file paths to be deleted.
+
+refs (`frozenset[Path]`) : Set of reference file paths to be deleted.
+
+repos (`frozenset[Path]`) : Set of entire repo paths to be deleted.
+
+snapshots (`frozenset[Path]`) : Set of snapshots to be deleted (directory of symlinks).
+
+files (`frozenset[Path]`, *optional*) : Set of individual snapshot entries to be deleted. Their blobs are deleted only if listed in `blobs`.
+
+cache_dir (`Path` or `None`) : Cache directory the strategy was computed from. Used to collect shared blobs referenced by repo-local symlinks removed by the deletion.
+
+Frozen data structure holding the strategy to delete cached revisions or files.
+
+This object is not meant to be instantiated programmatically but to be returned by
+[delete_revisions()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_revisions) or [delete_files()](/docs/huggingface_hub/v2.6.0/en/package_reference/cache#huggingface_hub.HFCacheInfo.delete_files). See
+documentation for usage example.
+
+#### expected_freed_size_str[[huggingface_hub.DeleteCacheStrategy.expected_freed_size_str]]
+
+```python
+expected_freed_size_str()
+```
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/utils/_cache_manager.py#L295)
+
+(property) Expected size that will be freed as a human-readable string.
+
+Example: "42.2K".
+
+## Exceptions
+
+### CorruptedCacheException[[huggingface_hub.CorruptedCacheException]]
+
+#### huggingface_hub.CorruptedCacheException[[huggingface_hub.CorruptedCacheException]]
+
+[Source](https://github.com/huggingface/huggingface_hub/blob/v2.6.0/src/huggingface_hub/errors.py#L22)
+
+Exception for any unexpected structure in the Huggingface cache-system.
+
+### Repo Cards and Repo Card Data
+https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cards.md

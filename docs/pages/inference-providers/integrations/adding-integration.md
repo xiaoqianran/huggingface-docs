@@ -46,5 +46,5 @@ Step-by-step setup instructions with code examples.
 - [HF Integration Guide](link-to-your-guide)
 ```
 
-### Hermes Agent
-https://huggingface.co/docs/inference-providers/integrations/hermes-agent.md
+### Claude Code
+https://huggingface.co/docs/inference-providers/integrations/claude-code.md

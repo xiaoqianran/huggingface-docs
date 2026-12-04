@@ -6,43 +6,89 @@ Inference Providers sends each request to a provider serving the model. You pay 
 
 Chat, vision and agent requests go through [OpenRouter](https://openrouter.ai), which routes each one to a provider serving the model, including the ones below. See [Routing and Providers](./routing) to choose how a provider is picked. To send a request to one provider only, append the suffix shown on its card to the model id, for example `deepseek-ai/DeepSeek-V4.1-Flash:together`.
 
-Baseten:baseten · On the Hub · Privacy policy
+### Amazon Bedrock
 
-Cerebras:cerebras · On the Hub · Privacy policy
+`:amazon-bedrock` · [On the Hub](https://huggingface.co/amazon) · [Privacy policy](https://aws.amazon.com/privacy/)
 
-Cohere:cohere · On the Hub · Privacy policy
+### Baseten
 
-CoreWeave:coreweave · On the Hub · Privacy policy
+`:baseten` · [On the Hub](https://huggingface.co/baseten) · [Privacy policy](https://www.baseten.co/privacy-policy)
 
-DeepInfra:deepinfra · On the Hub · Privacy policy
+### Cerebras
 
-DigitalOcean:digitalocean · On the Hub · Privacy policy
+`:cerebras` · [On the Hub](https://huggingface.co/cerebras) · [Privacy policy](https://www.cerebras.ai/privacy-policy)
 
-Featherless AI:featherless · On the Hub · Privacy policy
+### Cohere
 
-Fireworks:fireworks · On the Hub · Privacy policy
+`:cohere` · [On the Hub](https://huggingface.co/CohereLabs) · [Privacy policy](https://cohere.com/privacy)
 
-Liquid AI:liquid · On the Hub · Privacy policy
+### CoreWeave
 
-Mistral:mistral · On the Hub · Privacy policy
+`:coreweave` · [On the Hub](https://huggingface.co/CoreWeave) · [Privacy policy](https://docs.coreweave.com/policies/terms-of-service/privacy-policy)
 
-Moonshot AI:moonshotai · On the Hub · Privacy policy
+### DeepInfra
 
-Nebius:nebius · On the Hub · Privacy policy
+`:deepinfra` · [On the Hub](https://huggingface.co/DeepInfra) · [Privacy policy](https://deepinfra.com/privacy)
 
-Novita:novita · On the Hub · Privacy policy
+### DigitalOcean
 
-Parasail:parasail · On the Hub · Privacy policy
+`:digitalocean` · [On the Hub](https://huggingface.co/DigitalOceanHF) · [Privacy policy](https://www.digitalocean.com/legal/privacy-policy)
 
-Prime Intellect:primeintellect · On the Hub
+### Featherless AI
 
-Reka:reka · On the Hub · Privacy policy
+`:featherless` · [On the Hub](https://huggingface.co/featherless-ai) · [Privacy policy](https://featherless.ai/privacy)
 
-Tencent:tencent · On the Hub · Privacy policy
+### Fireworks
 
-Together AI:together · On the Hub · Privacy policy
+`:fireworks` · [On the Hub](https://huggingface.co/fireworks-ai) · [Privacy policy](https://fireworks.ai/privacy-policy)
 
-Zai:z-ai · On the Hub · Privacy policy
+### Liquid AI
+
+`:liquid` · [On the Hub](https://huggingface.co/LiquidAI) · [Privacy policy](https://www.liquid.ai/privacy-policy)
+
+### Mistral
+
+`:mistral` · [On the Hub](https://huggingface.co/mistralai) · [Privacy policy](https://mistral.ai/terms/#privacy-policy)
+
+### Moonshot AI
+
+`:moonshotai` · [On the Hub](https://huggingface.co/moonshotai) · [Privacy policy](https://platform.moonshot.ai/docs/agreement/userprivacy)
+
+### Nebius
+
+`:nebius` · [On the Hub](https://huggingface.co/nebius) · [Privacy policy](https://docs.nebius.com/legal/studio/privacy/)
+
+### Novita
+
+`:novita` · [On the Hub](https://huggingface.co/novita) · [Privacy policy](https://novita.ai/legal/privacy-policy)
+
+### Parasail
+
+`:parasail` · [On the Hub](https://huggingface.co/parasail-ai) · [Privacy policy](https://www.parasail.io/legal/privacy-policy)
+
+### Perplexity
+
+`:perplexity` · [On the Hub](https://huggingface.co/perplexity-ai) · [Privacy policy](https://www.perplexity.ai/hub/legal/privacy-policy)
+
+### Prime Intellect
+
+`:primeintellect` · [On the Hub](https://huggingface.co/PrimeIntellect)
+
+### Reka
+
+`:reka` · [On the Hub](https://huggingface.co/RekaAI) · [Privacy policy](https://reka.ai/legal/privacy-policy)
+
+### Tencent
+
+`:tencent` · [On the Hub](https://huggingface.co/tencent) · [Privacy policy](https://www.tencentcloud.com/en/document/product/1300/78952)
+
+### Together AI
+
+`:together` · [On the Hub](https://huggingface.co/togethercomputer) · [Privacy policy](https://www.together.ai/privacy)
+
+### Zai
+
+`:z-ai` · [On the Hub](https://huggingface.co/zai-org) · [Privacy policy](https://chat.z.ai/legal-agreement/privacy-policy)
 
 ### Which providers serve a language model
 
@@ -52,13 +98,18 @@ A model's page on the Hub lists its providers. To compare their price, speed and
 
 Other tasks go to the following providers through the [Hugging Face SDKs](./tasks/index). Each link lists the models a provider serves on the Hub. To pick a provider, pass the id shown on its card as `provider`. The list of providers is also available on each model's page.
 
-falfal-ai · Image, video and speech · On the Hub
+### fal
 
-HF Inference APIhf-inference · Embeddings, classification and other tasks · On the Hub
+`fal-ai` · [Image, video and speech](https://huggingface.co/models?inference_provider=fal-ai&sort=trending) · [On the Hub](https://huggingface.co/fal)
 
-Replicatereplicate · Image, video and speech · On the Hub
+### HF Inference API
 
-WaveSpeedwavespeed · Image and video · On the Hub
+`hf-inference` · [Embeddings, classification and other tasks](https://huggingface.co/models?inference_provider=hf-inference&sort=trending) · [On the Hub](https://huggingface.co/hf-inference)
 
-### Prompt Caching
-https://huggingface.co/docs/inference-providers/prompt-caching.md
+### Replicate
+
+`replicate` · [Image, video and speech](https://huggingface.co/models?inference_provider=replicate&sort=trending) · [On the Hub](https://huggingface.co/replicate)
+
+### WaveSpeed
+
+`wavespeed` · [Image and video](https://huggingface.co/models?inference_provider=wavespeed&sort=trending) · [On the Hub](https://huggingface.co/wavespeed)

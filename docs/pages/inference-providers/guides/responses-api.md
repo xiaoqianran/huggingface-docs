@@ -25,6 +25,8 @@ The Responses API provides a unified interface built for agentic apps. With it, 
 
 Install the OpenAI SDK for your language of choice before running the snippets below (`pip install openai` for Python or `npm install openai` for Node.js). If you prefer issuing raw HTTP calls, any standard tool such as `curl` will work as well.
 
+**Option: python**
+
 ```python
 import os
 from openai import OpenAI
@@ -43,6 +45,8 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+**Option: typescript**
+
 ```ts
 import OpenAI from "openai";
 
@@ -59,6 +63,8 @@ const response = await client.responses.create({
 
 console.log(response.output_text);
 ```
+
+**Option: curl**
 
 ```bash
 curl https://router.huggingface.co/v1/responses \
@@ -80,6 +86,8 @@ curl https://router.huggingface.co/v1/responses \
 
 For a single response message, pass a string as input. The Responses API returns both the full `response` object and a convenience `output_text` helper.
 
+**Option: python**
+
 ```python
 from openai import OpenAI
 import os
@@ -98,6 +106,8 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+**Option: typescript**
+
 ```ts
 import OpenAI from "openai";
 
@@ -115,6 +125,8 @@ const response = await client.responses.create({
 console.log(response.output_text);
 ```
 
+**Option: curl**
+
 ```bash
 curl https://router.huggingface.co/v1/responses \
   -H "Authorization: Bearer $HF_TOKEN" \
@@ -129,6 +141,8 @@ curl https://router.huggingface.co/v1/responses \
 ### Multimodal inputs
 
 Mix text and vision content by passing a list of content parts. The Responses API unifies text and images into a single `input` array.
+
+**Option: python**
 
 ```python
 from openai import OpenAI
@@ -158,6 +172,8 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+**Option: typescript**
+
 ```ts
 import OpenAI from "openai";
 
@@ -186,6 +202,8 @@ const response = await client.responses.create({
 console.log(response.output_text);
 ```
 
+**Option: curl**
+
 ```bash
 curl https://router.huggingface.co/v1/responses \
   -H "Authorization: Bearer $HF_TOKEN" \
@@ -211,6 +229,8 @@ curl https://router.huggingface.co/v1/responses \
 
 Responses requests accept conversation history. Add `developer`, `system`, and `user` messages to control the assistant's behavior without managing chat state yourself.
 
+**Option: python**
+
 ```python
 from openai import OpenAI
 import os
@@ -231,6 +251,8 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+**Option: typescript**
+
 ```ts
 import OpenAI from "openai";
 
@@ -249,6 +271,8 @@ const response = await client.responses.create({
 
 console.log(response.output_text);
 ```
+
+**Option: curl**
 
 ```bash
 curl https://router.huggingface.co/v1/responses \
@@ -271,6 +295,8 @@ Advanced features use the same request format.
 
 Set `stream=True` to receive incremental `response.*` events. Each event arrives as JSON, so you can render words as they stream in or monitor tool execution in real time.
 
+**Option: python**
+
 ```python
 from openai import OpenAI
 import os
@@ -289,6 +315,8 @@ stream = client.responses.create(
 for event in stream:
     print(event)
 ```
+
+**Option: typescript**
 
 ```ts
 import OpenAI from "openai";
@@ -309,6 +337,8 @@ for await (const event of stream) {
 }
 ```
 
+**Option: curl**
+
 ```bash
 curl -N https://router.huggingface.co/v1/responses \
   -H "Authorization: Bearer $HF_TOKEN" \
@@ -325,6 +355,8 @@ curl -N https://router.huggingface.co/v1/responses \
 ### Tool calling and routing
 
 Add a `tools` array to let the model call your functions. The router handles the function calls and returns tool events.
+
+**Option: python**
 
 ```python
 from openai import OpenAI
@@ -361,6 +393,8 @@ response = client.responses.create(
 print(response)
 ```
 
+**Option: typescript**
+
 ```ts
 import OpenAI from "openai";
 
@@ -395,6 +429,8 @@ const response = await client.responses.create({
 console.log(response);
 ```
 
+**Option: curl**
+
 ```bash
 curl https://router.huggingface.co/v1/responses \
   -H "Authorization: Bearer $HF_TOKEN" \
@@ -425,6 +461,8 @@ curl https://router.huggingface.co/v1/responses \
 
 Force the model to return JSON matching a schema by supplying a `response_format`. The Python SDK exposes a `.parse` helper that converts the response directly into your target type.
 
+**Option: python**
+
 ```python
 from openai import OpenAI
 from pydantic import BaseModel
@@ -451,6 +489,8 @@ response = client.responses.parse(
 
 print(response.output_parsed)
 ```
+
+**Option: typescript**
 
 ```ts
 import OpenAI from "openai";
@@ -493,6 +533,8 @@ const parsed = JSON.parse(response.output_text);
 console.log(parsed);
 ```
 
+**Option: curl**
+
 ```bash
 curl https://router.huggingface.co/v1/responses \
   -H "Authorization: Bearer $HF_TOKEN" \
@@ -531,6 +573,8 @@ curl https://router.huggingface.co/v1/responses \
 
 Remote MCP lets you call server-hosted tools that implement the Model Context Protocol. Provide the MCP server URL and allowed tools, and the Responses API handles the calls for you.
 
+**Option: python**
+
 ```python
 from openai import OpenAI
 import os
@@ -557,6 +601,8 @@ response = client.responses.create(
 for output in response.output:
     print(output)
 ```
+
+**Option: typescript**
 
 ```ts
 import OpenAI from "openai";
@@ -585,6 +631,8 @@ for (const output of response.output) {
 }
 ```
 
+**Option: curl**
+
 ```bash
 curl https://router.huggingface.co/v1/responses \
   -H "Authorization: Bearer $HF_TOKEN" \
@@ -608,6 +656,8 @@ curl https://router.huggingface.co/v1/responses \
 
 Some open-source reasoning models expose effort tiers. Pass `reasoning={"effort": "low" | "medium" | "high"}` to trade off latency and depth.
 
+**Option: python**
+
 ```python
 from openai import OpenAI
 import os
@@ -627,6 +677,8 @@ response = client.responses.create(
 for i, item in enumerate(response.output):
     print(f"Output #{i}: {item.type}", item.content)
 ```
+
+**Option: typescript**
 
 ```ts
 import OpenAI from "openai";
@@ -648,6 +700,8 @@ response.output.forEach((item, index) => {
 });
 ```
 
+**Option: curl**
+
 ```bash
 curl https://router.huggingface.co/v1/responses \
   -H "Authorization: Bearer $HF_TOKEN" \
@@ -664,5 +718,5 @@ curl https://router.huggingface.co/v1/responses \
 
 Read the official [OpenAI Responses reference](https://platform.openai.com/docs/api-reference/responses).
 
-### API Reference
-https://huggingface.co/docs/inference-providers/tasks/index.md
+### Messages API
+https://huggingface.co/docs/inference-providers/guides/messages-api.md

@@ -13,13 +13,19 @@ Our app will:
 3. **Generate summaries** using a powerful language model
 4. **Deploy to the web** for easy sharing
 
+**Option: python**
+
 **Tech Stack**: Gradio (for the UI) + Inference Providers (for the AI)
+
+**Option: javascript**
 
 **Tech Stack**: HTML/JavaScript (for the UI) + Inference Providers (for the AI)
 
 We'll use HTML and JavaScript for the UI just to keep things simple and agnostic, but if you want to see more mature examples, you can check out the [Hugging Face JS spaces](https://huggingface.co/huggingfacejs/spaces) page.
 
 ## Step 1: Set Up Authentication
+
+**Option: python**
 
 Before we start coding, authenticate with Hugging Face using the CLI:
 
@@ -29,6 +35,8 @@ hf auth login
 ```
 
 When prompted, paste your Hugging Face token. This handles authentication automatically for all your inference calls. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained).
+
+**Option: javascript**
 
 You'll need your Hugging Face token. Get one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). We can set it as an environment variable in our app.
 
@@ -45,6 +53,8 @@ const HF_TOKEN=REDACTED
 > When we deploy our app to Hugging Face Spaces, we'll need to add our token as a secret. This is a secure way to handle the token and avoid exposing it in the code.
 
 ## Step 2: Build the User Interface
+
+**Option: python**
 
 Now let's create a simple web interface using Gradio:
 
@@ -77,6 +87,8 @@ if __name__ == "__main__":
 ```
 
 Here we're using Gradio's `gr.Audio` component to either upload an audio file or use the microphone input. We're keeping things simple with two outputs: a transcript and a summary with action items.
+
+**Option: javascript**
 
 For JavaScript, we'll create a clean HTML interface with native file upload and a simple loading state:
 
@@ -145,6 +157,8 @@ We'll also need to implement the `transcribe` and `summarize` functions.
 
 ## Step 3: Add Speech Transcription
 
+**Option: python**
+
 Now let's implement the transcription using OpenAI's `whisper-large-v3` model for fast, reliable speech processing.
 
 > [!TIP]
@@ -163,6 +177,8 @@ def transcribe_audio(audio_file_path):
 
     return transcript.text
 ```
+
+**Option: javascript**
 
 Now let's implement the transcription using OpenAI's `whisper-large-v3` model for fast, reliable speech processing.
 
@@ -186,6 +202,8 @@ async function transcribe(file) {
 ```
 
 ## Step 4: Add AI Summarization
+
+**Option: python**
 
 Next, we'll use a powerful language model like `deepseek-ai/DeepSeek-V4.1-Flash` from DeepSeek via an Inference Provider. The `:fastest` suffix sends the request to the provider with the highest throughput for this model. Without a suffix, the request uses the [default routing](../routing#default-routing).
 We will define a custom prompt to ensure the output is formatted as a summary with action items and decisions made:
@@ -217,6 +235,8 @@ def generate_summary(transcript):
 
     return response.choices[0].message.content
 ```
+
+**Option: javascript**
 
 Next, we'll use a powerful language model like `deepseek-ai/DeepSeek-V4.1-Flash` from DeepSeek via an Inference Provider. The `:fastest` suffix sends the request to the provider with the highest throughput for this model. Without a suffix, the request uses the [default routing](../routing#default-routing).
 We will define a custom prompt to ensure the output is formatted as a summary with action items and decisions made:
@@ -263,13 +283,16 @@ async function summarize(transcript) {
 
 ## Step 5: Deploy on Hugging Face Spaces
 
+**Option: python**
+
 To deploy, we'll need to create an `app.py` file and upload it to Hugging Face Spaces.
 
-📋 Click to view the complete app.py file
+**📋 Click to view the complete app.py file**
 
 ```python
 import gradio as gr
 from huggingface_hub import InferenceClient
+
 
 def transcribe_audio(audio_file_path):
     """Transcribe audio using an Inference Provider"""
@@ -281,6 +304,7 @@ def transcribe_audio(audio_file_path):
     )
 
     return transcript.text
+
 
 def generate_summary(transcript):
     """Generate summary using an Inference Provider"""
@@ -308,6 +332,7 @@ def generate_summary(transcript):
 
     return response.choices[0].message.content
 
+
 def process_meeting_audio(audio_file):
     """Main processing function"""
     if audio_file is None:
@@ -324,6 +349,7 @@ def process_meeting_audio(audio_file):
 
     except Exception as e:
         return f"Error processing audio: {str(e)}", ""
+
 
 # Create Gradio interface
 app = gr.Interface(
@@ -355,9 +381,11 @@ To deploy, we'll need to create a new Space and upload our files.
 
 > **Note**: While we used CLI authentication locally, Spaces requires the token as a secret for the deployment environment.
 
+**Option: javascript**
+
 For JavaScript deployment, create a simple static HTML file:
 
-📋 Click to view the complete index.html file
+**📋 Click to view the complete index.html file**
 
 ```html
 <!DOCTYPE html>
@@ -573,5 +601,5 @@ Congratulations! You've created a production-ready AI application that: handles 
 - **Try different models**: Experiment with various speech and text models
 - **Compare performance**: Benchmark speed vs. accuracy across providers
 
-### Use Coding Environment with Inference Providers
-https://huggingface.co/docs/inference-providers/guides/coding-environment.md
+### How to use OpenAI gpt-oss
+https://huggingface.co/docs/inference-providers/guides/gpt-oss.md

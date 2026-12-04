@@ -104,5 +104,5 @@ Replace `your-org-name` with the name of the organization you want to bill to. T
 - [`hf-claude` Extension](https://github.com/huggingface/hf-claude)
 - [Available models on Inference Providers](https://huggingface.co/inference/models)
 
-### MacWhisper
-https://huggingface.co/docs/inference-providers/integrations/macwhisper.md
+### Codex
+https://huggingface.co/docs/inference-providers/integrations/codex.md

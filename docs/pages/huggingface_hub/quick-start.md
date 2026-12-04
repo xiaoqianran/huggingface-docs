@@ -28,7 +28,7 @@ For more details, check out the [installation](installation) guide.
 ## Download files
 
 Repositories on the Hub are git version controlled, and users can download a single file
-or the whole repository. You can use the [hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) function to download files.
+or the whole repository. You can use the [hf_hub_download()](/docs/huggingface_hub/v2.6.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) function to download files.
 This function will download and cache a file on your local disk. The next time you need
 that file, it will load from your cache, so you don't need to re-download it.
 
@@ -54,9 +54,7 @@ full-length hash instead of the shorter 7-character commit hash:
 ... )
 ```
 
-For more details and options, see the API reference for [hf_hub_download()](/docs/huggingface_hub/v2.5.0/en/package_reference/file_download#huggingface_hub.hf_hub_download).
-
- 
+For more details and options, see the API reference for [hf_hub_download()](/docs/huggingface_hub/v2.6.0/en/package_reference/file_download#huggingface_hub.hf_hub_download).
 
 ## Authentication
 
@@ -66,40 +64,44 @@ the Hub: download private repos, upload files, create PRs,...
 
 ### Login command
 
-The easiest way to authenticate is with the [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login) command:
+The easiest way to authenticate is with the [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login) command:
 
 ```bash
 hf auth login
 ```
 
-If you are already logged in, the command will return immediately. To force re-login, use `hf auth login --force`. If you are not logged in, you will be prompted to log in with your browser: open the printed URL, enter the short code, approve the request, and an access token is retrieved and saved in your `HF_HOME` directory (defaults to `~/.cache/huggingface/token`). The token expires after a while but is refreshed automatically as long as you keep using it. Any script or library interacting with the Hub will use this token when sending requests. Alternatively, you can paste a [User Access Token](https://huggingface.co/docs/hub/security-tokens) generated from your [Settings page](https://huggingface.co/settings/tokens).
+You will be prompted to log in with your browser: open the printed URL, enter the short code, approve the request, and an access token is retrieved and saved in your `HF_HOME` directory (defaults to `~/.cache/huggingface/token`). The token expires after a while but is refreshed automatically as long as you keep using it. Any script or library interacting with the Hub will use this token when sending requests. Alternatively, you can paste a [User Access Token](https://huggingface.co/docs/hub/security-tokens) generated from your [Settings page](https://huggingface.co/settings/tokens).
 
 > [!TIP]
 > User Access Tokens can have `read` or `write` permissions. Make sure to have a `write` access token if you want to create or edit a repository. Otherwise, it's best to generate a `read` token to reduce risk in case your token is inadvertently leaked.
 
-Alternatively, you can programmatically log in using [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login) in a notebook or a script:
+Alternatively, you can programmatically log in using [login()](/docs/huggingface_hub/v2.6.0/en/package_reference/authentication#huggingface_hub.login) in a notebook or a script:
 
 ```py
 >>> from huggingface_hub import login
 >>> login()
 ```
 
-You can only be logged in to one account at a time. Logging in to a new account will automatically log you out of the previous one. To determine your currently active account, simply run the `hf auth whoami` command.
+The CLI uses one active token at a time. Logging in with another token makes it active while keeping previously saved tokens available to switch back to. Run `hf auth whoami` to see which account the CLI is using.
 
 > [!WARNING]
-> Once logged in, all requests to the Hub - even methods that don't necessarily require authentication - will use your access token by default. If you want to disable the implicit use of your token, you should set `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` as an environment variable (see [reference](../package_reference/environment_variables#hfhubdisableimplicittoken)).
+> Once logged in, all requests to the Hub - even methods that don't necessarily require authentication - will use your access token by default. If you want to disable the implicit use of your token, you should set `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` as an environment variable (see [reference](./package_reference/environment_variables#hfhubdisableimplicittoken)).
 
 ### Manage multiple tokens locally
 
-You can save multiple tokens on your machine by simply logging in with the [login()](/docs/huggingface_hub/v2.5.0/en/package_reference/authentication#huggingface_hub.login) command with each token. If you need to switch between these tokens locally, you can use the `auth switch` command:
+To add another token when you are already logged in, run `hf auth login` again: the new token becomes the active one and the previous ones stay saved. Run `hf auth list` to see your saved token names, then use `auth switch` to select one:
 
 ```bash
 hf auth switch
 ```
 
-This command will prompt you to select a token by its name from a list of saved tokens. Once selected, the chosen token becomes the _active_ token, and it will be used for all interactions with the Hub.
+The command prompts you to choose a token. To select one directly, pass `--token-name` with a name from `hf auth list`:
 
-You can list all available access tokens on your machine with `hf auth list`.
+```bash
+hf auth switch --token-name my-token
+```
+
+This changes the active token saved on your machine. If `HF_TOKEN` is set, its value still takes precedence.
 
 ### Environment variable
 
@@ -127,7 +129,7 @@ This is usually discouraged except in an environment where you don't want to sto
 
 ## Create a repository
 
-Once you've registered and logged in, create a repository with the [create_repo()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_repo)
+Once you've registered and logged in, create a repository with the [create_repo()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_repo)
 function:
 
 ```py
@@ -153,7 +155,7 @@ Private repositories will not be visible to anyone except yourself.
 
 ## Upload files
 
-Use the [upload_file()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) function to add a file to your newly created repository. You
+Use the [upload_file()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) function to add a file to your newly created repository. You
 need to specify:
 
 1. The path of the file to upload.
@@ -186,4 +188,4 @@ Hub, we recommend reading our [how-to guides](./guides/overview) to:
 - [Run Inference](./guides/inference) across multiple services for models hosted on the Hugging Face Hub.
 
 ### Installation
-https://huggingface.co/docs/huggingface_hub/v2.5.0/installation.md
+https://huggingface.co/docs/huggingface_hub/v2.6.0/installation.md

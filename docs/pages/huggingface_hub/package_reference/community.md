@@ -1,231 +1,184 @@
-# Interacting with Discussions and Pull Requests
+# Interact with Discussions and Pull Requests
 
-Check the [HfApi](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi) documentation page for the reference of methods enabling
-interaction with Pull Requests and Discussions on the Hub.
+The `huggingface_hub` library provides a Python interface to interact with Pull Requests and Discussions on the Hub.
+Visit [the dedicated documentation page](https://huggingface.co/docs/hub/repositories-pull-requests-discussions)
+for a deeper view of what Discussions and Pull Requests on the Hub are, and how they work under the hood.
 
-- [get_repo_discussions()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_repo_discussions)
-- [get_discussion_details()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_discussion_details)
-- [create_discussion()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_discussion)
-- [create_pull_request()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_pull_request)
-- [rename_discussion()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.rename_discussion)
-- [comment_discussion()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.comment_discussion)
-- [edit_discussion_comment()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.edit_discussion_comment)
-- [change_discussion_status()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.change_discussion_status)
-- [merge_pull_request()](/docs/huggingface_hub/v2.5.0/en/package_reference/hf_api#huggingface_hub.HfApi.merge_pull_request)
+## Retrieve Discussions and Pull Requests from the Hub
 
-## Data structures[[huggingface_hub.Discussion]]
-
-#### huggingface_hub.Discussion[[huggingface_hub.Discussion]]
+The `HfApi` class allows you to retrieve Discussions and Pull Requests on a given repo:
 
 ```python
-huggingface_hub.Discussion(title: str, status: typing.Literal['open', 'closed', 'merged', 'draft'], num: int, repo_id: str, repo_type: str, author: str, is_pull_request: bool, created_at: datetime, endpoint: str)
+>>> from huggingface_hub import get_repo_discussions
+>>> for discussion in get_repo_discussions(repo_id="bigscience/bloom"):
+...     print(f"{discussion.num} - {discussion.title}, pr: {discussion.is_pull_request}")
+
+# 11 - Add Flax weights, pr: True
+# 10 - Update README.md, pr: True
+# 9 - Training languages in the model card, pr: True
+# 8 - Update tokenizer_config.json, pr: True
+# 7 - Slurm training script, pr: False
+[...]
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L20)
-
-**Parameters:**
-
-title (`str`) : The title of the Discussion / Pull Request
-
-status (`str`) : The status of the Discussion / Pull Request. It must be one of: * `"open"` * `"closed"` * `"merged"` (only for Pull Requests ) * `"draft"` (only for Pull Requests )
-
-num (`int`) : The number of the Discussion / Pull Request.
-
-repo_id (`str`) : The id (`"{namespace}/{repo_name}"`) of the repo on which the Discussion / Pull Request was open.
-
-repo_type (`str`) : The type of the repo on which the Discussion / Pull Request was open. Possible values are: `"model"`, `"dataset"`, `"space"`.
-
-author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
-
-is_pull_request (`bool`) : Whether or not this is a Pull Request.
-
-created_at (`datetime`) : The `datetime` of creation of the Discussion / Pull Request.
-
-endpoint (`str`) : Endpoint of the Hub. Default is https://huggingface.co.
-
-git_reference (`str`, *optional*) : (property) Git reference to which changes can be pushed if this is a Pull Request, `None` otherwise.
-
-url (`str`) : (property) URL of the discussion on the Hub.
-
-A Discussion or Pull Request on the Hub.
-
-This dataclass is not intended to be instantiated directly.
-
-#### huggingface_hub.DiscussionWithDetails[[huggingface_hub.DiscussionWithDetails]]
+`HfApi.get_repo_discussions` supports filtering by author, type (Pull Request or Discussion) and status (`open` or `closed`):
 
 ```python
-huggingface_hub.DiscussionWithDetails(title: str, status: typing.Literal['open', 'closed', 'merged', 'draft'], num: int, repo_id: str, repo_type: str, author: str, is_pull_request: bool, created_at: datetime, endpoint: str, events: list, conflicting_files: list[str] | bool | None, target_branch: str | None, merge_commit_oid: str | None, diff: str | None, diff_url: str | None = None)
+>>> from huggingface_hub import get_repo_discussions
+>>> for discussion in get_repo_discussions(
+...    repo_id="bigscience/bloom",
+...    author="ArthurZ",
+...    discussion_type="pull_request",
+...    discussion_status="open",
+... ):
+...     print(f"{discussion.num} - {discussion.title} by {discussion.author}, pr: {discussion.is_pull_request}")
+
+# 19 - Add Flax weights by ArthurZ, pr: True
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L88)
-
-**Parameters:**
-
-title (`str`) : The title of the Discussion / Pull Request
-
-status (`str`) : The status of the Discussion / Pull Request. It can be one of: * `"open"` * `"closed"` * `"merged"` (only for Pull Requests ) * `"draft"` (only for Pull Requests )
-
-num (`int`) : The number of the Discussion / Pull Request.
-
-repo_id (`str`) : The id (`"{namespace}/{repo_name}"`) of the repo on which the Discussion / Pull Request was open.
-
-repo_type (`str`) : The type of the repo on which the Discussion / Pull Request was open. Possible values are: `"model"`, `"dataset"`, `"space"`.
-
-author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
-
-is_pull_request (`bool`) : Whether or not this is a Pull Request.
-
-created_at (`datetime`) : The `datetime` of creation of the Discussion / Pull Request.
-
-events (`list` of [DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent)) : The list of `DiscussionEvents` in this Discussion or Pull Request.
-
-conflicting_files (`Union[list[str], bool, None]`, *optional*) : A list of conflicting files if this is a Pull Request. `None` if `self.is_pull_request` is `False`. `True` if there are conflicting files but the list can't be retrieved.
-
-target_branch (`str`, *optional*) : The branch into which changes are to be merged if this is a Pull Request . `None`  if `self.is_pull_request` is `False`.
-
-merge_commit_oid (`str`, *optional*) : If this is a merged Pull Request , this is set to the OID / SHA of the merge commit, `None` otherwise.
-
-diff (`str`, *optional*) : The git diff if this is a Pull Request , `None` otherwise.
-
-diff_url (`str`, *optional*) : URL to fetch the git diff if this is a Pull Request, `None` otherwise.
-
-endpoint (`str`) : Endpoint of the Hub. Default is https://huggingface.co.
-
-git_reference (`str`, *optional*) : (property) Git reference to which changes can be pushed if this is a Pull Request, `None` otherwise.
-
-url (`str`) : (property) URL of the discussion on the Hub.
-
-Subclass of [Discussion](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.Discussion).
-
-#### huggingface_hub.DiscussionEvent[[huggingface_hub.DiscussionEvent]]
+`HfApi.get_repo_discussions` returns a [generator](https://docs.python.org/3.7/howto/functional.html#generators) that yields
+[Discussion](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.Discussion) objects. To get all the Discussions in a single list, run:
 
 ```python
-huggingface_hub.DiscussionEvent(id: str, type: str, created_at: datetime, author: str, _event: dict)
+>>> from huggingface_hub import get_repo_discussions
+>>> discussions_list = list(get_repo_discussions(repo_id="bert-base-uncased"))
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L158)
-
-**Parameters:**
-
-id (`str`) : The ID of the event. An hexadecimal string.
-
-type (`str`) : The type of the event.
-
-created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
-
-author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
-
-An event in a Discussion or Pull Request.
-
-Use concrete classes:
-* [DiscussionComment](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionComment)
-* [DiscussionStatusChange](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionStatusChange)
-* [DiscussionCommit](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionCommit)
-* [DiscussionTitleChange](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionTitleChange)
-
-#### huggingface_hub.DiscussionComment[[huggingface_hub.DiscussionComment]]
+The [Discussion](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.Discussion) object returned by [HfApi.get_repo_discussions()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_repo_discussions) contains high-level overview of the
+Discussion or Pull Request. You can also get more detailed information using [HfApi.get_discussion_details()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_discussion_details):
 
 ```python
-huggingface_hub.DiscussionComment(id: str, type: str, created_at: datetime, author: str, _event: dict, content: str, edited: bool, hidden: bool)
+>>> from huggingface_hub import get_discussion_details
+
+>>> get_discussion_details(
+...     repo_id="bigscience/bloom",
+...     discussion_num=2
+... )
+DiscussionWithDetails(
+    num=2,
+    author='meg',
+    title='Updates the BLOOM model card to sync with the updated https://github.com/bigscience-workshop/model_card',
+    status='merged',
+    is_pull_request=True,
+    events=[
+        DiscussionComment(type='comment', author='meg', ...),
+        DiscussionCommit(type='commit', author='meg', summary='Updates the BLOOM model card to sync with the updated https://github.com/bigscience-workshop/model_card', oid='bec8ba3575dbd338dea1dc36044e8d54aba46c50'),
+        DiscussionStatusChange(type='status-change', author='christopher', ...),
+    ],
+    conflicting_files=[],
+    target_branch='refs/heads/main',
+    merge_commit_oid='472cdd092313db8be202416a1282155d14988c30',
+    diff=None,
+)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L191)
+[HfApi.get_discussion_details()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.get_discussion_details) returns a [DiscussionWithDetails](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.DiscussionWithDetails) object, which is a subclass of [Discussion](/docs/huggingface_hub/v2.6.0/en/package_reference/community#huggingface_hub.Discussion)
+with more detailed information about the Discussion or Pull Request. Information includes all the comments, status changes,
+and renames of the Discussion via `DiscussionWithDetails.events`.
 
-**Parameters:**
+In case of a Pull Request, you can retrieve the raw git diff with `DiscussionWithDetails.diff`. All the commits of the
+Pull Requests are listed in `DiscussionWithDetails.events`.
 
-id (`str`) : The ID of the event. An hexadecimal string.
+## Create and edit a Discussion or Pull Request programmatically
 
-type (`str`) : The type of the event.
+The [HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) class also offers ways to create and edit Discussions and Pull Requests.
+You will need an [access token](https://huggingface.co/docs/hub/security-tokens) to create and edit Discussions
+or Pull Requests.
 
-created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+The simplest way to propose changes on a repo on the Hub is via the [create_commit()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_commit) API: just
+set the `create_pr` parameter to `True`. This parameter is also available on other methods that wrap [create_commit()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_commit):
 
-author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
-
-content (`str`) : The raw markdown content of the comment. Mentions, links and images are not rendered.
-
-edited (`bool`) : Whether or not this comment has been edited.
-
-hidden (`bool`) : Whether or not this comment has been hidden.
-
-A comment in a Discussion / Pull Request.
-
-Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
-
-#### huggingface_hub.DiscussionStatusChange[[huggingface_hub.DiscussionStatusChange]]
+    * [upload_file()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file)
+    * [upload_folder()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder)
+    * [delete_file()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.delete_file)
+    * [delete_folder()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.delete_folder)
+    * [metadata_update()](/docs/huggingface_hub/v2.6.0/en/package_reference/cards#huggingface_hub.metadata_update)
 
 ```python
-huggingface_hub.DiscussionStatusChange(id: str, type: str, created_at: datetime, author: str, _event: dict, new_status: str)
+>>> from huggingface_hub import metadata_update
+
+>>> metadata_update(
+...     repo_id="username/repo_name",
+...     metadata={"tags": ["computer-vision", "awesome-model"]},
+...     create_pr=True,
+... )
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L246)
-
-**Parameters:**
-
-id (`str`) : The ID of the event. An hexadecimal string.
-
-type (`str`) : The type of the event.
-
-created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
-
-author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
-
-new_status (`str`) : The status of the Discussion / Pull Request after the change. It can be one of: * `"open"` * `"closed"` * `"merged"` (only for Pull Requests )
-
-A change of status in a Discussion / Pull Request.
-
-Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
-
-#### huggingface_hub.DiscussionCommit[[huggingface_hub.DiscussionCommit]]
+You can also use [HfApi.create_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_discussion) (respectively [HfApi.create_pull_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.create_pull_request)) to create a Discussion (respectively a Pull Request) on a repo.
+Opening a Pull Request this way can be useful if you need to work on changes locally. Pull Requests opened this way will be in `"draft"` mode.
 
 ```python
-huggingface_hub.DiscussionCommit(id: str, type: str, created_at: datetime, author: str, _event: dict, summary: str, oid: str)
+>>> from huggingface_hub import create_discussion, create_pull_request
+
+>>> create_discussion(
+...     repo_id="username/repo-name",
+...     title="Hi from the huggingface_hub library!",
+...     token="<insert your access token here>",
+... )
+DiscussionWithDetails(...)
+
+>>> create_pull_request(
+...     repo_id="username/repo-name",
+...     title="Hi from the huggingface_hub library!",
+...     token="<insert your access token here>",
+... )
+DiscussionWithDetails(..., is_pull_request=True)
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L274)
+Managing Pull Requests and Discussions can be done entirely with the [HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) class. For example:
 
-**Parameters:**
+    * [comment_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.comment_discussion) to add comments
+    * [edit_discussion_comment()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.edit_discussion_comment) to edit comments
+    * [rename_discussion()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.rename_discussion) to rename a Discussion or Pull Request
+    * [change_discussion_status()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.change_discussion_status) to open or close a Discussion / Pull Request
+    * [merge_pull_request()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.merge_pull_request) to merge a Pull Request
+    * [upload_attachment()](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_attachment) to upload an image or video and embed its URL in a description or comment
 
-id (`str`) : The ID of the event. An hexadecimal string.
+Visit the [HfApi](/docs/huggingface_hub/v2.6.0/en/package_reference/hf_api#huggingface_hub.HfApi) documentation page for an exhaustive reference of all available methods.
 
-type (`str`) : The type of the event.
+## Manage Discussions and Pull Requests from the CLI
 
-created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+All of the above operations are also available from the command line via `hf discussions`. This is useful for
+scripting, CI pipelines, or quick interactions without writing Python code.
 
-author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
+```bash
+# List open discussions and PRs on a repo
+hf discussions list bigscience/bloom
 
-summary (`str`) : The summary of the commit.
+# List discussions on a dataset repo
+hf discussions list nebius/SWE-rebench-V2 --type dataset
 
-oid (`str`) : The OID / SHA of the commit, as a hexadecimal string.
+# Get info for a specific discussion, including its comment thread
+hf discussions info bigscience/bloom 2
 
-A commit in a Pull Request.
+# Create a new discussion
+hf discussions create username/repo-name --title "Bug report" --body "Description here"
 
-Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
+# Create a pull request
+hf discussions create username/repo-name --title "Fix typo" --pull-request
 
-#### huggingface_hub.DiscussionTitleChange[[huggingface_hub.DiscussionTitleChange]]
+# Comment on a discussion or PR
+hf discussions comment username/repo-name 5 --body "LGTM!"
 
-```python
-huggingface_hub.DiscussionTitleChange(id: str, type: str, created_at: datetime, author: str, _event: dict, old_title: str, new_title: str)
+# Attach a screenshot to a comment
+hf discussions comment username/repo-name 5 --body "Here is the fix:" --attach screenshot.png
+
+# Merge a pull request
+hf discussions merge username/repo-name 5 --yes
+
+# Show the diff of a pull request
+hf discussions diff username/repo-name 5
 ```
 
-[Source](https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/community.py#L301)
+For the full list of options, run `hf discussions --help` or see the [CLI reference](./cli#hf-discussions).
 
-**Parameters:**
+## Push changes to a Pull Request
 
-id (`str`) : The ID of the event. An hexadecimal string.
+*Coming soon !*
 
-type (`str`) : The type of the event.
+## See also
 
-created_at (`datetime`) : A [`datetime`](https://docs.python.org/3/library/datetime.html?highlight=datetime#datetime.datetime) object holding the creation timestamp for the event.
+For a more detailed reference, visit the [Discussions and Pull Requests](../package_reference/community) and the [hf_api](../package_reference/hf_api) documentation page.
 
-author (`str`) : The username of the Discussion / Pull Request author. Can be `"deleted"` if the user has been deleted since.
-
-old_title (`str`) : The previous title for the Discussion / Pull Request.
-
-new_title (`str`) : The new title.
-
-A rename event in a Discussion / Pull Request.
-
-Subclass of [DiscussionEvent](/docs/huggingface_hub/v2.5.0/en/package_reference/community#huggingface_hub.DiscussionEvent).
-
-### Authentication
-https://huggingface.co/docs/huggingface_hub/v2.5.0/package_reference/authentication.md
+### Collections
+https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/collections.md
