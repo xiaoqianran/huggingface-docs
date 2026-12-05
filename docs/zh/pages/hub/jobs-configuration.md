@@ -69,7 +69,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 
 支持的按键，全部可选：`image`、`flavor`、`python`、`timeout`、`name`、`namespace`、`env`、`secrets`、`labels`、`volumes`、 `network_group` 和 `network_aliases`。它们映射到同名的标志。脚本中的值是默认值：显式标志始终获胜，并且 `env`、`secrets`、`labels` 和 `volumes` 逐项合并，因此 `-e` 和 `-v` 添加到脚本声明的内容中。未知的密钥是一个错误，`secrets`只列出名称：值来自运行脚本的人的环境，未在本地设置的秘密也是一个错误。
 
-使用`--dry-run`打印解析后的配置，无需提交；来自脚本的值被标记为 `(from script)`。有关完整的合并规则，请参阅[⟦T83⟧ CLI guide](https://huggingface.co/docs/huggingface_hub/guides/cli#ship-the-launch-config-with-the-script)。
+使用`--dry-run`打印解析后的配置，无需提交；来自脚本的值被标记为 `(from script)`。完整的合并规则请参见[⟦T83⟧ CLI guide](https://huggingface.co/docs/huggingface_hub/guides/cli#ship-the-launch-config-with-the-script)。
 
 > [!警告]
 > 该表仅由 `hf` CLI 读取。 `run_uv_job()` 和 `create_scheduled_uv_job()` 忽略它，因此从 Python 显式传递 `image=`、`flavor=`、...。
@@ -80,7 +80,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 >>> hf jobs run ubuntu echo "Hello from the cloud!"
 ```
 
-在这里，`--help`到达Python而不是显示乔布斯帮助：
+在这里，`--help` 到达了 Python，而不是显示乔布斯帮助：
 
 ```bash
 >>> hf jobs run --flavor cpu-basic python:3.12 -- python --help
@@ -94,7 +94,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 
 ### 内置环境变量
 
-与[built-in environment variables in Spaces](./spaces-overview#built-in-environment-variables)类似，Jobs自动在容器内提供以下环境变量：
+与[built-in environment variables in Spaces](./spaces-overview#built-in-environment-variables)类似，作业会自动在容器内提供以下环境变量：
 
 |变量|描述 |
 |----------|-------------|
@@ -158,7 +158,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 
 ## 卷
 
-使用 `-v` 或 `--volume` 将 Hugging Face 存储库（模型、数据集）、[Storage Buckets](./storage-buckets) 或本地目录作为卷装载到作业容器中。 Hub 源使用 `hf://` URL 方案：`hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro]`；本地目录直接作为源传递。> [!提示]
+使用 `-v` 或 `--volume` 将 Hugging Face 存储库（模型、数据集）、[Storage Buckets](./storage-buckets) 或本地目录作为卷安装在作业容器中。 Hub 源使用 `hf://` URL 方案：`hf://[TYPE/]SOURCE:/MOUNT_PATH[:ro]`；本地目录直接作为源传递。> [!提示]
 > 由于装载的文件是延迟获取的，因此装载可以让作业处理远大于其本地磁盘的数据集。有关在作业上安装、流式传输和处理大数据的信息，请参阅[Process Large Datasets](./jobs-large-datasets)。
 
 卷类型：
@@ -169,7 +169,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 |数据集存储库 | `-v hf://datasets/stanfordnlp/imdb:/data` |
 |储物桶| `-v hf://buckets/username/my-bucket:/mnt` |
 |子文件夹 | `-v hf://datasets/org/my-dataset/train:/data` |
-|本地目录| `-v ./training-data:/data` |
+|本地目录 | `-v ./training-data:/data` |
 
 然后使用已安装的卷作为容器内的本地目录：
 
@@ -198,7 +198,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 
 ### 本地目录
 
-将本地目录作为源传递，会在作业启动之前将其同步到您的私有 `jobs-artifacts` [Storage Bucket](./storage-buckets)（自动创建），然后将其挂载到容器中。本地目录默认挂载为**只读**；使用 `:rw` 写入输出：
+在作业启动之前，传递本地目录作为源，将其同步到您的私有`jobs-artifacts`[Storage Bucket](./storage-buckets)（自动创建），然后将其安装到容器中。本地目录默认挂载为**只读**；使用 `:rw` 写入输出：
 
 ```bash
 >>> hf jobs uv run -v ./pdfs:/input -v ./md-out:/output:rw ocr.py
@@ -245,40 +245,23 @@ This code ran with the following GPU: NVIDIA A10G
 > [!提示]
 > 有关在 Hugging Face 基础设施上使用 TRL 运行模型训练作业的综合指南，请查看 [TRL Jobs Training documentation](https://huggingface.co/docs/trl/main/en/jobs_training)。它涵盖了微调配方、硬件选择以及有效训练模型的最佳实践。
 
-使用 `hf jobs hardware` 命令查看可用 `--flavor` 选项列表（默认为 `cpu-basic`）：
+使用 `hf jobs hardware` 查看 `--flavor` 选项、定价和当前可用性列表（默认为 `cpu-basic`；有关完整硬件表，请参阅 [Pricing and Billing](./jobs-pricing)）：
 
 ```bash
 >>> hf jobs hardware
-name             pretty name             cpu       ram      storage   accelerator               cost/min  cost/hour
-cpu-basic        CPU Basic               2 vCPU    16 GB    50 GB                               $0.0002   $0.01
-cpu-upgrade      CPU Upgrade             8 vCPU    32 GB    50 GB                               $0.0005   $0.03
-cpu-performance  CPU Performance         32 vCPU   256 GB   1024 GB                             $0.0317   $1.90
-cpu-xl           CPU XL                  16 vCPU   124 GB   1000 GB                             $0.0167   $1.00
-t4-small         Nvidia T4 - small       4 vCPU    15 GB    50 GB     1x T4 (16 GB)             $0.0067   $0.40
-t4-medium        Nvidia T4 - medium      8 vCPU    30 GB    100 GB    1x T4 (16 GB)             $0.0100   $0.60
-a10g-small       Nvidia A10G - small     4 vCPU    15 GB    110 GB    1x A10G (24 GB)           $0.0167   $1.00
-a10g-large       Nvidia A10G - large     12 vCPU   46 GB    200 GB    1x A10G (24 GB)           $0.0250   $1.50
-a10g-largex2     2x Nvidia A10G - large  24 vCPU   92 GB    1000 GB   2x A10G (48 GB)           $0.0500   $3.00
-a10g-largex4     4x Nvidia A10G - large  48 vCPU   184 GB   2000 GB   4x A10G (96 GB)           $0.0833   $5.00
-a100-large       Nvidia A100 - large     12 vCPU   142 GB   1000 GB   1x A100 (80 GB)           $0.0417   $2.50
-a100x4           4x Nvidia A100          48 vCPU   568 GB   4000 GB   4x A100 (320 GB)          $0.1667   $10.00
-a100x8           8x Nvidia A100          96 vCPU   1136 GB  8000 GB   8x A100 (640 GB)          $0.3333   $20.00
-h200             Nvidia H200             23 vCPU   256 GB   3000 GB   1x H200 (141 GB)          $0.0833   $5.00
-h200x2           Nvidia H200             46 vCPU   512 GB   6000 GB   2x H200 (282 GB)          $0.1667   $10.00
-h200x4           Nvidia H200             92 vCPU   1024 GB  12000 GB  4x H200 (564 GB)          $0.3333   $20.00
-h200x8           Nvidia H200             184 vCPU  2048 GB  24000 GB  8x H200 (1128 GB)         $0.6667   $40.00
-rtx-pro-6000     Nvidia RTX PRO 6000     23 vCPU   256 GB   475 GB    1x RTX PRO 6000 (96 GB)   $0.0458   $2.75
-rtx-pro-6000x2   Nvidia RTX PRO 6000     46 vCPU   512 GB   950 GB    2x RTX PRO 6000 (192 GB)  $0.0917   $5.50
-rtx-pro-6000x4   Nvidia RTX PRO 6000     92 vCPU   1024 GB  1900 GB   4x RTX PRO 6000 (384 GB)  $0.1833   $11.00
-rtx-pro-6000x8   Nvidia RTX PRO 6000     184 vCPU  2048 GB  3800 GB   8x RTX PRO 6000 (768 GB)  $0.3667   $22.00
-l4x1             1x Nvidia L4            8 vCPU    30 GB    400 GB    1x L4 (24 GB)             $0.0133   $0.80
-l4x4             4x Nvidia L4            48 vCPU   186 GB   3200 GB   4x L4 (96 GB)             $0.0633   $3.80
-l40sx1           1x Nvidia L40S          8 vCPU    62 GB    380 GB    1x L40S (48 GB)           $0.0300   $1.80
-l40sx4           4x Nvidia L40S          48 vCPU   382 GB   3200 GB   4x L40S (192 GB)          $0.1383   $8.30
-l40sx8           8x Nvidia L40S          192 vCPU  1534 GB  6500 GB   8x L40S (384 GB)          $0.3917   $23.50
-```
+NAME            PRETTY NAME            CPU      RAM     STORAGE  ACCELERATOR              COST/MIN COST/HOUR AVAILABILITY
+--------------- ---------------------- -------- ------- -------- ------------------------ -------- --------- ------------
+cpu-basic       CPU Basic              2 vCPU   16 GB   50 GB                             $0.0002  $0.01     available
+a10g-small      Nvidia A10G - small    4 vCPU   15 GB   110 GB   1x A10G (24 GB)          $0.0167  $1.00     available
+a100-large      Nvidia A100 - large    12 vCPU  142 GB  1000 GB  1x A100 (80 GB)          $0.0417  $2.50     available
+h200            Nvidia H200            23 vCPU  256 GB  3000 GB  1x H200 (141 GB)         $0.0833  $5.00     available
+l4x1            1x Nvidia L4           8 vCPU   30 GB   400 GB   1x L4 (24 GB)            $0.0133  $0.80     low
+...
+````hf jobs hardware`（Python 中的`list_jobs_hardware()`）报告每种风格的当前可用性：`available`、`low`（作业可能等待硬件的时间更长）或`not_available`。可用性随需求而变化，因此请运行命令来检查实时容量。
 
-## 暴露端口作业可以使用 `--expose <port>` (CLI) 或 `expose=[<port>]` (Python API) 通过公共作业代理公开容器端口。每个公开的端口都可以通过 `https://<job_id>--<port>.hf.jobs` 访问，并且需要具有 `read` 访问作业命名空间的 HF 令牌：
+## 暴露端口
+
+作业可以使用 `--expose <port>` (CLI) 或 `expose=[<port>]` (Python API) 通过公共作业代理公开容器端口。每个公开的端口都可以通过 `https://<job_id>--<port>.hf.jobs` 访问，并且需要具有 `read` 访问作业命名空间的 HF 令牌：
 
 ```bash
 curl -H "Authorization: Bearer $HF_TOKEN" https://<job_id>--<port>.hf.jobs/
@@ -313,9 +296,7 @@ Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
 ['https://6a2ab384c4f53f9fc5aa4d4f--8000.hf.jobs']
 ```
 
-### 更改正在运行的作业的端口
-
-使用 `hf jobs expose` 更改暴露的端口，而无需重新启动作业：
+### 更改正在运行的作业的端口使用 `hf jobs expose` 更改暴露的端口，而无需重新启动作业：
 
 ```bash
 # Expose port 8000 (requires an HF token)
@@ -330,7 +311,9 @@ Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
 
 该命令会替换公开端口的完整列表，因此您遗漏的端口将被关闭。在Python中，使用`update_job_expose`。
 
-## SSH您可以在正在运行的作业中打开交互式 SSH 会话，以直接在容器内进行调试、检查或工作。在创建作业时使用 `--ssh` (CLI) 或 `ssh=True` (Python API) 启用它，然后使用 `hf jobs ssh <job_id>` 连接。
+## SSH
+
+您可以在正在运行的作业中打开交互式 SSH 会话，以直接在容器内进行调试、检查或工作。在创建作业时使用 `--ssh` (CLI) 或 `ssh=True` (Python API) 启用它，然后使用 `hf jobs ssh <job_id>` 连接。
 
 仅允许对作业的命名空间具有写入权限的用户（即作业创建者或具有写入权限的所有者组织的成员）。身份验证是通过在[https://huggingface.co/settings/keys](https://huggingface.co/settings/keys)注册的SSH公钥执行的。
 
@@ -372,16 +355,16 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 ### 端口转发
 
-由于这是常规 SSH 连接，因此您可以使用 SSH 的 `-L` 和 `-R` 标志在您的计算机和作业之间转发端口。直接与`ssh`连接（使用`hf jobs ssh <job_id> --dry-run`获取确切的目的地）并添加转发标志。
-
-使用`-L`（本地转发）从您的机器访问作业内运行的服务。例如，要达到在训练作业中启动的 TensorBoard：
+由于这是常规 SSH 连接，因此您可以使用 SSH 的 `-L` 和 `-R` 标志在您的计算机和作业之间转发端口。直接与`ssh`连接（使用`hf jobs ssh <job_id> --dry-run`获取确切的目的地）并添加转发标志。使用`-L`（本地转发）从您的机器访问作业内运行的服务。例如，要达到在训练作业中启动的 TensorBoard：
 
 ```bash
 # Forward local port 6006 to the Job's TensorBoard on port 6006
 >>> ssh -L 6006:localhost:6006 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 ```
 
-然后在浏览器中打开[http://localhost:6006](http://localhost:6006)。使用`-R`（远程转发）让作业访问您机器上运行的服务。例如，要将本地数据库或 API 公开给作业：
+然后在浏览器中打开[http://localhost:6006](http://localhost:6006)。
+
+使用`-R`（远程转发）让作业访问您机器上运行的服务。例如，要将本地数据库或 API 公开给作业：
 
 ```bash
 # Make your local port 8080 reachable from inside the Job on port 8080
@@ -425,11 +408,11 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 ## 超时
 
-作业有一个默认超时（30 分钟），之后它们将自动停止。在运行模型训练等长时间运行的任务时，了解这一点很重要。
+作业有一个默认超时（30 分钟），之后它们将自动停止。在运行模型训练等长时间运行的任务时，了解这一点很重要。您可以在运行作业时使用 `--timeout` 参数指定自定义超时值。可以通过两种方式指定超时：
 
-您可以在运行作业时使用 `--timeout` 参数指定自定义超时值。可以通过两种方式指定超时：
+1. **作为数字**（解释为秒）：
 
-1. **作为数字**（解释为秒）：使用 `--timeout` 并传递以秒为单位的数字（这里 2 小时 = 7200 秒）：
+使用 `--timeout` 并传递以秒为单位的数字（这里 2 小时 = 7200 秒）：
 
 ```bash
 >>> hf jobs uv run --timeout 7200 --with torch --flavor a10g-large train.py
@@ -437,7 +420,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 2. **作为带有时间单位的字符串**：
 
-或者使用 `--timeout` 并使用不同的时间单位：
+或者使用`--timeout`并使用不同的时间单位：
 
 ```bash
 >>> hf jobs uv run --timeout 2h --with torch --flavor a10g-large train.py
@@ -471,15 +454,15 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 调度超时与`--timeout`是分开的，它限制了作业启动后运行的时间。
 
-## 重试
-
-默认情况下，作业运行一次。使用 `--attempts <n>` (CLI) 或 `attempts=<n>` (Python API) 重试失败的作业。该数字包括第一次运行，因此 `--attempts 3` 最多允许重试两次：
+## 重试默认情况下，作业运行一次。使用 `--attempts <n>` (CLI) 或 `attempts=<n>` (Python API) 重试失败的作业。该数字包括第一次运行，因此 `--attempts 3` 最多允许重试两次：
 
 ```bash
 >>> hf jobs uv run --attempts 3 --flavor a10g-large train.py
 ```
 
-这适用于 `hf jobs run`、`hf jobs uv run` 及其预定变体。重试在同一作业 ID 下再次从头开始运行该命令。要让重试从上次尝试停止的位置恢复，请将检查点写入已安装的存储桶并让您的脚本从中恢复。请参阅“在作业上训练模型”中的[After it ends](./jobs-training#after-it-ends)。
+这适用于 `hf jobs run`、`hf jobs uv run` 及其预定变体。
+
+重试在同一作业 ID 下再次从头开始运行该命令。要让重试从上次尝试停止的位置恢复，请将检查点写入已安装的存储桶并让您的脚本从中恢复。请参阅“作业上的火车模型”中的[After it ends](./jobs-training#after-it-ends)。
 
 ## 命名空间
 
@@ -497,7 +480,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 ## 标签
 
-向作业添加一个或多个标签，以添加一些带有 `-l` 或 `--label` 的元数据。
+向作业添加一个或多个标签，以添加一些带有`-l`或`--label`的元数据。
 您可以稍后使用此类元数据来过滤网站上或 CLI 中的作业。
 
 添加带有 `--label my-label` 的标签或带有 `--label key=value` 的键值标签。键和值可以包含字母、数字、`-` 和 `_`。
@@ -507,15 +490,15 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 hf jobs uv run --label fine-tuning --label model=Qwen3-06B --label dataset=Capybara ...
 ```
 
-请注意，多次使用相同的 `key` 会导致最后一个 `key=value` 覆盖并丢弃任何先前带有 `key` 的标签。
-
-### 命名一个工作
+请注意，多次使用相同的 `key` 会导致最后一个 `key=value` 覆盖并丢弃任何先前带有 `key` 的标签。### 命名一个工作
 
 为作业命名，以便更容易在 UI 中查找和识别。该名称存储为 `name` 标签，并且不必是唯一的。在 UI 中，作业将按名称分组。
 
 ```bash
 hf jobs run --name daily-report python:3.12 python report.py
-```如果您不通过 `--name`，作业将以其 Docker 映像或脚本加上命令的简短哈希值命名，因此同一命令的重新运行共享一个名称，而不同的命令会获得不同的名称（例如，`python-3-12-6b9d662c` 表示在 `python:3.12` 上运行的作业）。
+```
+
+如果您没有通过 `--name`，作业将以其 Docker 映像或脚本加上命令的简短哈希值命名，因此同一命令的重新运行共享一个名称，而不同的命令会获得不同的名称（例如，`python-3-12-6b9d662c` 表示在 `python:3.12` 上运行的作业）。
 
 ### 更新标签
 

@@ -393,8 +393,8 @@
       "translatedAt": "2026-12-03T08:54:06.757Z"
     },
     "hub/jobs-configuration.md": {
-      "hash": "be19be51891a6fdaedccdb4435a95df6cc0762fb",
-      "translatedAt": "2026-12-04T15:48:55.195Z"
+      "hash": "b891dcf87ce8eef732e4dceb0a7a91faf520fa81",
+      "translatedAt": "2026-12-05T16:17:32.944Z"
     },
     "hub/jobs-overview.md": {
       "hash": "24a8d08ede710d37499a8c9c31381f690a72ae3a",
@@ -2141,10 +2141,10 @@
       "translatedAt": "2026-12-04T15:53:38.093Z"
     }
   },
-  "updatedAt": "2026-12-04T15:53:43.143Z",
+  "updatedAt": "2026-12-05T16:17:32.944Z",
   "stats": {
-    "translated": 70,
-    "skipped": 330,
+    "translated": 1,
+    "skipped": 399,
     "failed": 0,
     "total": 400
   }
