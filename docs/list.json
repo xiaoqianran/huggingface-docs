@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-04T15:48:38.048517+00:00",
+  "fetchedAt": "2026-12-05T16:17:07.300008+00:00",
   "method": "llms-full-split",
-  "ok": 2258,
+  "ok": 2259,
   "failed": 0,
   "pages": [
     {
@@ -6654,7 +6654,7 @@
     },
     {
       "rel": "hub/jobs-configuration.md",
-      "bytes": 28137,
+      "bytes": 26279,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-configuration.md",
       "track": "Hub",
@@ -7671,7 +7671,7 @@
     },
     {
       "rel": "inference-providers/index.md",
-      "bytes": 34166,
+      "bytes": 34284,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/index.md",
       "track": "Inference Providers",
@@ -7689,12 +7689,21 @@
     },
     {
       "rel": "inference-providers/routing.md",
-      "bytes": 5345,
+      "bytes": 2705,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/routing.md",
       "track": "Inference Providers",
       "package": "inference-providers",
       "title": "Routing and Providers"
+    },
+    {
+      "rel": "inference-providers/tasks/feature-extraction.md",
+      "bytes": 4223,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/tasks/feature-extraction.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Embeddings"
     },
     {
       "rel": "inference-providers/security.md",
@@ -7734,7 +7743,7 @@
     },
     {
       "rel": "inference-providers/prompt-caching.md",
-      "bytes": 71175,
+      "bytes": 71507,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/prompt-caching.md",
       "track": "Inference Providers",
@@ -7869,7 +7878,7 @@
     },
     {
       "rel": "inference-providers/hub-api.md",
-      "bytes": 8798,
+      "bytes": 10617,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
       "track": "Inference Providers",
@@ -7878,7 +7887,7 @@
     },
     {
       "rel": "inference-providers/providers.md",
-      "bytes": 4948,
+      "bytes": 4967,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/providers.md",
       "track": "Inference Providers",
@@ -20379,7 +20388,7 @@
       "toc": 297,
       "found": 216,
       "written": 216,
-      "full_bytes": 1790821
+      "full_bytes": 1788963
     },
     {
       "pkg": "huggingface_hub",
@@ -20398,9 +20407,9 @@
     {
       "pkg": "inference-providers",
       "toc": 57,
-      "found": 24,
-      "written": 24,
-      "full_bytes": 347539
+      "found": 25,
+      "written": 25,
+      "full_bytes": 351411
     },
     {
       "pkg": "kernels",

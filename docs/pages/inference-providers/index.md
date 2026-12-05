@@ -2,14 +2,14 @@
 
 > Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (339 KB), and the text of each section in:
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (343 KB), and the text of each section in:
 
 - [Get Started](https://huggingface.co/docs/inference-providers/llms-full/get-started.txt): 2 pages, 33 KB
-- [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 7 KB
-- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 25 pages, 152 KB
+- [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 8 KB
+- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 25 pages, 153 KB
 - [Integrations](https://huggingface.co/docs/inference-providers/llms-full/integrations.txt): 11 pages, 40 KB
 - [Tutorials](https://huggingface.co/docs/inference-providers/llms-full/tutorials.txt): 7 pages, 90 KB
-- [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 17 KB
+- [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 18 KB
 
 ## Get Started
 
@@ -512,7 +512,7 @@ result = client.chat_completion(
 - `provider: "auto"` (default): [Default routing](./routing#default-routing), which balances price, speed and reliability.
 - `provider: "specific-provider"`: Forces use of a specific provider (e.g., "together", "replicate", "fal-ai", ...).
 
-### Alternative: OpenAI-Compatible Chat Completions Endpoint (Chat Only)
+### Alternative: OpenAI-Compatible Endpoints
 
 If you prefer to work with familiar OpenAI APIs or want to migrate existing chat completion code with minimal changes, we offer a drop-in compatible endpoint that handles all provider selection automatically on the server side.
 
@@ -522,7 +522,7 @@ You can change that policy by adding a suffix to the model name:
 - `:fastest` selects the provider with the highest throughput
 - `:cheapest` selects the most cost-efficient provider for the model
 
-**Note**: This OpenAI-compatible endpoint is currently available for chat completion tasks only. For other tasks like text-to-image, embeddings, or speech processing, use the Hugging Face inference clients shown above.
+**Note**: Speech to text, text to speech and embeddings have OpenAI-compatible endpoints too, see [Speech and embeddings](./routing#speech-and-embeddings). For other tasks like text-to-image, use the Hugging Face inference clients shown above.
 
 **Option: javascript**
 
@@ -579,9 +579,9 @@ curl https://router.huggingface.co/v1/chat/completions \
 **Key Features:**
 
 - **Server-Side Provider Selection**: The server picks the provider with the [default routing](./routing#default-routing)
-- **Model Listing**: GET `/v1/models` returns available models across all providers, including per-provider pricing, context length, latency, and throughput when available
+- **Model Listing**: GET `/v1/models` returns available models across all providers, including per-provider pricing (with prompt caching prices), context length, max output tokens, supported parameters, latency, and throughput, as well as reasoning options, when available
 - **OpenAI SDK Compatibility**: Works with existing OpenAI client libraries
-- **Chat Tasks Only**: Limited to conversational workloads
+- **Chat, Speech and Embeddings**: Other tasks need the inference clients
 
 ### Choosing the Right Approach
 
@@ -593,7 +593,7 @@ curl https://router.huggingface.co/v1/chat/completions \
 
 **Use OpenAI-Compatible Endpoint when:**
 
-- You're only doing chat completions
+- You're doing chat, speech or embeddings
 - You want to migrate existing OpenAI-based code with minimal changes
 - You prefer server-side provider management
 

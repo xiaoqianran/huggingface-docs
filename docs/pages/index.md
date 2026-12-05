@@ -16,7 +16,7 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`hub`](https://huggingface.co/docs/hub) | Hub | 216 | [full](hub/_full.md) |
 | [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub) | Hub Client | 40 | [full](huggingface_hub/_full.md) |
 | [`inference-endpoints`](https://huggingface.co/docs/inference-endpoints) | Inference Endpoints | 25 | [full](inference-endpoints/_full.md) |
-| [`inference-providers`](https://huggingface.co/docs/inference-providers) | Inference Providers | 24 | [full](inference-providers/_full.md) |
+| [`inference-providers`](https://huggingface.co/docs/inference-providers) | Inference Providers | 25 | [full](inference-providers/_full.md) |
 | [`kernels`](https://huggingface.co/docs/kernels) | Kernels | 39 | [full](kernels/_full.md) |
 | [`lerobot`](https://huggingface.co/docs/lerobot) | LeRobot | 119 | [full](lerobot/_full.md) |
 | [`optimum`](https://huggingface.co/docs/optimum) | Optimum | 16 | [full](optimum/_full.md) |

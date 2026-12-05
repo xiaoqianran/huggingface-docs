@@ -60,6 +60,9 @@ hf models ls --warm --pipeline-tag feature-extraction --sort trending_score
 
 ### Using the API
 
+> [!TIP]
+> Any OpenAI client works too, with `POST https://router.huggingface.co/v1/embeddings`. See [Speech and embeddings](../routing#speech-and-embeddings).
+
 ### API specification
 
 #### Request
@@ -207,6 +210,9 @@ hf models ls --warm --pipeline-tag automatic-speech-recognition --sort trending_
 ```
 
 ### Using the API
+
+> [!TIP]
+> Any OpenAI client works too, with `POST https://router.huggingface.co/v1/audio/transcriptions`. See [Speech and embeddings](../routing#speech-and-embeddings).
 
 ### API specification
 

@@ -872,6 +872,7 @@ https://huggingface.co/docs/inference-providers/prompt-caching.md
 https://huggingface.co/docs/inference-providers/providers.md
 https://huggingface.co/docs/inference-providers/routing.md
 https://huggingface.co/docs/inference-providers/security.md
+https://huggingface.co/docs/inference-providers/tasks/feature-extraction.md
 https://huggingface.co/docs/kernels/api/kernels.md
 https://huggingface.co/docs/kernels/api/layers.md
 https://huggingface.co/docs/kernels/basic-usage.md

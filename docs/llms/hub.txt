@@ -12,7 +12,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Spaces](https://huggingface.co/docs/hub/llms-full/spaces.txt): 50 pages, 220 KB
 - [Storage Buckets](https://huggingface.co/docs/hub/llms-full/storage-buckets.txt): 6 pages, 78 KB
 - [Containers](https://huggingface.co/docs/hub/llms-full/containers.txt): 2 pages, 15 KB
-- [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 113 KB
+- [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 111 KB
 - [Agents](https://huggingface.co/docs/hub/llms-full/agents.txt): 9 pages, 42 KB
 - [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 261 KB
 - [Optional](https://huggingface.co/docs/hub/llms-full/optional.txt): 4 pages, 36 KB

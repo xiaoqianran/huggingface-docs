@@ -2,14 +2,14 @@
 
 > Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (339 KB), and the text of each section in:
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (343 KB), and the text of each section in:
 
 - [Get Started](https://huggingface.co/docs/inference-providers/llms-full/get-started.txt): 2 pages, 33 KB
-- [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 7 KB
-- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 25 pages, 152 KB
+- [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 8 KB
+- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 25 pages, 153 KB
 - [Integrations](https://huggingface.co/docs/inference-providers/llms-full/integrations.txt): 11 pages, 40 KB
 - [Tutorials](https://huggingface.co/docs/inference-providers/llms-full/tutorials.txt): 7 pages, 90 KB
-- [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 17 KB
+- [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 18 KB
 
 ## Get Started
 
