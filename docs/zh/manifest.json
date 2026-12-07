@@ -337,8 +337,8 @@
       "translatedAt": "2026-11-30T20:10:13.628Z"
     },
     "hub/enterprise-scim.md": {
-      "hash": "9e295e3e9761b3417d5aea7cc8f251b404340802",
-      "translatedAt": "2026-11-30T20:10:18.021Z"
+      "hash": "c16041b4c56ae46f9fdf86fa6d7cf3cb40b92397",
+      "translatedAt": "2026-12-07T20:41:35.826Z"
     },
     "hub/espnet.md": {
       "hash": "01094671a95a37459264e1c9084aa29bebbc5e45",
@@ -357,8 +357,8 @@
       "translatedAt": "2026-11-30T20:10:22.142Z"
     },
     "hub/enterprise-tokens-management.md": {
-      "hash": "24af80eaf1c5a76c013502978d4f6018d01452fa",
-      "translatedAt": "2026-11-30T20:10:26.794Z"
+      "hash": "53799db4e11f9e8f8708d91ab87ae339a0d299e6",
+      "translatedAt": "2026-12-07T20:41:38.989Z"
     },
     "hub/gguf-gpt4all.md": {
       "hash": "cbeffe298ec734f2e93416e3835c0fb5d30f34d2",
@@ -581,8 +581,8 @@
       "translatedAt": "2026-10-29T14:09:07.262Z"
     },
     "hub/organizations-security.md": {
-      "hash": "a2ba1ff84cd7c4c0b8368c35f605584a046a2be7",
-      "translatedAt": "2026-12-04T15:49:14.883Z"
+      "hash": "3690b7da81204eb56936a6aa4dea68f24a737fd3",
+      "translatedAt": "2026-12-07T20:41:57.960Z"
     },
     "hub/organizations.md": {
       "hash": "13c928f8d70c760e2d31b6ed0a83009f2e1c9445",
@@ -633,12 +633,12 @@
       "translatedAt": "2026-10-29T14:09:22.432Z"
     },
     "hub/programmatic-user-access-control.md": {
-      "hash": "dd409e5459f127763e613ae865b2954ff5fb38a6",
-      "translatedAt": "2026-11-30T20:12:41.186Z"
+      "hash": "78aa77a94d0934b1273a379db9d96b39ca3110b8",
+      "translatedAt": "2026-12-07T20:41:59.853Z"
     },
     "hub/repositories-next-steps.md": {
-      "hash": "85b453bf594fccfac4116fc209308987dd218970",
-      "translatedAt": "2026-11-30T20:12:39.701Z"
+      "hash": "b9c3ee3a65e56a74cc9ee0475249f767392b917d",
+      "translatedAt": "2026-12-07T20:41:56.657Z"
     },
     "hub/repositories-pull-requests-discussions.md": {
       "hash": "61d9bd76f27d11681c763f5d611c7d5b6ade98a1",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "0b786326e7b26374486ebef5723a87fb0a98fa78",
-      "translatedAt": "2026-12-04T15:49:43.331Z"
+      "hash": "ba2a0a240a76f7f90827d4f0dcc972b3c3fca4d5",
+      "translatedAt": "2026-12-07T20:42:22.614Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -2053,8 +2053,8 @@
       "translatedAt": "2026-11-30T20:13:04.379Z"
     },
     "hub/models-release-announcements.md": {
-      "hash": "4d7b4e67a1c4104bcf04eaea7f252ab1c58ffd04",
-      "translatedAt": "2026-11-30T20:12:16.305Z"
+      "hash": "ddb44c5bb00f48cad5f695401e0086a2a896f43a",
+      "translatedAt": "2026-12-07T20:41:51.971Z"
     },
     "hub/enterprise-nightwatch.md": {
       "hash": "36941bd915da8a87de438b7afc40d8f81eed01fe",
@@ -2141,10 +2141,10 @@
       "translatedAt": "2026-12-04T15:53:38.093Z"
     }
   },
-  "updatedAt": "2026-12-06T16:17:15.830Z",
+  "updatedAt": "2026-12-07T20:42:22.614Z",
   "stats": {
-    "translated": 0,
-    "skipped": 400,
+    "translated": 7,
+    "skipped": 393,
     "failed": 0,
     "total": 400
   }

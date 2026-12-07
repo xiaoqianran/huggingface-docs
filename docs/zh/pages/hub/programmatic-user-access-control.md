@@ -9,6 +9,7 @@
 - [Change member role via API](#change-member-role-via-api) — 设置成员的组织角色和资源组分配（每个请求一个成员）。
 - [Resource Groups API](#resource-groups-api) — 列出资源组并向其中添加用户。
 - [Configure auto-join via API](#configure-auto-join-via-api) — 启用或禁用资源组上的自动加入。
+- [Link SCIM groups to Resource Groups via API](#link-scim-groups-to-resource-groups-via-api) — 链接或取消链接 SCIM 组和资源组。
 - [Invite external collaborators via API](#invite-external-collaborators-via-api) — 邀请组织外部的用户加入资源组。
 - [Change member account type via API](#change-member-account-type-via-api) — 将成员转换为外部协作者，或返回外部协作者。
 
@@ -47,7 +48,7 @@ Content-Type: application/json
   "resourceGroups": []
 }
 ```- **路径参数**
-  - `org_name`：组织团块（例如`my-org`）。
+  - `org_name`：组织段（例如`my-org`）。
   - `username`：拥抱您要更改角色的成员的 **用户名**。
 - **身体**
   - `role`（必填）：成员的**组织级别**角色。以下之一：`"no_access"`、`"read"`、`"contributor"`、`"write"` 或 `"admin"`。
@@ -146,8 +147,8 @@ for username in ["member1", "member2", "member3", "member4"]:
 
 **目录 - API 方法：**|目标|部分|
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-|将许多用户添加到**一个**资源组 | [Add users to a resource group](#add-users-to-a-resource-group) |
-|将 **相同​​* 用户添加到 **许多** 资源组 | [Batch-add by looping over the API](#batch-add-by-looping-over-the-api) |
+|将许多用户添加到 **一个** 资源组 | [Add users to a resource group](#add-users-to-a-resource-group) |
+|将**相同**用户添加到**许多**资源组 | [Batch-add by looping over the API](#batch-add-by-looping-over-the-api) |
 |为每个组添加 **不同** 用户 | [Batch-add by looping over the API](#batch-add-by-looping-over-the-api) |
 
 ### 基本 URL 和身份验证
@@ -398,12 +399,12 @@ for rg in list_resource_groups(org_name):
     add_users_to_resource_group(org_name, rg["id"], users_with_roles)
 ```
 
-对于一长串用户名，将它们分块（例如每个请求 50 个）并为每个块调用一次 API 以避免大型请求体或超时。
+对于一长串用户名，请将它们分块（例如每个请求 50 个）并为每个块调用 API 一次，以避免较大的请求主体或超时。
 
-### 重要提示1. **仅限用户名** — API 接受 Hugging Face **用户名**，而不接受电子邮件。在调用 API 之前，您需要从电子邮件→用户名（例如，从您的目录或组织成员列表）的映射。
+### 重要提示1. **仅限用户名** — API 接受 Hugging Face **用户名**，而不接受电子邮件。在调用 API 之前，您需要从电子邮件 → 用户名（例如，从您的目录或组织成员列表）的映射。
 2. **用户必须位于组织中** — 请求中的每个用户必须已经是组织的成员。否则，请求将返回 `403` 并显示某些用户不在组织中的消息。
-3. **幂等性** — 如果用户已在资源组中，则后端可能会针对该请求返回 `403`。如果您首先获取组的 `users` 列表，您的脚本可以捕获错误并继续，或者跳过组中已有的用户。
-4. **速率限制** — 对于大批量，请考虑在请求之间添加较短的延迟（例如 0.5-1 秒），以避免达到速率限制。
+3. **幂等性** — 如果用户已经在资源组中，则后端可能会针对该请求返回`403`。如果您首先获取组的 `users` 列表，您的脚本可以捕获错误并继续，或者跳过组中已有的用户。
+4. **速率限制** — 对于大批量，请考虑在请求之间添加较短的延迟（例如 0.5-1 秒）以避免达到速率限制。
 5. **令牌范围** — 访问令牌必须对组织具有足够的权限（通常至少是“对组织设置/成员管理的写入访问权限”）。安全地创建和存储令牌；不要将其提交给版本控制。
 
 ---
@@ -437,7 +438,7 @@ Content-Type: application/json
 
 **禁用自动加入**
 
-使用 `"enabled": false` 发送相同的请求。禁用时不需要 `role` 字段：
+使用`"enabled": false`发送相同的请求。禁用时不需要 `role` 字段：
 
 ```http
 POST /api/organizations/{org_name}/resource-groups/{resource_group_id}/settings
@@ -454,7 +455,57 @@ Content-Type: application/json
 > [!注意]
 > 禁用自动加入不会删除之前自动加入的成员。它只会阻止自动添加未来的组织成员。现有成员仍保留在资源组中。
 
-## 通过 API 设置支出限额[Spend limits](./security-resource-groups#spend-limits) 限制资源组的每月计算支出。使用更新端点设置它们：
+## 通过 API 将 SCIM 组链接到资源组如果您的组织使用 [SCIM group provisioning](./enterprise-scim#group-provisioning)，您可以使用访问令牌将 SCIM 组链接到资源组，而不是使用 **SSO → SCIM** 设置页面。需要组织中的 **Admin** 角色，以及具有 `org.write` 权限的令牌（组织范围内的细粒度令牌，或 `write` 令牌）。 [Service account](./enterprise-service-accounts) 代币与 `org.write` 也可以使用。这两个端点也记录在 OpenAPI 参考中：[Link SCIM group](https://huggingface.co/spaces/huggingface/openapi#tag/resource-groups/PUT/api/organizations/%7Bname%7D/scim-groups/%7BgroupId%7D/resource-groups/%7BresourceGroupId%7D) 和 [Unlink SCIM group](https://huggingface.co/spaces/huggingface/openapi#tag/resource-groups/DELETE/api/organizations/%7Bname%7D/scim-groups/%7BgroupId%7D/resource-groups/%7BresourceGroupId%7D)。
+
+**链接 SCIM 组，或更改现有链接的角色**
+
+```http
+PUT /api/organizations/{org_name}/scim-groups/{scim_group_id}/resource-groups/{resource_group_id}
+Authorization: Bearer <your_access_token>
+Content-Type: application/json
+
+{
+  "role": "write"
+}
+```
+
+- **路径参数**
+  - `org_name`：组织块（例如`my-org`）。
+  - `scim_group_id`：SCIM 组的 ID，由 SCIM `/Groups` 端点在 `id` 字段中返回。
+  - `resource_group_id`：资源组的 ID（24 个字符的十六进制字符串；从 [list resource groups endpoint](#list-resource-groups) 获取 ID）。
+- **身体**
+  - `role`：SCIM 组成员在资源组中获得的角色。 `"no_access"`、`"read"`、`"contributor"`、`"write"`、`"admin"` 或 `"inherit"` 之一。当链接是新的时，SCIM 组的当前成员将添加到资源组，然后资源组与 SCIM 组保持同步。资源组必须禁用自动加入，并且首次链接到 SCIM 组时不得有任何成员。如果链接已存在，则请求会更新其角色。角色为[changed manually](./enterprise-scim#scim-managed-resource-groups)的成员保留。
+
+**取消 SCIM 组的链接**
+
+```http
+DELETE /api/organizations/{org_name}/scim-groups/{scim_group_id}/resource-groups/{resource_group_id}
+Authorization: Bearer <your_access_token>
+```
+
+SCIM 组的成员将从资源组中删除，除非另一个链接的 SCIM 组仍包含它们。这些成员从其剩余链接中获得最高角色，除非他们的角色被手动更改。
+
+**示例（卷曲）**
+
+```bash
+curl -s -X PUT \
+  -H "Authorization: Bearer $HF_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"role": "write"}' \
+  "https://huggingface.co/api/organizations/my-org/scim-groups/$SCIM_GROUP_ID/resource-groups/507f1f77bcf86cd799439011"
+```
+
+两个端点都返回更改后链接到 SCIM 组的资源组，作为 `{ "id": ..., "role": ... }` 对象列表（如果没有剩余则为空）。
+
+**典型错误：**- `400` — `role` 无效，或者资源组已启用自动加入，或者它有成员但尚未链接到 SCIM 组。
+- `402` — 组织不属于 Plus、Enterprise 或 Academia 计划。
+- `403` — 不允许（例如，您不是组织管理员，或者令牌缺少 `org.write`）。
+- `404` — SCIM 组或资源组不存在，或者（对于 `DELETE`）两者未链接。
+- `409` — SCIM 组的链接同时被另一个请求更改。重试请求。
+
+## 通过 API 设置支出限额
+
+[Spend limits](./security-resource-groups#spend-limits) 限制资源组的每月计算支出。使用更新端点设置它们：
 
 ```http
 PATCH /api/organizations/{org_name}/resource-groups/{resource_group_id}
@@ -471,14 +522,12 @@ Content-Type: application/json
 ```
 
 - **路径参数**
-  - `org_name`：组织团块（例如`my-org`）。
+  - `org_name`：组织段（例如`my-org`）。
   - `resource_group_id`：资源组的 ID（24 个字符的十六进制字符串；从 [list resource groups endpoint](#list-resource-groups) 获取 ID）。
 - **身体**
   - `spendLimits`：每月限额**以美分**。上面的示例设置了 5,000 美元的总限额，其中空间为 1,000 美元，职位为 500 美元。
     - `total`：限制团体在每种产品上的总支出。
-    - `inferenceProviders`、`spaces`、`jobs`、`endpoints`：按产品限制，适用于总数。两者中较严格者获胜。
-
-仅更新您发送的密钥，其他密钥保持其当前值。发送 `null` 删除限制：
+    - `inferenceProviders`、`spaces`、`jobs`、`endpoints`：按产品限制，适用于总数。两者中较严格者获胜。仅更新您发送的密钥，其他密钥保持其当前值。发送 `null` 删除限制：
 
 ```http
 PATCH /api/organizations/{org_name}/resource-groups/{resource_group_id}
@@ -508,7 +557,9 @@ curl -s -X PATCH \
 
 组织管理员可以邀请组织外部的用户加入资源组。要让资源组管理员也邀请他们，请打开 [external invitations](./security-resource-groups#external-invitations)。受邀者以 `no_access` 组织角色作为外部协作者加入。它们确实计入您组织中的付费席位数量。
 
-**启用外部邀请**组织管理员可以通过以下方式启用该设置：
+**启用外部邀请**
+
+组织管理员可以通过以下方式启用该设置：
 
 ```http
 POST /api/organizations/{org_name}/resource-groups/settings
@@ -537,10 +588,8 @@ Content-Type: application/json
   "username": "partner-user",
   "role": "read"
 }
-```
-
-- **路径参数**
-  - `org_name`：组织段（例如`my-org`）。
+```- **路径参数**
+  - `org_name`：组织块（例如`my-org`）。
   - `resource_group_id`：资源组的 ID（24 个字符的十六进制字符串；从 [list resource groups endpoint](#list-resource-groups) 获取 ID）。
 - **身体**
   - `username`：尚未成为组织成员的现有 Hugging Face 用户的用户名。要添加组织成员，请改用 [Add users to a resource group](#add-users-to-a-resource-group)。
@@ -561,9 +610,9 @@ Content-Type: application/json
 - `403` — 组织未启用外部邀请，并且呼叫者不是组织管理员。
 - `409` — 用户已经是组织的成员，或者已经有待处理的邀请。
 
-## 通过API更改会员账户类型将组织成员转变为 [external collaborator](./security-sso-user-management#external-collaborators)（无需 SSO），或将其转换回成员。需要付费计划和组织的**写入**（或管理员）权限。不适用于拥有托管用户、通过 SCIM 配置成员的组织。
+## 通过API更改会员账户类型
 
-> [!警告]
+将组织成员转变为 [external collaborator](./security-sso-user-management#external-collaborators)（无需 SSO），或将其转换回成员。需要付费计划和组织的**写入**（或管理员）权限。不适用于拥有托管用户、通过 SCIM 配置成员的组织。> [!警告]
 > 更改用户的帐户类型不会更改其角色。请参阅 [Change member role via API](https://huggingface.co/docs/hub/main/en/programmatic-user-access-control#change-member-role-via-api) 更改用户角色。
 
 ```http

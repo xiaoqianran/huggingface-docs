@@ -57,7 +57,7 @@ description: "A short tagline shown on the pre-release page"
 虽然模型是私有的并且设置了`release_date`（并且您的组织符合资格），但访问者会看到预发布页面而不是 404 页面：
 
 - 英雄带有**即将发布**标签、模特名称、您的口号以及发布日期的实时**倒计时**。英雄的颜色源自您组织的头像。
-- **发布时点赞和通知**按钮：单击它会点赞该存储库，并向用户订阅该发布的电子邮件通知。用户需要登录，不喜欢该模型则需要取消订阅。
+- **发布时点赞和通知**按钮：单击该按钮会点赞该存储库并向用户订阅该发布的电子邮件通知。用户需要登录，不喜欢该模型则需要取消订阅。
 - 模型卡内容。
 - 侧边栏显示点赞数（当用户**等待发布**时）以及最近的点赞者、预计发布日期以及您组织的最新型号。
 - 专用的社交分享缩略图，使用与英雄相同的颜色。
@@ -368,7 +368,7 @@ https://huggingface.co/docs/hub/models-inference.md
 
 Hugging Face 的模型页面具有数千个模型的即用即付推理，因此您可以直接在浏览器中尝试所有模型。服务由推理提供商提供支持，每月为 PRO 用户以及团队和企业组织提供积分。
 
-推理提供商为开发人员提供了对数百种机器学习模型的简化、统一访问，这些模型由最好的无服务器推理合作伙伴提供支持。 👉 **如需完整文档，请访问[Inference Providers Documentation](https://huggingface.co/docs/inference-providers)**。
+推理提供商为开发人员提供了对数百种机器学习模型的简化、统一访问，这些模型由最好的无服务器推理合作伙伴提供支持。 👉 **如需完整文档，请访问 [Inference Providers Documentation](https://huggingface.co/docs/inference-providers)**。
 
 ## Hub 上的推理提供程序
 
@@ -432,7 +432,7 @@ completion = client.chat.completions.create(
 ```
 
 > [!警告]
-> OpenAI API 兼容客户端不支持图像生成。
+> 图像生成不支持 OpenAI API 兼容客户端。
 
 **选项：JavaScript**
 
@@ -472,7 +472,7 @@ const completion = await client.chat.completions.create({
 });
 
 ```> [!警告]
-> OpenAI API 兼容客户端不支持图像生成。
+> 图像生成不支持 OpenAI API 兼容客户端。
 
 您需要具有推理权限的 Hugging Face 令牌。在 [Settings > Tokens](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained) 创建一个。
 
@@ -488,7 +488,7 @@ const completion = await client.chat.completions.create({
 
 HF-Inference API 是通过推理提供程序提供的提供程序之一。它以前被称为“推理 API（无服务器）”，并由 [Inference Endpoints](https://huggingface.co/docs/inference-endpoints/index) 提供支持。
 
-有关 HF-Inference 提供程序的更多详细信息，请查看其 [dedicated page](https://huggingface.co/docs/inference-providers/providers/hf-inference)。
+有关 HF-Inference 提供程序的更多详细信息，请查看其 [dedicated page](https://huggingface.co/docs/inference-providers/providers#hf-inference)。
 
 ### 模型下载统计数据
 https://huggingface.co/docs/hub/models-download-stats.md

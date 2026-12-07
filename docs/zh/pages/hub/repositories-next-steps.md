@@ -22,7 +22,7 @@ Hugging Face 支持通过 [⟦T5⟧ library](https://huggingface.co/docs/hugging
 
 Git 允许您*标记*提交，以便您可以轻松地记录项目中的里程碑。因此，您可以使用标签来标记 Hub 存储库中的提交！要了解如何使用标签，您可以访问[this DevConnected post](https://devconnected.com/how-to-create-git-tags/)。
 
-除了可以轻松识别存储库历史记录中的重要提交之外，使用 Git 标签还允许您进行 A/B 测试、[clone a repository at a specific tag](https://www.techiedelight.com/clone-specific-tag-with-git/) 等等！ `huggingface_hub` 库还支持使用标签，例如 [downloading files from a specific tagged commit](https://huggingface.co/docs/huggingface_hub/main/en/how-to-downstream#hfhuburl)。
+除了可以轻松识别存储库历史记录中的重要提交之外，使用 Git 标签还允许您进行 A/B 测试、[clone a repository at a specific tag](https://www.techiedelight.com/clone-specific-tag-with-git/) 等等！ `huggingface_hub` 库还支持使用标签，例如 [downloading files from a specific tagged commit](https://huggingface.co/docs/huggingface_hub/guides/download#from-specific-version)。
 
 ## 如何复制存储库
 
