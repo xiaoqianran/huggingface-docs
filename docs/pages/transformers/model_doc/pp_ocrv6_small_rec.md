@@ -1,16 +1,22 @@
 # PP-OCRv6_small_rec
 
+![PyTorch](https://img.shields.io/badge/PyTorch-DE3412?style=flat&logo=pytorch&logoColor=white)
+
 ## Overview
 
 PP-OCRv6_small_rec is the mid-tier recognition model in the PP-OCRv6 series. It uses LCNetV4 as the backbone and EncoderWithLightSVTR as the recognition neck, with a CTC+NRTR multi-head decoder. The model supports 50 languages and contains 5.2M parameters.
 
 ## Model Architecture
 
+![](https://cdn-uploads.huggingface.co/production/uploads/684ba591e717a30275a1b76a/9hBYIA-pO6jhnG6bcZEaf.png)
+
 ## Usage
 
 ### Single input inference
 
-The example below demonstrates how to detect text with PP-OCRv6_small_rec using the [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel).
+The example below demonstrates how to detect text with PP-OCRv6_small_rec using the [AutoModel](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModel).
+
+**Option: AutoModel**
 
 ```python
 from io import BytesIO
@@ -36,7 +42,9 @@ for result in results:
 
 ### Batched inference
 
-Here is how you can do it with PP-OCRv6_small_rec using the [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel):
+Here is how you can do it with PP-OCRv6_small_rec using the [AutoModel](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModel):
+
+**Option: AutoModel**
 
 ```python
 from io import BytesIO
@@ -68,15 +76,15 @@ for result in results:
 transformers.PPOCRV6SmallRecForTextRecognition(config: PPOCRV6SmallRecConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L360)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L360)
 
 **Parameters:**
 
-config ([PPOCRV6SmallRecConfig](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([PPOCRV6SmallRecConfig](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 PPOCR6SmallRec model for text recognition tasks.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -90,23 +98,24 @@ and behavior.
 forward(pixel_values: Tensor, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L370)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L370)
 
 **Parameters:**
 
-pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor). See [PPOCRV6SmallRecImageProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor) for processing images).
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor). See [PPOCRV6SmallRecImageProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor) for processing images).
 
 **Returns:** `BaseModelOutputWithNoAttention` or `tuple(torch.Tensor)`
 
 A `BaseModelOutputWithNoAttention` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([PPOCRV6SmallRecConfig](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) and inputs.
+elements depending on the configuration ([PPOCRV6SmallRecConfig](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) and inputs.
 
-The [PPOCRV6SmallRecForTextRecognition](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecForTextRecognition) forward method, overrides the `__call__` special method.
+The [PPOCRV6SmallRecForTextRecognition](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecForTextRecognition) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, num_channels, height, width)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **hidden_states** (`tuple(torch.Tensor)`, *optional*, returned when `output_hidden_states=True` is passed or when `config.output_hidden_states=True`) -- Tuple of `torch.Tensor` (one for the output of the embeddings, if the model has an embedding layer, +
@@ -122,7 +131,7 @@ the latter silently ignores them.
 transformers.PPOCRV6SmallRecConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, hidden_act: str = 'silu', backbone_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None, hidden_size: int = 120, mlp_ratio: float = 2.0, depth: int = 2, head_out_channels: int = 18714, conv_kernel_size: list | None = None, qkv_bias: bool = True, num_attention_heads: int = 8, attention_dropout: float | int = 0.0, layer_norm_eps: float = 1e-06)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/configuration_pp_ocrv6_small_rec.py#L31)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/configuration_pp_ocrv6_small_rec.py#L31)
 
 **Parameters:**
 
@@ -152,8 +161,8 @@ This is the configuration class to store the configuration of a PPOCRV6SmallRecM
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [PaddlePaddle/PP-OCRv6_small_rec_safetensors](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_safetensors)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 ## PPOCRV6SmallRecModel[[transformers.PPOCRV6SmallRecModel]]
 
@@ -163,15 +172,15 @@ documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes
 transformers.PPOCRV6SmallRecModel(config: PPOCRV6SmallRecConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L323)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L323)
 
 **Parameters:**
 
-config ([PPOCRV6SmallRecConfig](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([PPOCRV6SmallRecConfig](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 PPOCRV6SmallRec model, consisting of Backbone and Head networks.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -185,23 +194,24 @@ and behavior.
 forward(pixel_values: Tensor, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L331)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L331)
 
 **Parameters:**
 
-pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor). See [PPOCRV6SmallRecImageProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor) for processing images).
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor). See [PPOCRV6SmallRecImageProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [PPOCRV6SmallRecImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecImageProcessor) for processing images).
 
 **Returns:** `BaseModelOutputWithNoAttention` or `tuple(torch.Tensor)`
 
 A `BaseModelOutputWithNoAttention` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([PPOCRV6SmallRecConfig](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) and inputs.
+elements depending on the configuration ([PPOCRV6SmallRecConfig](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecConfig)) and inputs.
 
-The [PPOCRV6SmallRecModel](/docs/transformers/v5.25.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecModel) forward method, overrides the `__call__` special method.
+The [PPOCRV6SmallRecModel](/docs/transformers/v5.27.0/en/model_doc/pp_ocrv6_small_rec#transformers.PPOCRV6SmallRecModel) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, num_channels, height, width)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **hidden_states** (`tuple(torch.Tensor)`, *optional*, returned when `output_hidden_states=True` is passed or when `config.output_hidden_states=True`) -- Tuple of `torch.Tensor` (one for the output of the embeddings, if the model has an embedding layer, +
@@ -217,7 +227,7 @@ the latter silently ignores them.
 transformers.PPOCRV6SmallRecEncoderWithSVTR(config: PPOCRV6SmallRecConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L244)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/modeling_pp_ocrv6_small_rec.py#L244)
 
 SVTR: Scene Text Recognition with a Single Visual Model
 https://www.paddleocr.ai/v2.10.0/en/algorithm/text_recognition/algorithm_rec_svtr.html
@@ -230,7 +240,7 @@ https://www.paddleocr.ai/v2.10.0/en/algorithm/text_recognition/algorithm_rec_svt
 transformers.PPOCRV6SmallRecImageProcessor(**kwargs: *<class 'transformers.processing_utils.ImagesKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/image_processing_pp_ocrv6_small_rec.py#L50)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/image_processing_pp_ocrv6_small_rec.py#L50)
 
 **Parameters:**
 
@@ -282,7 +292,7 @@ Constructs a PPOCRV6SmallRecImageProcessor image processor.
 get_target_size(shape_list: list[torch.Size])
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/image_processing_pp_ocrv6_small_rec.py#L122)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/image_processing_pp_ocrv6_small_rec.py#L122)
 
 Calculate the width and height from the widest image in the batch.
 
@@ -292,7 +302,7 @@ Calculate the width and height from the widest image in the batch.
 post_process_text_recognition(predictions)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pp_ocrv6_small_rec/image_processing_pp_ocrv6_small_rec.py#L149)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pp_ocrv6_small_rec/image_processing_pp_ocrv6_small_rec.py#L149)
 
 **Parameters:**
 
@@ -307,5 +317,5 @@ Each dictionary contains:
 
 Post-processes raw model logits to decode the recognized text and its confidence score.
 
-### T5
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/t5.md
+### PP-OCRv6_tiny_rec
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/pp_ocrv6_tiny_rec.md

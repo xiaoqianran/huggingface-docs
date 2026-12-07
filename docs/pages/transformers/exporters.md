@@ -1,6 +1,6 @@
 # Exporters
 
-Export any [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel) to ONNX, ExecuTorch, or a standalone PyTorch program, regardless of the target runtime.
+Export any [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) to ONNX, ExecuTorch, or a standalone PyTorch program, regardless of the target runtime.
 
 ```python
 exporter = DynamoExporter()  # or OnnxExporter, ExecutorchExporter
@@ -29,7 +29,7 @@ component, so its program is directly `exported.program`. `~ExportedModel.save_p
 file per component, an `export.json` manifest with each component's file and metadata, and the model config.
 
 `~ExportedModel.from_pretrained` loads it back, from a local directory or a Hub repo, with the same download kwargs
-as [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained). Pass `subfolder` for an export kept next to the model's weights; only the
+as [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained). Pass `subfolder` for an export kept next to the model's weights; only the
 export's own files are downloaded. Dynamo, ONNX, and OpenVINO
 programs load as the type the export returned. A loaded ONNX graph leaves its weights in `model.onnx.data` until they
 are read. An ExecuTorch `.pte` loads as an
@@ -74,17 +74,25 @@ Install the dependencies for the backend you plan to export to.
 > releases often work, but the exporter patches target a specific API surface, so for production
 > tooling pin these and expect `HfExporter` to log a warning when it detects drift.
 
+**Option: Dynamo**
+
 ```bash
 pip install transformers "torch==2.12.0"
 ```
+
+**Option: ONNX**
 
 ```bash
 pip install transformers "torch==2.12.0" "onnx==1.21.0" "onnxscript==0.7.0" onnxruntime
 ```
 
+**Option: ExecuTorch XNNPACK**
+
 ```bash
 pip install transformers "torch==2.12.0" "executorch==1.3.1"
 ```
+
+**Option: ExecuTorch MLX**
 
 Requires macOS 14 or later on Apple Silicon. MLX is included in the macOS ARM64 ExecuTorch
 nightly wheels; it is not a separate package or extra. The following nightly pair was validated
@@ -101,15 +109,19 @@ pip install \
 Install `torch` explicitly because nightly ExecuTorch wheels do not declare it as a dependency.
 For source builds, see the [MLX installation guide](https://docs.pytorch.org/executorch/main/backends/mlx/mlx-overview.html).
 
+**Option: OpenVINO**
+
 ```bash
 pip install transformers "torch==2.12.0" "openvino==2026.3.1"
 ```
 
 ## Export a model
 
-All exporters share the same interface. Create an exporter with a config, and call [export()](/docs/transformers/v5.25.0/en/main_classes/exporters#transformers.exporters.HfExporter.export).
+All exporters share the same interface. Create an exporter with a config, and call [export()](/docs/transformers/v5.27.0/en/main_classes/exporters#transformers.exporters.HfExporter.export).
 
 Switch between runtimes by swapping the exporter class.
+
+**Option: Dynamo**
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -126,6 +138,8 @@ exported = exporter.export(model, inputs, config=config)
 # run the exported graph directly
 outputs = exported(**inputs)
 ```
+
+**Option: ONNX**
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -147,7 +161,9 @@ from transformers.exporters import ExportedModel
 outputs = ExportedModel.from_pretrained("qwen3-onnx")(**inputs)
 ```
 
-[backend](/docs/transformers/v5.25.0/en/main_classes/exporters#transformers.exporters.ExecutorchConfig.backend) selects the target: `xnnpack` (the default) for CPU,
+**Option: ExecuTorch**
+
+[backend](/docs/transformers/v5.27.0/en/main_classes/exporters#transformers.exporters.ExecutorchConfig.backend) selects the target: `xnnpack` (the default) for CPU,
 `mlx` for Apple Silicon GPU, or `cuda` for a CUDA-enabled GPU. Choose the corresponding
 [installation option](#installation). MLX execution requires the MLX delegate and its Metal libraries;
 requesting CUDA without a CUDA-enabled environment raises a `RuntimeError`.
@@ -173,6 +189,8 @@ from transformers.exporters import ExportedModel
 outputs = ExportedModel.from_pretrained("qwen3-executorch")(**inputs)
 ```
 
+**Option: OpenVINO**
+
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.exporters import OpenVINOExporter, OpenVINOConfig
@@ -194,7 +212,7 @@ outputs = exported.to("cpu")(**inputs)
 ## Run an export
 
 An `ExportedModel` runs an export on its backend's runtime (`torch.export`'s module, ONNX Runtime, OpenVINO, or the
-ExecuTorch runtime) and is called like the model it came from: same kwargs, same [ModelOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.utils.ModelOutput) class. The
+ExecuTorch runtime) and is called like the model it came from: same kwargs, same [ModelOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.utils.ModelOutput) class. The
 compute runs in the backend, which is often faster than eager PyTorch (OpenVINO on CPU, ONNX Runtime on CUDA), and
 quantized exports run the same way. Inputs the export wasn't traced with are dropped, so a processor's whole output
 can be passed.
@@ -225,6 +243,8 @@ retracing.
 For fine-grained control over which dimensions are dynamic, pass explicit `dynamic_shapes`
 instead, which is forwarded directly to [torch.export.export](https://pytorch.org/docs/stable/export.html).
 
+**Option: Dynamo**
+
 ```python
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -248,6 +268,8 @@ config = DynamoConfig(
 )
 exported = exporter.export(model, inputs, config=config)
 ```
+
+**Option: ONNX**
 
 ```python
 import torch
@@ -273,6 +295,8 @@ config = OnnxConfig(
 exported = exporter.export(model, inputs, config=config)
 ```
 
+**Option: ExecuTorch**
+
 ```python
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -297,6 +321,8 @@ config = ExecutorchConfig(
 )
 exported = exporter.export(model, inputs, config=config)
 ```
+
+**Option: OpenVINO**
 
 ```python
 import torch
@@ -330,8 +356,8 @@ expose `~HfExporter.export_for_generation`, which splits both stages and exports
 
 For multi-modal generative models, the prefill additionally splits into an image or audio
 encoder, the language model, and `lm_head`. Encoder and language-model discovery uses
-[get_encoder()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.get_encoder) (`modality="image"` or `"audio"`) and
-[get_decoder()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.get_decoder) accessors, so any new architecture using these
+[get_encoder()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.get_encoder) (`modality="image"` or `"audio"`) and
+[get_decoder()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.get_decoder) accessors, so any new architecture using these
 work out of the box.
 
 A projector component appears only when the model exposes one
@@ -339,6 +365,8 @@ under an attribute name (`multi_modal_projector`, `connector`, `embed_vision`,
 `embed_audio`). Qwen2-VL below folds its projector into the vision tower, so its component dict
 has no separate `multi_modal_projector` key. New architectures must align their projector
 attribute to one of these names instead of growing the list.
+
+**Option: Dynamo**
 
 ```python
 from transformers import AutoModelForImageTextToText, AutoProcessor
@@ -357,6 +385,8 @@ exported = exporter.export_for_generation(model, inputs, config=config)
 # each an ExportedComponent whose `.program` is an ExportedProgram
 ```
 
+**Option: ONNX**
+
 ```python
 from transformers import AutoModelForImageTextToText, AutoProcessor
 from transformers.exporters import OnnxExporter, OnnxConfig
@@ -374,6 +404,8 @@ exported = exporter.export_for_generation(model, inputs, config=config)
 # each an ExportedComponent whose `.program` is an onnx_ir.Model
 ```
 
+**Option: ExecuTorch**
+
 ```python
 from transformers import AutoModelForImageTextToText, AutoProcessor
 from transformers.exporters import ExecutorchExporter, ExecutorchConfig
@@ -390,6 +422,8 @@ exported = exporter.export_for_generation(model, inputs, config=config)
 # exported: ExportedModel with "image_encoder", "language_model", "lm_head" and "decode",
 # each an ExportedComponent whose `.program` is an ExecutorchProgramManager
 ```
+
+**Option: OpenVINO**
 
 ```python
 from transformers import AutoModelForImageTextToText, AutoProcessor
@@ -418,7 +452,7 @@ the manifest, the model config, and the generation config passed to `export_for_
 
 ### How `export_for_generation` works
 
-[decompose_for_generation()](/docs/transformers/v5.25.0/en/main_classes/exporters#transformers.exporters.utils.decompose_for_generation) runs `model.generate(**inputs, max_new_tokens=2)`
+[decompose_for_generation()](/docs/transformers/v5.27.0/en/main_classes/exporters#transformers.exporters.utils.decompose_for_generation) runs `model.generate(**inputs, max_new_tokens=2)`
 once and hooks `model.forward` to capture the real prefill and decode kwargs (and the
 per-submodule kwargs via hooks on each encoder/projector/language model if the model is
 multi-modal). That's why it works for any architecture, including decoder-only, SSM,
@@ -449,11 +483,13 @@ for name, (submodel, subinputs) in components.items():
 
 By default the `decode` component is a **single-token** step — one query token against the KV cache —
 so `torch.export` specializes its query-sequence axis to 1. Pass `multi_token_decode=True` to capture
-`decode` as a **multi-token** decode instead: [decompose_for_generation()](/docs/transformers/v5.25.0/en/main_classes/exporters#transformers.exporters.utils.decompose_for_generation) merges two
+`decode` as a **multi-token** decode instead: [decompose_for_generation()](/docs/transformers/v5.27.0/en/main_classes/exporters#transformers.exporters.utils.decompose_for_generation) merges two
 consecutive decode steps (it captures with `max_new_tokens=3`) into one forward, so that axis stays
 symbolic. A single graph then serves every query length — one token (ordinary decoding), many tokens
 at once (continuation-from-past, e.g. accepting a chunk of speculative tokens), and a plain prefill
 when the cache is empty.
+
+**Option: Dynamo**
 
 ```python
 from transformers.exporters import DynamoExporter, DynamoConfig
@@ -464,6 +500,8 @@ exported = exporter.export_for_generation(model, inputs, config=config, multi_to
 # exported.components["decode"] now accepts a variable number of query tokens
 ```
 
+**Option: ONNX**
+
 ```python
 from transformers.exporters import OnnxExporter, OnnxConfig
 
@@ -472,6 +510,8 @@ config = OnnxConfig(dynamic=True)
 exported = exporter.export_for_generation(model, inputs, config=config, multi_token_decode=True)
 # exported.components["decode"] now accepts a variable number of query tokens
 ```
+
+**Option: ExecuTorch**
 
 ```python
 from transformers.exporters import ExecutorchExporter, ExecutorchConfig
@@ -501,6 +541,8 @@ number of query tokens, so one graph serves both the prompt (empty cache → pre
 token (populated cache → decode). Export it by forwarding a `GenerationConfig` with
 `cache_implementation="static"` (and a `max_cache_len`) alongside `multi_token_decode=True`:
 
+**Option: Dynamo**
+
 ```python
 from transformers import GenerationConfig
 from transformers.exporters import DynamoExporter, DynamoConfig
@@ -513,6 +555,8 @@ exported = exporter.export_for_generation(
 exported.save_pretrained("qwen3-static")
 ```
 
+**Option: ONNX**
+
 ```python
 from transformers import GenerationConfig
 from transformers.exporters import OnnxExporter, OnnxConfig
@@ -523,6 +567,8 @@ exported = exporter.export_for_generation(
     model, inputs, config=OnnxConfig(dynamic=True), generation_config=gen_config, multi_token_decode=True
 )
 ```
+
+**Option: ExecuTorch XNNPACK**
 
 ```python
 from transformers import GenerationConfig
@@ -574,7 +620,7 @@ own arena. What that takes is the only per-backend part left:
   > write is a **C++-only** path (see the ExecuTorch decode-loop example below). From Python, read the
   > updated cache back from the method outputs each step.
 
-Decode-loop inference examples
+**Decode-loop inference examples**
 
 The loop is the same shape on every backend — it's the *same* graph throughout. Start from an empty
 fixed-size cache, feed the whole prompt once (empty cache → prefill), then one token at a time
@@ -585,6 +631,8 @@ nothing extra to thread through the call. How the cache is set up differs per ru
 object for Dynamo, raw device buffers for ONNX Runtime, caller arrays in C++ for ExecuTorch), so each
 tab builds its own below. The Dynamo and ONNX Runtime tabs update the cache in place; ExecuTorch's
 in-place path is C++ (its Python runtime can't, as noted above).
+
+**Option: Dynamo**
 
 torch.export records the static-cache write as a `USER_INPUT_MUTATION`, so the `decode` runner updates the
 `StaticCache` you pass in **directly** — one cache carries state across the whole loop with nothing to bind or
@@ -627,6 +675,8 @@ for position in range(prompt_len, max_cache_len):
                     position_ids=position_ids, cache=cache).logits
     next_token = logits[:, -1:].argmax(-1)
 ```
+
+**Option: ONNX Runtime**
 
 ONNX Runtime runs the graph as-is; the in-place cache update is done with ORT's `CudaSession`
 (`onnxruntime.transformers.io_binding_helper`), a thin wrapper over ORT io-binding. `set_buffer_sharing`
@@ -682,6 +732,8 @@ for position in range(prompt_len, max_cache_len):
                       "position_ids": position_ids, **cache_feed})
     next_token = out["logits"][:, -1:].argmax(-1)
 ```
+
+**Option: ExecuTorch XNNPACK**
 
 ExecuTorch's on-device runtime is C++, and the in-place cache update relies on
 `Method::set_output_data_ptr` — **not surfaced by the Python runtime** (`executorch.runtime.Method`
@@ -785,7 +837,7 @@ The fused ops aren't standard ONNX, so other ONNX consumers such as TensorRT or 
 is `ort_fusions=None`, which keeps the graph standard. If you need the model on several runtimes, export it once for
 each.
 
-The fusions run before [OnnxRuntimeQuantizer](/docs/transformers/v5.25.0/en/main_classes/exporters#transformers.exporters.OnnxRuntimeQuantizer) quantizes the graph, as ONNX Runtime recommends. They're
+The fusions run before [OnnxRuntimeQuantizer](/docs/transformers/v5.27.0/en/main_classes/exporters#transformers.exporters.OnnxRuntimeQuantizer) quantizes the graph, as ONNX Runtime recommends. They're
 skipped when the model is quantized before export, and they require `optimize=True` (the default). The `"cuda"` fusions
 need onnxruntime 1.28 or later.
 
@@ -816,5 +868,5 @@ For `ExecutorchExporter` with either XNNPACK or MLX, the exporter swaps MoE expe
 [Extending the exporters](./exporters_extend).
 - Quantize an export, or add a quantizer, in [Quantizing exports](./exporters_quantization).
 
-### FSDP2
-https://huggingface.co/docs/transformers/v5.25.0/fsdp.md
+### Quantizing exports
+https://huggingface.co/docs/transformers/v5.27.0/exporters_quantization.md

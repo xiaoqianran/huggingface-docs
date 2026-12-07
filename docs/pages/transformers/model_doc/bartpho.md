@@ -8,10 +8,13 @@ You can find all the original checkpoints under the [VinAI](https://huggingface.
 > This model was contributed by [dqnguyen](https://huggingface.co/dqnguyen).
 > Check out the right sidebar for examples of how to apply BARTpho to different language tasks.
 
-The example below demonstrates how to summarize text with [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) or the [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel) class.
+The example below demonstrates how to summarize text with [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) or the [AutoModel](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModel) class.
+
+**Option: AutoModel**
 
 ```python
 from transformers import AutoTokenizer, BartForConditionalGeneration
+
 
 tokenizer = AutoTokenizer.from_pretrained(
     "vinai/bartpho-word",
@@ -45,7 +48,7 @@ tokenizer.batch_decode(outputs, skip_special_tokens=True, clean_up_tokenization_
 transformers.BartphoTokenizer(vocab_file, monolingual_vocab_file, bos_token = '<s>', eos_token = '</s>', sep_token = '</s>', cls_token = '<s>', unk_token = '<unk>', pad_token = '<pad>', mask_token = '<mask>', sp_model_kwargs: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/bartpho/tokenization_bartpho.py#L32)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/bartpho/tokenization_bartpho.py#L32)
 
 **Parameters:**
 
@@ -53,9 +56,15 @@ vocab_file (`str`) : Path to the vocabulary file. This vocabulary is the pre-tra
 
 monolingual_vocab_file (`str`) : Path to the monolingual vocabulary file. This monolingual vocabulary consists of Vietnamese-specialized types extracted from the multilingual vocabulary vocab_file of 250K types.
 
-bos_token (`str`, *optional*, defaults to `"<s>"`) : The beginning of sequence token that was used during pretraining. Can be used a sequence classifier token.    When building a sequence using special tokens, this is not the token that is used for the beginning of sequence. The token used is the `cls_token`.   
+bos_token (`str`, *optional*, defaults to `"<s>"`) : The beginning of sequence token that was used during pretraining. Can be used a sequence classifier token.  
 
-eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.    When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.   
+> [!TIP]
+> When building a sequence using special tokens, this is not the token that is used for the beginning of sequence. The token used is the `cls_token`.  
+
+eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.  
+
+> [!TIP]
+> When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.  
 
 sep_token (`str`, *optional*, defaults to `"</s>"`) : The separator token, which is used when building a sequence from multiple sequences, e.g. two sequences for sequence classification or for a text and a question for question answering. It is also used as the last token of a sequence built with special tokens.
 
@@ -71,9 +80,9 @@ sp_model_kwargs (`dict`, *optional*) : Will be passed to the `SentencePieceProce
 
 sp_model (`SentencePieceProcessor`) : The *SentencePiece* processor that is used for every conversion (string, tokens and IDs).
 
-Adapted from [XLMRobertaTokenizer](/docs/transformers/v5.25.0/en/model_doc/xlm-roberta#transformers.XLMRobertaTokenizer). Based on [SentencePiece](https://github.com/google/sentencepiece).
+Adapted from [XLMRobertaTokenizer](/docs/transformers/v5.27.0/en/model_doc/xlm-roberta#transformers.XLMRobertaTokenizer). Based on [SentencePiece](https://github.com/google/sentencepiece).
 
-This tokenizer inherits from [PreTrainedTokenizer](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.PythonBackend) which contains most of the main methods. Users should refer to
+This tokenizer inherits from [PreTrainedTokenizer](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.PythonBackend) which contains most of the main methods. Users should refer to
 this superclass for more information regarding those methods.
 
 #### build_inputs_with_special_tokens[[transformers.BartphoTokenizer.build_inputs_with_special_tokens]]
@@ -82,7 +91,7 @@ this superclass for more information regarding those methods.
 build_inputs_with_special_tokens(token_ids_0: list[int], token_ids_1: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/bartpho/tokenization_bartpho.py#L160)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/bartpho/tokenization_bartpho.py#L160)
 
 **Parameters:**
 
@@ -106,7 +115,7 @@ adding special tokens. An BARTPho sequence has the following format:
 create_token_type_ids_from_sequences(token_ids_0: list[int], token_ids_1: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/bartpho/tokenization_bartpho.py#L214)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/bartpho/tokenization_bartpho.py#L214)
 
 **Parameters:**
 
@@ -127,7 +136,7 @@ make use of token type ids, therefore a list of zeros is returned.
 get_special_tokens_mask(token_ids_0: list[int], token_ids_1: list[int] | None = None, already_has_special_tokens: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/bartpho/tokenization_bartpho.py#L186)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/bartpho/tokenization_bartpho.py#L186)
 
 **Parameters:**
 
@@ -150,9 +159,9 @@ special tokens using the tokenizer `prepare_for_model` method.
 get_vocab()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/bartpho/tokenization_bartpho.py#L244)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/bartpho/tokenization_bartpho.py#L244)
 
 Override to use fairseq vocabulary
 
-### Lara Mini
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/lara_mini.md
+### Beam
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/beam.md

@@ -34,7 +34,7 @@ This guide covers prompt engineering best practices, techniques, and examples fo
     Base models are excellent at completing text given an initial prompt, but they're not as good at following instructions. Instruction-tuned models are specifically trained versions of the base models on instructional or conversational data. This makes instruction-tuned models a better fit for prompting.
 
     > [!WARNING]
-    > Modern LLMs are typically decoder-only models, but there are some encoder-decoder LLMs like [Flan-T5](../model_doc/flan-t5) or [BART](../model_doc/bart) that may be used for prompting. Load these models directly with the [AutoModelForSeq2SeqLM](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForSeq2SeqLM) class (instead of using [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline)) and generate outputs from the model itself.
+    > Modern LLMs are typically decoder-only models, but there are some encoder-decoder LLMs like [Flan-T5](../model_doc/flan-t5) or [BART](../model_doc/bart) that may be used for prompting. Load these models directly with the [AutoModelForSeq2SeqLM](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForSeq2SeqLM) class (instead of using [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline)) and generate outputs from the model itself.
 
 2. Start with a short and simple prompt, and iterate on it to get better results.
 
@@ -167,6 +167,8 @@ In all of these scenarios, ensure that you have a large enough domain-specific d
 
 The examples below demonstrate prompting a LLM for different tasks.
 
+**Option: named entity recognition**
+
 ```py
 from transformers import pipeline
 import torch
@@ -182,6 +184,8 @@ for output in outputs:
     print(f"Result: {output['generated_text']}")
 Result:  [Clément Delangue, Julien Chaumond, Thomas Wolf, company, New York City, chatbot app, teenagers]
 ```
+
+**Option: translation**
 
 ```py
 from transformers import pipeline
@@ -199,6 +203,8 @@ for output in outputs:
 Result: À l'occasion, j'ai croyu plus de six choses impossibles
 ```
 
+**Option: summarization**
+
 ```py
 from transformers import pipeline
 import torch
@@ -214,6 +220,8 @@ for output in outputs:
     print(f"Result: {output['generated_text']}")
 Result: Permaculture is the design process that involves mimicking natural ecosystems to provide sustainable solutions to basic needs. It is a holistic approach that comb
 ```
+
+**Option: question answering**
 
 ```py
 from transformers import pipeline
@@ -232,5 +240,5 @@ for output in outputs:
 Result: A blender or food processor is the modern tool
 ```
 
-### Keypoint Detection
-https://huggingface.co/docs/transformers/v5.25.0/tasks/keypoint_detection.md
+### Perplexity of fixed-length models
+https://huggingface.co/docs/transformers/v5.27.0/perplexity.md

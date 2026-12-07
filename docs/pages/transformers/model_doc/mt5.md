@@ -1,78 +1,65 @@
-# mT5
+# UMT5
 
-[mT5](https://huggingface.co/papers/2010.11934) is a multilingual variant of [T5](./t5), trained on 101 languages. It also incorporates a new "accidental translation" technique to prevent the model from incorrectly translating predictions into the wrong language.
+## Overview
 
-You can find all the original [mT5] checkpoints under the [mT5](https://huggingface.co/collections/google/mt5-release-65005f1a520f8d7b4d039509) collection.
+The UMT5 model was proposed in [UniMax: Fairer and More Effective Language Sampling for Large-Scale Multilingual Pretraining](https://huggingface.co/papers/2304.09151) by Hyung Won Chung, Xavier Garcia, Adam Roberts, Yi Tay, Orhan Firat, Sharan Narang, Noah Constant.
 
-> [!TIP]
-> This model was contributed by [patrickvonplaten](https://huggingface.co/patrickvonplaten).
->
-> Click on the mT5 models in the right sidebar for more examples of how to apply mT5 to different language tasks.
+The abstract from the paper is the following:
 
-The example below demonstrates how to summarize text with [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline), [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel), and from the command line.
+*Pretrained multilingual large language models have typically used heuristic temperature-based sampling to balance between different languages. However previous work has not systematically evaluated the efficacy of different pretraining language distributions across model scales. In this paper, we propose a new sampling method, UniMax, that delivers more uniform coverage of head languages while mitigating overfitting on tail languages by explicitly capping the number of repeats over each language's corpus. We perform an extensive series of ablations testing a range of sampling strategies on a suite of multilingual benchmarks, while varying model scale. We find that UniMax outperforms standard temperature-based sampling, and the benefits persist as scale increases. As part of our contribution, we release: (i) an improved and refreshed mC4 multilingual corpus consisting of 29 trillion characters across 107 languages, and (ii) a suite of pretrained umT5 model checkpoints trained with UniMax sampling.*
+
+Google has released the following variants:
+
+- [google/umt5-small](https://huggingface.co/google/umt5-small)
+- [google/umt5-base](https://huggingface.co/google/umt5-base)
+- [google/umt5-xl](https://huggingface.co/google/umt5-xl)
+- [google/umt5-xxl](https://huggingface.co/google/umt5-xxl).
+
+This model was contributed by [agemagician](https://huggingface.co/agemagician) and [stefan-it](https://huggingface.co/stefan-it). The original code can be
+found [here](https://github.com/google-research/t5x).
+
+## Usage tips
+
+- UMT5 was only pre-trained on a refreshed version of the mC4 corpus (107 languages; the original mC4 is the `multilingual` config of [`allenai/c4`](https://huggingface.co/datasets/allenai/c4/viewer/multilingual)), excluding any supervised training.
+Therefore, this model has to be fine-tuned before it is usable on a downstream task, unlike the original T5 model.
+- Since umT5 was pre-trained in an unsupervised manner, there's no real advantage to using a task prefix during single-task
+fine-tuning. If you are doing multi-task fine-tuning, you should use a prefix.
+
+## Differences with mT5?
+
+`UmT5` is based on mT5, with a non-shared relative positional bias that is computed for each layer. This means that the model set `has_relative_bias` for each layer.
+The conversion script is also different because the model was saved in t5x's latest checkpointing format.
+
+# Sample usage
 
 ```python
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-tokenizer = AutoTokenizer.from_pretrained(
-    "csebuetnlp/mT5_multilingual_XLSum"
-)
-model = AutoModelForSeq2SeqLM.from_pretrained(
-    "csebuetnlp/mT5_multilingual_XLSum",
-    device_map="auto",
-)
 
-input_text = """Plants are remarkable organisms that produce their own food using a method called photosynthesis.
-This process involves converting sunlight, carbon dioxide, and water into glucose, which provides energy for growth.
-Plants play a crucial role in sustaining life on Earth by generating oxygen and serving as the foundation of most ecosystems."""
-input_ids = tokenizer(input_text, return_tensors="pt").to(model.device)
+model = AutoModelForSeq2SeqLM.from_pretrained("google/umt5-small", device_map="auto")
+tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
 
-output = model.generate(**input_ids, cache_implementation="static")
-print(tokenizer.decode(output[0], skip_special_tokens=True))
+inputs = tokenizer(
+    "A <extra_id_0> walks into a bar and orders a <extra_id_1> with <extra_id_2> pinch of <extra_id_3>.",
+    return_tensors="pt",
+)
+outputs = model.generate(**inputs)
+print(tokenizer.batch_decode(outputs))
+['<pad><extra_id_0>nyone who<extra_id_1> drink<extra_id_2> a<extra_id_3> alcohol<extra_id_4> A<extra_id_5> A. This<extra_id_6> I<extra_id_7><extra_id_52><extra_id_53></s>']
 ```
 
-Quantization reduces the memory burden of large models by representing the weights in a lower precision. Refer to the [Quantization](../quantization/overview) overview for more available quantization backends.
+> [!TIP]
+> Refer to [T5's documentation page](t5) for more tips, code examples and notebooks.
 
-The example below uses [bitsandbytes](../quantization/bitsandbytes) to only quantize the weights to int4.
+## UMT5Config[[transformers.UMT5Config]]
+
+#### transformers.UMT5Config[[transformers.UMT5Config]]
 
 ```python
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, BitsAndBytesConfig
-
-quantization_config = BitsAndBytesConfig(
-    load_in_4bit=True,
-    bnb_4bit_quant_type="nf4"
-)
-model = AutoModelForSeq2SeqLM.from_pretrained(
-    "csebuetnlp/mT5_multilingual_XLSum",
-    device_map="auto",
-    quantization_config=quantization_config
-)
-
-tokenizer = AutoTokenizer.from_pretrained(
-    "csebuetnlp/mT5_multilingual_XLSum"
-)
-input_text = """Plants are remarkable organisms that produce their own food using a method called photosynthesis.
-This process involves converting sunlight, carbon dioxide, and water into glucose, which provides energy for growth.
-Plants play a crucial role in sustaining life on Earth by generating oxygen and serving as the foundation of most ecosystems."""
-input_ids = tokenizer(input_text, return_tensors="pt").to(model.device)
-
-output = model.generate(**input_ids, cache_implementation="static")
-print(tokenizer.decode(output[0], skip_special_tokens=True))
+transformers.UMT5Config(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, is_encoder_decoder: bool = True, vocab_size: int = 250112, d_model: int = 512, d_kv: int = 64, d_ff: int = 1024, num_layers: int = 8, num_decoder_layers: int | None = None, num_heads: int = 6, relative_attention_num_buckets: int = 32, relative_attention_max_distance: int = 128, dropout_rate: float | int = 0.1, layer_norm_epsilon: float = 1e-06, initializer_factor: float = 1.0, feed_forward_proj: str = 'gated-gelu', use_cache: bool = True, pad_token_id: int | None = 0, eos_token_id: int | list[int] | None = 1, decoder_start_token_id: int | None = 0, classifier_dropout: float | int = 0.0, is_decoder: bool = False)
 ```
 
-## Notes
-
-- mT5 must be fine-tuned for downstream tasks because it was only pretrained on the [mC4](https://huggingface.co/datasets/allenai/c4/viewer/multilingual) dataset (the `multilingual` config of `allenai/c4`).
-
-## MT5Config[[transformers.MT5Config]]
-
-#### transformers.MT5Config[[transformers.MT5Config]]
-
-```python
-transformers.MT5Config(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, is_encoder_decoder: bool = True, vocab_size: int = 250112, d_model: int = 512, d_kv: int = 64, d_ff: int = 1024, num_layers: int = 8, num_decoder_layers: int | None = None, num_heads: int = 6, relative_attention_num_buckets: int = 32, relative_attention_max_distance: int = 128, dropout_rate: float | int = 0.1, layer_norm_epsilon: float = 1e-06, initializer_factor: float = 1.0, feed_forward_proj: str = 'gated-gelu', use_cache: bool = True, tie_word_embeddings: bool = True, bos_token_id: int | None = None, pad_token_id: int | None = 0, eos_token_id: int | list[int] | None = 1, decoder_start_token_id: int | None = 0, classifier_dropout: float | int = 0.0, is_decoder: bool = False)
-```
-
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/configuration_mt5.py#L24)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/configuration_umt5.py#L24)
 
 **Parameters:**
 
@@ -106,10 +93,6 @@ feed_forward_proj (`str`, *optional*, defaults to `"gated-gelu"`) : Type of feed
 
 use_cache (`bool`, *optional*, defaults to `True`) : Whether or not the model should return the last key/values attentions (not used by all models). Only relevant if `config.is_decoder=True` or when the model is a decoder-only generative model.
 
-tie_word_embeddings (`bool`, *optional*, defaults to `True`) : Whether to tie weight embeddings according to model's `tied_weights_keys` mapping.
-
-bos_token_id (`int`, *optional*) : Token id used for beginning-of-stream in the vocabulary.
-
 pad_token_id (`int`, *optional*, defaults to `0`) : Token id used for padding in the vocabulary.
 
 eos_token_id (`Union[int, list[int]]`, *optional*, defaults to `1`) : Token id used for end-of-stream in the vocabulary.
@@ -120,30 +103,30 @@ classifier_dropout (`Union[float, int]`, *optional*, defaults to `0.0`) : The dr
 
 is_decoder (`bool`, *optional*, defaults to `False`) : Whether the model is used as a decoder or not. If `False`, the model is used as an encoder.
 
-This is the configuration class to store the configuration of a MT5Model. It is used to instantiate a Mt5
+This is the configuration class to store the configuration of a UMT5Model. It is used to instantiate a Umt5
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
-defaults will yield a similar configuration to that of the [google/mt5-small](https://huggingface.co/google/mt5-small)
+defaults will yield a similar configuration to that of the [google/umt5-small](https://huggingface.co/google/umt5-small)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
-## MT5Model[[transformers.MT5Model]]
+## UMT5Model[[transformers.UMT5Model]]
 
-#### transformers.MT5Model[[transformers.MT5Model]]
+#### transformers.UMT5Model[[transformers.UMT5Model]]
 
 ```python
-transformers.MT5Model(config: MT5Config)
+transformers.UMT5Model(config: UMT5Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L767)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L737)
 
 **Parameters:**
 
-config ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
-The bare Mt5 Model outputting raw hidden-states without any specific head on top.
+The bare Umt5 Model outputting raw hidden-states without any specific head on top.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -151,27 +134,27 @@ This model is also a PyTorch [torch.nn.Module](https://pytorch.org/docs/stable/n
 Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
 and behavior.
 
-#### forward[[transformers.MT5Model.forward]]
+#### forward[[transformers.UMT5Model.forward]]
 
 ```python
 forward(input_ids: typing.Optional[torch.LongTensor] = None, attention_mask: typing.Optional[torch.Tensor] = None, decoder_input_ids: typing.Optional[torch.LongTensor] = None, decoder_attention_mask: typing.Optional[torch.BoolTensor] = None, encoder_outputs: tuple[tuple[torch.Tensor]] | None = None, cache: transformers.cache_utils.Cache | None = None, inputs_embeds: typing.Optional[torch.Tensor] = None, decoder_inputs_embeds: typing.Optional[torch.Tensor] = None, use_cache: bool | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L821)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L789)
 
 **Parameters:**
 
-input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. MT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [MT5 Training](./mt5#training).
+input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. UMT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [UMT5 Training](./umt5#training).
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
-decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  MT5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [MT5 Training](./mt5#training).
+decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  UMT5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [UMT5 Training](./umt5#training).
 
 decoder_attention_mask (`torch.BoolTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Default behavior: generate a tensor that ignores pad tokens in `decoder_input_ids`. Causal mask will also be used by default.
 
 encoder_outputs (`tuple[tuple[torch.Tensor]]`, *optional*) : Tuple consists of (`last_hidden_state`, *optional*: `hidden_states`, *optional*: `attentions`) `last_hidden_state` of shape `(batch_size, sequence_length, hidden_size)`, *optional*) is a sequence of hidden-states at the output of the last layer of the encoder. Used in the cross-attention of the decoder.
 
-cache (`~cache_utils.Cache`, *optional*) : Pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention blocks) that can be used to speed up sequential decoding. This typically consists in the `cache` returned by the model at a previous stage of decoding, when `use_cache=True` or `config.use_cache=True`.  Only [Cache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.Cache) instance is allowed as input, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache). If no `cache` are passed, [DynamicCache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.DynamicCache) will be initialized by default.  The model will output the same cache format that is fed as input.  If `cache` are used, the user is expected to input only unprocessed `input_ids` (those that don't have their past key value states given to this model) of shape `(batch_size, unprocessed_length)` instead of all `input_ids` of shape `(batch_size, sequence_length)`.
+cache (`~cache_utils.Cache`, *optional*) : Pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention blocks) that can be used to speed up sequential decoding. This typically consists in the `cache` returned by the model at a previous stage of decoding, when `use_cache=True` or `config.use_cache=True`.  Only [Cache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.Cache) instance is allowed as input, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache). If no `cache` are passed, [DynamicCache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.DynamicCache) will be initialized by default.  The model will output the same cache format that is fed as input.  If `cache` are used, the user is expected to input only unprocessed `input_ids` (those that don't have their past key value states given to this model) of shape `(batch_size, unprocessed_length)` instead of all `input_ids` of shape `(batch_size, sequence_length)`.
 
 inputs_embeds (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`, *optional*) : Optionally, instead of passing `input_ids` you can choose to directly pass an embedded representation. This is useful if you want more control over how to convert `input_ids` indices into associated vectors than the model's internal embedding lookup matrix.
 
@@ -179,23 +162,24 @@ decoder_inputs_embeds (`torch.Tensor` of shape `(batch_size, target_sequence_len
 
 use_cache (`bool`, *optional*) : If set to `True`, `cache` key value states are returned and can be used to speed up decoding (see `cache`).
 
-**Returns:** [Seq2SeqModelOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqModelOutput) or `tuple(torch.Tensor)`
+**Returns:** [Seq2SeqModelOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqModelOutput) or `tuple(torch.Tensor)`
 
-A [Seq2SeqModelOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqModelOutput) or a tuple of
+A [Seq2SeqModelOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqModelOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
 elements depending on the configuration (`None`) and inputs.
 
-The [MT5Model](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Model) forward method, overrides the `__call__` special method.
+The [UMT5Model](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Model) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the decoder of the model.
 
   If `cache` is used only the last hidden-state of the sequences of shape `(batch_size, 1,
   hidden_size)` is output.
-- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
+- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
 
   Contains pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention
   blocks) that can be used (see `cache` input) to speed up sequential decoding.
@@ -227,18 +211,18 @@ the latter silently ignores them.
 Example:
 
 ```python
->>> from transformers import AutoTokenizer, MT5Model
+>>> from transformers import AutoTokenizer, UMT5Model
 
->>> tokenizer = AutoTokenizer.from_pretrained("google/mt5-small")
->>> model = MT5Model.from_pretrained("google/mt5-small")
+>>> tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
+>>> model = UMT5Model.from_pretrained("google/umt5-small")
 
 >>> input_ids = tokenizer(
 ...     "Studies have been shown that owning a dog is good for you", return_tensors="pt"
 ... ).input_ids  # Batch size 1
 >>> decoder_input_ids = tokenizer("Studies show that", return_tensors="pt").input_ids  # Batch size 1
 
->>> # preprocess: Prepend decoder_input_ids with start token which is pad token for MT5Model.
->>> # This is not needed for torch's MT5ForConditionalGeneration as it does this internally using labels arg.
+>>> # preprocess: Prepend decoder_input_ids with start token which is pad token for UMT5Model.
+>>> # This is not needed for torch's UMT5ForConditionalGeneration as it does this internally using labels arg.
 >>> decoder_input_ids = model._shift_right(decoder_input_ids)
 
 >>> # forward pass
@@ -246,23 +230,23 @@ Example:
 >>> last_hidden_states = outputs.last_hidden_state
 ```
 
-## MT5ForConditionalGeneration[[transformers.MT5ForConditionalGeneration]]
+## UMT5ForConditionalGeneration[[transformers.UMT5ForConditionalGeneration]]
 
-#### transformers.MT5ForConditionalGeneration[[transformers.MT5ForConditionalGeneration]]
+#### transformers.UMT5ForConditionalGeneration[[transformers.UMT5ForConditionalGeneration]]
 
 ```python
-transformers.MT5ForConditionalGeneration(config: MT5Config)
+transformers.UMT5ForConditionalGeneration(config: UMT5Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L933)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L901)
 
 **Parameters:**
 
-config ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
-MT5 Model with a `language modeling` head on top.
+UMT5 Model with a `language modeling` head on top.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -270,27 +254,27 @@ This model is also a PyTorch [torch.nn.Module](https://pytorch.org/docs/stable/n
 Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
 and behavior.
 
-#### forward[[transformers.MT5ForConditionalGeneration.forward]]
+#### forward[[transformers.UMT5ForConditionalGeneration.forward]]
 
 ```python
 forward(input_ids: typing.Optional[torch.LongTensor] = None, attention_mask: typing.Optional[torch.Tensor] = None, decoder_input_ids: typing.Optional[torch.LongTensor] = None, decoder_attention_mask: typing.Optional[torch.BoolTensor] = None, encoder_outputs: tuple[tuple[torch.Tensor]] | None = None, cache: transformers.cache_utils.Cache | None = None, inputs_embeds: typing.Optional[torch.Tensor] = None, decoder_inputs_embeds: typing.Optional[torch.Tensor] = None, labels: typing.Optional[torch.LongTensor] = None, use_cache: bool | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L989)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L956)
 
 **Parameters:**
 
-input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. MT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [MT5 Training](./mt5#training).
+input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. UMT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [UMT5 Training](./umt5#training).
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
-decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  MT5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [MT5 Training](./mt5#training).
+decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  UMT5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [UMT5 Training](./umt5#training).
 
 decoder_attention_mask (`torch.BoolTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Default behavior: generate a tensor that ignores pad tokens in `decoder_input_ids`. Causal mask will also be used by default.
 
 encoder_outputs (`tuple[tuple[torch.Tensor]]`, *optional*) : Tuple consists of (`last_hidden_state`, *optional*: `hidden_states`, *optional*: `attentions`) `last_hidden_state` of shape `(batch_size, sequence_length, hidden_size)`, *optional*) is a sequence of hidden-states at the output of the last layer of the encoder. Used in the cross-attention of the decoder.
 
-cache (`~cache_utils.Cache`, *optional*) : Pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention blocks) that can be used to speed up sequential decoding. This typically consists in the `cache` returned by the model at a previous stage of decoding, when `use_cache=True` or `config.use_cache=True`.  Only [Cache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.Cache) instance is allowed as input, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache). If no `cache` are passed, [DynamicCache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.DynamicCache) will be initialized by default.  The model will output the same cache format that is fed as input.  If `cache` are used, the user is expected to input only unprocessed `input_ids` (those that don't have their past key value states given to this model) of shape `(batch_size, unprocessed_length)` instead of all `input_ids` of shape `(batch_size, sequence_length)`.
+cache (`~cache_utils.Cache`, *optional*) : Pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention blocks) that can be used to speed up sequential decoding. This typically consists in the `cache` returned by the model at a previous stage of decoding, when `use_cache=True` or `config.use_cache=True`.  Only [Cache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.Cache) instance is allowed as input, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache). If no `cache` are passed, [DynamicCache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.DynamicCache) will be initialized by default.  The model will output the same cache format that is fed as input.  If `cache` are used, the user is expected to input only unprocessed `input_ids` (those that don't have their past key value states given to this model) of shape `(batch_size, unprocessed_length)` instead of all `input_ids` of shape `(batch_size, sequence_length)`.
 
 inputs_embeds (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`, *optional*) : Optionally, instead of passing `input_ids` you can choose to directly pass an embedded representation. This is useful if you want more control over how to convert `input_ids` indices into associated vectors than the model's internal embedding lookup matrix.
 
@@ -300,21 +284,22 @@ labels (`torch.LongTensor` of shape `(batch_size,)`, *optional*) : Labels for co
 
 use_cache (`bool`, *optional*) : If set to `True`, `cache` key value states are returned and can be used to speed up decoding (see `cache`).
 
-**Returns:** [Seq2SeqLMOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqLMOutput) or `tuple(torch.Tensor)`
+**Returns:** [Seq2SeqLMOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqLMOutput) or `tuple(torch.Tensor)`
 
-A [Seq2SeqLMOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqLMOutput) or a tuple of
+A [Seq2SeqLMOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqLMOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
 elements depending on the configuration (`None`) and inputs.
 
-The [MT5ForConditionalGeneration](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5ForConditionalGeneration) forward method, overrides the `__call__` special method.
+The [UMT5ForConditionalGeneration](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5ForConditionalGeneration) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Language modeling loss.
 - **logits** (`torch.Tensor` of shape `(batch_size, sequence_length, config.vocab_size)`) -- Prediction scores of the language modeling head (scores for each vocabulary token before SoftMax).
-- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
+- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
 
   Contains pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention
   blocks) that can be used (see `cache` input) to speed up sequential decoding.
@@ -346,10 +331,10 @@ the latter silently ignores them.
 Examples:
 
 ```python
->>> from transformers import AutoTokenizer, MT5ForConditionalGeneration
+>>> from transformers import AutoTokenizer, UMT5ForConditionalGeneration
 
->>> tokenizer = AutoTokenizer.from_pretrained("google/mt5-small")
->>> model = MT5ForConditionalGeneration.from_pretrained("google/mt5-small")
+>>> tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
+>>> model = UMT5ForConditionalGeneration.from_pretrained("google/umt5-small")
 
 >>> # training
 >>> input_ids = tokenizer("The <extra_id_0> walks in <extra_id_1> park", return_tensors="pt").input_ids
@@ -359,31 +344,28 @@ Examples:
 >>> logits = outputs.logits
 
 >>> # inference
->>> input_ids = tokenizer(
-...     "summarize: studies have shown that owning a dog is good for you", return_tensors="pt"
-... ).input_ids  # Batch size 1
+>>> input_ids = tokenizer("Studies have shown that <extra_id_0> good for you", return_tensors="pt").input_ids
 >>> outputs = model.generate(input_ids)
->>> print(tokenizer.decode(outputs[0], skip_special_tokens=True))
->>> # studies have shown that owning a dog is good for you.
+>>> tokenizer.decode(outputs[0], skip_special_tokens=True)
 ```
 
-## MT5EncoderModel[[transformers.MT5EncoderModel]]
+## UMT5EncoderModel[[transformers.UMT5EncoderModel]]
 
-#### transformers.MT5EncoderModel[[transformers.MT5EncoderModel]]
+#### transformers.UMT5EncoderModel[[transformers.UMT5EncoderModel]]
 
 ```python
-transformers.MT5EncoderModel(config: MT5Config)
+transformers.UMT5EncoderModel(config: UMT5Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1125)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1094)
 
 **Parameters:**
 
-config ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
-The bare Mt5 Model outputting raw hidden-states without any specific head on top.
+The bare Umt5 Model outputting raw hidden-states without any specific head on top.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -391,33 +373,34 @@ This model is also a PyTorch [torch.nn.Module](https://pytorch.org/docs/stable/n
 Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
 and behavior.
 
-#### forward[[transformers.MT5EncoderModel.forward]]
+#### forward[[transformers.UMT5EncoderModel.forward]]
 
 ```python
 forward(input_ids: typing.Optional[torch.LongTensor] = None, attention_mask: typing.Optional[torch.Tensor] = None, inputs_embeds: typing.Optional[torch.Tensor] = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1168)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1135)
 
 **Parameters:**
 
-input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. MT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  To know more on how to prepare `input_ids` for pretraining take a look a [MT5 Training](./mt5#training).
+input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. UMT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  To know more on how to prepare `input_ids` for pretraining take a look a [UMT5 Training](./umt5#training).
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
 inputs_embeds (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`, *optional*) : Optionally, instead of passing `input_ids` you can choose to directly pass an embedded representation. This is useful if you want more control over how to convert `input_ids` indices into associated vectors than the model's internal embedding lookup matrix.
 
-**Returns:** [BaseModelOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutput) or `tuple(torch.Tensor)`
+**Returns:** [BaseModelOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutput) or `tuple(torch.Tensor)`
 
-A [BaseModelOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutput) or a tuple of
+A [BaseModelOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) and inputs.
+elements depending on the configuration ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) and inputs.
 
-The [MT5EncoderModel](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5EncoderModel) forward method, overrides the `__call__` special method.
+The [UMT5EncoderModel](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5EncoderModel) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **hidden_states** (`tuple(torch.Tensor)`, *optional*, returned when `output_hidden_states=True` is passed or when `config.output_hidden_states=True`) -- Tuple of `torch.Tensor` (one for the output of the embeddings, if the model has an embedding layer, +
@@ -433,10 +416,10 @@ the latter silently ignores them.
 Example:
 
 ```python
->>> from transformers import AutoTokenizer, MT5EncoderModel
+>>> from transformers import AutoTokenizer, UMT5EncoderModel
 
->>> tokenizer = AutoTokenizer.from_pretrained("google/mt5-small")
->>> model = MT5EncoderModel.from_pretrained("google/mt5-small")
+>>> tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
+>>> model = UMT5EncoderModel.from_pretrained("google/umt5-small")
 >>> input_ids = tokenizer(
 ...     "Studies have been shown that owning a dog is good for you", return_tensors="pt"
 ... ).input_ids  # Batch size 1
@@ -444,24 +427,24 @@ Example:
 >>> last_hidden_states = outputs.last_hidden_state
 ```
 
-## MT5ForSequenceClassification[[transformers.MT5ForSequenceClassification]]
+## UMT5ForSequenceClassification[[transformers.UMT5ForSequenceClassification]]
 
-#### transformers.MT5ForSequenceClassification[[transformers.MT5ForSequenceClassification]]
+#### transformers.UMT5ForSequenceClassification[[transformers.UMT5ForSequenceClassification]]
 
 ```python
-transformers.MT5ForSequenceClassification(config: MT5Config)
+transformers.UMT5ForSequenceClassification(config: UMT5Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1217)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1184)
 
 **Parameters:**
 
-config ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
-MT5 model with a sequence classification/head on top (a linear layer on top of the pooled output) e.g. for GLUE
+UMT5 model with a sequence classification/head on top (a linear layer on top of the pooled output) e.g. for GLUE
 tasks.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -469,21 +452,21 @@ This model is also a PyTorch [torch.nn.Module](https://pytorch.org/docs/stable/n
 Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
 and behavior.
 
-#### forward[[transformers.MT5ForSequenceClassification.forward]]
+#### forward[[transformers.UMT5ForSequenceClassification.forward]]
 
 ```python
 forward(input_ids: typing.Optional[torch.LongTensor] = None, attention_mask: typing.Optional[torch.Tensor] = None, decoder_input_ids: typing.Optional[torch.LongTensor] = None, decoder_attention_mask: typing.Optional[torch.LongTensor] = None, encoder_outputs: list[torch.Tensor] | None = None, inputs_embeds: typing.Optional[torch.Tensor] = None, decoder_inputs_embeds: typing.Optional[torch.Tensor] = None, labels: typing.Optional[torch.LongTensor] = None, use_cache: bool | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1229)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1196)
 
 **Parameters:**
 
-input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. MT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [MT5 Training](./mt5#training).
+input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. UMT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [UMT5 Training](./umt5#training).
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
-decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  MT5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [MT5 Training](./mt5#training).
+decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  UMT5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [UMT5 Training](./umt5#training).
 
 decoder_attention_mask (`torch.BoolTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Default behavior: generate a tensor that ignores pad tokens in `decoder_input_ids`. Causal mask will also be used by default.
 
@@ -497,21 +480,22 @@ labels (`torch.LongTensor` of shape `(batch_size,)`, *optional*) : Labels for co
 
 use_cache (`bool`, *optional*) : If set to `True`, `cache` key value states are returned and can be used to speed up decoding (see `cache`).
 
-**Returns:** [Seq2SeqSequenceClassifierOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqSequenceClassifierOutput) or `tuple(torch.Tensor)`
+**Returns:** [Seq2SeqSequenceClassifierOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqSequenceClassifierOutput) or `tuple(torch.Tensor)`
 
-A [Seq2SeqSequenceClassifierOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqSequenceClassifierOutput) or a tuple of
+A [Seq2SeqSequenceClassifierOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqSequenceClassifierOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) and inputs.
+elements depending on the configuration ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) and inputs.
 
-The [MT5ForSequenceClassification](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5ForSequenceClassification) forward method, overrides the `__call__` special method.
+The [UMT5ForSequenceClassification](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5ForSequenceClassification) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `label` is provided) -- Classification (or regression if config.num_labels==1) loss.
 - **logits** (`torch.Tensor` of shape `(batch_size, config.num_labels)`) -- Classification (or regression if config.num_labels==1) scores (before SoftMax).
-- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
+- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
 
   Contains pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention
   blocks) that can be used (see `cache` input) to speed up sequential decoding.
@@ -544,10 +528,10 @@ Example of single-label classification:
 
 ```python
 >>> import torch
->>> from transformers import AutoTokenizer, MT5ForSequenceClassification
+>>> from transformers import AutoTokenizer, UMT5ForSequenceClassification
 
->>> tokenizer = AutoTokenizer.from_pretrained("google/mt5-small")
->>> model = MT5ForSequenceClassification.from_pretrained("google/mt5-small")
+>>> tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
+>>> model = UMT5ForSequenceClassification.from_pretrained("google/umt5-small")
 
 >>> inputs = tokenizer("Hello, my dog is cute", return_tensors="pt")
 
@@ -560,7 +544,7 @@ Example of single-label classification:
 
 >>> # To train a model on `num_labels` classes, you can pass `num_labels=num_labels` to `.from_pretrained(...)`
 >>> num_labels = len(model.config.id2label)
->>> model = MT5ForSequenceClassification.from_pretrained("google/mt5-small", num_labels=num_labels)
+>>> model = UMT5ForSequenceClassification.from_pretrained("google/umt5-small", num_labels=num_labels)
 
 >>> labels = torch.tensor([1])
 >>> loss = model(**inputs, labels=labels).loss
@@ -572,10 +556,10 @@ Example of multi-label classification:
 
 ```python
 >>> import torch
->>> from transformers import AutoTokenizer, MT5ForSequenceClassification
+>>> from transformers import AutoTokenizer, UMT5ForSequenceClassification
 
->>> tokenizer = AutoTokenizer.from_pretrained("google/mt5-small")
->>> model = MT5ForSequenceClassification.from_pretrained("google/mt5-small", problem_type="multi_label_classification")
+>>> tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
+>>> model = UMT5ForSequenceClassification.from_pretrained("google/umt5-small", problem_type="multi_label_classification")
 
 >>> inputs = tokenizer("Hello, my dog is cute", return_tensors="pt")
 
@@ -586,8 +570,8 @@ Example of multi-label classification:
 
 >>> # To train a model on `num_labels` classes, you can pass `num_labels=num_labels` to `.from_pretrained(...)`
 >>> num_labels = len(model.config.id2label)
->>> model = MT5ForSequenceClassification.from_pretrained(
-...     "google/mt5-small", num_labels=num_labels, problem_type="multi_label_classification"
+>>> model = UMT5ForSequenceClassification.from_pretrained(
+...     "google/umt5-small", num_labels=num_labels, problem_type="multi_label_classification"
 ... )
 
 >>> labels = torch.sum(
@@ -596,24 +580,24 @@ Example of multi-label classification:
 >>> loss = model(**inputs, labels=labels).loss
 ```
 
-## MT5ForTokenClassification[[transformers.MT5ForTokenClassification]]
+## UMT5ForTokenClassification[[transformers.UMT5ForTokenClassification]]
 
-#### transformers.MT5ForTokenClassification[[transformers.MT5ForTokenClassification]]
+#### transformers.UMT5ForTokenClassification[[transformers.UMT5ForTokenClassification]]
 
 ```python
-transformers.MT5ForTokenClassification(config: MT5Config)
+transformers.UMT5ForTokenClassification(config: UMT5Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1358)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1324)
 
 **Parameters:**
 
-config ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
-The Mt5 transformer with a token classification head on top (a linear layer on top of the hidden-states
+The Umt5 transformer with a token classification head on top (a linear layer on top of the hidden-states
 output) e.g. for Named-Entity-Recognition (NER) tasks.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -621,17 +605,17 @@ This model is also a PyTorch [torch.nn.Module](https://pytorch.org/docs/stable/n
 Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
 and behavior.
 
-#### forward[[transformers.MT5ForTokenClassification.forward]]
+#### forward[[transformers.UMT5ForTokenClassification.forward]]
 
 ```python
 forward(input_ids: typing.Optional[torch.Tensor] = None, attention_mask: typing.Optional[torch.Tensor] = None, inputs_embeds: typing.Optional[torch.Tensor] = None, labels: typing.Optional[torch.Tensor] = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1371)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1339)
 
 **Parameters:**
 
-input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. MT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [MT5 Training](./t5#training).
+input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. UMT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [UMT5 Training](./umt5#training).
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
@@ -639,17 +623,18 @@ inputs_embeds (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_siz
 
 labels (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*) : Labels for computing the token classification loss. Indices should be in `[0, ..., config.num_labels - 1]`.
 
-**Returns:** [TokenClassifierOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.TokenClassifierOutput) or `tuple(torch.Tensor)`
+**Returns:** [TokenClassifierOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.TokenClassifierOutput) or `tuple(torch.Tensor)`
 
-A [TokenClassifierOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.TokenClassifierOutput) or a tuple of
+A [TokenClassifierOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.TokenClassifierOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) and inputs.
+elements depending on the configuration ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) and inputs.
 
-The [MT5ForTokenClassification](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5ForTokenClassification) forward method, overrides the `__call__` special method.
+The [UMT5ForTokenClassification](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5ForTokenClassification) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Classification loss.
 - **logits** (`torch.Tensor` of shape `(batch_size, sequence_length, config.num_labels)`) -- Classification scores (before SoftMax).
@@ -666,11 +651,11 @@ the latter silently ignores them.
 Example:
 
 ```python
->>> from transformers import AutoTokenizer, MT5ForTokenClassification
+>>> from transformers import AutoTokenizer, UMT5ForTokenClassification
 >>> import torch
 
->>> tokenizer = AutoTokenizer.from_pretrained("google/mt5-small")
->>> model = MT5ForTokenClassification.from_pretrained("google/mt5-small")
+>>> tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
+>>> model = UMT5ForTokenClassification.from_pretrained("google/umt5-small")
 
 >>> inputs = tokenizer(
 ...     "HuggingFace is a company based in Paris and New York", add_special_tokens=False, return_tensors="pt"
@@ -694,24 +679,24 @@ Example:
 ...
 ```
 
-## MT5ForQuestionAnswering[[transformers.MT5ForQuestionAnswering]]
+## UMT5ForQuestionAnswering[[transformers.UMT5ForQuestionAnswering]]
 
-#### transformers.MT5ForQuestionAnswering[[transformers.MT5ForQuestionAnswering]]
+#### transformers.UMT5ForQuestionAnswering[[transformers.UMT5ForQuestionAnswering]]
 
 ```python
-transformers.MT5ForQuestionAnswering(config: MT5Config)
+transformers.UMT5ForQuestionAnswering(config: UMT5Config)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1419)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1387)
 
 **Parameters:**
 
-config ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
-The Mt5 transformer with a span classification head on top for extractive question-answering tasks like
+The Umt5 transformer with a span classification head on top for extractive question-answering tasks like
 SQuAD (a linear layer on top of the hidden-states output to compute `span start logits` and `span end logits`).
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -719,21 +704,21 @@ This model is also a PyTorch [torch.nn.Module](https://pytorch.org/docs/stable/n
 Use it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage
 and behavior.
 
-#### forward[[transformers.MT5ForQuestionAnswering.forward]]
+#### forward[[transformers.UMT5ForQuestionAnswering.forward]]
 
 ```python
 forward(input_ids: typing.Optional[torch.LongTensor] = None, attention_mask: typing.Optional[torch.Tensor] = None, decoder_input_ids: typing.Optional[torch.LongTensor] = None, decoder_attention_mask: typing.Optional[torch.BoolTensor] = None, encoder_outputs: tuple[tuple[torch.Tensor]] | None = None, start_positions: typing.Optional[torch.LongTensor] = None, end_positions: typing.Optional[torch.LongTensor] = None, inputs_embeds: typing.Optional[torch.Tensor] = None, decoder_inputs_embeds: typing.Optional[torch.Tensor] = None, use_cache: bool | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/mt5/modeling_mt5.py#L1459)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/umt5/modeling_umt5.py#L1425)
 
 **Parameters:**
 
-input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. T5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [T5 Training](./t5#training).
+input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. UMT5 is a model with relative position embeddings so you should be able to pad the inputs on both the right and the left.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for detail.  [What are input IDs?](../glossary#input-ids)  To know more on how to prepare `input_ids` for pretraining take a look a [UMT5 Training](./umt5#training).
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
-decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  T5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [T5 Training](./t5#training).
+decoder_input_ids (`torch.LongTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Indices of decoder input sequence tokens in the vocabulary.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are decoder input IDs?](../glossary#decoder-input-ids)  UMT5 uses the `pad_token_id` as the starting token for `decoder_input_ids` generation. If `cache` is used, optionally only the last `decoder_input_ids` have to be input (see `cache`).  To know more on how to prepare `decoder_input_ids` for pretraining take a look at [UMT5 Training](./umt5#training).
 
 decoder_attention_mask (`torch.BoolTensor` of shape `(batch_size, target_sequence_length)`, *optional*) : Default behavior: generate a tensor that ignores pad tokens in `decoder_input_ids`. Causal mask will also be used by default.
 
@@ -749,22 +734,23 @@ decoder_inputs_embeds (`torch.Tensor` of shape `(batch_size, target_sequence_len
 
 use_cache (`bool`, *optional*) : If set to `True`, `cache` key value states are returned and can be used to speed up decoding (see `cache`).
 
-**Returns:** [Seq2SeqQuestionAnsweringModelOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqQuestionAnsweringModelOutput) or `tuple(torch.Tensor)`
+**Returns:** [Seq2SeqQuestionAnsweringModelOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqQuestionAnsweringModelOutput) or `tuple(torch.Tensor)`
 
-A [Seq2SeqQuestionAnsweringModelOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqQuestionAnsweringModelOutput) or a tuple of
+A [Seq2SeqQuestionAnsweringModelOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.Seq2SeqQuestionAnsweringModelOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([MT5Config](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5Config)) and inputs.
+elements depending on the configuration ([UMT5Config](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5Config)) and inputs.
 
-The [MT5ForQuestionAnswering](/docs/transformers/v5.25.0/en/model_doc/mt5#transformers.MT5ForQuestionAnswering) forward method, overrides the `__call__` special method.
+The [UMT5ForQuestionAnswering](/docs/transformers/v5.27.0/en/model_doc/umt5#transformers.UMT5ForQuestionAnswering) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Total span extraction loss is the sum of a Cross-Entropy for the start and end positions.
 - **start_logits** (`torch.Tensor` of shape `(batch_size, sequence_length)`) -- Span-start scores (before SoftMax).
 - **end_logits** (`torch.Tensor` of shape `(batch_size, sequence_length)`) -- Span-end scores (before SoftMax).
-- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
+- **cache** (`EncoderDecoderCache`, *optional*, returned when `use_cache=True` is passed or when `config.use_cache=True`) -- It is a [EncoderDecoderCache](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.EncoderDecoderCache) instance. For more details, see our [kv cache guide](https://huggingface.co/docs/transformers/en/kv_cache).
 
   Contains pre-computed hidden-states (key and values in the self-attention blocks and in the cross-attention
   blocks) that can be used (see `cache` input) to speed up sequential decoding.
@@ -796,11 +782,11 @@ the latter silently ignores them.
 Example:
 
 ```python
->>> from transformers import AutoTokenizer, MT5ForQuestionAnswering
+>>> from transformers import AutoTokenizer, UMT5ForQuestionAnswering
 >>> import torch
 
->>> tokenizer = AutoTokenizer.from_pretrained("google/mt5-small")
->>> model = MT5ForQuestionAnswering.from_pretrained("google/mt5-small")
+>>> tokenizer = AutoTokenizer.from_pretrained("google/umt5-small")
+>>> model = UMT5ForQuestionAnswering.from_pretrained("google/umt5-small")
 
 >>> question, text = "Who was Jim Henson?", "Jim Henson was a nice puppet"
 
@@ -825,5 +811,5 @@ Example:
 ...
 ```
 
-### MaskFormer
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/maskformer.md
+### VaultGemma
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/vaultgemma.md

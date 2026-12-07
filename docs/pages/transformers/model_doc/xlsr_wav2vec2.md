@@ -26,9 +26,10 @@ Note: Meta (FAIR) released a new version of [Wav2Vec2-BERT 2.0](./wav2vec2-bert)
 
 - XLSR-Wav2Vec2 is a speech model that accepts a float array corresponding to the raw waveform of the speech signal.
 - XLSR-Wav2Vec2 model was trained using connectionist temporal classification (CTC) so the model output has to be
-  decoded using [Wav2Vec2CTCTokenizer](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2CTCTokenizer).
+  decoded using [Wav2Vec2CTCTokenizer](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2CTCTokenizer).
 
-XLSR-Wav2Vec2's architecture is based on the Wav2Vec2 model, so one can refer to [Wav2Vec2's documentation page](./wav2vec2).
+> [!TIP]
+> XLSR-Wav2Vec2's architecture is based on the Wav2Vec2 model, so one can refer to [Wav2Vec2's documentation page](./wav2vec2).
 
-### Qwen3-VL-Moe
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/qwen3_vl_moe.md
+### PE Video
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/pe_video.md

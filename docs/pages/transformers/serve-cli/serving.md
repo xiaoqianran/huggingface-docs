@@ -29,13 +29,15 @@ transformers serve
 
 ## v1/chat/completions
 
-The `v1/chat/completions` API is based on the [Chat Completions API](https://platform.openai.com/docs/api-reference/chat). It supports text, image, audio, and video requests for LLMs, VLMs, and multimodal models. Use it with `curl`, the [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient), or the [OpenAI](https://platform.openai.com/docs/quickstart) client.
+The `v1/chat/completions` API is based on the [Chat Completions API](https://platform.openai.com/docs/api-reference/chat). It supports text, image, audio, and video requests for LLMs, VLMs, and multimodal models. Use it with `curl`, the [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient), or the [OpenAI](https://platform.openai.com/docs/quickstart) client.
 
 Streamed text comes in chunks of one or more tokens, in `v1/chat/completions`, `v1/completions` and `v1/responses`: when a client reads more slowly than the model generates, the text waiting for it goes out in one chunk. The number of chunks of an answer depends on the load, so join the text of the chunks rather than counting them.
 
 A streamed answer of `v1/chat/completions` or `v1/completions` reports its token usage only when the request asks for it, with `stream_options={"include_usage": true}`, as in OpenAI's API. The usage then comes in a last chunk of its own, whose `choices` list is empty.
 
 ### Text-based completions
+
+**Option: huggingface_hub**
 
 ```python
 from huggingface_hub import InferenceClient
@@ -47,11 +49,13 @@ result = client.chat_completion(messages, model="Qwen/Qwen2.5-0.5B-Instruct", ma
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```shell
 The Transformers library is primarily known for its ability to create and manipulate large-scale language models [...]
 ```
+
+**Option: huggingface_hub (stream)**
 
 ```python
 from huggingface_hub import InferenceClient
@@ -66,11 +70,13 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```shell
 The Transformers library is primarily known for its ability to create and manipulate large-scale language models [...]
 ```
+
+**Option: openai**
 
 ```python
 from openai import OpenAI
@@ -94,6 +100,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```shell
 The Transformers library is primarily known for its ability to create and manipulate large-scale language models [...]
 ```
+
+**Option: openai (stream)**
 
 ```python
 from openai import OpenAI
@@ -122,6 +130,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```shell
 The Transformers library is primarily known for its ability to create and manipulate large-scale language models [...]
 ```
+
+**Option: curl**
 
 ```shell
 curl -X POST http://localhost:8000/v1/chat/completions \
@@ -160,6 +170,8 @@ The command returns a JSON string.
 }
 ```
 
+**Option: curl (stream)**
+
 ```shell
 curl -X POST http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
@@ -184,6 +196,8 @@ data: {"id":"596d3941-754d-43b4-8773-9bf9940049f5","choices":[{"delta":{"content
 
 ### Image-based completions
 
+**Option: huggingface_hub**
+
 ```python
 from huggingface_hub import InferenceClient
 
@@ -207,11 +221,13 @@ result = client.chat_completion(messages, model="Qwen/Qwen2.5-VL-7B-Instruct", m
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
 ```
+
+**Option: huggingface_hub (stream)**
 
 ```python
 from huggingface_hub import InferenceClient
@@ -239,11 +255,13 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
 ```
+
+**Option: openai**
 
 ```python
 from openai import OpenAI
@@ -275,6 +293,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
 ```
+
+**Option: openai (stream)**
 
 ```python
 from openai import OpenAI
@@ -311,6 +331,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
 ```
+
+**Option: curl**
 
 ```shell
 curl http://localhost:8000/v1/chat/completions \
@@ -364,6 +386,8 @@ The command returns a JSON string.
 }
 ```
 
+**Option: curl (stream)**
+
 ```shell
 curl http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
@@ -405,6 +429,8 @@ data: {"id":"f47ac10b-58cc-4372-a567-0e02b2c3d479","choices":[{"delta":{"content
 
 Multimodal models like [Gemma 4](https://huggingface.co/google/gemma-4-E2B-it) and [Qwen2.5-Omni](https://huggingface.co/Qwen/Qwen2.5-Omni-3B) accept audio input through the OpenAI `input_audio` content type. Base64-encode the audio and specify the format (`mp3` or `wav`).
 
+**Option: huggingface_hub**
+
 ```python
 import base64
 from huggingface_hub.utils import httpx
@@ -428,11 +454,13 @@ result = client.chat_completion(messages, model="google/gemma-4-E2B-it", max_tok
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
 ```
+
+**Option: huggingface_hub (stream)**
 
 ```python
 import base64
@@ -460,11 +488,13 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
 ```
+
+**Option: openai**
 
 ```python
 import base64
@@ -496,6 +526,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
 ```
+
+**Option: openai (stream)**
 
 ```python
 import base64
@@ -532,6 +564,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
 ```
+
+**Option: curl**
 
 ```shell
 # First, base64-encode the audio file and build the JSON payload
@@ -582,6 +616,8 @@ The command returns a JSON string.
   }
 }
 ```
+
+**Option: curl (stream)**
 
 ```shell
 # First, base64-encode the audio file and build the JSON payload
@@ -648,6 +684,8 @@ Use the `video_url` content type for video input. If the model supports audio (e
 > [!TIP]
 > Video processing requires [torchcodec](https://github.com/pytorch/torchcodec). Install it with `pip install torchcodec`.
 
+**Option: huggingface_hub**
+
 ```python
 from huggingface_hub import InferenceClient
 
@@ -666,13 +704,15 @@ result = client.chat_completion(messages, model="google/gemma-4-E2B-it", max_tok
 print(result.choices[0].message.content)
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 The video captures a live music performance at a music festival or a large concert. There are several musicians on stage, including a central figure playing an acoustic guitar and singing. The foreground is filled with the backs of the audience, indicating a large crowd watching the show. The stage is dramatically lit with bright spotlights and blue and white stage lighting, with haze and smoke creating an immersive atmosphere.
 
 The lyrics of the song are: "I don't care 'bout street, from that fresh street, 'cause there's no problem, another one I want to be, in the storm..."
 ```
+
+**Option: huggingface_hub (stream)**
 
 ```python
 from huggingface_hub import InferenceClient
@@ -695,13 +735,15 @@ for chunk in stream:
         print(token, end="")
 ```
 
-The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.5.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
+The [InferenceClient](https://huggingface.co/docs/huggingface_hub/v2.6.0/en/package_reference/inference_client#huggingface_hub.InferenceClient) returns a printed string.
 
 ```
 The video captures a live music performance at a music festival or a large concert. There are several musicians on stage, including a central figure playing an acoustic guitar and singing. The foreground is filled with the backs of the audience, indicating a large crowd watching the show. The stage is dramatically lit with bright spotlights and blue and white stage lighting, with haze and smoke creating an immersive atmosphere.
 
 The lyrics of the song are: "I don't care 'bout street, from that fresh street, 'cause there's no problem, another one I want to be, in the storm..."
 ```
+
+**Option: openai**
 
 ```python
 from openai import OpenAI
@@ -731,6 +773,8 @@ The video captures a live music performance at a music festival or a large conce
 
 The lyrics of the song are: "I don't care 'bout street, from that fresh street, 'cause there's no problem, another one I want to be, in the storm..."
 ```
+
+**Option: openai (stream)**
 
 ```python
 from openai import OpenAI
@@ -765,6 +809,8 @@ The video captures a live music performance at a music festival or a large conce
 
 The lyrics of the song are: "I don't care 'bout street, from that fresh street, 'cause there's no problem, another one I want to be, in the storm..."
 ```
+
+**Option: curl**
 
 ```shell
 curl http://localhost:8000/v1/chat/completions \
@@ -809,6 +855,8 @@ The command returns a JSON string.
   }
 }
 ```
+
+**Option: curl (stream)**
 
 ```shell
 curl http://localhost:8000/v1/chat/completions \
@@ -869,6 +917,8 @@ As of 2021, the population of Paris is approximately 2.2 million people.
 
 The `v1/completions` API is based on the [legacy Completions API](https://platform.openai.com/docs/api-reference/completions). Unlike `/v1/chat/completions`, it takes a freeform text `prompt` instead of chat messages and returns generated text in `choices[].text`. This is useful for base (non-instruct) models and text completion tasks where a chat template is not needed. It also supports `suffix` for fill-in-the-middle text insertion.
 
+**Option: curl**
+
 ```shell
 curl -X POST http://localhost:8000/v1/completions \
   -H "Content-Type: application/json" \
@@ -902,6 +952,8 @@ The command returns the following response.
   }
 }
 ```
+
+**Option: openai**
 
 ```python
 from openai import OpenAI
@@ -944,6 +996,8 @@ The `v1/responses` API supports text, image, audio, and video requests through t
 
 ### Text-based responses
 
+**Option: openai**
+
 ```python
 from openai import OpenAI
 
@@ -963,6 +1017,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```shell
 Once upon a time, in a faraway land, there lived a beautiful unicorn named Luna [...]
 ```
+
+**Option: openai (stream)**
 
 ```python
 from openai import OpenAI
@@ -986,6 +1042,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```shell
 Once upon a time, in a faraway land, there lived a beautiful unicorn named Luna [...]
 ```
+
+**Option: curl**
 
 ```shell
 curl http://localhost:8000/v1/responses \
@@ -1025,6 +1083,8 @@ The command returns a JSON string.
 }
 ```
 
+**Option: curl (stream)**
+
 ```shell
 curl http://localhost:8000/v1/responses \
   -H "Content-Type: application/json" \
@@ -1052,6 +1112,8 @@ data: {"content_index":0,"delta":"upon ","item_id":"msg_req_0","output_index":0,
 
 The Responses API also supports image, audio, and video inputs.
 
+**Option: openai**
+
 ```python
 from openai import OpenAI
 
@@ -1077,6 +1139,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
 ```
+
+**Option: openai (stream)**
 
 ```python
 from openai import OpenAI
@@ -1106,6 +1170,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```xmp
 The image depicts an astronaut in a space suit standing on what appears to be the surface of the moon, given the barren, rocky landscape and the dark sky in the background. The astronaut is holding a large egg that has cracked open, revealing a small creature inside. The scene is imaginative and playful, combining elements of space exploration with a whimsical twist involving the egg and the creature.
 ```
+
+**Option: curl**
 
 ```shell
 curl http://localhost:8000/v1/responses \
@@ -1148,6 +1214,8 @@ The command returns a JSON string.
 }
 ```
 
+**Option: curl (stream)**
+
 ```shell
 curl http://localhost:8000/v1/responses \
   -H "Content-Type: application/json" \
@@ -1173,6 +1241,8 @@ data: {"content_index":0,"delta":"The ","item_id":"msg_f47ac10b","output_index":
 ```
 
 ### Audio-based responses
+
+**Option: openai**
 
 ```python
 import base64
@@ -1201,6 +1271,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
 ```
+
+**Option: openai (stream)**
 
 ```python
 import base64
@@ -1234,6 +1306,8 @@ The [OpenAI](https://platform.openai.com/docs/quickstart) client returns a print
 ```
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. Whether we've seen eye to eye or rarely agreed at all, my conversations with you, the American people, in living rooms and schools, at farms and on factory floors, at diners, and on distant military outposts, all these conversations are what have kept me honest.
 ```
+
+**Option: curl**
 
 ```shell
 # First, base64-encode the audio file and build the JSON payload
@@ -1282,6 +1356,8 @@ The command returns a JSON string.
   "status": "completed"
 }
 ```
+
+**Option: curl (stream)**
 
 ```shell
 # First, base64-encode the audio file and build the JSON payload
@@ -1339,6 +1415,8 @@ response = client.responses.create(
 > [!TIP]
 > Video processing requires [torchcodec](https://github.com/pytorch/torchcodec). Install it with `pip install torchcodec`.
 
+**Option: openai**
+
 ```python
 from openai import OpenAI
 
@@ -1363,6 +1441,8 @@ The video captures a live music performance at a music festival or a large conce
 
 The lyrics of the song are: "I don't care 'bout street, from that fresh street, 'cause there's no problem, another one I want to be, in the storm..."
 ```
+
+**Option: openai (stream)**
 
 ```python
 from openai import OpenAI
@@ -1391,6 +1471,8 @@ The video captures a live music performance at a music festival or a large conce
 
 The lyrics of the song are: "I don't care 'bout street, from that fresh street, 'cause there's no problem, another one I want to be, in the storm..."
 ```
+
+**Option: curl**
 
 ```shell
 curl http://localhost:8000/v1/responses \
@@ -1432,6 +1514,8 @@ The command returns a JSON string.
   "status": "completed"
 }
 ```
+
+**Option: curl (stream)**
 
 ```shell
 curl http://localhost:8000/v1/responses \
@@ -1489,9 +1573,11 @@ As of 2021, Paris has a population of approximately 2.8 million people.
 
 The `v1/systemone` endpoint answers typed questions about a shared `state`, following [TypeSafe’s System One API](https://api.typesafe.ai/openapi.json). Use it for decisions such as routing a support ticket, rating urgency, or choosing an action.
 
-Requests are answered by [DecisionPipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.DecisionPipeline) around the served model, so the endpoint and the pipeline build the same prompts and return the same answers. The model scores the allowed answers without generating text, in one forward pass per prompt. This endpoint supports autoregressive models with a chat template;
+Requests are answered by [DecisionPipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.DecisionPipeline) around the served model, so the endpoint and the pipeline build the same prompts and return the same answers. The model scores the allowed answers without generating text, in one forward pass per prompt. This endpoint supports autoregressive models with a chat template;
 
 Send a model, the state to evaluate, and questions keyed by name:
+
+**Option: curl**
 
 ```shell
 curl http://localhost:8000/v1/systemone \
@@ -1514,6 +1600,8 @@ curl http://localhost:8000/v1/systemone \
     }
   }'
 ```
+
+**Option: TypeSafe (TypeScript)**
 
 Install the [TypeSafe SDK](https://github.com/typesafe-ai/typesafe-sdk-js) for Node.js 20 or newer:
 
@@ -1579,7 +1667,7 @@ Answers use the same question names. For example:
 
 `state`, optional `instructions`, and descriptions can contain text or JSON objects and arrays. Each request accepts up to 64 questions, with at least one choice or score level per question and at most one per answer label (26 with the default `A`–`Z` labels).
 
-Questions are validated like [DecisionPipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.DecisionPipeline)'s, before the model is loaded. An invalid request returns a `422` whose message lists every invalid question, each with an example of a valid one, and suggests close matches for misspelled types and fields:
+Questions are validated like [DecisionPipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.DecisionPipeline)'s, before the model is loaded. An invalid request returns a `422` whose message lists every invalid question, each with an example of a valid one, and suggests close matches for misspelled types and fields:
 
 ```text
 Question 'team': expected a `type` among noul, choice, score, got type 'Choice'. Did you mean 'choice'?
@@ -1763,6 +1851,8 @@ A prompt must leave room for an answer in the model's context: a longer prompt g
 
 The examples below show responses for a freshly downloaded model, a model loaded from your local cache (skips the download stage), and a model already in memory.
 
+**Option: fresh load**
+
 ```
 data: {"status": "loading", "model": "org/model@main", "stage": "processor"}
 data: {"status": "loading", "model": "org/model@main", "stage": "config"}
@@ -1774,6 +1864,8 @@ data: {"status": "loading", "model": "org/model@main", "stage": "weights", "prog
 data: {"status": "ready", "model": "org/model@main", "cached": false}
 ```
 
+**Option: cached files**
+
 ```
 data: {"status": "loading", "model": "org/model@main", "stage": "processor"}
 data: {"status": "loading", "model": "org/model@main", "stage": "config"}
@@ -1781,6 +1873,8 @@ data: {"status": "loading", "model": "org/model@main", "stage": "weights", "prog
 data: {"status": "loading", "model": "org/model@main", "stage": "weights", "progress": {"current": 272, "total": 272}}
 data: {"status": "ready", "model": "org/model@main", "cached": false}
 ```
+
+**Option: in memory**
 
 ```
 data: {"status": "ready", "model": "org/model@main", "cached": true}
@@ -1827,7 +1921,7 @@ tools = [
 ]
 ```
 
-Customize generation by passing [GenerationConfig](/docs/transformers/v5.25.0/en/main_classes/text_generation#transformers.GenerationConfig) parameters to the `extra_body` argument in [create](https://platform.openai.com/docs/api-reference/responses/create).
+Customize generation by passing [GenerationConfig](/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationConfig) parameters to the `extra_body` argument in [create](https://platform.openai.com/docs/api-reference/responses/create).
 
 ```py
 generation_config = {
@@ -1859,6 +1953,8 @@ After the model returns a tool call, execute the function locally, then send the
 
 The examples below reuse the `tools` list defined above.
 
+**Option: v1/chat/completions**
+
 Pass the tool result as a `role: "tool"` message with the matching `tool_call_id`.
 
 ```py
@@ -1889,6 +1985,8 @@ final_response = client.chat.completions.create(
 )
 print(final_response.choices[0].message.content)
 ```
+
+**Option: v1/responses**
 
 Pass the tool result as a `function_call_output` item in the `input` list of the follow-up request.
 
@@ -1961,6 +2059,8 @@ Clients can also send `chat_template_kwargs` in the request body to override the
 
 Non-streaming responses include `reasoning_content` alongside `content` on the assistant message.
 
+**Option: openai**
+
 ```python
 from openai import OpenAI
 
@@ -1975,6 +2075,8 @@ print("reasoning:", message.reasoning_content)
 print("answer:", message.content)
 ```
 
+**Option: openai (stream)**
+
 Streaming emits `reasoning_content` deltas before `content` deltas. Concatenate each field separately.
 
 ```python
@@ -1988,6 +2090,8 @@ chunks = list(
 reasoning = "".join(getattr(c.choices[0].delta, "reasoning_content", None) or "" for c in chunks)
 content = "".join(c.choices[0].delta.content or "" for c in chunks)
 ```
+
+**Option: curl**
 
 ```shell
 curl -X POST http://localhost:8000/v1/chat/completions \
@@ -2021,6 +2125,8 @@ The response includes `reasoning_content` on the assistant message.
 
 The Responses API returns reasoning as a separate `reasoning` output item that precedes the `message` item.
 
+**Option: openai**
+
 ```python
 response = client.responses.create(
     model="Qwen/Qwen3-1.7B",
@@ -2032,6 +2138,8 @@ message_item = next(i for i in response.output if i.type == "message")
 print("reasoning:", reasoning_item.content[0].text)
 print("answer:", message_item.content[0].text)
 ```
+
+**Option: openai (stream)**
 
 Streaming opens the reasoning item first and emits `response.reasoning_text.delta` events, then closes it and opens the message item to emit `response.output_text.delta` events.
 
@@ -2052,6 +2160,8 @@ for event in stream:
 ### Multi-turn round trip
 
 For multi-turn conversations, include the reasoning text from the previous response in the next request. The server passes it to the chat template, which can render it as part of the prior assistant turn so the model sees its own earlier thought process.
+
+**Option: v1/chat/completions**
 
 Attach `reasoning_content` to the prior assistant message.
 
@@ -2075,6 +2185,8 @@ second = client.chat.completions.create(
 )
 print(second.choices[0].message.content)
 ```
+
+**Option: v1/responses**
 
 Pass the prior `reasoning` item back as an input item before the assistant message.
 
@@ -2127,4 +2239,4 @@ transformers serve Qwen/Qwen2.5-0.5B-Instruct \
 ```
 
 ### Server optimizations
-https://huggingface.co/docs/transformers/v5.25.0/serve-cli/serving_optims.md
+https://huggingface.co/docs/transformers/v5.27.0/serve-cli/serving_optims.md

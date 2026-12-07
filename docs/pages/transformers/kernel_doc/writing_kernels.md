@@ -34,6 +34,7 @@ except ImportError:
 import torch
 import torch.nn as nn
 
+
 class CustomRMSNormLayout(nn.Module):
     conversion_mapping = [...]  # rules that remap checkpoint keys to the new parameter names
 
@@ -41,6 +42,7 @@ class CustomRMSNormLayout(nn.Module):
         super().__init__()
         self.scale = nn.Parameter(torch.ones(hidden_size))
         self.variance_epsilon = eps
+
 
 class CustomRMSNorm(nn.Module):
     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
@@ -61,7 +63,7 @@ from . import layers
 >
 > Guard the Transformers-specific imports (`WeightConverter`, `Concatenate`, `WeightRenaming`) in `layers.py` so the kernel can also be imported in environments where Transformers is not installed.
 
-Load this kernel by passing the repo and class name to [KernelConfig](/docs/transformers/v5.25.0/en/main_classes/kernels#transformers.KernelConfig). The key is the original module class name from the model. The value points to the `KernelName` class (not the `Layout`) in the repo.
+Load this kernel by passing the repo and class name to [KernelConfig](/docs/transformers/v5.27.0/en/main_classes/kernels#transformers.KernelConfig). The key is the original module class name from the model. The value points to the `KernelName` class (not the `Layout`) in the repo.
 
 The value is either an `"owner/repo:ClassName"` string or a tuple `(repo_string, metadata)`. In the tuple form, pass `version` or `revision` (at least one), and optionally `trust_remote_code`. Use `version` for a major kernel version or `revision` for a tag, branch, or commit. Set `trust_remote_code=True` to load from outside the trusted `kernels-community` organization. A bare string defaults to `version=1` and `trust_remode_code=False`.
 
@@ -98,6 +100,7 @@ except ImportError:
 import torch
 import torch.nn as nn
 
+
 class RMSNormMLPLayout(nn.Module):
     conversion_mapping = [...]  # rules that remap checkpoint keys to the fused parameter names
 
@@ -120,6 +123,7 @@ class RMSNormMLPLayout(nn.Module):
             dtype=mlp.down_proj.weight.dtype,
         )
         self.act_fn = mlp.act_fn
+
 
 class RMSNormMLP(nn.Module):
     def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
@@ -168,5 +172,5 @@ When the model loads, Transformers:
 > [!TIP]
 > The order of pairs in the fusion tuple determines the argument order passed to `KernelNameLayout.__init__`.
 
-### Kernels
-https://huggingface.co/docs/transformers/v5.25.0/kernel_doc/overview.md
+### Chat basics
+https://huggingface.co/docs/transformers/v5.27.0/conversations.md

@@ -42,13 +42,13 @@ Chunked (same prompt split and interleave with decode)
   Req C  [→ dec]     · idle ·   [→ dec]    · idle ·
 ```
 
-When a new request's prompt exceeds the available token budget (set by `max_batch_tokens` in [ContinuousBatchingConfig](/docs/transformers/v5.25.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig)), the scheduler processes as many tokens as possible and holds the rest. On subsequent steps, it continues from where it left off, interleaving prefill work with ongoing decode steps. This keeps the batch productive and reduces time-to-first-token for other requests.
+When a new request's prompt exceeds the available token budget (set by `max_batch_tokens` in [ContinuousBatchingConfig](/docs/transformers/v5.27.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig)), the scheduler processes as many tokens as possible and holds the rest. On subsequent steps, it continues from where it left off, interleaving prefill work with ongoing decode steps. This keeps the batch productive and reduces time-to-first-token for other requests.
 
 ## Scheduler
 
 The scheduler decides which requests join each forward pass based on two budgets and a request cap.
 
-- Token budget — the maximum number of query tokens processed in a single forward pass, set by `max_batch_tokens` in [ContinuousBatchingConfig](/docs/transformers/v5.25.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
+- Token budget — the maximum number of query tokens processed in a single forward pass, set by `max_batch_tokens` in [ContinuousBatchingConfig](/docs/transformers/v5.27.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
 - Cache budget — the total number of KV pages that can be read in a single pass, which is bounded by the total cache size.
 - Request cap — the maximum number of requests in a single forward pass, set by `max_requests_per_batch`. The logits tensor scales with the vocabulary size, so this cap bounds peak memory for large-vocabulary models.
 
@@ -60,7 +60,7 @@ The scheduler decides which requests join each forward pass based on two budgets
 
 `PrefillFirstScheduler` completes chunked prefill operations before resuming decode. This reduces fragmentation for workloads dominated by long prompts.
 
-Set the scheduler in [ContinuousBatchingConfig](/docs/transformers/v5.25.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
+Set the scheduler in [ContinuousBatchingConfig](/docs/transformers/v5.27.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
 
 ```py
 cb_config = ContinuousBatchingConfig(scheduler_type="prefill_first")
@@ -86,7 +86,7 @@ Shared pool (first two chunks reserved for padding / never allocated)
   chunk = pool unit sized so full and sliding blocks tile the same bytes
 ```
 
-Continuous batching supports two attention types only: `full_attention` (`FullAttentionCacheAllocator`) and `sliding_attention` (`SlidingAttentionCacheAllocator`). Hybrid models get one allocator of each kind. Attention type comes from the model (`layer_types` / `sliding_window`), not from [ContinuousBatchingConfig](/docs/transformers/v5.25.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
+Continuous batching supports two attention types: `full_attention` (`FullAttentionCacheAllocator`) and `sliding_attention` (`SlidingAttentionCacheAllocator`). Hybrid models get one allocator of each kind. Attention type comes from the model (`layer_types` / `sliding_window`), not from [ContinuousBatchingConfig](/docs/transformers/v5.27.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
 
 Sliding layers keep only a fixed window of recent tokens by recycling a small set of pages. They do not support kernel block tables or block sharing.
 
@@ -96,9 +96,9 @@ The cache reserves two chunks ahead of the data chunks for padding reads and wri
 
 ### Cache sizing
 
-The manager infers how many chunks fit at startup from free GPU memory. It accounts for KV tensors, attention masks, activations, and bookkeeping indices, then sizes the pool to fit inside `max_memory_percent` of the available memory. When unset, it defaults to a value according to the hardware and continuous batching parameters. MPS reserve less space for the cache, where the CPU and GPU share memory, to avoid swapping. `num_blocks` expresses capacity as whole model blocks of `page_size` tokens when you set it explicitly.
+The manager infers how many chunks fit at startup from free GPU memory. It builds a probe with a small cache and runs a few eager batches of `max_batch_tokens` tokens on fake requests to measure the memory of a batch: the static input and output tensors, the decoder activations and how they grow with each cached token read, and the LM head, logits processing and sampling. The memory left within `max_memory_percent` of the available memory then becomes cache. When unset, `max_memory_percent` defaults to 0.9, which leaves room for memory allocated outside of PyTorch like CUDA graphs. On MPS and CPU, it defaults to 0.6 to avoid swapping, since memory is shared with the host. Activations aren't measured on CPU, nor on MPS before torch 2.13, so that margin also has to absorb them. `num_blocks` expresses capacity as whole model blocks of `page_size` tokens when you set it explicitly, which skips the probe.
 
-You can pin the values in [ContinuousBatchingConfig](/docs/transformers/v5.25.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
+You can pin the values in [ContinuousBatchingConfig](/docs/transformers/v5.27.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig).
 
 ```py
 cb_config = ContinuousBatchingConfig(
@@ -113,7 +113,7 @@ cb_config = ContinuousBatchingConfig(
 
 Before a request joins the batch, the scheduler checks that enough free capacity exists for every attention type allocator. If any allocator would fall short, the request is rejected and nothing is allocated.
 
-To avoid filling the cache until [offloading](#offloading) is the only option, the scheduler enforces a `safety_margin`. Once free cache capacity falls below `safety_margin`, new prefills are held back and only active decodes continue. The FIFO scheduler defaults to `0.15` (15% of capacity held in reserve), while `prefill_first` defaults to `0.0`. Set `safety_margin` in [ContinuousBatchingConfig](/docs/transformers/v5.25.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig) to tune it, where `0` disables the margin.
+To avoid filling the cache until [offloading](#offloading) is the only option, the scheduler enforces a `safety_margin`. Once free cache capacity falls below `safety_margin`, new prefills are held back and only active decodes continue. The FIFO scheduler defaults to `0.15` (15% of capacity held in reserve), while `prefill_first` defaults to `0.0`. Set `safety_margin` in [ContinuousBatchingConfig](/docs/transformers/v5.27.0/en/main_classes/continuous_batching#transformers.ContinuousBatchingConfig) to tune it, where `0` disables the margin.
 
 ### Prefix caching
 
@@ -137,11 +137,13 @@ Every generation step involves CPU overhead, from assembling the batch to dispat
 
 Because the batch shapes change every step, the continuous batching system handles this with padding and caching.
 
-1. Query lengths are padded to the nearest multiple of `q_padding_interval_size`.
-2. KV lengths are padded to the nearest multiple of `kv_padding_interval_size`.
-3. Recorded graphs are stored in a cache.
+1. Batches are either varlen batches, with any number of query tokens per request, or decode batches, with one query token per request. Each kind has its own CUDA graph and compile settings.
+2. Query lengths of varlen batches are padded to the nearest multiple of `q_padding_interval_size`. Decode batches pad their number of requests to a power of 2, capped at `max_requests_per_batch`.
+3. The longest query of a request is padded to the number of query tokens for varlen batches, and stays 1 for decode batches.
+4. For batches that don't use the block table, KV lengths are padded to the nearest multiple of `kv_padding_interval_size`, and the longest key of a request to a power of 2 of at least 1024.
+5. Recorded graphs are stored in a cache, keyed by the padded sizes.
 
-When a batch's padded shape matches a cached graph, the graph replays without any CPU dispatch. New shapes trigger a new graph capture.
+When a batch's padded sizes match a cached graph, the graph replays without any CPU dispatch. New sizes trigger a new graph capture. Since the longest query is part of the key, a varlen batch and a decode batch never share a graph.
 
 CUDA graphs require static control flow and are incompatible with attention masks. They're auto-detected by default and disabled when conditions aren't met.
 
@@ -181,5 +183,5 @@ An offloaded request takes one of two paths. When `cpu_offload_space` is greater
 - The [Continuous batching blog post](https://huggingface.co/blog/continuous_batching) covers KV caching, chunked prefill, and dynamic scheduling with performance benchmark numbers.
 - For usage examples, see the [Continuous batching](./continuous_batching) doc.
 
-### Contribute to 🤗 Transformers
-https://huggingface.co/docs/transformers/v5.25.0/contributing.md
+### Paged attention
+https://huggingface.co/docs/transformers/v5.27.0/paged_attention.md

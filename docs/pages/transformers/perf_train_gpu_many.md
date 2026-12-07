@@ -54,7 +54,7 @@ DDP is recommended because it reduces communication overhead between GPUs, effic
 - Stage 2 partitions the optimizer and gradient states
 - Stage 3 partitions the optimizer, gradient, and parameters
 
-     
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/parallelism-zero.png)
 
 ## Model parallelism
 
@@ -88,7 +88,7 @@ Each data parallel rank treats the process as if there were only one GPU instead
 
 This approach optimizes parallel data processing by reducing idle GPU utilization.
 
-     
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/parallelism-zero-dp-pp.png)
 
 ### ZeRO data parallelism, pipeline parallelism, and model parallelism (3D parallelism)
 
@@ -100,5 +100,7 @@ Compute efficiency is enabled by ZeRO data parallelism where each GPU only store
 
 This approach is scalable to extremely large models with trillions of parameters.
 
-### NVIDIA GPU
-https://huggingface.co/docs/transformers/v5.25.0/nvidia_gpu.md
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/parallelism-deepspeed-3d.png)
+
+### Overview
+https://huggingface.co/docs/transformers/v5.27.0/hardware.md

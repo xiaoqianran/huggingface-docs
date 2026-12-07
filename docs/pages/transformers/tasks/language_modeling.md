@@ -12,7 +12,8 @@ This guide will show you how to:
 1. Finetune [DistilGPT2](https://huggingface.co/distilbert/distilgpt2) on the [r/askscience](https://www.reddit.com/r/askscience/) subset of the [ELI5](https://huggingface.co/datasets/dany0407/eli5_category) dataset.
 2. Use your finetuned model for inference.
 
-To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/text-generation)
+> [!TIP]
+> To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/text-generation)
 
 Before you begin, make sure you have all the necessary libraries installed:
 
@@ -136,6 +137,7 @@ You can now use a second preprocessing function to
 ```py
 >>> block_size = 128
 
+
 >>> def group_texts(examples):
 ...     # Concatenate all texts.
 ...     concatenated_examples = {k: sum(examples[k], []) for k in examples.keys()}
@@ -159,7 +161,7 @@ Apply the `group_texts` function over the entire dataset:
 >>> lm_dataset = tokenized_eli5.map(group_texts, batched=True, num_proc=4)
 ```
 
-Now create a batch of examples using [DataCollatorForLanguageModeling](/docs/transformers/v5.25.0/en/main_classes/data_collator#transformers.DataCollatorForLanguageModeling). It's more efficient to *dynamically pad* the
+Now create a batch of examples using [DataCollatorForLanguageModeling](/docs/transformers/v5.27.0/en/main_classes/data_collator#transformers.DataCollatorForLanguageModeling). It's more efficient to *dynamically pad* the
 sentences to the longest length in a batch during collation, instead of padding the whole dataset to the maximum length.
 
 Use the end-of-sequence token as the padding token and set `mlm=False`. This will use the inputs as labels shifted to the right by one element:
@@ -173,9 +175,10 @@ Use the end-of-sequence token as the padding token and set `mlm=False`. This wil
 
 ## Train
 
-If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer), take a look at the [basic tutorial](../training)!
+> [!TIP]
+> If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer), take a look at the [basic tutorial](../training)!
 
-You're ready to start training your model now! Load DistilGPT2 with [AutoModelForCausalLM](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForCausalLM):
+You're ready to start training your model now! Load DistilGPT2 with [AutoModelForCausalLM](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM):
 
 ```py
 >>> from transformers import AutoModelForCausalLM, TrainingArguments, Trainer
@@ -185,9 +188,9 @@ You're ready to start training your model now! Load DistilGPT2 with [AutoModelFo
 
 At this point, only three steps remain:
 
-1. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments). The only required parameter is `output_dir` which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model).
-2. Pass the training arguments to [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) along with the model, datasets, and data collator.
-3. Call [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
+1. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments). The only required parameter is `output_dir` which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model).
+2. Pass the training arguments to [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) along with the model, datasets, and data collator.
+3. Call [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
 
 ```py
 >>> training_args = TrainingArguments(
@@ -210,7 +213,7 @@ At this point, only three steps remain:
 >>> trainer.train()
 ```
 
-Once training is completed, use the [evaluate()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.evaluate) method to evaluate your model and get its perplexity:
+Once training is completed, use the [evaluate()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.evaluate) method to evaluate your model and get its perplexity:
 
 ```py
 >>> import math
@@ -220,14 +223,15 @@ Once training is completed, use the [evaluate()](/docs/transformers/v5.25.0/en/m
 Perplexity: 49.61
 ```
 
-Then share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
+Then share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
 
 ```py
 >>> trainer.push_to_hub()
 ```
 
-For a more in-depth example of how to finetune a model for causal language modeling, take a look at the corresponding
-[PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/language_modeling.ipynb).
+> [!TIP]
+> For a more in-depth example of how to finetune a model for causal language modeling, take a look at the corresponding
+> [PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/language_modeling.ipynb).
 
 ## Inference
 
@@ -239,7 +243,7 @@ Come up with a prompt you'd like to generate text from:
 >>> prompt = "Somatic hypermutation allows the immune system to"
 ```
 
-The simplest way to try out your finetuned model for inference is to use it in a [pipeline()](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.pipeline). Instantiate a `pipeline` for text generation with your model, and pass your text to it:
+The simplest way to try out your finetuned model for inference is to use it in a [pipeline()](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.pipeline). Instantiate a `pipeline` for text generation with your model, and pass your text to it:
 
 ```py
 >>> from transformers import pipeline
@@ -258,7 +262,7 @@ Tokenize the text and return the `input_ids` as PyTorch tensors:
 >>> inputs = tokenizer(prompt, return_tensors="pt").input_ids
 ```
 
-Use the [generate()](/docs/transformers/v5.25.0/en/main_classes/text_generation#transformers.GenerationMixin.generate) method to generate text.
+Use the [generate()](/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationMixin.generate) method to generate text.
 For more details about the different text generation strategies and parameters for controlling generation, check out the [Text generation strategies](../generation_strategies) page.
 
 ```py
@@ -275,5 +279,5 @@ Decode the generated token ids back into text:
 ["Somatic hypermutation allows the immune system to react to drugs with the ability to adapt to a different environmental situation. In other words, a system of 'hypermutation' can help the immune system to adapt to a different environmental situation or in some cases even a single life. In contrast, researchers at the University of Massachusetts-Boston have found that 'hypermutation' is much stronger in mice than in humans but can be found in humans, and that it's not completely unknown to the immune system. A study on how the immune system"]
 ```
 
-### Image Segmentation
-https://huggingface.co/docs/transformers/v5.25.0/tasks/semantic_segmentation.md
+### Masked language modeling
+https://huggingface.co/docs/transformers/v5.27.0/tasks/masked_language_modeling.md

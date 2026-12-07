@@ -8,9 +8,13 @@ This guide will show you how to share a model to the Hub from Transformers.
 
 To share a model to the Hub, you need a Hugging Face [account](https://hf.co/join). Create a [User Access Token](https://hf.co/docs/hub/security-tokens#user-access-tokens) (stored in the [cache](./installation#cache-directory) by default) and login to your account from either the command line or notebook.
 
+**Option: huggingface-CLI**
+
 ```bash
 hf auth login
 ```
+
+**Option: notebook**
 
 ```py
 from huggingface_hub import notebook_login
@@ -22,11 +26,11 @@ notebook_login()
 
 Each model repository features versioning, commit history, and diff visualization.
 
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/vis_diff.png)
 
 Versioning is based on [Git](https://git-scm.com/) and [Git Large File Storage (LFS)](https://git-lfs.github.com/), and it enables revisions, a way to specify a model version with a commit hash, tag or branch.
 
-For example, use the `revision` parameter in [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) to load a specific model version from a commit hash.
+For example, use the `revision` parameter in [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) to load a specific model version from a commit hash.
 
 ```py
 model = AutoModel.from_pretrained(
@@ -40,7 +44,7 @@ That pin lasts for the call only. For reproducibility across runs, pass an expli
 
 Model repositories also support [gating](https://hf.co/docs/hub/models-gated) to control who can access a model. Gating is common for allowing a select group of users to preview a research model before it's made public.
 
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/gated-model.png)
 
 A model repository also includes an inference [widget](https://hf.co/docs/hub/models-widgets) for users to directly interact with a model on the Hub.
 
@@ -48,13 +52,13 @@ Check out the Hub [Models](https://hf.co/docs/hub/models) documentation for more
 
 ## Uploading a model
 
-There are several ways to upload a model to the Hub depending on your workflow preference. You can push a model with [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer), call [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) directly on a model, or use the Hub web interface.
+There are several ways to upload a model to the Hub depending on your workflow preference. You can push a model with [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer), call [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) directly on a model, or use the Hub web interface.
 
 ### Trainer
 
-[Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) can push a model directly to the Hub after training. Set `push_to_hub=True` in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments) and pass it to [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer). Once training is complete, call [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) to upload the model.
+[Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) can push a model directly to the Hub after training. Set `push_to_hub=True` in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) and pass it to [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer). Once training is complete, call [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) to upload the model.
 
-[push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) automatically adds useful information like training hyperparameters and results to the model card.
+[push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) automatically adds useful information like training hyperparameters and results to the model card.
 
 ```py
 from transformers import TrainingArguments, Trainer
@@ -70,7 +74,7 @@ trainer = Trainer(
 trainer.push_to_hub()
 ```
 
-To upload the model to a private repository, set `hub_private_repo=True` in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments). If the repository hasn't been created yet (for example, when `push_to_hub=False` in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments)), you can also pass `private=True` to [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) instead. The `private` argument only takes effect when the repository is created, so it doesn't change the visibility of an existing repository.
+To upload the model to a private repository, set `hub_private_repo=True` in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments). If the repository hasn't been created yet (for example, when `push_to_hub=False` in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)), you can also pass `private=True` to [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) instead. The `private` argument only takes effect when the repository is created, so it doesn't change the visibility of an existing repository.
 
 ```py
 trainer.push_to_hub(private=True)
@@ -78,9 +82,9 @@ trainer.push_to_hub(private=True)
 
 ### PushToHubMixin
 
-The [PushToHubMixin](/docs/transformers/v5.25.0/en/main_classes/model#transformers.utils.PushToHubMixin) provides functionality for pushing a model or tokenizer to the Hub.
+The [PushToHubMixin](/docs/transformers/v5.27.0/en/main_classes/model#transformers.utils.PushToHubMixin) provides functionality for pushing a model or tokenizer to the Hub.
 
-Call [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) directly on a model to upload it to the Hub. It creates a repository under your namespace with the model name specified in [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub).
+Call [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) directly on a model to upload it to the Hub. It creates a repository under your namespace with the model name specified in [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub).
 
 ```py
 model.push_to_hub("my-awesome-model")
@@ -102,7 +106,7 @@ The Hub web interface is a no-code approach for uploading a model.
 
 1. Create a new repository by selecting [**New Model**](https://huggingface.co/new).
 
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/new_model_repo.png)
 
 Add some information about your model:
 
@@ -115,7 +119,7 @@ Add some information about your model:
 
 3. Select the **Files** tab and click on the **Add file** button to drag-and-drop a file to your repository. Add a commit message and click on **Commit changes to main** to commit the file.
 
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/upload_file.png)
 
 ## Model card
 
@@ -130,5 +134,5 @@ Take a look at the Llama 3.1 [model card](https://huggingface.co/meta-llama/Llam
 
 Learn more about other model card metadata (carbon emissions, license, link to paper, etc.) available in the [Model Cards](https://hf.co/docs/hub/model-cards#model-cards) guide.
 
-### Tensor parallelism for inference
-https://huggingface.co/docs/transformers/v5.25.0/perf_infer_gpu_multi.md
+### Exporting to production
+https://huggingface.co/docs/transformers/v5.27.0/serialization.md

@@ -12,9 +12,9 @@ To use the server for speech-to-text, go to **Settings > Audio**.
 2. Set the URL to http://localhost:8000/v1.
 3. Enter a transcription model in **SST Model** (openai/whisper-large-v3). Find more models on the [Hub](https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending).
 
-    
+### ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/transformers_openwebui_stt_settings.png)
 
 Start a chat and speak. The model transcribes your audio into the input field.
 
-### Jan
-https://huggingface.co/docs/transformers/v5.25.0/serve-cli/jan.md
+### tiny-agents
+https://huggingface.co/docs/transformers/v5.27.0/serve-cli/tiny_agents.md

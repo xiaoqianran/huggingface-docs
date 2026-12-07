@@ -8,10 +8,13 @@ You can find all of the original BARThez checkpoints under the [BARThez](https:/
 > This model was contributed by [moussakam](https://huggingface.co/moussakam).
 > Refer to the [BART](./bart) docs for more usage examples.
 
-The example below demonstrates how to predict the `<mask>` token with [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline), [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel), and from the command line.
+The example below demonstrates how to predict the `<mask>` token with [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline), [AutoModel](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModel), and from the command line.
+
+**Option: Pipeline**
 
 ```python
 from transformers import pipeline
+
 
 pipeline = pipeline(
     task="fill-mask",
@@ -21,10 +24,13 @@ pipeline = pipeline(
 pipeline("Les plantes produisent <mask> grâce à un processus appelé photosynthèse.")
 ```
 
+**Option: AutoModel**
+
 ```python
 import torch
 
 from transformers import AutoModelForMaskedLM, AutoTokenizer
+
 
 tokenizer = AutoTokenizer.from_pretrained(
     "moussaKam/barthez",
@@ -54,13 +60,19 @@ print(f"The predicted token is: {predicted_token}")
 transformers.BarthezTokenizer(vocab: str | dict | list | None = None, bos_token = '<s>', eos_token = '</s>', sep_token = '</s>', cls_token = '<s>', unk_token = '<unk>', pad_token = '<pad>', mask_token = '<mask>', add_prefix_space = True, _spm_precompiled_charsmap: str | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/barthez/tokenization_barthez.py#L32)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/barthez/tokenization_barthez.py#L32)
 
 **Parameters:**
 
-bos_token (`str`, *optional*, defaults to `"<s>"`) : The beginning of sequence token that was used during pretraining. Can be used a sequence classifier token.    When building a sequence using special tokens, this is not the token that is used for the beginning of sequence. The token used is the `cls_token`.   
+bos_token (`str`, *optional*, defaults to `"<s>"`) : The beginning of sequence token that was used during pretraining. Can be used a sequence classifier token.  
 
-eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.    When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.   
+> [!TIP]
+> When building a sequence using special tokens, this is not the token that is used for the beginning of sequence. The token used is the `cls_token`.  
+
+eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.  
+
+> [!TIP]
+> When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.  
 
 sep_token (`str`, *optional*, defaults to `"</s>"`) : The separator token, which is used when building a sequence from multiple sequences, e.g. two sequences for sequence classification or for a text and a question for question answering. It is also used as the last token of a sequence built with special tokens.
 
@@ -78,11 +90,11 @@ vocab (`str`, `dict` or `list`, *optional*) : Custom vocabulary dictionary. If n
 
 add_prefix_space (`bool`, *optional*, defaults to `True`) : Whether or not to add an initial space to the input. This allows to treat the leading word just as any other word.
 
-Adapted from [CamembertTokenizer](/docs/transformers/v5.25.0/en/model_doc/camembert#transformers.CamembertTokenizer) and [BartTokenizer](/docs/transformers/v5.25.0/en/model_doc/mvp#transformers.RobertaTokenizer). Construct a "fast" BARThez tokenizer. Based on
+Adapted from [CamembertTokenizer](/docs/transformers/v5.27.0/en/model_doc/camembert#transformers.CamembertTokenizer) and [BartTokenizer](/docs/transformers/v5.27.0/en/model_doc/mvp#transformers.RobertaTokenizer). Construct a "fast" BARThez tokenizer. Based on
 [SentencePiece](https://github.com/google/sentencepiece).
 
-This tokenizer inherits from [PreTrainedTokenizerFast](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.TokenizersBackend) which contains most of the main methods. Users should
+This tokenizer inherits from [PreTrainedTokenizerFast](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.TokenizersBackend) which contains most of the main methods. Users should
 refer to this superclass for more information regarding those methods.
 
-### EuroBERT
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/eurobert.md
+### BARTpho
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/bartpho.md

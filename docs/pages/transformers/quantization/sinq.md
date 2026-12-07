@@ -6,7 +6,7 @@ The table below summarizes what SINQ supports in Transformers.
 
 | | |
 |---|---|
-| Config | [SinqConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.SinqConfig) |
+| Config | [SinqConfig](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.SinqConfig) |
 | `quant_method` | `sinq` |
 | Workflow | Quantize while loading |
 | Bits | 2, 3, 4, 5, 6, 8 |
@@ -25,7 +25,7 @@ pip install sinq
 
 ## Quantize a model with SINQ
 
-Create a [SinqConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.SinqConfig) and pass it to [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained). The example below quantizes a model to 4 bits and keeps `lm_head` in bf16.
+Create a [SinqConfig](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.SinqConfig) and pass it to [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained). The example below quantizes a model to 4 bits and keeps `lm_head` in bf16.
 
 ```py
 from transformers import AutoModelForCausalLM, SinqConfig
@@ -42,7 +42,7 @@ Without a CUDA GPU, SINQ quantizes and runs the model on the CPU, which is much 
 
 ## Configure SINQ
 
-These [SinqConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.SinqConfig) parameters change how the weights are quantized.
+These [SinqConfig](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.SinqConfig) parameters change how the weights are quantized.
 
 | Parameter | Default | Effect |
 |---|---|---|
@@ -61,5 +61,5 @@ These [SinqConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#trans
 - [SINQ: Sinkhorn-Normalized Quantization for Calibration-Free Low-Precision LLM Weights](https://arxiv.org/abs/2509.22944) paper
 - [SINQ](https://github.com/huawei-csl/SINQ) repository
 
-### GGUF
-https://huggingface.co/docs/transformers/v5.25.0/quantization/gguf.md
+### torchao
+https://huggingface.co/docs/transformers/v5.27.0/quantization/torchao.md

@@ -41,11 +41,15 @@ Check the table below to see if your hardware is compatible.
 
 Install torchao from PyPi or the PyTorch index with the following commands.
 
+**Option: PyPi**
+
 ```bash
 # Updating 🤗 Transformers to the latest version, as the example script below uses the new auto compilation
 # Stable release from Pypi which will default to CUDA 12.6
 pip install --upgrade torchao transformers
 ```
+
+**Option: PyTorch Index**
 
 Stable Release from the PyTorch index
 
@@ -63,14 +67,16 @@ For a complete list of available configurations, see the [quantization API docum
 
 You can manually choose the quantization types and settings or automatically select the quantization types.
 
-Create a [TorchAoConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.TorchAoConfig) and specify the quantization type and `group_size` of the weights to quantize (for int8 weight only and int4 weight only). Set the `cache_implementation` to `"static"` to automatically [torch.compile](https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html) the forward method.
+Create a [TorchAoConfig](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.TorchAoConfig) and specify the quantization type and `group_size` of the weights to quantize (for int8 weight only and int4 weight only). Set the `cache_implementation` to `"static"` to automatically [torch.compile](https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html) the forward method.
 
 We'll show examples for recommended quantization methods based on hardwares, e.g. A100 GPU, H100 GPU, CPU.
 
 > [!WARNING]
-> torchao automatically compiles the model during the first inference if we set `cache_implementation="static"`. The model is recompiled every time batch size or `max_new_tokens` is modified. Pass `disable_compile=True` in [generate()](/docs/transformers/v5.25.0/en/main_classes/text_generation#transformers.GenerationMixin.generate) to quantize without compilation.
+> torchao automatically compiles the model during the first inference if we set `cache_implementation="static"`. The model is recompiled every time batch size or `max_new_tokens` is modified. Pass `disable_compile=True` in [generate()](/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationMixin.generate) to quantize without compilation.
 
 ### H100 GPU
+
+**Option: float8-dynamic-and-weight-only**
 
 ```py
 import torch
@@ -98,6 +104,8 @@ input_ids = tokenizer(input_text, return_tensors="pt").to(quantized_model.device
 output = quantized_model.generate(**input_ids, max_new_tokens=10, cache_implementation="static")
 print(tokenizer.decode(output[0], skip_special_tokens=True))
 ```
+
+**Option: int4-weight-only**
 
 ```py
 import torch
@@ -127,6 +135,8 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 
 ### A100 GPU
 
+**Option: int8-dynamic-and-weight-only**
+
 ```py
 import torch
 from transformers import TorchAoConfig, AutoModelForCausalLM, AutoTokenizer
@@ -153,6 +163,8 @@ input_ids = tokenizer(input_text, return_tensors="pt").to(quantized_model.device
 output = quantized_model.generate(**input_ids, max_new_tokens=10, cache_implementation="static")
 print(tokenizer.decode(output[0], skip_special_tokens=True))
 ```
+
+**Option: int4-weight-only**
 
 ```py
 import torch
@@ -188,6 +200,8 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 
 ### Intel XPU
 
+**Option: int8-dynamic-and-weight-only**
+
 ```py
 import torch
 from transformers import TorchAoConfig, AutoModelForCausalLM, AutoTokenizer
@@ -215,10 +229,13 @@ output = quantized_model.generate(**input_ids, max_new_tokens=10, cache_implemen
 print(tokenizer.decode(output[0], skip_special_tokens=True))
 ```
 
+**Option: int4-weight-only**
+
 ```py
 import torch
 from transformers import TorchAoConfig, AutoModelForCausalLM, AutoTokenizer
 from torchao.quantization import Int4WeightOnlyConfig
+
 
 quant_config = Int4WeightOnlyConfig(group_size=128, int4_packing_format="plain_int32")
 quantization_config = TorchAoConfig(quant_type=quant_config)
@@ -241,6 +258,8 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 ```
 
 ### CPU
+
+**Option: int8-dynamic-and-weight-only**
 
 ```py
 import torch
@@ -267,6 +286,8 @@ input_ids = tokenizer(input_text, return_tensors="pt").to(quantized_model.device
 output = quantized_model.generate(**input_ids, max_new_tokens=10, cache_implementation="static")
 print(tokenizer.decode(output[0], skip_special_tokens=True))
 ```
+
+**Option: int4-weight-only**
 
 > [!TIP]
 > CPU int4 weight-only quantization requires torchao version 0.15.0 or later.
@@ -463,6 +484,7 @@ correct_output_text = tokenizer.batch_decode(
 )
 print("Response:", correct_output_text[0][len(prompt) :])
 
+
 # Load model from saved checkpoint
 reloaded_model = AutoModelForCausalLM.from_pretrained(
     save_to,
@@ -484,11 +506,15 @@ assert(correct_output_text == output_text)
 
 Saving the quantized model with `save_pretrained` (in [safetensors](https://huggingface.co/docs/safetensors/en/index) format) is only supported for torchao >= v0.15. For any version below, it is only possible to manually save as unsafe `.bin` checkpoints with [torch.save](https://docs.pytorch.org/docs/stable/generated/torch.save.html).
 
+**Option: save-locally**
+
 ```py
 # torchao >= 0.15
 output_dir = "llama3-8b-int4wo-128"
 quantized_model.save_pretrained("llama3-8b-int4wo-128")
 ```
+
+**Option: push-to-huggingface-hub**
 
 ```py
 # torchao >= 0.15
@@ -610,5 +636,5 @@ Refer to [Other Available Quantization Techniques](https://github.com/pytorch/ao
 
 If you encounter any issues with the Transformers integration, please open an issue on the [Transformers](https://github.com/huggingface/transformers/issues) repository. For issues directly related to torchao, please open an issue on the [torchao](https://github.com/pytorch/ao/issues) repository.
 
-### SINQ
-https://huggingface.co/docs/transformers/v5.25.0/quantization/sinq.md
+### AQLM
+https://huggingface.co/docs/transformers/v5.27.0/quantization/aqlm.md

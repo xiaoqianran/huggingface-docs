@@ -12,9 +12,13 @@ compressed-tensors supports fine-tuning with [PEFT](https://huggingface.co/docs/
 
 Install compressed-tensors from [PyPI](https://pypi.org/project/compressed-tensors) to get the latest stable release (recommended) or install it from source to get the latest features.
 
+**Option: PyPI**
+
 ```bash
 pip install compressed-tensors
 ```
+
+**Option: source code**
 
 ```bash
 git clone https://github.com/neuralmagic/compressed-tensors
@@ -39,7 +43,7 @@ print(f"{mem_params/2**30:.4f} GB")
 
 ## Loading modes
 
-A compressed-tensors checkpoint stores its weights compressed (fp8, or packed int4/int8). How they are executed is up to two [CompressedTensorsConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.CompressedTensorsConfig) arguments.
+A compressed-tensors checkpoint stores its weights compressed (fp8, or packed int4/int8). How they are executed is up to two [CompressedTensorsConfig](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.CompressedTensorsConfig) arguments.
 
 | Configuration | Weights after loading | Execution |
 |---------------|-----------------------|-----------|
@@ -47,7 +51,7 @@ A compressed-tensors checkpoint stores its weights compressed (fp8, or packed in
 | `dequantize=True` | decompressed while loading into the model dtype (e.g. BF16) | a plain dense model with no `quantization_scheme` left, so w8a8 activations aren't quantized either; it can be fine-tuned or saved in that dtype |
 | `use_optimized_inference=True` | kept quantized | layers whose scheme has a kernel run through it, currently W8A8 fp8; inference only |
 
-With the default, [save_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) writes the compressed tensors back unchanged, so a loaded model saves in the same compressed-tensors format.
+With the default, [save_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) writes the compressed tensors back unchanged, so a loaded model saves in the same compressed-tensors format.
 
 ## FP8 kernel acceleration
 
@@ -176,36 +180,3 @@ ct_model = AutoModelForCausalLM.from_pretrained(
 )
 q_proj = ct_model.model.layers[0].self_attn.q_proj
 print(q_proj, q_proj.quantization_status)
-# Linear(in_features=4096, out_features=4096, bias=False) QuantizationStatus.COMPRESSED
-# ^ compressed-tensors module: fp8 weight, weight_scale, and its own forward
-
-ct_model(input_ids=torch.tensor([[0, 1, 2]], device=ct_model.device))
-print(q_proj, q_proj.quantization_status)
-# Linear(in_features=4096, out_features=4096, bias=False) QuantizationStatus.DECOMPRESSED
-# ^ weight is BF16 now, decompressed by that forward pass
-
-ct_model = AutoModelForCausalLM.from_pretrained(
-    model_id,
-    quantization_config=CompressedTensorsConfig(dequantize=True),
-    device_map="auto",
-)
-print(ct_model.model.layers[0].self_attn.q_proj)
-# Linear(in_features=4096, out_features=4096, bias=False)      weight: BF16
-```
-
-With `use_optimized_inference=True`, the layers covered by an fp8 config group are replaced by `CompressedTensorsFP8Linear`, which holds the fp8 weight and its scale in the layout its row-wise matmul kernel expects. Those weights stay in fp8, forward passes included.
-
-```python
-from transformers import AutoModelForCausalLM, CompressedTensorsConfig
-
-ct_model = AutoModelForCausalLM.from_pretrained(
-    "nm-testing/Meta-Llama-3.1-8B-Instruct-FP8-hf",
-    quantization_config=CompressedTensorsConfig(use_optimized_inference=True),
-    device_map="auto",
-)
-print(ct_model.model.layers[0].self_attn.q_proj)
-# CompressedTensorsFP8Linear(in_features=4096, out_features=4096, bias=False)      weight: F8_E4M3
-```
-
-### GPTQ
-https://huggingface.co/docs/transformers/v5.25.0/quantization/gptq.md

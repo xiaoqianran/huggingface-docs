@@ -22,7 +22,7 @@ The equivalent bit-width calculation is given by the following.
 
 From here, estimate the model size by multiplying 70B * 3-bits / 8-bits/byte for a total of 26.25GB.
 
-Load a VPTQ quantized model with [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained).
+Load a VPTQ quantized model with [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained).
 
 ```py
 from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -55,5 +55,5 @@ See an example demo of VPTQ on the VPTQ Online Demo [Space](https://huggingface.
 
 For more information, read the VPTQ [paper](https://huggingface.co/papers/2409.17066).
 
-### torchao
-https://huggingface.co/docs/transformers/v5.25.0/quantization/torchao.md
+### Building a compatible model backend for inference
+https://huggingface.co/docs/transformers/v5.27.0/community_integrations/transformers_as_backend.md

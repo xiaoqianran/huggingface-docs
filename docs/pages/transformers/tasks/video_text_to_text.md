@@ -34,26 +34,18 @@ model_id = "llava-hf/llava-onevision-qwen2-0.5b-ov-hf"
 device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
 processor = AutoProcessor.from_pretrained(model_id, device=device)
 
-model = LlavaForConditionalGeneration.from_pretrained(model_id, device_map="auto", dtype=torch.float16)
+model = LlavaOnevisionForConditionalGeneration.from_pretrained(model_id, device_map="auto", dtype=torch.float16)
 ```
 
 We will infer with two videos, both have cats.
 
-  
-    
-      
-    
-  
+[Video](https://huggingface.co/spaces/merve/llava-interleave/resolve/main/cats_1.mp4)
 
-  
-    
-      
-    
-  
+  [Video](https://huggingface.co/spaces/merve/llava-interleave/resolve/main/cats_2.mp4)
 
 Videos are series of image frames. Depending on the hardware limitations, downsampling is required. If the number of downsampled frames are too little, predictions will be low quality.
 
-Video-text-to-text models have processors with video processor abstracted in them. You can pass video inference related arguments to [apply_chat_template()](/docs/transformers/v5.25.0/en/main_classes/processors#transformers.ProcessorMixin.apply_chat_template) function.
+Video-text-to-text models have processors with video processor abstracted in them. You can pass video inference related arguments to [apply_chat_template()](/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessorMixin.apply_chat_template) function.
 
 > [!WARNING]
 > You can learn more about video processors [here](../main_classes/video_processor).
@@ -145,5 +137,5 @@ print(output_text)
 #['Both videos feature a cat with a similar appearance, characterized by a fluffy white coat with black markings, a pink nose, and a pink tongue. The cat\'s eyes are wide open, and it appears to be in a state of alertness or excitement. ']
 ```
 
-### Audio-text-to-text
-https://huggingface.co/docs/transformers/v5.25.0/tasks/audio_text_to_text.md
+### Visual document retrieval
+https://huggingface.co/docs/transformers/v5.27.0/tasks/visual_document_retrieval.md

@@ -7,7 +7,8 @@ This guide will show you how to:
 1. Fine-tune [VideoMAE](../model_doc/videomae) on a subset of the [UCF101](https://www.crcv.ucf.edu/data/UCF101.php) dataset.
 2. Use your fine-tuned model for inference.
 
-To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/video-classification).
+> [!TIP]
+> To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/video-classification).
 
 Before you begin, make sure you have all the necessary libraries installed:
 
@@ -176,6 +177,7 @@ The warning is telling us we are throwing away some weights (e.g. the weights an
 For preprocessing the videos, you will leverage the [PyTorchVideo library](https://pytorchvideo.org/). Start by importing the dependencies we need.
 
 ```py
+>>> import os
 >>> import pytorchvideo.data
 
 >>> from pytorchvideo.transforms import (
@@ -210,7 +212,7 @@ Start by defining some constants.
 >>> std = image_processor.image_std
 >>> if "shortest_edge" in image_processor.size:
 ...     height = width = image_processor.size["shortest_edge"]
->>> else:
+... else:
 ...     height = image_processor.size["height"]
 ...     width = image_processor.size["width"]
 >>> resize_to = (height, width)
@@ -308,7 +310,6 @@ You can access the `num_videos` argument to know the number of videos in the dat
 
 >>> def create_gif(video_tensor, filename="sample.gif"):
 ...     """Prepares a GIF from a video tensor.
-...
 ...     The video tensor is expected to have the following shape:
 ...     (num_frames, num_channels, height, width).
 ...     """
@@ -331,11 +332,11 @@ You can access the `num_videos` argument to know the number of videos in the dat
 >>> display_gif(video_tensor)
 ```
 
-    
+![Person playing basketball](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/sample_gif.gif)
 
 ## Train the model
 
-Leverage [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) from  🤗 Transformers for training the model. To instantiate a `Trainer`, you need to define the training configuration and an evaluation metric. The most important is the [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments), which is a class that contains all the attributes to configure the training. It requires an output folder name, which will be used to save the checkpoints of the model. It also helps sync all the information in the model repository on 🤗 Hub.
+Leverage [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) from  🤗 Transformers for training the model. To instantiate a `Trainer`, you need to define the training configuration and an evaluation metric. The most important is the [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments), which is a class that contains all the attributes to configure the training. It requires an output folder name, which will be used to save the checkpoints of the model. It also helps sync all the information in the model repository on 🤗 Hub.
 
 Most of the training arguments are self-explanatory, but one that is quite important here is `remove_unused_columns=False`. This one will drop any features not used by the model's call function. By default it's `True` because usually it's ideal to drop unused feature columns, making it easier to unpack inputs into the model's call function. But, in this case, you need the unused features ('video' in particular) in order to create `pixel_values` (which is a mandatory key our model expects in its inputs).
 
@@ -345,6 +346,7 @@ Most of the training arguments are self-explanatory, but one that is quite impor
 >>> model_name = model_ckpt.split("/")[-1]
 >>> new_model_name = f"{model_name}-finetuned-ucf101-subset"
 >>> num_epochs = 4
+>>> batch_size = 8
 
 >>> args = TrainingArguments(
 ...     new_model_name,
@@ -372,6 +374,7 @@ import evaluate
 
 metric = evaluate.load("accuracy")
 
+
 def compute_metrics(eval_pred):
     predictions = np.argmax(eval_pred.predictions, axis=1)
     return metric.compute(predictions=predictions, references=eval_pred.label_ids)
@@ -384,6 +387,8 @@ In the [VideoMAE paper](https://huggingface.co/papers/2203.12602), the authors u
 Also, define a `collate_fn`, which will be used to batch examples together. Each batch consists of 2 keys, namely `pixel_values` and `labels`.
 
 ```py
+>>> import torch
+
 >>> def collate_fn(examples):
 ...     # permute to (num_frames, num_channels, height, width)
 ...     pixel_values = torch.stack(
@@ -415,7 +420,7 @@ Now fine-tune our model by calling the `train` method:
 >>> train_results = trainer.train()
 ```
 
-Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
+Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
 
 ```py
 >>> trainer.push_to_hub()
@@ -431,13 +436,12 @@ Load a video for inference:
 >>> sample_test_video = next(iter(test_dataset))
 ```
 
-    
+![Teams playing basketball](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/sample_gif_two.gif)
 
-The simplest way to try out your fine-tuned model for inference is to use it in a [VideoClassificationPipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.VideoClassificationPipeline). Instantiate a `pipeline` for video classification with your model, and pass your video to it:
+The simplest way to try out your fine-tuned model for inference is to use it in a [VideoClassificationPipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.VideoClassificationPipeline). Instantiate a `pipeline` for video classification with your model, and pass your video to it:
 
 ```py
 >>> from transformers import pipeline
-from accelerate import Accelerator
 
 >>> video_cls = pipeline(model="my_awesome_video_cls_model")
 >>> video_cls("https://huggingface.co/datasets/sayakpaul/ucf101-subset/resolve/main/v_BasketballDunk_g14_c06.avi")
@@ -451,32 +455,31 @@ from accelerate import Accelerator
 You can also manually replicate the results of the `pipeline` if you'd like.
 
 ```py
+>>> from accelerate import Accelerator
+
 >>> def run_inference(model, video):
 ...     # (num_frames, num_channels, height, width)
 ...     permuted_sample_test_video = video.permute(1, 0, 2, 3)
 ...     inputs = {
-...         "pixel_values": perumuted_sample_test_video.unsqueeze(0),
+...         "pixel_values": permuted_sample_test_video.unsqueeze(0),
 ...         "labels": torch.tensor(
 ...             [sample_test_video["label"]]
 ...         ),  # this can be skipped if you don't have labels available.
 ...     }
-
 ...     device = Accelerator().device
 ...     inputs = {k: v.to(device) for k, v in inputs.items()}
 ...     model = model.to(device)
-
 ...     # forward pass
 ...     with torch.no_grad():
 ...         outputs = model(**inputs)
 ...         logits = outputs.logits
-
 ...     return logits
 ```
 
 Now, pass your input to the model and return the `logits`:
 
 ```py
->>> logits = run_inference(trained_model, sample_test_video["video"])
+>>> logits = run_inference(model, sample_test_video["video"])
 ```
 
 Decoding the `logits`, we get:
@@ -487,5 +490,5 @@ Decoding the `logits`, we get:
 # Predicted class: BasketballDunk
 ```
 
-### Token classification
-https://huggingface.co/docs/transformers/v5.25.0/tasks/token_classification.md
+### Object detection
+https://huggingface.co/docs/transformers/v5.27.0/tasks/object_detection.md

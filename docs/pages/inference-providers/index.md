@@ -2,14 +2,14 @@
 
 > Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (343 KB), and the text of each section in:
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (373 KB), and the text of each section in:
 
-- [Get Started](https://huggingface.co/docs/inference-providers/llms-full/get-started.txt): 2 pages, 33 KB
+- [Get Started](https://huggingface.co/docs/inference-providers/llms-full/get-started.txt): 2 pages, 30 KB
 - [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 8 KB
-- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 25 pages, 153 KB
-- [Integrations](https://huggingface.co/docs/inference-providers/llms-full/integrations.txt): 11 pages, 40 KB
-- [Tutorials](https://huggingface.co/docs/inference-providers/llms-full/tutorials.txt): 7 pages, 90 KB
-- [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 18 KB
+- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 31 pages, 183 KB
+- [Integrations](https://huggingface.co/docs/inference-providers/llms-full/integrations.txt): 11 pages, 41 KB
+- [Tutorials](https://huggingface.co/docs/inference-providers/llms-full/tutorials.txt): 7 pages, 92 KB
+- [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 19 KB
 
 ## Get Started
 
@@ -26,19 +26,25 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 
 - [Chat Completion](https://huggingface.co/docs/inference-providers/tasks/chat-completion.md): Generate a response given a list of messages in a conversational context, supporting both conversational Language Models (LLMs) and conversational Vision-Language Models (VLMs).
 - [Responses API (beta)](https://huggingface.co/docs/inference-providers/guides/responses-api.md): The Responses API (from OpenAI) provides a unified interface for model interactions with Hugging Face Inference Providers.
+- [Streaming](https://huggingface.co/docs/inference-providers/guides/streaming.md): Streaming returns a model's output as it is generated, instead of waiting for the full response.
+- [Image Inputs](https://huggingface.co/docs/inference-providers/guides/image-inputs.md): Vision-language models can look at images you send along with your text prompt.
+- [Reasoning Controls](https://huggingface.co/docs/inference-providers/guides/reasoning-controls.md): Reasoning models spend extra tokens thinking before they answer.
 - [Messages API](https://huggingface.co/docs/inference-providers/guides/messages-api.md): The Messages API (from Anthropic) lets you call Inference Providers with the Anthropic SDKs.
 - [Tool Calling](https://huggingface.co/docs/inference-providers/guides/function-calling.md): Function calling enables language models to interact with external tools and APIs by generating structured function calls based on user input.
 - [Structured Outputs](https://huggingface.co/docs/inference-providers/guides/structured-output.md): In this guide, we'll show you how to use Inference Providers to generate structured outputs that follow a specific JSON schema.
 - [Prompt Caching](https://huggingface.co/docs/inference-providers/prompt-caching.md): Agents resend the same long prompt on every turn: the system prompt, the tools and the conversation so far.
-- [Embeddings](https://huggingface.co/docs/inference-providers/tasks/feature-extraction.md): Feature extraction is the task of converting a text into a vector (often called "embedding").
+- [Embeddings](https://huggingface.co/docs/inference-providers/guides/embeddings.md): Embedding models convert text into a list of numbers, called a vector.
 - [Text to Image](https://huggingface.co/docs/inference-providers/tasks/text-to-image.md): Generate an image based on a given text prompt.
-- [Text to Video](https://huggingface.co/docs/inference-providers/tasks/text-to-video.md): Generate an video based on a given text prompt.
-- [Speech to Text](https://huggingface.co/docs/inference-providers/tasks/automatic-speech-recognition.md): Automatic Speech Recognition (ASR), also known as Speech to Text (STT), is the task of transcribing a given audio to text.
+- [Text to Video](https://huggingface.co/docs/inference-providers/tasks/text-to-video.md): Generate a video based on a given text prompt.
+- [Speech to Text](https://huggingface.co/docs/inference-providers/guides/speech-to-text.md): Speech-to-text (STT), also called automatic speech recognition (ASR), turns spoken audio into text.
+- [Text to Speech](https://huggingface.co/docs/inference-providers/guides/text-to-speech.md): Text-to-speech (TTS) models turn text into spoken audio.
 
 ### Other Tasks
 
 - [Audio Classification](https://huggingface.co/docs/inference-providers/tasks/audio-classification.md): Audio classification is the task of assigning a label or class to a given audio.
+- [Automatic Speech Recognition](https://huggingface.co/docs/inference-providers/tasks/automatic-speech-recognition.md): Automatic Speech Recognition (ASR), also known as Speech to Text (STT), is the task of transcribing a given audio to text.
 - [Fill Mask](https://huggingface.co/docs/inference-providers/tasks/fill-mask.md): Mask filling is the task of predicting the right word (token to be precise) in the middle of a sequence.
+- [Feature Extraction (deprecated)](https://huggingface.co/docs/inference-providers/tasks/feature-extraction.md): Feature extraction is the task of converting a text into a vector (often called "embedding").
 - [Image Classification](https://huggingface.co/docs/inference-providers/tasks/image-classification.md): Image classification is the task of assigning a label or class to an entire image.
 - [Image Segmentation](https://huggingface.co/docs/inference-providers/tasks/image-segmentation.md): Image Segmentation divides an image into segments where each pixel in the image is mapped to an object.
 - [Image-Text to Text](https://huggingface.co/docs/inference-providers/tasks/image-text-to-text.md): Image-text-to-text models take in an image and text prompt and output text.
@@ -46,7 +52,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Object Detection](https://huggingface.co/docs/inference-providers/tasks/object-detection.md): Object Detection models allow users to identify objects of certain defined classes.
 - [Question Answering](https://huggingface.co/docs/inference-providers/tasks/question-answering.md): Question Answering models can retrieve the answer to a question from a given text, which is useful for searching for an answer in a document.
 - [Summarization](https://huggingface.co/docs/inference-providers/tasks/summarization.md): Summarization is the task of producing a shorter version of a document while preserving its important information.
-- [Table Question Answering](https://huggingface.co/docs/inference-providers/tasks/table-question-answering.md): Table Question Answering (Table QA) is the answering a question about an information on a given table.
+- [Table Question Answering](https://huggingface.co/docs/inference-providers/tasks/table-question-answering.md): Table Question Answering (Table QA) is the task of answering a question about information in a given table.
 - [Text Classification](https://huggingface.co/docs/inference-providers/tasks/text-classification.md): Text Classification is the task of assigning a label or class to a given text.
 - [Text Generation](https://huggingface.co/docs/inference-providers/tasks/text-generation.md): Generate text based on a prompt.
 - [Token Classification](https://huggingface.co/docs/inference-providers/tasks/token-classification.md): Token classification is a task in which a label is assigned to some tokens in a text.
@@ -116,7 +122,7 @@ When you build AI applications, it's tough to manage multiple provider APIs, com
 
 **Instant Access to Cutting-Edge Models**: Go beyond mainstream providers to access thousands of specialized models across multiple AI tasks. Whether you need the latest language models, state-of-the-art image generators, or domain-specific embeddings, you'll find them here.
 
-**Zero Vendor Lock-in**: Unlike being tied to a single provider's model catalog, you get access to models from Cerebras, Groq, Together AI, Replicate, and more — all through one consistent interface.
+**Zero Vendor Lock-in**: Unlike being tied to a single provider's model catalog, you get access to models from Cerebras, Fireworks, Together AI, Replicate, and more — all through one consistent interface.
 
 **Production-Ready Performance**: Built for enterprise workloads with the reliability your applications demand.
 
@@ -127,7 +133,7 @@ Here's what you can build:
 - **Search & Retrieval**: State-of-the-art embeddings for semantic search, RAG systems, and recommendation engines
 - **Traditional ML Tasks**: Ready-to-use models for classification, NER, summarization, and speech recognition
 
-⚡ **Get Started**: Inference Providers is pay-as-you-go, with monthly included credits for [PRO users](https://hf.co/subscribe/pro) and [Team & Enterprise organizations](https://huggingface.co/enterprise).
+⚡ **Get Started**: Inference Providers is pay-as-you-go, with monthly included credits for [PRO users](https://huggingface.co/subscribe/pro) and [Team & Enterprise organizations](https://huggingface.co/enterprise).
 
 ## Key Features
 
@@ -146,7 +152,7 @@ We'll walk through a practical example using [deepseek-ai/DeepSeek-V4.1-Flash](h
 
 ### Inference Playground
 
-Before diving into integration, explore models interactively with our [Inference Playground](https://huggingface.co/playground). Test different [chat completion models](http://huggingface.co/models?inference_provider=all&sort=trending&other=conversational) with your prompts and compare responses to find the perfect fit for your use case.
+Before diving into integration, explore models interactively with our [Inference Playground](https://huggingface.co/playground). Test different [chat completion models](https://huggingface.co/models?inference_provider=all&sort=trending&other=conversational) with your prompts and compare responses to find the perfect fit for your use case.
 
 [![Inference Playground thumbnail](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/9_Tgf0Tv65srhBirZQMTp.png)](https://huggingface.co/playground)
 
@@ -164,6 +170,12 @@ Let's start with the most common use case: conversational AI using large languag
 
 Whether you prefer our native clients, want OpenAI compatibility, or need direct HTTP access, we'll show you how to get up and running with just a few lines of code.
 
+The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
+
+You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
+
+You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
+
 #### Python
 
 Here are three ways to integrate Inference Providers into your Python applications, from high-level convenience to low-level control:
@@ -176,19 +188,12 @@ In your terminal, install the Hugging Face Hub Python client and log in:
 
 ```shell
 pip install huggingface_hub
-hf auth login # get a read token from hf.co/settings/tokens
+hf auth login # use a fine-grained token with Inference Providers permission from hf.co/settings/tokens
 ```
 
 You can now use the client with a Python interpreter.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```python
-import os
 from huggingface_hub import InferenceClient
 
 client = InferenceClient()
@@ -210,12 +215,6 @@ print(completion.choices[0].message)
 
 If you're already using OpenAI's Python client, then you need a **drop-in OpenAI replacement**. Just swap-out the base URL to instantly access hundreds of additional open-weights models through our provider network.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```python
 import os
 from openai import OpenAI
@@ -226,7 +225,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-    model="deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+    model="deepseek-ai/DeepSeek-V4.1-Flash",
     messages=[
         {
             "role": "user",
@@ -234,17 +233,13 @@ completion = client.chat.completions.create(
         }
     ],
 )
+
+print(completion.choices[0].message)
 ```
 
 **Option: requests**
 
 For maximum control and interoperability with custom frameworks, use our OpenAI-compatible REST API directly.
-
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
 
 ```python
 import os
@@ -259,7 +254,7 @@ payload = {
             "content": "How many 'G's in 'huggingface'?"
         }
     ],
-    "model": "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
 }
 
 response = requests.post(API_URL, headers=headers, json=payload)
@@ -282,19 +277,13 @@ npm install @huggingface/inference
 
 Then use the client with JavaScript.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```js
 import { InferenceClient } from "@huggingface/inference";
 
 const client = new InferenceClient(process.env.HF_TOKEN);
 
 const chatCompletion = await client.chatCompletion({
-  model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+  model: "deepseek-ai/DeepSeek-V4.1-Flash",
   messages: [
     {
       role: "user",
@@ -310,12 +299,6 @@ console.log(chatCompletion.choices[0].message);
 
 If you're already using OpenAI's JavaScript client, then you need a **drop-in OpenAI replacement**. Just swap-out the base URL to instantly access hundreds of additional open-weights models through our provider network.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```javascript
 import OpenAI from "openai";
 
@@ -325,7 +308,7 @@ const client = new OpenAI({
 });
 
 const completion = await client.chat.completions.create({
-  model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+  model: "deepseek-ai/DeepSeek-V4.1-Flash",
   messages: [
     {
       role: "user",
@@ -341,12 +324,6 @@ console.log(completion.choices[0].message.content);
 
 For lightweight applications or custom implementations, use our REST API directly with standard fetch.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```js
 import fetch from "node-fetch";
 
@@ -359,7 +336,7 @@ const response = await fetch(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+      model: "deepseek-ai/DeepSeek-V4.1-Flash",
       messages: [
         {
           role: "user",
@@ -376,12 +353,6 @@ console.log(await response.json());
 
 For testing, debugging, or integrating with any HTTP client, here's the raw REST API format.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```bash
 curl https://router.huggingface.co/v1/chat/completions \
     -H "Authorization: Bearer $HF_TOKEN" \
@@ -393,7 +364,7 @@ curl https://router.huggingface.co/v1/chat/completions \
                 "content": "How many G in huggingface?"
             }
         ],
-        "model": "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
         "stream": false
     }'
 ```
@@ -489,7 +460,7 @@ await client.chatCompletion({
 import os
 from huggingface_hub import InferenceClient
 
-client = InferenceClient(token=os.environ["HF_TOKEN"])
+client = InferenceClient(api_key=os.environ["HF_TOKEN"])
 
 # Explicit provider selection
 result = client.chat_completion(

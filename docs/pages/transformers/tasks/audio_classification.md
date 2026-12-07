@@ -7,7 +7,8 @@ This guide will show you how to:
 1. Fine-tune [Wav2Vec2](https://huggingface.co/facebook/wav2vec2-base) on the [MInDS-14](https://huggingface.co/datasets/PolyAI/minds14) dataset to classify speaker intent.
 2. Use your fine-tuned model for inference.
 
-To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/audio-classification)
+> [!TIP]
+> To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/audio-classification)
 
 Before you begin, make sure you have all the necessary libraries installed:
 
@@ -153,6 +154,7 @@ Then create a function that passes your predictions and labels to [compute](http
 ```py
 >>> import numpy as np
 
+
 >>> def compute_metrics(eval_pred):
 ...     predictions = np.argmax(eval_pred.predictions, axis=1)
 ...     return accuracy.compute(predictions=predictions, references=eval_pred.label_ids)
@@ -162,9 +164,10 @@ Your `compute_metrics` function is ready to go now, and you'll return to it when
 
 ## Train
 
-If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
+> [!TIP]
+> If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
 
-You're ready to start training your model now! Load Wav2Vec2 with [AutoModelForAudioClassification](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForAudioClassification) along with the number of expected labels, and the label mappings:
+You're ready to start training your model now! Load Wav2Vec2 with [AutoModelForAudioClassification](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForAudioClassification) along with the number of expected labels, and the label mappings:
 
 ```py
 >>> from transformers import AutoModelForAudioClassification, TrainingArguments, Trainer
@@ -177,9 +180,9 @@ You're ready to start training your model now! Load Wav2Vec2 with [AutoModelForA
 
 At this point, only three steps remain:
 
-1. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments). The only required parameter is `output_dir`, which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model). At the end of each epoch, the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) will evaluate the accuracy and save the training checkpoint.
-2. Pass the training arguments to [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) along with the model, dataset, tokenizer, data collator, and `compute_metrics` function.
-3. Call [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train) to fine-tune your model.
+1. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments). The only required parameter is `output_dir`, which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model). At the end of each epoch, the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) will evaluate the accuracy and save the training checkpoint.
+2. Pass the training arguments to [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) along with the model, dataset, tokenizer, data collator, and `compute_metrics` function.
+3. Call [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train) to fine-tune your model.
 
 ```py
 >>> training_args = TrainingArguments(
@@ -211,13 +214,14 @@ At this point, only three steps remain:
 >>> trainer.train()
 ```
 
-Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
+Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
 
 ```py
 >>> trainer.push_to_hub()
 ```
 
-For a more in-depth example of how to fine-tune a model for audio classification, take a look at the corresponding [PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/audio_classification.ipynb).
+> [!TIP]
+> For a more in-depth example of how to fine-tune a model for audio classification, take a look at the corresponding [PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/audio_classification.ipynb).
 
 ## Inference
 
@@ -234,7 +238,7 @@ Load an audio file for inference. Remember to resample the sampling rate of the 
 >>> audio_file = dataset[0]["audio"]["path"]
 ```
 
-The simplest way to try out your fine-tuned model for inference is to use it in a [pipeline()](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.pipeline). Instantiate a `pipeline` for audio classification with your model, and pass your audio file to it:
+The simplest way to try out your fine-tuned model for inference is to use it in a [pipeline()](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.pipeline). Instantiate a `pipeline` for audio classification with your model, and pass your audio file to it:
 
 ```py
 >>> from transformers import pipeline
@@ -264,6 +268,7 @@ Load a feature extractor to preprocess the audio file and return the `input` as 
 Pass your inputs to the model and return the logits:
 
 ```py
+>>> import torch
 >>> from transformers import AutoModelForAudioClassification
 
 >>> model = AutoModelForAudioClassification.from_pretrained("stevhliu/my_awesome_minds_model")
@@ -274,13 +279,11 @@ Pass your inputs to the model and return the logits:
 Get the class with the highest probability, and use the model's `id2label` mapping to convert it to a label:
 
 ```py
->>> import torch
-
 >>> predicted_class_ids = torch.argmax(logits).item()
 >>> predicted_label = model.config.id2label[predicted_class_ids]
 >>> predicted_label
 'cash_deposit'
 ```
 
-### Zero-shot object detection
-https://huggingface.co/docs/transformers/v5.25.0/tasks/zero_shot_object_detection.md
+### Automatic speech recognition
+https://huggingface.co/docs/transformers/v5.27.0/tasks/asr.md

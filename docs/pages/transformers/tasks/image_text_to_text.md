@@ -49,9 +49,9 @@ This model has a [chat template](../chat_templating) that helps user parse chat 
 
 The image inputs look like the following.
 
-     
+![Two cats sitting on a net](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/cats.png)
 
-     
+![A bee on a pink flower](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/bee.jpg)
 
 Structure your conversation as shown below for a single prompt with image and text inputs.
 
@@ -94,7 +94,7 @@ messages = [
 ]
 ```
 
-We will now call the processors' [apply_chat_template()](/docs/transformers/v5.25.0/en/main_classes/processors#transformers.ProcessorMixin.apply_chat_template) method to preprocess its output along with the image inputs.
+We will now call the processors' [apply_chat_template()](/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessorMixin.apply_chat_template) method to preprocess its output along with the image inputs.
 
 ```python
 inputs = processor.apply_chat_template(messages, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt").to(device)
@@ -115,7 +115,7 @@ print(generated_texts)
 
 ## Pipeline
 
-The fastest way to get started is to use the [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) API. Specify the `"image-text-to-text"` task and the model you want to use.
+The fastest way to get started is to use the [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) API. Specify the `"image-text-to-text"` task and the model you want to use.
 
 ```python
 from transformers import pipeline
@@ -145,7 +145,7 @@ messages = [
  ]
 ```
 
-Pass the chat template formatted text and image to [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) and set `return_full_text=False` to remove the input from the generated output.
+Pass the chat template formatted text and image to [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) and set `return_full_text=False` to remove the input from the generated output.
 
 ```python
 outputs = pipe(text=messages, max_new_tokens=20, return_full_text=False)
@@ -202,9 +202,9 @@ outputs[0]['input_text']
 
 ## Streaming
 
-We can use [text streaming](../generation_features#streaming) for a better generation experience. Transformers supports streaming with the [TextStreamer](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.TextStreamer) or [TextIteratorStreamer](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.TextIteratorStreamer) classes. We will use the [TextIteratorStreamer](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.TextIteratorStreamer) with IDEFICS-8B.
+We can use [text streaming](../generation_features#streaming) for a better generation experience. Transformers supports streaming with the [TextStreamer](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.TextStreamer) or [TextIteratorStreamer](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.TextIteratorStreamer) classes. We will use the [TextIteratorStreamer](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.TextIteratorStreamer) with IDEFICS-8B.
 
-Assume we have an application that keeps chat history and takes in the new user input. We will preprocess the inputs as usual and initialize [TextIteratorStreamer](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.TextIteratorStreamer) to handle the generation in a separate thread. This allows you to stream the generated text tokens in real-time. Any generation arguments can be passed to [TextIteratorStreamer](/docs/transformers/v5.25.0/en/internal/generation_utils#transformers.TextIteratorStreamer).
+Assume we have an application that keeps chat history and takes in the new user input. We will preprocess the inputs as usual and initialize [TextIteratorStreamer](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.TextIteratorStreamer) to handle the generation in a separate thread. This allows you to stream the generated text tokens in real-time. Any generation arguments can be passed to [TextIteratorStreamer](/docs/transformers/v5.27.0/en/internal/generation_utils#transformers.TextIteratorStreamer).
 
 ```python
 import time
@@ -291,7 +291,7 @@ First, install dependencies.
 pip install -U optimum-quanto bitsandbytes
 ```
 
-To quantize a model during loading, we need to first create [QuantoConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.QuantoConfig). Then load the model as usual, but pass `quantization_config` during model initialization.
+To quantize a model during loading, we need to first create [QuantoConfig](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.QuantoConfig). Then load the model as usual, but pass `quantization_config` during model initialization.
 
 ```python
 from transformers import AutoModelForImageTextToText, QuantoConfig
@@ -403,5 +403,123 @@ Here are some more resources for the image-text-to-text task.
 - [Vision Language Models Explained](https://huggingface.co/blog/vlms) is a blog post that covers everything about vision language models and supervised fine-tuning using [TRL](https://huggingface.co/docs/trl/en/index).
 - [Learn how to fine-tune vision language models using TRL](https://huggingface.co/blog/trl-vlm-alignment)
 
-### Audio classification
-https://huggingface.co/docs/transformers/v5.25.0/tasks/audio_classification.md
+### Any-to-any
+https://huggingface.co/docs/transformers/v5.27.0/tasks/any_to_any.md
+
+# Multimodal Generation
+
+Multimodal (any-to-any) models are language models capable of processing diverse types of input data (e.g., text, images, audio, or video) and generating outputs in any of these modalities. Unlike traditional unimodal or fixed-modality models, they allow flexible combinations of input and output, enabling a single system to handle a wide range of tasks: from text-to-image generation to audio-to-text transcription, image captioning, video understanding, and so on. This task shares many similarities with image-text-to-text, but supports a wider range of input and output modalities.
+
+In this guide, we provide a brief overview of any-to-any models and show how to use them with Transformers for inference. Unlike Vision LLMs, which are typically limited to vision-and-language tasks, omni-modal models can accept any combination of modalities (e.g., text, images, audio, video) as input, and generate outputs in different modalities, such as text or images.
+
+Let’s begin by installing dependencies:
+
+```bash
+pip install -q transformers accelerate flash_attn
+```
+
+Let's initialize the model and the processor.
+
+```python
+from transformers import AutoProcessor, AutoModelForMultimodalLM
+import torch
+
+model = AutoModelForMultimodalLM.from_pretrained(
+    "Qwen/Qwen2.5-Omni-3B",
+    device_map="auto",
+    attn_implementation="flash_attention_2",
+)
+
+processor = AutoProcessor.from_pretrained("Qwen/Qwen2.5-Omni-3B")
+```
+
+These models typically include a [chat template](../chat_templating) to structure conversations across modalities. Inputs can mix images, text, audio, or other supported formats in a single turn. Outputs may also vary (e.g., text generation or audio generation), depending on the configuration.
+
+Below is an example providing a "text + audio" input and requesting a text response.
+
+```python
+messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "audio", "url": "https://huggingface.co/datasets/raushan-testing-hf/audio-test/resolve/main/f2641_0_throatclearing.wav"},
+            {"type": "text", "text": "What do you hear in this audio?"},
+        ]
+    },
+]
+```
+
+We will now call the processors' [apply_chat_template()](/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessorMixin.apply_chat_template) method to preprocess its output along with the image inputs.
+
+```python
+inputs = processor.apply_chat_template(
+    messages,
+    tokenize=True,
+    return_dict=True,
+    return_tensors="pt",
+    add_generation_prompt=True,
+).to(model.device)
+```
+
+We can now pass the preprocessed inputs to the model.
+
+```python
+with torch.no_grad():
+    generated_ids = model.generate(**inputs, max_new_tokens=100, generation_mode="text")
+generated_texts = processor.batch_decode(generated_ids, skip_special_tokens=True)
+print(generated_texts)
+```
+
+## Pipeline
+
+The fastest way to get started is to use the [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) API. Specify the `"any-to-any"` task and the model you want to use.
+
+```python
+from transformers import pipeline
+pipe = pipeline("any-to-any", model="mistralai/Voxtral-Mini-3B-2507")
+```
+
+The example below uses chat templates to format the text inputs and uses audio modality as an multimodal data.
+
+```python
+messages = [
+     {
+         "role": "user",
+         "content": [
+             {
+                 "type": "audio",
+                 "url": "https://huggingface.co/datasets/raushan-testing-hf/audio-test/resolve/main/glass-breaking-151256.mp3",
+             },
+             {"type": "text", "text": "What do you hear in this audio?"},
+         ],
+     },
+ ]
+```
+
+Pass the chat template formatted text and image to [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) and set `return_full_text=False` to remove the input from the generated output.
+
+```python
+outputs = pipe(text=messages, max_new_tokens=20, return_full_text=False)
+outputs[0]["generated_text"]
+```
+
+Any-to-any pipeline also supports generating audio or images with any-to-any models. For that you need to set `generation_mode` parameter. Do not forget to set video sampling to the desired FPS, otherwise the whole video will be loaded without sampling. Here is an example code:
+
+```python
+import soundfile as sf
+pipe = pipeline("any-to-any", model="Qwen/Qwen2.5-Omni-3B")
+messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "video", "path": "https://huggingface.co/datasets/raushan-testing-hf/videos-test/resolve/main/Cooking_cake.mp4"},
+            {"type": "text", "text": "Describe this video."},
+        ],
+    },
+]
+output = pipe(text=messages, fps=1, load_audio_from_video=True, max_new_tokens=20, generation_mode="audio")
+sf.write("generated_audio.wav", output[0]["generated_audio"], samplerate=24000)
+```
+
+### Video-text-to-text
+https://huggingface.co/docs/transformers/v5.27.0/tasks/video_text_to_text.md

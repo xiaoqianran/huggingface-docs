@@ -80,5 +80,5 @@ transformers serve \
   --dtype "bfloat16"
 ```
 
-### Open WebUI
-https://huggingface.co/docs/transformers/v5.25.0/serve-cli/openweb_ui.md
+### Cursor
+https://huggingface.co/docs/transformers/v5.27.0/serve-cli/cursor.md

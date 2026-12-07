@@ -35,6 +35,8 @@ CPU, XPU, and CUDA for both quantization and inference.
 
 Currently, only offline mode is supported to generate quantized models.
 
+**Option: quantization cmd**
+
 ### Command Line Usage
 
 ```bash
@@ -48,6 +50,8 @@ auto-round \
 AutoRound also offer another four recipes, `auto-round-best`, `auto-round-light`,`auto-round-opt-rtn`,`auto-round-rtn`, designed for optimal accuracy and improved speed, respectively.
 For 2 bits, we recommend using `auto-round-best` with `--enable_alg_ext`.
 
+**Option: auto scheme cmd**
+
 ### AutoScheme Usage
 
 AutoScheme is a feature that automatically selects the best quantization scheme from the available options for each layer to be quantized in minutes, subject to a target average bit width.
@@ -60,6 +64,8 @@ auto-round \
     --output_dir ./tmp_autoround
 ```
 
+**Option: alg combinations**
+
 ### Algorithm Combinations
 
 AutoRound supports combining multiple algorithms, such as AutoRound, AutoRound + AWQ, and AutoRound + AWQ + Hadamard (very limited support). We are currently expanding support for more algorithms. This enables further optimization of quantization results, especially for scenarios involving quantized activations.
@@ -70,6 +76,8 @@ auto-round \
     --algs "autoround,awq" \
     --output_dir ./tmp_autoround
 ```
+
+**Option: quantization auto-round api**
 
 ### AutoRound API Usage
 
@@ -93,6 +101,8 @@ output_dir = "./tmp_autoround"
 ar.quantize_and_save(output_dir, format='auto_round') 
 ```
 
+**Option: quantization auto-round-best**
+
 ### AutoRoundBest recipe
 
 This setting provides the best accuracy in most scenarios but is 4–5× slower than the standard AutoRound recipe. It is especially recommended for 2-bit quantization and is a good choice if sufficient resources are available.
@@ -111,6 +121,8 @@ ar = AutoRound(
 output_dir = "./tmp_autoround"
 ar.quantize_and_save(output_dir, format='auto_round') 
 ```
+
+**Option: quantization auto-round-light**
 
 ### AutoRoundLight recipe
 
@@ -144,6 +156,8 @@ W4G128 Average Accuracy of 13 tasks (mmlu-pro, if_eval, gsm8k, etc) and Time Cos
 
 AutoRound automatically selects the best available backend based on the installed libraries and prompts the user to install additional libraries when a better backend is found.
 
+**Option: inference cpu**
+
 ### CPU
 
 Supports 2, 4 and 8 bits. We recommend using the AutoRound Kernel (ARK) backend for inference. PyTorch 2.8.0 or later is required with ARK.
@@ -158,6 +172,8 @@ text = "There is a girl who likes adventure,"
 inputs = tokenizer(text, return_tensors="pt").to(model.device)
 print(tokenizer.decode(model.generate(**inputs, max_new_tokens=50, do_sample=False)[0]))
 ```
+
+**Option: inference xpu**
 
 ### XPU
 
@@ -174,6 +190,8 @@ inputs = tokenizer(text, return_tensors="pt").to(model.device)
 print(tokenizer.decode(model.generate(**inputs, max_new_tokens=50, do_sample=False)[0]))
 ```
 
+**Option: inference cuda**
+
 ### CUDA
 
 Supports 2-8 bits. We recommend using GPTQModel for 4 and 8 bits inference.
@@ -188,6 +206,8 @@ text = "There is a girl who likes adventure,"
 inputs = tokenizer(text, return_tensors="pt").to(model.device)
 print(tokenizer.decode(model.generate(**inputs, max_new_tokens=50, do_sample=False)[0]))
 ```
+
+**Option: inference backend**
 
 ### Specify Inference Backend
 
@@ -207,6 +227,8 @@ text = "There is a girl who likes adventure,"
 inputs = tokenizer(text, return_tensors="pt").to(model.device)
 print(tokenizer.decode(model.generate(**inputs, max_new_tokens=50, do_sample=False)[0]))
 ```
+
+**Option: format convert**
 
 ### Convert GPTQ/AWQ to AutoRound
 
@@ -240,5 +262,5 @@ Special thanks to open-source low precision libraries such as AutoGPTQ, AutoAWQ,
 Contributions to [AutoRound](https://github.com/intel/auto-round/pulls) are welcome and greatly appreciated!
 Whether it's fixing bugs, improving documentation, adding new features, or suggesting improvements, your help is always valued.
 
-### MXFP4
-https://huggingface.co/docs/transformers/v5.25.0/quantization/mxfp4.md
+### AWQ
+https://huggingface.co/docs/transformers/v5.27.0/quantization/awq.md

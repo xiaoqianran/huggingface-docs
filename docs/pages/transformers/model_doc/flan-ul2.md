@@ -21,6 +21,7 @@ The model is pretty heavy (~40GB in half precision) so if you just want to run t
 ```python
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, BitsAndBytesConfig
 
+
 model = AutoModelForSeq2SeqLM.from_pretrained("google/flan-ul2", quantization_config=BitsAndBytesConfig(load_in_8bit=True), device_map="auto")
 tokenizer = AutoTokenizer.from_pretrained("google/flan-ul2")
 
@@ -30,7 +31,8 @@ print(tokenizer.batch_decode(outputs, skip_special_tokens=True))
 ['In a large skillet, brown the ground beef and onion over medium heat. Add the garlic']
 ```
 
-Refer to [T5's documentation page](t5) for API reference, tips, code examples and notebooks.
+> [!TIP]
+> Refer to [T5's documentation page](t5) for API reference, tips, code examples and notebooks.
 
-### NomicBERT
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/nomic_bert.md
+### FlauBERT
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/flaubert.md

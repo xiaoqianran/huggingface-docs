@@ -47,7 +47,8 @@ DatasetDict({
 
 The dataset has two features, `image` and `text`.
 
-Many image captioning datasets contain multiple captions per image. In those cases, a common strategy is to randomly sample a caption amongst the available ones during training.
+> [!TIP]
+> Many image captioning datasets contain multiple captions per image. In those cases, a common strategy is to randomly sample a caption amongst the available ones during training.
 
 Split the dataset's train split into a train and test set with the [train_test_split](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset.train_test_split) method:
 
@@ -64,6 +65,7 @@ from textwrap import wrap
 import matplotlib.pyplot as plt
 import numpy as np
 
+
 def plot_images(images, captions):
     plt.figure(figsize=(20, 20))
     for i in range(len(images)):
@@ -74,12 +76,13 @@ def plot_images(images, captions):
         plt.imshow(images[i])
         plt.axis("off")
 
+
 sample_images_to_visualize = [np.array(train_ds[i]["image"]) for i in range(5)]
 sample_captions = [train_ds[i]["text"] for i in range(5)]
 plot_images(sample_images_to_visualize, sample_captions)
 ```
 
-    
+![Sample training images](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/sample_training_images_image_cap.png)
 
 ## Preprocess the dataset
 
@@ -104,6 +107,7 @@ def transforms(example_batch):
     inputs.update({"labels": inputs["input_ids"]})
     return inputs
 
+
 train_ds.set_transform(transforms)
 test_ds.set_transform(transforms)
 ```
@@ -112,7 +116,7 @@ With the dataset ready, you can now set up the model for fine-tuning.
 
 ## Load a base model
 
-Load the ["microsoft/git-base"](https://huggingface.co/microsoft/git-base) into a [AutoModelForCausalLM](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForCausalLM) object.
+Load the ["microsoft/git-base"](https://huggingface.co/microsoft/git-base) into a [AutoModelForCausalLM](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM) object.
 
 ```python
 from transformers import AutoModelForCausalLM
@@ -132,6 +136,7 @@ import torch
 
 wer = load("wer")
 
+
 def compute_metrics(eval_pred):
     logits, labels = eval_pred
     predicted = logits.argmax(-1)
@@ -143,9 +148,9 @@ def compute_metrics(eval_pred):
 
 ## Train
 
-Now, you are ready to start fine-tuning the model. You will use the 🤗 [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) for this.
+Now, you are ready to start fine-tuning the model. You will use the 🤗 [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) for this.
 
-First, define the training arguments using [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments).
+First, define the training arguments using [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments).
 
 ```python
 from transformers import TrainingArguments, Trainer
@@ -185,7 +190,7 @@ trainer = Trainer(
 )
 ```
 
-To start training, simply call [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train) on the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) object.
+To start training, simply call [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train) on the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) object.
 
 ```python
 trainer.train()
@@ -193,7 +198,7 @@ trainer.train()
 
 You should see the training loss drop smoothly as training progresses.
 
-Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
+Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
 
 ```python
 trainer.push_to_hub()
@@ -212,7 +217,7 @@ image = Image.open(requests.get(url, stream=True).raw)
 image
 ```
 
-    
+![Test image](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/test_image_image_cap.png)
 
 Prepare image for the model.
 
@@ -238,5 +243,5 @@ a drawing of a pink and blue pokemon
 
 Looks like the fine-tuned model generated a pretty good caption!
 
-### Knowledge distillation for computer vision
-https://huggingface.co/docs/transformers/v5.25.0/tasks/knowledge_distillation_for_image_classification.md
+### Document question answering
+https://huggingface.co/docs/transformers/v5.27.0/tasks/document_question_answering.md

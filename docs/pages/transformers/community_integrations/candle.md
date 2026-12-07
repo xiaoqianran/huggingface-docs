@@ -27,4 +27,4 @@ let model = Model::new(args.use_flash_attn, &config, vb)?;
 - [Candle](https://github.com/huggingface/candle) documentation
 
 ### ExecuTorch
-https://huggingface.co/docs/transformers/v5.25.0/community_integrations/executorch.md
+https://huggingface.co/docs/transformers/v5.27.0/community_integrations/executorch.md

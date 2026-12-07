@@ -36,24 +36,24 @@ This section describes how the model and configuration classes interact and the 
 
 ### Model and configuration
 
-All Transformers' models inherit from a base [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel) and [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) class. The configuration is the models blueprint.
+All Transformers' models inherit from a base [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) and [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) class. The configuration is the models blueprint.
 
-There is never more than two levels of abstraction for any model to keep the code readable. The example model here, BrandNewLlama, inherits from `BrandNewLlamaPreTrainedModel` and [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). It is important that a new model only depends on [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel) so that it can use the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) and [save_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) methods.
+There is never more than two levels of abstraction for any model to keep the code readable. The example model here, BrandNewLlama, inherits from `BrandNewLlamaPreTrainedModel` and [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). It is important that a new model only depends on [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) so that it can use the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) and [save_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) methods.
 
 Other important functions like the forward method are defined in the `modeling.py` file.
 
 Specific model heads (for example, sequence classification or language modeling) should call the base model in the forward pass rather than inheriting from it to keep abstraction low.
 
-New models require a configuration, for example `BrandNewLlamaConfig`, that is stored as an attribute of [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel).
+New models require a configuration, for example `BrandNewLlamaConfig`, that is stored as an attribute of [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel).
 
 ```py
 model = BrandNewLlamaModel.from_pretrained("username/brand_new_llama")
 model.config
 ```
 
-[PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) provides the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig.from_pretrained) and [save_pretrained()](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig.save_pretrained) methods.
+[PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) provides the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig.from_pretrained) and [save_pretrained()](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig.save_pretrained) methods.
 
-When you use [PreTrainedModel.save_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained), it automatically calls [PreTrainedConfig.save_pretrained()](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig.save_pretrained) so that both the model and configuration are saved together.
+When you use [PreTrainedModel.save_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained), it automatically calls [PreTrainedConfig.save_pretrained()](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig.save_pretrained) so that both the model and configuration are saved together.
 
 A model is saved to a `model.safetensors` file and a configuration is saved to a `config.json` file.
 
@@ -212,6 +212,8 @@ original_output = model.generate(input_ids)
 
 If you run into issues, you'll need to choose one of the following debugging strategies depending on the original models codebase.
 
+**Option: sub-components**
+
 This strategy relies on breaking the original model into smaller sub-components, such as when the code can be easily run in eager mode. While more difficult, there are some advantages to this approach.
 
 1. It is easier later to compare the original model to your implementation. You can automatically verify that each individual component matches its corresponding component in the Transformers' implementation. This is better than relying on a visual comparison based on print statements.
@@ -221,6 +223,8 @@ This strategy relies on breaking the original model into smaller sub-components,
 
 > [!TIP]
 > Refer to the ELECTRA [integration checks](https://gist.github.com/LysandreJik/db4c948f6b4483960de5cbac598ad4ed) for a good example of how to decompose a model into smaller components.
+
+**Option: model and tokenizer**
 
 This strategy is viable when the original codebase is too complex, only allows intermediate components to be run in compiled mode, or if it's too time-consuming (maybe even impossible) to separate the model into smaller sub-components.
 
@@ -304,12 +308,12 @@ def _init_weights(self, module):
         init.ones_(module.weight)
 ```
 
-Always initialize weights through the `transformers.initialization` helpers. In-place operations such as `module.bias.zero_()` or anything that touches `module.weight.data` bypass `_is_hf_initialized` that flags which parameters are already loaded. [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) runs `_init_weights` after loading the checkpoint, so in-place operations silently overwrite the loaded weights with random values. This is enforced for Transformers models by the [TRF012](./modeling_rules#trf012) rule.
+Always initialize weights through the `transformers.initialization` helpers. In-place operations such as `module.bias.zero_()` or anything that touches `module.weight.data` bypass `_is_hf_initialized` that flags which parameters are already loaded. [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) runs `_init_weights` after loading the checkpoint, so in-place operations silently overwrite the loaded weights with random values. This is enforced for Transformers models by the [TRF012](./modeling_rules#trf012) rule.
 
 > [!WARNING]
-> During [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained), models are usually initialized on the `meta` device. The loader recreates non-persistent buffers as empty tensors, so values assigned in `__init__` aren't preserved. Initialize these buffers in `_init_weights` so they have the correct values after loading. For an example, see how BERT initializes its position IDs and token type IDs.
+> During [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained), models are usually initialized on the `meta` device. The loader recreates non-persistent buffers as empty tensors, so values assigned in `__init__` aren't preserved. Initialize these buffers in `_init_weights` so they have the correct values after loading. For an example, see how BERT initializes its position IDs and token type IDs.
 
-The initialization scheme can look different if you need to adapt it to your model. A submodule with its own `reset_parameters` method can call it directly. For example, [Wav2Vec2ForPreTraining](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForPreTraining) initializes [nn.Linear](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html) in its last two linear layers. The call is safe because [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) patches the underlying `torch.nn.init` functions to respect the `_is_hf_initialized` flag while it runs `_init_weights`, so loaded weights aren't overwritten.
+The initialization scheme can look different if you need to adapt it to your model. A submodule with its own `reset_parameters` method can call it directly. For example, [Wav2Vec2ForPreTraining](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForPreTraining) initializes [nn.Linear](https://pytorch.org/docs/stable/generated/torch.nn.Linear.html) in its last two linear layers. The call is safe because [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) patches the underlying `torch.nn.init` functions to respect the `_is_hf_initialized` flag while it runs `_init_weights`, so loaded weights aren't overwritten.
 
 ```py
 def _init_weights(self, module):
@@ -467,9 +471,13 @@ pytest tests/models/brand_new_llama/test_modeling_brand_new_llama.py
 
 The integration tests should be added first because they serve the same purpose as the debugging scripts you used earlier to implement the new model in Transformers. A template of those model tests, `BrandNewLlamaModelIntegrationTests`, was added by Cookiecutter and should be filled out. To ensure it passes, run the following command.
 
+**Option: macOS**
+
 ```bash
 RUN_SLOW=1 pytest -sv tests/models/brand_new_llama/test_modeling_brand_new_llama.py::BrandNewLlamaModelIntegrationTests
 ```
+
+**Option: Windows**
 
 ```bash
 SET RUN_SLOW=1 pytest -sv tests/models/brand_new_llama/test_modeling_brand_new_llama.py::BrandNewLlamaModelIntegrationTests
@@ -483,7 +491,7 @@ All features unique to BrandNewLlama should be tested in a separate test under `
 ## Implement tokenizer
 
 > [!TIP]
-> We recommend adding a fast tokenizer ([PreTrainedTokenizerFast](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.TokenizersBackend)) to give users the best performance. Feel free to tag [@ArthurZucker](https://github.com/ArthurZucker) or [@itazap](https://github.com/itazap) in your PR for help on how to add [PreTrainedTokenizerFast](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.TokenizersBackend).
+> We recommend adding a fast tokenizer ([PreTrainedTokenizerFast](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.TokenizersBackend)) to give users the best performance. Feel free to tag [@ArthurZucker](https://github.com/ArthurZucker) or [@itazap](https://github.com/itazap) in your PR for help on how to add [PreTrainedTokenizerFast](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.TokenizersBackend).
 
 With the model out of the way, time to focus on the tokenizer. The tokenizer should be identical or very similar to an existing tokenizer in Transformers.
 
@@ -510,14 +518,14 @@ When both implementations have the same `input_ids`, add a tokenizer test file. 
 ## Implement image processor
 
 > [!TIP]
-> Image processors now use a backend-based architecture. The default backend is [TorchvisionBackend](/docs/transformers/v5.25.0/en/main_classes/image_processor#transformers.TorchvisionBackend), which uses the [torchvision](https://pytorch.org/vision/stable/index.html) library and can perform image processing on the GPU. A PIL/NumPy alternative backend ([PilBackend](/docs/transformers/v5.25.0/en/main_classes/image_processor#transformers.PilBackend)) is also provided. Both backends are imported from `image_processing_backends`. Feel free to tag [@yonigozlan](https://github.com/yonigozlan) for help.
+> Image processors now use a backend-based architecture. The default backend is [TorchvisionBackend](/docs/transformers/v5.27.0/en/main_classes/image_processor#transformers.TorchvisionBackend), which uses the [torchvision](https://pytorch.org/vision/stable/index.html) library and can perform image processing on the GPU. A PIL/NumPy alternative backend ([PilBackend](/docs/transformers/v5.27.0/en/main_classes/image_processor#transformers.PilBackend)) is also provided. Both backends are imported from `image_processing_backends`. Feel free to tag [@yonigozlan](https://github.com/yonigozlan) for help.
 
 While this example doesn't include an image processor, you may need to implement one if your model requires image inputs. The image processor is responsible for converting images into a format suitable for your model. Before implementing a new one, check whether an existing image processor in the Transformers library can be reused, as many models share similar image processing techniques. Note that you can also use [modular](./modular_transformers) for image processors to reuse existing components.
 
 If you do need to implement a new image processor, each model has two processor files:
 
-- `image_processing_<model>.py`: the **default** torchvision-backed processor (`<Model>ImageProcessor`), inheriting from [TorchvisionBackend](/docs/transformers/v5.25.0/en/main_classes/image_processor#transformers.TorchvisionBackend). This replaces the old "fast" processor.
-- `image_processing_pil_<model>.py`: the PIL/NumPy alternative processor (`<Model>ImageProcessorPil`), inheriting from [PilBackend](/docs/transformers/v5.25.0/en/main_classes/image_processor#transformers.PilBackend). This replaces the old "slow" processor.
+- `image_processing_<model>.py`: the **default** torchvision-backed processor (`<Model>ImageProcessor`), inheriting from [TorchvisionBackend](/docs/transformers/v5.27.0/en/main_classes/image_processor#transformers.TorchvisionBackend). This replaces the old "fast" processor.
+- `image_processing_pil_<model>.py`: the PIL/NumPy alternative processor (`<Model>ImageProcessorPil`), inheriting from [PilBackend](/docs/transformers/v5.27.0/en/main_classes/image_processor#transformers.PilBackend). This replaces the old "slow" processor.
 
 The torchvision backend file also defines any custom kwargs class that the PIL file imports. Both files use the `@auto_docstring` decorator — do not add manual class docstrings.
 
@@ -590,7 +598,7 @@ Convert and upload all checkpoints to the [Hub](https://hf.co/models). Add a mod
 
 You should also consult with the Transformers team to decide on an appropriate name for the model, and getting the required access rights to upload the model.
 
-Use the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) method to upload the model.
+Use the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) method to upload the model.
 
 ```py
 brand_new_bert.push_to_hub("brand_new_llama")
@@ -611,5 +619,5 @@ This is a very significant contribution. Your work makes Transformers more acces
 - [Model structure rules](./modeling_rules) — static rules enforced on all `modeling_*.py` and `configuration_*.py` files. Run `make typing` to check them before opening a PR.
 - [Pull request checks](./pr_checks) — full reference for what CI checks run on your PR and how to pass them.
 
-### CPU
-https://huggingface.co/docs/transformers/v5.25.0/cpu.md
+### Tokenizers
+https://huggingface.co/docs/transformers/v5.27.0/fast_tokenizers.md

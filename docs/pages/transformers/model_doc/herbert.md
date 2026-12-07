@@ -29,6 +29,7 @@ This model was contributed by [rmroczkowski](https://huggingface.co/rmroczkowski
 ```python
 from transformers import HerbertTokenizer, RobertaModel
 
+
 tokenizer = HerbertTokenizer.from_pretrained("allegro/herbert-klej-cased-tokenizer-v1")
 model = RobertaModel.from_pretrained("allegro/herbert-klej-cased-v1", device_map="auto")
 
@@ -38,12 +39,14 @@ outputs = model(encoded_input)
 # HerBERT can also be loaded using AutoTokenizer and AutoModel:
 from transformers import AutoModel, AutoTokenizer
 
+
 tokenizer = AutoTokenizer.from_pretrained("allegro/herbert-klej-cased-tokenizer-v1")
 model = AutoModel.from_pretrained("allegro/herbert-klej-cased-v1", device_map="auto")
 ```
 
-Herbert implementation is the same as `BERT` except for the tokenization method. Refer to [BERT documentation](bert)
-for API reference and examples.
+> [!TIP]
+> Herbert implementation is the same as `BERT` except for the tokenization method. Refer to [BERT documentation](bert)
+> for API reference and examples.
 
 ## HerbertTokenizer[[transformers.HerbertTokenizer]]
 
@@ -53,7 +56,7 @@ for API reference and examples.
 transformers.HerbertTokenizer(vocab: str | dict[str, int] | None = None, merges: str | list[str] | None = None, cls_token: str = '<s>', unk_token: str = '<unk>', pad_token: str = '<pad>', mask_token: str = '<mask>', sep_token: str = '</s>', vocab_file: str | None = None, merges_file: str | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/herbert/tokenization_herbert.py#L28)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/herbert/tokenization_herbert.py#L28)
 
 **Parameters:**
 
@@ -82,8 +85,8 @@ Peculiarities:
 - uses BERT's pre-tokenizer: BertPreTokenizer splits tokens on spaces, and also on punctuation. Each occurrence of
   a punctuation character will be treated separately.
 
-This tokenizer inherits from [TokenizersBackend](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.TokenizersBackend) which contains most of the methods. Users should refer to the
+This tokenizer inherits from [TokenizersBackend](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.TokenizersBackend) which contains most of the methods. Users should refer to the
 superclass for more information regarding methods.
 
-### Granite Vision
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/granitevision.md
+### HRM-Text
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/hrm_text.md

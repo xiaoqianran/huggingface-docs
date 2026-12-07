@@ -70,5 +70,5 @@ Skip the modules where rounding error affects accuracy the most for the least me
 
 Every module you skip stays in its original precision and costs memory. Check that the model still fits after you add to the skip list.
 
-### NVFP4
-https://huggingface.co/docs/transformers/v5.25.0/quantization/nvfp4.md
+### Dequantize a model
+https://huggingface.co/docs/transformers/v5.27.0/quantization/dequantize.md

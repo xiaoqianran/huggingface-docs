@@ -81,17 +81,18 @@ Install 🤗Transformers from source as not all the SpeechT5 features have been 
 pip install git+https://github.com/huggingface/transformers.git
 ```
 
-To follow this guide you will need a GPU. If you're working in a notebook, run the following line to check if a GPU is available:
-
-```bash
-!nvidia-smi
-```
-
-or alternatively for AMD GPUs:
-
-```bash
-!rocm-smi
-```
+> [!TIP]
+> To follow this guide you will need a GPU. If you're working in a notebook, run the following line to check if a GPU is available:
+>
+> ```bash
+> !nvidia-smi
+> ```
+>
+> or alternatively for AMD GPUs:
+>
+> ```bash
+> !rocm-smi
+> ```
 
 We encourage you to log in to your Hugging Face account to upload and share your model with the community. When prompted, enter your token to log in:
 
@@ -166,6 +167,7 @@ the mapping function.
 ...     vocab = list(set(all_text))
 ...     return {"vocab": [vocab], "all_text": [all_text]}
 
+
 >>> vocabs = dataset.map(
 ...     extract_all_chars,
 ...     batched=True,
@@ -202,10 +204,12 @@ valid tokens. Note that spaces are already replaced by `▁` in the tokenizer an
 ...     ("ü", "u"),
 ... ]
 
+
 >>> def cleanup_text(inputs):
 ...     for src, dst in replacements:
 ...         inputs["text"] = inputs["text"].replace(src, dst)
 ...     return inputs
+
 
 >>> dataset = dataset.map(cleanup_text)
 ```
@@ -240,7 +244,7 @@ By plotting a histogram you can get a sense of how much data there is for each s
 >>> plt.show()
 ```
 
-    
+![Speakers histogram](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/tts_speakers_histogram.png)
 
 The histogram reveals that approximately one-third of the speakers in the dataset have fewer than 100 examples, while
 around ten speakers have more than 500 examples. To improve training efficiency and balance the dataset, we can limit
@@ -249,6 +253,7 @@ the data to speakers with between 100 and 400 examples.
 ```py
 >>> def select_speaker(speaker_id):
 ...     return 100 <= speaker_counts[speaker_id] <= 400
+
 
 >>> dataset = dataset.filter(select_speaker, input_columns=["speaker_id"])
 ```
@@ -296,6 +301,7 @@ containing the corresponding speaker embedding.
 ...     run_opts={"device": device},
 ...     savedir=os.path.join("/tmp", spk_model_name),
 ... )
+
 
 >>> def create_speaker_embedding(waveform):
 ...     with torch.no_grad():
@@ -363,7 +369,7 @@ The labels should be a log-mel spectrogram with 80 mel bins.
 >>> plt.show()
 ```
 
-    
+![Log-mel spectrogram with 80 mel bins](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/tts_logmelspectrogram_1.png)
 
 Side note: If you find this spectrogram confusing, it may be due to your familiarity with the convention of placing low frequencies
 at the bottom and high frequencies at the top of a plot. However, when plotting spectrograms as an image using the matplotlib library,
@@ -382,6 +388,7 @@ Remove those examples from the dataset. Here we go even further and to allow for
 >>> def is_not_too_long(input_ids):
 ...     input_length = len(input_ids)
 ...     return input_length < 200
+
 
 >>> dataset = dataset.filter(is_not_too_long, input_columns=["input_ids"])
 >>> len(dataset)
@@ -403,6 +410,7 @@ instructs the model to ignore that part of the spectrogram when calculating the 
 ```py
 >>> from dataclasses import dataclass
 >>> from typing import Any, Dict, List, Union
+
 
 >>> @dataclass
 ... class TTSDataCollatorWithPadding:
@@ -608,11 +616,14 @@ Visualize the spectrogram, if you'd like to:
 >>> plt.show()
 ```
 
-    
+![Generated log-mel spectrogram](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/tts_logmelspectrogram_2.png)
 
 Finally, use the vocoder to turn the spectrogram into sound.
 
 ```py
+>>> from transformers import SpeechT5HifiGan
+
+>>> vocoder = SpeechT5HifiGan.from_pretrained("microsoft/speecht5_hifigan")
 >>> with torch.no_grad():
 ...     speech = vocoder(spectrogram)
 
@@ -634,5 +645,5 @@ Finally, it is essential to consider ethical considerations. Although TTS techno
 may also be used for malicious purposes, such as impersonating someone's voice without their knowledge or consent. Please
 use TTS judiciously and responsibly.
 
-### Instance segmentation
-https://huggingface.co/docs/transformers/v5.25.0/tasks/instance_segmentation.md
+### Image classification
+https://huggingface.co/docs/transformers/v5.27.0/tasks/image_classification.md

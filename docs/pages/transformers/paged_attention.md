@@ -2,9 +2,9 @@
 
 This page documents the paged attention forward function used in [continuous batching](./continuous_batching).
 
-## Varlen path
+## Without the block table
 
-The `flash_attn_varlen_func` kernel handles variable length batches. This path is recommended for batches with a large number of requests in prefill.
+The `flash_attn_varlen_func` kernel handles batches that don't use the block table, where requests can have any number of query tokens. Varlen batches, which hold requests in prefill, always use it.
 
 ### Cache behavior
 
@@ -42,9 +42,9 @@ K request index: [r1, r2, r2, r2, r2, r2, r2, r2]  (r0 has 0 K tokens)
 cu_seq_lens_k: 0,0_1_______________________8
 ```
 
-## Decode path
+## With the block table
 
-The `flash_attn_with_kvcache` kernel handles decode-only batches where each sequence has exactly one query token. This is more efficient than the varlen path but cannot handle batches with prefilling requests.
+The `flash_attn_with_kvcache` kernel reads the paged cache in place through a block table. For now, only decode batches, where each request has exactly one query token, use it. This is more efficient than reading the cache without the block table, but it can't handle varlen batches.
 
 ### Cache behavior
 
@@ -78,5 +78,5 @@ Values of `-1` indicate unallocated blocks.
 - **Sequence 1** (32 cached tokens): cache in `KV_cache[0]` and `KV_cache[1]`. A second block is needed since 32 + 1 > 32.
 - **Sequence 2** (70 cached tokens): cache in `KV_cache[3]`, `KV_cache[5]`, and `KV_cache[6]`. Note that blocks are not necessarily contiguous, which is the key advantage of paged cache. The new token fits in the third block.
 
-### Quantizing exports
-https://huggingface.co/docs/transformers/v5.25.0/exporters_quantization.md
+### torch.compile for inference
+https://huggingface.co/docs/transformers/v5.27.0/perf_torch_compile.md

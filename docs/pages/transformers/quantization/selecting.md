@@ -18,7 +18,7 @@ Each row recommends a first method to try. Check the full comparison table befor
 | Load checkpoints made with llm-compressor | [compressed-tensors](./compressed_tensors) | Loads FP8, int4, and int8 checkpoints in the compressed-tensors format. |
 | Compress below 4 bits | [HQQ](./hqq) or [SINQ](./sinq) | Quantize to 2 or 3 bits while loading without calibration. [AQLM](./aqlm), [VPTQ](./vptq), and [SpQR](./spqr) checkpoints go lower but must be quantized with their own libraries. |
 
-Show the full comparison table
+**Show the full comparison table**
 
 | Method | `quant_method` | Workflow | Bits | Hardware | Save | Fine-tune | Auto-compile |
 |---|---|---|---|---|---|---|---|
@@ -51,12 +51,7 @@ Show the full comparison table
 
 The [quantization picker](https://huggingface.co/spaces/stevhliu/quantization-picker) estimates whether a model fits on your hardware at each precision, including the KV cache. Pick a model, your hardware, and what you need the method to do, and the **Compare** view lists the methods that match.
 
-<iframe
-	src="https://stevhliu-quantization-picker.hf.space"
-	frameborder="0"
-	width="100%"
-	height="420"
->
+[https://stevhliu-quantization-picker.hf.space](https://stevhliu-quantization-picker.hf.space)
 
 ## Benchmarks
 
@@ -64,13 +59,7 @@ The benchmarks below compare several methods on Llama 3.1 8B and 70B. They repor
 
 Llama 3.1 70B in bf16 ran on 2 NVIDIA A100 80GB GPUs. FP8 methods ran on 1 NVIDIA H100 80GB GPU, and all other methods ran on 1 NVIDIA A100 80GB GPU. Throughput was measured at batch size 1, generating 64 tokens. Results include `torch.compile` and Marlin kernels where a method supports them.
 
-<iframe
-  src="https://huggingface.co/datasets/derekl35/quantization-benchmarks/embed/viewer/default/train"
-  frameborder="0"
-  width="100%"
-  height="560px"
-  title="benchmarking results dataset"
->
+[benchmarking results dataset](https://huggingface.co/datasets/derekl35/quantization-benchmarks/embed/viewer/default/train)
 
 The results group into three bit ranges.
 
@@ -83,5 +72,5 @@ The results group into three bit ranges.
 > [!TIP]
 > Benchmark accuracy and speed on your own task and hardware before you pick a method for production.
 
-### EETQ
-https://huggingface.co/docs/transformers/v5.25.0/quantization/eetq.md
+### Optimum
+https://huggingface.co/docs/transformers/v5.27.0/quantization/optimum.md

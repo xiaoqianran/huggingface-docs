@@ -6,6 +6,7 @@ The `ExpertsInterface` provides optimized experts backends. It decouples the exp
 
 | experts backend | description | GPU | CPU |
 | --- | --- | --- | --- |
+| `"auto"` (default) | Runs `"batched_mm"` where it's faster than `"grouped_mm"`, and `"grouped_mm"` otherwise, on every forward. | `"batched_mm"` for small token counts (decoding small batches) with small experts, `"grouped_mm"` otherwise, and always with gradients. | `"grouped_mm"`. |
 | `"eager"` | Reference implementation that loops over selected experts and applies projections on their tokens. | Reasonable baseline performance without requiring compilation. | Slower than `grouped_mm` but faster than `batched_mm`. |
 | `"batched_mm"` | Duplicates selected expert parameters for each token and projects all tokens in a single batched GEMM using [torch.bmm](https://docs.pytorch.org/docs/stable/generated/torch.bmm.html). | Fastest for small inputs, especially with compilation. Uses more memory due to parameter duplication. | Not recommended (significantly slower than other backends). |
 | `"grouped_mm"` | Orders tokens by selected experts and uses [torch.nn.functional.grouped_mm](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.grouped_mm.html) to project all tokens in a single grouped GEMM (requires PyTorch 2.9+). | Best for larger inputs and more memory efficient as it avoids duplicating expert parameters. Fast with compilation. | Most efficient backend for all input sizes. |
@@ -15,15 +16,18 @@ The `ExpertsInterface` provides optimized experts backends. It decouples the exp
 
 The `"batched_mm"` and `"grouped_mm"` backends also run FP8 and FP4 (`int8`-packed) quantized experts through the Triton finegrained-fp8 kernel, reading either `float32` or UE8M0 scales. They act as the fallback for quantized checkpoints when the `"deepgemm"` backend is unavailable.
 
-## Decode-stage switching
+## Automatic backend
 
-On GPU, a model loaded with `experts_implementation="grouped_mm"` automatically switches to `"batched_mm"` for the decode stage of generation, which is significantly faster on lower token counts. The original backend is restored once generation finishes. On CPU, `grouped_mm` stays active throughout generation because it's more efficient at every input size.
+`"auto"`, the default, picks `"batched_mm"` or `"grouped_mm"` on every forward from the tokens it runs on. Both are bound by the bytes they move and the kernels they launch:
 
-The switch reaches MoE layers in the top-level model and in any sub-config backbone, such as the `text_config` of a vision-language model. Only `grouped_mm` entries switch to `batched_mm`. Experts running any other backend keep it.
+- `"batched_mm"` copies the weights of each token's experts, but launches few kernels and never syncs with the host. It pays off when few tokens reach small experts.
+- `"grouped_mm"` reads each expert once. On GPUs without a native grouped matmul kernel (before Hopper), it also syncs with the host on every layer.
+
+`"auto"` estimates both from the expert sizes and the GPU's memory bandwidth, so decoding a small batch runs `"batched_mm"` and prefill or larger batches run `"grouped_mm"`. It runs on CUDA, ROCm and XPU GPUs. With gradients, and on other devices, it always runs `"grouped_mm"`.
 
 ## Set an experts backend
 
-Use the `experts_implementation` argument in [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) to instantiate a model with a specific experts backend.
+Use the `experts_implementation` argument in [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) to instantiate a model with a specific experts backend.
 
 ```py
 from transformers import AutoModelForCausalLM
@@ -35,17 +39,17 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 ```
 
-Switch between experts backends at runtime without reloading the model using [set_experts_implementation()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.set_experts_implementation).
+Switch between experts backends at runtime without reloading the model using [set_experts_implementation()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.set_experts_implementation).
 
 ```py
 model.set_experts_implementation("eager")
 ```
 
-Read the backend that's currently running with [get_experts_implementation()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.get_experts_implementation). It returns a `dict` with one entry for the model, and one entry per sub-config.
+Read the backend that's currently running with [get_experts_implementation()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.get_experts_implementation). It returns a `dict` with one entry for the model, and one entry per sub-config.
 
 ```py
 model.get_experts_implementation()
-# {"": "grouped_mm", "text_config": "grouped_mm", "vision_config": "eager"}
+# {"": "auto", "text_config": "auto", "vision_config": "eager"}
 ```
 
 ## Backbone-specific experts backend
@@ -101,7 +105,7 @@ The kernel is loaded lazily on the first forward.
 
 ### FP8 and FP4 quantized experts
 
-DeepSeek-style checkpoints are usually pre-quantized and carry their own quantization config, so you don't need to pass a [FineGrainedFP8Config](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.FineGrainedFP8Config). The `"deepgemm"` backend automatically picks the FP8 (or FP4 on Blackwell) grouped-GEMM kernel. DeepGEMM requires dynamic per-row activation scales (`activation_scheme="dynamic"`) and rejects static (per-tensor) activation quantization.
+DeepSeek-style checkpoints are usually pre-quantized and carry their own quantization config, so you don't need to pass a [FineGrainedFP8Config](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.FineGrainedFP8Config). The `"deepgemm"` backend automatically picks the FP8 (or FP4 on Blackwell) grouped-GEMM kernel. DeepGEMM requires dynamic per-row activation scales (`activation_scheme="dynamic"`) and rejects static (per-tensor) activation quantization.
 
 ```py
 from transformers import AutoModelForCausalLM
@@ -117,7 +121,7 @@ For FP4-packed expert weights (DeepSeek V4-style), the GPU must be SM100+ (Black
 > [!NOTE]
 > On Blackwell (SM100+), the `"deepgemm"` and `"deepgemm_megamoe"` experts kernels require power-of-two UE8M0 expert scales. A checkpoint quantized with plain `float32` scales (`scale_fmt="float"`) raises a `ValueError` on the first forward instead of silently corrupting the output. Load a checkpoint quantized with `scale_fmt="ue8m0"`, or switch to `grouped_mm` or `batched_mm`, which consume `float32` block scales directly. Hopper (SM90+) consumes `float32` scales on the DeepGEMM path without conversion.
 
-The main reason to pass a [FineGrainedFP8Config](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.FineGrainedFP8Config) for a pre-quantized checkpoint is to dequantize it back to `bfloat16`, in which case the experts run in `bfloat16` rather than on the FP8/FP4 DeepGEMM path.
+The main reason to pass a [FineGrainedFP8Config](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.FineGrainedFP8Config) for a pre-quantized checkpoint is to dequantize it back to `bfloat16`, in which case the experts run in `bfloat16` rather than on the FP8/FP4 DeepGEMM path.
 
 ```py
 from transformers import AutoModelForCausalLM, FineGrainedFP8Config
@@ -212,5 +216,5 @@ model.forward = torch.compile(model.forward, mode="max-autotune-no-cudagraphs")
 
 This [benchmark](https://github.com/user-attachments/files/24125816/bench.py) compares different input sizes and experts implementations with and without `torch.compile`.
 
-### Tokenizers
-https://huggingface.co/docs/transformers/v5.25.0/fast_tokenizers.md
+### Continuous batching
+https://huggingface.co/docs/transformers/v5.27.0/continuous_batching.md

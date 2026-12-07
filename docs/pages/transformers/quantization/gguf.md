@@ -2,7 +2,7 @@
 
 [GGUF](https://github.com/ggerganov/ggml/blob/master/docs/gguf.md) is a single-file format used to store models for inference with [GGML](https://github.com/ggerganov/ggml), containing the model metadata and tensors. It supports many quantized data types (refer to the [quantization type table](https://hf.co/docs/hub/en/gguf#quantization-types)), which saves a significant amount of memory.
 
-    
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/gguf-spec.png)
 
 ## Load GGUF models
 
@@ -50,7 +50,7 @@ model = AutoModelForCausalLM.from_pretrained(
 
 ## Dequantize
 
-Dequantizing unpacks every weight at load time and gives back a plain dense model. It is the fallback whenever the fast, compressed path doesn't apply. You can also ask for it explicitly with [GgufConfig](/docs/transformers/v5.25.0/en/main_classes/quantization#transformers.GgufConfig).
+Dequantizing unpacks every weight at load time and gives back a plain dense model. It is the fallback whenever the fast, compressed path doesn't apply. You can also ask for it explicitly with [GgufConfig](/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.GgufConfig).
 
 ```py
 import torch
@@ -79,5 +79,5 @@ several quantizations and the id has to say which one to load. Requests name it 
 transformers serve unsloth/Qwen3.5-4B-GGUF:Qwen3.5-4B-Q4_K_M.gguf
 ```
 
-### Fine-grained FP8
-https://huggingface.co/docs/transformers/v5.25.0/quantization/finegrained_fp8.md
+### Quark
+https://huggingface.co/docs/transformers/v5.27.0/quantization/quark.md

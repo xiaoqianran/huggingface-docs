@@ -21,6 +21,7 @@ import torch
 
 from transformers import AutoModel, AutoTokenizer
 
+
 phobert = AutoModel.from_pretrained("vinai/phobert-base", device_map="auto")
 tokenizer = AutoTokenizer.from_pretrained("vinai/phobert-base")
 
@@ -33,8 +34,9 @@ with torch.no_grad():
     features = phobert(input_ids)  # Models outputs are now tuples
 ```
 
-PhoBERT implementation is the same as BERT, except for tokenization. Refer to [BERT documentation](bert) for information on
-configuration classes and their parameters. PhoBERT-specific tokenizer is documented below.
+> [!TIP]
+> PhoBERT implementation is the same as BERT, except for tokenization. Refer to [BERT documentation](bert) for information on
+> configuration classes and their parameters. PhoBERT-specific tokenizer is documented below.
 
 ## PhobertTokenizer[[transformers.PhobertTokenizer]]
 
@@ -44,7 +46,7 @@ configuration classes and their parameters. PhoBERT-specific tokenizer is docume
 transformers.PhobertTokenizer(vocab_file, merges_file, bos_token = '<s>', eos_token = '</s>', sep_token = '</s>', cls_token = '<s>', unk_token = '<unk>', pad_token = '<pad>', mask_token = '<mask>', **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/phobert/tokenization_phobert.py#L49)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/phobert/tokenization_phobert.py#L49)
 
 **Parameters:**
 
@@ -52,9 +54,15 @@ vocab_file (`str`) : Path to the vocabulary file.
 
 merges_file (`str`) : Path to the merges file.
 
-bos_token (`str`, *optional*, defaults to `"<s>"`) : The beginning of sequence token that was used during pretraining. Can be used a sequence classifier token.    When building a sequence using special tokens, this is not the token that is used for the beginning of sequence. The token used is the `cls_token`.   
+bos_token (`str`, *optional*, defaults to `"<s>"`) : The beginning of sequence token that was used during pretraining. Can be used a sequence classifier token.  
 
-eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.    When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.   
+> [!TIP]
+> When building a sequence using special tokens, this is not the token that is used for the beginning of sequence. The token used is the `cls_token`.  
+
+eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.  
+
+> [!TIP]
+> When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.  
 
 sep_token (`str`, *optional*, defaults to `"</s>"`) : The separator token, which is used when building a sequence from multiple sequences, e.g. two sequences for sequence classification or for a text and a question for question answering. It is also used as the last token of a sequence built with special tokens.
 
@@ -68,7 +76,7 @@ mask_token (`str`, *optional*, defaults to `"<mask>"`) : The token used for mask
 
 Construct a PhoBERT tokenizer. Based on Byte-Pair-Encoding.
 
-This tokenizer inherits from [PreTrainedTokenizer](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.PythonBackend) which contains most of the main methods. Users should refer to
+This tokenizer inherits from [PreTrainedTokenizer](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.PythonBackend) which contains most of the main methods. Users should refer to
 this superclass for more information regarding those methods.
 
 #### add_from_file[[transformers.PhobertTokenizer.add_from_file]]
@@ -77,7 +85,7 @@ this superclass for more information regarding those methods.
 add_from_file(f)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/phobert/tokenization_phobert.py#L325)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/phobert/tokenization_phobert.py#L325)
 
 Loads a pre-existing dictionary from a text file and adds its symbols to this instance.
 
@@ -87,7 +95,7 @@ Loads a pre-existing dictionary from a text file and adds its symbols to this in
 build_inputs_with_special_tokens(token_ids_0: list[int], token_ids_1: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/phobert/tokenization_phobert.py#L144)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/phobert/tokenization_phobert.py#L144)
 
 **Parameters:**
 
@@ -111,7 +119,7 @@ adding special tokens. A PhoBERT sequence has the following format:
 convert_tokens_to_string(tokens)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/phobert/tokenization_phobert.py#L291)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/phobert/tokenization_phobert.py#L291)
 
 Converts a sequence of tokens (string) in a single string.
 
@@ -121,7 +129,7 @@ Converts a sequence of tokens (string) in a single string.
 create_token_type_ids_from_sequences(token_ids_0: list[int], token_ids_1: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/phobert/tokenization_phobert.py#L198)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/phobert/tokenization_phobert.py#L198)
 
 **Parameters:**
 
@@ -142,7 +150,7 @@ make use of token type ids, therefore a list of zeros is returned.
 get_special_tokens_mask(token_ids_0: list[int], token_ids_1: list[int] | None = None, already_has_special_tokens: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/phobert/tokenization_phobert.py#L170)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/phobert/tokenization_phobert.py#L170)
 
 **Parameters:**
 
@@ -159,5 +167,5 @@ A list of integers in the range [0, 1]: 1 for a special token, 0 for a sequence 
 Retrieve sequence ids from a token list that has no special tokens added. This method is called when adding
 special tokens using the tokenizer `prepare_for_model` method.
 
-### Granite Speech Plus
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/granite_speech_plus.md
+### PLBart
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/plbart.md

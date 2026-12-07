@@ -181,5 +181,5 @@ message = [
 ]
 ```
 
-### Optimizing LLMs for Speed and Memory
-https://huggingface.co/docs/transformers/v5.25.0/llm_tutorial_optimization.md
+### Multimodal chat templates
+https://huggingface.co/docs/transformers/v5.27.0/chat_templating_multimodal.md

@@ -13,5 +13,5 @@ Knowledge distillation for better tiny models: To provide compact and efficient 
 - [Blog post](https://huggingface.co/blog/falcon3)
 - [Models on Huggingface](https://huggingface.co/collections/tiiuae/falcon3-67605ae03578be86e4e87026)
 
-### LayoutLMV2
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/layoutlmv2.md
+### FalconH1
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/falcon_h1.md

@@ -14,9 +14,13 @@ python3 convert_hf_to_gguf.py ./models/openai/gpt-oss-20b \
 
 Deploy the model locally from the command line with [llama-cli](https://github.com/ggml-org/llama.cpp/tree/master#llama-cli) or start a web UI with [llama-server](https://github.com/ggml-org/llama.cpp/tree/master#llama-server). Add the `-hf` flag to indicate the model is from the Hub.
 
+**Option: llama-cli**
+
 ```bash
 llama-cli -hf ggml-org/gpt-oss-20b-GGUF
 ```
+
+**Option: llama-server**
 
 ```bash
 llama-server -hf ggml-org/gpt-oss-20b-GGUF
@@ -24,9 +28,9 @@ llama-server -hf ggml-org/gpt-oss-20b-GGUF
 
 ## Transformers integration
 
-1. [AutoConfig.from_pretrained()](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoConfig.from_pretrained) loads the model's `config.json` file to extract metadata.
-2. [AutoTokenizer.from_pretrained()](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained) extracts the vocabulary and tokenizer configuration.
-3. Based on the `architectures` field in the config, the script selects a converter class from its internal registry. The registry maps Transformers architecture names (like [LlamaForCausalLM](/docs/transformers/v5.25.0/en/model_doc/llama#transformers.LlamaForCausalLM)) to corresponding converter classes.
+1. [AutoConfig.from_pretrained()](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoConfig.from_pretrained) loads the model's `config.json` file to extract metadata.
+2. [AutoTokenizer.from_pretrained()](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained) extracts the vocabulary and tokenizer configuration.
+3. Based on the `architectures` field in the config, the script selects a converter class from its internal registry. The registry maps Transformers architecture names (like [LlamaForCausalLM](/docs/transformers/v5.27.0/en/model_doc/llama#transformers.LlamaForCausalLM)) to corresponding converter classes.
 4. The converter maps Transformers tensor names (for example, `model.layers.0.self_attn.q_proj.weight`) to GGUF tensor names, transforms tensors, and packages the vocabulary.
 5. The output is a single GGUF file containing the model weights, tokenizer, and metadata.
 
@@ -35,5 +39,5 @@ llama-server -hf ggml-org/gpt-oss-20b-GGUF
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) documentation
 - [Introduction to ggml](https://huggingface.co/blog/introduction-to-ggml) blog post
 
-### Unsloth
-https://huggingface.co/docs/transformers/v5.25.0/community_integrations/unsloth.md
+### MLX
+https://huggingface.co/docs/transformers/v5.27.0/community_integrations/mlx.md

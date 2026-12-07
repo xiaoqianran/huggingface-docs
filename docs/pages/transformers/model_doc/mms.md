@@ -26,10 +26,10 @@ The ASR model checkpoints  can be found here : [mms-1b-fl102](https://huggingfac
 
 Tips:
 
-- All ASR models accept a float array corresponding to the raw waveform of the speech signal. The raw waveform should be pre-processed with [Wav2Vec2FeatureExtractor](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2FeatureExtractor).
+- All ASR models accept a float array corresponding to the raw waveform of the speech signal. The raw waveform should be pre-processed with [Wav2Vec2FeatureExtractor](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2FeatureExtractor).
 - The models were trained using connectionist temporal classification (CTC) so the model output has to be decoded using
-  [Wav2Vec2CTCTokenizer](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2CTCTokenizer).
-- You can load different language adapter weights for different languages via [load_adapter()](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForCTC.load_adapter). Language adapters only consists of roughly 2 million parameters
+  [Wav2Vec2CTCTokenizer](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2CTCTokenizer).
+- You can load different language adapter weights for different languages via [load_adapter()](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForCTC.load_adapter). Language adapters only consists of roughly 2 million parameters
   and can therefore be efficiently loaded on the fly when needed.
 
 #### Loading
@@ -43,6 +43,7 @@ Similarly, the processor should be loaded with the same target language
 ```python
 from transformers import AutoProcessor, Wav2Vec2ForCTC
 
+
 model_id = "facebook/mms-1b-all"
 target_lang = "fra"
 
@@ -50,19 +51,21 @@ processor = AutoProcessor.from_pretrained(model_id, target_lang=target_lang)
 model = Wav2Vec2ForCTC.from_pretrained(model_id, target_lang=target_lang, ignore_mismatched_sizes=True, device_map="auto")
 ```
 
-You can safely ignore a warning such as:
-
-```text
-Some weights of Wav2Vec2ForCTC were not initialized from the model checkpoint at facebook/mms-1b-all and are newly initialized because the shapes did not match:
-- lm_head.bias: found shape torch.Size([154]) in the checkpoint and torch.Size([314]) in the model instantiated
-- lm_head.weight: found shape torch.Size([154, 1280]) in the checkpoint and torch.Size([314, 1280]) in the model instantiated
-You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
-```
+> [!TIP]
+> You can safely ignore a warning such as:
+>
+> ```text
+> Some weights of Wav2Vec2ForCTC were not initialized from the model checkpoint at facebook/mms-1b-all and are newly initialized because the shapes did not match:
+> - lm_head.bias: found shape torch.Size([154]) in the checkpoint and torch.Size([314]) in the model instantiated
+> - lm_head.weight: found shape torch.Size([154, 1280]) in the checkpoint and torch.Size([314, 1280]) in the model instantiated
+> You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+> ```
 
 If you want to use the ASR pipeline, you can load your chosen target language as such:
 
 ```python
 from transformers import pipeline
+
 
 model_id = "facebook/mms-1b-all"
 target_lang = "fra"
@@ -77,6 +80,7 @@ First, we load audio data in different languages using the [Datasets](https://gi
 
 ```python
 from datasets import Audio, load_dataset
+
 
 # English
 stream_data = load_dataset("mozilla-foundation/common_voice_13_0", "en", split="test", streaming=True)
@@ -95,6 +99,7 @@ Next, we load the model and processor
 
 from transformers import AutoProcessor, Wav2Vec2ForCTC
 
+
 model_id = "facebook/mms-1b-all"
 
 processor = AutoProcessor.from_pretrained(model_id)
@@ -102,7 +107,7 @@ model = Wav2Vec2ForCTC.from_pretrained(model_id, device_map="auto")
 ```
 
 Now we process the audio data, pass the processed audio data to the model and transcribe the model output,
-just like we usually do for [Wav2Vec2ForCTC](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForCTC).
+just like we usually do for [Wav2Vec2ForCTC](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForCTC).
 
 ```py
 inputs = processor(en_sample, sampling_rate=16_000, return_tensors="pt").to(model.device)
@@ -116,7 +121,7 @@ transcription = processor.decode(ids)
 ```
 
 We can now keep the same model in memory and simply switch out the language adapters by
-calling the convenient [load_adapter()](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForCTC.load_adapter) function for the model and [set_target_lang()](/docs/transformers/v5.25.0/en/model_doc/wav2vec2#transformers.Wav2Vec2CTCTokenizer.set_target_lang) for the tokenizer.
+calling the convenient [load_adapter()](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2ForCTC.load_adapter) function for the model and [set_target_lang()](/docs/transformers/v5.27.0/en/model_doc/wav2vec2#transformers.Wav2Vec2CTCTokenizer.set_target_lang) for the tokenizer.
 We pass the target language as an input - `"fra"` for French.
 
 ```py
@@ -169,6 +174,7 @@ import torch
 
 from transformers import VitsModel, VitsTokenizer, set_seed
 
+
 tokenizer = VitsTokenizer.from_pretrained("facebook/mms-tts-eng")
 model = VitsModel.from_pretrained("facebook/mms-tts-eng", device_map="auto")
 
@@ -187,6 +193,7 @@ The resulting waveform can be saved as a `.wav` file:
 ```python
 import scipy
 
+
 scipy.io.wavfile.write("synthesized_speech.wav", rate=model.config.sampling_rate, data=waveform)
 ```
 
@@ -194,6 +201,7 @@ Or displayed in a Jupyter Notebook / Google Colab:
 
 ```python
 from IPython.display import Audio
+
 
 Audio(waveform, rate=model.config.sampling_rate)
 ```
@@ -206,6 +214,7 @@ the pre-trained `tokenizer`:
 
 ```python
 from transformers import VitsTokenizer
+
 
 tokenizer = VitsTokenizer.from_pretrained("facebook/mms-tts-eng")
 print(tokenizer.is_uroman)
@@ -232,6 +241,7 @@ import subprocess
 import torch
 
 from transformers import VitsModel, VitsTokenizer, set_seed
+
 
 tokenizer = VitsTokenizer.from_pretrained("facebook/mms-tts-kor")
 model = VitsModel.from_pretrained("facebook/mms-tts-kor", device_map="auto")
@@ -274,6 +284,7 @@ import torch
 
 from transformers import VitsModel, VitsTokenizer, set_seed
 
+
 tokenizer = VitsTokenizer.from_pretrained("facebook/mms-tts-eng")
 model = VitsModel.from_pretrained("facebook/mms-tts-eng", device_map="auto")
 
@@ -308,6 +319,7 @@ Next, we load a couple of audio samples via `datasets`. Make sure that the audio
 ```python
 from datasets import Audio, load_dataset
 
+
 # English
 stream_data = load_dataset("mozilla-foundation/common_voice_13_0", "en", split="test", streaming=True)
 stream_data = stream_data.cast_column("audio", Audio(sampling_rate=16000))
@@ -324,6 +336,7 @@ Next, we load the model and processor
 ```python
 
 from transformers import AutoFeatureExtractor, Wav2Vec2ForSequenceClassification
+
 
 model_id = "facebook/mms-lid-126"
 
@@ -366,10 +379,11 @@ processor.id2label.values()
 Pretrained models are available for two different sizes - [300M](https://huggingface.co/facebook/mms-300m) ,
 [1Bil](https://huggingface.co/facebook/mms-1b).
 
-The MMS for ASR architecture is based on the Wav2Vec2 model, refer to [Wav2Vec2's documentation page](./wav2vec2) for further
-details on how to finetune with models for various downstream tasks.
+> [!TIP]
+> The MMS for ASR architecture is based on the Wav2Vec2 model, refer to [Wav2Vec2's documentation page](./wav2vec2) for further
+> details on how to finetune with models for various downstream tasks.
+>
+> MMS-TTS uses the same model architecture as VITS, refer to [VITS's documentation page](./vits) for API reference.
 
-MMS-TTS uses the same model architecture as VITS, refer to [VITS's documentation page](./vits) for API reference.
-
-### Llama4
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/llama4.md
+### Moonshine
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/moonshine.md

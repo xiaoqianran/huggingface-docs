@@ -1,6 +1,6 @@
 # Machine learning apps
 
-[Gradio](https://www.gradio.app/), a fast and easy library for building and sharing machine learning apps, is integrated with [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) to quickly create a simple interface for inference.
+[Gradio](https://www.gradio.app/), a fast and easy library for building and sharing machine learning apps, is integrated with [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) to quickly create a simple interface for inference.
 
 Before you begin, make sure Gradio is installed.
 
@@ -8,7 +8,7 @@ Before you begin, make sure Gradio is installed.
 !pip install gradio
 ```
 
-Create a pipeline for your task, and then pass it to Gradio's [Interface.from_pipeline](https://www.gradio.app/docs/gradio/interface#interface-from_pipeline) function to create the interface. Gradio automatically determines the appropriate input and output components for a [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline).
+Create a pipeline for your task, and then pass it to Gradio's [Interface.from_pipeline](https://www.gradio.app/docs/gradio/interface#interface-from_pipeline) function to create the interface. Gradio automatically determines the appropriate input and output components for a [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline).
 
 Add [launch](https://www.gradio.app/main/docs/gradio/blocks#blocks-launch) to create a web server and start up the app.
 
@@ -28,12 +28,7 @@ gr.Interface.from_pipeline(pipeline).launch(share=True)
 
 The Space below is created with the code above and hosted on Spaces.
 
-<iframe
- src="https://stevhliu-gradio-pipeline-demo.hf.space"
- frameborder="0"
- width="850"
- height="850"
->
+[https://stevhliu-gradio-pipeline-demo.hf.space](https://stevhliu-gradio-pipeline-demo.hf.space)
 
-### torch.compile for training
-https://huggingface.co/docs/transformers/v5.25.0/torch_compile.md
+### Web server inference
+https://huggingface.co/docs/transformers/v5.27.0/pipeline_webserver.md

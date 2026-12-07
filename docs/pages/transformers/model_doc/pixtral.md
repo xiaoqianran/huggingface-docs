@@ -2,16 +2,17 @@
 
 [Pixtral](https://huggingface.co/papers/2410.07073) is a multimodal model trained to understand natural images and documents. It accepts images in their natural resolution and aspect ratio without resizing or padding due to its 2D RoPE embeddings. In addition, Pixtral has a long 128K token context window for processing a large number of images. Pixtral couples a 400M vision encoder with a 12B Mistral Nemo decoder.
 
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/pixtral_architecture.webp"
-alt="drawing" width="600"/>
+![drawing](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/pixtral_architecture.webp)
 
- Pixtral architecture. Taken from the blog post. 
+Pixtral architecture. Taken from the [blog post.](https://mistral.ai/news/pixtral-12b/)
 
 You can find all the original Pixtral checkpoints under the [Mistral AI](https://huggingface.co/mistralai/models?search=pixtral) organization.
 
 > [!TIP]
 > This model was contributed by [amyeroberts](https://huggingface.co/amyeroberts) and [ArthurZ](https://huggingface.co/ArthurZ).
 > Click on the Pixtral models in the right sidebar for more examples of how to apply Pixtral to different vision and language tasks.
+
+**Option: AutoModel**
 
 ```python
 import torch
@@ -50,6 +51,7 @@ import torch
 from PIL import Image
 
 from transformers import AutoProcessor, BitsAndBytesConfig, LlavaForConditionalGeneration
+
 
 model_id = "mistral-community/pixtral-12b"
 
@@ -95,7 +97,7 @@ print(output)
 
 ## Notes
 
-- Pixtral uses [PixtralVisionModel](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralVisionModel) as the vision encoder and [MistralForCausalLM](/docs/transformers/v5.25.0/en/model_doc/mistral#transformers.MistralForCausalLM)  for its language decoder.
+- Pixtral uses [PixtralVisionModel](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralVisionModel) as the vision encoder and [MistralForCausalLM](/docs/transformers/v5.27.0/en/model_doc/mistral#transformers.MistralForCausalLM)  for its language decoder.
 - The model internally replaces `[IMG]` token placeholders with image embeddings.
 
     ```py
@@ -112,7 +114,7 @@ print(output)
 transformers.PixtralVisionConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, hidden_size: int = 1024, intermediate_size: int = 4096, num_hidden_layers: int = 24, num_attention_heads: int = 16, num_channels: int = 3, image_size: int | list[int] | tuple[int, int] = 1024, patch_size: int | list[int] | tuple[int, int] = 16, hidden_act: str = 'gelu', attention_dropout: float | int = 0.0, rope_parameters: transformers.modeling_rope_utils.RopeParameters | dict | None = None, initializer_range: float = 0.02)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/configuration_pixtral.py#L24)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/configuration_pixtral.py#L24)
 
 **Parameters:**
 
@@ -142,8 +144,8 @@ This is the configuration class to store the configuration of a PixtralVisionMod
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [mistral-labs/pixtral-12b](https://huggingface.co/mistral-labs/pixtral-12b)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 Example:
 
@@ -168,7 +170,7 @@ Example:
 transformers.MistralCommonBackend(tokenizer_path: str | os.PathLike | pathlib.Path, mode: str | ValidationMode = 'test', model_max_length: int = 1000000000000000019884624838656, padding_side: str = 'left', truncation_side: str = 'right', model_input_names: list[str] | None = None, clean_up_tokenization_spaces: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L194)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L194)
 
 Class to wrap `mistral-common` tokenizers.
 
@@ -199,7 +201,7 @@ If you have suggestions to improve this class, please open an issue on the [mist
 add_special_tokens(special_tokens_dict: dict[str, str | tokenizers.AddedToken | collections.abc.Sequence[str | tokenizers.AddedToken]], replace_extra_special_tokens: bool = True)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1679)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1679)
 
 `MistralCommonBackend` does not implement `add_special_tokens` by design.
 
@@ -211,7 +213,7 @@ If you would like this behaviour to be implemented, please open an issue in the 
 add_tokens(special_tokens_dict: dict[str, str | tokenizers.AddedToken | collections.abc.Sequence[str | tokenizers.AddedToken]], replace_extra_special_tokens: bool = True)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1691)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1691)
 
 `MistralCommonBackend` does not implement `add_special_tokens` by design.
 
@@ -223,7 +225,7 @@ If you would like this behaviour to be implemented, please open an issue in the 
 apply_chat_template(conversation: list[dict[str, str]] | list[list[dict[str, str]]], tools: list[dict | collections.abc.Callable] | None = None, add_generation_prompt: bool = False, continue_final_message: bool = False, tokenize: bool = True, padding: bool | str | transformers.utils.generic.PaddingStrategy = False, truncation: bool = False, max_length: int | None = None, return_tensors: str | transformers.utils.generic.TensorType | None = None, return_dict: bool = True, reasoning_effort: ReasoningEffort | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1038)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1038)
 
 **Parameters:**
 
@@ -237,13 +239,13 @@ continue_final_message (bool, *optional*) : If this is set, the chat will be for
 
 tokenize (`bool`, defaults to `True`) : Whether to tokenize the output. If `False`, the output will be a string.
 
-padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*, defaults to `False`) : Select a strategy to pad the returned sequences (according to the model's padding side and padding index) among:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence if provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'` (default): No padding (i.e., can output a batch with sequences of different lengths).
+padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*, defaults to `False`) : Select a strategy to pad the returned sequences (according to the model's padding side and padding index) among:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence if provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'` (default): No padding (i.e., can output a batch with sequences of different lengths).
 
 truncation (`bool`, defaults to `False`) : Whether to truncate sequences at the maximum length. Has no effect if tokenize is `False`.
 
 max_length (`int`, *optional*) : Maximum length (in tokens) to use for padding or truncation. Has no effect if tokenize is `False`. If not specified, the tokenizer's `max_length` attribute will be used as a default.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Has no effect if tokenize is `False`. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Has no effect if tokenize is `False`. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects.
 
 return_dict (`bool`, defaults to `False`) : Whether to return a dictionary with named outputs. Has no effect if tokenize is `False`. If at least one conversation contains an image, its pixel values will be returned in the `pixel_values` key and image sizes in the `image_sizes` key.
 
@@ -264,7 +266,7 @@ ids.
 batch_decode(sequences: typing.Union[list[int], list[list[int]], numpy.ndarray, ForwardRef('torch.Tensor')], skip_special_tokens: bool = False, clean_up_tokenization_spaces: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L512)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L512)
 
 **Parameters:**
 
@@ -291,7 +293,7 @@ so you can use `decode` directly instead of `batch_decode`.
 build_inputs_with_special_tokens(token_ids_0: list[int], token_ids_1: None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1284)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1284)
 
 **Parameters:**
 
@@ -315,7 +317,7 @@ This method dynamically builds inputs based on the tokenizer's `mode`:
 convert_added_tokens(obj: tokenizers.AddedToken | typing.Any, save: bool = False, add_type_field: bool = True)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1704)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1704)
 
 `MistralCommonBackend` does not implement `convert_added_tokens` by design.
 
@@ -327,7 +329,7 @@ If you would like this behaviour to be implemented, please open an issue in the 
 create_token_type_ids_from_sequences(token_ids_0: list[int], token_ids_1: None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1313)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1313)
 
 **Parameters:**
 
@@ -349,7 +351,7 @@ Kept to match Transformers' implementation.
 decode(token_ids: typing.Union[int, list[int], list[list[int]], numpy.ndarray, ForwardRef('torch.Tensor')], skip_special_tokens: bool = False, clean_up_tokenization_spaces: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L475)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L475)
 
 **Parameters:**
 
@@ -375,7 +377,7 @@ tokens and clean up tokenization spaces.
 encode(text: str | list[int], text_pair: None = None, add_special_tokens: bool = True, padding: bool | str | transformers.utils.generic.PaddingStrategy = False, truncation: bool | str | transformers.tokenization_utils_base.TruncationStrategy | None = None, max_length: int | None = None, stride: int = 0, pad_to_multiple_of: int | None = None, padding_side: str | None = None, return_tensors: str | transformers.utils.generic.TensorType | None = None, verbose: bool = True, return_offsets_mapping: typing.Literal[False] = False, split_special_tokens: typing.Literal[False] = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L378)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L378)
 
 **Parameters:**
 
@@ -385,9 +387,9 @@ text_pair (`None`, *optional*) : Not supported by `MistralCommonBackend.encode`.
 
 add_special_tokens (`bool`, *optional*, defaults to `True`) : Whether or not to add special tokens when encoding the sequences. This will use the underlying `PretrainedTokenizerBase.build_inputs_with_special_tokens` function, which defines which tokens are automatically added to the input ids. This is useful if you want to add `bos` or `eos` tokens automatically. When Tokenizer is loading with `finetuning` mode it adds both `bos` and `eos`. Else, for "test" mode it only adds `bos`.
 
-padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*, defaults to `False`) : Activates and controls padding. Accepts the following values:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence is provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'` (default): No padding (i.e., can output a batch with sequences of different lengths).
+padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*, defaults to `False`) : Activates and controls padding. Accepts the following values:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence is provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'` (default): No padding (i.e., can output a batch with sequences of different lengths).
 
-truncation (`bool`, `str` or [TruncationStrategy](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*, defaults to `False`) : Activates and controls truncation. Accepts the following values:  - `True` or `'longest_first'`: Truncate to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_truncate'` (default): No truncation (i.e., can output batch with sequence lengths greater than the model maximum admissible input size).
+truncation (`bool`, `str` or [TruncationStrategy](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*, defaults to `False`) : Activates and controls truncation. Accepts the following values:  - `True` or `'longest_first'`: Truncate to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_truncate'` (default): No truncation (i.e., can output batch with sequence lengths greater than the model maximum admissible input size).
 
 max_length (`int`, *optional*) : Controls the maximum length to use by one of the truncation/padding parameters.  If left unset or set to `None`, this will use the predefined model maximum length if a maximum length is required by one of the truncation/padding parameters. If the model has no specific maximum input length (like XLNet) truncation/padding to a maximum length will be deactivated.
 
@@ -397,7 +399,7 @@ pad_to_multiple_of (`int`, *optional*) : If set will pad the sequence to a multi
 
 padding_side (`str`, *optional*) : The side on which the model should have padding applied. Should be selected between ['right', 'left']. Default value is picked from the class attribute of the same name.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors instead of list of python integers. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. 
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors instead of list of python integers. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. 
 
 - ****kwargs** : Not supported by `MistralCommonBackend.encode`. Will raise an error if used.
 
@@ -413,7 +415,7 @@ Converts a string to a sequence of ids (integer), using the tokenizer and vocabu
 from_pretrained(pretrained_model_name_or_path: str | os.PathLike, *init_inputs, mode: str | ValidationMode = 'test', cache_dir: str | os.PathLike | None = None, force_download: bool = False, local_files_only: bool = False, token: str | bool | None = None, revision: str = 'main', model_max_length: int = 1000000000000000019884624838656, padding_side: str = 'left', truncation_side: str = 'right', model_input_names: list[str] | None = None, clean_up_tokenization_spaces: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1437)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1437)
 
 **Parameters:**
 
@@ -452,7 +454,7 @@ tokenizer.
 get_chat_template(chat_template: str | None = None, tools: list[dict] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1713)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1713)
 
 `MistralCommonBackend` does not implement `get_chat_template` by design as `mistral-common` does not use chat templates.
 
@@ -462,7 +464,7 @@ get_chat_template(chat_template: str | None = None, tools: list[dict] | None = N
 get_special_tokens_mask(token_ids_0: list[int], token_ids_1: None = None, already_has_special_tokens: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L691)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L691)
 
 **Parameters:**
 
@@ -485,7 +487,7 @@ special tokens using the tokenizer `prepare_for_model` or `encode_plus` methods.
 get_vocab()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L352)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L352)
 
 **Returns:** `Dict[str, int]`
 
@@ -502,7 +504,7 @@ string due to partial UTF-8 byte sequences being converted to �.
 num_special_tokens_to_add(pair: typing.Literal[False] = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1337)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1337)
 
 **Parameters:**
 
@@ -514,8 +516,9 @@ Number of special tokens added to sequences.
 
 Returns the number of added tokens when encoding a sequence with special tokens.
 
-This encodes a dummy input and checks the number of added tokens, and is therefore not efficient. Do not put
-this inside your training loop.
+> [!TIP]
+> This encodes a dummy input and checks the number of added tokens, and is therefore not efficient. Do not put
+> this inside your training loop.
 
 #### prepare_for_model[[transformers.MistralCommonBackend.prepare_for_model]]
 
@@ -523,7 +526,7 @@ this inside your training loop.
 prepare_for_model(ids: list[int], pair_ids: None = None, add_special_tokens: bool = True, padding: bool | str | transformers.utils.generic.PaddingStrategy = False, truncation: bool | str | transformers.tokenization_utils_base.TruncationStrategy | None = None, max_length: int | None = None, stride: int = 0, pad_to_multiple_of: int | None = None, padding_side: str | None = None, return_tensors: str | transformers.utils.generic.TensorType | None = None, return_token_type_ids: bool | None = None, return_attention_mask: bool | None = None, return_overflowing_tokens: bool = False, return_special_tokens_mask: bool = False, return_length: bool = False, verbose: bool = True, prepend_batch_axis: bool = False, return_offsets_mapping: typing.Literal[False] = False, split_special_tokens: typing.Literal[False] = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L844)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L844)
 
 **Parameters:**
 
@@ -533,9 +536,9 @@ pair_ids (`None`, *optional*) : Not supported by `MistralCommonBackend`. Kept to
 
 add_special_tokens (`bool`, *optional*, defaults to `True`) : Whether or not to add special tokens when encoding the sequences. This will use the underlying `PretrainedTokenizerBase.build_inputs_with_special_tokens` function, which defines which tokens are automatically added to the input ids. This is useful if you want to add `bos` or `eos` tokens automatically. When Tokenizer is loading with `finetuning` mode it adds both `bos` and `eos`. Else, for "test" mode it only adds `bos`.
 
-padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*, defaults to `False`) : Activates and controls padding. Accepts the following values:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence is provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'` (default): No padding (i.e., can output a batch with sequences of different lengths).
+padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*, defaults to `False`) : Activates and controls padding. Accepts the following values:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence is provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'` (default): No padding (i.e., can output a batch with sequences of different lengths).
 
-truncation (`bool`, `str` or [TruncationStrategy](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*, defaults to `False`) : Activates and controls truncation. Accepts the following values:  - `True` or `'longest_first'`: Truncate to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_truncate'` (default): No truncation (i.e., can output batch with sequence lengths greater than the model maximum admissible input size).
+truncation (`bool`, `str` or [TruncationStrategy](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*, defaults to `False`) : Activates and controls truncation. Accepts the following values:  - `True` or `'longest_first'`: Truncate to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_truncate'` (default): No truncation (i.e., can output batch with sequence lengths greater than the model maximum admissible input size).
 
 max_length (`int`, *optional*) : Controls the maximum length to use by one of the truncation/padding parameters.  If left unset or set to `None`, this will use the predefined model maximum length if a maximum length is required by one of the truncation/padding parameters. If the model has no specific maximum input length (like XLNet) truncation/padding to a maximum length will be deactivated.
 
@@ -545,7 +548,7 @@ pad_to_multiple_of (`int`, *optional*) : If set will pad the sequence to a multi
 
 padding_side (`str`, *optional*) : The side on which the model should have padding applied. Should be selected between ['right', 'left']. Default value is picked from the class attribute of the same name.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors instead of list of python integers. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. 
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors instead of list of python integers. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. 
 
 return_token_type_ids (`bool`, *optional*) : Whether to return token type IDs. For `MistralCommonBackend` it returns a list of zeros of the sequence length as only one sequence is supported.  [What are token type IDs?](../glossary#token-type-ids)
 
@@ -565,9 +568,9 @@ split_special_tokens (`Literal[False]`, *optional*) : False, kept to match Trans
 
 - ****kwargs** : passed to the `self.tokenize()` method
 
-**Returns:** [BatchEncoding](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.BatchEncoding)
+**Returns:** [BatchEncoding](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.BatchEncoding)
 
-A [BatchEncoding](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.BatchEncoding) with the following fields:
+A [BatchEncoding](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.BatchEncoding) with the following fields:
 
 - **input_ids** -- List of token ids to be fed to a model.
 
@@ -596,7 +599,7 @@ manages a moving window (with user defined stride) for overflowing tokens.
 save_chat_templates(save_directory: str | os.PathLike, tokenizer_config: dict, filename_prefix: str | None, save_jinja_files: bool)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1718)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1718)
 
 `MistralCommonBackend` does not implement `save_chat_templates` by design as `mistral-common` does not use chat templates.
 
@@ -606,7 +609,7 @@ save_chat_templates(save_directory: str | os.PathLike, tokenizer_config: dict, f
 save_pretrained(save_directory: str | os.PathLike | pathlib.Path, push_to_hub: bool = False, token: str | bool | None = None, commit_message: str | None = None, repo_id: str | None = None, private: bool | None = None, save_format: str | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1552)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1552)
 
 **Parameters:**
 
@@ -643,7 +646,7 @@ the original tokenizer file (e.g. `tekken.json`) is written to
 save_vocabulary(save_directory: str, filename_prefix: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L1729)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L1729)
 
 `MistralCommonBackend` does not implement `save_vocabulary` by design.
 
@@ -655,7 +658,7 @@ This is because `mistral-common` is configured by one tokenizer file. If you'd l
 tokenize(text: str, return_offsets_mapping: typing.Literal[False] = False, split_special_tokens: typing.Literal[False] = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L645)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L645)
 
 **Parameters:**
 
@@ -681,7 +684,7 @@ Split in words for word-based vocabulary or sub-words for sub-word-based vocabul
 truncate_sequences(ids: list[int], pair_ids: None = None, num_tokens_to_remove: int = 0, truncation_strategy: str | transformers.tokenization_utils_base.TruncationStrategy = 'longest_first', stride: int = 0, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/tokenization_mistral_common.py#L974)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/tokenization_mistral_common.py#L974)
 
 **Parameters:**
 
@@ -691,7 +694,7 @@ pair_ids (`None`, *optional*) : Not supported by `MistralCommonBackend`. Kept to
 
 num_tokens_to_remove (`int`, *optional*, defaults to 0) : Number of tokens to remove using the truncation strategy.
 
-truncation_strategy (`str` or [TruncationStrategy](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*, defaults to `'longest_first'`) : The strategy to follow for truncation. Can be:  - `'longest_first'`: Truncate to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `'do_not_truncate'` (default): No truncation (i.e., can output batch with sequence lengths greater than the model maximum admissible input size).
+truncation_strategy (`str` or [TruncationStrategy](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*, defaults to `'longest_first'`) : The strategy to follow for truncation. Can be:  - `'longest_first'`: Truncate to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `'do_not_truncate'` (default): No truncation (i.e., can output batch with sequence lengths greater than the model maximum admissible input size).
 
 stride (`int`, *optional*, defaults to 0) : If set to a positive number, the overflowing tokens returned will contain some tokens from the main sequence returned. The value of this argument defines the number of additional tokens.
 
@@ -710,15 +713,15 @@ Truncates a sequence pair in-place following the strategy.
 transformers.PixtralVisionModel(config: PixtralVisionConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/modeling_pixtral.py#L378)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/modeling_pixtral.py#L378)
 
 **Parameters:**
 
-config ([PixtralVisionConfig](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([PixtralVisionConfig](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 The bare Pixtral Model outputting raw hidden-states without any specific head on top.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -732,25 +735,26 @@ and behavior.
 forward(pixel_values: Tensor, image_sizes: typing.Optional[torch.Tensor] = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/modeling_pixtral.py#L401)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/modeling_pixtral.py#L401)
 
 **Parameters:**
 
-pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [PixtralImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralImageProcessor). See [PixtralImageProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details ([PixtralProcessor](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralProcessor) uses [PixtralImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralImageProcessor) for processing images).
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [PixtralImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralImageProcessor). See [PixtralImageProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details ([PixtralProcessor](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralProcessor) uses [PixtralImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralImageProcessor) for processing images).
 
 image_sizes (`torch.Tensor` of shape `(batch_size, 2)`, *optional*) : The sizes of the images in the batch, being (height, width) for each image.
 
-**Returns:** [BaseModelOutputWithPooling](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or `tuple(torch.Tensor)`
+**Returns:** [BaseModelOutputWithPooling](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or `tuple(torch.Tensor)`
 
-A [BaseModelOutputWithPooling](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or a tuple of
+A [BaseModelOutputWithPooling](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([PixtralVisionConfig](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralVisionConfig)) and inputs.
+elements depending on the configuration ([PixtralVisionConfig](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralVisionConfig)) and inputs.
 
-The [PixtralVisionModel](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralVisionModel) forward method, overrides the `__call__` special method.
+The [PixtralVisionModel](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralVisionModel) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **pooler_output** (`torch.Tensor` of shape `(batch_size, hidden_size)`) -- Last layer hidden-state of the first token of the sequence (classification token) after further processing
@@ -775,7 +779,7 @@ the latter silently ignores them.
 transformers.PixtralImageProcessor(**kwargs: *<class 'transformers.models.pixtral.image_processing_pixtral.PixtralImageProcessorKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/image_processing_pixtral.py#L99)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/image_processing_pixtral.py#L99)
 
 **Parameters:**
 
@@ -829,7 +833,7 @@ Constructs a PixtralImageProcessor image processor.
 preprocess(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor']], **kwargs: *<class 'transformers.models.pixtral.image_processing_pixtral.PixtralImageProcessorKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/image_processing_pixtral.py#L118)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/image_processing_pixtral.py#L118)
 
 **Parameters:**
 
@@ -891,7 +895,7 @@ patch_size (`Union[dict[str, *kwargs*, int], int]` *optional*, defaults to `{"he
 transformers.PixtralImageProcessorPil(**kwargs: *<class 'transformers.models.pixtral.image_processing_pil_pixtral.PixtralImageProcessorKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/image_processing_pil_pixtral.py#L107)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/image_processing_pil_pixtral.py#L107)
 
 **Parameters:**
 
@@ -945,7 +949,7 @@ Constructs a PixtralImageProcessor image processor.
 preprocess(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor']], **kwargs: *<class 'transformers.models.pixtral.image_processing_pil_pixtral.PixtralImageProcessorKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/image_processing_pil_pixtral.py#L126)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/image_processing_pil_pixtral.py#L126)
 
 **Parameters:**
 
@@ -1007,7 +1011,7 @@ patch_size (`Union[dict[str, *kwargs*, int], int]` *optional*, defaults to `{"he
 transformers.PixtralProcessor(image_processor = None, tokenizer = None, patch_size: int = 16, spatial_merge_size: int = 1, chat_template = None, image_token = '[IMG]', image_break_token = '[IMG_BREAK]', image_end_token = '[IMG_END]', **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/pixtral/processing_pixtral.py#L39)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/pixtral/processing_pixtral.py#L39)
 
 **Parameters:**
 
@@ -1029,8 +1033,8 @@ image_end_token (`str`, *optional*, defaults to `"[IMG_END]"`) : Special token u
 
 Constructs a PixtralProcessor which wraps a image processor and a tokenizer into a single processor.
 
-[PixtralProcessor](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralProcessor) offers all the functionalities of [PixtralImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralImageProcessor) and [MistralCommonBackend](/docs/transformers/v5.25.0/en/model_doc/mixtral#transformers.MistralCommonBackend). See the
-[~PixtralImageProcessor](/docs/transformers/v5.25.0/en/model_doc/pixtral#transformers.PixtralImageProcessor) and [~MistralCommonBackend](/docs/transformers/v5.25.0/en/model_doc/mixtral#transformers.MistralCommonBackend) for more information.
+[PixtralProcessor](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralProcessor) offers all the functionalities of [PixtralImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralImageProcessor) and [MistralCommonBackend](/docs/transformers/v5.27.0/en/model_doc/mixtral#transformers.MistralCommonBackend). See the
+[~PixtralImageProcessor](/docs/transformers/v5.27.0/en/model_doc/pixtral#transformers.PixtralImageProcessor) and [~MistralCommonBackend](/docs/transformers/v5.27.0/en/model_doc/mixtral#transformers.MistralCommonBackend) for more information.
 
 #### __call__[[transformers.PixtralProcessor.__call__]]
 
@@ -1038,7 +1042,7 @@ Constructs a PixtralProcessor which wraps a image processor and a tokenizer into
 __call__(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor'], NoneType] = None, text: str | list[str] | list[list[str]] | None = None, videos: typing.Union[list['PIL.Image.Image'], numpy.ndarray, ForwardRef('torch.Tensor'), list[numpy.ndarray], list['torch.Tensor'], list[list['PIL.Image.Image']], list[list[numpy.ndarray]], list[list['torch.Tensor']], transformers.video_utils.URL, list[transformers.video_utils.URL], list[list[transformers.video_utils.URL]], transformers.video_utils.Path, list[transformers.video_utils.Path], list[list[transformers.video_utils.Path]], NoneType] = None, audio: typing.Union[numpy.ndarray, ForwardRef('torch.Tensor'), collections.abc.Sequence[numpy.ndarray], collections.abc.Sequence['torch.Tensor'], NoneType] = None, **kwargs: *<class 'transformers.processing_utils.ProcessingKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L737)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L738)
 
 **Parameters:**
 
@@ -1054,9 +1058,9 @@ return_mm_token_type_ids (`bool`, *kwargs*) : Whether to return multimodal token
 
 return_text_replacement_offsets (`bool`, *kwargs*) : Whether to return character offsets for each multimodal placeholder and its replacement.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
 
-- ****kwargs** ([ProcessingKwargs](/docs/transformers/v5.25.0/en/main_classes/processors#transformers.ProcessingKwargs), *optional*) : Additional processing options for each modality (text, images, videos, audio). Model-specific parameters are listed above; see the TypedDict class for the complete list of supported arguments.
+- ****kwargs** ([ProcessingKwargs](/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessingKwargs), *optional*) : Additional processing options for each modality (text, images, videos, audio). Model-specific parameters are listed above; see the TypedDict class for the complete list of supported arguments.
 
-### Granite4Vision
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/granite4_vision.md
+### PP-DocLayoutV2
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/pp_doclayout_v2.md

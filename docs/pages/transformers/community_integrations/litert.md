@@ -8,6 +8,8 @@ Export a Transformers model with [litert-torch](https://github.com/google-ai-edg
 pip install litert-torch
 ```
 
+**Option: CLI (LLM)**
+
 `export_hf` loads a language model from the Hub, quantizes the weights to int8 by default, and writes `model.litertlm`.
 
 ```bash
@@ -15,6 +17,8 @@ litert-torch export_hf \
     --model="HuggingFaceTB/SmolLM2-135M-Instruct" \
     --output_dir="./smollm2_litertlm"
 ```
+
+**Option: Python (any model)**
 
 `litert_torch.convert` traces a model with sample inputs and exports a `.tflite` file. The returned object also runs it, so the export can be checked in place.
 
@@ -37,9 +41,9 @@ print(tokenizer.decode(outputs["logits"][0, mask_index].argmax()))  # capital
 
 ## Transformers integration
 
-1. [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) loads the model weights in safetensors format.
+1. [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) loads the model weights in safetensors format.
 2. litert-torch runs [torch.export](https://docs.pytorch.org/docs/stable/export.html) and lowers the graph to LiteRT operators. `export_hf` adds the KV cache, prefill and decode signatures, and int8 quantization.
-3. [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer) loads the tokenizer. `export_hf` packs it and the chat template into the `.litertlm` file.
+3. [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer) loads the tokenizer. `export_hf` packs it and the chat template into the `.litertlm` file.
 4. At runtime, `.tflite` runs on LiteRT and `.litertlm` on LiteRT-LM, from Kotlin, Swift, C++, or Python (`ai-edge-litert` and `litert-lm-api`). The older `tflite-runtime` wheels stop at Python 3.11.
 
 > [!NOTE]
@@ -50,5 +54,5 @@ print(tokenizer.decode(outputs["logits"][0, mask_index].argmax()))  # capital
 - [LiteRT](https://ai.google.dev/edge/litert) and [LiteRT-LM](https://ai.google.dev/edge/litert-lm) docs
 - [Convert PyTorch models](https://ai.google.dev/edge/litert/conversion/pytorch/overview) and [GenAI models](https://ai.google.dev/edge/litert/conversion/pytorch/genai) guides
 
-### Building a compatible model backend for inference
-https://huggingface.co/docs/transformers/v5.25.0/community_integrations/transformers_as_backend.md
+### llama.cpp
+https://huggingface.co/docs/transformers/v5.27.0/community_integrations/llama_cpp.md

@@ -35,7 +35,7 @@ processed_video = processor(video, return_tensors="pt")
 
 Built-in video processors use [torchvision](https://pytorch.org/vision/stable/index.html) for batched resizing, rescaling, and normalization. Install PyTorch and torchvision to use them. Unlike image processors, built-in video processors do not provide a PIL backend.
 
-[AutoVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoVideoProcessor) selects the `torchvision` backend by default. You can also request it explicitly and inspect the loaded processor's `backend` attribute.
+[AutoVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoVideoProcessor) selects the `torchvision` backend by default. You can also request it explicitly and inspect the loaded processor's `backend` attribute.
 
 ```python
 from transformers import AutoVideoProcessor
@@ -50,9 +50,9 @@ The `backend` argument selects the preprocessing implementation, not the video d
 
 ### Custom backends
 
-[BaseVideoProcessor](/docs/transformers/v5.25.0/en/main_classes/video_processor#transformers.BaseVideoProcessor) provides torchvision-based preprocessing. For a non-torchvision implementation, you can subclass [VideoProcessorMixin](/docs/transformers/v5.25.0/en/main_classes/video_processor#transformers.VideoProcessorMixin) and override `preprocess` to return a [BatchFeature](/docs/transformers/v5.25.0/en/main_classes/feature_extractor#transformers.BatchFeature) containing the inputs expected by the model.
+[BaseVideoProcessor](/docs/transformers/v5.27.0/en/main_classes/video_processor#transformers.BaseVideoProcessor) provides torchvision-based preprocessing. For a non-torchvision implementation, you can subclass [VideoProcessorMixin](/docs/transformers/v5.27.0/en/main_classes/video_processor#transformers.VideoProcessorMixin) and override `preprocess` to return a [BatchFeature](/docs/transformers/v5.27.0/en/main_classes/feature_extractor#transformers.BatchFeature) containing the inputs expected by the model.
 
-Register custom classes with [AutoVideoProcessor.register()](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoVideoProcessor.register), and use `video_processor_classes` to map backend names to classes. The example below assumes `NewCustomVideoProcessor` is defined with the preprocessing required by the LLaVA-OneVision checkpoint.
+Register custom classes with [AutoVideoProcessor.register()](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoVideoProcessor.register), and use `video_processor_classes` to map backend names to classes. The example below assumes `NewCustomVideoProcessor` is defined with the preprocessing required by the LLaVA-OneVision checkpoint.
 
 ```python
 from transformers import LlavaOnevisionConfig
@@ -69,7 +69,7 @@ Use `exist_ok=True` because `LlavaOnevisionConfig` is already registered. The su
 
 ### Save and reload
 
-[save_pretrained()](/docs/transformers/v5.25.0/en/main_classes/video_processor#transformers.VideoProcessorMixin.save_pretrained) saves the preprocessing configuration, not the backend mappings added with [AutoVideoProcessor.register()](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoVideoProcessor.register). In the same Python process, reload the saved processor with `backend="custom"`:
+[save_pretrained()](/docs/transformers/v5.27.0/en/main_classes/video_processor#transformers.VideoProcessorMixin.save_pretrained) saves the preprocessing configuration, not the backend mappings added with [AutoVideoProcessor.register()](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoVideoProcessor.register). In the same Python process, reload the saved processor with `backend="custom"`:
 
 ```python
 custom_processor.save_pretrained("./saved-video-processor")
@@ -82,9 +82,10 @@ Custom registrations apply to the current Python process. In a new process, defi
 
 The video processor can also sample video frames using the technique best suited for the given model. Sampling behavior is controlled with the `do_sample_frames` argument and can be configured through model-specific parameters such as `num_frames` or `fps` (the rate at which the video will be sampled). If the input video is given as a local path or URL (`str`), the processor will decode it automatically. To obtain metadata about the decoded video, such as sampled frame indices, original dimensions, duration, and fps, pass `return_metadata=True` to the processor.
 
-- Specifying `num_frames` does not guarantee the output will contain exactly that number of frames. Depending on the model, the sampler may enforce minimum or maximum frame limits.
-
-- The default decoder is [`torchcodec`](https://pypi.org/project/torchcodec/), which must be installed.
+> [!TIP]
+> - Specifying `num_frames` does not guarantee the output will contain exactly that number of frames. Depending on the model, the sampler may enforce minimum or maximum frame limits.
+>
+> - The default decoder is [`torchcodec`](https://pypi.org/project/torchcodec/), which must be installed.
 
 ```python
 import torch
@@ -129,7 +130,7 @@ print(processed_video_inputs.pixel_values_videos.shape)
 transformers.VideoProcessorMixin(**kwargs: *<class 'transformers.processing_utils.VideosKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L76)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L76)
 
 #### fetch_videos[[transformers.VideoProcessorMixin.fetch_videos]]
 
@@ -137,7 +138,7 @@ transformers.VideoProcessorMixin(**kwargs: *<class 'transformers.processing_util
 fetch_videos(video_url_or_urls: str | list[str] | list[list[str]], sample_indices_fn = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L556)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L556)
 
 Convert a single or a list of urls into the corresponding `np.array` objects.
 
@@ -150,7 +151,7 @@ returned.
 from_dict(video_processor_dict: dict[str, typing.Any], **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L427)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L427)
 
 **Parameters:**
 
@@ -171,7 +172,7 @@ Instantiates a type of `~video_processing_utils.VideoProcessorBase` from a Pytho
 from_json_file(json_file: str | os.PathLike)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L511)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L511)
 
 **Parameters:**
 
@@ -191,7 +192,7 @@ file of parameters.
 from_pretrained(pretrained_model_name_or_path: str | os.PathLike, cache_dir: str | os.PathLike | None = None, force_download: bool = False, local_files_only: bool = False, token: str | bool | None = None, revision: str = 'main', **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L138)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L138)
 
 **Parameters:**
 
@@ -205,7 +206,10 @@ proxies (`dict[str, str]`, *optional*) : A dictionary of proxy servers to use by
 
 token (`str` or `bool`, *optional*) : The token to use as HTTP bearer authorization for remote files. If `True`, or not specified, will use the token generated when running `hf auth login` (stored in `~/.huggingface`).
 
-revision (`str`, *optional*, defaults to `"main"`) : The specific model version to use. It can be a branch name, a tag name, or a commit id, since we use a git-based system for storing models and other artifacts on huggingface.co, so `revision` can be any identifier allowed by git.     To test a pull request you made on the Hub, you can pass `revision="refs/pr/<pr_number>"`.   
+revision (`str`, *optional*, defaults to `"main"`) : The specific model version to use. It can be a branch name, a tag name, or a commit id, since we use a git-based system for storing models and other artifacts on huggingface.co, so `revision` can be any identifier allowed by git.   
+
+> [!TIP]
+> To test a pull request you made on the Hub, you can pass `revision="refs/pr/<pr_number>"`.  
 
 return_unused_kwargs (`bool`, *optional*, defaults to `False`) : If `False`, then this function returns just the final video processor object. If `True`, then this functions returns a `Tuple(video_processor, unused_kwargs)` where *unused_kwargs* is a dictionary consisting of the key/value pairs whose keys are not video processor attributes: i.e., the part of `kwargs` which has not been used to update `video_processor` and is otherwise ignored.
 
@@ -248,7 +252,7 @@ assert unused_kwargs == {"foo": False}
 get_video_processor_dict(pretrained_model_name_or_path: str | os.PathLike, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L292)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L292)
 
 **Parameters:**
 
@@ -269,7 +273,7 @@ video processor of type `~video_processing_utils.VideoProcessorBase` using `from
 preprocess(videos: typing.Union[list['PIL.Image.Image'], numpy.ndarray, ForwardRef('torch.Tensor'), list[numpy.ndarray], list['torch.Tensor'], list[list['PIL.Image.Image']], list[list[numpy.ndarray]], list[list['torch.Tensor']], transformers.video_utils.URL, list[transformers.video_utils.URL], list[list[transformers.video_utils.URL]], transformers.video_utils.Path, list[transformers.video_utils.Path], list[list[transformers.video_utils.Path]]], **kwargs: *<class 'transformers.processing_utils.VideosKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L98)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L98)
 
 **Parameters:**
 
@@ -331,7 +335,7 @@ return_tensors (`Annotated[str | ~utils.generic.TensorType | None, None]`, *kwar
 register_for_auto_class(auto_class = 'AutoVideoProcessor')
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L530)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L530)
 
 **Parameters:**
 
@@ -340,7 +344,8 @@ auto_class (`str` or `type`, *optional*, defaults to `"AutoVideoProcessor "`) : 
 Register this class with a given auto class. This should only be used for custom video processors as the ones
 in the library are already mapped with `AutoVideoProcessor `.
 
-This API is experimental and may have some slight breaking changes in the next releases.
+> [!WARNING]
+> This API is experimental and may have some slight breaking changes in the next releases.
 
 #### save_pretrained[[transformers.VideoProcessorMixin.save_pretrained]]
 
@@ -348,7 +353,7 @@ This API is experimental and may have some slight breaking changes in the next r
 save_pretrained(save_directory: str | os.PathLike, push_to_hub: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L244)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L244)
 
 **Parameters:**
 
@@ -356,7 +361,7 @@ save_directory (`str` or `os.PathLike`) : Directory where the video processor JS
 
 push_to_hub (`bool`, *optional*, defaults to `False`) : Whether or not to push your model to the Hugging Face model hub after saving it. You can specify the repository you want to push to with `repo_id` (will default to the name of `save_directory` in your namespace).
 
-kwargs (`dict[str, Any]`, *optional*) : Additional key word arguments passed along to the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) method.
+kwargs (`dict[str, Any]`, *optional*) : Additional key word arguments passed along to the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.utils.PushToHubMixin.push_to_hub) method.
 
 Save an video processor object to the directory `save_directory`, so that it can be re-loaded using the
 `~video_processing_utils.VideoProcessorBase.from_pretrained` class method.
@@ -367,7 +372,7 @@ Save an video processor object to the directory `save_directory`, so that it can
 to_dict()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L469)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L469)
 
 **Returns:** `dict[str, Any]`
 
@@ -383,7 +388,7 @@ Serializes this instance to a Python dictionary.
 transformers.BaseVideoProcessor(**kwargs: *<class 'transformers.processing_utils.VideosKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L584)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L584)
 
 #### convert_to_rgb[[transformers.BaseVideoProcessor.convert_to_rgb]]
 
@@ -391,7 +396,7 @@ transformers.BaseVideoProcessor(**kwargs: *<class 'transformers.processing_utils
 convert_to_rgb(video: torch.Tensor)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L585)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L585)
 
 **Parameters:**
 
@@ -409,7 +414,7 @@ Converts a video to RGB format.
 sample_frames(metadata: VideoMetadata, num_frames: int | None = None, fps: int | float | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/video_processing_utils.py#L602)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/video_processing_utils.py#L602)
 
 **Parameters:**
 
@@ -427,5 +432,120 @@ Default sampling function which uniformly samples the desired number of frames b
 If `fps` is passed along with metadata, `fps` frames per second are sampled uniformly. Arguments `num_frames`
 and `fps` are mutually exclusive.
 
-### Trainer
-https://huggingface.co/docs/transformers/v5.25.0/main_classes/trainer.md
+### Kernels
+https://huggingface.co/docs/transformers/v5.27.0/main_classes/kernels.md
+
+## Kernels
+
+This page documents the kernels configuration utilities.
+
+### kernelize[[transformers.kernelize]]
+
+#### transformers.kernelize[[transformers.kernelize]]
+
+```python
+transformers.kernelize(model: PreTrainedModel, mode: Mode | None = None, kernel_config: KernelConfig | None = None, device_map: dict | None = None)
+```
+
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/integrations/hub_kernels.py#L509)
+
+Temporarily register hidden kernel wrappers so `kernelize` can discover and replace them.
+
+### KernelConfig[[transformers.KernelConfig]]
+
+#### transformers.KernelConfig[[transformers.KernelConfig]]
+
+```python
+transformers.KernelConfig(kernel_mapping = None, use_local_kernel = False, inherit_mapping = True)
+```
+
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/utils/kernel_config.py#L92)
+
+Kernel configuration class. This class is used to configure the kernel mapping for a model.
+
+#### create_compatible_mapping[[transformers.KernelConfig.create_compatible_mapping]]
+
+```python
+create_compatible_mapping(model, compile = False)
+```
+
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/utils/kernel_config.py#L250)
+
+Transforms a simple kernel_mapping of the form:
+{
+"RMSNorm":
+("kernels-community/layer_norm:LlamaRMSNorm", {"version": 1, "trust_remote_code": True}),
+...
+},
+
+or for local path:
+
+{
+"RMSNorm":
+"/home/user/liger_kernels:LigerRMSNorm",
+...
+},
+
+into a nested mapping:
+
+{
+"RMSNorm": {
+"cuda": {
+Mode.INFERENCE: LayerRepository(
+repo_id="kernels-community/layer_norm",
+layer_name="LlamaRMSNorm",
+version=1,
+trust_remote_code=True,
+)
+}
+}
+}
+
+or for local path:
+
+{
+"RMSNorm": {
+"cuda": {
+Mode.INFERENCE: LocalLayerRepository(
+repo_path=Path("/home/user/liger_kernels"),
+layer_name="LigerRMSNorm",
+)
+}
+}
+}
+
+that's compatible with the kernels library.
+
+The device is inferred from the model's parameters if not provided.
+The Mode is inferred from the model's training state.
+
+#### sanitize_kernel_mapping[[transformers.KernelConfig.sanitize_kernel_mapping]]
+
+```python
+sanitize_kernel_mapping(model)
+```
+
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/utils/kernel_config.py#L131)
+
+**Parameters:**
+
+model : The model instance whose modules are checked for registered kernel_layer_name attributes.
+
+**Raises:** ``ValueError``
+
+- ``ValueError`` -- If a layer_name is not registered in the model, if a device is not supported,
+  or if a repo_name is not a valid 'org/repo:layer_name' string.
+
+Validates the kernel_mapping to ensure that:
+1. Each layer_name in the mapping is registered in the model (i.e., the model contains a module with a matching kernel_layer_name).
+2. Each kernel value is
+   - either a string of the form 'org/repo:layer_name' or a tuple with the same as string and a dict of {"revision"/"version/trust_remote_code": ...},
+   - or a dict mapping supported device types to such values as above.
+3. Each device key in a dict is one of "cuda", "rocm", "xpu", "npu", "neuron", "tpu", or "mps".
+5. Each trust remote code key must be a bool.
+6. Each revision or version key must exist mutually exclusive if it has been passed explicitly.
+7. Each repo_name is a valid repository and layer name in the format 'org/repo:layer_name' (i.e., a string containing both a slash and a colon).
+8. If a local path is detected, it should be in the format '/abs/path:layer_name', where the absolute path points to the kernel repository, like "/home/user/layer_norm".
+
+### A.X-K1
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/axk1.md

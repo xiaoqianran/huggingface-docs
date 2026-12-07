@@ -53,7 +53,7 @@ model = ColPaliForRetrieval.from_pretrained(
 ).eval()
 ```
 
-Pass the text query to the processor and return the indexed text embeddings from the model. For image-to-text search, replace the `text` parameter in [ColPaliProcessor](/docs/transformers/v5.25.0/en/model_doc/colpali#transformers.ColPaliProcessor) with the `images` parameter to pass images.
+Pass the text query to the processor and return the indexed text embeddings from the model. For image-to-text search, replace the `text` parameter in [ColPaliProcessor](/docs/transformers/v5.27.0/en/model_doc/colpali#transformers.ColPaliProcessor) with the `images` parameter to pass images.
 
 ```python
 inputs = processor(text="a document about Mars expedition").to(model.device)
@@ -120,15 +120,7 @@ for i in indices:
   display(dataset[i]["image"])
 ```
 
-    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_1.png"
-         alt="Document 1"
-         style="height: 200px; object-fit: contain; margin-right: 10px;">
-    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_2.png"
-         alt="Document 2"
-         style="height: 200px; object-fit: contain;">
-    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_3.png"
-         alt="Document 3"
-         style="height: 200px; object-fit: contain;">
+![Document 1](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_1.png) ![Document 2](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_2.png) ![Document 3](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_3.png)
 
-### Image captioning
-https://huggingface.co/docs/transformers/v5.25.0/tasks/image_captioning.md
+### Auto classes
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/auto.md

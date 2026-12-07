@@ -10,7 +10,8 @@ This guide will show you how to:
 1. Finetune [T5](https://huggingface.co/google-t5/t5-small) on the California state bill subset of the [BillSum](https://huggingface.co/datasets/FiscalNote/billsum) dataset for abstractive summarization.
 2. Use your finetuned model for inference.
 
-To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/summarization)
+> [!TIP]
+> To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/summarization)
 
 Before you begin, make sure you have all the necessary libraries installed:
 
@@ -76,6 +77,7 @@ The preprocessing function you want to create needs to:
 ```py
 >>> prefix = "summarize: "
 
+
 >>> def preprocess_function(examples):
 ...     inputs = [prefix + doc for doc in examples["text"]]
 ...     model_inputs = tokenizer(inputs, max_length=1024, truncation=True)
@@ -92,7 +94,7 @@ To apply the preprocessing function over the entire dataset, use 🤗 Datasets [
 >>> tokenized_billsum = billsum.map(preprocess_function, batched=True)
 ```
 
-Now create a batch of examples using [DataCollatorForSeq2Seq](/docs/transformers/v5.25.0/en/main_classes/data_collator#transformers.DataCollatorForSeq2Seq). It's more efficient to *dynamically pad* the sentences to the longest length in a batch during collation, instead of padding the whole dataset to the maximum length.
+Now create a batch of examples using [DataCollatorForSeq2Seq](/docs/transformers/v5.27.0/en/main_classes/data_collator#transformers.DataCollatorForSeq2Seq). It's more efficient to *dynamically pad* the sentences to the longest length in a batch during collation, instead of padding the whole dataset to the maximum length.
 
 ```py
 >>> from transformers import DataCollatorForSeq2Seq
@@ -115,6 +117,7 @@ Then create a function that passes your predictions and labels to [compute](http
 ```py
 >>> import numpy as np
 
+
 >>> def compute_metrics(eval_pred):
 ...     predictions, labels = eval_pred
 ...     decoded_preds = tokenizer.batch_decode(predictions, skip_special_tokens=True)
@@ -133,9 +136,10 @@ Your `compute_metrics` function is ready to go now, and you'll return to it when
 
 ## Train
 
-If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
+> [!TIP]
+> If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
 
-You're ready to start training your model now! Load T5 with [AutoModelForSeq2SeqLM](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForSeq2SeqLM):
+You're ready to start training your model now! Load T5 with [AutoModelForSeq2SeqLM](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForSeq2SeqLM):
 
 ```py
 >>> from transformers import AutoModelForSeq2SeqLM, Seq2SeqTrainingArguments, Seq2SeqTrainer
@@ -145,9 +149,9 @@ You're ready to start training your model now! Load T5 with [AutoModelForSeq2Seq
 
 At this point, only three steps remain:
 
-1. Define your training hyperparameters in [Seq2SeqTrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Seq2SeqTrainingArguments). The only required parameter is `output_dir` which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model). At the end of each epoch, the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) will evaluate the ROUGE metric and save the training checkpoint.
-2. Pass the training arguments to [Seq2SeqTrainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Seq2SeqTrainer) along with the model, dataset, tokenizer, data collator, and `compute_metrics` function.
-3. Call [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
+1. Define your training hyperparameters in [Seq2SeqTrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Seq2SeqTrainingArguments). The only required parameter is `output_dir` which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model). At the end of each epoch, the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) will evaluate the ROUGE metric and save the training checkpoint.
+2. Pass the training arguments to [Seq2SeqTrainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Seq2SeqTrainer) along with the model, dataset, tokenizer, data collator, and `compute_metrics` function.
+3. Call [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
 
 ```py
 >>> training_args = Seq2SeqTrainingArguments(
@@ -177,14 +181,15 @@ At this point, only three steps remain:
 >>> trainer.train()
 ```
 
-Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
+Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
 
 ```py
 >>> trainer.push_to_hub()
 ```
 
-For a more in-depth example of how to finetune a model for summarization, take a look at the corresponding
-[PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/summarization.ipynb).
+> [!TIP]
+> For a more in-depth example of how to finetune a model for summarization, take a look at the corresponding
+> [PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/summarization.ipynb).
 
 ## Inference
 
@@ -205,7 +210,7 @@ Tokenize the text and return the `input_ids` as PyTorch tensors:
 >>> inputs = tokenizer(text, return_tensors="pt").input_ids
 ```
 
-Use the [generate()](/docs/transformers/v5.25.0/en/main_classes/text_generation#transformers.GenerationMixin.generate) method to create the summarization. For more details about the different text generation strategies and parameters for controlling generation, check out the [Text Generation](../main_classes/text_generation) API.
+Use the [generate()](/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationMixin.generate) method to create the summarization. For more details about the different text generation strategies and parameters for controlling generation, check out the [Text Generation](../main_classes/text_generation) API.
 
 ```py
 >>> from transformers import AutoModelForSeq2SeqLM
@@ -221,5 +226,5 @@ Decode the generated token ids back into text:
 'the inflation reduction act lowers prescription drug costs, health care costs, and energy costs. it's the most aggressive action on tackling the climate crisis in american history. it will ask the ultra-wealthy and corporations to pay their fair share.'
 ```
 
-### Image classification
-https://huggingface.co/docs/transformers/v5.25.0/tasks/image_classification.md
+### Multiple choice
+https://huggingface.co/docs/transformers/v5.27.0/tasks/multiple_choice.md

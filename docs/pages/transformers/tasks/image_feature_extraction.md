@@ -115,5 +115,5 @@ print(similarity_score)
 # tensor([0.6061], device='cuda:0', grad_fn=<SumBackward1>)
 ```
 
-### Monocular depth estimation
-https://huggingface.co/docs/transformers/v5.25.0/tasks/monocular_depth_estimation.md
+### Mask generation
+https://huggingface.co/docs/transformers/v5.27.0/tasks/mask_generation.md

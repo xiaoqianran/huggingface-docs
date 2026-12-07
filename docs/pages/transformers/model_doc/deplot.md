@@ -23,6 +23,7 @@ from PIL import Image
 
 from transformers import AutoProcessor, Pix2StructForConditionalGeneration
 
+
 model = Pix2StructForConditionalGeneration.from_pretrained("google/deplot", device_map="auto")
 processor = AutoProcessor.from_pretrained("google/deplot")
 url = "https://raw.githubusercontent.com/vis-nlp/ChartQA/main/ChartQA%20Dataset/val/png/5090.png"
@@ -40,11 +41,13 @@ To fine-tune DePlot, refer to the pix2struct [fine-tuning notebook](https://gith
 ```python
 from transformers.optimization import Adafactor, get_cosine_schedule_with_warmup
 
+
 optimizer = Adafactor(self.parameters(), scale_parameter=False, relative_step=False, lr=0.01, weight_decay=1e-05)
 scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=1000, num_training_steps=40000)
 ```
 
-DePlot is a model trained using `Pix2Struct` architecture. For API reference, see [`Pix2Struct` documentation](./pix2struct).
+> [!TIP]
+> DePlot is a model trained using `Pix2Struct` architecture. For API reference, see [`Pix2Struct` documentation](./pix2struct).
 
-### Flint
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/flint.md
+### DiffusionGemma
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/diffusion_gemma.md

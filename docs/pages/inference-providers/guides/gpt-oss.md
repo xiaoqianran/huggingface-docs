@@ -15,7 +15,7 @@ export HF_TOKEN="REDACTED"
 ```
 
 > [!TIP]
-> 💡 Pro tip: All users can purchase credits for pay‑as‑you‑go access. Upgrade to [Hugging Face PRO](https://huggingface.co/pro) for $2 in monthly credits!
+> 💡 Pro tip: All users can purchase credits for pay‑as‑you‑go access. Upgrade to [Hugging Face PRO](https://huggingface.co/subscribe/pro) for $2 in monthly credits!
 
 2. Install the official OpenAI SDK.
 
@@ -160,7 +160,7 @@ const response = await openai.chat.completions.create({
 console.log(response.choices[0].message);
 ```
 
-For structured tasks like data extraction, you can force the model to return a valid JSON object using the `response_format` parameter. We use the Fireworks AI provider.
+For structured tasks like data extraction, you can force the model to return a valid JSON object using the `response_format` parameter. We use the Together AI provider.
 
 **Option: python**
 
@@ -178,7 +178,7 @@ client = OpenAI(
 
 # Force the model to output a JSON object
 response = client.chat.completions.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     messages=[
         {
             "role": "system",
@@ -225,7 +225,7 @@ const openai = new OpenAI({
 
 // Force the model to output a JSON object
 const response = await openai.chat.completions.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   messages: [
     {
       role: "system",
@@ -263,7 +263,7 @@ With just a few lines of code, you can start using gpt-oss models with Hugging F
 
 ## Responses API 
 
-Inference Providers implements the **OpenAI-compatible Responses API**, the most advanced interface for chat-based models. It supports streaming, structured outputs, tool calling, reasoning effort controls (low, medium, hard), and Remote MCP calls to delegate tasks to external services.
+Inference Providers implements the **OpenAI-compatible Responses API**, the most advanced interface for chat-based models. It supports streaming, structured outputs, tool calling, reasoning effort controls (low, medium, high), and Remote MCP calls to delegate tasks to external services.
 
 Key Advantages:
 - Agent-Oriented Design: The API is specifically built to simplify workflows for agentic tasks. It has a native framework for integrating complex tool use, such as Remote MCP calls.
@@ -275,7 +275,7 @@ Key Advantages:
 
 ### Stream responses
 
-Unlike traditional text streaming, the Responses API uses a system of semantic events for streaming. This means the stream is not just raw text, but a series of structured event objects. Each event has a type, so you can listen for the specific events you care about, such as content being added (`output_text.delta`) or the message being completed (`completed`). The example below shows how to iterate through these events and print the content as it arrives.
+Unlike traditional text streaming, the Responses API uses a system of semantic events for streaming. This means the stream is not just raw text, but a series of structured event objects. Each event has a type, so you can listen for the specific events you care about, such as content being added (`response.output_text.delta`) or the message being completed (`response.completed`). The example below shows how to iterate through these events and print the content as it arrives.
 
 **Option: python**
 
@@ -291,7 +291,7 @@ client = OpenAI(
 
 # Set stream=True to receive a stream of semantic events
 stream = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     input="Tell me a short story about a robot who discovers music.",
     stream=True,
 )
@@ -313,7 +313,7 @@ const openai = new OpenAI({
 
 // Set stream=true to receive a stream of semantic events
 const stream = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   input: "Tell me a short story about a robot who discovers music.",
   stream: true,
 });
@@ -359,7 +359,7 @@ tools = [
 ]
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai", 
+    model="openai/gpt-oss-120b:together", 
     tools=tools,
     input="What is the weather like in Boston today?",
     tool_choice="auto",
@@ -398,7 +398,7 @@ const tools = [
 ];
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   tools,
   input: "What is the weather like in Boston today?",
   tool_choice: "auto",
@@ -423,7 +423,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     input="What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
     tools=[
         {
@@ -449,7 +449,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   input:
     "What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
   tools: [
@@ -467,7 +467,7 @@ console.log(response);
 
 ### Reasoning Effort
 
-You can also control the model's "thinking" time with the `reasoning` parameter. The following example nudges the model to spend a medium amount of effort on the answer.
+You can also control the model's "thinking" time with the `reasoning` parameter. The following example nudges the model to spend a low amount of effort on the answer.
 
 **Option: python**
 
@@ -481,7 +481,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     instructions="You are a helpful assistant.",
     input="Say hello to the world.",
     reasoning={
@@ -504,7 +504,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   instructions: "You are a helpful assistant.",
   input: "Say hello to the world.",
   reasoning: {
@@ -667,7 +667,7 @@ with gr.Blocks(title="Image Editor", theme=gr.themes.Soft()) as interface:
         with gr.Column():
             output_image = gr.Image(label="Edited Image", type="pil", height=400)
 
-    # Example images and prompts
+    # Example images and prompts (place a local cat.png file in your project directory)
     with gr.Row():
         gr.Examples(
             examples=[
@@ -691,8 +691,8 @@ with gr.Blocks(title="Image Editor", theme=gr.themes.Soft()) as interface:
 In this app we'll use some practical Gradio features to make a user-friendly app
 
 - We'll use blocks to create a two column layout with the image upload and the edited image.
-- We'll drop some markdown into to explain what the app does.
-- And, we'll use `gr.Examples` to show some example inputs to give the user some inspiration.
+- We'll add some markdown to explain what the app does.
+- And, we'll use `gr.Examples` to show some example inputs to give the user some inspiration (place a local `cat.png` file in your project directory, or update the paths to your own sample images).
 
 Finally, add the launch configuration at the end of `main.py`:
 
@@ -709,7 +709,7 @@ if __name__ == "__main__":
 Now run your application:
 
 ```bash
-python main.py
+uv run main.py
 ```
 
 Your app will launch locally at `http://localhost:7860` and Gradio will also provide a public shareable link!
@@ -789,7 +789,7 @@ with gr.Blocks(title="Image Editor", theme=gr.themes.Soft()) as interface:
         with gr.Column():
             output_image = gr.Image(label="Edited Image", type="pil", height=400)
 
-    # Example images and prompts
+    # Example images and prompts (place a local cat.png file in your project directory)
     with gr.Row():
         gr.Examples(
             examples=[
@@ -837,11 +837,11 @@ Now you can deploy to Spaces:
 
 1. **Create a new Space**: Go to [huggingface.co/new-space](https://huggingface.co/new-space)
 2. **Choose Gradio SDK** and make it public
-3. **Upload your files**: Upload `main.py`, `requirements.txt`, and any example images
+3. **Upload your files**: Upload `main.py` (renamed to `app.py`, or set `app_file: main.py` in your Space's `README.md` since Gradio Spaces look for `app.py` by default), `requirements.txt`, and any example images (such as `cat.png`)
 4. **Add your token**: In Space settings, add `HF_TOKEN` as a secret
 5. **Launch**: Your app will be live at `https://huggingface.co/spaces/your-username/your-space-name`
 
-# Next Steps
+## Next Steps
 
 Congratulations! You've created a production-ready AI image editor. Now that you have a working image editor, here are some ideas to extend it:
 

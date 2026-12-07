@@ -104,9 +104,11 @@ from ...causal_lm_tester import CausalLMModelTest, CausalLMModelTester
 if is_torch_available():
     from transformers import MyModel
 
+
 class MyModelTester(CausalLMModelTester):
     if is_torch_available():
         base_model_class = MyModel
+
 
 @require_torch
 class MyModelTest(CausalLMModelTest, unittest.TestCase):
@@ -127,6 +129,7 @@ class MyModelTester(CausalLMModelTester):
         base_model_class = MyModel
         # override if the class name doesn't follow the convention
         causal_lm_class = MyCustomCausalLM
+
 
 @require_torch
 class MyModelTest(CausalLMModelTest, unittest.TestCase):
@@ -169,6 +172,7 @@ if is_torch_available():
         MyVLMForConditionalGeneration,
     )
 
+
 class MyVLMTester(VLMModelTester):
     if is_torch_available():
         base_model_class = MyVLMModel
@@ -176,6 +180,7 @@ class MyVLMTester(VLMModelTester):
         text_config_class = MyVLMTextConfig
         vision_config_class = MyVLMVisionConfig
         conditional_generation_class = MyVLMForConditionalGeneration
+
 
 @require_torch
 class MyVLMTest(VLMModelTest, unittest.TestCase):
@@ -221,6 +226,7 @@ class MyALMTester(ALMModelTester):
     audio_config_class = MyALMAudioConfig
     conditional_generation_class = MyALMForConditionalGeneration
     audio_mask_key = "feature_attention_mask"
+
 
 class MyALMTest(ALMModelTest, unittest.TestCase):
     model_tester_class = MyALMTester
@@ -479,5 +485,5 @@ class MyModelTest(CausalLMModelTest, unittest.TestCase):
 
 - Browse the [pytest](https://docs.pytest.org/en/latest/getting-started.html) docs for more about test selection, fixtures, logging, and more.
 
-### Padding-free training
-https://huggingface.co/docs/transformers/v5.25.0/padding_free.md
+### Pull request checks
+https://huggingface.co/docs/transformers/v5.27.0/pr_checks.md

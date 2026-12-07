@@ -6,9 +6,9 @@
 
 Generate a response given a list of messages in a conversational context.
 
-[Feature Extraction](./feature-extraction)
+[Feature Extraction (deprecated)](./feature-extraction)
 
-Converting a text into a vector often called "embedding".
+Converting a text into a vector often called "embedding". Deprecated — see the Embeddings guide for the OpenAI-compatible endpoint.
 
 [Text to Image](./text-to-image)
 
@@ -16,7 +16,7 @@ Generate an image based on a given text prompt.
 
 [Text to Video](./text-to-video)
 
-Generate an video based on a given text prompt.
+Generate a video based on a given text prompt.
 
 ## Other tasks
 
@@ -40,6 +40,10 @@ Image classification is the task of assigning a label or class to an entire imag
 
 Image Segmentation divides an image into segments where each pixel in the image is mapped to an object.
 
+[Image-Text to Text](./image-text-to-text)
+
+Image-text-to-text models (vision-language models) take an image and text prompt as input and output text.
+
 [Image to Image](./image-to-image)
 
 Image-to-image is the task of transforming a source image to match the characteristics of a target image or a target image domain.
@@ -58,7 +62,7 @@ Summarization is the task of producing a shorter version of a document while pre
 
 [Table Question Answering](./table-question-answering)
 
-Table Question Answering (Table QA) is the answering a question about an information on a given table.
+Table Question Answering (Table QA) is the task of answering a question about information in a given table.
 
 [Text Classification](./text-classification)
 

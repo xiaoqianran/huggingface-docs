@@ -12,7 +12,7 @@ Cursor requires a public address to reach your local server. Use [ngrok](https:/
 ngrok http localhost:8000
 ```
 
-    
+### ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/transformers_serve_ngrok.png)
 
 Open Cursor and go to **Settings > Cursor Settings > Models > API Keys**.
 
@@ -24,5 +24,7 @@ Open Cursor and go to **Settings > Cursor Settings > Models > API Keys**.
 
 Your model is ready to use.
 
-### tiny-agents
-https://huggingface.co/docs/transformers/v5.25.0/serve-cli/tiny_agents.md
+### ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/transformers_serve_cursor.png)
+
+### Jan
+https://huggingface.co/docs/transformers/v5.27.0/serve-cli/jan.md

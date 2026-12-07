@@ -1,15 +1,11 @@
 # TIPSv2 DPT
 
-    
-        
-        
-    
+![FlashAttention](https://img.shields.io/badge/%E2%9A%A1%EF%B8%8E%20FlashAttention-eae0c8?style=flat) ![SDPA](https://img.shields.io/badge/SDPA-DE3412?style=flat&logo=pytorch&logoColor=white)
 
 ## Overview
 
 [TIPSv2](./tipsv2) with dense prediction transformer head (DPT), see the [TIPSv2](./tipsv2) documentation for more information.
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_architecture.jpg"
-alt="tipsv2 architecture overview" width="600"/>
+![tipsv2 architecture overview](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_architecture.jpg)
 
 This model was contributed by [guarin](https://huggingface.co/guarin).
 The original code can be found [here](https://github.com/google-deepmind/tips).
@@ -18,6 +14,8 @@ You can find all the original TIPSv2 DPT checkpoints under the [TIPSv2](https://
 
 > [!TIP]
 > See [TIPSv2](./tipsv2) for the TIPSv2 vision and language backbones as well as zero shot image classification.
+
+**Option: Pipeline**
 
 ```python
 from transformers import pipeline
@@ -41,8 +39,7 @@ for axis in axes:
 plt.show()
 ```
 
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_depth_estimation.jpg"
-alt="tipsv2 depth estimation pipeline" width="600"/>
+![tipsv2 depth estimation pipeline](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_depth_estimation.jpg)
 
 ```python
 from transformers import pipeline
@@ -67,15 +64,17 @@ for axis in axes:
 plt.show()
 ```
 
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_pipeline_segmentation.jpg"
-alt="tipsv2 image segmentation pipeline" width="600"/>
+![tipsv2 image segmentation pipeline](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_pipeline_segmentation.jpg)
 
-Use [Tipsv2DptForDensePrediction](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) to run all three tasks (depth, normals, and segmentation) in a single forward pass over a shared backbone.
+**Option: Dense prediction**
+
+Use [Tipsv2DptForDensePrediction](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) to run all three tasks (depth, normals, and segmentation) in a single forward pass over a shared backbone.
 
 ```python
 import torch
 from transformers import Tipsv2DptForDensePrediction, AutoImageProcessor
 from transformers.image_utils import load_image
+
 
 model_id = "google/tipsv2-b14-dpt"
 model = Tipsv2DptForDensePrediction.from_pretrained(model_id, device_map="auto")
@@ -118,13 +117,15 @@ for axis in axes.flat:
 plt.show()
 ```
 
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_all_tasks.jpg"
-alt="tipsv2 all tasks" width="600"/>
+![tipsv2 all tasks](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_all_tasks.jpg)
+
+**Option: Depth estimation**
 
 ```python
 import torch
 from transformers import AutoModelForDepthEstimation, AutoImageProcessor
 from transformers.image_utils import load_image
+
 
 model_id = "google/tipsv2-b14-dpt"
 model = AutoModelForDepthEstimation.from_pretrained(model_id, device_map="auto")
@@ -151,13 +152,15 @@ for axis in axes:
 plt.show()
 ```
 
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_depth_estimation.jpg"
-alt="tipsv2 depth estimation" width="600"/>
+![tipsv2 depth estimation](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_depth_estimation.jpg)
+
+**Option: Normal estimation**
 
 ```python
 import torch
 from transformers import Tipsv2DptForNormalEstimation, AutoImageProcessor
 from transformers.image_utils import load_image
+
 
 model_id = "google/tipsv2-b14-dpt"
 model = Tipsv2DptForNormalEstimation.from_pretrained(model_id, device_map="auto")
@@ -187,13 +190,15 @@ for axis in axes:
 plt.show()
 ```
 
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_normal_estimation.jpg"
-alt="tipsv2 normal estimation" width="600"/>
+![tipsv2 normal estimation](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_normal_estimation.jpg)
+
+**Option: Semantic segmentation**
 
 ```python
 import torch
 from transformers import AutoModelForSemanticSegmentation, AutoImageProcessor
 from transformers.image_utils import load_image
+
 
 model_id = "google/tipsv2-b14-dpt"
 model = AutoModelForSemanticSegmentation.from_pretrained(model_id, device_map="auto")
@@ -220,13 +225,12 @@ for axis in axes:
 plt.show()
 ```
 
-<img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_semantic_segmentation.jpg"
-alt="tipsv2 semantic segmentation" width="600"/>
+![tipsv2 semantic segmentation](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/tipsv2_semantic_segmentation.jpg)
 
 ## Notes
 
-- [Tipsv2DptForDensePrediction](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) runs a single shared backbone forward pass and produces three outputs simultaneously: `predicted_depth`, `normals`, and `segmentation_logits`. Use it when you need all three tasks for the same image.
-- [Tipsv2DptForDepthEstimation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDepthEstimation), [Tipsv2DptForNormalEstimation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForNormalEstimation), and [Tipsv2DptForSemanticSegmentation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForSemanticSegmentation) are single-task variants that discard the other heads. Use them in a pipeline or for inference on a single task.
+- [Tipsv2DptForDensePrediction](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) runs a single shared backbone forward pass and produces three outputs simultaneously: `predicted_depth`, `normals`, and `segmentation_logits`. Use it when you need all three tasks for the same image.
+- [Tipsv2DptForDepthEstimation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDepthEstimation), [Tipsv2DptForNormalEstimation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForNormalEstimation), and [Tipsv2DptForSemanticSegmentation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForSemanticSegmentation) are single-task variants that discard the other heads. Use them in a pipeline or for inference on a single task.
 
 ## Tipsv2DptConfig[[transformers.Tipsv2DptConfig]]
 
@@ -236,7 +240,7 @@ alt="tipsv2 semantic segmentation" width="600"/>
 transformers.Tipsv2DptConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, backbone_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None, neck_hidden_sizes: list[int] | tuple[int, ...] | None = None, fusion_hidden_size: int = 256, reassemble_factors: list[int | float] | tuple[int | float, ...] | None = None, readout_activation: str = 'gelu_pytorch_tanh', num_depth_bins: int = 256, min_depth: float = 0.001, max_depth: float = 10.0, depth_decoder_activation: str = 'relu', semantic_loss_ignore_index: int = 255)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/configuration_tipsv2_dpt.py#L30)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/configuration_tipsv2_dpt.py#L30)
 
 **Parameters:**
 
@@ -264,8 +268,8 @@ This is the configuration class to store the configuration of a Tipsv2 DptModel.
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [google/tipsv2-b14-dpt](https://huggingface.co/google/tipsv2-b14-dpt)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 Example:
 
@@ -285,7 +289,7 @@ Example:
 transformers.Tipsv2DptImageProcessor(**kwargs: *<class 'transformers.processing_utils.ImagesKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L32)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L32)
 
 **Parameters:**
 
@@ -337,7 +341,7 @@ Constructs a Tipsv2DptImageProcessor image processor.
 preprocess(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor']], *args, image_like_kwargs: dict[str, typing.Any] | None = None, **kwargs: *<class 'transformers.processing_utils.ImagesKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/image_processing_utils.py#L393)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/image_processing_utils.py#L393)
 
 **Parameters:**
 
@@ -399,20 +403,20 @@ Preprocess an image or a batch of images.
 post_process_depth_estimation(outputs, target_sizes: transformers.utils.generic.TensorType | list[tuple[int, int]] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L40)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L40)
 
 **Parameters:**
 
 outputs (`DepthEstimatorOutput` or `Tipsv2DptDensePredictorOutput`) : Raw outputs of the model.
 
-target_sizes ([TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType) or `list[tuple[int, int]]`, *optional*) : Tensor of shape `(batch_size, 2)` or list of tuples (`tuple[int, int]`) containing the target size (height, width) of each image in the batch. If left to None, predictions will not be resized.
+target_sizes ([TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType) or `list[tuple[int, int]]`, *optional*) : Tensor of shape `(batch_size, 2)` or list of tuples (`tuple[int, int]`) containing the target size (height, width) of each image in the batch. If left to None, predictions will not be resized.
 
 **Returns:** `list[dict[str, torch.Tensor]]`
 
 A list of dictionaries of tensors representing the processed depth
 predictions.
 
-Converts the output of [Tipsv2DptForDepthEstimation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDepthEstimation) or [Tipsv2DptForDensePrediction](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) into final depth predictions.
+Converts the output of [Tipsv2DptForDepthEstimation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDepthEstimation) or [Tipsv2DptForDensePrediction](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) into final depth predictions.
 
 #### post_process_normal_estimation[[transformers.Tipsv2DptImageProcessor.post_process_normal_estimation]]
 
@@ -420,13 +424,13 @@ Converts the output of [Tipsv2DptForDepthEstimation](/docs/transformers/v5.25.0/
 post_process_normal_estimation(outputs, target_sizes: transformers.utils.generic.TensorType | list[tuple[int, int]] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L76)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L76)
 
 **Parameters:**
 
 outputs (`Tipsv2DptNormalEstimatorOutput` or `Tipsv2DptDensePredictorOutput`) : Raw outputs of the model.
 
-target_sizes ([TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType) or `list[tuple[int, int]]`, *optional*) : Tensor of shape `(batch_size, 2)` or list of tuples (`tuple[int, int]`) containing the target size (height, width) of each image in the batch. If left to None, predictions will not be resized.
+target_sizes ([TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType) or `list[tuple[int, int]]`, *optional*) : Tensor of shape `(batch_size, 2)` or list of tuples (`tuple[int, int]`) containing the target size (height, width) of each image in the batch. If left to None, predictions will not be resized.
 
 **Returns:**
 
@@ -434,7 +438,7 @@ target_sizes ([TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#tra
 mapping to a tensor of shape `(3, height, width)` with L2-normalized unit vectors in
 `[-1, 1]` per channel (XYZ surface normals).
 
-Converts the output of [Tipsv2DptForNormalEstimation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForNormalEstimation) or [Tipsv2DptForDensePrediction](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) into L2-normalized surface normal maps.
+Converts the output of [Tipsv2DptForNormalEstimation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForNormalEstimation) or [Tipsv2DptForDensePrediction](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) into L2-normalized surface normal maps.
 
 #### post_process_semantic_segmentation[[transformers.Tipsv2DptImageProcessor.post_process_semantic_segmentation]]
 
@@ -442,13 +446,13 @@ Converts the output of [Tipsv2DptForNormalEstimation](/docs/transformers/v5.25.0
 post_process_semantic_segmentation(outputs, target_sizes: transformers.utils.generic.TensorType | list[tuple[int, int]] | None = None, return_segmentation_scores: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L113)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/image_processing_tipsv2_dpt.py#L113)
 
 **Parameters:**
 
 outputs (`SemanticSegmenterOutput` or `Tipsv2DptDensePredictorOutput`) : Raw outputs of the model.
 
-target_sizes [([TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType) or `list[tuple[int, int]]`, *optional*) : Tensor of shape `(batch_size, 2)` or list of tuples (`tuple[int, int]`) containing the target size (height, width) of each image in the batch. If left to None, predictions will not be resized.
+target_sizes [([TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType) or `list[tuple[int, int]]`, *optional*) : Tensor of shape `(batch_size, 2)` or list of tuples (`tuple[int, int]`) containing the target size (height, width) of each image in the batch. If left to None, predictions will not be resized.
 
 return_segmentation_scores (`bool`, *optional*, defaults to `False`) : Whether to return segmentation scores alongside the segmentation map. When `True`, each element of the returned list is a `SemanticSegmentationPostProcessorOutput` with fields `segmentation` (class IDs, shape `(height, width)`) and `segmentation_scores` (shape `(num_classes, height, width)`).
 
@@ -461,7 +465,7 @@ a list of `SemanticSegmentationPostProcessorOutput` with fields `segmentation` (
 `(height, width)`) and `segmentation_scores` (shape `(num_classes, height, width)`). In both cases,
 `(height, width)` corresponds to the target size (if `target_sizes` is specified).
 
-Converts the output of [Tipsv2DptForSemanticSegmentation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForSemanticSegmentation) or [Tipsv2DptForDensePrediction](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) into semantic segmentation maps.
+Converts the output of [Tipsv2DptForSemanticSegmentation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForSemanticSegmentation) or [Tipsv2DptForDensePrediction](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) into semantic segmentation maps.
 
 ## Tipsv2DptForDensePrediction[[transformers.Tipsv2DptForDensePrediction]]
 
@@ -471,16 +475,16 @@ Converts the output of [Tipsv2DptForSemanticSegmentation](/docs/transformers/v5.
 transformers.Tipsv2DptForDensePrediction(config: Tipsv2DptConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L390)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L390)
 
 **Parameters:**
 
-config ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 TIPSv2-DPT Model with three independent heads for depth estimation, surface normal estimation,
 and semantic segmentation — running a single shared backbone forward pass.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -494,32 +498,34 @@ and behavior.
 forward(pixel_values: Tensor, **kwargs: Unpack)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L408)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L408)
 
 **Parameters:**
 
-pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
 
 **Returns:** `Tipsv2DptDensePredictorOutput` or `tuple(torch.Tensor)`
 
 A `Tipsv2DptDensePredictorOutput` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
+elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
 
-The [Tipsv2DptForDensePrediction](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) forward method, overrides the `__call__` special method.
+The [Tipsv2DptForDensePrediction](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDensePrediction) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **predicted_depth** (`torch.Tensor` of shape `(batch_size, height, width)`, *optional*) -- Predicted depth for each pixel.
 - **normals** (`torch.Tensor` of shape `(batch_size, 3, height, width)`) -- Raw normal map predictions (unnormalized).
 - **segmentation_logits** (`torch.Tensor` of shape `(batch_size, config.num_labels, height, width)`) -- Classification scores for each pixel.
-  
-  The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
-  to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
-  original image size as post-processing. You should always check your logits shape and resize as needed.
-  
+
+  > [!WARNING]
+  > The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+  > to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+  > original image size as post-processing. You should always check your logits shape and resize as needed.
+
 - **hidden_states** (`tuple[torch.Tensor, ...]`, *optional*, returned when `output_hidden_states=True` is passed or when `config.output_hidden_states=True`) -- Tuple of `torch.Tensor` (one for the output of the embeddings, if the model has an embedding layer, +
   one for the output of each layer) of shape `(batch_size, sequence_length, hidden_size)`.
 
@@ -567,15 +573,15 @@ Example:
 transformers.Tipsv2DptForDepthEstimation(config: Tipsv2DptConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L480)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L480)
 
 **Parameters:**
 
-config ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 TIPSv2-DPT Model with a monocular depth estimation head.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -589,25 +595,26 @@ and behavior.
 forward(pixel_values: Tensor, labels: typing.Optional[torch.Tensor] = None, **kwargs: Unpack)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L496)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L496)
 
 **Parameters:**
 
-pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
 
 labels (`torch.LongTensor` of shape `(batch_size, height, width)`, *optional*) : Ground truth depth estimation maps for computing the loss.
 
-**Returns:** [DepthEstimatorOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or `tuple(torch.Tensor)`
+**Returns:** [DepthEstimatorOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or `tuple(torch.Tensor)`
 
-A [DepthEstimatorOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or a tuple of
+A [DepthEstimatorOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
+elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
 
-The [Tipsv2DptForDepthEstimation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDepthEstimation) forward method, overrides the `__call__` special method.
+The [Tipsv2DptForDepthEstimation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForDepthEstimation) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Classification (or regression if config.num_labels==1) loss.
 - **predicted_depth** (`torch.Tensor` of shape `(batch_size, height, width)`) -- Predicted depth for each pixel.
@@ -650,15 +657,15 @@ Example:
 transformers.Tipsv2DptForNormalEstimation(config: Tipsv2DptConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L556)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L556)
 
 **Parameters:**
 
-config ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 TIPSv2-DPT Model with a surface normal estimation head.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -672,11 +679,11 @@ and behavior.
 forward(pixel_values: Tensor, labels: typing.Optional[torch.Tensor] = None, **kwargs: Unpack)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L569)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L569)
 
 **Parameters:**
 
-pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
 
 labels (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Labels for computing the masked language modeling loss. Indices should either be in `[0, ..., config.vocab_size]` or -100 (see `input_ids` docstring). Tokens with indices set to `-100` are ignored (masked), the loss is only computed for the tokens with labels in `[0, ..., config.vocab_size]`.
 
@@ -684,13 +691,14 @@ labels (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : L
 
 A `Tipsv2DptNormalEstimatorOutput` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
+elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
 
-The [Tipsv2DptForNormalEstimation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForNormalEstimation) forward method, overrides the `__call__` special method.
+The [Tipsv2DptForNormalEstimation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForNormalEstimation) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Normal estimation loss.
 - **normals** (`torch.Tensor` of shape `(batch_size, num_labels, height, width)`) -- Raw normal map predictions as output by the model (unnormalized).
@@ -729,15 +737,15 @@ Example:
 transformers.Tipsv2DptForSemanticSegmentation(config: Tipsv2DptConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L628)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L628)
 
 **Parameters:**
 
-config ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 TIPSv2-DPT Model with a semantic segmentation head.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -751,36 +759,35 @@ and behavior.
 forward(pixel_values: Tensor, labels: typing.Optional[torch.LongTensor] = None, **kwargs: Unpack)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L641)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/tipsv2_dpt/modeling_tipsv2_dpt.py#L641)
 
 **Parameters:**
 
-pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`) : The tensors corresponding to the input images. Pixel values can be obtained using [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor). See [Tipsv2DptImageProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo2#transformers.Molmo2ImageProcessor.__call__) for details (`processor_class` uses [Tipsv2DptImageProcessor](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptImageProcessor) for processing images).
 
 labels (`torch.LongTensor` of shape `(batch_size, height, width)`, *optional*) : Ground truth semantic segmentation maps for computing the loss. Indices should be in `[0, ..., config.num_labels - 1]`. If `config.num_labels > 1`, a classification loss is computed (Cross-Entropy).
 
-**Returns:** [SemanticSegmenterOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.SemanticSegmenterOutput) or `tuple(torch.Tensor)`
+**Returns:** [SemanticSegmenterOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.SemanticSegmenterOutput) or `tuple(torch.Tensor)`
 
-A [SemanticSegmenterOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.SemanticSegmenterOutput) or a tuple of
+A [SemanticSegmenterOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.SemanticSegmenterOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
+elements depending on the configuration ([Tipsv2DptConfig](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptConfig)) and inputs.
 
-The [Tipsv2DptForSemanticSegmentation](/docs/transformers/v5.25.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForSemanticSegmentation) forward method, overrides the `__call__` special method.
+The [Tipsv2DptForSemanticSegmentation](/docs/transformers/v5.27.0/en/model_doc/tipsv2_dpt#transformers.Tipsv2DptForSemanticSegmentation) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Classification (or regression if config.num_labels==1) loss.
 - **logits** (`torch.Tensor` of shape `(batch_size, config.num_labels, logits_height, logits_width)`) -- Classification scores for each pixel.
 
-  
+  > [!WARNING]
+  > The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
+  > to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
+  > original image size as post-processing. You should always check your logits shape and resize as needed.
 
-  The logits returned do not necessarily have the same size as the `pixel_values` passed as inputs. This is
-  to avoid doing two interpolations and lose some quality when a user needs to resize the logits to the
-  original image size as post-processing. You should always check your logits shape and resize as needed.
-
-  
 - **hidden_states** (`tuple(torch.Tensor)`, *optional*, returned when `output_hidden_states=True` is passed or when `config.output_hidden_states=True`) -- Tuple of `torch.Tensor` (one for the output of the embeddings, if the model has an embedding layer, +
   one for the output of each layer) of shape `(batch_size, patch_size, hidden_size)`.
 
@@ -812,5 +819,5 @@ Example:
 >>> segmentation_map = results[0]  # (height, width) tensor with class ids
 ```
 
-### CohereAsr
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/cohere_asr.md
+### TrOCR
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/trocr.md

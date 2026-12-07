@@ -24,6 +24,7 @@ One can directly use MADLAD-400 weights without finetuning the model:
 ```python
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
+
 model = AutoModelForSeq2SeqLM.from_pretrained("google/madlad400-3b-mt", device_map="auto")
 tokenizer = AutoTokenizer.from_pretrained("google/madlad400-3b-mt")
 
@@ -45,7 +46,8 @@ Google has released the following variants:
 
 The original checkpoints can be found [here](https://github.com/google-research/google-research/tree/master/madlad_400).
 
-Refer to [T5's documentation page](t5) for all API references, code examples, and notebooks. For more details regarding training and evaluation of the MADLAD-400, refer to the model card.
+> [!TIP]
+> Refer to [T5's documentation page](t5) for all API references, code examples, and notebooks. For more details regarding training and evaluation of the MADLAD-400, refer to the model card.
 
-### PP-DocLayoutV4
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/pp_doclayout_v4.md
+### Mamba
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/mamba.md

@@ -9,6 +9,7 @@ One can directly use FLAN-T5 weights without finetuning the model:
 ```python
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
+
 model = AutoModelForSeq2SeqLM.from_pretrained("google/flan-t5-small", device_map="auto")
 tokenizer = AutoTokenizer.from_pretrained("google/flan-t5-small")
 
@@ -34,7 +35,8 @@ Google has released the following variants:
 
 The original checkpoints can be found [here](https://github.com/google-research/t5x/blob/main/docs/models.md#flan-t5-checkpoints).
 
-Refer to [T5's documentation page](./t5) for all API reference, code examples and notebooks. For more details regarding training and evaluation of the FLAN-T5, refer to the model card.
+> [!TIP]
+> Refer to [T5's documentation page](./t5) for all API reference, code examples and notebooks. For more details regarding training and evaluation of the FLAN-T5, refer to the model card.
 
-### Video-LLaVA
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/video_llava.md
+### FLAN-UL2
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/flan-ul2.md

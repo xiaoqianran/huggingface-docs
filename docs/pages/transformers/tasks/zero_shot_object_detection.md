@@ -24,7 +24,7 @@ pip install -q transformers
 
 ## Zero-shot object detection pipeline
 
-The simplest way to try out inference with models is to use it in a [pipeline()](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.pipeline). Instantiate a pipeline
+The simplest way to try out inference with models is to use it in a [pipeline()](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.pipeline). Instantiate a pipeline
 for zero-shot object detection from a [checkpoint on the Hugging Face Hub](https://huggingface.co/models?pipeline_tag=zero-shot-object-detection):
 
 ```python
@@ -46,7 +46,7 @@ a part of the [NASA](https://www.nasa.gov/multimedia/imagegallery/index.html) Gr
 >>> image
 ```
 
-     
+![Astronaut Eileen Collins](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/zero-sh-obj-detection_1.png)
 
 Pass the image and the candidate object labels to look for to the pipeline.
 Here we pass the image directly; other suitable options include a local path to an image or an image url. We also pass text descriptions for all items we want to query the image for.
@@ -100,7 +100,7 @@ Let's visualize the predictions:
 >>> image
 ```
 
-     
+![Visualized predictions on NASA image](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/zero-sh-obj-detection_2.png)
 
 ## Text-prompted zero-shot object detection by hand
 
@@ -124,7 +124,7 @@ Let's take a different image to switch things up.
 >>> image
 ```
 
-     
+![Beach photo](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/zero-sh-obj-detection_3.png)
 
 Use the processor to prepare the inputs for the model.
 
@@ -161,7 +161,7 @@ boxes have the correct coordinates relative to the original image:
 >>> image
 ```
 
-     
+![Beach photo with detected objects](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/zero-sh-obj-detection_4.png)
 
 ## Batch processing
 
@@ -212,7 +212,7 @@ Let's visualize the results:
 >>> images[image_idx]
 ```
 
-     
+![Beach photo with detected objects](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/zero-sh-obj-detection_4.png)
 
 ## Image-guided object detection
 
@@ -234,10 +234,10 @@ as a query:
 
 ```py
 >>> url = "http://images.cocodataset.org/val2017/000000039769.jpg"
->>> image_target = Image.open(requests.get(url, stream=True).raw)
+>>> image_target = load_image(url)
 
 >>> query_url = "http://images.cocodataset.org/val2017/000000524280.jpg"
->>> query_image = Image.open(requests.get(query_url, stream=True).raw)
+>>> query_image = load_image(query_url)
 ```
 
 Let's take a quick look at the images:
@@ -251,7 +251,7 @@ Let's take a quick look at the images:
 >>> fig.show()
 ```
 
-     
+![Cats](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/zero-sh-obj-detection_5.png)
 
 In the preprocessing step, instead of text queries, you now need to use `query_images`:
 
@@ -259,7 +259,7 @@ In the preprocessing step, instead of text queries, you now need to use `query_i
 >>> inputs = processor(images=image_target, query_images=query_image, return_tensors="pt")
 ```
 
-For predictions, instead of passing the inputs to the model, pass them to [image_guided_detection()](/docs/transformers/v5.25.0/en/model_doc/owlvit#transformers.OwlViTForObjectDetection.image_guided_detection). Draw the predictions
+For predictions, instead of passing the inputs to the model, pass them to [image_guided_detection()](/docs/transformers/v5.27.0/en/model_doc/owlvit#transformers.OwlViTForObjectDetection.image_guided_detection). Draw the predictions
 as before except now there are no labels.
 
 ```py
@@ -280,5 +280,7 @@ as before except now there are no labels.
 >>> image_target
 ```
 
-### Causal language modeling
-https://huggingface.co/docs/transformers/v5.25.0/tasks/language_modeling.md
+![Cats with bounding boxes](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/zero-sh-obj-detection_6.png)
+
+### Zero-shot image classification
+https://huggingface.co/docs/transformers/v5.27.0/tasks/zero_shot_image_classification.md

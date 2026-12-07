@@ -1,6 +1,6 @@
 # Hyperparameter search
 
-Hyperparameters like learning rate, batch size, and number of epochs significantly affect training results. [Trainer.hyperparameter_search()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.hyperparameter_search) finds the best combination by running multiple trials, each with a different set of values, and returning the best one.
+Hyperparameters like learning rate, batch size, and number of epochs significantly affect training results. [Trainer.hyperparameter_search()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.hyperparameter_search) finds the best combination by running multiple trials, each with a different set of values, and returning the best one.
 
 Each trial initializes a fresh model with `model_init`, samples new hyperparameters, runs a full training loop, and reports an objective to the search backend. The backend uses each objective to inform the next trial. After all trials complete, the best hyperparameters are returned in a `~trainer.utils.BestRun`.
 
@@ -22,7 +22,7 @@ trainer = Trainer(
 )
 ```
 
-Don't pass `model=` and `model_init=` together or [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) raises an error.
+Don't pass `model=` and `model_init=` together or [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) raises an error.
 
 ## Define the search space
 
@@ -36,6 +36,8 @@ pip install wandb
 pip install ray[tune]
 ```
 
+**Option: Optuna**
+
 [Optuna](https://optuna.readthedocs.io/en/stable/index.html) is a lightweight framework for hyperparameter optimization.
 
 ```py
@@ -45,6 +47,8 @@ def hp_space(trial):
         "per_device_train_batch_size": trial.suggest_categorical("per_device_train_batch_size", [16, 32, 64, 128]),
     }
 ```
+
+**Option: Ray Tune**
 
 [Ray Tune](https://docs.ray.io/en/latest/tune/index.html) is a scalable hyperparameter tuning library that can also distribute trials across multiple machines.
 
@@ -57,6 +61,8 @@ def hp_space(trial):
         "per_device_train_batch_size": tune.choice([16, 32, 64, 128]),
     }
 ```
+
+**Option: Weights & Biases**
 
 [Weights & Biases](https://docs.wandb.ai/) is an experiment tracking platform with built-in hyperparameter search. It supports Bayesian, random, and grid search strategies.
 
@@ -89,7 +95,7 @@ best_run = trainer.hyperparameter_search(
 )
 ```
 
-[hyperparameter_search()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.hyperparameter_search) returns a `~trainer.utils.BestRun` containing the objective value and best hyperparameter combination.
+[hyperparameter_search()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.hyperparameter_search) returns a `~trainer.utils.BestRun` containing the objective value and best hyperparameter combination.
 
 ```py
 best_run = trainer.hyperparameter_search(...)
@@ -98,7 +104,7 @@ best_run.objective        # 0.38  (best eval loss)
 best_run.hyperparameters  # {"learning_rate": 5e-5, "num_train_epochs": 4, ...}
 ```
 
-Apply the best hyperparameters to [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments) and retrain on the full dataset.
+Apply the best hyperparameters to [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) and retrain on the full dataset.
 
-### Data collators
-https://huggingface.co/docs/transformers/v5.25.0/data_collators.md
+### Trainer features
+https://huggingface.co/docs/transformers/v5.27.0/trainer_recipes.md

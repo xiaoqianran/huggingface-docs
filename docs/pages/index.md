@@ -16,7 +16,7 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`hub`](https://huggingface.co/docs/hub) | Hub | 216 | [full](hub/_full.md) |
 | [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub) | Hub Client | 40 | [full](huggingface_hub/_full.md) |
 | [`inference-endpoints`](https://huggingface.co/docs/inference-endpoints) | Inference Endpoints | 25 | [full](inference-endpoints/_full.md) |
-| [`inference-providers`](https://huggingface.co/docs/inference-providers) | Inference Providers | 25 | [full](inference-providers/_full.md) |
+| [`inference-providers`](https://huggingface.co/docs/inference-providers) | Inference Providers | 30 | [full](inference-providers/_full.md) |
 | [`kernels`](https://huggingface.co/docs/kernels) | Kernels | 39 | [full](kernels/_full.md) |
 | [`lerobot`](https://huggingface.co/docs/lerobot) | LeRobot | 119 | [full](lerobot/_full.md) |
 | [`optimum`](https://huggingface.co/docs/optimum) | Optimum | 16 | [full](optimum/_full.md) |
@@ -28,7 +28,7 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`timm`](https://huggingface.co/docs/timm) | timm | 115 | [full](timm/_full.md) |
 | [`tokenizers`](https://huggingface.co/docs/tokenizers) | Tokenizers | 19 | [full](tokenizers/_full.md) |
 | [`transformers.js`](https://huggingface.co/docs/transformers.js) | Transformers.js | 39 | [full](transformers.js/_full.md) |
-| [`transformers`](https://huggingface.co/docs/transformers) | Transformers | 799 | [full](transformers/_full.md) |
+| [`transformers`](https://huggingface.co/docs/transformers) | Transformers | 701 | [full](transformers/_full.md) |
 | [`trl`](https://huggingface.co/docs/trl) | TRL | 57 | [full](trl/_full.md) |
 | [`xet`](https://huggingface.co/docs/xet) | Xet | 12 | [full](xet/_full.md) |
 

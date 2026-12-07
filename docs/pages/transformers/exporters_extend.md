@@ -133,9 +133,11 @@ from dataclasses import dataclass
 
 from transformers.exporters import DynamoConfig, DynamoExporter, register_backend
 
+
 @dataclass
 class MyConfig(DynamoConfig):
     export_format: str = "my_format"
+
 
 class MyExporter(DynamoExporter):
     export_format = "my_format"
@@ -153,6 +155,7 @@ class MyExporter(DynamoExporter):
     @classmethod
     def load_program(cls, path):
         return load(path)
+
 
 register_backend(MyExporter)
 ```
@@ -186,5 +189,5 @@ fundamentally non-exportable as-is (data-dependent control flow that can't be ve
 treated as forward arguments). Each entry carries a reason naming the model-side change needed. This
 list is also expected to shrink, not grow.
 
-### Adding a new pipeline
-https://huggingface.co/docs/transformers/v5.25.0/add_new_pipeline.md
+### Tensor parallelism for inference
+https://huggingface.co/docs/transformers/v5.27.0/perf_infer_gpu_multi.md

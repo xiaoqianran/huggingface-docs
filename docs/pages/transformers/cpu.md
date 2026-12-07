@@ -4,7 +4,7 @@ CPUs run Transformers models with the device string `cpu`, without an accelerato
 
 ## Run inference
 
-Models load on CPU by default when you don't pass `device_map`, and [pipeline()](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.pipeline) uses the CPU when no accelerator is available. Pass `device_map="cpu"` or `device="cpu"` to use the CPU on a machine that also has an accelerator.
+Models load on CPU by default when you don't pass `device_map`, and [pipeline()](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.pipeline) uses the CPU when no accelerator is available. Pass `device_map="cpu"` or `device="cpu"` to use the CPU on a machine that also has an accelerator.
 
 ```py
 from transformers import pipeline
@@ -23,9 +23,11 @@ The examples below cover three setups, from a single CPU to several machines whe
 - multiple processes on one machine (one per CPU socket)
 - multiple processes across several machines
 
-The single-node and multi-node examples launch processes with `mpirun` from [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html), part of the [Intel oneAPI HPC Toolkit](https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit.html), and [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) runs DDP over the `gloo` backend.
+The single-node and multi-node examples launch processes with `mpirun` from [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html), part of the [Intel oneAPI HPC Toolkit](https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit.html), and [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) runs DDP over the `gloo` backend.
 
-Set `bf16=True` and `use_cpu=True` in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments), or pass `--bf16` and `--use_cpu` to a training script. Prefer bf16 over fp16 on CPU because it's more numerically stable.
+**Option: single CPU**
+
+Set `bf16=True` and `use_cpu=True` in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments), or pass `--bf16` and `--use_cpu` to a training script. Prefer bf16 over fp16 on CPU because it's more numerically stable.
 
 ```py
 from transformers import TrainingArguments
@@ -36,6 +38,8 @@ training_args = TrainingArguments(
     use_cpu=True,
 )
 ```
+
+**Option: distributed CPU (single node)**
 
 On a dual-socket CPU, run one process per socket. Keeping memory accesses local to each socket improves throughput. The example below launches two processes on a single machine with one process per socket, where `train.py` is your `Trainer` training script.
 
@@ -50,6 +54,8 @@ python3 train.py \
  --use_cpu \
  --bf16
 ```
+
+**Option: distributed CPU (multiple nodes)**
 
 Scale training to four processes across two machines (`node0` and `node1`) using a `hostfile` that lists each node's IP address. The `-n 4` flag sets the total number of processes. `-ppn 2` sets two processes per node (one per socket).
 
@@ -91,5 +97,5 @@ Set `OMP_NUM_THREADS` to the number of cores each process can use. In a containe
 - Read the PyTorch [CPU threading](https://docs.pytorch.org/docs/stable/notes/cpu_threading_torchscript_inference.html) notes to learn how `OMP_NUM_THREADS` affects performance.
 - Read the Kubeflow [PyTorchJob guide](https://www.kubeflow.org/docs/components/training/user-guides/pytorch/) to run distributed CPU training on Kubernetes.
 
-### Hyperparameter search
-https://huggingface.co/docs/transformers/v5.25.0/hpo_train.md
+### Overview
+https://huggingface.co/docs/transformers/v5.27.0/quantization/overview.md

@@ -8,18 +8,24 @@ LASR is the architecture behind MedASR, a speech-to-text model from Google Healt
 
 ### Basic usage
 
+**Option: Pipeline**
+
 ```python
 from transformers import pipeline
+
 
 pipe = pipeline("automatic-speech-recognition", model="google/medasr")
 out = pipe("path/to/audio.mp3")
 print(out)
 ```
 
+**Option: AutoModel**
+
 ```python
 from datasets import Audio, load_dataset
 
 from transformers import AutoModelForCTC, AutoProcessor
+
 
 processor = AutoProcessor.from_pretrained("google/medasr")
 model = AutoModelForCTC.from_pretrained("google/medasr", device_map="auto")
@@ -42,6 +48,7 @@ The example below prepares a batch of audio and text, passes it through the LASR
 from datasets import Audio, load_dataset
 
 from transformers import AutoModelForCTC, AutoProcessor
+
 
 # Load processor and model
 processor = AutoProcessor.from_pretrained("google/medasr")
@@ -69,19 +76,22 @@ outputs.loss.backward()
 transformers.LasrTokenizer(eos_token = '</s>', unk_token = '<unk>', pad_token = '<pad>', _spm_precompiled_charsmap = None, extra_ids = 100, additional_special_tokens = None, vocab = None, vocab_file = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/tokenization_lasr.py#L33)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/tokenization_lasr.py#L33)
 
 **Parameters:**
 
 vocab_file (`str`, *optional*) : [SentencePiece](https://github.com/google/sentencepiece) file (generally has a *.spm* extension) that contains the vocabulary necessary to instantiate a tokenizer.
 
-eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.    When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.   
+eos_token (`str`, *optional*, defaults to `"</s>"`) : The end of sequence token.  
+
+> [!TIP]
+> When building a sequence using special tokens, this is not the token that is used for the end of sequence. The token used is the `sep_token`.  
 
 unk_token (`str`, *optional*, defaults to `"<unk>"`) : The unknown token. A token that is not in the vocabulary cannot be converted to an ID and is set to be this token instead.
 
 pad_token (`str`, *optional*, defaults to `"<pad>"`) : The token used for padding, for example when batching sequences of different lengths.
 
-extra_ids (`int`, *optional*, defaults to 100) : Add a number of extra ids added to the vocabulary for use as sentinels. These tokens are accessible as "" where "{%d}" is a number between 0 and extra_ids-1. These tokens can be retrieved by calling get_sentinel_tokens method and token ids can be by calling get_sentinel_token_ids method
+extra_ids (`int`, *optional*, defaults to 100) : Add a number of extra ids added to the vocabulary for use as sentinels. These tokens are accessible as "<extra_id_{%d}>" where "{%d}" is a number between 0 and extra_ids-1. These tokens can be retrieved by calling get_sentinel_tokens method and token ids can be by calling get_sentinel_token_ids method
 
 additional_special_tokens (`list[str]`, *optional*) : Additional special tokens used by the tokenizer.
 
@@ -90,7 +100,7 @@ vocab (`str`, `dict` or `list`, *optional*) : Custom vocabulary dict. If not pro
 Construct a LASR tokenizer (backed by HuggingFace's *tokenizers* library). Based on
 [Unigram](https://huggingface.co/docs/tokenizers/python/latest/components.html?highlight=unigram#models).
 
-This tokenizer inherits from [TokenizersBackend](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.TokenizersBackend) which contains most of the main methods. Users should
+This tokenizer inherits from [TokenizersBackend](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.TokenizersBackend) which contains most of the main methods. Users should
 refer to this superclass for more information regarding those methods.
 
 #### get_sentinel_token_ids[[transformers.LasrTokenizer.get_sentinel_token_ids]]
@@ -99,7 +109,7 @@ refer to this superclass for more information regarding those methods.
 get_sentinel_token_ids()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/tokenization_lasr.py#L157)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/tokenization_lasr.py#L157)
 
 Get the token IDs for sentinel tokens.
 
@@ -109,7 +119,7 @@ Get the token IDs for sentinel tokens.
 get_sentinel_tokens()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/tokenization_lasr.py#L151)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/tokenization_lasr.py#L151)
 
 Get the list of sentinel tokens (extra_id tokens) from additional_special_tokens.
 
@@ -121,7 +131,7 @@ Get the list of sentinel tokens (extra_id tokens) from additional_special_tokens
 transformers.LasrFeatureExtractor(feature_size = 128, sampling_rate = 16000, hop_length = 160, n_fft = 512, win_length = 400, padding_value = 0.0, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/feature_extraction_lasr.py#L70)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/feature_extraction_lasr.py#L70)
 
 **Parameters:**
 
@@ -139,7 +149,7 @@ padding_value (`float`, *optional*, defaults to 0.0) : Padding value used to pad
 
 Constructs a LASR feature extractor.
 
-This feature extractor inherits from [SequenceFeatureExtractor](/docs/transformers/v5.25.0/en/main_classes/feature_extractor#transformers.SequenceFeatureExtractor) which contains
+This feature extractor inherits from [SequenceFeatureExtractor](/docs/transformers/v5.27.0/en/main_classes/feature_extractor#transformers.SequenceFeatureExtractor) which contains
 most of the main methods. Users should refer to this superclass for more information regarding those methods.
 
 This class extracts mel-filter bank features from raw speech using a custom numpy implementation of the `Short Time
@@ -151,7 +161,7 @@ Fourier Transform` which should match pytorch's `torch.stft` equivalent.
 __call__(raw_speech: numpy.ndarray | list[float] | list[numpy.ndarray] | list[list[float]], truncation: bool = False, pad_to_multiple_of: int | None = None, return_tensors: str | transformers.utils.generic.TensorType | None = None, return_attention_mask: bool | None = None, padding: str | None = 'longest', max_length: int | None = None, sampling_rate: int | None = None, do_normalize: bool | None = None, device: str | None = 'cpu', return_token_timestamps: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/feature_extraction_lasr.py#L142)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/feature_extraction_lasr.py#L142)
 
 **Parameters:**
 
@@ -161,9 +171,12 @@ truncation (`bool`, *optional*, default to `True`) : Activates truncation to cut
 
 pad_to_multiple_of (`int`, *optional*, defaults to None) : If set will pad the sequence to a multiple of the provided value.  This is especially useful to enable the use of Tensor Cores on NVIDIA hardware with compute capability `>= 7.5` (Volta), or on TPUs which benefit from having sequence lengths be a multiple of 128.
 
-return_attention_mask (`bool`, *optional*) : Whether to return the attention mask. If left to the default, will return the attention mask according to the specific feature_extractor's default.  [What are attention masks?](../glossary#attention-mask)    For Parakeet models, `attention_mask` should always be passed for batched inference, to avoid subtle bugs.   
+return_attention_mask (`bool`, *optional*) : Whether to return the attention mask. If left to the default, will return the attention mask according to the specific feature_extractor's default.  [What are attention masks?](../glossary#attention-mask)  
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors instead of list of python integers. Acceptable values are:  - `'tf'`: Return TensorFlow `tf.constant` objects. - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return Numpy `np.ndarray` objects.
+> [!TIP]
+> For Parakeet models, `attention_mask` should always be passed for batched inference, to avoid subtle bugs.  
+
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors instead of list of python integers. Acceptable values are:  - `'tf'`: Return TensorFlow `tf.constant` objects. - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return Numpy `np.ndarray` objects.
 
 sampling_rate (`int`, *optional*) : The sampling rate at which the `raw_speech` input was sampled. It is strongly recommended to pass `sampling_rate` at the forward call to prevent silent errors and allow automatic speech recognition pipeline.
 
@@ -186,7 +199,7 @@ the STFT computation if available, otherwise a slower NumPy based one.
 transformers.LasrProcessor(feature_extractor, tokenizer)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/processing_lasr.py#L33)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/processing_lasr.py#L32)
 
 **Parameters:**
 
@@ -196,7 +209,7 @@ tokenizer (`tokenizer_class`) : The tokenizer is a required input.
 
 Constructs a LasrProcessor which wraps a feature extractor and a tokenizer into a single processor.
 
-[LasrProcessor](/docs/transformers/v5.25.0/en/model_doc/lasr#transformers.LasrProcessor) offers all the functionalities of `feature_extractor_class` and `tokenizer_class`. See the
+[LasrProcessor](/docs/transformers/v5.27.0/en/model_doc/lasr#transformers.LasrProcessor) offers all the functionalities of `feature_extractor_class` and `tokenizer_class`. See the
 `~feature_extractor_class` and `~tokenizer_class` for more information.
 
 #### __call__[[transformers.LasrProcessor.__call__]]
@@ -205,7 +218,7 @@ Constructs a LasrProcessor which wraps a feature extractor and a tokenizer into 
 __call__(audio: typing.Union[numpy.ndarray, ForwardRef('torch.Tensor'), collections.abc.Sequence[numpy.ndarray], collections.abc.Sequence['torch.Tensor']], text: str | list[str] | list[list[str]] | None = None, sampling_rate: int | None = None, **kwargs: *<class 'transformers.processing_utils.ProcessingKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/processing_lasr.py#L50)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/processing_lasr.py#L49)
 
 **Parameters:**
 
@@ -219,9 +232,9 @@ return_mm_token_type_ids (`bool`, *kwargs*) : Whether to return multimodal token
 
 return_text_replacement_offsets (`bool`, *kwargs*) : Whether to return character offsets for each multimodal placeholder and its replacement.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
 
-- ****kwargs** ([ProcessingKwargs](/docs/transformers/v5.25.0/en/main_classes/processors#transformers.ProcessingKwargs), *optional*) : Additional processing options for each modality (text, images, videos, audio). Model-specific parameters are listed above; see the TypedDict class for the complete list of supported arguments.
+- ****kwargs** ([ProcessingKwargs](/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessingKwargs), *optional*) : Additional processing options for each modality (text, images, videos, audio). Model-specific parameters are listed above; see the TypedDict class for the complete list of supported arguments.
 
 #### batch_decode[[transformers.LasrProcessor.batch_decode]]
 
@@ -229,9 +242,9 @@ return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/fil
 batch_decode(*args, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L2160)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L2161)
 
-This method forwards all its arguments to PreTrainedTokenizer's [batch_decode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.batch_decode). Please
+This method forwards all its arguments to PreTrainedTokenizer's [batch_decode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.batch_decode). Please
 refer to the docstring of this method for more information.
 
 #### decode[[transformers.LasrProcessor.decode]]
@@ -240,9 +253,9 @@ refer to the docstring of this method for more information.
 decode(*args, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L2169)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L2170)
 
-This method forwards all its arguments to PreTrainedTokenizer's [decode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.decode). Please refer to
+This method forwards all its arguments to PreTrainedTokenizer's [decode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.decode). Please refer to
 the docstring of this method for more information.
 
 ## LasrEncoderConfig[[transformers.LasrEncoderConfig]]
@@ -250,10 +263,10 @@ the docstring of this method for more information.
 #### transformers.LasrEncoderConfig[[transformers.LasrEncoderConfig]]
 
 ```python
-transformers.LasrEncoderConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, hidden_size: int = 512, num_hidden_layers: int = 17, num_attention_heads: int = 8, intermediate_size: int = 2048, hidden_act: str = 'silu', attention_bias: bool = False, convolution_bias: bool = False, conv_kernel_size: int = 32, subsampling_conv_channels: int = 256, num_mel_bins: int = 128, subsampling_conv_kernel_size: int = 5, subsampling_conv_stride: int = 2, dropout: float | int = 0.1, dropout_positions: float | int = 0.0, layerdrop: float | int = 0.1, activation_dropout: float | int = 0.1, attention_dropout: float | int = 0.1, max_position_embeddings: int = 10000, initializer_range: float = 0.02, layer_norm_eps: float = 1e-06, feed_forward_residual_weights: list[float] | tuple[float, ...] = (1.5, 0.5), conv_residual_weights: list[float] | tuple[float, ...] = (2.0, 1.0), batch_norm_momentum: float = 0.01, rope_parameters: dict | None = None)
+transformers.LasrEncoderConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, hidden_size: int = 512, num_hidden_layers: int = 17, num_attention_heads: int = 8, intermediate_size: int = 2048, hidden_act: str = 'silu', subsampler_hidden_act: str = 'relu', attention_bias: bool = False, convolution_bias: bool = False, conv_kernel_size: int = 32, subsampling_conv_channels: int = 256, num_mel_bins: int = 128, subsampling_conv_kernel_size: int = 5, subsampling_conv_stride: int = 2, dropout: float | int = 0.1, dropout_positions: float | int = 0.0, layerdrop: float | int = 0.1, activation_dropout: float | int = 0.1, attention_dropout: float | int = 0.1, max_position_embeddings: int = 10000, initializer_range: float = 0.02, layer_norm_eps: float = 1e-06, feed_forward_residual_weights: list[float] | tuple[float, ...] = (1.5, 0.5), conv_residual_weights: list[float] | tuple[float, ...] = (2.0, 1.0), batch_norm_momentum: float = 0.01, rope_parameters: dict | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/configuration_lasr.py#L29)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/configuration_lasr.py#L29)
 
 **Parameters:**
 
@@ -266,6 +279,8 @@ num_attention_heads (`int`, *optional*, defaults to `8`) : Number of attention h
 intermediate_size (`int`, *optional*, defaults to `2048`) : Dimension of the MLP representations.
 
 hidden_act (`str`, *optional*, defaults to `silu`) : The non-linear activation function (function or string) in the decoder. For example, `"gelu"`, `"relu"`, `"silu"`, etc.
+
+subsampler_hidden_act (`str`, *optional*, defaults to `"relu"`) : Activation function of the subsampling convolution layers.
 
 attention_bias (`bool`, *optional*, defaults to `False`) : Whether to use a bias in the query, key, value and output projection layers during self-attention.
 
@@ -309,8 +324,8 @@ This is the configuration class to store the configuration of a LasrModel. It is
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [google/medasr](https://huggingface.co/google/medasr)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 Example:
 ```python
@@ -337,15 +352,15 @@ and pre-trained models at [google/medasr](https://huggingface.co/google/medasr).
 transformers.LasrCTCConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, vocab_size: int = 512, ctc_loss_reduction: str = 'mean', ctc_zero_infinity: bool = True, encoder_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None, pad_token_id: int = 0)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/configuration_lasr.py#L102)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/configuration_lasr.py#L105)
 
 **Parameters:**
 
 vocab_size (`int`, *optional*, defaults to `512`) : Vocabulary size of the model. Defines the number of different tokens that can be represented by the `input_ids`.
 
-ctc_loss_reduction (`str`, *optional*, defaults to `"mean"`) : Specifies the reduction to apply to the output of `torch.nn.CTCLoss`. Only relevant when training an instance of [LasrForCTC](/docs/transformers/v5.25.0/en/model_doc/lasr#transformers.LasrForCTC).
+ctc_loss_reduction (`str`, *optional*, defaults to `"mean"`) : Specifies the reduction to apply to the output of `torch.nn.CTCLoss`. Only relevant when training an instance of [LasrForCTC](/docs/transformers/v5.27.0/en/model_doc/lasr#transformers.LasrForCTC).
 
-ctc_zero_infinity (`bool`, *optional*, defaults to `True`) : Whether to zero infinite losses and the associated gradients of `torch.nn.CTCLoss`. Infinite losses mainly occur when the inputs are too short to be aligned to the targets. Only relevant when training an instance of [LasrForCTC](/docs/transformers/v5.25.0/en/model_doc/lasr#transformers.LasrForCTC).
+ctc_zero_infinity (`bool`, *optional*, defaults to `True`) : Whether to zero infinite losses and the associated gradients of `torch.nn.CTCLoss`. Infinite losses mainly occur when the inputs are too short to be aligned to the targets. Only relevant when training an instance of [LasrForCTC](/docs/transformers/v5.27.0/en/model_doc/lasr#transformers.LasrForCTC).
 
 encoder_config (`Union[dict, ~configuration_utils.PreTrainedConfig]`, *optional*) : The config object or dictionary of the encoder backbone.
 
@@ -355,8 +370,8 @@ This is the configuration class to store the configuration of a LasrModel. It is
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [google/medasr](https://huggingface.co/google/medasr)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 Example:
 ```python
@@ -380,15 +395,15 @@ and pre-trained models at [google/medasr](https://huggingface.co/google/medasr).
 transformers.LasrEncoder(config: LasrEncoderConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/modeling_lasr.py#L466)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/modeling_lasr.py#L466)
 
 **Parameters:**
 
-config ([LasrEncoderConfig](/docs/transformers/v5.25.0/en/model_doc/lasr#transformers.LasrEncoderConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([LasrEncoderConfig](/docs/transformers/v5.27.0/en/model_doc/lasr#transformers.LasrEncoderConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 The LasrEncoder model, based on the Conformer architecture](https://arxiv.org/abs/2005.08100).
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -402,7 +417,7 @@ and behavior.
 forward(input_features: Tensor, attention_mask: typing.Optional[torch.Tensor] = None, output_attention_mask: bool | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/modeling_lasr.py#L487)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/modeling_lasr.py#L487)
 
 **Parameters:**
 
@@ -418,11 +433,12 @@ A `LasrEncoderModelOutput` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
 elements depending on the configuration (`None`) and inputs.
 
-The [LasrEncoder](/docs/transformers/v5.25.0/en/model_doc/lasr#transformers.LasrEncoder) forward method, overrides the `__call__` special method.
+The [LasrEncoder](/docs/transformers/v5.27.0/en/model_doc/lasr#transformers.LasrEncoder) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **pooler_output** (`torch.Tensor` of shape `(batch_size, hidden_size)`) -- Last layer hidden-state of the first token of the sequence (classification token) after further processing
@@ -471,15 +487,15 @@ Example:
 transformers.LasrForCTC(config: LasrCTCConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/modeling_lasr.py#L600)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/modeling_lasr.py#L600)
 
 **Parameters:**
 
-config ([LasrCTCConfig](/docs/transformers/v5.25.0/en/model_doc/lasr#transformers.LasrCTCConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([LasrCTCConfig](/docs/transformers/v5.27.0/en/model_doc/lasr#transformers.LasrCTCConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 Lasr Encoder with a Connectionist Temporal Classification (CTC) head.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -493,7 +509,7 @@ and behavior.
 forward(input_features: Tensor, attention_mask: typing.Optional[torch.Tensor] = None, labels: typing.Optional[torch.Tensor] = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/modeling_lasr.py#L611)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/modeling_lasr.py#L611)
 
 **Parameters:**
 
@@ -503,17 +519,18 @@ attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *option
 
 labels (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Labels for computing the masked language modeling loss. Indices should either be in `[0, ..., config.vocab_size]` or -100 (see `input_ids` docstring). Tokens with indices set to `-100` are ignored (masked), the loss is only computed for the tokens with labels in `[0, ..., config.vocab_size]`.
 
-**Returns:** [CausalLMOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.CausalLMOutput) or `tuple(torch.Tensor)`
+**Returns:** [CausalLMOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.CausalLMOutput) or `tuple(torch.Tensor)`
 
-A [CausalLMOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.CausalLMOutput) or a tuple of
+A [CausalLMOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.CausalLMOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
 elements depending on the configuration (`None`) and inputs.
 
-The [LasrForCTC](/docs/transformers/v5.25.0/en/model_doc/lasr#transformers.LasrForCTC) forward method, overrides the `__call__` special method.
+The [LasrForCTC](/docs/transformers/v5.27.0/en/model_doc/lasr#transformers.LasrForCTC) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Language modeling loss (for next-token prediction).
 - **logits** (`torch.Tensor` of shape `(batch_size, sequence_length, config.vocab_size)`) -- Prediction scores of the language modeling head (scores for each vocabulary token before SoftMax).
@@ -552,7 +569,7 @@ Example:
 generate(input_features: Tensor, attention_mask: typing.Optional[torch.Tensor] = None, return_dict_in_generate: bool = False, compile_config: transformers.generation.configuration_utils.CompileConfig | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/lasr/modeling_lasr.py#L671)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/lasr/modeling_lasr.py#L671)
 
 Example:
 
@@ -574,5 +591,5 @@ Example:
 >>> print(transcription)
 ```
 
-### RADIO
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/radio.md
+### Liquid Codec
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/liquid_codec.md

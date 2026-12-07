@@ -88,7 +88,7 @@ Separately, `"axial"` is a registered `rope_type` for vision models, but it is n
 
 #### transformers.RopeParameters[[transformers.RopeParameters]]
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/modeling_rope_utils.py#L696)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/modeling_rope_utils.py#L696)
 
 **Parameters:**
 
@@ -135,3 +135,6 @@ for k, v in iterable:
 d[k] = v
 dict(**kwargs) -> new dictionary initialized with the name=value pairs
 in the keyword argument list.  For example:  dict(one=1, two=2)
+
+### Environment variables
+https://huggingface.co/docs/transformers/v5.27.0/reference/environment_variables.md

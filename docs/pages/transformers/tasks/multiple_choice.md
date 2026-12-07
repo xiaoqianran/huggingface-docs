@@ -73,6 +73,7 @@ The preprocessing function you want to create needs to:
 ```py
 >>> ending_names = ["ending0", "ending1", "ending2", "ending3"]
 
+
 >>> def preprocess_function(examples):
 ...     first_sentences = [[context] * 4 for context in examples["sent1"]]
 ...     question_headers = examples["sent2"]
@@ -93,7 +94,7 @@ To apply the preprocessing function over the entire dataset, use 🤗 Datasets [
 >>> tokenized_swag = swag.map(preprocess_function, batched=True)
 ```
 
-To create a batch of examples, it's more efficient to *dynamically pad* the sentences to the longest length in a batch during collation, instead of padding the whole dataset to the maximum length. [DataCollatorForMultipleChoice](/docs/transformers/v5.25.0/en/main_classes/data_collator#transformers.DataCollatorForMultipleChoice) flattens all the model inputs, applies padding, and then unflattens the results.
+To create a batch of examples, it's more efficient to *dynamically pad* the sentences to the longest length in a batch during collation, instead of padding the whole dataset to the maximum length. [DataCollatorForMultipleChoice](/docs/transformers/v5.27.0/en/main_classes/data_collator#transformers.DataCollatorForMultipleChoice) flattens all the model inputs, applies padding, and then unflattens the results.
 
 ```py
 >>> from transformers import DataCollatorForMultipleChoice
@@ -115,6 +116,7 @@ Then create a function that passes your predictions and labels to [compute](http
 ```py
 >>> import numpy as np
 
+
 >>> def compute_metrics(eval_pred):
 ...     predictions, labels = eval_pred
 ...     predictions = np.argmax(predictions, axis=1)
@@ -125,9 +127,10 @@ Your `compute_metrics` function is ready to go now, and you'll return to it when
 
 ## Train
 
-If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
+> [!TIP]
+> If you aren't familiar with finetuning a model with the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer), take a look at the basic tutorial [here](../training)!
 
-You're ready to start training your model now! Load BERT with [AutoModelForMultipleChoice](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForMultipleChoice):
+You're ready to start training your model now! Load BERT with [AutoModelForMultipleChoice](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForMultipleChoice):
 
 ```py
 >>> from transformers import AutoModelForMultipleChoice, TrainingArguments, Trainer
@@ -137,9 +140,9 @@ You're ready to start training your model now! Load BERT with [AutoModelForMulti
 
 At this point, only three steps remain:
 
-1. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments). The only required parameter is `output_dir` which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model). At the end of each epoch, the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) will evaluate the accuracy and save the training checkpoint.
-2. Pass the training arguments to [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) along with the model, dataset, tokenizer, data collator, and `compute_metrics` function.
-3. Call [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
+1. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments). The only required parameter is `output_dir` which specifies where to save your model. You'll push this model to the Hub by setting `push_to_hub=True` (you need to be signed in to Hugging Face to upload your model). At the end of each epoch, the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) will evaluate the accuracy and save the training checkpoint.
+2. Pass the training arguments to [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) along with the model, dataset, tokenizer, data collator, and `compute_metrics` function.
+3. Call [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
 
 ```py
 >>> training_args = TrainingArguments(
@@ -168,14 +171,15 @@ At this point, only three steps remain:
 >>> trainer.train()
 ```
 
-Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
+Once training is completed, share your model to the Hub with the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method so everyone can use your model:
 
 ```py
 >>> trainer.push_to_hub()
 ```
 
-For a more in-depth example of how to finetune a model for multiple choice, take a look at the corresponding
-[PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/multiple_choice.ipynb).
+> [!TIP]
+> For a more in-depth example of how to finetune a model for multiple choice, take a look at the corresponding
+> [PyTorch notebook](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/multiple_choice.ipynb).
 
 ## Inference
 
@@ -192,6 +196,7 @@ Come up with some text and two candidate answers:
 Tokenize each prompt and candidate answer pair and return PyTorch tensors. You should also create some `labels`:
 
 ```py
+>>> import torch
 >>> from transformers import AutoTokenizer
 
 >>> tokenizer = AutoTokenizer.from_pretrained("username/my_awesome_swag_model")
@@ -217,5 +222,5 @@ Get the class with the highest probability:
 0
 ```
 
-### Summarization
-https://huggingface.co/docs/transformers/v5.25.0/tasks/summarization.md
+### Audio classification
+https://huggingface.co/docs/transformers/v5.27.0/tasks/audio_classification.md

@@ -30,7 +30,8 @@ The experiments repository can be found [here](https://github.com/stefan-it/xlm-
 
 A XLM-V (base size) model is available under the [`facebook/xlm-v-base`](https://huggingface.co/facebook/xlm-v-base) identifier.
 
-XLM-V architecture is the same as XLM-RoBERTa, refer to [XLM-RoBERTa documentation](xlm-roberta) for API reference, and examples.
+> [!TIP]
+> XLM-V architecture is the same as XLM-RoBERTa, refer to [XLM-RoBERTa documentation](xlm-roberta) for API reference, and examples.
 
-### Wav2Vec2-BERT
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/wav2vec2-bert.md
+### XLNet
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/xlnet.md

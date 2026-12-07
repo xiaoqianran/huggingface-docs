@@ -4,7 +4,7 @@ The VideoPrism model was proposed in the paper [VideoPrism: A Foundational Visua
 
 VideoPrism is a general-purpose video encoder that tackles diverse video understanding tasks with a single frozen model. The model is pretrained on a large-scale heterogeneous corpus containing 36M high-quality video-caption pairs and 582M video clips with noisy parallel text (e.g., ASR transcripts). The pretraining approach improves upon masked autoencoding through global-local distillation of semantic video embeddings and a token shuffling scheme, enabling the model to focus primarily on the video modality while leveraging text associated with videos. VideoPrism achieves state-of-the-art performance on 31 out of 33 video understanding benchmarks across four broad task groups, from web video question answering to computer vision for science.
 
-    
+![drawing](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/VideoPrism_Overview.jpeg)
 
 You can find all original VideoPrism checkpoints under the [VideoPrism](https://huggingface.co/collections/google/videoprism) collection.
 
@@ -57,7 +57,7 @@ encoder_outputs = outputs.last_hidden_state
 transformers.VideoPrismVisionConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, image_size: int | list[int] | tuple[int, int] = 288, num_frames: int = 16, tubelet_size: list[int] | tuple[int, ...] = (1, 18, 18), num_channels: int = 3, hidden_size: int = 768, num_attention_heads: int = 12, intermediate_size: int = 3072, hidden_act: str = 'gelu_python', hidden_dropout_prob: float | int = 0.0, attention_probs_dropout_prob: float | int = 0.0, initializer_range: float = 0.02, layer_norm_eps: float = 1e-06, qkv_bias: bool = True, num_spatial_layers: int = 12, num_temporal_layers: int = 4, attn_logit_softcapping: float = 50.0, num_auxiliary_layers: int = 2, apply_l2norm: bool = True)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/configuration_videoprism.py#L30)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/configuration_videoprism.py#L30)
 
 **Parameters:**
 
@@ -101,8 +101,8 @@ This is the configuration class to store the configuration of a VideoPrismClipMo
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [google/videoprism-base-f16r288](https://huggingface.co/google/videoprism-base-f16r288)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 ## VideoPrismTextConfig[[transformers.VideoPrismTextConfig]]
 
@@ -112,7 +112,7 @@ documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes
 transformers.VideoPrismTextConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, vocab_size: int = 32000, hidden_size: int = 768, intermediate_size: int = 3072, num_hidden_layers: int = 12, num_attention_heads: int = 12, max_position_embeddings: int = 64, hidden_act: str = 'relu', layer_norm_eps: float = 1e-06, pad_token_id: int | None = 0, bos_token_id: int | None = None, eos_token_id: int | list[int] | None = None, attention_probs_dropout_prob: float | int = 0.0, apply_l2norm: bool = True, qkv_bias: bool = True, hidden_dropout_prob: float = 0.0, initializer_range: float = 0.02, attn_logit_softcapping: float = 50.0)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/configuration_videoprism.py#L72)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/configuration_videoprism.py#L72)
 
 **Parameters:**
 
@@ -154,8 +154,8 @@ This is the configuration class to store the configuration of a VideoPrismClipMo
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [google/videoprism-lvt-base-f16r288](https://huggingface.co/google/videoprism-lvt-base-f16r288)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 ## VideoPrismConfig[[transformers.VideoPrismConfig]]
 
@@ -165,7 +165,7 @@ documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes
 transformers.VideoPrismConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, text_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None, vision_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/configuration_videoprism.py#L105)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/configuration_videoprism.py#L105)
 
 **Parameters:**
 
@@ -177,8 +177,8 @@ This is the configuration class to store the configuration of a VideoPrismClipMo
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [google/videoprism-lvt-base-f16r288](https://huggingface.co/google/videoprism-lvt-base-f16r288)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 Example:
 
@@ -203,12 +203,12 @@ Example:
 transformers.VideoPrismTokenizer(vocab: str | list[tuple[str, float]] | None = None, eos_token = '</s>', unk_token = '<unk>', pad_token = '<pad>', _spm_precompiled_charsmap = None, extra_ids = 100, additional_special_tokens = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/tokenization_videoprism.py#L33)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/tokenization_videoprism.py#L33)
 
 Constructs a VideoPrism tokenizer, which is essentially a T5 tokenizer without its postprocessor
 (appending an EOS token at the end of the sequence).
 
-This tokenizer inherits from [T5Tokenizer](/docs/transformers/v5.25.0/en/model_doc/t5#transformers.T5Tokenizer) which contains most of the main methods. Users should refer to this
+This tokenizer inherits from [T5Tokenizer](/docs/transformers/v5.27.0/en/model_doc/t5#transformers.T5Tokenizer) which contains most of the main methods. Users should refer to this
 superclass for more information regarding those methods.
 
 #### get_sentinel_token_ids[[transformers.VideoPrismTokenizer.get_sentinel_token_ids]]
@@ -217,7 +217,7 @@ superclass for more information regarding those methods.
 get_sentinel_token_ids()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/tokenization_videoprism.py#L121)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/tokenization_videoprism.py#L121)
 
 Get the token IDs for sentinel tokens.
 
@@ -227,7 +227,7 @@ Get the token IDs for sentinel tokens.
 get_sentinel_tokens()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/tokenization_videoprism.py#L115)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/tokenization_videoprism.py#L115)
 
 Get the list of sentinel tokens (extra_id tokens) from additional_special_tokens.
 
@@ -239,7 +239,7 @@ Get the list of sentinel tokens (extra_id tokens) from additional_special_tokens
 transformers.VideoPrismProcessor(video_processor = None, tokenizer = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/processing_videoprism.py#L28)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/processing_videoprism.py#L28)
 
 **Parameters:**
 
@@ -249,8 +249,8 @@ tokenizer (`VideoPrismTokenizer`) : The tokenizer is a required input.
 
 Constructs a VideoPrismProcessor which wraps a video processor and a tokenizer into a single processor.
 
-[VideoPrismProcessor](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) offers all the functionalities of [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) and [VideoPrismTokenizer](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismTokenizer). See the
-[~LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) and [~VideoPrismTokenizer](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismTokenizer) for more information.
+[VideoPrismProcessor](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) offers all the functionalities of [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) and [VideoPrismTokenizer](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismTokenizer). See the
+[~LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) and [~VideoPrismTokenizer](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismTokenizer) for more information.
 
 ## VideoPrismVisionModel[[transformers.VideoPrismVisionModel]]
 
@@ -260,15 +260,15 @@ Constructs a VideoPrismProcessor which wraps a video processor and a tokenizer i
 transformers.VideoPrismVisionModel(config: VideoPrismVisionConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L525)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L525)
 
 **Parameters:**
 
-config ([VideoPrismVisionConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([VideoPrismVisionConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 The bare VideoPrism vision encoder outputting raw hidden-states without any specific head on top. This model is the backbone encoder used in VideoPrismVideoModel.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -282,11 +282,11 @@ and behavior.
 forward(pixel_values_videos: typing.Optional[torch.Tensor] = None, interpolate_pos_encoding: bool | None = False, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L546)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L546)
 
 **Parameters:**
 
-pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`, *optional*) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
+pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`, *optional*) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo3#transformers.Molmo3VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
 
 interpolate_pos_encoding (`bool`, *optional*, defaults to `False`) : Whether to interpolate the pre-trained position encodings.
 
@@ -294,13 +294,14 @@ interpolate_pos_encoding (`bool`, *optional*, defaults to `False`) : Whether to 
 
 A `BaseModelOutputWithSpatialAndTemporalStates` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
+elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
 
-The [VideoPrismVisionModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismVisionModel) forward method, overrides the `__call__` special method.
+The [VideoPrismVisionModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismVisionModel) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **hidden_states** (`tuple(torch.Tensor)`, *optional*, returned when `output_hidden_states=True` is passed or when `config.output_hidden_states=True`) -- Tuple of `torch.Tensor` (one for the output of the embeddings, if the model has an embedding layer, +
@@ -330,15 +331,15 @@ Example:
 transformers.VideoPrismVideoModel(config: VideoPrismVisionConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L716)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L716)
 
 **Parameters:**
 
-config ([VideoPrismVisionConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([VideoPrismVisionConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 VideoPrism video model consisting of the vision encoder backbone with auxiliary encoder layers and an attention pooling head on top. This model is used in VideoPrismClipModel.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -352,25 +353,26 @@ and behavior.
 forward(pixel_values_videos: Tensor, interpolate_pos_encoding: bool | None = False, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L734)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L734)
 
 **Parameters:**
 
-pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
+pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo3#transformers.Molmo3VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
 
 interpolate_pos_encoding (`bool`, *optional*, defaults to `False`) : Whether to interpolate the pre-trained position encodings.
 
-**Returns:** [BaseModelOutputWithPooling](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or `tuple(torch.Tensor)`
+**Returns:** [BaseModelOutputWithPooling](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or `tuple(torch.Tensor)`
 
-A [BaseModelOutputWithPooling](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or a tuple of
+A [BaseModelOutputWithPooling](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
+elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
 
-The [VideoPrismVideoModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismVideoModel) forward method, overrides the `__call__` special method.
+The [VideoPrismVideoModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismVideoModel) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **pooler_output** (`torch.Tensor` of shape `(batch_size, hidden_size)`) -- Last layer hidden-state of the first token of the sequence (classification token) after further processing
@@ -395,15 +397,15 @@ the latter silently ignores them.
 transformers.VideoPrismTextModel(config: VideoPrismTextConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L657)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L657)
 
 **Parameters:**
 
-config ([VideoPrismTextConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismTextConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([VideoPrismTextConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismTextConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 The bare VideoPrism text encoder outputting last hidden states without any specific head on top. This model is used in VideoPrismClipModel.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -417,11 +419,11 @@ and behavior.
 forward(input_ids: typing.Optional[torch.LongTensor] = None, attention_mask: typing.Optional[torch.Tensor] = None, inputs_embeds: typing.Optional[torch.Tensor] = None, position_ids: typing.Optional[torch.Tensor] = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L672)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L672)
 
 **Parameters:**
 
-input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*) : Indices of input sequence tokens in the vocabulary. Padding will be ignored by default.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are input IDs?](../glossary#input-ids)
+input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*) : Indices of input sequence tokens in the vocabulary. Padding will be ignored by default.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are input IDs?](../glossary#input-ids)
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
@@ -429,17 +431,18 @@ inputs_embeds (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_siz
 
 position_ids (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Indices of positions of each input sequence tokens in the position embeddings. Selected in the range `[0, config.n_positions - 1]`.  [What are position IDs?](../glossary#position-ids)
 
-**Returns:** [BaseModelOutputWithPooling](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or `tuple(torch.Tensor)`
+**Returns:** [BaseModelOutputWithPooling](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or `tuple(torch.Tensor)`
 
-A [BaseModelOutputWithPooling](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or a tuple of
+A [BaseModelOutputWithPooling](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.BaseModelOutputWithPooling) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
+elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
 
-The [VideoPrismTextModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismTextModel) forward method, overrides the `__call__` special method.
+The [VideoPrismTextModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismTextModel) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **last_hidden_state** (`torch.Tensor` of shape `(batch_size, sequence_length, hidden_size)`) -- Sequence of hidden-states at the output of the last layer of the model.
 - **pooler_output** (`torch.Tensor` of shape `(batch_size, hidden_size)`) -- Last layer hidden-state of the first token of the sequence (classification token) after further processing
@@ -464,15 +467,15 @@ the latter silently ignores them.
 transformers.VideoPrismClipModel(config: VideoPrismConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L767)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L767)
 
 **Parameters:**
 
-config ([VideoPrismConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([VideoPrismConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 VideoPrism model for video-text contrastive learning. This model consists of a VideoPrismVideoModel and a VideoPrismTextModel, and computes similarity scores between video and text inputs.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -486,13 +489,13 @@ and behavior.
 forward(pixel_values_videos: Tensor, input_ids: Tensor, attention_mask: typing.Optional[torch.Tensor] = None, interpolate_pos_encoding: bool | None = False, temperature: float | None = None, return_loss: bool | None = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L830)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L830)
 
 **Parameters:**
 
-pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
+pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo3#transformers.Molmo3VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
 
-input_ids (`torch.Tensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. Padding will be ignored by default.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are input IDs?](../glossary#input-ids)
+input_ids (`torch.Tensor` of shape `(batch_size, sequence_length)`) : Indices of input sequence tokens in the vocabulary. Padding will be ignored by default.  Indices can be obtained using [AutoTokenizer](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer). See [PreTrainedTokenizer.encode()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.encode) and [PreTrainedTokenizer.__call__()](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase.__call__) for details.  [What are input IDs?](../glossary#input-ids)
 
 attention_mask (`torch.Tensor` of shape `(batch_size, sequence_length)`, *optional*) : Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:  - 1 for tokens that are **not masked**, - 0 for tokens that are **masked**.  [What are attention masks?](../glossary#attention-mask)
 
@@ -506,22 +509,23 @@ return_loss (`bool`, *optional*) : Whether or not to return the contrastive loss
 
 A `VideoPrismClipOutput` or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
+elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
 
-The [VideoPrismClipModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismClipModel) forward method, overrides the `__call__` special method.
+The [VideoPrismClipModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismClipModel) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **logits_per_video** (`torch.Tensor` of shape `(video_batch_size, text_batch_size)`) -- The scaled dot product scores between `video_embeds` and `text_embeds`. This represents the video-text
   similarity scores.
 - **logits_per_text** (`torch.Tensor` of shape `(text_batch_size, video_batch_size)`) -- The scaled dot product scores between `text_embeds` and `video_embeds`. This represents the text-video
   similarity scores.
-- **video_embeds** (`torch.Tensor` of shape `(batch_size, output_dim)`) -- The video embeddings obtained by applying the projection layer to the pooled output of [VideoPrismVideoModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismVideoModel).
-- **text_embeds** (`torch.Tensor` of shape `(batch_size, output_dim)`) -- The text embeddings obtained by applying the projection layer to the pooled output of [VideoPrismTextModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismTextModel).
-- **video_model_output** (`~modeling_outputs.BaseModelOutputWithPooling`, *optional*) -- The output of [VideoPrismVideoModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismVideoModel).
-- **text_model_output** (`~modeling_outputs.BaseModelOutputWithPooling`, *optional*) -- The output of the [VideoPrismTextModel](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismTextModel).
+- **video_embeds** (`torch.Tensor` of shape `(batch_size, output_dim)`) -- The video embeddings obtained by applying the projection layer to the pooled output of [VideoPrismVideoModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismVideoModel).
+- **text_embeds** (`torch.Tensor` of shape `(batch_size, output_dim)`) -- The text embeddings obtained by applying the projection layer to the pooled output of [VideoPrismTextModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismTextModel).
+- **video_model_output** (`~modeling_outputs.BaseModelOutputWithPooling`, *optional*) -- The output of [VideoPrismVideoModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismVideoModel).
+- **text_model_output** (`~modeling_outputs.BaseModelOutputWithPooling`, *optional*) -- The output of the [VideoPrismTextModel](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismTextModel).
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `return_loss` is `True`) -- Contrastive loss for video-text similarity.
 
 Example:
@@ -537,15 +541,15 @@ Example:
 transformers.VideoPrismForVideoClassification(config: VideoPrismVisionConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L897)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L897)
 
 **Parameters:**
 
-config ([VideoPrismVisionConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([VideoPrismVisionConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismVisionConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 VideoPrism Model transformer with a video classification head on top (a linear layer on top of the attention pooler).
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -559,27 +563,28 @@ and behavior.
 forward(pixel_values_videos: Tensor, labels: typing.Optional[torch.LongTensor] = None, interpolate_pos_encoding: bool | None = False, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/videoprism/modeling_videoprism.py#L916)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/videoprism/modeling_videoprism.py#L916)
 
 **Parameters:**
 
-pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.25.0/en/model_doc/molmo2#transformers.Molmo2VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.25.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
+pixel_values_videos (`torch.Tensor` of shape `(batch_size, num_frames, num_channels, frame_size, frame_size)`) : The tensors corresponding to the input video. Pixel values for videos can be obtained using [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor). See [LlavaOnevisionVideoProcessor.__call__()](/docs/transformers/v5.27.0/en/model_doc/molmo3#transformers.Molmo3VideoProcessor.__call__) for details ([VideoPrismProcessor](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismProcessor) uses [LlavaOnevisionVideoProcessor](/docs/transformers/v5.27.0/en/model_doc/llava_onevision#transformers.LlavaOnevisionVideoProcessor) for processing videos).
 
 labels (`torch.LongTensor` of shape `(batch_size,)`, *optional*) : Labels for computing the image classification/regression loss. Indices should be in `[0, ..., config.num_labels - 1]`. If `config.num_labels == 1` a regression loss is computed (Mean-Square loss), If `config.num_labels > 1` a classification loss is computed (Cross-Entropy).
 
 interpolate_pos_encoding (`bool`, *optional*, defaults to `False`) : Whether to interpolate the pre-trained position encodings.
 
-**Returns:** [ImageClassifierOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.ImageClassifierOutput) or `tuple(torch.Tensor)`
+**Returns:** [ImageClassifierOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.ImageClassifierOutput) or `tuple(torch.Tensor)`
 
-A [ImageClassifierOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.ImageClassifierOutput) or a tuple of
+A [ImageClassifierOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.ImageClassifierOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
-elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
+elements depending on the configuration ([VideoPrismConfig](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismConfig)) and inputs.
 
-The [VideoPrismForVideoClassification](/docs/transformers/v5.25.0/en/model_doc/videoprism#transformers.VideoPrismForVideoClassification) forward method, overrides the `__call__` special method.
+The [VideoPrismForVideoClassification](/docs/transformers/v5.27.0/en/model_doc/videoprism#transformers.VideoPrismForVideoClassification) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Classification (or regression if config.num_labels==1) loss.
 - **logits** (`torch.Tensor` of shape `(batch_size, config.num_labels)`) -- Classification (or regression if config.num_labels==1) scores (before SoftMax).
@@ -597,5 +602,5 @@ Example:
 ```python
 ```
 
-### RF-DETR
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/rf_detr.md
+### ViViT
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/vivit.md

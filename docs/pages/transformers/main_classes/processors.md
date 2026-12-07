@@ -14,7 +14,7 @@ Those processors inherit from the following base class that implements the savin
 transformers.ProcessorMixin(*args, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L671)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L672)
 
 This is a mixin used to provide saving/loading functionality for all processor classes.
 
@@ -24,7 +24,7 @@ This is a mixin used to provide saving/loading functionality for all processor c
 __call__(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor'], NoneType] = None, text: str | list[str] | list[list[str]] | None = None, videos: typing.Union[list['PIL.Image.Image'], numpy.ndarray, ForwardRef('torch.Tensor'), list[numpy.ndarray], list['torch.Tensor'], list[list['PIL.Image.Image']], list[list[numpy.ndarray]], list[list['torch.Tensor']], transformers.video_utils.URL, list[transformers.video_utils.URL], list[list[transformers.video_utils.URL]], transformers.video_utils.Path, list[transformers.video_utils.Path], list[list[transformers.video_utils.Path]], NoneType] = None, audio: typing.Union[numpy.ndarray, ForwardRef('torch.Tensor'), collections.abc.Sequence[numpy.ndarray], collections.abc.Sequence['torch.Tensor'], NoneType] = None, **kwargs: *<class 'transformers.processing_utils.ProcessingKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L737)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L738)
 
 **Parameters:**
 
@@ -40,9 +40,9 @@ return_mm_token_type_ids (`bool`, *kwargs*) : Whether to return multimodal token
 
 return_text_replacement_offsets (`bool`, *kwargs*) : Whether to return character offsets for each multimodal placeholder and its replacement.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are:  - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
 
-- ****kwargs** ([ProcessingKwargs](/docs/transformers/v5.25.0/en/main_classes/processors#transformers.ProcessingKwargs), *optional*) : Additional processing options for each modality (text, images, videos, audio). Model-specific parameters are listed above; see the TypedDict class for the complete list of supported arguments.
+- ****kwargs** ([ProcessingKwargs](/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessingKwargs), *optional*) : Additional processing options for each modality (text, images, videos, audio). Model-specific parameters are listed above; see the TypedDict class for the complete list of supported arguments.
 
 #### prepare_inputs_layout[[transformers.ProcessorMixin.prepare_inputs_layout]]
 
@@ -50,7 +50,7 @@ return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/fil
 prepare_inputs_layout(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor'], NoneType] = None, text: str | list[str] | list[list[str]] | None = None, videos: typing.Union[list['PIL.Image.Image'], numpy.ndarray, ForwardRef('torch.Tensor'), list[numpy.ndarray], list['torch.Tensor'], list[list['PIL.Image.Image']], list[list[numpy.ndarray]], list[list['torch.Tensor']], transformers.video_utils.URL, list[transformers.video_utils.URL], list[list[transformers.video_utils.URL]], transformers.video_utils.Path, list[transformers.video_utils.Path], list[list[transformers.video_utils.Path]], NoneType] = None, audio: typing.Union[numpy.ndarray, ForwardRef('torch.Tensor'), collections.abc.Sequence[numpy.ndarray], collections.abc.Sequence['torch.Tensor'], NoneType] = None, **kwargs: *<class 'transformers.processing_utils.ProcessingKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L804)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L805)
 
 Normalize and prefetch inputs before processing. Wraps text in a list for multimodal
 processors, fetches remote images and audio if URLs are provided, and ensures audio
@@ -62,7 +62,7 @@ is properly batched. Returns the normalized `(images, text, videos, audio)` tupl
 validate_inputs(images: typing.Union[ForwardRef('PIL.Image.Image'), numpy.ndarray, ForwardRef('torch.Tensor'), list['PIL.Image.Image'], list[numpy.ndarray], list['torch.Tensor'], NoneType] = None, text: str | list[str] | list[list[str]] | None = None, videos: typing.Union[list['PIL.Image.Image'], numpy.ndarray, ForwardRef('torch.Tensor'), list[numpy.ndarray], list['torch.Tensor'], list[list['PIL.Image.Image']], list[list[numpy.ndarray]], list[list['torch.Tensor']], transformers.video_utils.URL, list[transformers.video_utils.URL], list[list[transformers.video_utils.URL]], transformers.video_utils.Path, list[transformers.video_utils.Path], list[list[transformers.video_utils.Path]], NoneType] = None, audio: typing.Union[numpy.ndarray, ForwardRef('torch.Tensor'), collections.abc.Sequence[numpy.ndarray], collections.abc.Sequence['torch.Tensor'], NoneType] = None, **kwargs: *<class 'transformers.processing_utils.ProcessingKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L833)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L834)
 
 Validate that at least one input is provided and that no deprecated keyword arguments
 are used. Raises `ValueError` otherwise.
@@ -75,7 +75,7 @@ Override when the processor needs additional validation on the input args.
 get_text_with_replacements(text: list[str], images_replacements: list[str] = [], videos_replacements: list[str] = [], audio_replacements: list[str] = [])
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L957)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L958)
 
 **Parameters:**
 
@@ -121,7 +121,7 @@ other supported modalities.
 create_mm_token_type_ids(input_ids: list)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L1062)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L1063)
 
 **Parameters:**
 
@@ -142,10 +142,10 @@ Each position is assigned an integer indicating which modality it belongs to:
 #### apply_chat_template[[transformers.ProcessorMixin.apply_chat_template]]
 
 ```python
-apply_chat_template(conversation: list[dict[str, str]] | list[list[dict[str, str]]], chat_template: str | None = None, tools: list[dict] | None = None, documents: list[dict[str, str]] | None = None, add_generation_prompt: bool = False, continue_final_message: bool | str = False, return_assistant_tokens_mask: bool = False, tokenize: bool = False, return_tensors: str | transformers.utils.generic.TensorType | None = 'auto', return_dict: bool = False, load_audio_from_video: bool = False, processor_kwargs: dict | None = None, sanitize_control_tokens: bool = False, **kwargs)
+apply_chat_template(conversation: list[dict[str, str]] | list[list[dict[str, str]]], chat_template: str | None = None, tools: list[dict] | None = None, documents: list[dict[str, str]] | None = None, add_generation_prompt: bool = False, continue_final_message: bool | str = False, return_assistant_tokens_mask: bool = False, tokenize: bool = False, return_tensors: str | transformers.utils.generic.TensorType | None = 'auto', return_dict: bool = False, load_audio_from_video: bool = False, processor_kwargs: dict | None = None, sanitize_control_tokens: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L2421)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L2422)
 
 **Parameters:**
 
@@ -153,7 +153,7 @@ conversation (`Union[list[Dict, [str, str]], list[list[dict[str, str]]]]`) : The
 
 chat_template (`Optional[str]`, *optional*) : The Jinja template to use for formatting the conversation. If not provided, the tokenizer's chat template is used.
 
-sanitize_control_tokens (`bool`, defaults to `False`) : Whether to encode the control tokens found in the conversation, tools, documents and the template variables passed as `**kwargs` as plain text, so that user input can't write them, nor mm placeholders. See the tokenizer's `apply_chat_template`. Requires `tokenize=True`.
+sanitize_control_tokens (`bool`, *optional*) : Whether to encode the control tokens found in the conversation, tools, documents and the template variables passed as `**kwargs` as plain text, so that user input can't write them, nor mm placeholders. See the tokenizer's `apply_chat_template`. Requires `tokenize=True`. Defaults to `tokenizer.sanitize_control_tokens` when the output is tokenized and `return_assistant_tokens_mask` is not set.
 
 Similar to the `apply_chat_template` method on tokenizers, this method applies a Jinja template to input
 conversations to turn them into a single tokenizable string.
@@ -180,7 +180,7 @@ fields.
 
 #### transformers.ProcessingKwargs[[transformers.ProcessingKwargs]]
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L461)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L462)
 
 Base class for kwargs passing to processors.
 
@@ -204,15 +204,15 @@ class ModelProcessor(ProcessorMixin):
 
 #### transformers.TextKwargs[[transformers.TextKwargs]]
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L182)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L183)
 
 **Parameters:**
 
 add_special_tokens (`bool`, *optional*) : Whether or not to add special tokens when encoding the sequences.
 
-padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*) : Activates and controls padding.
+padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*) : Activates and controls padding.
 
-truncation (`bool`, `str` or [TruncationStrategy](/docs/transformers/v5.25.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*) : Activates and controls truncation.
+truncation (`bool`, `str` or [TruncationStrategy](/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.tokenization_utils_base.TruncationStrategy), *optional*) : Activates and controls truncation.
 
 max_length (`int`, *optional*) : Controls the maximum length to use by one of the truncation/padding parameters.
 
@@ -244,14 +244,14 @@ return_text_replacement_offsets (`bool`, *optional*) : Deprecated, use `Processi
 
 sanitize_control_tokens (`bool`, *optional*) : Whether the text was marked by `mark_control_tokens`: its marked control tokens are encoded as plain text, and aren't expanded as mm placeholders. Set by `apply_chat_template(..., sanitize_control_tokens=True)`.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
 
 Keyword arguments for text processing. For extended documentation, check out tokenization_utils_base methods and
 docstrings associated.
 
 #### transformers.ImagesKwargs[[transformers.ImagesKwargs]]
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L257)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L258)
 
 **Parameters:**
 
@@ -289,7 +289,7 @@ input_data_format (`ChannelDimension` or `str`, *optional*) : The channel dimens
 
 device (`Union[str, torch.Tensor]`, *optional*) : The device to use for processing (e.g. "cpu", "cuda"), only relevant for torchvision backend.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
 
 disable_grouping (`bool`, *optional*) : Whether to group images by shapes when processing or not, only relevant for torchvision backend.
 
@@ -300,7 +300,7 @@ class methods and docstrings.
 
 #### transformers.VideosKwargs[[transformers.VideosKwargs]]
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L331)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L332)
 
 **Parameters:**
 
@@ -346,13 +346,13 @@ device (`Union[str, torch.Tensor]`, *optional*) : The device to use for processi
 
 return_metadata (`bool`, *optional*) : Whether to return video metadata or not.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
 
 Keyword arguments for video processing.
 
 #### transformers.AudioKwargs[[transformers.AudioKwargs]]
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/processing_utils.py#L408)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/processing_utils.py#L409)
 
 **Parameters:**
 
@@ -360,7 +360,7 @@ sampling_rate (`int`, *optional*) : The sampling rate at which the `raw_speech` 
 
 raw_speech (`np.ndarray`, `list[float]`, `list[np.ndarray]`, `list[list[float]]`) : The sequence or batch of sequences to be padded. Each sequence can be a numpy array, a list of float values, a list of numpy arrays or a list of list of float values. Must be mono channel audio, not stereo, i.e. single float per timestep.
 
-padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*) : Select a strategy to pad the returned sequences (according to the model's padding side and padding index) among:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence if provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'`
+padding (`bool`, `str` or [PaddingStrategy](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.utils.PaddingStrategy), *optional*) : Select a strategy to pad the returned sequences (according to the model's padding side and padding index) among:  - `True` or `'longest'`: Pad to the longest sequence in the batch (or no padding if only a single sequence if provided). - `'max_length'`: Pad to a maximum length specified with the argument `max_length` or to the maximum acceptable input length for the model if that argument is not provided. - `False` or `'do_not_pad'`
 
 max_length (`int`, *optional*) : Maximum length of the returned list and optionally padding length (see above).
 
@@ -368,130 +368,15 @@ truncation (`bool`, *optional*) : Activates truncation to cut input sequences lo
 
 pad_to_multiple_of (`int`, *optional*) : If set, will pad the sequence to a multiple of the provided value.
 
-return_attention_mask (`bool`, *optional*) : Whether or not [__call__()](/docs/transformers/v5.25.0/en/model_doc/audio-spectrogram-transformer#transformers.ASTFeatureExtractor.__call__) should return `attention_mask`.
+return_attention_mask (`bool`, *optional*) : Whether or not [__call__()](/docs/transformers/v5.27.0/en/model_doc/audio-spectrogram-transformer#transformers.ASTFeatureExtractor.__call__) should return `attention_mask`.
 
 device (`str` or `torch.device`, *optional*) : The device to compute the audio features on (e.g. "cpu", "cuda"), only relevant for feature extractors that compute them with torch.
 
-return_tensors (`str` or [TensorType](/docs/transformers/v5.25.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
+return_tensors (`str` or [TensorType](/docs/transformers/v5.27.0/en/internal/file_utils#transformers.TensorType), *optional*) : If set, will return tensors of a particular framework. Acceptable values are: - `'pt'`: Return PyTorch `torch.Tensor` objects. - `'np'`: Return NumPy `np.ndarray` objects.
 
 load_audio_backend (`str`, *optional*) : Backend used by `load_audio()` to decode/resample audio referenced by URL/path in `apply_chat_template`. One of `"auto"`, `"torchcodec"`, `"soundfile"`, `"torchaudio"` (`"librosa"` is a deprecated alias of `"soundfile"`).
 
 Keyword arguments for audio processing.
 
-### Kernels
-https://huggingface.co/docs/transformers/v5.25.0/main_classes/kernels.md
-
-## Kernels
-
-This page documents the kernels configuration utilities.
-
-### kernelize[[transformers.kernelize]]
-
-#### transformers.kernelize[[transformers.kernelize]]
-
-```python
-transformers.kernelize(model: PreTrainedModel, mode: Mode | None = None, kernel_config: KernelConfig | None = None, device_map: dict | None = None)
-```
-
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/integrations/hub_kernels.py#L484)
-
-Temporarily register hidden kernel wrappers so `kernelize` can discover and replace them.
-
-### KernelConfig[[transformers.KernelConfig]]
-
-#### transformers.KernelConfig[[transformers.KernelConfig]]
-
-```python
-transformers.KernelConfig(kernel_mapping = None, use_local_kernel = False, inherit_mapping = True)
-```
-
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/utils/kernel_config.py#L92)
-
-Kernel configuration class. This class is used to configure the kernel mapping for a model.
-
-#### create_compatible_mapping[[transformers.KernelConfig.create_compatible_mapping]]
-
-```python
-create_compatible_mapping(model, compile = False)
-```
-
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/utils/kernel_config.py#L250)
-
-Transforms a simple kernel_mapping of the form:
-{
-"RMSNorm":
-("kernels-community/layer_norm:LlamaRMSNorm", {"version": 1, "trust_remote_code": True}),
-...
-},
-
-or for local path:
-
-{
-"RMSNorm":
-"/home/user/liger_kernels:LigerRMSNorm",
-...
-},
-
-into a nested mapping:
-
-{
-"RMSNorm": {
-"cuda": {
-Mode.INFERENCE: LayerRepository(
-repo_id="kernels-community/layer_norm",
-layer_name="LlamaRMSNorm",
-version=1,
-trust_remote_code=True,
-)
-}
-}
-}
-
-or for local path:
-
-{
-"RMSNorm": {
-"cuda": {
-Mode.INFERENCE: LocalLayerRepository(
-repo_path=Path("/home/user/liger_kernels"),
-layer_name="LigerRMSNorm",
-)
-}
-}
-}
-
-that's compatible with the kernels library.
-
-The device is inferred from the model's parameters if not provided.
-The Mode is inferred from the model's training state.
-
-#### sanitize_kernel_mapping[[transformers.KernelConfig.sanitize_kernel_mapping]]
-
-```python
-sanitize_kernel_mapping(model)
-```
-
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/utils/kernel_config.py#L131)
-
-**Parameters:**
-
-model : The model instance whose modules are checked for registered kernel_layer_name attributes.
-
-**Raises:** ``ValueError``
-
-- ``ValueError`` -- If a layer_name is not registered in the model, if a device is not supported,
-  or if a repo_name is not a valid 'org/repo:layer_name' string.
-
-Validates the kernel_mapping to ensure that:
-1. Each layer_name in the mapping is registered in the model (i.e., the model contains a module with a matching kernel_layer_name).
-2. Each kernel value is
-   - either a string of the form 'org/repo:layer_name' or a tuple with the same as string and a dict of {"revision"/"version/trust_remote_code": ...},
-   - or a dict mapping supported device types to such values as above.
-3. Each device key in a dict is one of "cuda", "rocm", "xpu", "npu", "neuron", "tpu", or "mps".
-5. Each trust remote code key must be a bool.
-6. Each revision or version key must exist mutually exclusive if it has been passed explicitly.
-7. Each repo_name is a valid repository and layer name in the format 'org/repo:layer_name' (i.e., a string containing both a slash and a colon).
-8. If a local path is detected, it should be in the format '/abs/path:layer_name', where the absolute path points to the kernel repository, like "/home/user/layer_norm".
-
 ### Exporters
-https://huggingface.co/docs/transformers/v5.25.0/main_classes/exporters.md
+https://huggingface.co/docs/transformers/v5.27.0/main_classes/exporters.md

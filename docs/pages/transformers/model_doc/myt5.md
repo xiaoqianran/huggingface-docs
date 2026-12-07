@@ -24,7 +24,7 @@ The original code can be found [here](https://github.com/tomlimi/MYTE).
 transformers.MyT5Tokenizer(vocab_file, eos_token = '</s>', unk_token = '<unk>', pad_token = '<pad>', extra_ids = 125, additional_special_tokens = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/myt5/tokenization_myt5.py#L133)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/myt5/tokenization_myt5.py#L133)
 
 **Parameters:**
 
@@ -36,13 +36,13 @@ unk_token (`str`, *optional*, defaults to `"<unk>"`) : The unknown token. A toke
 
 pad_token (`str`, *optional*, defaults to `"<pad>"`) : The token used for padding, for example when batching sequences of different lengths.
 
-extra_ids (`int`, *optional*, defaults to 125) : Add a number of extra ids added to the end of the vocabulary for use as sentinels. These tokens are accessible as "" where "{%d}" is a number between 0 and extra_ids-1. Extra tokens are indexed from the end of the vocabulary up to beginning ("" is the last token in the vocabulary like in ByT5 preprocessing see [here](https://github.com/google-research/text-to-text-transfer-transformer/blob/9fd7b14a769417be33bc6c850f9598764913c833/t5/data/preprocessors.py#L2117)).
+extra_ids (`int`, *optional*, defaults to 125) : Add a number of extra ids added to the end of the vocabulary for use as sentinels. These tokens are accessible as "<extra_id_{%d}>" where "{%d}" is a number between 0 and extra_ids-1. Extra tokens are indexed from the end of the vocabulary up to beginning ("<extra_id_0>" is the last token in the vocabulary like in ByT5 preprocessing see [here](https://github.com/google-research/text-to-text-transfer-transformer/blob/9fd7b14a769417be33bc6c850f9598764913c833/t5/data/preprocessors.py#L2117)).
 
 additional_special_tokens (`list[str]`, *optional*) : Additional special tokens used by the tokenizer.
 
 Construct a MyT5 tokenizer.
 
-This tokenizer inherits from [PreTrainedTokenizer](/docs/transformers/v5.25.0/en/main_classes/tokenizer#transformers.PythonBackend) which contains most of the main methods. Users should refer to
+This tokenizer inherits from [PreTrainedTokenizer](/docs/transformers/v5.27.0/en/main_classes/tokenizer#transformers.PythonBackend) which contains most of the main methods. Users should refer to
 this superclass for more information regarding those methods.
 
 #### build_inputs_with_special_tokens[[transformers.MyT5Tokenizer.build_inputs_with_special_tokens]]
@@ -51,7 +51,7 @@ this superclass for more information regarding those methods.
 build_inputs_with_special_tokens(token_ids_0: list[int], token_ids_1: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/myt5/tokenization_myt5.py#L282)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/myt5/tokenization_myt5.py#L282)
 
 **Parameters:**
 
@@ -75,7 +75,7 @@ adding special tokens. A sequence has the following format:
 get_special_tokens_mask(token_ids_0: list[int], token_ids_1: list[int] | None = None, already_has_special_tokens: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/myt5/tokenization_myt5.py#L220)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/myt5/tokenization_myt5.py#L220)
 
 **Parameters:**
 
@@ -98,7 +98,7 @@ special tokens using the tokenizer `prepare_for_model` method.
 create_token_type_ids_from_sequences(token_ids_0: list[int], token_ids_1: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/myt5/tokenization_myt5.py#L259)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/myt5/tokenization_myt5.py#L259)
 
 **Parameters:**
 
@@ -119,7 +119,7 @@ make use of token type ids, therefore a list of zeros is returned.
 save_vocabulary(save_directory: str, filename_prefix: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/myt5/tokenization_myt5.py#L366)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/myt5/tokenization_myt5.py#L366)
 
-### SarvamMLA
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/sarvam_mla.md
+### NanoChat
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/nanochat.md

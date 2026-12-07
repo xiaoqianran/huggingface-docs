@@ -1,6 +1,6 @@
 # Optimizers and schedulers
 
-An optimizer updates model weights during training. The scheduler wraps the optimizer and adjusts the learning rate each training step. [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) creates both when it calls [create_optimizer_and_scheduler()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_optimizer_and_scheduler).
+An optimizer updates model weights during training. The scheduler wraps the optimizer and adjusts the learning rate each training step. [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) creates both when it calls [create_optimizer_and_scheduler()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_optimizer_and_scheduler).
 
 ```md
                                     ┌────────────┐         ┌──────────────┐
@@ -35,7 +35,7 @@ An optimizer updates model weights during training. The scheduler wraps the opti
   └───────────────────────────────────────────────────────────────────┘
 ```
 
-Configure optimizer and scheduler behavior, like `lr_scheduler_type()` and `optim()`, in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments). The defaults (`adamw_torch` optimizer and `linear` warmup scheduler) are a good starting point for most fine-tuning runs.
+Configure optimizer and scheduler behavior, like `lr_scheduler_type()` and `optim()`, in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments). The defaults (`adamw_torch` optimizer and `linear` warmup scheduler) are a good starting point for most fine-tuning runs.
 
 ```py
 from transformers import TrainingArguments
@@ -60,9 +60,9 @@ args = TrainingArguments(
 
 Some schedulers adapt to training dynamics instead of following a fixed schedule.
 
-[GreedyLR](https://huggingface.co/papers/2512.14527) updates the learning rate from evaluation results. It raises the learning rate by dividing it by `factor` when the metric keeps improving, and lowers the learning rate by multiplying it by `factor` when the metric doesn't improve. When the learning rate stops at `min_lr` and doesn't improve after `reset_start` steps, [GreedyLR](/docs/transformers/v5.25.0/en/main_classes/optimizer_schedules#transformers.GreedyLR) resets to its initial state and starts a new cycle.
+[GreedyLR](https://huggingface.co/papers/2512.14527) updates the learning rate from evaluation results. It raises the learning rate by dividing it by `factor` when the metric keeps improving, and lowers the learning rate by multiplying it by `factor` when the metric doesn't improve. When the learning rate stops at `min_lr` and doesn't improve after `reset_start` steps, [GreedyLR](/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.GreedyLR) resets to its initial state and starts a new cycle.
 
-[GreedyLR](/docs/transformers/v5.25.0/en/main_classes/optimizer_schedules#transformers.GreedyLR) requires evaluation during training. Set `eval_strategy` to `"steps"` or `"epoch"`.
+[GreedyLR](/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.GreedyLR) requires evaluation during training. Set `eval_strategy` to `"steps"` or `"epoch"`.
 
 ```diff
 args = TrainingArguments(
@@ -77,7 +77,7 @@ args = TrainingArguments(
 > [!TIP]
 > The default `mode="min"` works for loss. If you're tracking a metric where a higher value is better, like accuracy, pass `"mode": "max"` in `lr_scheduler_kwargs`.
 
-See the [GreedyLR](/docs/transformers/v5.25.0/en/main_classes/optimizer_schedules#transformers.GreedyLR) class for the full list of configurable parameters.
+See the [GreedyLR](/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.GreedyLR) class for the full list of configurable parameters.
 
 ## Optimizer integrations
 
@@ -91,6 +91,8 @@ Transformers integrates third-party optimizers for specialized training scenario
 | Schedule Free | `schedulefree` | `schedule_free_adamw`, `schedule_free_radam`, `schedule_free_sgd` | Eliminates LR annealing; pair with `lr_scheduler_type="constant"` |
 | GaLore | `galore-torch` | `galore_adamw`, `galore_adafactor`, `galore_adamw_8bit` | Full-parameter learning via gradient low-rank projection |
 | StableAdamW | `torch-optimi` | `stable_adamw` | AdamW + AdaFactor update clipping; no gradient clipping needed |
+
+**Option: APOLLO**
 
 ```bash
 pip install apollo-torch
@@ -132,6 +134,8 @@ args = TrainingArguments(
 )
 ```
 
+**Option: GrokAdamW**
+
 ```bash
 pip install grokadamw
 ```
@@ -144,6 +148,8 @@ args = TrainingArguments(
     ...  # remaining args from the TrainingArguments intro config
 )
 ```
+
+**Option: LOMO**
 
 ```bash
 pip install lomo-optim
@@ -161,6 +167,8 @@ args = TrainingArguments(
     ...  # remaining args from the TrainingArguments intro config
 )
 ```
+
+**Option: Schedule Free**
 
 ```bash
 pip install schedulefree
@@ -181,6 +189,8 @@ args = TrainingArguments(
 )
 ```
 
+**Option: StableAdamW**
+
 ```bash
 pip install torch-optimi
 ```
@@ -197,6 +207,8 @@ args = TrainingArguments(
     ...  # remaining args from the TrainingArguments intro config
 )
 ```
+
+**Option: GaLore**
 
 ```bash
 pip install galore-torch trl
@@ -240,9 +252,9 @@ Create a custom optimizer and scheduler to use an optimizer not yet integrated, 
 
 ### Pass a class and kwargs
 
-`~Trainer.optimizer_cls_and_kwargs` accepts a custom optimizer class while delegating parameter grouping and device placement to [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer).
+`~Trainer.optimizer_cls_and_kwargs` accepts a custom optimizer class while delegating parameter grouping and device placement to [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer).
 
-[Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) defers building the optimizer until [create_optimizer()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) runs, so the model is already on the correct device.
+[Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) defers building the optimizer until [create_optimizer()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) runs, so the model is already on the correct device.
 
 ```py
 import torch
@@ -258,7 +270,7 @@ trainer = Trainer(
 
 ### Pass prebuilt instances
 
-Pass a predefined optimizer and scheduler to `~Trainer.optimizers`. [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) skips [create_optimizer()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) and [create_scheduler()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_scheduler) when prebuilt instances are provided. If you don't pass a scheduler, [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) automatically creates one.
+Pass a predefined optimizer and scheduler to `~Trainer.optimizers`. [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) skips [create_optimizer()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) and [create_scheduler()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_scheduler) when prebuilt instances are provided. If you don't pass a scheduler, [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) automatically creates one.
 
 > [!WARNING]
 > Build the optimizer after placing your model on the correct device. Parameters are resolved at construction time, before `Trainer` moves the model. In distributed training, mismatched devices can silently cause incorrect behavior.
@@ -278,13 +290,13 @@ trainer = Trainer(
 )
 ```
 
-Prebuilt instances bypass [create_optimizer()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) and [create_scheduler()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_scheduler), so you need to specify your own parameter groups.
+Prebuilt instances bypass [create_optimizer()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) and [create_scheduler()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_scheduler), so you need to specify your own parameter groups.
 
 ### Override optimizer and scheduler methods
 
-Subclass [create_optimizer()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) and [create_scheduler()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_scheduler) for full control. Both methods run *during* [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train).
+Subclass [create_optimizer()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) and [create_scheduler()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_scheduler) for full control. Both methods run *during* [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train).
 
-Override [create_scheduler()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_scheduler) to use a scheduler like [OneCycleLR](https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.OneCycleLR.html) that isn't available in [SchedulerType](/docs/transformers/v5.25.0/en/main_classes/optimizer_schedules#transformers.SchedulerType).
+Override [create_scheduler()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_scheduler) to use a scheduler like [OneCycleLR](https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.OneCycleLR.html) that isn't available in [SchedulerType](/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.SchedulerType).
 
 For each method, make sure to assign to `self` and return it.
 
@@ -304,7 +316,7 @@ class MyTrainer(Trainer):
         return self.lr_scheduler
 ```
 
-You don't need to override [create_optimizer()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) if the default optimizer works. Extending a method with `super()` is easier than replacing it entirely. For example, add an extra parameter group while keeping everything else the same.
+You don't need to override [create_optimizer()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.create_optimizer) if the default optimizer works. Extending a method with `super()` is easier than replacing it entirely. For example, add an extra parameter group while keeping everything else the same.
 
 ```py
 class MyTrainer(Trainer):
@@ -318,5 +330,5 @@ class MyTrainer(Trainer):
         return self.optimizer
 ```
 
-### Customizing models
-https://huggingface.co/docs/transformers/v5.25.0/custom_models.md
+### Hyperparameter search
+https://huggingface.co/docs/transformers/v5.27.0/hpo_train.md

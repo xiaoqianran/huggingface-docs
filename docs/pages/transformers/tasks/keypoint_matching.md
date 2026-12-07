@@ -5,7 +5,7 @@ Keypoint matching matches different points of interests that belong to same obje
 - **Keypoint coordinates (x,y):** one-to-one mapping of pixel coordinates between the first and the second image using two lists. Each keypoint at a given index in the first list is matched to the keypoint at the same index in the second list.
 - **Matching scores:** Scores assigned to the keypoint matches.
 
-In this tutorial, you will extract keypoint matches with the `EfficientLoFTR` model trained with the [MatchAnything framework](https://huggingface.co/zju-community/matchanything_eloftr), and refine the matches. This model is only 16M parameters and can be run on a CPU. You will use the [AutoModelForKeypointMatching](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForKeypointMatching) class.
+In this tutorial, you will extract keypoint matches with the `EfficientLoFTR` model trained with the [MatchAnything framework](https://huggingface.co/zju-community/matchanything_eloftr), and refine the matches. This model is only 16M parameters and can be run on a CPU. You will use the [AutoModelForKeypointMatching](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForKeypointMatching) class.
 
 ```python
 from transformers import AutoImageProcessor, AutoModelForKeypointMatching
@@ -17,12 +17,7 @@ model = AutoModelForKeypointMatching.from_pretrained("zju-community/matchanythin
 
 Load two images that have the same object of interest. The second photo is taken a second apart, it's colors are edited, and it is further cropped and rotated.
 
-    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/bee.jpg"
-         alt="Bee"
-         style="height: 200px; object-fit: contain; margin-right: 10px;">
-    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/bee_edited.jpg"
-         alt="Bee edited"
-         style="height: 200px; object-fit: contain;">
+![Bee](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/bee.jpg) ![Bee edited](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/bee_edited.jpg)
 
 ```python
 from transformers.image_utils import load_image
@@ -73,7 +68,7 @@ len(outputs[0]["keypoints0"])
 # 401
 ```
 
-We can visualize them using the processor's [visualize_keypoint_matching()](/docs/transformers/v5.25.0/en/model_doc/efficientloftr#transformers.EfficientLoFTRImageProcessor.visualize_keypoint_matching) method.
+We can visualize them using the processor's [visualize_keypoint_matching()](/docs/transformers/v5.27.0/en/model_doc/efficientloftr#transformers.EfficientLoFTRImageProcessor.visualize_keypoint_matching) method.
 
 ```python
 plot_images = processor.visualize_keypoint_matching(images, outputs)
@@ -82,7 +77,7 @@ plot_images
 
 ![Matched Image](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/matched_bees.png)
 
-Optionally, you can use the [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) API and set the task to `keypoint-matching`.
+Optionally, you can use the [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) API and set the task to `keypoint-matching`.
 
 ```python
 from transformers import pipeline 
@@ -110,5 +105,5 @@ The output looks like following.
 ]
 ```
 
-### Translation
-https://huggingface.co/docs/transformers/v5.25.0/tasks/translation.md
+### Training vision models using Backbone API
+https://huggingface.co/docs/transformers/v5.27.0/tasks/training_vision_backbone.md

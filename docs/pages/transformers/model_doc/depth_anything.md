@@ -7,14 +7,19 @@ You can find all the original Depth Anything checkpoints under the [Depth Anythi
 > [!TIP]
 > Click on the Depth Anything models in the right sidebar for more examples of how to apply Depth Anything to different vision tasks.
 
-The example below demonstrates how to obtain a depth map with [Pipeline](/docs/transformers/v5.25.0/en/main_classes/pipelines#transformers.Pipeline) or the [AutoModel](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModel) class.
+The example below demonstrates how to obtain a depth map with [Pipeline](/docs/transformers/v5.27.0/en/main_classes/pipelines#transformers.Pipeline) or the [AutoModel](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModel) class.
+
+**Option: Pipeline**
 
 ```python
 from transformers import pipeline
 
+
 pipe = pipeline(task="depth-estimation", model="LiheYoung/depth-anything-base-hf", device=0)
 pipe("http://images.cocodataset.org/val2017/000000039769.jpg")["depth"]
 ```
+
+**Option: AutoModel**
 
 ```python
 import requests
@@ -22,6 +27,7 @@ import torch
 from PIL import Image
 
 from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+
 
 image_processor = AutoImageProcessor.from_pretrained("LiheYoung/depth-anything-base-hf")
 model = AutoModelForDepthEstimation.from_pretrained("LiheYoung/depth-anything-base-hf", device_map="auto")
@@ -54,7 +60,7 @@ Image.fromarray(depth.astype("uint8"))
 transformers.DepthAnythingConfig(transformers_version: str | None = None, architectures: list[str] | None = None, output_hidden_states: bool | None = False, return_dict: bool | None = True, dtype: str | torch.dtype | None = None, chunk_size_feed_forward: int = 0, is_encoder_decoder: bool = False, id2label: dict[int, str] | dict[str, str] | None = None, label2id: dict[str, int] | dict[str, str] | None = None, problem_type: Literal['regression', 'single_label_classification', 'multi_label_classification'] | None = None, backbone_config: dict | transformers.configuration_utils.PreTrainedConfig | None = None, patch_size: int | list[int] | tuple[int, int] = 14, initializer_range: float = 0.02, reassemble_hidden_size: int = 384, reassemble_factors: list[int | float] | tuple[int | float, ...] = (4, 2, 1, 0.5), neck_hidden_sizes: list[int] | tuple[int, ...] = (48, 96, 192, 384), fusion_hidden_size: int = 64, head_in_index: int = -1, head_hidden_size: int = 32, depth_estimation_type: str = 'relative', max_depth: int | None = 1)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/depth_anything/configuration_depth_anything.py#L25)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/depth_anything/configuration_depth_anything.py#L25)
 
 **Parameters:**
 
@@ -84,8 +90,8 @@ This is the configuration class to store the configuration of a Depth AnythingMo
 model according to the specified arguments, defining the model architecture. Instantiating a configuration with the
 defaults will yield a similar configuration to that of the [LiheYoung/depth-anything-small-hf](https://huggingface.co/LiheYoung/depth-anything-small-hf)
 
-Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
-documentation from [PreTrainedConfig](/docs/transformers/v5.25.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
+Configuration objects inherit from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) and can be used to control the model outputs. Read the
+documentation from [PreTrainedConfig](/docs/transformers/v5.27.0/en/main_classes/configuration#transformers.PreTrainedConfig) for more information.
 
 Example:
 
@@ -110,15 +116,15 @@ Example:
 transformers.DepthAnythingForDepthEstimation(config: DepthAnythingConfig)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/depth_anything/modeling_depth_anything.py#L318)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/depth_anything/modeling_depth_anything.py#L318)
 
 **Parameters:**
 
-config ([DepthAnythingConfig](/docs/transformers/v5.25.0/en/model_doc/depth_anything_v2#transformers.DepthAnythingConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
+config ([DepthAnythingConfig](/docs/transformers/v5.27.0/en/model_doc/depth_anything_v2#transformers.DepthAnythingConfig)) : Model configuration class with all the parameters of the model. Initializing with a config file does not load the weights associated with the model, only the configuration. Check out the [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) method to load the model weights.
 
 Depth Anything Model with a depth estimation head on top (consisting of 3 convolutional layers) e.g. for KITTI, NYUv2.
 
-This model inherits from [PreTrainedModel](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
+This model inherits from [PreTrainedModel](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel). Check the superclass documentation for the generic methods the
 library implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads
 etc.)
 
@@ -132,7 +138,7 @@ and behavior.
 forward(pixel_values: Tensor, labels: typing.Optional[torch.LongTensor] = None, **kwargs: *<class 'transformers.utils.generic.TransformersKwargs'>)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/models/depth_anything/modeling_depth_anything.py#L329)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/models/depth_anything/modeling_depth_anything.py#L329)
 
 **Parameters:**
 
@@ -140,17 +146,18 @@ pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, im
 
 labels (`torch.LongTensor` of shape `(batch_size, height, width)`, *optional*) : Ground truth depth estimation maps for computing the loss.
 
-**Returns:** [DepthEstimatorOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or `tuple(torch.Tensor)`
+**Returns:** [DepthEstimatorOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or `tuple(torch.Tensor)`
 
-A [DepthEstimatorOutput](/docs/transformers/v5.25.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or a tuple of
+A [DepthEstimatorOutput](/docs/transformers/v5.27.0/en/main_classes/output#transformers.modeling_outputs.DepthEstimatorOutput) or a tuple of
 `torch.Tensor` (if `return_dict=False` is passed or when `config.return_dict=False`) comprising various
 elements depending on the configuration (`None`) and inputs.
 
-The [DepthAnythingForDepthEstimation](/docs/transformers/v5.25.0/en/model_doc/depth_anything_v2#transformers.DepthAnythingForDepthEstimation) forward method, overrides the `__call__` special method.
+The [DepthAnythingForDepthEstimation](/docs/transformers/v5.27.0/en/model_doc/depth_anything_v2#transformers.DepthAnythingForDepthEstimation) forward method, overrides the `__call__` special method.
 
-Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
-instance afterwards instead of this since the former takes care of running the pre and post processing steps while
-the latter silently ignores them.
+> [!TIP]
+> Although the recipe for forward pass needs to be defined within this function, one should call the `Module`
+> instance afterwards instead of this since the former takes care of running the pre and post processing steps while
+> the latter silently ignores them.
 
 - **loss** (`torch.Tensor` of shape `(1,)`, *optional*, returned when `labels` is provided) -- Classification (or regression if config.num_labels==1) loss.
 - **predicted_depth** (`torch.Tensor` of shape `(batch_size, height, width)`) -- Predicted depth for each pixel.
@@ -199,5 +206,5 @@ Examples:
 >>> depth = Image.fromarray(depth.astype("uint8"))
 ```
 
-### SigLIP2
-https://huggingface.co/docs/transformers/v5.25.0/model_doc/siglip2.md
+### Depth Anything V2
+https://huggingface.co/docs/transformers/v5.27.0/model_doc/depth_anything_v2.md

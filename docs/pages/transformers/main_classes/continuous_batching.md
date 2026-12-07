@@ -12,7 +12,7 @@ For usage examples, see the [Continuous batching](../continuous_batching) guide 
 transformers.ContinuousMixin.generate_batch(inputs: list[list[int]], generation_config: transformers.generation.configuration_utils.GenerationConfig | None = None, continuous_batching_config: transformers.generation.configuration_utils.ContinuousBatchingConfig | None = None, record_timestamps: bool = False, progress_bar: bool = False, persistent_manager: bool = False, warmup: bool = True, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L1376)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L1535)
 
 **Parameters:**
 
@@ -44,7 +44,7 @@ Generate sequences for a batch of prompts using continuous batching.
 transformers.ContinuousBatchingManager(model: ProtoPretrainedModel, generation_config: GenerationConfig, continuous_batching_config: ContinuousBatchingConfig, workload_hints: transformers.generation.continuous_batching.utils.WorkloadHints | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L658)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L724)
 
 Manager for handling continuous batching of generation requests. It provides a user interface for submitting
 generation requests, retrieving results, and managing the background generation thread. This class should not be
@@ -59,7 +59,7 @@ created directly, but through one of the following entry points (all methods of 
 add_request(input_ids: list[int], request_id: str | None = None, max_new_tokens: int | None = None, streaming: bool = False, record_timestamps: bool = False, eos_token_id: int | list[int] | None = None, **logit_processor_kwargs: Any)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L920)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L998)
 
 **Parameters:**
 
@@ -89,7 +89,7 @@ Add a new generation request to the queue. If the process is not a TP driver, th
 add_requests(inputs: list[list[int]], max_new_tokens: int | None = None, streaming: bool = False, record_timestamps: bool = False, **logit_processor_kwargs: Any)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L978)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L1056)
 
 Utility function to batch `add_request` and return their IDs. Check its documentation for more details.
 
@@ -99,7 +99,7 @@ Utility function to batch `add_request` and return their IDs. Check its document
 cancel_request(request_id: str)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L1013)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L1091)
 
 Cancel a request by its ID. If this called from a process that is not a TP driver, it's a no-op: only TP
 driver processes interact with the manager.
@@ -110,7 +110,7 @@ driver processes interact with the manager.
 destroy()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L893)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L960)
 
 Terminate the manager and release distributed resources. Safe to call multiple times. After calling this,
 the manager cannot be restarted.
@@ -121,7 +121,7 @@ the manager cannot be restarted.
 get_result(request_id: str | None = None, timeout: float | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L1022)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L1100)
 
 Retrieve one result from the output queue. If an ID is provided, returns the first matching request. If a
 timeout is provided, returns None after the timeout (in seconds).
@@ -132,7 +132,7 @@ timeout is provided, returns None after the timeout (in seconds).
 is_running()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L803)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L870)
 
 Returns True if the background generation thread has been started and is still alive.
 
@@ -142,23 +142,28 @@ Returns True if the background generation thread has been started and is still a
 join(stop_trigger_time: float, timeout: float | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L878)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L945)
 
 Wait for the background thread to finish. Wait can be capped using the timeout argument (in seconds).
 
 #### pause[[transformers.ContinuousBatchingManager.pause]]
 
 ```python
-pause()
+pause(release_memory: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L900)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L967)
 
 A context manager that pauses the generation loop, so the calling thread can use the model, typically to
 update it in place. The thread only enters this context once the loop is paused, and the loop resumes on exit,
 keeping its cache and its in-flight requests: nothing is drained and no request is lost.
 Several threads may hold the pause at the same time, and the loop resumes once the last one leaves.
 If TP is on, all ranks must enter this context, otherwise other ranks will hang forever.
+If `release_memory` is True, the KV cache is offloaded to host and the device memory is freed. When the
+generation loop resumes, it copies it back to the device (captured graphs are dropped and captured again if the
+cache comes back at a different address). The host-side buffer is kept alive for future releases.
+If `release_memory` is True, this yields the number of bytes released by this thread, or 0 if the cache was
+already released. If `release_memory` is False, this yields None.
 
 #### register_result_handler[[transformers.ContinuousBatchingManager.register_result_handler]]
 
@@ -166,7 +171,7 @@ If TP is on, all ranks must enter this context, otherwise other ranks will hang 
 register_result_handler(request_id: str, callback: Callable)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L1059)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L1137)
 
 **Parameters:**
 
@@ -186,7 +191,7 @@ is automatically cleaned up when the request finishes.
 request_id_iter(request_id: str)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L1046)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L1124)
 
 Iterate over results matching a specific request id (blocking).
 
@@ -199,7 +204,7 @@ use `register_result_handler` instead.
 start()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L807)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L874)
 
 Start the background generation thread.
 
@@ -209,7 +214,7 @@ Start the background generation thread.
 stop(block: bool = True, timeout: float | None = None, keep_for_next_session: bool = False, hard_stop: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L820)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L887)
 
 Stop the background generation thread. If the `block` flag is set to True, then this method waits for the
 thread to stop for a maximum time of `timeout` seconds (None means no timeout). If the `keep_for_next_session`
@@ -222,7 +227,7 @@ the background generation thread will be stopped immediately and pending request
 switch_to_cb_friendly_attn(model: ProtoPretrainedModel, auto_switch_to_flash: bool = True)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L745)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L812)
 
 Switch the attn implementation to one that is CB compatible. If auto_switch_to_flash is True, and the attn
 implementation is SDPA or eager, also switch to flash if it is supported and available.
@@ -233,9 +238,9 @@ implementation is SDPA or eager, also switch to flash if it is supported and ava
 warmup()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/continuous_batching/continuous_api.py#L793)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/continuous_batching/continuous_api.py#L860)
 
-Pre-capture CUDA graphs for varlen and decode paths by running dummy batches. Initializes the batch
+Pre-capture CUDA graphs for varlen and decode batches by running dummy batches. Initializes the batch
 processor if not already done.
 
 ## Continuous batching config[[transformers.ContinuousBatchingConfig]]
@@ -243,40 +248,42 @@ processor if not already done.
 #### transformers.ContinuousBatchingConfig[[transformers.ContinuousBatchingConfig]]
 
 ```python
-transformers.ContinuousBatchingConfig(page_size: int = 256, num_blocks: int | None = None, max_batch_tokens: int | None = None, max_memory_percent: float | None = None, max_requests_per_batch: int | None = None, max_blocks_per_request: int | None = None, allow_block_sharing: bool = True, use_async_batching: bool | None = None, use_cuda_graph: bool | tuple[bool, bool] | None = None, q_padding_interval_size: int = 0, kv_padding_interval_size: int = 0, varlen_compile_config: transformers.generation.configuration_utils.CompileConfig | None = None, decode_compile_config: transformers.generation.configuration_utils.CompileConfig | None = None, default_compile_level: int = 0, scheduler_type: str = 'fifo', safety_margin: float | None = None, return_logprobs: bool = False, seed: int | None = None, auto_switch_to_flash: bool = True, cpu_offload_space: float | None = 0.0, cpu_offload_space_safety_threshold: float = 0.8, max_queue_size: int = 0, per_request_processors: bool = False, drop_unsupported_processors: bool = True, disable_nccl_graph_mixing: bool = True, cpu_group_timeout: float | None = 300.0, use_default_compile_configs: bool | None = None, max_cached_graphs: int | None = None, block_size: int | None = None)
+transformers.ContinuousBatchingConfig(page_size: int = 256, num_blocks: int | None = None, num_sectors: int | None = None, max_batch_tokens: int | None = None, max_memory_percent: float | None = None, max_requests_per_batch: int | None = None, max_blocks_per_request: int | None = None, allow_block_sharing: bool = True, use_async_batching: bool | None = None, use_cuda_graph: bool | tuple[bool, bool] | None = None, q_padding_interval_size: int = 0, kv_padding_interval_size: int = 0, varlen_compile_config: transformers.generation.configuration_utils.CompileConfig | None = None, decode_compile_config: transformers.generation.configuration_utils.CompileConfig | None = None, default_compile_level: int = 0, scheduler_type: str = 'fifo', safety_margin: float | None = None, return_logprobs: bool = False, seed: int | None = None, auto_switch_to_flash: bool = True, cpu_offload_space: float | None = 0.0, cpu_offload_space_safety_threshold: float = 0.8, max_queue_size: int = 0, per_request_processors: bool = False, drop_unsupported_processors: bool = True, disable_nccl_graph_mixing: bool = True, cpu_group_timeout: float | None = 300.0, use_default_compile_configs: bool | None = None, max_cached_graphs: int | None = None, block_size: int | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/generation/configuration_utils.py#L1692)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/configuration_utils.py#L1692)
 
 **Parameters:**
 
 page_size (`int`, *optional*, defaults to 256) : The number of tokens stored for each layer inside a (full-attention) page. A block storing the cache of N layers has N pages (one per layer), each holding cache for `page_size` tokens for one layer. Default is 256.
 
-num_blocks (`int`, *optional*) : Number of blocks in the KV cache. Auto-inferred from GPU memory when `None`.
+num_blocks (`int`, *optional*) : Size of the KV cache, as the number of blocks every cache allocator can hold at the same time. Each request needs at least one block of every allocator, so this is also the maximum number of concurrent requests. Auto-inferred when `None` (preferable over choosing a value manually).
 
-max_batch_tokens (`int`, *optional*) : Maximum number of tokens in a batch. Auto-inferred from GPU memory when `None`.
+num_sectors (`int`, *optional*) : Exact size of the KV cache, in sectors. Meant to be left to `None`: it is filled in when the cache is created, with the inferred size or the one converted from `num_blocks`, so that a re-created cache gets the same size.
 
-max_memory_percent (`float`, *optional*) : Maximum percentage of free GPU memory (after the model is loaded) to use for the KV cache. When `None`, resolved at runtime to 0.9 if there is no logit processing and 0.8 if there is, to leave headroom for vocabulary-sized temporary tensors.
+max_batch_tokens (`int`, *optional*) : Maximum number of tokens in a batch. Defaults to 8192 when `None`.
+
+max_memory_percent (`float`, *optional*) : Maximum percentage of free GPU memory (after the model is loaded) to use for continuous batching: the KV cache, the input / output buffers and the activations. When `None`, resolved at runtime to 0.9, or 0.6 on MPS and CPU where memory is shared with the host. The rest of the free memory is a margin, which is useful because some costs like the memory of CUDA graphs outside of torch are hard to measure.
 
 max_requests_per_batch (`int`, *optional*) : Maximum number of requests per batch. Auto-inferred from workload hints when `None`, with fallback of 1024.
 
-max_blocks_per_request (`int`, *optional*) : Maximum blocks per request, used in the `flash_attn_with_kvcache` fast decode path to dimension the block table. Setting this to 0 disables the fast decode path. Default is None (auto-inferred).
+max_blocks_per_request (`int`, *optional*) : Maximum blocks per request, used to dimension the block table, through which the attention kernel reads the paged cache in place. For now, only decode batches use it, with `flash_attn_with_kvcache`. Setting this to 0 disables the block table. Default is None (auto-inferred).
 
 allow_block_sharing (`bool`, *optional*, defaults to `True`) : Whether to allow block sharing for prefix caching. Block sharing can only be allowed, never forced, as some models do not support it. Disable if you have few short prompts but long generation lengths.
 
 use_async_batching (`bool`, *optional*) : Whether to enable async double-buffering, which removes CPU overhead from the continuous batching loop at the cost of doubled VRAM usage. Auto-detected when `None`.
 
-use_cuda_graph (`bool` or `tuple[bool, bool]`, *optional*) : Whether to enable CUDA graphs. This can be a tuple of booleans (one for the varlen path and one for the decode fast path), a boolean which will apply to both paths, or None (automatically inferred). After calling `decide_use_cuda_graphs`, the attribute will be a tuple of booleans. Default is None (automatically inferred).
+use_cuda_graph (`bool` or `tuple[bool, bool]`, *optional*) : Whether to enable CUDA graphs. This can be a tuple of booleans (one for varlen batches and one for decode batches), a boolean which will apply to both, or None (automatically inferred). After calling `decide_use_cuda_graphs`, the attribute will be a tuple of booleans. Default is None (automatically inferred).
 
 q_padding_interval_size (`int`, *optional*, defaults to 0) : Query padding granularity in tokens for CUDA graphs. Uses a preset from `continuous_api.py` when set to 0.
 
 kv_padding_interval_size (`int`, *optional*, defaults to 0) : KV padding granularity in tokens for CUDA graphs. Uses a preset from `continuous_api.py` when set to 0.
 
-varlen_compile_config (`CompileConfig`, *optional*) : CompileConfig for varlen (prefill) path. Default is None (uses generation_config fallback) The varlen path handles batches with varying query and KV lengths, often benefiting from dynamic=True.
+varlen_compile_config (`CompileConfig`, *optional*) : CompileConfig for varlen batches. Default is None (uses generation_config fallback) Varlen batches have varying query and KV lengths, often benefiting from dynamic=True.
 
-decode_compile_config (`CompileConfig`, *optional*) : CompileConfig for decode (fast) path. Default is None (uses generation_config fallback) The decode path handles batches has no dynamic KV length, so static shapes are a better fit.
+decode_compile_config (`CompileConfig`, *optional*) : CompileConfig for decode batches. Default is None (uses generation_config fallback) Decode batches that use the block table have no dynamic KV length, so static shapes are a better fit.
 
-default_compile_level (`int`, *optional*, defaults to 0) : If this is >0 and no compile config is provided for varlen or decode path, a default compile config will be provided. The level can go up to 3, and a higher level means more performance but longer warmup time.
+default_compile_level (`int`, *optional*, defaults to 0) : If this is >0 and no varlen or decode compile config is provided, a default compile config will be provided. The level can go up to 3, and a higher level means more performance but longer warmup time.
 
 scheduler_type (`str`, *optional*, defaults to `"fifo"`) : Scheduler type to use.
 
@@ -311,5 +318,5 @@ block_size (`int | None`, *optional*) : Deprecated in 5.17: now page_size is use
 Class that holds arguments relative to continuous batching, when using continuous batching through the
 `generate_batch` method or the `continuous_batching_context_manager` context manager.
 
-### Utilities for pipelines
-https://huggingface.co/docs/transformers/v5.25.0/internal/pipelines_utils.md
+### Data collator
+https://huggingface.co/docs/transformers/v5.27.0/main_classes/data_collator.md

@@ -6,6 +6,8 @@ Debugging distributed training problems typically falls into one of these catego
 
 Underflow and overflow occur when activations or weights reach `inf` or `nan`, or when `loss=NaN`. To detect these, enable the `DebugUnderflowOverflow` module in `TrainingArguments.debug()`, or import and add it to your own training loop.
 
+**Option: Trainer**
+
 ```py
 from transformers import TrainingArguments
 
@@ -15,13 +17,15 @@ args = TrainingArguments(
 )
 ```
 
+**Option: PyTorch training loop**
+
 ```py
 from transformers.debug_utils import DebugUnderflowOverflow
 
 debug_overflow = DebugUnderflowOverflow(model)
 ```
 
-[DebugUnderflowOverflow](/docs/transformers/v5.25.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow) inserts hooks into the model to test input and output variables and the corresponding model weights after each forward call. When `inf` or `nan` is detected in at least one element of the activations or weights, the module prints a report like the one below.
+[DebugUnderflowOverflow](/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow) inserts hooks into the model to test input and output variables and the corresponding model weights after each forward call. When `inf` or `nan` is detected in at least one element of the activations or weights, the module prints a report like the one below.
 
 The example below is for fp16 mixed precision training with [google/mt5-small](https://huggingface.co/google/mt5-small).
 
@@ -140,7 +144,7 @@ class T5LayerFF(nn.Module):
         return hidden_states + self.dropout(forwarded_states)
 ```
 
-Configure the number of frames printed by [DebugUnderflowOverflow](/docs/transformers/v5.25.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow).
+Configure the number of frames printed by [DebugUnderflowOverflow](/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow).
 
 ```py
 from transformers.debug_utils import DebugUnderflowOverflow
@@ -150,7 +154,7 @@ debug_overflow = DebugUnderflowOverflow(model, max_frames_to_save=100)
 
 ### Batch tracing
 
-[DebugUnderflowOverflow](/docs/transformers/v5.25.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow) can also trace the absolute minimum and maximum values in each batch with underflow and overflow detection disabled. This helps you locate where values start diverging in your model.
+[DebugUnderflowOverflow](/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow) can also trace the absolute minimum and maximum values in each batch with underflow and overflow detection disabled. This helps you locate where values start diverging in your model.
 
 The example below traces batches 1 and 3 (batches are zero-indexed).
 
@@ -187,7 +191,7 @@ abs min  abs max  metadata
 [...]
 ```
 
-[DebugUnderflowOverflow](/docs/transformers/v5.25.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow) reports many frames, which makes it easier to spot where values diverge. If you know the problem is around batch 150, focus the trace on batches 149 and 150 to compare where the numbers start to differ.
+[DebugUnderflowOverflow](/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.debug_utils.DebugUnderflowOverflow) reports many frames, which makes it easier to spot where values diverge. If you know the problem is around batch 150, focus the trace on batches 149 and 150 to compare where the numbers start to differ.
 
 You can also stop the trace after a specific batch number, for example batch 3.
 
@@ -221,7 +225,7 @@ When you hit an error, first check whether DeepSpeed is the cause. Retry your se
 For issues related to the Transformers integration, include the following information.
 
 * The full DeepSpeed config file.
-* The command line arguments for [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) or the [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments) if you're scripting the [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) setup yourself (don't dump the entire [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments) which contains many irrelevant entries).
+* The command line arguments for [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) or the [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) if you're scripting the [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) setup yourself (don't dump the entire [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) which contains many irrelevant entries).
 * The outputs of these commands.
 
     ```bash
@@ -362,9 +366,13 @@ python -c "import torch; print(torch.cuda.get_arch_list())"
 
 Find the architecture for a GPU with the following command.
 
+**Option: same GPUs**
+
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -c "import torch; print(torch.cuda.get_device_capability())"
 ```
+
+**Option: specific GPU**
 
 Run the following command to find the architecture for GPU `0`. The output shows `major` and `minor` values that together form the GPU architecture. The example below shows architecture `8.6`.
 
@@ -394,5 +402,5 @@ This generates a binary wheel like `dist/deepspeed-0.3.13+8cd046f-cp38-cp38-linu
 pip install deepspeed-0.3.13+8cd046f-cp38-cp38-linux_x86_64.whl
 ```
 
-### Optimizers and schedulers
-https://huggingface.co/docs/transformers/v5.25.0/optimizers.md
+### Parallelism methods
+https://huggingface.co/docs/transformers/v5.27.0/perf_train_gpu_many.md

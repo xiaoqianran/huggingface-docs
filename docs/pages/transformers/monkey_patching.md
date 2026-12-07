@@ -1,6 +1,6 @@
 # Monkey patching (experimental feature)
 
-Monkey patching allows you to replace model components globally without modifying the original model code. Once registered, patches are automatically applied when loading any model with [from_pretrained()](/docs/transformers/v5.25.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) or `~PreTrainedModel.from_config`. This enables you to restructure models for specific requirements like quantization compatibility, apply optimizations, or experiment with architectural variants.
+Monkey patching allows you to replace model components globally without modifying the original model code. Once registered, patches are automatically applied when loading any model with [from_pretrained()](/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) or `~PreTrainedModel.from_config`. This enables you to restructure models for specific requirements like quantization compatibility, apply optimizations, or experiment with architectural variants.
 
 > [!WARNING]
 > **Monkey patching should be used as a last resort** when you need to change the layout and structure of a module and or its weights. For many customization and optimization needs, try using the [Attention interface](./attention_interface), [Experts interface](./experts_interface), or [Kernels registry](./kernel_doc/overview) instead. Only use monkey patching when you need structural changes that can't be achieved through custom forward implementations alone (e.g., for quantization library compatibility, fusing layers, or architectural experiments).
@@ -14,12 +14,14 @@ from transformers import AutoModelForCausalLM
 from transformers.models.llama.modeling_llama import LlamaAttention
 from transformers.monkey_patching import register_patch_mapping
 
+
 # Define your replacement class (must inherit from nn.Module)
 class CustomLlamaAttention(LlamaAttention):
     def forward(self, *args, **kwargs):
         # Your custom implementation
         print("Using custom attention!")
         return super().forward(*args, **kwargs)
+
 
 # Register the patch globally (only applies to transformers modeling modules)
 register_patch_mapping(mapping={"LlamaAttention": CustomLlamaAttention})
@@ -274,6 +276,7 @@ from transformers.models.qwen2_moe.modeling_qwen2_moe import apply_rotary_pos_em
 from transformers.monkey_patching import register_patch_mapping
 from transformers.utils.generic import TransformersKwargs
 
+
 class MoeMLP(nn.Module):
     def __init__(self, config):
         super().__init__()
@@ -289,6 +292,7 @@ class MoeMLP(nn.Module):
     def forward(self, x):
         down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
         return down_proj
+
 
 # Adapted from the original Qwen2MoeExperts
 class ModuleListExperts(nn.ModuleList):
@@ -314,6 +318,7 @@ class ModuleListExperts(nn.ModuleList):
             current_hidden_states = current_hidden_states * top_k_weights[token_idx, top_k_pos, None]
             final_hidden_states.index_add_(0, token_idx, current_hidden_states.to(final_hidden_states.dtype))
         return final_hidden_states
+
 
 # Adapted from the original Qwen2MoeAttention
 class FusedQKVAttention(nn.Module):
@@ -371,6 +376,7 @@ class FusedQKVAttention(nn.Module):
         attn_output = self.o_proj(attn_output)
         return attn_output, attn_weights
 
+
 # Registering monkey patches for the new attention and experts modules.
 register_patch_mapping(
     mapping={
@@ -418,6 +424,7 @@ from transformers.models.qwen3_moe.modeling_qwen3_moe import Qwen3MoeTopKRouter
 from transformers.monkey_patching import apply_patches, register_patch_mapping
 from transformers.utils.output_capturing import _CAN_RECORD_REGISTRY, OutputRecorder
 
+
 class ReplayableQwen3MoeTopKRouter(Qwen3MoeTopKRouter):
     _forced_indices: torch.Tensor | None = None
 
@@ -437,6 +444,7 @@ class ReplayableQwen3MoeTopKRouter(Qwen3MoeTopKRouter):
             router_top_value = router_top_value / router_top_value.sum(dim=-1, keepdim=True)
         return router_logits, router_top_value.to(router_logits.dtype), router_indices
 
+
 @contextmanager
 def replay_moe_routing(model, selected_experts_per_layer):
     routers = [m for m in model.modules() if isinstance(m, ReplayableQwen3MoeTopKRouter)]
@@ -449,6 +457,7 @@ def replay_moe_routing(model, selected_experts_per_layer):
     finally:
         for r in routers:
             r._forced_indices = None
+
 
 # Swap the router class and construct the model
 register_patch_mapping({"Qwen3MoeTopKRouter": ReplayableQwen3MoeTopKRouter})
@@ -498,7 +507,7 @@ The same recipe applies to other MoE families — subclass the family's `*TopKRo
 transformers.monkey_patching.register_patch_mapping(mapping: dict[str, type[torch.nn.Module]], overwrite: bool = False)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/monkey_patching.py#L85)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/monkey_patching.py#L85)
 
 **Parameters:**
 
@@ -550,7 +559,7 @@ For weight conversions, use `~transformers.register_checkpoint_conversion_mappin
 transformers.monkey_patching.unregister_patch_mapping(keys: list[str])
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/monkey_patching.py#L158)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/monkey_patching.py#L158)
 
 **Parameters:**
 
@@ -584,7 +593,7 @@ model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen1.5-MoE-A2.7B")
 transformers.monkey_patching.clear_patch_mapping()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/monkey_patching.py#L209)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/monkey_patching.py#L209)
 
 Clear all registered patch mappings.
 
@@ -609,7 +618,7 @@ clear_patch_mapping()
 transformers.monkey_patching.get_patch_mapping()
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/monkey_patching.py#L198)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/monkey_patching.py#L198)
 
 **Returns:** `Dict[str, type[nn.Module]]`
 
@@ -623,7 +632,7 @@ Get all registered patch mappings.
 transformers.monkey_patching.apply_patches(mapping: dict[str, type[torch.nn.Module]] | None = None)
 ```
 
-[Source](https://github.com/huggingface/transformers/blob/v5.25.0/src/transformers/monkey_patching.py#L233)
+[Source](https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/monkey_patching.py#L233)
 
 **Parameters:**
 
@@ -653,5 +662,5 @@ with apply_patches():
 model = Qwen2MoeModel(Qwen2MoeConfig())
 ```
 
-### Debugging
-https://huggingface.co/docs/transformers/v5.25.0/debugging.md
+### Fusion mapping
+https://huggingface.co/docs/transformers/v5.27.0/fusion_mapping.md

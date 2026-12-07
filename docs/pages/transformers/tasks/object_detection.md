@@ -13,7 +13,8 @@ In this guide, you will learn how to:
  dataset to detect UI elements in mobile app screenshots.
  2. Use your finetuned model for inference.
 
-To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/object-detection)
+> [!TIP]
+> To see all architectures and checkpoints compatible with this task, we recommend checking the [task-page](https://huggingface.co/tasks/object-detection)
 
 Before you begin, make sure you have all the necessary libraries installed:
 
@@ -101,7 +102,7 @@ Train: 6669, Validation: 1177
 
 ## Preprocess the data
 
-[AutoImageProcessor](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoImageProcessor) takes care of processing image data to create `pixel_values`, `pixel_mask`, and
+[AutoImageProcessor](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoImageProcessor) takes care of processing image data to create `pixel_values`, `pixel_mask`, and
 `labels` that the model can train with. The image processor handles resizing, padding, and normalization. On top of that, you can optionally add random data augmentations (see [below](#data-augmentation)) to improve generalization.
 
 ```py
@@ -204,7 +205,7 @@ Create a custom `collate_fn` to batch images together:
 
 ## Preparing function to compute mAP
 
-Object detection models are commonly evaluated with a set of COCO-style metrics. We are going to use `torchmetrics` to compute `mAP` (mean average precision) and `mAR` (mean average recall) metrics and will wrap it to `compute_metrics` function in order to use in [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) for evaluation.
+Object detection models are commonly evaluated with a set of [COCO-style metrics](https://cocodataset.org/#detection-eval). We are going to use `torchmetrics` to compute `mAP` (mean average precision) and `mAR` (mean average recall) metrics and will wrap it to `compute_metrics` function in order to use in [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) for evaluation.
 
 Intermediate format of boxes used for training is `YOLO` (normalized) but we will compute metrics for boxes in `Pascal VOC` (absolute) format in order to correctly handle box areas. Let's define a function that converts bounding boxes to `Pascal VOC` format:
 
@@ -240,10 +241,12 @@ Then, in `compute_metrics` function we collect `predicted` and `target` bounding
 >>> from dataclasses import dataclass
 >>> from torchmetrics.detection.mean_ap import MeanAveragePrecision
 
+
 >>> @dataclass
 >>> class ModelOutput:
 ...     logits: torch.Tensor
 ...     pred_boxes: torch.Tensor
+
 
 >>> def _get_orig_size(image_target):
 ...     """Robust orig_size extraction - Trainer serialization can truncate to 1 element."""
@@ -306,10 +309,10 @@ require at least one GPU.
 
 Training involves the following steps:
 
-1. Load the model with [AutoModelForObjectDetection](/docs/transformers/v5.25.0/en/model_doc/auto#transformers.AutoModelForObjectDetection) using the same checkpoint as in the preprocessing.
-2. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments).
-3. Pass the training arguments to [Trainer](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer) along with the model, dataset, image processor, and data collator.
-4. Call [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
+1. Load the model with [AutoModelForObjectDetection](/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForObjectDetection) using the same checkpoint as in the preprocessing.
+2. Define your training hyperparameters in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments).
+3. Pass the training arguments to [Trainer](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) along with the model, dataset, image processor, and data collator.
+4. Call [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train) to finetune your model.
 
 When loading the model from the same checkpoint that you used for the preprocessing, remember to pass the `label2id`
 and `id2label` maps that you created earlier from the dataset's metadata. Additionally, we specify `ignore_mismatched_sizes=True` to replace the existing classification head with a new one.
@@ -325,7 +328,7 @@ and `id2label` maps that you created earlier from the dataset's metadata. Additi
 ... )
 ```
 
-In the [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments) use `output_dir` to specify where to save your model, then configure hyperparameters as you see fit. For `num_train_epochs=5` training will take about 35 minutes on an A100 GPU, increase the number of epochs to get better results.
+In the [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) use `output_dir` to specify where to save your model, then configure hyperparameters as you see fit. For `num_train_epochs=5` training will take about 35 minutes on an A100 GPU, increase the number of epochs to get better results.
 
 Important notes:
 
@@ -363,7 +366,7 @@ Face to upload your model).
 ... )
 ```
 
-Finally, bring everything together, and call [train()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.train):
+Finally, bring everything together, and call [train()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.train):
 
 ```py
 >>> from transformers import Trainer
@@ -381,166 +384,18 @@ Finally, bring everything together, and call [train()](/docs/transformers/v5.25.
 >>> trainer.train()
 ```
 
-  
   [2085/2085 38:39, Epoch 5/5]
 
-  
-    
-      Epoch
-      Training Loss
-      Validation Loss
-      Map
-      Map 50
-      Map 75
-      Map Small
-      Map Medium
-      Map Large
-      Mar 1
-      Mar 10
-      Mar 100
-      Mar Small
-      Mar Medium
-      Mar Large
-      Map Group
-      Mar 100 Group
-      Map Image
-      Mar 100 Image
-      Map Rectangle
-      Mar 100 Rectangle
-      Map Text
-      Mar 100 Text
-    
-  
-  
-    
-      1
-      No log
-      9.9234
-      0.1303
-      0.2236
-      0.1478
-      0.0909
-      0.2030
-      0.2524
-      0.0421
-      0.2520
-      0.4683
-      0.3113
-      0.5607
-      0.6782
-      0.1244
-      0.5122
-      0.0958
-      0.5035
-      0.1285
-      0.4328
-      0.1725
-      0.4413
-    
-    
-      2
-      No log
-      9.8472
-      0.1893
-      0.3017
-      0.2124
-      0.1347
-      0.2789
-      0.3038
-      0.0549
-      0.2961
-      0.5140
-      0.3433
-      0.5941
-      0.7406
-      0.1305
-      0.5423
-      0.1979
-      0.5578
-      0.1964
-      0.4648
-      0.2324
-      0.4437
-    
-    
-      3
-      No log
-      9.6401
-      0.2275
-      0.3547
-      0.2657
-      0.1698
-      0.3336
-      0.3892
-      0.0611
-      0.3204
-      0.5270
-      0.3625
-      0.6143
-      0.7496
-      0.1602
-      0.5684
-      0.2617
-      0.5763
-      0.2249
-      0.4684
-      0.2631
-      0.4692
-    
-    
-      4
-      No log
-      9.5770
-      0.2733
-      0.4068
-      0.3133
-      0.2100
-      0.3867
-      0.4343
-      0.0668
-      0.3456
-      0.5593
-      0.3875
-      0.6393
-      0.7725
-      0.2013
-      0.5941
-      0.3158
-      0.6065
-      0.2733
-      0.4998
-      0.3028
-      0.4756
-    
-    
-      5
-      10.3700
-      11.0500
-      0.2827
-      0.4193
-      0.2913
-      0.2021
-      0.2814
-      0.3763
-      0.0609
-      0.3403
-      0.5668
-      0.4138
-      0.5669
-      0.7317
-      0.2092
-      0.5979
-      0.3334
-      0.6295
-      0.2793
-      0.5245
-      0.3089
-      0.5151
-    
-  
+| Epoch | Training Loss | Validation Loss | Map | Map 50 | Map 75 | Map Small | Map Medium | Map Large | Mar 1 | Mar 10 | Mar 100 | Mar Small | Mar Medium | Mar Large | Map Group | Mar 100 Group | Map Image | Mar 100 Image | Map Rectangle | Mar 100 Rectangle | Map Text | Mar 100 Text |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | No log | 9.9234 | 0.1303 | 0.2236 | 0.1478 | 0.0909 | 0.2030 | 0.2524 | 0.0421 | 0.2520 | 0.4683 | 0.3113 | 0.5607 | 0.6782 | 0.1244 | 0.5122 | 0.0958 | 0.5035 | 0.1285 | 0.4328 | 0.1725 | 0.4413 |
+| 2 | No log | 9.8472 | 0.1893 | 0.3017 | 0.2124 | 0.1347 | 0.2789 | 0.3038 | 0.0549 | 0.2961 | 0.5140 | 0.3433 | 0.5941 | 0.7406 | 0.1305 | 0.5423 | 0.1979 | 0.5578 | 0.1964 | 0.4648 | 0.2324 | 0.4437 |
+| 3 | No log | 9.6401 | 0.2275 | 0.3547 | 0.2657 | 0.1698 | 0.3336 | 0.3892 | 0.0611 | 0.3204 | 0.5270 | 0.3625 | 0.6143 | 0.7496 | 0.1602 | 0.5684 | 0.2617 | 0.5763 | 0.2249 | 0.4684 | 0.2631 | 0.4692 |
+| 4 | No log | 9.5770 | 0.2733 | 0.4068 | 0.3133 | 0.2100 | 0.3867 | 0.4343 | 0.0668 | 0.3456 | 0.5593 | 0.3875 | 0.6393 | 0.7725 | 0.2013 | 0.5941 | 0.3158 | 0.6065 | 0.2733 | 0.4998 | 0.3028 | 0.4756 |
+| 5 | 10.3700 | 11.0500 | 0.2827 | 0.4193 | 0.2913 | 0.2021 | 0.2814 | 0.3763 | 0.0609 | 0.3403 | 0.5668 | 0.4138 | 0.5669 | 0.7317 | 0.2092 | 0.5979 | 0.3334 | 0.6295 | 0.2793 | 0.5245 | 0.3089 | 0.5151 |
 
 If you have set `push_to_hub` to `True` in the `training_args`, the training checkpoints are pushed to the
-Hugging Face Hub. Upon training completion, push the final model to the Hub as well by calling the [push_to_hub()](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method.
+Hugging Face Hub. Upon training completion, push the final model to the Hub as well by calling the [push_to_hub()](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.push_to_hub) method.
 
 ```py
 >>> trainer.push_to_hub()
@@ -576,7 +431,7 @@ Hugging Face Hub. Upon training completion, push the final model to the Hub as w
  'test_mar_small': 0.4138}
 ```
 
-These results can be further improved by increasing the number of epochs or adjusting other hyperparameters in [TrainingArguments](/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments). Give it a go!
+These results can be further improved by increasing the number of epochs or adjusting other hyperparameters in [TrainingArguments](/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments). Give it a go!
 
 ## Inference
 
@@ -643,5 +498,9 @@ Let's plot the result:
 >>> image
 ```
 
-### Image-text-to-text
-https://huggingface.co/docs/transformers/v5.25.0/tasks/image_text_to_text.md
+![Object detection result on a cart screen](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/mobile_ui_result_5.png)
+
+![Object detection result on a followers screen](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/mobile_ui_result_50.png)
+
+### Instance segmentation
+https://huggingface.co/docs/transformers/v5.27.0/tasks/instance_segmentation.md

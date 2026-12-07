@@ -20,6 +20,8 @@ intuition about perplexity and its relationship to Bits Per Character (BPC) and 
 If we weren't limited by a model's context size, we would evaluate the model's perplexity by autoregressively
 factorizing a sequence and conditioning on the entire preceding subsequence at each step, as shown below.
 
+![Full decomposition of a sequence with unlimited context length](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/ppl_full.gif)
+
 When working with approximate models, however, we typically have a constraint on the number of tokens the model can
 process. The largest version of [GPT-2](model_doc/gpt2), for example, has a fixed length of 1024 tokens, so we
 cannot calculate $p_\theta(x_t|x_{<t})$ directly when $t$ is greater than 1024.
@@ -30,12 +32,16 @@ $k-1$ tokens that precede it rather than the entire context. When evaluating the
 sequence, a tempting but suboptimal approach is to break the sequence into disjoint chunks and add up the decomposed
 log-likelihoods of each segment independently.
 
+![Suboptimal PPL not taking advantage of full available context](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/ppl_chunked.gif)
+
 This is quick to compute since the perplexity of each segment can be computed in one forward pass, but serves as a poor
 approximation of the fully-factorized perplexity and will typically yield a higher (worse) PPL because the model will
 have less context at most of the prediction steps.
 
 Instead, the PPL of fixed-length models should be evaluated with a sliding-window strategy. This involves repeatedly
 sliding the context window so that the model has more context when making each prediction.
+
+![Sliding window PPL taking advantage of all available context](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/ppl_sliding.gif)
 
 This is a closer approximation to the true decomposition of the sequence probability and will typically yield a more
 favorable score. The downside is that it requires a separate forward pass for each token in the corpus. A good
@@ -126,5 +132,5 @@ as the `19.93` reported in the GPT-2 paper. By using `stride = 512` and thereby 
 strategy, this jumps down to `16.44`. This is not only a more favorable score, but is calculated in a way that is
 closer to the true autoregressive decomposition of a sequence likelihood.
 
-### Attention backends
-https://huggingface.co/docs/transformers/v5.25.0/attention_interface.md
+### Overview
+https://huggingface.co/docs/transformers/v5.27.0/optimization_overview.md
