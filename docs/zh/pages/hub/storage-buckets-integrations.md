@@ -212,7 +212,7 @@ sky launch qwen-sft.yaml
 如果您自己的 `run` 代码拉取门控存储库，请将 `--secret HF_TOKEN` 添加到启动命令中，以将令牌公开为环境变量。
 
 > [!提示]
-> `MOUNT` 和 `MOUNT_CACHED` 对于 `hf` 的行为相同，并使用 [hf-mount](https://github.com/huggingface/hf-mount) FUSE 后端，该后端需要 glibc ≥ 2.34 和 `/dev/fuse` 的基础映像。裸虚拟机云同时提供这两种功能。 SkyPilot 的默认 Kubernetes 映像附带较旧的 glibc，因此设置较新的 `image_id`（例如 `docker:mirror.gcr.io/ubuntu:22.04`）。当前环境要求请参见[SkyPilot storage docs](https://docs.skypilot.co/en/latest/reference/storage.html)。
+> `MOUNT` 和 `MOUNT_CACHED` 与 `hf` 的行为相同，并使用 [hf-mount](https://github.com/huggingface/hf-mount) FUSE 后端，该后端需要 glibc ≥ 2.34 和 `/dev/fuse` 的基础映像。裸虚拟机云同时提供这两种功能。 SkyPilot 的默认 Kubernetes 映像附带较旧的 glibc，因此设置较新的 `image_id`（例如 `docker:mirror.gcr.io/ubuntu:22.04`）。当前环境要求请参见[SkyPilot storage docs](https://docs.skypilot.co/en/latest/reference/storage.html)。
 
 请参阅 [SkyPilot + Hugging Face storage blog post](https://huggingface.co/blog/skypilot-hf-storage) 了解基准测试和完整演练。
 
@@ -247,7 +247,7 @@ COPY tbl TO 'hf://buckets/username/my-bucket/out.parquet';
 
 ## 即将推出
 
-更多库即将提供原生 `hf://` URL 支持 - 包括 WebDataset。与此同时，所有这些今天都已经通过 [S3-compatible API](./storage-buckets-s3) 发挥作用。
+更多库即将提供本机 `hf://` URL 支持 - 包括 WebDataset。与此同时，所有这些今天都已经通过 [S3-compatible API](./storage-buckets-s3) 发挥作用。
 
 ### 存储桶安全
 https://huggingface.co/docs/hub/storage-buckets-security.md
@@ -270,11 +270,11 @@ https://huggingface.co/docs/hub/storage-buckets-security.md
 
 ## 审核日志
 
-所有存储桶操作（上传、下载、删除和权限更改）都记录在您组织的 [Audit Logs](./audit-logs) 中，让您可以完整跟踪谁访问了什么内容以及何时访问内容。在 Enterprise Plus 计划中，[Audit Logs Streaming](./audit-logs-streaming) 还记录对组织的私有存储桶和存储库的文件访问。
+所有存储桶操作（上传、下载、删除和权限更改）都记录在您组织的 [Audit Logs](./audit-logs) 中，让您可以完整了解谁访问了什么以及何时访问。在 Enterprise Plus 计划中，[Audit Logs Streaming](./audit-logs-streaming) 还记录对组织的私有存储桶和存储库的文件访问。
 
 ## 数据驻留
 
-存储桶数据存储在**美国和欧盟区域**。您可以在创建存储桶时选择数据所在的位置，并且 [pre-warming](./storage-buckets#pre-warming-and-cdn) 可以让您在特定的云区域中缓存更靠近计算的数据。
+存储桶数据存储在**美国和欧盟区域**。您可以在创建存储桶时选择数据所在的位置，[pre-warming](./storage-buckets#pre-warming-and-cdn) 可以让您将数据缓存在更靠近特定云区域中的计算位置。
 
 ## 合规性
 
@@ -292,7 +292,7 @@ https://huggingface.co/docs/hub/containers.md
 
 容器存储库是 Hugging Face Hub 上用于 Docker 和其他 [OCI](https://opencontainers.org/) 镜像的存储库类型，由 Hugging Face 容器注册表 `cr.hf.co` 提供服务，并由 [Xet](./xet/index) 存储后端提供支持。它们位于您组织中的模型、数据集和空间旁边。
 
-使用推荐的客户端[⟦T63⟧](#pushing-and-pulling-with-hf-containers)，或者使用 Docker 和任何其他 OCI 客户端推送和拉取镜像，并在 Hub 上浏览它们的标签。
+使用推荐的客户端[⟦T63⟧](#pushing-and-pulling-with-hf-containers)或使用 Docker 和任何其他 OCI 客户端推送和拉取映像，并在 Hub 上浏览其标签。
 
 > [!注意]
 > 要启用容器存储库，请在 [personal settings](https://huggingface.co/settings/account) 或组织的帐户设置中切换设置。
@@ -305,7 +305,7 @@ https://huggingface.co/docs/hub/containers.md
 - **由 Hub 的 CDN 提供服务**：图层存储在 Xet 上，并通过 Hugging Face CDN 提供服务，无论您在何处运行它们，出口都包含在您的计划中。
 - **标准注册表**：Docker、Podman、containerd 和 Kubernetes、crane、skopeo、ORAS、Helm 和 cosign 按原样工作，具有多架构镜像和引用者（签名、SBOM 和附加到镜像的其他工件）。
 - **使用 `hf containers`** 更快：Hub 自己的客户端仅上传自上一版本以来更改的层部分，并直接从 Xet 提取层，无需解压缩。
-- **为您清理**：没有标签指向的图像会自动删除，因此您的存储会遵循您标记的内容。
+- **为您清理**：没有标记指向的图像会自动删除，因此您的存储会遵循您标记的内容。
 
 ## 创建存储库
 
@@ -319,7 +319,7 @@ https://huggingface.co/docs/hub/containers.md
 
 ### 从 CLI
 
-使用 [⟦T65⟧](#pushing-and-pulling-with-hf-containers)：
+对于 [⟦T65⟧](#pushing-and-pulling-with-hf-containers)：
 
 ```bash
 hf extensions install hf-containers
@@ -343,13 +343,13 @@ curl -X POST https://huggingface.co/api/containers/my-org/my-app \
 
 每个存储库在 Hub 上都有一个页面列出其标签，位于 `https://huggingface.co/containers/<owner>/<name>`。
 
-作为示例，请参阅[official vLLM container page](https://huggingface.co/containers/vllm/vllm)。
+例如，请参见 [official vLLM container page](https://huggingface.co/containers/vllm/vllm)。
 
 ![The vLLM container repository showing image tags, supported architectures, and a Docker pull command.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/containers/vllm-container-repo-light.png)
 
 ## 使用 `hf containers` 推拉
 
-[⟦T72⟧](https://github.com/huggingface/hf-containers)，`hf` CLI 的扩展，是推荐的客户端。它在 [Xet](./xet/index) 上存储未压缩的层：推送仅上传自上一版本以来每层中更改的部分，而拉动则通过多个连接下载层并在到达时解压它们，无需解压任何内容。
+[⟦T72⟧](https://github.com/huggingface/hf-containers)，`hf` CLI 的扩展，是推荐的客户端。它在 [Xet](./xet/index) 上存储未压缩的层：推送仅上传自上一版本以来每层中更改的部分，而拉取则通过多个连接下载层并在到达时解压它们，无需解压任何内容。
 
 ```bash
 hf extensions install hf-containers
@@ -361,7 +361,7 @@ hf containers pull cr.hf.co/my-org/my-app:v2
 hf containers run --rm cr.hf.co/my-org/my-app:v2      # pull if needed, then docker run
 ```
 
-它使用您的 Hugging Face [User Access Token](./security-tokens)（`read` 来拉，`write` 来推），并且需要在 Linux 或 macOS 上使用 Docker 和 [containerd image store](https://docs.docker.com/engine/storage/containerd/)。任何客户端都可以拉取它推送的镜像，它也可以拉取任何客户端推送的镜像。由于 `hf containers` 存储未压缩的图层，因此它推送的图像会获得与 `docker push` 和 [use more storage](#pricing) 不同的摘要。要保留 `docker push` 摘要，对于摘要固定的签名或部署，请使用 `hf containers push --preserve-digests`。它比较慢：然后将更改的图层完整上传，并拉解压缩它，就像`docker push`一样。
+它使用您的 Hugging Face [User Access Token](./security-tokens)（`read` 来拉，`write` 来推），并且需要在 Linux 或 macOS 上使用 Docker 和 [containerd image store](https://docs.docker.com/engine/storage/containerd/)。任何客户端都可以拉取它推送的镜像，它也可以拉取任何客户端推送的镜像。由于 `hf containers` 存储未压缩的图层，因此它推送的图像会获得与 `docker push` 不同的摘要。要保留 `docker push` 摘要，对于摘要固定的签名或部署，请使用 `hf containers push --preserve-digests`。它比较慢：然后将更改的图层完整上传，并拉解压缩它，就像`docker push`一样。
 
 ## 从其他注册表复制图像
 
@@ -374,18 +374,22 @@ hf containers copy registry.k8s.io/pause:3.10 cr.hf.co/my-org/pause:3.10
 
 将源命名为`docker pull`：没有注册表主机，它位于 Docker Hub 上。对于私人源，请先使用`docker login`登录其注册表。目标存储库必须[exist](#creating-a-repository)；没有标签的目的地采用源的标签。多架构镜像的每个平台都会被复制。
 
-为了优化 Xet 重复数据删除，层以未压缩的方式存储，就像 `hf containers push` 一样：副本获得与其源和 [uses more storage](#pricing) 不同的摘要。要保留源的摘要，请使用`--preserve-digests`。
+为了优化 Xet 重复数据删除，层以未压缩的方式存储，就像 `hf containers push` 一样：副本获得与其源不同的摘要。要保留源的摘要，请使用`--preserve-digests`。
 
-## 使用 Docker 和其他 OCI 客户端该注册表适用于任何 OCI 客户端。使用您的 Hugging Face 用户名和 [User Access Token](./security-tokens) 作为密码登录：`read` 用于拉取，`write` 用于推送。无需登录即可拉取公共镜像。
+## 使用 Docker 和其他 OCI 客户端
+
+该注册表适用于任何 OCI 客户端。使用您的 Hugging Face 用户名和 [User Access Token](./security-tokens) 作为密码登录：`read` 用于拉取，`write` 用于推送。无需登录即可拉取公共镜像。
 
 ```bash
 echo $HF_TOKEN | docker login cr.hf.co -u <username> --password-stdin
 docker tag my-app cr.hf.co/my-org/my-app:v1
 docker push cr.hf.co/my-org/my-app:v1
 docker pull cr.hf.co/my-org/my-app:v1
-```
+```其他 OCI 客户端的工作方式相同。 Helm 将图表名称附加到 URL：`helm push mychart-0.1.0.tgz oci://cr.hf.co/my-org` 推送到 `my-org/mychart`，它必须事先存在。
 
-其他 OCI 客户端的工作方式相同。 Helm 将图表名称附加到 URL：`helm push mychart-0.1.0.tgz oci://cr.hf.co/my-org` 推送到 `my-org/mychart`，它必须预先存在。
+## 跑步时抱脸工作
+
+[Jobs](./jobs) 无需登录即可运行公共和私有 Container Repos 中的镜像：`hf jobs run cr.hf.co/my-org/my-app:v1 <command>`。作业以运行图像的用户身份拉取图像，因此他们需要对存储库的读取访问权限。参见[Host your own image](./jobs-images#host-your-own-image)。
 
 ## 从 Kubernetes 拉取
 
@@ -415,7 +419,7 @@ spec:
 
 ## 从 GitHub Actions 推送
 
-要在不存储令牌的情况下进行推送，请在容器存储库的 **设置 → 受信任的发布者** 中为 GitHub 存储库添加 [trusted publisher](./trusted-publishers)。然后，该作业将其 OIDC ID 令牌交换为只能向该存储库推送和从中提取的令牌，并在 60 分钟后过期。将 `HF_OIDC_RESOURCE` 设置为存储库，并使用 [⟦T93⟧](#pushing-and-pulling-with-hf-containers) 进行推送：
+要在不存储令牌的情况下进行推送，请在容器存储库的**设置 → 受信任的发布者**中为 GitHub 存储库添加 [trusted publisher](./trusted-publishers)。然后，该作业将其 OIDC ID 令牌交换为只能向该存储库推送和从中提取的令牌，并在 60 分钟后过期。将`HF_OIDC_RESOURCE`设置为存储库，并使用[⟦T94⟧](#pushing-and-pulling-with-hf-containers)进行推送：
 
 ```yaml
 permissions:
@@ -453,7 +457,7 @@ steps:
 
 ## 删除图像
 
-在集线器上，使用图像或标签页面菜单中的“**删除此标签**”删除标签。使用[⟦T97⟧](#pushing-and-pulling-with-hf-containers)，通过摘要删除标签或图像（简称`rm`）：
+在集线器上，使用图像或标签页面菜单中的“**删除此标签**”删除标签。使用[⟦T98⟧](#pushing-and-pulling-with-hf-containers)，通过摘要删除标签或图像（简称`rm`）：
 
 ```bash
 hf containers remove cr.hf.co/my-org/my-app:v1                # the tag; prints the image's digest
@@ -475,7 +479,7 @@ crane delete cr.hf.co/my-org/my-app:v1
 
 注册表会直接或通过多架构镜像删除不再有标签指向的镜像，例如新推送后的前一个`latest`。它还会删除剩余图像未使用的图层。要继续通过摘要提取图像，请在其上保留标签。
 
-## 限制- 图像名称为 `cr.hf.co/<namespace>/<name>`，小写。
+## 限制- 图像名称为`cr.hf.co/<namespace>/<name>`，小写。
 - 层高达 100 GB，显示高达 4 MiB。
 - 标签列表可能需要几秒钟的时间才能显示新标签。
 - 将计数计入您的 [Hub rate limits](./rate-limits) 作为解析器请求：登录，以便它们计入您的帐户而不是您的 IP 地址。
@@ -484,15 +488,12 @@ crane delete cr.hf.co/my-org/my-app:v1
 
 图像被视为拥有它们的组织的存储：私有存储库的私有存储，公共存储库的公共存储，与其模型、数据集和存储桶共享。每个存储库都计算一个层一次，无论有多少标签和图像使用它，都按其推送的大小：使用 `docker push` 和其他 OCI 客户端压缩，使用 `hf containers` 解压缩。
 
-要了解压缩和 Xet 重复数据删除之间的权衡，假设您在更新 100 MB 的依赖项后重建 2 GB 层。
+要了解压缩和 Xet 重复数据删除之间的权衡，假设您在更新 100 MB 依赖项后重建 2 GB 层。
 
 - 使用`docker push`，压缩层占用更少的存储空间，但 Docker 会上传整个重建层，因为其摘要已更改。
 - 通过`hf containers push`，Xet可以识别未压缩层中未更改的块。如果它可以重用其他 1.9 GB，则您上传大约 100 MB。重建层计入您组织的存储空间 2 GB。
 
-将计数计入计划中包含的出口限额，如 [Download Analytics](./download-analytics) 中所示。每个计划均包含私人存储：免费组织为 100 GB，团队和企业组织为每个席位 1 TB。除此之外，团队和企业组织每月每 TB 支付 18 美元，并按数量折扣；一个自由的组织需要升级。例如：
-
-- 推送为 5 GB 的图像的 20 个标记版本，全部共享相同的 4 GB 基础层，占用 4 + 20 × 1 = 24 GB：它们适合免费组织的私人存储。
-- 拥有 10 名成员的团队组织包含 10 TB 的私人存储。 vLLM 映像的 12 个版本，每个压缩版约 9 GB，未压缩版约 21 GB，使用 `docker push` 推送的 110 GB，使用 `hf containers` 推送的 250 GB。
+将计数计入计划中包含的出口限额，如 [Download Analytics](./download-analytics) 中所示。每个计划均包含私人存储：免费组织为 100 GB，团队和企业组织为每个席位 1 TB。除此之外，团队和企业组织每月每 TB 支付 18 美元，并按数量折扣；一个自由的组织需要升级。
 
 对于[free tier](./storage-limits#storage-plans)以上的用法，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
 

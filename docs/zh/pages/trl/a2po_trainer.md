@@ -51,7 +51,7 @@ trl.experimental.a2po.A2POTrainer(model: transformers.modeling_utils.PreTrainedM
 
 [Source](https://github.com/huggingface/trl/blob/v1.19.0/trl/experimental/a2po/a2po_trainer.py#L48)
 
-**参数：**model (`PreTrainedModel` 或 `str`) ：要训练的模型，或传递给[from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的模型标识符（字符串）。
+**参数：**model (`PreTrainedModel` 或 `str`) ：要训练的模型，或传递给[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的模型标识符（字符串）。
 
 reward_funcs（`Callable`或`list[Callable]`）：奖励函数。每个都采用 `prompts` 和 `completions`（加上数据集列作为关键字参数）并返回浮动奖励列表。当提供多个时，它们的加权和（参见`A2POConfig.reward_weights`）是标量奖励`r`，A*-PO 假设它是二进制的（在`{0, 1}`中）。
 
@@ -61,7 +61,7 @@ train_dataset（[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package
 
 eval_dataset（[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset)，*可选*）：评估数据集。
 
-processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.24.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *可选*) ：用于处理数据的处理类。如果是`None`，则从带有[from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)的模型名称加载。
+processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *可选*) ：用于处理数据的处理类。如果是`None`，则从带有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)的模型名称加载。
 
 回调（`list[~transformers.TrainerCallback]`，*可选*）：用于自定义训练循环的回调列表。
 
@@ -91,7 +91,7 @@ train(*args, **kwargs)
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4085)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4129)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -103,7 +103,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4345)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4389)
 
 **参数：**
 
@@ -136,9 +136,9 @@ trl.experimental.a2po.A2POConfig(output_dir: str | None = None, per_device_train
 
 **控制模型和参考模型的参数：**
 
-model_init_kwargs (`dict[str, Any]`, *可选*) ：[from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，当[experimental.a2po.A2POTrainer](/docs/trl/v1.19.0/en/a2po_trainer#trl.experimental.a2po.A2POTrainer)的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
+model_init_kwargs (`dict[str, Any]`, *可选*) ：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，当[experimental.a2po.A2POTrainer](/docs/trl/v1.19.0/en/a2po_trainer#trl.experimental.a2po.A2POTrainer)的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)。
 
 **控制数据预处理的参数：**remove_unused_columns (`bool`, *可选*, 默认为`False`) : 是否只保留数据集中的`"prompt"`列。如果您使用的自定义奖励函数需要`"prompts"`和`"completions"`以外的任何列，则应将其保留为`False`。
 
@@ -169,8 +169,8 @@ reward_weights (`list[float]`, *可选*) ：每个奖励函数的权重。必须
 [experimental.a2po.A2POTrainer](/docs/trl/v1.19.0/en/a2po_trainer#trl.experimental.a2po.A2POTrainer) 的配置类。
 
 该类仅包含特定于 A2PO 训练的参数。有关训练参数的完整列表，
-请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments)文档。请注意，此类中的默认值可能
-与[TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments)中的不同。
+请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)文档。请注意，此类中的默认值可能
+与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)中的不同。
 
 ### GRPO 培训师
 https://huggingface.co/docs/trl/v1.19.0/grpo_trainer.md

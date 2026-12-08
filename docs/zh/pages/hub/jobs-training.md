@@ -20,7 +20,7 @@ hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
   --push_to_hub
 ```
 
-[Transformers](#transformers) 部分涵盖完整运行和其他示例脚本。
+[Transformers](#transformers) 部分涵盖了完整运行和其他示例脚本。
 
 ## 训练作业是如何组合在一起的
 
@@ -32,16 +32,16 @@ hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
 **您自己的训练代码。** 使用适合的最简单形式：
 
 - **一个文件。** 在脚本头中声明其依赖项并运行 `hf jobs uv run train.py`。 TRL 部分显示了其中之一。
-- **项目文件夹**，包含本地导入、`pyproject.toml` 或配置文件。 `hf jobs uv run` 仅上传脚本文件，因此请挂载文件夹。挂载是只读的，因此该命令将项目复制到可写目录并在那里运行它，就像在本地一样：
+- **一个项目文件夹**，包含本地导入、`pyproject.toml` 或配置文件。 `hf jobs uv run` 仅上传脚本文件，因此请挂载文件夹。挂载是只读的，因此该命令将项目复制到可写目录并在那里运行它，就像在本地一样：
 
   ```bash
   hf jobs run --flavor a10g-small --timeout 30m -s HF_TOKEN \
     -v ./my-project:/code ghcr.io/astral-sh/uv:python3.12-bookworm -- \
     bash -c "cp -r /code /tmp/project && cd /tmp/project && uv run train.py --config configs/run.yaml"
-  ````uv run` 从 `pyproject.toml` 或脚本头安装依赖项，本地导入和相对路径保持不变。参见[Local directories](./jobs-configuration#local-directories)。
-- **需要系统包或CUDA工具包的代码。**构建一次图像，将其推送到公共[Container Repo](./containers)，并使用`hf jobs run`运行它。参见[Host your own image](./jobs-images#host-your-own-image)。
+  ````uv run` 从 `pyproject.toml` 或脚本标头安装依赖项，本地导入和相对路径保持不变。参见[Local directories](./jobs-configuration#local-directories)。
+- **需要系统包或 CUDA 工具包的代码。** 构建一次映像，将其推送到公共或私有[Container Repo](./containers)，并使用 `hf jobs run` 运行它。参见[Host your own image](./jobs-images#host-your-own-image)。
 
-脚本还可以在脚本标头的 `[tool.hf-jobs]` 表中携带自己的启动配置，如 TRL 部分所示。参见[Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script)。 Python 中提供了与 `run_uv_job()` 和 `run_job()` 相同的命令，在 [Configuration](./jobs-configuration) 中进行了介绍。
+脚本还可以在脚本头的 `[tool.hf-jobs]` 表中携带自己的启动配置，如 TRL 部分所示。参见[Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script)。 Python 中提供了与 `run_uv_job()` 和 `run_job()` 相同的命令，在 [Configuration](./jobs-configuration) 中进行了介绍。
 
 ## 长跑前的检查
 
@@ -75,11 +75,11 @@ hf jobs uv run --flavor a10g-large --timeout 8h -s HF_TOKEN \
 
 ## 变形金刚
 
-Transformers 存储库中的 [example scripts](https://github.com/huggingface/transformers/tree/main/examples/pytorch) 在脚本标头中声明了它们的依赖项，因此它们直接从 GitHub URL 在作业上运行。 URL 后面的参数转到脚本。 [A first run](#a-first-run) 使用图像分类脚本。对于完整运行，从该命令中删除 `--max_train_samples 2000 --max_eval_samples 500 --num_train_epochs 1`：75,000 个 Food-101 训练图像上的三个 epoch 在 `a10g-small` 上大约需要一个小时，按照该风味的速度大约需要 1 美元，并达到 90% 的准确率。在启动之前将 `--timeout` 调至 `2h`。 `--push_to_hub` 使用输出目录名称在您的命名空间下上传模型。脚本可用于文本分类、摘要、翻译、标记分类、语音识别等。
+Transformers 存储库中的 [example scripts](https://github.com/huggingface/transformers/tree/main/examples/pytorch) 在脚本标头中声明了它们的依赖项，因此它们直接从 GitHub URL 在作业上运行。 URL 后面的参数转到脚本。 [A first run](#a-first-run) 使用图像分类脚本。对于完整运行，从该命令中删除 `--max_train_samples 2000 --max_eval_samples 500 --num_train_epochs 1`：75,000 个 Food-101 训练图像的三个 epoch 在 `a10g-small` 上大约需要一个小时，按照该风味的速度大约需要 1 美元，并达到 90% 的准确率。在启动之前将`--timeout`调至`2h`。 `--push_to_hub` 使用输出目录名称在您的命名空间下上传模型。脚本可用于文本分类、摘要、翻译、标记分类、语音识别等。
 
 ## TRL
 
-[TRL](https://huggingface.co/docs/trl) 为每个训练器（SFT、DPO、GRPO 等）都有一个可立即运行的脚本，每个训练器都声明自己的依赖项，因此它们可以直接从其 URL 在作业上运行，就像 Transformers 脚本一样。此命令对 [chat dataset](https://huggingface.co/datasets/trl-lib/Capybara) 上的小模型进行微调：
+[TRL](https://huggingface.co/docs/trl) 为每个训练器（SFT、DPO、GRPO 等）提供了一个可立即运行的脚本，每个训练器都声明了自己的依赖项，因此它们可以直接从其 URL 在作业上运行，就像 Transformers 脚本一样。此命令对 [chat dataset](https://huggingface.co/datasets/trl-lib/Capybara) 上的小模型进行微调：
 
 ```bash
 hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
@@ -122,11 +122,11 @@ from trl import SFTConfig, SFTTrainer
 ...
 ```
 
-`hf jobs uv run train.py` 则不需要标志，并且您通过的标志仍然获胜。参见[Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script)。
+`hf jobs uv run train.py` 则不需要旗帜，并且您通过的旗帜仍然获胜。参见[Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script)。
 
 ## 不懒惰
 
-[Unsloth](https://unsloth.ai) 在 [⟦T89⟧](https://huggingface.co/datasets/unsloth/jobs) 数据集中提供可立即运行的脚本，每个模型系列一个。他们从脚本头安装 Unsloth 并将数据集和输出存储库作为参数：
+[Unsloth](https://unsloth.ai) 在 [⟦T91⟧](https://huggingface.co/datasets/unsloth/jobs) 数据集中提供可立即运行的脚本，每个模型系列一个。他们从脚本头安装 Unsloth 并将数据集和输出存储库作为参数：
 
 ```bash
 hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
@@ -159,7 +159,7 @@ max_steps: 20
 
 对于更多 GPU，只需更改风格即可：在 `a10g-largex4` 上，`axolotl train` 为每个 GPU 单独启动一个进程。 DeepSpeed 和 FSDP 就是 YAML 密钥的问题，在 [Axolotl's multi-GPU guide](https://docs.axolotl.ai/docs/multi-gpu.html) 中介绍。
 
-有关更多详细信息，请参阅 Axolotl 文档中的 [Hugging Face Jobs guide](https://docs.axolotl.ai/docs/hf-jobs.html)。
+有关更多详细信息，请参阅 Axolotl 文档中的[Hugging Face Jobs guide](https://docs.axolotl.ai/docs/hf-jobs.html)。
 
 ## 扩散器
 
@@ -177,11 +177,68 @@ hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
   --max_train_steps 20 --seed 0 \
   --output_dir /tmp/out \
   --push_to_hub --hub_model_id your-username/klein-dog-lora
-```这将在大约五分钟内完成并推动 LoRA。提高`--max_train_steps`进行真正的跑步； [FLUX.2 README](https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_flux2.md) 使用 500。该文件夹中的其他自述文件涵盖了其余模型及其内存选项。检查脚本顶部是否有 `# /// script` 块：没有该块的脚本（例如 SDXL 脚本）需要通过 `--with` 传递其依赖项。
+```这将在大约五分钟内完成并推动 LoRA。提高`--max_train_steps`进行真正的跑步； [FLUX.2 README](https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_flux2.md) 使用 500。该文件夹中的其他自述文件涵盖了其余型号及其内存选项。检查脚本顶部是否有 `# /// script` 块：没有该块的脚本（例如 SDXL 脚本）需要通过 `--with` 传递其依赖项。
 
-## 更进一步
+## 多节点训练
 
-- [Serve Models](./jobs-serving) 将您训练的模型放在临时端点后面，以进行评估运行或演示。 [Inference Endpoints](https://huggingface.co/docs/inference-endpoints) 运行一个持续运行的系统。
+您可以通过将多个作业放在同一个[network group](./jobs-configuration#network-groups)中并通过**混合分片数据并行（HSDP）**和梯度累积启动`torchrun`来扩展跨多个作业的训练。
+
+HSDP 匹配多节点作业的连接方式：每个作业通过快速节点内链接在其本地 GPU 上分片权重，并跨作业进行复制，因此在每个梯度累积步骤结束时只有一个梯度全归约穿过网络。这无需自定义网络或管道并行即可保持多节点快速扩展 - 在 2 节点 `rtx-pro-6000x2` `Qwen/Qwen3-8B` SFT 运行 (`gradient_accumulation_steps=8`) 上，在相同的 4 个 GPU 上，HSDP 的运行速度比普通 FSDP 快约 10 倍（每步 16.4 秒 vs 163 秒），损失相同。
+
+在 Transformers / TRL 中使用三个设置对其进行配置：- `fsdp_size`：每个作业的 GPU (`LOCAL_WORLD_SIZE`)，在每个节点内保留参数分片。
+- `dp_replicate_size`：作业数量，跨节点复制。
+- `gradient_accumulation_steps > 1`：变形金刚`Trainer`推迟跨节点梯度全归约，直到每个步骤的最终微批次。
+
+```python
+import os
+import torch
+from transformers import DistributedConfig
+from trl import SFTConfig
+
+local_gpus = int(os.environ["LOCAL_WORLD_SIZE"])
+nnodes = int(os.environ["WORLD_SIZE"]) // local_gpus
+
+args = SFTConfig(
+    output_dir="out",
+    model_init_kwargs={
+        "dtype": torch.bfloat16,
+        "distributed_config": DistributedConfig(
+            fsdp_size=local_gpus,
+            dp_replicate_size=nnodes,
+        ),
+    },
+    gradient_accumulation_steps=8,
+    save_only_model=True,
+    ...
+)
+```
+
+在同一个`--network-group`中为每个节点启动一个作业，给节点0`--network-alias master`，并将`torchrun`指向`master`：
+
+```bash
+# Node 0 (master)
+hf jobs run -d --flavor rtx-pro-6000x2 --timeout 1h -s HF_TOKEN \
+  --network-group hsdp-run --network-alias master \
+  -v ./my-project:/code ghcr.io/astral-sh/uv:python3.12-bookworm -- \
+  uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
+    torchrun --nnodes=2 --nproc_per_node=2 --node_rank=0 \
+    --master_addr=master --master_port=29500 /code/train.py
+
+# Node 1 (worker)
+hf jobs run -d --flavor rtx-pro-6000x2 --timeout 1h -s HF_TOKEN \
+  --network-group hsdp-run \
+  -v ./my-project:/code ghcr.io/astral-sh/uv:python3.12-bookworm -- \
+  uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
+    torchrun --nnodes=2 --nproc_per_node=2 --node_rank=1 \
+    --master_addr=master --master_port=29500 /code/train.py
+```
+
+> [!提示]
+> 使用 `--node_rank` 和 `--master_addr=master` （如上所述）而不是 `--rdzv_backend=c10d`，后者通告原始容器主机名而不是网络组别名。
+
+有关分片选项的更多信息，请参阅 [Transformers FSDP2 guide](https://huggingface.co/docs/transformers/fsdp)。
+
+## 更进一步- [Serve Models](./jobs-serving) 将您训练的模型放在临时端点后面，以进行评估运行或演示。 [Inference Endpoints](https://huggingface.co/docs/inference-endpoints) 运行一个持续运行的系统。
 - [Configuration](./jobs-configuration) 用于秘密、环境变量、卷和 `[tool.hf-jobs]` 表，让脚本携带自己的风格和超时。
 - [Manage Jobs](./jobs-manage) 用于列出、检查、调试和取消作业。
 - [Process Large Datasets](./jobs-large-datasets) 用于流式传输和安装不适合磁盘的数据。

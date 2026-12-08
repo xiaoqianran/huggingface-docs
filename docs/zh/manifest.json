@@ -393,12 +393,12 @@
       "translatedAt": "2026-12-03T08:54:06.757Z"
     },
     "hub/jobs-configuration.md": {
-      "hash": "b891dcf87ce8eef732e4dceb0a7a91faf520fa81",
-      "translatedAt": "2026-12-05T16:17:32.944Z"
+      "hash": "c0403818460028e99e07a4f6943752c6a3b5a698",
+      "translatedAt": "2026-12-08T19:27:07.392Z"
     },
     "hub/jobs-overview.md": {
-      "hash": "24a8d08ede710d37499a8c9c31381f690a72ae3a",
-      "translatedAt": "2026-12-04T15:48:49.345Z"
+      "hash": "570a3f907db90fea698990767bd63712c88321d4",
+      "translatedAt": "2026-12-08T19:27:01.392Z"
     },
     "hub/jobs-popular-images.md": {
       "hash": "4e385e5cfd86d3f7fae38b67222da018ec57d8d5",
@@ -997,8 +997,8 @@
       "translatedAt": "2026-11-30T20:14:19.821Z"
     },
     "hub/storage-buckets-integrations.md": {
-      "hash": "4cfa219d544211b4058750c9ed7a8d2cd4f9a7fd",
-      "translatedAt": "2026-12-04T15:49:26.195Z"
+      "hash": "fa9c4791ff93f1623c93c68b7cc19f0564cfde29",
+      "translatedAt": "2026-12-08T19:27:16.096Z"
     },
     "hub/storage-buckets-security.md": {
       "hash": "03f5a2ee6155e191ee4f65ebd8aec40c6843b5b2",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "ba2a0a240a76f7f90827d4f0dcc972b3c3fca4d5",
-      "translatedAt": "2026-12-07T20:42:22.614Z"
+      "hash": "c3388c650440de914f65b9ee4ccb56cb1f91463a",
+      "translatedAt": "2026-12-08T19:27:34.871Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -1837,8 +1837,8 @@
       "translatedAt": "2026-12-02T04:18:13.179Z"
     },
     "trl/a2po_trainer.md": {
-      "hash": "c00aeee547db7dce988d863a8a592f3aa47a6cdb",
-      "translatedAt": "2026-12-04T15:53:38.094Z"
+      "hash": "6b8f76dd287f3c4c490ab9007097b631663c1f4c",
+      "translatedAt": "2026-12-08T19:27:22.945Z"
     },
     "trl/bco_trainer.md": {
       "hash": "c4431a180194ffca5cc01820373de3f95c9c3a09",
@@ -2001,16 +2001,16 @@
       "translatedAt": "2026-08-11T13:59:27.535Z"
     },
     "hub/jobs-images.md": {
-      "hash": "ef2804202b2a1bcbd02a52b6f9eaa6d73bad9129",
-      "translatedAt": "2026-12-04T15:48:51.528Z"
+      "hash": "5644dd497b04d16cd311a663ec4d9b3b69dd252b",
+      "translatedAt": "2026-12-08T19:27:01.049Z"
     },
     "huggingface_hub/concepts/migration_v2.md": {
       "hash": "6f92fac19e2c7490cb8951f7240b941b3af94cb9",
       "translatedAt": "2026-12-04T15:49:34.728Z"
     },
     "hub/jobs-training.md": {
-      "hash": "def6bb4a5cc23ec655e4f916be83180e1164a228",
-      "translatedAt": "2026-12-04T15:49:00.856Z"
+      "hash": "43eaf60eb8dca3ba327bcd78173a1f5ff81dc22a",
+      "translatedAt": "2026-12-08T19:27:21.673Z"
     },
     "hub/webhooks-guide-bucket-jobs.md": {
       "hash": "8ce861949f4bcdf61837e541d53f9b8629af01fc",
@@ -2025,8 +2025,8 @@
       "translatedAt": "2026-11-30T20:08:34.742Z"
     },
     "hub/datasets-3d.md": {
-      "hash": "e7772699419c26134c5742c6e76b528106a5c920",
-      "translatedAt": "2026-11-30T20:08:43.172Z"
+      "hash": "e8c430cd46986499e719936fc211bad4e9c18ece",
+      "translatedAt": "2026-12-08T19:26:58.415Z"
     },
     "hub/security-passkeys.md": {
       "hash": "9a7e9d949501733c93d518e8b9e561a183c13530",
@@ -2141,10 +2141,10 @@
       "translatedAt": "2026-12-04T15:53:38.093Z"
     }
   },
-  "updatedAt": "2026-12-07T20:42:22.614Z",
+  "updatedAt": "2026-12-08T19:27:34.871Z",
   "stats": {
-    "translated": 7,
-    "skipped": 393,
+    "translated": 8,
+    "skipped": 392,
     "failed": 0,
     "total": 400
   }

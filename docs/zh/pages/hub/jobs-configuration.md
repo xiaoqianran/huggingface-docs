@@ -69,7 +69,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 
 支持的按键，全部可选：`image`、`flavor`、`python`、`timeout`、`name`、`namespace`、`env`、`secrets`、`labels`、`volumes`、 `network_group` 和 `network_aliases`。它们映射到同名的标志。脚本中的值是默认值：显式标志始终获胜，并且 `env`、`secrets`、`labels` 和 `volumes` 逐项合并，因此 `-e` 和 `-v` 添加到脚本声明的内容中。未知的密钥是一个错误，`secrets`只列出名称：值来自运行脚本的人的环境，未在本地设置的秘密也是一个错误。
 
-使用`--dry-run`打印解析后的配置，无需提交；来自脚本的值被标记为 `(from script)`。完整的合并规则请参见[⟦T83⟧ CLI guide](https://huggingface.co/docs/huggingface_hub/guides/cli#ship-the-launch-config-with-the-script)。
+使用`--dry-run`打印解析后的配置，无需提交；来自脚本的值被标记为 `(from script)`。有关完整的合并规则，请参阅[⟦T83⟧ CLI guide](https://huggingface.co/docs/huggingface_hub/guides/cli#ship-the-launch-config-with-the-script)。
 
 > [!警告]
 > 该表仅由 `hf` CLI 读取。 `run_uv_job()` 和 `create_scheduled_uv_job()` 忽略它，因此从 Python 显式传递 `image=`、`flavor=`、...。
@@ -110,22 +110,21 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 | `CPU_CORES` |分配给作业的 CPU 核心数。 |
 | `MEMORY` |分配给作业的内存量（例如，`16.0G`）。 |
 | `HF_NETWORK_GROUP_HOSTNAME` |解析作业的 [network group](#network-groups) 中每个作业的主机名。仅在作业声明一项时设置。 |
-| `HF_NETWORK_GROUP_PREFIX` |用于添加别名的前缀，以获取声明该别名的组成员的主机名（例如，`${HF_NETWORK_GROUP_PREFIX}master`）。仅当作业声明网络组时设置。 |
 
-更喜欢新代码中的`HF_JOB_*`名称：它们是Hugging Face Jobs特有的，而`JOB_ID`等名称也由其他平台设置。 `JOB_ID` 继续工作。您可以使用这些变量来跟踪输出，使代码适应可用资源，或以编程方式引用当前作业：
+更喜欢新代码中的`HF_JOB_*`名称：它们是Hugging Face Jobs特有的，而`JOB_ID`等名称也由其他平台设置。 `JOB_ID` 继续工作。
+
+您可以使用这些变量来跟踪输出，使代码适应可用资源，或以编程方式引用当前作业：
 
 ```bash
 # Access job environment information
 >>> hf jobs run python:3.12 python -c "import os; print(f'Job: {os.environ.get(\"HF_JOB_ID\")}, Flavor: {os.environ.get(\"HF_JOB_FLAVOR\")}, CPU: {os.environ.get(\"CPU_CORES\")}, Mem: {os.environ.get(\"MEMORY\")}')"
-```
-
-作业还设置以下变量，以便线程池与分配给作业的 CPU 核心相匹配。您可以使用作业的环境变量或机密来覆盖这些值。
+```作业还设置以下变量，以便线程池与分配给作业的 CPU 核心相匹配。您可以使用作业的环境变量或机密来覆盖这些值。
 
 |变量|描述 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `OMP_NUM_THREADS` |设置为`CPU_CORES`。设置 OpenMP 和依赖库（例如 PyTorch、OpenBLAS（NumPy、SciPy）、MKL 或 NumExpr）的线程计数。在 GPU 和 Neuron 风格上未设置，其中`torchrun`、`accelerate launch` 和 vLLM 等启动器选择线程数。 || `PYTHON_CPU_COUNT` |设置为`CPU_CORES`。由 `os.cpu_count()` 和 `os.process_cpu_count()` 返回以反映分配给作业的核心。仅限 Python 3.13+：在旧版本上，请改为阅读 `CPU_CORES`。                                                                                |
 
-本节中除 `HF_NETWORK_GROUP_HOSTNAME` 和 `HF_NETWORK_GROUP_PREFIX` 之外的每个变量都是默认值：您在作业的环境变量 (`-e`) 或秘密 (`-s`) 中设置的值将替换它。
+本节中除 `HF_NETWORK_GROUP_HOSTNAME` 之外的每个变量都是默认值：您在作业的环境变量 (`-e`) 或机密 (`-s`) 中设置的值将替换它。
 
 ### 用户定义的环境变量
 
@@ -168,8 +167,8 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 |模型仓库 | `-v hf://openai/gpt-oss-120b:/model` |
 |数据集存储库 | `-v hf://datasets/stanfordnlp/imdb:/data` |
 |储物桶| `-v hf://buckets/username/my-bucket:/mnt` |
-|子文件夹 | `-v hf://datasets/org/my-dataset/train:/data` |
-|本地目录 | `-v ./training-data:/data` |
+|子文件夹| `-v hf://datasets/org/my-dataset/train:/data` |
+|本地目录| `-v ./training-data:/data` |
 
 然后使用已安装的卷作为容器内的本地目录：
 
@@ -202,9 +201,9 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 
 ```bash
 >>> hf jobs uv run -v ./pdfs:/input -v ./md-out:/output:rw ocr.py
-```重新同步同一目录只会上传新的或修改的文件。要检索作业写入读写卷的文件，请在作业结束后同步其存储桶文件夹 — CLI 在作业启动时打印确切的 `hf buckets sync` 命令。计划作业也可以工作：创建计划时目录会同步一次，并且每个触发器都会安装相同的文件夹。在Python中，使用[⟦T151⟧](https://huggingface.co/docs/huggingface_hub/guides/jobs#mount-local-data)。
+```重新同步同一目录只会上传新的或修改的文件。要检索作业写入读写卷的文件，请在作业结束后同步其存储桶文件夹 — CLI 在作业启动时打印确切的 `hf buckets sync` 命令。计划作业也可以工作：创建计划时目录会同步一次，并且每个触发器都会安装相同的文件夹。在Python中，使用[⟦T148⟧](https://huggingface.co/docs/huggingface_hub/guides/jobs#mount-local-data)。
 
-在 Python 中，使用 [⟦T152⟧](https://huggingface.co/docs/huggingface_hub/package_reference/jobs#huggingface_hub.Volume) 类：
+在 Python 中，使用 [⟦T149⟧](https://huggingface.co/docs/huggingface_hub/package_reference/jobs#huggingface_hub.Volume) 类：
 
 ```python
 from huggingface_hub import Volume, run_job
@@ -257,7 +256,7 @@ a100-large      Nvidia A100 - large    12 vCPU  142 GB  1000 GB  1x A100 (80 GB)
 h200            Nvidia H200            23 vCPU  256 GB  3000 GB  1x H200 (141 GB)         $0.0833  $5.00     available
 l4x1            1x Nvidia L4           8 vCPU   30 GB   400 GB   1x L4 (24 GB)            $0.0133  $0.80     low
 ...
-````hf jobs hardware`（Python 中的`list_jobs_hardware()`）报告每种风格的当前可用性：`available`、`low`（作业可能等待硬件的时间更长）或`not_available`。可用性随需求而变化，因此请运行命令来检查实时容量。
+````hf jobs hardware`（以及 Python 中的`list_jobs_hardware()`）报告每种风格的当前可用性：`available`、`low`（作业可能等待硬件的时间更长）或`not_available`。可用性随需求而变化，因此请运行命令来检查实时容量。
 
 ## 暴露端口
 
@@ -373,7 +372,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 ## 网络组
 
-作业可以使用 `--network-group <name>` (CLI) 或 `network_group="<name>"` (Python API) 加入网络组。共享同一组的同一命名空间和资源组中的作业可以在每个端口上相互访问：`HF_NETWORK_GROUP_HOSTNAME` 解析为每个成员，`${HF_NETWORK_GROUP_PREFIX}<alias>` 解析为使用 `--network-alias <alias>` (CLI) 或 `network_aliases=[<alias>]` (Python API) 声明别名的成员。
+作业可以使用 `--network-group <name>` (CLI) 或 `network_group="<name>"` (Python API) 加入网络组。共享同一组的同一命名空间和资源组中的作业可以在每个端口上相互访问：`HF_NETWORK_GROUP_HOSTNAME` 解析为每个成员，`<alias>` 解析为使用 `--network-alias <alias>` (CLI) 或 `network_aliases=[<alias>]` (Python API) 声明别名的成员。
 
 这适用于 `hf jobs run` 和 `hf jobs uv run`。成员在准备好之前就可以解析，因此请重试进行连接。组名称和别名由小写字母数字和短划线组成，最多 46 和 34 个字符；作业的别名必须是唯一的。
 
@@ -384,7 +383,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 >>> hf jobs run --detach --network-group train --network-alias master python:3.12 python -m http.server 8000
 
 # Start a client in the same group
->>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'
+>>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://master:8000/"'
 ```
 
 ###Python
@@ -399,16 +398,16 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 ... )
 >>> client = run_job(
 ...     image="python:3.12",
-...     command=["sh", "-c", 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'],
+...     command=["curl", "--retry", "10", "--retry-connrefused", "http://master:8000/"],
 ...     network_group="train",
 ... )
 ```
 
-多节点训练框架可以使用别名作为集合点主机，例如`torchrun --master_addr "${HF_NETWORK_GROUP_PREFIX}master"`。
+多节点训练框架可以使用别名作为集合点主机，例如`torchrun --master_addr master`。有关有效的 HSDP 示例，请参阅[Multi-node training](./jobs-training#multi-node-training)。
 
-## 超时
+＃＃ 暂停作业有一个默认超时（30 分钟），之后它们将自动停止。在运行模型训练等长时间运行的任务时，了解这一点很重要。
 
-作业有一个默认超时（30 分钟），之后它们将自动停止。在运行模型训练等长时间运行的任务时，了解这一点很重要。您可以在运行作业时使用 `--timeout` 参数指定自定义超时值。可以通过两种方式指定超时：
+您可以在运行作业时使用 `--timeout` 参数指定自定义超时值。可以通过两种方式指定超时：
 
 1. **作为数字**（解释为秒）：
 
@@ -420,7 +419,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 2. **作为带有时间单位的字符串**：
 
-或者使用`--timeout`并使用不同的时间单位：
+或者使用 `--timeout` 并使用不同的时间单位：
 
 ```bash
 >>> hf jobs uv run --timeout 2h --with torch --flavor a10g-large train.py
@@ -450,11 +449,11 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 ```bash
 >>> hf jobs uv run --flavor h200 --scheduling-timeout 10m train.py
-```
+```调度超时与`--timeout`是分开的，它限制了作业启动后运行的时间。
 
-调度超时与`--timeout`是分开的，它限制了作业启动后运行的时间。
+## 重试
 
-## 重试默认情况下，作业运行一次。使用 `--attempts <n>` (CLI) 或 `attempts=<n>` (Python API) 重试失败的作业。该数字包括第一次运行，因此 `--attempts 3` 最多允许重试两次：
+默认情况下，作业运行一次。使用 `--attempts <n>` (CLI) 或 `attempts=<n>` (Python API) 重试失败的作业。该数字包括第一次运行，因此 `--attempts 3` 最多允许重试两次：
 
 ```bash
 >>> hf jobs uv run --attempts 3 --flavor a10g-large train.py
@@ -462,7 +461,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 这适用于 `hf jobs run`、`hf jobs uv run` 及其预定变体。
 
-重试在同一作业 ID 下再次从头开始运行该命令。要让重试从上次尝试停止的位置恢复，请将检查点写入已安装的存储桶并让您的脚本从中恢复。请参阅“作业上的火车模型”中的[After it ends](./jobs-training#after-it-ends)。
+重试在同一作业 ID 下再次从头开始运行该命令。要让重试从上次尝试停止的位置恢复，请将检查点写入已安装的存储桶并让您的脚本从中恢复。请参阅“在作业上训练模型”中的[After it ends](./jobs-training#after-it-ends)。
 
 ## 命名空间
 
@@ -488,9 +487,9 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 ```bash
 hf jobs uv run --label fine-tuning --label model=Qwen3-06B --label dataset=Capybara ...
-```
+```请注意，多次使用相同的 `key` 会导致最后一个 `key=value` 覆盖并丢弃任何先前带有 `key` 的标签。
 
-请注意，多次使用相同的 `key` 会导致最后一个 `key=value` 覆盖并丢弃任何先前带有 `key` 的标签。### 命名一个工作
+### 命名一个工作
 
 为作业命名，以便更容易在 UI 中查找和识别。该名称存储为 `name` 标签，并且不必是唯一的。在 UI 中，作业将按名称分组。
 
@@ -498,11 +497,11 @@ hf jobs uv run --label fine-tuning --label model=Qwen3-06B --label dataset=Capyb
 hf jobs run --name daily-report python:3.12 python report.py
 ```
 
-如果您没有通过 `--name`，作业将以其 Docker 映像或脚本加上命令的简短哈希值命名，因此同一命令的重新运行共享一个名称，而不同的命令会获得不同的名称（例如，`python-3-12-6b9d662c` 表示在 `python:3.12` 上运行的作业）。
+如果您不通过 `--name`，作业将以其 Docker 映像或脚本加上命令的简短哈希值命名，因此同一命令的重新运行共享一个名称，而不同的命令将获得不同的名称（例如，`python-3-12-6b9d662c` 表示在 `python:3.12` 上运行的作业）。
 
 ### 更新标签
 
-使用 `hf jobs labels` 更新现有作业上的标签。通过`--label`替换所有现有标签；单独通过 `--name` 可以保留它们：
+使用 `hf jobs labels` 更新现有作业上的标签。通过`--label`将替换所有现有标签；单独通过 `--name` 可以保留它们：
 
 ```bash
 # Replace the labels on a Job
