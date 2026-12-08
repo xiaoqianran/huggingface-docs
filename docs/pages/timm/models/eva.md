@@ -355,5 +355,5 @@ Pretrained configs reference [Vision Pretraining for Dense Spatial Perception](h
 }
 ```
 
-### ResNet
-https://huggingface.co/docs/timm/v1.0.31/models/resnet.md
+### GCViT
+https://huggingface.co/docs/timm/v1.0.32/models/gcvit.md

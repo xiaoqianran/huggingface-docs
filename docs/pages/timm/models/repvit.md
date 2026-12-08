@@ -92,5 +92,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### HardCoRe-NAS
-https://huggingface.co/docs/timm/v1.0.31/models/hardcorenas.md
+### ReXNet
+https://huggingface.co/docs/timm/v1.0.32/models/rexnet.md

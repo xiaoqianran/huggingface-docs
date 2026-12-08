@@ -77,5 +77,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### MLP-Mixer, ResMLP and gMLP
-https://huggingface.co/docs/timm/v1.0.31/models/mlp-mixer.md
+### EfficientFormer-V2
+https://huggingface.co/docs/timm/v1.0.32/models/efficientformer-v2.md

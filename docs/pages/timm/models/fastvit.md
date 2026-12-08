@@ -106,5 +106,5 @@ Hosted by [`apple`](https://huggingface.co/apple) on the Hugging Face Hub.
 | `fastvit_mci1.apple_mclip` | 256 | - | - | 512 | apple-amlr | [apple/mobileclip_s1_timm](https://huggingface.co/apple/mobileclip_s1_timm) |
 | `fastvit_mci2.apple_mclip` | 256 | - | - | 512 | apple-amlr | [apple/mobileclip_s2_timm](https://huggingface.co/apple/mobileclip_s2_timm) |
 
-### BYOANet (BoTNet, HaloNet, LambdaNet)
-https://huggingface.co/docs/timm/v1.0.31/models/byoanet.md
+### GhostNet
+https://huggingface.co/docs/timm/v1.0.32/models/ghostnet.md

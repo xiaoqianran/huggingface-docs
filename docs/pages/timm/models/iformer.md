@@ -88,5 +88,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### DeepSeek ViT
-https://huggingface.co/docs/timm/v1.0.31/models/deepseek-vit.md
+### LowFormer
+https://huggingface.co/docs/timm/v1.0.32/models/lowformer.md

@@ -102,5 +102,5 @@ primaryClass={cs.CV}
 }
 ```
 
-### NFNet
-https://huggingface.co/docs/timm/v1.0.31/models/nfnet.md
+### CaiT
+https://huggingface.co/docs/timm/v1.0.32/models/cait.md

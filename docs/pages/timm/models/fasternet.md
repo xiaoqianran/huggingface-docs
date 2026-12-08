@@ -81,5 +81,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### Vision Transformer (ViT)
-https://huggingface.co/docs/timm/v1.0.31/models/vision-transformer.md
+### FastViT
+https://huggingface.co/docs/timm/v1.0.32/models/fastvit.md

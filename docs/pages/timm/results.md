@@ -66,5 +66,5 @@ For weights ported from other deep learning frameworks (Tensorflow, MXNet GluonC
 
 Model code .py files contain links to original sources of models and weights.
 
-### The timm Model API
-https://huggingface.co/docs/timm/v1.0.31/model_api.md
+### Aligned Xception
+https://huggingface.co/docs/timm/v1.0.32/models/xception-aligned.md

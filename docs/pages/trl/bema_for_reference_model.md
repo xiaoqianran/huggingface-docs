@@ -36,7 +36,7 @@ trl.DPOTrainer(*args, **kwargs)
 train(resume_from_checkpoint: str | bool | None = None, trial: optuna.Trial | dict[str, Any] | None = None, ignore_keys_for_eval: list[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L1450)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L1465)
 
 **Parameters:**
 
@@ -58,7 +58,7 @@ Main training entry point.
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4085)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4129)
 
 Will save the model, so you can reload it using `from_pretrained()`.
 
@@ -70,7 +70,7 @@ Will only save from the main process.
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4345)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4389)
 
 **Parameters:**
 
@@ -127,7 +127,7 @@ ref_model_update_freq (`int`, *optional*, defaults to `400`) : Update the refere
 
 ref_model_update_after (`int`, *optional*, defaults to `0`) : Number of steps to wait before starting to update the reference model.
 
-A [TrainerCallback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/callback#transformers.TrainerCallback) that implements [BEMA](https://huggingface.co/papers/2508.00180)
+A [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) that implements [BEMA](https://huggingface.co/papers/2508.00180)
 (Bias-Corrected Exponential Moving Average) by [Adam Block](https://huggingface.co/abblock) and [Cyril
 Zhang](https://huggingface.co/cyrilzhang). Code from https://github.com/abblock/bema under MIT license.
 

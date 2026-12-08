@@ -190,5 +190,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### Visformer
-https://huggingface.co/docs/timm/v1.0.31/models/visformer.md
+### MetaFormer (PoolFormer, ConvFormer, CAFormer)
+https://huggingface.co/docs/timm/v1.0.32/models/metaformer.md

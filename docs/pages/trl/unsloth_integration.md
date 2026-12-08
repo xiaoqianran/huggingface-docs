@@ -22,7 +22,7 @@ Local Installation (Linux recommended):
 pip install unsloth
 ```
 
-You can also install `unsloth` according to the [official documentation](https://docs.unsloth.ai/get-started/installing-+-updating). Once installed, you can incorporate unsloth into your workflow in a very simple manner; instead of loading [AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM), you just need to load a `FastLanguageModel` as follows:
+You can also install `unsloth` according to the [official documentation](https://docs.unsloth.ai/get-started/installing-+-updating). Once installed, you can incorporate unsloth into your workflow in a very simple manner; instead of loading [AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM), you just need to load a `FastLanguageModel` as follows:
 
 ```python
 import torch

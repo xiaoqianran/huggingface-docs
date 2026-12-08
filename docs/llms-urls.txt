@@ -1220,10 +1220,6 @@ https://huggingface.co/docs/text-generation-inference/reference/metrics.md
 https://huggingface.co/docs/text-generation-inference/supported_models.md
 https://huggingface.co/docs/text-generation-inference/usage_statistics.md
 https://huggingface.co/docs/timm/changes.md
-https://huggingface.co/docs/timm/feature_extraction.md
-https://huggingface.co/docs/timm/hf_hub.md
-https://huggingface.co/docs/timm/hparams.md
-https://huggingface.co/docs/timm/index.md
 https://huggingface.co/docs/timm/installation.md
 https://huggingface.co/docs/timm/model_adaptation.md
 https://huggingface.co/docs/timm/model_api.md
@@ -1254,6 +1250,7 @@ https://huggingface.co/docs/timm/models/efficientnet.md
 https://huggingface.co/docs/timm/models/efficientvim.md
 https://huggingface.co/docs/timm/models/efficientvit-mit.md
 https://huggingface.co/docs/timm/models/efficientvit-msra.md
+https://huggingface.co/docs/timm/models/emo.md
 https://huggingface.co/docs/timm/models/eva.md
 https://huggingface.co/docs/timm/models/fasternet.md
 https://huggingface.co/docs/timm/models/fastvit.md
@@ -1311,6 +1308,7 @@ https://huggingface.co/docs/timm/models/swin-transformer-v2-cr.md
 https://huggingface.co/docs/timm/models/swin-transformer-v2.md
 https://huggingface.co/docs/timm/models/swin-transformer.md
 https://huggingface.co/docs/timm/models/tiny-vit.md
+https://huggingface.co/docs/timm/models/tinynext.md
 https://huggingface.co/docs/timm/models/tnt.md
 https://huggingface.co/docs/timm/models/tresnet.md
 https://huggingface.co/docs/timm/models/twins.md
@@ -1330,10 +1328,8 @@ https://huggingface.co/docs/timm/quickstart.md
 https://huggingface.co/docs/timm/reference/data.md
 https://huggingface.co/docs/timm/reference/loss.md
 https://huggingface.co/docs/timm/reference/models.md
-https://huggingface.co/docs/timm/reference/optimizers.md
 https://huggingface.co/docs/timm/reference/schedulers.md
 https://huggingface.co/docs/timm/results.md
-https://huggingface.co/docs/timm/training_script.md
 https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/added-tokens.md
 https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/decoders.md
 https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/encode-inputs.md

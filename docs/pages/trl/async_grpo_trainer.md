@@ -62,7 +62,7 @@ Some argument combinations are intentionally restricted in the current [AsyncGRP
 
 - Generation always runs on a separate vLLM server, started with `vllm serve`. There is no colocate mode.
 - Prompts from the dataset must be in [conversational](dataset_formats#conversational) format. With an `environment_factory`, the dataset may have no `prompt` column, and `reset()` provides it.
-- Reward functions must be Python callables. Reward models given as a model id or a [PreTrainedModel](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel) are not supported, see [Using a custom reward function](#using-a-custom-reward-function).
+- Reward functions must be Python callables. Reward models given as a model id or a [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) are not supported, see [Using a custom reward function](#using-a-custom-reward-function).
 - The trainer needs `transformers>=5.2.0`.
 - Sharded training uses FSDP2. DeepSpeed is not supported, and neither are context and sequence parallelism (`cp_size > 1` or `sp_size > 1` in `parallelism_config`).
 - `use_liger_kernel=True` is not supported.
@@ -729,7 +729,7 @@ Rewards are summed over `reward_funcs`, environments that define `get_reward`, a
 
 ### Resuming from a checkpoint
 
-The base [Trainer](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.Trainer) resumes by skipping and replaying the batches it already trained on, which does not apply to a live rollout queue, so `ignore_data_skip` is always `True`. Instead, the index of the first prompt not yet trained on is saved to `rollout_state.json` alongside each checkpoint and restored on resume, so the worker fast-forwards to that prompt without replaying samples. It is the *trained* position, not the generator's: the worker runs ahead of training by the rollout queue depth, and those buffered samples are lost when the run ends, so resuming from the generator's position would skip prompts that were generated but never trained on. Streaming datasets ([IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)) cannot be repositioned, so their worker restarts from the first prompt on resume.
+The base [Trainer](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) resumes by skipping and replaying the batches it already trained on, which does not apply to a live rollout queue, so `ignore_data_skip` is always `True`. Instead, the index of the first prompt not yet trained on is saved to `rollout_state.json` alongside each checkpoint and restored on resume, so the worker fast-forwards to that prompt without replaying samples. It is the *trained* position, not the generator's: the worker runs ahead of training by the rollout queue depth, and those buffered samples are lost when the run ends, so resuming from the generator's position would skip prompts that were generated but never trained on. Streaming datasets ([IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)) cannot be repositioned, so their worker restarts from the first prompt on resume.
 
 ## Agent Training
 
@@ -998,7 +998,7 @@ trl.AsyncGRPOTrainer(model: str | PreTrainedModel, reward_funcs: collections.abc
 
 **Parameters:**
 
-model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel)) : Model to be trained. Can be either:  - A string, being the *model id* of a pretrained model hosted inside a model repo on huggingface.co, or a path to a *directory* containing model weights saved using [save_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained), e.g., `'./my_model_directory/'`. The model is loaded with the architecture declared in its config: [AutoModelForImageTextToText](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForImageTextToText) for a vision-language checkpoint (whose vision tower is loaded but frozen, see [Training Vision Language Models](async_grpo_trainer#training-vision-language-models)), [AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM) otherwise. - A [PreTrainedModel](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel) object. Its attention implementation is switched to the trainer's tree attention backend for packed training.  The model name from the config is used to identify the model on the vLLM server used for generation.
+model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)) : Model to be trained. Can be either:  - A string, being the *model id* of a pretrained model hosted inside a model repo on huggingface.co, or a path to a *directory* containing model weights saved using [save_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained), e.g., `'./my_model_directory/'`. The model is loaded with the architecture declared in its config: [AutoModelForImageTextToText](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForImageTextToText) for a vision-language checkpoint (whose vision tower is loaded but frozen, see [Training Vision Language Models](async_grpo_trainer#training-vision-language-models)), [AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM) otherwise. - A [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) object. Its attention implementation is switched to the trainer's tree attention backend for packed training.  The model name from the config is used to identify the model on the vLLM server used for generation.
 
 reward_funcs (`RewardFunc | list[RewardFunc]`, *optional*) : Reward functions to be used for computing the rewards. To compute the rewards, we call all the reward functions with the prompts and completions and sum the rewards. May be omitted when the reward is supplied by the environment through `environment_factory` (see below). Can be either:  - A single reward function: The function is provided with the prompts and the generated completions, plus any additional columns in the dataset. It should return a list of rewards. Reward functions can be either synchronous or asynchronous and can also return `None` when the reward is not applicable to those samples. This is useful for multi-task training where different reward functions apply to different types of samples. When a reward function returns `None` for a sample, that reward function is excluded from the reward calculation for that sample. For more details, see [Using a custom reward function](#using-a-custom-reward-function). - A list of reward functions, where each item is a reward function as described above. Rewards from all functions are summed.  Unlike [GRPOTrainer](/docs/trl/v1.19.0/en/grpo_trainer#trl.GRPOTrainer), rewards are computed in a spawned child process, so each reward function (along with `tools` and `environment_factory`) must be picklable: use a module-level function, `functools.partial`, or a callable class instance — lambdas and closures will fail at startup. Tools are registered under their `__name__`, so they must be module-level functions. The child process also runs with `CUDA_VISIBLE_DEVICES=""`, so a GPU-backed reward model runs on CPU (slow), not the trainer's GPU.
 
@@ -1006,11 +1006,11 @@ args ([AsyncGRPOConfig](/docs/trl/v1.19.0/en/async_grpo_trainer#trl.AsyncGRPOCon
 
 train_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset) or [IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset), *optional*) : Dataset to use for training. It must include a column `"prompt"`. Any additional columns in the dataset are ignored. The samples must be in [conversational](dataset_formats#conversational) format: each sample contains structured messages (e.g., role and content).  May be omitted only when an `environment_factory` is provided and the environment owns (or procedurally generates) the data, returning the prompt from its `reset()` method. In that case, `max_steps` must be set to define the training length.
 
-processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.24.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *optional*) : Processing class used to process the data. The padding side must be set to "left". If `None`, the processing class is loaded from the model's name with [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained). A padding token, `tokenizer.pad_token`, must be set. If the processing class has not set a padding token, `tokenizer.eos_token` will be used as the default.
+processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *optional*) : Processing class used to process the data. The padding side must be set to "left". If `None`, the processing class is loaded from the model's name with [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained). A padding token, `tokenizer.pad_token`, must be set. If the processing class has not set a padding token, `tokenizer.eos_token` will be used as the default.
 
-callbacks (list of [TrainerCallback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/callback#transformers.TrainerCallback), *optional*) : List of callbacks to customize the training loop. Will add those to the list of default callbacks detailed in [here](https://huggingface.co/docs/transformers/main_classes/callback).  If you want to remove one of the default callbacks used, use the [remove_callback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.Trainer.remove_callback) method.
+callbacks (list of [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback), *optional*) : List of callbacks to customize the training loop. Will add those to the list of default callbacks detailed in [here](https://huggingface.co/docs/transformers/main_classes/callback).  If you want to remove one of the default callbacks used, use the [remove_callback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.remove_callback) method.
 
-optimizers (`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`, *optional*, defaults to `(None, None)`) : A tuple containing the optimizer and the scheduler to use. Will default to an instance of `AdamW` on your model and a scheduler given by [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) controlled by `args`.
+optimizers (`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`, *optional*, defaults to `(None, None)`) : A tuple containing the optimizer and the scheduler to use. Will default to an instance of `AdamW` on your model and a scheduler given by [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) controlled by `args`.
 
 peft_config ([PeftConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/config#peft.PeftConfig), *optional*) : PEFT configuration used to wrap the model. If `None`, the model is not wrapped. When the vLLM server was started with `--enable-lora`, a LoRA adapter is synced to it as an adapter rather than as merged weights; see the LoRA section of the AsyncGRPO documentation.
 
@@ -1057,7 +1057,7 @@ rollout process:
 train(resume_from_checkpoint: str | bool | None = None, trial: optuna.Trial | dict[str, Any] | None = None, ignore_keys_for_eval: list[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L1450)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L1465)
 
 **Parameters:**
 
@@ -1079,7 +1079,7 @@ Main training entry point.
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4085)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4129)
 
 Will save the model, so you can reload it using `from_pretrained()`.
 
@@ -1091,7 +1091,7 @@ Will only save from the main process.
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4345)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4389)
 
 **Parameters:**
 
@@ -1126,11 +1126,11 @@ trl.AsyncGRPOConfig(output_dir: str | None = None, per_device_train_batch_size: 
 
 **Parameters that control the model:**
 
-model_init_kwargs (`dict[str, Any]` or `str`, *optional*) : Keyword arguments for [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained), used when instantiating the model from a path. The `revision` value is also used when loading the processing class.
+model_init_kwargs (`dict[str, Any]` or `str`, *optional*) : Keyword arguments for [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained), used when instantiating the model from a path. The `revision` value is also used when loading the processing class.
 
 dtype (`str`, *optional*, defaults to `"float32"`) : Data type to load the model under, one of `"auto"`, `"bfloat16"`, `"float16"` or `"float32"`. It defaults to `"float32"` because the training-inference mismatch this trainer is measured against ([Defeating the Training-Inference Mismatch via FP16](https://huggingface.co/papers/2510.26788)) is sensitive to the trainer's own precision. Closing that gap end to end also requires serving the vLLM server in the same dtype (`vllm serve --dtype`); a mismatch is logged as a warning at train start. A `dtype` in `model_init_kwargs` takes precedence.  This only sets the dtype the weights are loaded in. Under FSDP with mixed precision (`bf16=True` is the default), accelerate upcasts every trainable parameter to fp32 before sharding, so the master weights and the optimizer state are fp32 whatever `dtype` says, while the forward and backward run in bf16 or fp16. Checkpoints are then written in that mixed-precision dtype, not in fp32. Without FSDP nothing upcasts: `dtype="bfloat16"` with `bf16=True` keeps bf16 weights and optimizer states, which is pure bf16 training.
 
-trust_remote_code (`bool`, *optional*, defaults to `False`) : Whether to allow loading models and tokenizers that ship custom Python code from the Hub. Forwarded to [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) and [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained).
+trust_remote_code (`bool`, *optional*, defaults to `False`) : Whether to allow loading models and tokenizers that ship custom Python code from the Hub. Forwarded to [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) and [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained).
 
 router_aux_loss_coef (`float`, *optional*) : Coefficient of the load-balancing auxiliary loss for Mixture-of-Experts (MoE) models, added to the training loss with this weight. When not set, the value declared by the model config is used. Set to `0.0` to disable it. Fails when used with a non-MoE model.
 
@@ -1193,11 +1193,11 @@ num_completions_to_print (`int`, *optional*) : Number of completions to print wi
 Configuration class for the [AsyncGRPOTrainer](/docs/trl/v1.19.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer).
 
 This class includes only the parameters that are specific to asynchronous GRPO training. For a full list of
-training arguments, please refer to the [TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments) documentation. Note that default values
-in this class may differ from those in [TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments).
+training arguments, please refer to the [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) documentation. Note that default values
+in this class may differ from those in [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments).
 
 > [!NOTE]
-> These parameters have default values different from [TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments):
+> These parameters have default values different from [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments):
 > - `logging_steps`: Defaults to `1` instead of `500`.
 > - `gradient_checkpointing`: Defaults to `True` instead of `False`.
 > - `bf16`: Defaults to `True` if `fp16` is not set, instead of `False`.

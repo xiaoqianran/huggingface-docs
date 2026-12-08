@@ -16,7 +16,7 @@ merge_at_every_checkpoint (`bool`, *optional*, defaults to `False`) : Whether to
 
 push_to_hub (`bool`, *optional*, defaults to `False`) : Whether to push the merged model to the Hub after merging.
 
-A [TrainerCallback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/callback#transformers.TrainerCallback) that merges the policy model (the model being trained) with another model based
+A [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) that merges the policy model (the model being trained) with another model based
 on a merge configuration.
 
 Example:

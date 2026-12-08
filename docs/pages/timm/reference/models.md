@@ -192,7 +192,7 @@ loading and `features_only`.
 timm.create_model(model_name: str, pretrained: bool = False, pretrained_cfg: typing.Union[str, typing.Dict[str, typing.Any], timm.models._pretrained.PretrainedCfg, NoneType] = None, pretrained_cfg_overlay: typing.Optional[typing.Dict[str, typing.Any]] = None, checkpoint_path: typing.Union[str, pathlib.Path, NoneType] = None, cache_dir: typing.Union[str, pathlib.Path, NoneType] = None, scriptable: typing.Optional[bool] = None, exportable: typing.Optional[bool] = None, no_jit: typing.Optional[bool] = None, **kwargs: typing.Any)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_factory.py#L174)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_factory.py#L174)
 
 **Parameters:**
 
@@ -258,7 +258,7 @@ Examples:
 timm.list_models(filter: typing.Union[str, typing.Iterable[str]] = '', module: typing.Union[str, typing.Iterable[str]] = '', pretrained: bool = False, exclude_filters: typing.Union[str, typing.Iterable[str]] = '', name_matches_cfg: bool = False, include_tags: typing.Optional[bool] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L254)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L254)
 
 **Parameters:**
 
@@ -290,7 +290,7 @@ list_models('*resnext*', 'resnet') -- returns all models with 'resnext' in 'resn
 timm.list_pretrained(filter: typing.Union[str, typing.Iterable[str]] = '', exclude_filters: typing.Union[str, typing.Iterable[str]] = '')
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L329)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L329)
 
 **Parameters:**
 
@@ -310,7 +310,7 @@ Return list of pretrained model names (w/ tags), sorted naturally.
 timm.list_modules()
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L385)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L385)
 
 Return sorted list of module names that contain model entrypoints.
 
@@ -320,7 +320,7 @@ Return sorted list of module names that contain model entrypoints.
 timm.is_model(model_name: str)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L363)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L363)
 
 Check if a model architecture is registered, ignoring any pretrained tag.
 
@@ -330,7 +330,7 @@ Check if a model architecture is registered, ignoring any pretrained tag.
 timm.is_model_pretrained(model_name: str)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L404)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L404)
 
 Check if a model name (w/ or w/o tag) has pretrained weights registered.
 
@@ -340,7 +340,7 @@ Check if a model name (w/ or w/o tag) has pretrained weights registered.
 timm.model_entrypoint(model_name: str, module_filter: typing.Optional[str] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L369)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L369)
 
 **Parameters:**
 
@@ -362,7 +362,7 @@ Fetch the model entrypoint fn for a model name, ignoring any pretrained tag.
 timm.get_pretrained_cfg(model_name: str, allow_unregistered: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L409)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L409)
 
 **Parameters:**
 
@@ -386,7 +386,7 @@ Get a copy of the pretrained cfg for a model name, the default tag is used if no
 timm.get_pretrained_cfg_value(model_name: str, cfg_key: str)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L434)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L434)
 
 **Raises:** ``RuntimeError``
 
@@ -400,7 +400,7 @@ Get a specific pretrained cfg value by key for a model name, None if the key doe
 timm.models.get_arch_pretrained_cfgs(model_name: str)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L444)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L444)
 
 **Parameters:**
 
@@ -418,7 +418,7 @@ Get copies of all pretrained cfgs for a model architecture.
 timm.models.PretrainedCfg(url: typing.Union[str, typing.Tuple[str, str], NoneType] = None, file: typing.Optional[str] = None, state_dict: typing.Optional[typing.Dict[str, typing.Any]] = None, hf_hub_id: typing.Optional[str] = None, hf_hub_filename: typing.Optional[str] = None, source: typing.Optional[str] = None, architecture: typing.Optional[str] = None, tag: typing.Optional[str] = None, custom_load: bool = False, input_size: typing.Tuple[int, int, int] = (3, 224, 224), test_input_size: typing.Optional[typing.Tuple[int, int, int]] = None, min_input_size: typing.Optional[typing.Tuple[int, int, int]] = None, fixed_input_size: bool = False, interpolation: str = 'bicubic', crop_pct: float = 0.875, test_crop_pct: typing.Optional[float] = None, crop_mode: str = 'center', mean: typing.Tuple[float, ...] = (0.485, 0.456, 0.406), std: typing.Tuple[float, ...] = (0.229, 0.224, 0.225), num_classes: int = 1000, label_offset: typing.Optional[int] = None, label_names: typing.Optional[typing.Tuple[str]] = None, label_descriptions: typing.Optional[typing.Dict[str, str]] = None, pool_size: typing.Optional[typing.Tuple[int, ...]] = None, test_pool_size: typing.Optional[typing.Tuple[int, ...]] = None, first_conv: typing.Optional[str] = None, classifier: typing.Optional[str] = None, license: typing.Optional[str] = None, description: typing.Optional[str] = None, origin_url: typing.Optional[str] = None, paper_name: typing.Optional[str] = None, paper_ids: typing.Union[str, typing.Tuple[str], NoneType] = None, notes: typing.Optional[typing.Tuple[str]] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_pretrained.py#L11)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_pretrained.py#L11)
 
 ### Current model input and export[[timm.models.get_model_input_config]]
 
@@ -428,7 +428,7 @@ timm.models.PretrainedCfg(url: typing.Union[str, typing.Tuple[str, str], NoneTyp
 timm.models.get_model_input_config(model: Module)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_input.py#L158)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_input.py#L158)
 
 Return the current image channels, nominal size, and fixed-size constraint.
 
@@ -441,7 +441,7 @@ metadata remains in `model.pretrained_cfg` and is never modified here.
 timm.models.get_model_traits(model: Module)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_input.py#L146)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_input.py#L146)
 
 Return a copy of the model's traits, augmented with current channel and class counts.
 
@@ -455,7 +455,7 @@ Attributes absent from a feature wrapper are omitted.
 timm.models.get_model_args(model: Module, overrides: typing.Optional[typing.Dict[str, typing.Any]] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_input.py#L215)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_input.py#L215)
 
 Return reconstruction arguments, including supported changes made after construction.
 
@@ -469,7 +469,7 @@ require an explicit serializable replacement when exporting.
 timm.models.resolve_model_input_args(model_name: str, args: typing.Optional[typing.Dict[str, typing.Any]] = None, **model_kwargs)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_factory.py#L135)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_factory.py#L135)
 
 Resolve script input requests into arguments for `create_model`.
 
@@ -482,7 +482,7 @@ target without overwriting metadata describing the source checkpoint.
 timm.models.adapt_input_conv(in_chans: int, conv_weight: Tensor, base_chans: int = 3)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_manipulate.py#L293)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_manipulate.py#L293)
 
 **Parameters:**
 
@@ -513,7 +513,7 @@ Adapt pretrained input convolution weights to a different channel count.
 timm.models.load_checkpoint(model: Module, checkpoint_path: str, use_ema: bool = True, device: typing.Union[str, torch.device] = 'cpu', strict: bool = True, remap: bool = False, filter_fn: typing.Optional[typing.Callable] = None, weights_only: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_helpers.py#L186)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_helpers.py#L186)
 
 **Parameters:**
 
@@ -548,7 +548,7 @@ Native PyTorch checkpoints are loaded as state dictionaries. NumPy
 timm.models.load_state_dict(checkpoint_path: str, use_ema: bool = True, device: typing.Union[str, torch.device] = 'cpu', weights_only: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_helpers.py#L143)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_helpers.py#L143)
 
 **Parameters:**
 
@@ -572,7 +572,7 @@ Load state dictionary from checkpoint file.
 timm.models.resume_checkpoint(model: Module, checkpoint_path: str, optimizer: typing.Optional[torch.optim.Optimizer] = None, loss_scaler: typing.Optional[typing.Any] = None, log_info: bool = True, weights_only: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_helpers.py#L261)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_helpers.py#L261)
 
 **Parameters:**
 
@@ -600,7 +600,7 @@ Resume training from checkpoint.
 timm.models.save_for_hf(model: Module, save_directory: str, model_config: typing.Optional[dict] = None, model_args: typing.Optional[dict] = None, safe_serialization: typing.Union[bool, typing.Literal['both']] = False, data_config: typing.Optional[dict] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_hub.py#L463)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_hub.py#L463)
 
 Save native weights and their current model and preprocessing configuration.
 
@@ -610,7 +610,7 @@ Save native weights and their current model and preprocessing configuration.
 timm.models.push_to_hf_hub(model: Module, repo_id: str, commit_message: str = 'Add model', token: typing.Optional[str] = None, revision: typing.Optional[str] = None, private: bool = False, create_pr: bool = False, model_config: typing.Optional[dict] = None, model_card: typing.Optional[dict] = None, model_args: typing.Optional[dict] = None, task_name: str = 'image-classification', safe_serialization: typing.Union[bool, typing.Literal['both']] = 'both', data_config: typing.Optional[dict] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_hub.py#L494)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_hub.py#L494)
 
 **Parameters:**
 
@@ -630,7 +630,7 @@ safe_serialization (`bool` or `"both"`, *optional*, defaults to `False`) : Wheth
 timm.models.register_model(fn: typing.Callable[..., typing.Any])
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_registry.py#L114)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_registry.py#L114)
 
 **Parameters:**
 
@@ -650,7 +650,7 @@ Registering a name that already exists overwrites the previous registration and 
 timm.models.build_model_with_cfg(model_cls: typing.Union[typing.Type[~ModelT], typing.Callable[..., ~ModelT]], variant: str, pretrained: bool, pretrained_cfg: typing.Optional[typing.Dict] = None, pretrained_cfg_overlay: typing.Optional[typing.Dict] = None, model_cfg: typing.Optional[typing.Any] = None, feature_cfg: typing.Optional[typing.Dict] = None, pretrained_strict: bool = True, pretrained_filter_fn: typing.Optional[typing.Callable] = None, cache_dir: typing.Union[str, pathlib.Path, NoneType] = None, kwargs_filter: typing.Optional[typing.Tuple[str]] = None, pretrained_model_args: typing.Optional[typing.Dict] = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/models/_builder.py#L410)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/models/_builder.py#L410)
 
 **Parameters:**
 
@@ -689,4 +689,4 @@ This helper fn aids in the construction of a model including:
 * pruning config / model adaptation
 
 ### Data
-https://huggingface.co/docs/timm/v1.0.31/reference/data.md
+https://huggingface.co/docs/timm/v1.0.32/reference/data.md

@@ -1551,5 +1551,5 @@ More models, more fixes
 * TinyNet models added by [rsomani95](https://github.com/rsomani95)
 * LCNet added via MobileNetV3 architecture
 
-### Results
-https://huggingface.co/docs/timm/v1.0.31/results.md
+### The timm Model API
+https://huggingface.co/docs/timm/v1.0.32/model_api.md

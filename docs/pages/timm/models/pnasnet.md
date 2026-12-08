@@ -60,5 +60,5 @@ size of the pretrained classifier, none for weights without one.
 |---|---:|---:|---:|---:|---|---|
 | `pnasnet5large.tf_in1k` | 331 | 82.814 | 331 | 1000 | apache-2.0 | [timm](https://huggingface.co/timm/pnasnet5large.tf_in1k) |
 
-### RegNet
-https://huggingface.co/docs/timm/v1.0.31/models/regnet.md
+### PP-HGNet
+https://huggingface.co/docs/timm/v1.0.32/models/hgnet.md

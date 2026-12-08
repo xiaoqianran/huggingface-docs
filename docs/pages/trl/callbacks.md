@@ -10,7 +10,7 @@ trl.RichProgressCallback()
 
 [Source](https://github.com/huggingface/trl/blob/v1.19.0/trl/trainer/callbacks.py#L157)
 
-A [TrainerCallback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/callback#transformers.TrainerCallback) that displays the progress of training or evaluation using Rich.
+A [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) that displays the progress of training or evaluation using Rich.
 
 ## LogCompletionsCallback[[trl.LogCompletionsCallback]]
 
@@ -26,13 +26,13 @@ trl.LogCompletionsCallback(trainer: Trainer, generation_config: transformers.gen
 
 trainer (`Trainer`) : Trainer to which the callback will be attached. The trainer's evaluation dataset must include a `"prompt"` column containing the prompts for generating completions.
 
-generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/text_generation#transformers.GenerationConfig), *optional*) : The generation config to use for generating completions.
+generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationConfig), *optional*) : The generation config to use for generating completions.
 
 num_prompts (`int`, *optional*) : The number of prompts to generate completions for. If not provided, defaults to the number of examples in the evaluation dataset.
 
 freq (`int`, *optional*) : The frequency at which to log completions. If not provided, defaults to the trainer's `eval_steps`.
 
-A [TrainerCallback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/callback#transformers.TrainerCallback) that logs completions to Weights & Biases and/or Comet.
+A [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) that logs completions to Weights & Biases and/or Comet.
 
 Usage:
 ```python
@@ -69,7 +69,7 @@ min_ema_multiplier (`float`, *optional*, defaults to `0.0`) : Minimum value for 
 
 device (`str`, *optional*, defaults to `"cpu"`) : Device to use for the BEMA buffers, e.g. `"cpu"` or `"cuda"`. Note that in most cases, this device SHOULD BE DIFFERENT from the device used for training in order to avoid OOM.
 
-A [TrainerCallback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/callback#transformers.TrainerCallback) that implements [BEMA](https://huggingface.co/papers/2508.00180)
+A [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) that implements [BEMA](https://huggingface.co/papers/2508.00180)
 (Bias-Corrected Exponential Moving Average) by [Adam Block](https://huggingface.co/abblock) and [Cyril
 Zhang](https://huggingface.co/cyrilzhang). Code from https://github.com/abblock/bema under MIT license.
 
@@ -125,7 +125,7 @@ project_name (`str`, *optional*) : Name of the Weave project where data will be 
 
 scorers (`dict[str, Callable]`, *optional*) : Dictionary mapping scorer names to scorer functions. If `None`, operates in tracing mode (predictions only). If provided, operates in evaluation mode (predictions + scores + summary). Scorer functions should have signature: `scorer(prompt: str, completion: str) -> float | int`
 
-generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/text_generation#transformers.GenerationConfig), *optional*) : Generation config to use for generating completions.
+generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationConfig), *optional*) : Generation config to use for generating completions.
 
 num_prompts (`int`, *optional*) : The number of prompts to generate completions for. If not provided, defaults to the number of examples in the evaluation dataset.
 
@@ -133,7 +133,7 @@ dataset_name (`str`, *optional*, defaults to `"eval_dataset"`) : Name for the da
 
 model_name (`str`, *optional*) : Name for the model metadata in Weave. If not provided, attempts to extract from model config.
 
-A [TrainerCallback](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/callback#transformers.TrainerCallback) that logs traces and evaluations to W&B Weave. The callback uses
+A [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) that logs traces and evaluations to W&B Weave. The callback uses
 https://weave-docs.wandb.ai/guides/evaluation/evaluation_logger/ to log traces and evaluations at each evaluation
 step.
 

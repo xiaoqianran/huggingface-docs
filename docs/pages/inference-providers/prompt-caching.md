@@ -48,6 +48,12 @@ Embedding models convert text into a list of numbers, called a vector. Texts wit
 - Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
 
+## Available models
+
+Browse all currently supported models on the [Embeddings models page](https://huggingface.co/models?pipeline_tag=feature-extraction&inference_provider=all&sort=trending).
+
+Models differ in size, language coverage, and input length. For example, a large multilingual model gives higher quality, while a small English model is faster and cheaper. Compare the model cards to pick one for your use case.
+
 ## Create an embedding
 
 Send one or more texts and receive one vector per text.
@@ -149,12 +155,6 @@ print(ranked[0][0])
 
 For large collections, store the vectors in a vector database instead of comparing in memory.
 
-## Choosing a model
-
-Find the list of currently supported models [here](https://huggingface.co/models?pipeline_tag=feature-extraction&inference_provider=all&sort=trending).
-
-Models differ in size, language coverage, and input length. For example, a large multilingual model gives higher quality, while a small English model is faster and cheaper. Compare the model cards in the list above to pick one.
-
 ## Tips and limitations
 
 - **Use the same model for indexing and querying.** Vectors from different models cannot be compared.
@@ -177,13 +177,9 @@ Generate an image based on a given text prompt.
 > [!TIP]
 > For more details about the `text-to-image` task, check out its [dedicated page](https://huggingface.co/tasks/text-to-image)! You will find examples and related materials.
 
-### Recommended models
+### Available models
 
-- [black-forest-labs/FLUX.1-Krea-dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev): One of the most powerful image generation models that can generate realistic outputs.
-- [Qwen/Qwen-Image](https://huggingface.co/Qwen/Qwen-Image): A powerful image generation model.
-- [ByteDance/Hyper-SD](https://huggingface.co/ByteDance/Hyper-SD): A powerful text-to-image model.
-
-Explore all available models and find the one that suits you best [here](https://huggingface.co/models?inference=warm&pipeline_tag=text-to-image&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
+Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag=text-to-image&inference_provider=all&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
 ```bash
 hf models ls --warm --pipeline-tag text-to-image --sort trending_score
@@ -227,12 +223,9 @@ Generate a video based on a given text prompt.
 > [!TIP]
 > For more details about the `text-to-video` task, check out its [dedicated page](https://huggingface.co/tasks/text-to-video)! You will find examples and related materials.
 
-### Recommended models
+### Available models
 
-- [tencent/HunyuanVideo](https://huggingface.co/tencent/HunyuanVideo): A strong model for consistent video generation.
-- [Lightricks/LTX-Video-0.9.8-13B-distilled](https://huggingface.co/Lightricks/LTX-Video-0.9.8-13B-distilled): Very fast model for video generation.
-
-Explore all available models and find the one that suits you best [here](https://huggingface.co/models?inference=warm&pipeline_tag=text-to-video&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
+Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag=text-to-video&inference_provider=all&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
 ```bash
 hf models ls --warm --pipeline-tag text-to-video --sort trending_score

@@ -71,4 +71,4 @@ size of the pretrained classifier, none for weights without one.
 | `twins_svt_small.in1k` | 224 | 81.694 | 224 | 1000 | apache-2.0 | [timm](https://huggingface.co/timm/twins_svt_small.in1k) |
 
 ### Vision Transformer (relative position)
-https://huggingface.co/docs/timm/v1.0.31/models/vision-transformer-relpos.md
+https://huggingface.co/docs/timm/v1.0.32/models/vision-transformer-relpos.md

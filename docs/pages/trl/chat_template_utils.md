@@ -14,18 +14,18 @@ trl.clone_chat_template(model: PreTrainedModel, tokenizer: PreTrainedTokenizerBa
 
 **Parameters:**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel)) : Model to update.
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)) : Model to update.
 
-tokenizer ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.24.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)) : Tokenizer to update.
+tokenizer ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)) : Tokenizer to update.
 
 source_tokenizer_path (`str`) : Path or identifier of the pretrained tokenizer to clone from.
 
 resize_to_multiple_of (`int` or `None`, *optional*, defaults to `64`) : The embedding layer will be resized to the new vocabulary size. If this is not `None`, it will round up the new vocabulary size to the nearest multiple of this value.
 
-**Returns:** model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/model#transformers.PreTrainedModel))
+**Returns:** model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel))
 
 Updated model with resized token embeddings and EOS token configured.
-tokenizer ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.24.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)):
+tokenizer ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)):
 Updated tokenizer with the chat template and special tokens applied.
 added_tokens (`list[int]`):
 List of tokens that were added to the tokenizer from the source tokenizer.

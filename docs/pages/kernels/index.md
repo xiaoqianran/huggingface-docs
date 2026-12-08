@@ -2,17 +2,17 @@
 
 > The Kernel Hub allows Python libraries and applications to load compute kernels directly from the Hub.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/kernels/main/llms-full.txt) (288 KB), and the text of each section in:
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/kernels/main/llms-full.txt) (291 KB), and the text of each section in:
 
 - [Get started](https://huggingface.co/docs/kernels/main/llms-full/get-started.txt): 3 pages, 6 KB
 - [Use kernels](https://huggingface.co/docs/kernels/main/llms-full/use-kernels.txt): 8 pages, 54 KB
 - [Python API](https://huggingface.co/docs/kernels/main/llms-full/python-api.txt): 2 pages, 61 KB
 - [kernels CLI](https://huggingface.co/docs/kernels/main/llms-full/kernels-cli.txt): 10 pages, 38 KB
-- [Build kernels](https://huggingface.co/docs/kernels/main/llms-full/build-kernels.txt): 8 pages, 72 KB
+- [Build kernels](https://huggingface.co/docs/kernels/main/llms-full/build-kernels.txt): 8 pages, 75 KB
 - [kernel-builder CLI](https://huggingface.co/docs/kernels/main/llms-full/kernel-builder-cli.txt): 2 pages, 13 KB
 - [Advanced practices](https://huggingface.co/docs/kernels/main/llms-full/advanced-practices.txt): 1 page, 7 KB
 - [Kernel specifications](https://huggingface.co/docs/kernels/main/llms-full/kernel-specifications.txt): 2 pages, 23 KB
-- [Concepts & design](https://huggingface.co/docs/kernels/main/llms-full/concepts-design.txt): 3 pages, 10 KB
+- [Concepts & design](https://huggingface.co/docs/kernels/main/llms-full/concepts-design.txt): 3 pages, 11 KB
 - [Resources](https://huggingface.co/docs/kernels/main/llms-full/resources.txt): 2 pages, 2 KB
 
 ## Get started

@@ -16,7 +16,7 @@ pip install deepspeed
 
 ## Running Training Scripts with DeepSpeed
 
-No modifications to your training script are required. DeepSpeed is enabled through the training arguments, like for any [Trainer](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.Trainer): set `deepspeed` to the path of a DeepSpeed configuration file, and launch with torchrun.
+No modifications to your training script are required. DeepSpeed is enabled through the training arguments, like for any [Trainer](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer): set `deepspeed` to the path of a DeepSpeed configuration file, and launch with torchrun.
 
 ```python
 training_args = SFTConfig(..., deepspeed="<DEEPSPEED_CONFIG_FILE.json>")

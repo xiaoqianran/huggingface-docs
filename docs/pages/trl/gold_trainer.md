@@ -288,7 +288,7 @@ trl.experimental.gold.GOLDTrainer(model: typing.Union[transformers.modeling_util
 train(resume_from_checkpoint: str | bool | None = None, trial: optuna.Trial | dict[str, Any] | None = None, ignore_keys_for_eval: list[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L1450)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L1465)
 
 **Parameters:**
 
@@ -318,7 +318,7 @@ generate_on_policy_outputs(model, inputs, generation_config)
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4085)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4129)
 
 Will save the model, so you can reload it using `from_pretrained()`.
 
@@ -330,7 +330,7 @@ Will only save from the main process.
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4345)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4389)
 
 **Parameters:**
 
@@ -488,10 +488,10 @@ callbacks (`list[str]`, *optional*, defaults to `[]`) : The callbacks to run dur
 Configuration class for [experimental.gold.GOLDTrainer](/docs/trl/v1.19.0/en/gold_trainer#trl.experimental.gold.GOLDTrainer).
 
 This class includes only the parameters that are specific to GOLD training. For a full list of training arguments,
-please refer to the [TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments) and [SFTConfig](/docs/trl/v1.19.0/en/sft_trainer#trl.SFTConfig) documentation.
+please refer to the [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) and [SFTConfig](/docs/trl/v1.19.0/en/sft_trainer#trl.SFTConfig) documentation.
 
 > [!NOTE]
-> These parameters have default values different from [TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments):
+> These parameters have default values different from [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments):
 > - `learning_rate`: Defaults to `1e-7` instead of `5e-5`.
 
 ### Training with Jobs

@@ -100,5 +100,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### Next-ViT
-https://huggingface.co/docs/timm/v1.0.31/models/nextvit.md
+### MaxViT and CoAtNet
+https://huggingface.co/docs/timm/v1.0.32/models/maxxvit.md

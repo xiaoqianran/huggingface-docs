@@ -51,7 +51,7 @@ trl.experimental.a2po.A2POTrainer(model: transformers.modeling_utils.PreTrainedM
 
 **Parameters:**
 
-model (`PreTrainedModel` or `str`) : Model to be trained, or a model identifier (string) passed to [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained).
+model (`PreTrainedModel` or `str`) : Model to be trained, or a model identifier (string) passed to [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained).
 
 reward_funcs (`Callable` or `list[Callable]`) : Reward function(s). Each takes `prompts` and `completions` (plus dataset columns as keyword arguments) and returns a list of float rewards. When multiple are provided, their weighted sum (see `A2POConfig.reward_weights`) is the scalar reward `r`, which A*-PO assumes to be binary (in `{0, 1}`).
 
@@ -61,7 +61,7 @@ train_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_
 
 eval_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset), *optional*) : Evaluation dataset.
 
-processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.24.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *optional*) : Processing class used to process the data. If `None`, it is loaded from the model's name with [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained).
+processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *optional*) : Processing class used to process the data. If `None`, it is loaded from the model's name with [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained).
 
 callbacks (`list[~transformers.TrainerCallback]`, *optional*) : List of callbacks to customize the training loop.
 
@@ -93,7 +93,7 @@ train(*args, **kwargs)
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4085)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4129)
 
 Will save the model, so you can reload it using `from_pretrained()`.
 
@@ -105,7 +105,7 @@ Will only save from the main process.
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4345)
+[Source](https://github.com/huggingface/trl/blob/v1.19.0/transformers/trainer.py#L4389)
 
 **Parameters:**
 
@@ -140,9 +140,9 @@ trl.experimental.a2po.A2POConfig(output_dir: str | None = None, per_device_train
 
 **Parameters that control the model and reference model:**
 
-model_init_kwargs (`dict[str, Any]`, *optional*) : Keyword arguments for [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained), used when the `model` argument of the [experimental.a2po.A2POTrainer](/docs/trl/v1.19.0/en/a2po_trainer#trl.experimental.a2po.A2POTrainer) is provided as a string. The `revision` value is also used when loading the processing class.
+model_init_kwargs (`dict[str, Any]`, *optional*) : Keyword arguments for [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained), used when the `model` argument of the [experimental.a2po.A2POTrainer](/docs/trl/v1.19.0/en/a2po_trainer#trl.experimental.a2po.A2POTrainer) is provided as a string. The `revision` value is also used when loading the processing class.
 
-trust_remote_code (`bool`, *optional*, defaults to `False`) : Whether to allow loading models and tokenizers that ship custom Python code from the Hub. Forwarded to [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) and [from_pretrained](https://huggingface.co/docs/transformers/v5.24.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained).
+trust_remote_code (`bool`, *optional*, defaults to `False`) : Whether to allow loading models and tokenizers that ship custom Python code from the Hub. Forwarded to [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) and [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained).
 
 **Parameters that control the data preprocessing:**
 
@@ -177,8 +177,8 @@ reward_weights (`list[float]`, *optional*) : Weights for each reward function. M
 Configuration class for the [experimental.a2po.A2POTrainer](/docs/trl/v1.19.0/en/a2po_trainer#trl.experimental.a2po.A2POTrainer).
 
 This class includes only the parameters that are specific to A2PO training. For a full list of training arguments,
-please refer to the [TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments) documentation. Note that default values in this class may
-differ from those in [TrainingArguments](https://huggingface.co/docs/transformers/v5.24.1/en/main_classes/trainer#transformers.TrainingArguments).
+please refer to the [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) documentation. Note that default values in this class may
+differ from those in [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments).
 
 ### GRPO Trainer
 https://huggingface.co/docs/trl/v1.19.0/grpo_trainer.md

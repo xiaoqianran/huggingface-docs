@@ -79,5 +79,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### VGG
-https://huggingface.co/docs/timm/v1.0.31/models/vgg.md
+### TinyNeXt
+https://huggingface.co/docs/timm/v1.0.32/models/tinynext.md

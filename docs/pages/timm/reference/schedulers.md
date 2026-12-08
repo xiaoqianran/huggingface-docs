@@ -168,7 +168,7 @@ scheduler's attributes.
 timm.scheduler.create_scheduler(args, optimizer: Optimizer, updates_per_epoch: int = 0)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/scheduler_factory.py#L54)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/scheduler_factory.py#L54)
 
 #### timm.scheduler.create_scheduler_v2[[timm.scheduler.create_scheduler_v2]]
 
@@ -176,7 +176,7 @@ timm.scheduler.create_scheduler(args, optimizer: Optimizer, updates_per_epoch: i
 timm.scheduler.create_scheduler_v2(optimizer: Optimizer, sched: str = 'cosine', num_epochs: int = 300, decay_epochs: typing.Optional[float] = None, decay_milestones: typing.List[int] = (90, 180, 270), cooldown_epochs: int = 0, patience_epochs: int = 10, decay_rate: float = 0.1, min_lr: float = 0.0, warmup_lr: float = 1e-05, warmup_epochs: int = 0, warmup_prefix: bool = False, noise: typing.Union[float, typing.List[float]] = None, noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: int = 42, cycle_mul: float = 1.0, cycle_decay: float = 0.1, cycle_limit: int = 1, k_decay: float = 1.0, decay_fn: typing.Optional[str] = None, stable_timescale: typing.Optional[float] = None, plateau_mode: str = 'max', step_on_epochs: bool = True, updates_per_epoch: int = 0)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/scheduler_factory.py#L66)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/scheduler_factory.py#L66)
 
 **Parameters:**
 
@@ -244,7 +244,7 @@ Create a learning rate scheduler by name.
 timm.scheduler.CosineLRScheduler(optimizer: Optimizer, t_initial: int, lr_min: float = 0.0, cycle_mul: float = 1.0, cycle_decay: float = 1.0, cycle_limit: int = 1, warmup_t: int = 0, warmup_lr_init: float = 0.0, warmup_prefix: bool = False, t_in_epochs: bool = True, noise_range_t: typing.Union[typing.List[int], typing.Tuple[int, int], int, NoneType] = None, noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: int = 42, k_decay: float = 1.0, initialize: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/cosine_lr.py#L19)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/cosine_lr.py#L19)
 
 Cosine decay with restarts.
 This is described in the paper https://arxiv.org/abs/1608.03983.
@@ -260,7 +260,7 @@ k-decay option based on `k-decay: A New Method For Learning Rate Schedule` - htt
 timm.scheduler.MultiStepLRScheduler(optimizer: Optimizer, decay_t: typing.List[int], decay_rate: float = 1.0, warmup_t: int = 0, warmup_lr_init: float = 0.0, warmup_prefix: bool = True, t_in_epochs: bool = True, noise_range_t: typing.Union[typing.List[int], typing.Tuple[int, int], int, NoneType] = None, noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: int = 42, initialize: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/multistep_lr.py#L10)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/multistep_lr.py#L10)
 
 Multi-step learning rate schedule with warmup and noise.
 
@@ -277,7 +277,7 @@ retained for compatibility with existing training schedules.
 timm.scheduler.PlateauLRScheduler(optimizer: Optimizer, decay_rate: float = 0.1, patience_t: int = 10, threshold: float = 0.0001, cooldown_t: int = 0, warmup_t: int = 0, warmup_lr_init: float = 0.0, lr_min: float = 0.0, mode: str = 'max', noise_range_t: typing.Union[typing.List[int], typing.Tuple[int, int], int, NoneType] = None, noise_type: str = 'normal', noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: typing.Optional[int] = None, initialize: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/plateau_lr.py#L15)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/plateau_lr.py#L15)
 
 Decay the LR by a factor every time the validation loss plateaus.
 
@@ -293,7 +293,7 @@ branching in `sweep.py` compares annealing at several budgets with reproducible 
 timm.scheduler.PolyLRScheduler(optimizer: Optimizer, t_initial: int, power: float = 0.5, lr_min: float = 0.0, cycle_mul: float = 1.0, cycle_decay: float = 1.0, cycle_limit: int = 1, warmup_t: int = 0, warmup_lr_init: float = 0.0, warmup_prefix: bool = False, t_in_epochs: bool = True, noise_range_t: typing.Union[typing.List[int], typing.Tuple[int, int], int, NoneType] = None, noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: int = 42, k_decay: float = 1.0, initialize: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/poly_lr.py#L19)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/poly_lr.py#L19)
 
 Polynomial LR Scheduler w/ warmup, noise, and k-decay
 
@@ -305,7 +305,7 @@ k-decay option based on `k-decay: A New Method For Learning Rate Schedule` - htt
 timm.scheduler.StepLRScheduler(optimizer: Optimizer, decay_t: float, decay_rate: float = 1.0, warmup_t: int = 0, warmup_lr_init: float = 0.0, warmup_prefix: bool = True, t_in_epochs: bool = True, noise_range_t: typing.Union[typing.List[int], typing.Tuple[int, int], int, NoneType] = None, noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: int = 42, initialize: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/step_lr.py#L15)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/step_lr.py#L15)
 
 #### timm.scheduler.TanhLRScheduler[[timm.scheduler.TanhLRScheduler]]
 
@@ -313,7 +313,7 @@ timm.scheduler.StepLRScheduler(optimizer: Optimizer, decay_t: float, decay_rate:
 timm.scheduler.TanhLRScheduler(optimizer: Optimizer, t_initial: int, lb: float = -7.0, ub: float = 3.0, lr_min: float = 0.0, cycle_mul: float = 1.0, cycle_decay: float = 1.0, cycle_limit: int = 1, warmup_t: int = 0, warmup_lr_init: float = 0.0, warmup_prefix: bool = False, t_in_epochs: bool = True, noise_range_t: typing.Union[typing.List[int], typing.Tuple[int, int], int, NoneType] = None, noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: int = 42, initialize: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/tanh_lr.py#L19)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/tanh_lr.py#L19)
 
 Hyberbolic-Tangent decay with restarts.
 This is described in the paper https://arxiv.org/abs/1806.01593
@@ -324,7 +324,7 @@ This is described in the paper https://arxiv.org/abs/1806.01593
 timm.scheduler.WSDLRScheduler(optimizer: Optimizer, t_initial: int, decay_t: int, lr_min: float = 0.0, stable_fn: str = 'constant', stable_timescale: typing.Optional[float] = None, stable_power: float = 0.5, decay_fn: typing.Union[str, typing.Callable[[float], float]] = '1-sqrt', decay_power: float = 0.5, decay_ratio: float = 0.1, warmup_t: int = 0, warmup_lr_init: float = 0.0, t_in_epochs: bool = True, noise_range_t: typing.Union[typing.List[int], typing.Tuple[int, int], int, NoneType] = None, noise_pct: float = 0.67, noise_std: float = 1.0, noise_seed: int = 42, initialize: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/scheduler/wsd_lr.py#L26)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/scheduler/wsd_lr.py#L26)
 
 **Parameters:**
 
@@ -396,6 +396,3 @@ Decay functions:
 * `power`: 1 - frac ** decay_power, 0.5 == '1-sqrt', 1.0 == 'linear', 2.0 is a 'square' decay
 * `exp`: exponential decay to a fraction `decay_ratio` of the stable value, normalized to reach lr_min
 * a callable `fn(frac) -> factor` for anything else
-
-### Losses
-https://huggingface.co/docs/timm/v1.0.31/reference/loss.md

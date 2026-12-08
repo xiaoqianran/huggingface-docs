@@ -25,7 +25,7 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`smolagents`](https://huggingface.co/docs/smolagents) | Smolagents | 22 | [full](smolagents/_full.md) |
 | [`text-embeddings-inference`](https://huggingface.co/docs/text-embeddings-inference) | TEI | 14 | [full](text-embeddings-inference/_full.md) |
 | [`text-generation-inference`](https://huggingface.co/docs/text-generation-inference) | TGI | 41 | [full](text-generation-inference/_full.md) |
-| [`timm`](https://huggingface.co/docs/timm) | timm | 115 | [full](timm/_full.md) |
+| [`timm`](https://huggingface.co/docs/timm) | timm | 111 | [full](timm/_full.md) |
 | [`tokenizers`](https://huggingface.co/docs/tokenizers) | Tokenizers | 19 | [full](tokenizers/_full.md) |
 | [`transformers.js`](https://huggingface.co/docs/transformers.js) | Transformers.js | 39 | [full](transformers.js/_full.md) |
 | [`transformers`](https://huggingface.co/docs/transformers) | Transformers | 701 | [full](transformers/_full.md) |

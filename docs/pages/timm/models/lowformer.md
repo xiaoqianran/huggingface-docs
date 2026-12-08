@@ -98,5 +98,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### XCiT
-https://huggingface.co/docs/timm/v1.0.31/models/xcit.md
+### MobileNet-V3
+https://huggingface.co/docs/timm/v1.0.32/models/mobilenetv3.md

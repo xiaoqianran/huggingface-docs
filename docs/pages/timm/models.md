@@ -1,6 +1,6 @@
 # Model Families
 
-`timm` has 1371 architectures in 98 model families, with 1826 pretrained weights. Each family page lists the papers,
+`timm` has 1383 architectures in 100 model families, with 1840 pretrained weights. Each family page lists the papers,
 architectures and pretrained weights of a model module, and which parts of the [Model API](model_api) its models
 support. See the [Quickstart](quickstart) for loading and using the models, the [models reference](reference/models) for
 `create_model` and the pretrained configs, and the [results](results) for the ImageNet validation results of all
@@ -225,6 +225,8 @@ weights.
 * [EfficientViT (MSRA)](models/efficientvit-msra) (6 architectures, 6 weights): EfficientViT from Microsoft Research, a
   memory efficient vision transformer with cascaded group attention, which feeds each attention head a different split
   of the features.
+* [EMO](models/emo) (9 architectures, 11 weights): EMO is an efficient mobile backbone built from inverted residual
+  mobile blocks with lightweight attention, including the EMOv2 variants.
 * [FasterNet](models/fasternet) (6 architectures, 6 weights): FasterNet is built around partial convolution (PConv),
   which convolves only a part of the input channels to reduce redundant computation and memory access.
 * [FastViT](models/fastvit) (12 architectures, 21 weights): FastViT is a hybrid convolutional / transformer network that
@@ -261,6 +263,8 @@ weights.
   built around the star operation, the element-wise multiplication of two branches.
 * [SwiftFormer](models/swiftformer) (4 architectures, 4 weights): SwiftFormer replaces the quadratic matrix
   multiplications of self-attention with efficient additive attention, for real-time mobile vision applications.
+* [TinyNeXt](models/tinynext) (3 architectures, 3 weights): TinyNeXt is a tiny hybrid vision transformer for TinyML,
+  combining convolutional stages with lightweight attention.
 
 ## MLP and other token mixers
 
@@ -285,5 +289,5 @@ weights.
   variants add pooling and a linear head, the `_enc` variants keep the native projector that maps the tokens to the
   language model width.
 
-### Changelog
-https://huggingface.co/docs/timm/v1.0.31/changes.md
+### Results
+https://huggingface.co/docs/timm/v1.0.32/results.md

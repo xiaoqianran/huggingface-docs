@@ -1,119 +1,157 @@
-# Timm
+# timm
 
-## Docs
+> `timm` is a library containing SOTA computer vision models, layers, utilities, optimizers, schedulers, data-loaders, augmentations, and training/evaluation scripts.
 
-- [timm](https://huggingface.co/docs/timm/v1.0.31/index.md)
-- [Model Families](https://huggingface.co/docs/timm/v1.0.31/models.md)
-- [Changelog](https://huggingface.co/docs/timm/v1.0.31/changes.md)
-- [Results](https://huggingface.co/docs/timm/v1.0.31/results.md)
-- [The timm Model API](https://huggingface.co/docs/timm/v1.0.31/model_api.md)
-- [HParams](https://huggingface.co/docs/timm/v1.0.31/hparams.md)
-- [Adapt and Export Models](https://huggingface.co/docs/timm/v1.0.31/model_adaptation.md)
-- [Feature Extraction](https://huggingface.co/docs/timm/v1.0.31/feature_extraction.md)
-- [Installation](https://huggingface.co/docs/timm/v1.0.31/installation.md)
-- [Scripts](https://huggingface.co/docs/timm/v1.0.31/training_script.md)
-- [Quickstart](https://huggingface.co/docs/timm/v1.0.31/quickstart.md)
-- [Sharing and Loading Models From the Hugging Face Hub](https://huggingface.co/docs/timm/v1.0.31/hf_hub.md)
-- [Models](https://huggingface.co/docs/timm/v1.0.31/reference/models.md)
-- [Data](https://huggingface.co/docs/timm/v1.0.31/reference/data.md)
-- [Learning Rate Schedulers](https://huggingface.co/docs/timm/v1.0.31/reference/schedulers.md)
-- [Losses](https://huggingface.co/docs/timm/v1.0.31/reference/loss.md)
-- [Optimization](https://huggingface.co/docs/timm/v1.0.31/reference/optimizers.md)
-- [iFormer](https://huggingface.co/docs/timm/v1.0.31/models/iformer.md)
-- [DeepSeek ViT](https://huggingface.co/docs/timm/v1.0.31/models/deepseek-vit.md)
-- [FastViT](https://huggingface.co/docs/timm/v1.0.31/models/fastvit.md)
-- [BYOANet (BoTNet, HaloNet, LambdaNet)](https://huggingface.co/docs/timm/v1.0.31/models/byoanet.md)
-- [SENet (legacy)](https://huggingface.co/docs/timm/v1.0.31/models/senet.md)
-- [Segment Anything ViT](https://huggingface.co/docs/timm/v1.0.31/models/vision-transformer-sam.md)
-- [Swin Transformer V2](https://huggingface.co/docs/timm/v1.0.31/models/swin-transformer-v2.md)
-- [RepViT](https://huggingface.co/docs/timm/v1.0.31/models/repvit.md)
-- [HardCoRe-NAS](https://huggingface.co/docs/timm/v1.0.31/models/hardcorenas.md)
-- [SwiftFormer](https://huggingface.co/docs/timm/v1.0.31/models/swiftformer.md)
-- [VGG](https://huggingface.co/docs/timm/v1.0.31/models/vgg.md)
-- [EfficientNet](https://huggingface.co/docs/timm/v1.0.31/models/efficientnet.md)
-- [Swin Transformer](https://huggingface.co/docs/timm/v1.0.31/models/swin-transformer.md)
-- [PVTv2](https://huggingface.co/docs/timm/v1.0.31/models/pvt-v2.md)
-- [MambaOut](https://huggingface.co/docs/timm/v1.0.31/models/mambaout.md)
-- [VOLO](https://huggingface.co/docs/timm/v1.0.31/models/volo.md)
-- [CSATv2](https://huggingface.co/docs/timm/v1.0.31/models/csatv2.md)
-- [CPUBone](https://huggingface.co/docs/timm/v1.0.31/models/cpubone.md)
-- [DPN](https://huggingface.co/docs/timm/v1.0.31/models/dpn.md)
-- [Inception-ResNet-v2](https://huggingface.co/docs/timm/v1.0.31/models/inception-resnet-v2.md)
-- [MobileNet-V5](https://huggingface.co/docs/timm/v1.0.31/models/mobilenetv5.md)
-- [ConvNeXt](https://huggingface.co/docs/timm/v1.0.31/models/convnext.md)
-- [Inception-v3](https://huggingface.co/docs/timm/v1.0.31/models/inception-v3.md)
-- [Swin Transformer V2 (CR)](https://huggingface.co/docs/timm/v1.0.31/models/swin-transformer-v2-cr.md)
-- [ConViT](https://huggingface.co/docs/timm/v1.0.31/models/convit.md)
-- [MViTv2](https://huggingface.co/docs/timm/v1.0.31/models/mvitv2.md)
-- [TNT](https://huggingface.co/docs/timm/v1.0.31/models/tnt.md)
-- [Hiera](https://huggingface.co/docs/timm/v1.0.31/models/hiera.md)
-- [PiT](https://huggingface.co/docs/timm/v1.0.31/models/pit.md)
-- [Res2Net](https://huggingface.co/docs/timm/v1.0.31/models/res2net.md)
-- [EfficientFormer](https://huggingface.co/docs/timm/v1.0.31/models/efficientformer.md)
-- [MLP-Mixer, ResMLP and gMLP](https://huggingface.co/docs/timm/v1.0.31/models/mlp-mixer.md)
-- [Gemma 4 ViT](https://huggingface.co/docs/timm/v1.0.31/models/gemma4-vit.md)
-- [GCViT](https://huggingface.co/docs/timm/v1.0.31/models/gcvit.md)
-- [Qwen3 ViT](https://huggingface.co/docs/timm/v1.0.31/models/qwen3-vit.md)
-- [VoVNet](https://huggingface.co/docs/timm/v1.0.31/models/vovnet.md)
-- [SelecSLS](https://huggingface.co/docs/timm/v1.0.31/models/selecsls.md)
-- [RepGhost](https://huggingface.co/docs/timm/v1.0.31/models/repghost.md)
-- [ReXNet](https://huggingface.co/docs/timm/v1.0.31/models/rexnet.md)
-- [InceptionNeXt](https://huggingface.co/docs/timm/v1.0.31/models/inception-next.md)
-- [CaiT](https://huggingface.co/docs/timm/v1.0.31/models/cait.md)
-- [SHViT](https://huggingface.co/docs/timm/v1.0.31/models/shvit.md)
-- [FocalNet](https://huggingface.co/docs/timm/v1.0.31/models/focalnet.md)
-- [GhostNet](https://huggingface.co/docs/timm/v1.0.31/models/ghostnet.md)
-- [NaFlex ViT](https://huggingface.co/docs/timm/v1.0.31/models/naflexvit.md)
-- [DenseNet](https://huggingface.co/docs/timm/v1.0.31/models/densenet.md)
-- [PP-HGNet](https://huggingface.co/docs/timm/v1.0.31/models/hgnet.md)
-- [NesT](https://huggingface.co/docs/timm/v1.0.31/models/nest.md)
-- [DeiT](https://huggingface.co/docs/timm/v1.0.31/models/deit.md)
-- [CrossViT](https://huggingface.co/docs/timm/v1.0.31/models/crossvit.md)
-- [Xception (legacy)](https://huggingface.co/docs/timm/v1.0.31/models/xception.md)
-- [HRNet](https://huggingface.co/docs/timm/v1.0.31/models/hrnet.md)
-- [MobileNet-V3](https://huggingface.co/docs/timm/v1.0.31/models/mobilenetv3.md)
-- [Aligned Xception](https://huggingface.co/docs/timm/v1.0.31/models/xception-aligned.md)
-- [FasterNet](https://huggingface.co/docs/timm/v1.0.31/models/fasternet.md)
-- [Vision Transformer (ViT)](https://huggingface.co/docs/timm/v1.0.31/models/vision-transformer.md)
-- [MobileViT](https://huggingface.co/docs/timm/v1.0.31/models/mobilevit.md)
-- [MaxViT and CoAtNet](https://huggingface.co/docs/timm/v1.0.31/models/maxxvit.md)
-- [Visformer](https://huggingface.co/docs/timm/v1.0.31/models/visformer.md)
-- [CoaT](https://huggingface.co/docs/timm/v1.0.31/models/coat.md)
-- [Sequencer](https://huggingface.co/docs/timm/v1.0.31/models/sequencer.md)
-- [BEiT](https://huggingface.co/docs/timm/v1.0.31/models/beit.md)
-- [NFNet](https://huggingface.co/docs/timm/v1.0.31/models/nfnet.md)
-- [ResNeSt](https://huggingface.co/docs/timm/v1.0.31/models/resnest.md)
-- [ConvMixer](https://huggingface.co/docs/timm/v1.0.31/models/convmixer.md)
-- [TinyViT](https://huggingface.co/docs/timm/v1.0.31/models/tiny-vit.md)
-- [PNASNet](https://huggingface.co/docs/timm/v1.0.31/models/pnasnet.md)
-- [RegNet](https://huggingface.co/docs/timm/v1.0.31/models/regnet.md)
-- [DaViT](https://huggingface.co/docs/timm/v1.0.31/models/davit.md)
-- [RDNet](https://huggingface.co/docs/timm/v1.0.31/models/rdnet.md)
-- [SKNet](https://huggingface.co/docs/timm/v1.0.31/models/sknet.md)
-- [NASNet](https://huggingface.co/docs/timm/v1.0.31/models/nasnet.md)
-- [BYOBNet (GENet, RepVGG, MobileOne, ...)](https://huggingface.co/docs/timm/v1.0.31/models/byobnet.md)
-- [TResNet](https://huggingface.co/docs/timm/v1.0.31/models/tresnet.md)
-- [Inception-v4](https://huggingface.co/docs/timm/v1.0.31/models/inception-v4.md)
-- [PP-LCNetV2](https://huggingface.co/docs/timm/v1.0.31/models/lcnetv2.md)
-- [HieraDet (SAM 2)](https://huggingface.co/docs/timm/v1.0.31/models/hieradet-sam2.md)
-- [LeViT](https://huggingface.co/docs/timm/v1.0.31/models/levit.md)
-- [Next-ViT](https://huggingface.co/docs/timm/v1.0.31/models/nextvit.md)
-- [EfficientFormer-V2](https://huggingface.co/docs/timm/v1.0.31/models/efficientformer-v2.md)
-- [LowFormer](https://huggingface.co/docs/timm/v1.0.31/models/lowformer.md)
-- [XCiT](https://huggingface.co/docs/timm/v1.0.31/models/xcit.md)
-- [EVA](https://huggingface.co/docs/timm/v1.0.31/models/eva.md)
-- [ResNet](https://huggingface.co/docs/timm/v1.0.31/models/resnet.md)
-- [CSPNeXt](https://huggingface.co/docs/timm/v1.0.31/models/cspnext.md)
-- [MetaFormer (PoolFormer, ConvFormer, CAFormer)](https://huggingface.co/docs/timm/v1.0.31/models/metaformer.md)
-- [EfficientViT (MSRA)](https://huggingface.co/docs/timm/v1.0.31/models/efficientvit-msra.md)
-- [EfficientViM](https://huggingface.co/docs/timm/v1.0.31/models/efficientvim.md)
-- [DLA](https://huggingface.co/docs/timm/v1.0.31/models/dla.md)
-- [EfficientViT (MIT)](https://huggingface.co/docs/timm/v1.0.31/models/efficientvit-mit.md)
-- [StarNet](https://huggingface.co/docs/timm/v1.0.31/models/starnet.md)
-- [CSPNet (CSPResNet, CSPDarkNet, DarkNet)](https://huggingface.co/docs/timm/v1.0.31/models/cspnet.md)
-- [EdgeNeXt](https://huggingface.co/docs/timm/v1.0.31/models/edgenext.md)
-- [Twins](https://huggingface.co/docs/timm/v1.0.31/models/twins.md)
-- [Vision Transformer (relative position)](https://huggingface.co/docs/timm/v1.0.31/models/vision-transformer-relpos.md)
-- [Hybrid Vision Transformer](https://huggingface.co/docs/timm/v1.0.31/models/vision-transformer-hybrid.md)
-- [ResNetV2 (BiT)](https://huggingface.co/docs/timm/v1.0.31/models/resnetv2.md)
-- [ViTamin](https://huggingface.co/docs/timm/v1.0.31/models/vitamin.md)
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/timm/v1.0.32/llms-full.txt) (1.1 MB), and the text of each section in:
+
+- [Get started](https://huggingface.co/docs/timm/v1.0.32/llms-full/get-started.txt): 4 pages, 148 KB
+- [Tutorials](https://huggingface.co/docs/timm/v1.0.32/llms-full/tutorials.txt): 6 pages, 84 KB
+- [Model Pages](https://huggingface.co/docs/timm/v1.0.32/llms-full/model-pages.txt): 102 pages, 712 KB
+- [Reference](https://huggingface.co/docs/timm/v1.0.32/llms-full/reference.txt): 5 pages, 187 KB
+
+## Get started
+
+- [Home](https://huggingface.co/docs/timm/v1.0.32/index.md): `timm` is a library containing SOTA computer vision models, layers, utilities, optimizers, schedulers, data-loaders, augmentations, and training/evaluation scripts.
+- [Quickstart](https://huggingface.co/docs/timm/v1.0.32/quickstart.md): This quickstart is intended for developers who are ready to dive into the code and see an example of how to integrate `timm` into their model training workflow.
+- [Installation](https://huggingface.co/docs/timm/v1.0.32/installation.md): Before you start, you'll need to set up your environment and install the appropriate packages.
+- [Changelog](https://huggingface.co/docs/timm/v1.0.32/changes.md)
+
+## Tutorials
+
+- [The timm Model API](https://huggingface.co/docs/timm/v1.0.32/model_api.md): Every `timm` model is a `torch.nn.Module` that shares a common interface on top of `forward()`.
+- [Adapt and Export Models](https://huggingface.co/docs/timm/v1.0.32/model_adaptation.md): Set `in_chans` to the number of channels your model will receive.
+- [Using Pretrained Models as Feature Extractors](https://huggingface.co/docs/timm/v1.0.32/feature_extraction.md): All of the models in `timm` have consistent mechanisms for obtaining various types of features from the model for tasks besides classification.
+- [Hyper-Parameters (HParams)](https://huggingface.co/docs/timm/v1.0.32/hparams.md): Over the years, many `timm` models have been trained with various hyper-parameters as the libraries and models evolved.
+- [Using The Official Training Script](https://huggingface.co/docs/timm/v1.0.32/training_script.md): A train, validation, inference, and checkpoint cleaning script included in the github root folder.
+- [Share and Load Models from the 🤗 Hugging Face Hub](https://huggingface.co/docs/timm/v1.0.32/hf_hub.md): The `timm` library has a built-in integration with the Hugging Face Hub, making it easy to share and load models from the 🤗 Hub.
+
+## Model Pages
+
+- [Model Families](https://huggingface.co/docs/timm/v1.0.32/models.md): `timm` has 1383 architectures in 100 model families, with 1840 pretrained weights.
+- [Results](https://huggingface.co/docs/timm/v1.0.32/results.md): CSV files containing an ImageNet-1K and out-of-distribution (OOD) test set validation results for all models with pretrained weights is located in the repository results folder.
+
+### Convolutional networks
+
+- [Aligned Xception](https://huggingface.co/docs/timm/v1.0.32/models/xception-aligned.md): Category: CNN · Code: `timm/models/xception_aligned.py` · Architectures: 5 · Pretrained weights: 6 (6 with ImageNet-1k results)
+- [BYOBNet (GENet, RepVGG, MobileOne, ...)](https://huggingface.co/docs/timm/v1.0.32/models/byobnet.md): Category: CNN · Code: `timm/models/byobnet.py` · Architectures: 53 · Pretrained weights: 57 (41 with ImageNet-1k results)
+- [ConvMixer](https://huggingface.co/docs/timm/v1.0.32/models/convmixer.md): Category: CNN · Code: `timm/models/convmixer.py` · Architectures: 3 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [ConvNeXt](https://huggingface.co/docs/timm/v1.0.32/models/convnext.md): Category: CNN · Code: `timm/models/convnext.py` · Architectures: 31 · Pretrained weights: 101 (61 with ImageNet-1k results)
+- [CSPNet (CSPResNet, CSPDarkNet, DarkNet)](https://huggingface.co/docs/timm/v1.0.32/models/cspnet.md): Category: CNN · Code: `timm/models/cspnet.py` · Architectures: 23 · Pretrained weights: 15 (15 with ImageNet-1k results)
+- [CSPNeXt](https://huggingface.co/docs/timm/v1.0.32/models/cspnext.md): Category: CNN · Code: `timm/models/cspnext.py` · Architectures: 5 · Pretrained weights: 5 (0 with ImageNet-1k results)
+- [DenseNet](https://huggingface.co/docs/timm/v1.0.32/models/densenet.md): Category: CNN · Code: `timm/models/densenet.py` · Architectures: 6 · Pretrained weights: 6 (6 with ImageNet-1k results)
+- [DLA](https://huggingface.co/docs/timm/v1.0.32/models/dla.md): Category: CNN · Code: `timm/models/dla.py` · Architectures: 12 · Pretrained weights: 12 (12 with ImageNet-1k results)
+- [DPN](https://huggingface.co/docs/timm/v1.0.32/models/dpn.md): Category: CNN · Code: `timm/models/dpn.py` · Architectures: 7 · Pretrained weights: 7 (7 with ImageNet-1k results)
+- [HRNet](https://huggingface.co/docs/timm/v1.0.32/models/hrnet.md): Category: CNN · Code: `timm/models/hrnet.py` · Architectures: 11 · Pretrained weights: 14 (14 with ImageNet-1k results)
+- [Inception-ResNet-v2](https://huggingface.co/docs/timm/v1.0.32/models/inception-resnet-v2.md): Category: CNN · Code: `timm/models/inception_resnet_v2.py` · Architectures: 1 · Pretrained weights: 2 (2 with ImageNet-1k results)
+- [Inception-v3](https://huggingface.co/docs/timm/v1.0.32/models/inception-v3.md): Category: CNN · Code: `timm/models/inception_v3.py` · Architectures: 1 · Pretrained weights: 4 (4 with ImageNet-1k results)
+- [Inception-v4](https://huggingface.co/docs/timm/v1.0.32/models/inception-v4.md): Category: CNN · Code: `timm/models/inception_v4.py` · Architectures: 1 · Pretrained weights: 1 (1 with ImageNet-1k results)
+- [InceptionNeXt](https://huggingface.co/docs/timm/v1.0.32/models/inception-next.md): Category: CNN · Code: `timm/models/inception_next.py` · Architectures: 4 · Pretrained weights: 5 (5 with ImageNet-1k results)
+- [MambaOut](https://huggingface.co/docs/timm/v1.0.32/models/mambaout.md): Category: CNN · Code: `timm/models/mambaout.py` · Architectures: 11 · Pretrained weights: 12 (11 with ImageNet-1k results)
+- [NASNet](https://huggingface.co/docs/timm/v1.0.32/models/nasnet.md): Category: CNN · Code: `timm/models/nasnet.py` · Architectures: 1 · Pretrained weights: 1 (1 with ImageNet-1k results)
+- [NFNet](https://huggingface.co/docs/timm/v1.0.32/models/nfnet.md): Category: CNN · Code: `timm/models/nfnet.py` · Architectures: 36 · Pretrained weights: 14 (14 with ImageNet-1k results)
+- [PNASNet](https://huggingface.co/docs/timm/v1.0.32/models/pnasnet.md): Category: CNN · Code: `timm/models/pnasnet.py` · Architectures: 1 · Pretrained weights: 1 (1 with ImageNet-1k results)
+- [PP-HGNet](https://huggingface.co/docs/timm/v1.0.32/models/hgnet.md): Category: CNN · Code: `timm/models/hgnet.py` · Architectures: 10 · Pretrained weights: 19 (19 with ImageNet-1k results)
+- [RDNet](https://huggingface.co/docs/timm/v1.0.32/models/rdnet.md): Category: CNN · Code: `timm/models/rdnet.py` · Architectures: 4 · Pretrained weights: 5 (5 with ImageNet-1k results)
+- [RegNet](https://huggingface.co/docs/timm/v1.0.32/models/regnet.md): Category: CNN · Code: `timm/models/regnet.py` · Architectures: 36 · Pretrained weights: 65 (60 with ImageNet-1k results)
+- [Res2Net](https://huggingface.co/docs/timm/v1.0.32/models/res2net.md): Category: CNN · Code: `timm/models/res2net.py` · Architectures: 9 · Pretrained weights: 9 (9 with ImageNet-1k results)
+- [ResNeSt](https://huggingface.co/docs/timm/v1.0.32/models/resnest.md): Category: CNN · Code: `timm/models/resnest.py` · Architectures: 8 · Pretrained weights: 8 (8 with ImageNet-1k results)
+- [ResNet](https://huggingface.co/docs/timm/v1.0.32/models/resnet.md): Category: CNN · Code: `timm/models/resnet.py` · Architectures: 81 · Pretrained weights: 150 (144 with ImageNet-1k results)
+- [ResNetV2 (BiT)](https://huggingface.co/docs/timm/v1.0.32/models/resnetv2.md): Category: CNN · Code: `timm/models/resnetv2.py` · Architectures: 20 · Pretrained weights: 24 (18 with ImageNet-1k results)
+- [SelecSLS](https://huggingface.co/docs/timm/v1.0.32/models/selecsls.md): Category: CNN · Code: `timm/models/selecsls.py` · Architectures: 5 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [SENet (legacy)](https://huggingface.co/docs/timm/v1.0.32/models/senet.md): Category: CNN · Code: `timm/models/senet.py` · Architectures: 9 · Pretrained weights: 9 (9 with ImageNet-1k results)
+- [SKNet](https://huggingface.co/docs/timm/v1.0.32/models/sknet.md): Category: CNN · Code: `timm/models/sknet.py` · Architectures: 5 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [TResNet](https://huggingface.co/docs/timm/v1.0.32/models/tresnet.md): Category: CNN · Code: `timm/models/tresnet.py` · Architectures: 4 · Pretrained weights: 10 (8 with ImageNet-1k results)
+- [VGG](https://huggingface.co/docs/timm/v1.0.32/models/vgg.md): Category: CNN · Code: `timm/models/vgg.py` · Architectures: 8 · Pretrained weights: 8 (8 with ImageNet-1k results)
+- [VoVNet](https://huggingface.co/docs/timm/v1.0.32/models/vovnet.md): Category: CNN · Code: `timm/models/vovnet.py` · Architectures: 10 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [Xception (legacy)](https://huggingface.co/docs/timm/v1.0.32/models/xception.md): Category: CNN · Code: `timm/models/xception.py` · Architectures: 1 · Pretrained weights: 1 (1 with ImageNet-1k results)
+
+### Vision Transformers
+
+- [BEiT](https://huggingface.co/docs/timm/v1.0.32/models/beit.md): Category: ViT · Code: `timm/models/beit.py` · Architectures: 7 · Pretrained weights: 13 (9 with ImageNet-1k results)
+- [CaiT](https://huggingface.co/docs/timm/v1.0.32/models/cait.md): Category: ViT · Code: `timm/models/cait.py` · Architectures: 10 · Pretrained weights: 10 (10 with ImageNet-1k results)
+- [ConViT](https://huggingface.co/docs/timm/v1.0.32/models/convit.md): Category: ViT · Code: `timm/models/convit.py` · Architectures: 3 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [CrossViT](https://huggingface.co/docs/timm/v1.0.32/models/crossvit.md): Category: ViT · Code: `timm/models/crossvit.py` · Architectures: 11 · Pretrained weights: 11 (11 with ImageNet-1k results)
+- [DaViT](https://huggingface.co/docs/timm/v1.0.32/models/davit.md): Category: ViT · Code: `timm/models/davit.py` · Architectures: 8 · Pretrained weights: 5 (3 with ImageNet-1k results)
+- [DeiT](https://huggingface.co/docs/timm/v1.0.32/models/deit.md): Category: ViT · Code: `timm/models/deit.py` · Architectures: 16 · Pretrained weights: 24 (24 with ImageNet-1k results)
+- [EVA](https://huggingface.co/docs/timm/v1.0.32/models/eva.md): Category: ViT · Code: `timm/models/eva.py` · Architectures: 65 · Pretrained weights: 83 (28 with ImageNet-1k results)
+- [GCViT](https://huggingface.co/docs/timm/v1.0.32/models/gcvit.md): Category: ViT · Code: `timm/models/gcvit.py` · Architectures: 5 · Pretrained weights: 5 (5 with ImageNet-1k results)
+- [Hiera](https://huggingface.co/docs/timm/v1.0.32/models/hiera.md): Category: ViT · Code: `timm/models/hiera.py` · Architectures: 8 · Pretrained weights: 16 (8 with ImageNet-1k results)
+- [HieraDet (SAM 2)](https://huggingface.co/docs/timm/v1.0.32/models/hieradet-sam2.md): Category: ViT · Code: `timm/models/hieradet_sam2.py` · Architectures: 5 · Pretrained weights: 8 (0 with ImageNet-1k results)
+- [MViTv2](https://huggingface.co/docs/timm/v1.0.32/models/mvitv2.md): Category: ViT · Code: `timm/models/mvitv2.py` · Architectures: 8 · Pretrained weights: 7 (4 with ImageNet-1k results)
+- [NaFlex ViT](https://huggingface.co/docs/timm/v1.0.32/models/naflexvit.md): Category: ViT · Code: `timm/models/naflexvit.py` · Architectures: 14 · Pretrained weights: 11 (3 with ImageNet-1k results)
+- [NesT](https://huggingface.co/docs/timm/v1.0.32/models/nest.md): Category: ViT · Code: `timm/models/nest.py` · Architectures: 6 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [PiT](https://huggingface.co/docs/timm/v1.0.32/models/pit.md): Category: ViT · Code: `timm/models/pit.py` · Architectures: 8 · Pretrained weights: 8 (8 with ImageNet-1k results)
+- [PVTv2](https://huggingface.co/docs/timm/v1.0.32/models/pvt-v2.md): Category: ViT · Code: `timm/models/pvt_v2.py` · Architectures: 7 · Pretrained weights: 7 (7 with ImageNet-1k results)
+- [Segment Anything ViT](https://huggingface.co/docs/timm/v1.0.32/models/vision-transformer-sam.md): Category: ViT · Code: `timm/models/vision_transformer_sam.py` · Architectures: 4 · Pretrained weights: 3 (0 with ImageNet-1k results)
+- [Swin Transformer](https://huggingface.co/docs/timm/v1.0.32/models/swin-transformer.md): Category: ViT · Code: `timm/models/swin_transformer.py` · Architectures: 9 · Pretrained weights: 19 (13 with ImageNet-1k results)
+- [Swin Transformer V2](https://huggingface.co/docs/timm/v1.0.32/models/swin-transformer-v2.md): Category: ViT · Code: `timm/models/swin_transformer_v2.py` · Architectures: 12 · Pretrained weights: 12 (10 with ImageNet-1k results)
+- [Swin Transformer V2 (CR)](https://huggingface.co/docs/timm/v1.0.32/models/swin-transformer-v2-cr.md): Category: ViT · Code: `timm/models/swin_transformer_v2_cr.py` · Architectures: 16 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [TNT](https://huggingface.co/docs/timm/v1.0.32/models/tnt.md): Category: ViT · Code: `timm/models/tnt.py` · Architectures: 3 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [Twins](https://huggingface.co/docs/timm/v1.0.32/models/twins.md): Category: ViT · Code: `timm/models/twins.py` · Architectures: 6 · Pretrained weights: 6 (6 with ImageNet-1k results)
+- [Vision Transformer (relative position)](https://huggingface.co/docs/timm/v1.0.32/models/vision-transformer-relpos.md): Category: ViT · Code: `timm/models/vision_transformer_relpos.py` · Architectures: 14 · Pretrained weights: 9 (9 with ImageNet-1k results)
+- [Vision Transformer (ViT)](https://huggingface.co/docs/timm/v1.0.32/models/vision-transformer.md): Category: ViT · Code: `timm/models/vision_transformer.py` · Architectures: 163 · Pretrained weights: 309 (96 with ImageNet-1k results)
+- [VOLO](https://huggingface.co/docs/timm/v1.0.32/models/volo.md): Category: ViT · Code: `timm/models/volo.py` · Architectures: 11 · Pretrained weights: 11 (11 with ImageNet-1k results)
+- [XCiT](https://huggingface.co/docs/timm/v1.0.32/models/xcit.md): Category: ViT · Code: `timm/models/xcit.py` · Architectures: 28 · Pretrained weights: 42 (42 with ImageNet-1k results)
+
+### Hybrid convolution / attention networks
+
+- [BYOANet (BoTNet, HaloNet, LambdaNet)](https://huggingface.co/docs/timm/v1.0.32/models/byoanet.md): Category: Hybrid · Code: `timm/models/byoanet.py` · Architectures: 15 · Pretrained weights: 13 (13 with ImageNet-1k results)
+- [CoaT](https://huggingface.co/docs/timm/v1.0.32/models/coat.md): Category: Hybrid · Code: `timm/models/coat.py` · Architectures: 8 · Pretrained weights: 8 (8 with ImageNet-1k results)
+- [CSATv2](https://huggingface.co/docs/timm/v1.0.32/models/csatv2.md): Category: Hybrid · Code: `timm/models/csatv2.py` · Architectures: 2 · Pretrained weights: 3 (0 with ImageNet-1k results)
+- [FocalNet](https://huggingface.co/docs/timm/v1.0.32/models/focalnet.md): Category: Hybrid · Code: `timm/models/focalnet.py` · Architectures: 12 · Pretrained weights: 12 (6 with ImageNet-1k results)
+- [Hybrid Vision Transformer](https://huggingface.co/docs/timm/v1.0.32/models/vision-transformer-hybrid.md): Category: Hybrid · Code: `timm/models/vision_transformer_hybrid.py` · Architectures: 14 · Pretrained weights: 14 (7 with ImageNet-1k results)
+- [LeViT](https://huggingface.co/docs/timm/v1.0.32/models/levit.md): Category: Hybrid · Code: `timm/models/levit.py` · Architectures: 20 · Pretrained weights: 10 (10 with ImageNet-1k results)
+- [MaxViT and CoAtNet](https://huggingface.co/docs/timm/v1.0.32/models/maxxvit.md): Category: Hybrid · Code: `timm/models/maxxvit.py` · Architectures: 58 · Pretrained weights: 52 (43 with ImageNet-1k results)
+- [MetaFormer (PoolFormer, ConvFormer, CAFormer)](https://huggingface.co/docs/timm/v1.0.32/models/metaformer.md): Category: Hybrid · Code: `timm/models/metaformer.py` · Architectures: 18 · Pretrained weights: 50 (42 with ImageNet-1k results)
+- [Next-ViT](https://huggingface.co/docs/timm/v1.0.32/models/nextvit.md): Category: Hybrid · Code: `timm/models/nextvit.py` · Architectures: 3 · Pretrained weights: 12 (12 with ImageNet-1k results)
+- [TinyViT](https://huggingface.co/docs/timm/v1.0.32/models/tiny-vit.md): Category: Hybrid · Code: `timm/models/tiny_vit.py` · Architectures: 5 · Pretrained weights: 11 (8 with ImageNet-1k results)
+- [Visformer](https://huggingface.co/docs/timm/v1.0.32/models/visformer.md): Category: Hybrid · Code: `timm/models/visformer.py` · Architectures: 2 · Pretrained weights: 2 (2 with ImageNet-1k results)
+- [ViTamin](https://huggingface.co/docs/timm/v1.0.32/models/vitamin.md): Category: Hybrid · Code: `timm/models/vitamin.py` · Architectures: 13 · Pretrained weights: 15 (0 with ImageNet-1k results)
+
+### Efficient and mobile networks
+
+- [CPUBone](https://huggingface.co/docs/timm/v1.0.32/models/cpubone.md): Category: Efficient/Mobile · Code: `timm/models/cpubone.py` · Architectures: 9 · Pretrained weights: 9 (0 with ImageNet-1k results)
+- [EdgeNeXt](https://huggingface.co/docs/timm/v1.0.32/models/edgenext.md): Category: Efficient/Mobile · Code: `timm/models/edgenext.py` · Architectures: 5 · Pretrained weights: 6 (6 with ImageNet-1k results)
+- [EfficientFormer](https://huggingface.co/docs/timm/v1.0.32/models/efficientformer.md): Category: Efficient/Mobile · Code: `timm/models/efficientformer.py` · Architectures: 3 · Pretrained weights: 3 (3 with ImageNet-1k results)
+- [EfficientFormer-V2](https://huggingface.co/docs/timm/v1.0.32/models/efficientformer-v2.md): Category: Efficient/Mobile · Code: `timm/models/efficientformer_v2.py` · Architectures: 4 · Pretrained weights: 4 (4 with ImageNet-1k results)
+- [EfficientNet](https://huggingface.co/docs/timm/v1.0.32/models/efficientnet.md): Category: Efficient/Mobile · Code: `timm/models/efficientnet.py` · Architectures: 115 · Pretrained weights: 119 (113 with ImageNet-1k results)
+- [EfficientViM](https://huggingface.co/docs/timm/v1.0.32/models/efficientvim.md): Category: Efficient/Mobile · Code: `timm/models/efficientvim.py` · Architectures: 8 · Pretrained weights: 12 (0 with ImageNet-1k results)
+- [EfficientViT (MIT)](https://huggingface.co/docs/timm/v1.0.32/models/efficientvit-mit.md): Category: Efficient/Mobile · Code: `timm/models/efficientvit_mit.py` · Architectures: 7 · Pretrained weights: 19 (19 with ImageNet-1k results)
+- [EfficientViT (MSRA)](https://huggingface.co/docs/timm/v1.0.32/models/efficientvit-msra.md): Category: Efficient/Mobile · Code: `timm/models/efficientvit_msra.py` · Architectures: 6 · Pretrained weights: 6 (6 with ImageNet-1k results)
+- [EMO](https://huggingface.co/docs/timm/v1.0.32/models/emo.md): Category: Efficient/Mobile · Code: `timm/models/emo.py` · Architectures: 9 · Pretrained weights: 11 (0 with ImageNet-1k results)
+- [FasterNet](https://huggingface.co/docs/timm/v1.0.32/models/fasternet.md): Category: Efficient/Mobile · Code: `timm/models/fasternet.py` · Architectures: 6 · Pretrained weights: 6 (6 with ImageNet-1k results)
+- [FastViT](https://huggingface.co/docs/timm/v1.0.32/models/fastvit.md): Category: Efficient/Mobile · Code: `timm/models/fastvit.py` · Architectures: 12 · Pretrained weights: 21 (14 with ImageNet-1k results)
+- [GhostNet](https://huggingface.co/docs/timm/v1.0.32/models/ghostnet.md): Category: Efficient/Mobile · Code: `timm/models/ghostnet.py` · Architectures: 10 · Pretrained weights: 5 (5 with ImageNet-1k results)
+- [HardCoRe-NAS](https://huggingface.co/docs/timm/v1.0.32/models/hardcorenas.md): Category: Efficient/Mobile · Code: `timm/models/hardcorenas.py` · Architectures: 6 · Pretrained weights: 6 (6 with ImageNet-1k results)
+- [iFormer](https://huggingface.co/docs/timm/v1.0.32/models/iformer.md): Category: Efficient/Mobile · Code: `timm/models/iformer.py` · Architectures: 9 · Pretrained weights: 8 (0 with ImageNet-1k results)
+- [LowFormer](https://huggingface.co/docs/timm/v1.0.32/models/lowformer.md): Category: Efficient/Mobile · Code: `timm/models/lowformer.py` · Architectures: 8 · Pretrained weights: 7 (0 with ImageNet-1k results)
+- [MobileNet-V3](https://huggingface.co/docs/timm/v1.0.32/models/mobilenetv3.md): Category: Efficient/Mobile · Code: `timm/models/mobilenetv3.py` · Architectures: 33 · Pretrained weights: 45 (39 with ImageNet-1k results)
+- [MobileViT](https://huggingface.co/docs/timm/v1.0.32/models/mobilevit.md): Category: Efficient/Mobile · Code: `timm/models/mobilevit.py` · Architectures: 10 · Pretrained weights: 16 (16 with ImageNet-1k results)
+- [PP-LCNetV2](https://huggingface.co/docs/timm/v1.0.32/models/lcnetv2.md): Category: Efficient/Mobile · Code: `timm/models/lcnetv2.py` · Architectures: 3 · Pretrained weights: 4 (0 with ImageNet-1k results)
+- [RepGhost](https://huggingface.co/docs/timm/v1.0.32/models/repghost.md): Category: Efficient/Mobile · Code: `timm/models/repghost.py` · Architectures: 8 · Pretrained weights: 8 (8 with ImageNet-1k results)
+- [RepViT](https://huggingface.co/docs/timm/v1.0.32/models/repvit.md): Category: Efficient/Mobile · Code: `timm/models/repvit.py` · Architectures: 8 · Pretrained weights: 13 (13 with ImageNet-1k results)
+- [ReXNet](https://huggingface.co/docs/timm/v1.0.32/models/rexnet.md): Category: Efficient/Mobile · Code: `timm/models/rexnet.py` · Architectures: 10 · Pretrained weights: 9 (7 with ImageNet-1k results)
+- [SHViT](https://huggingface.co/docs/timm/v1.0.32/models/shvit.md): Category: Efficient/Mobile · Code: `timm/models/shvit.py` · Architectures: 4 · Pretrained weights: 4 (4 with ImageNet-1k results)
+- [StarNet](https://huggingface.co/docs/timm/v1.0.32/models/starnet.md): Category: Efficient/Mobile · Code: `timm/models/starnet.py` · Architectures: 7 · Pretrained weights: 4 (4 with ImageNet-1k results)
+- [SwiftFormer](https://huggingface.co/docs/timm/v1.0.32/models/swiftformer.md): Category: Efficient/Mobile · Code: `timm/models/swiftformer.py` · Architectures: 4 · Pretrained weights: 4 (4 with ImageNet-1k results)
+- [TinyNeXt](https://huggingface.co/docs/timm/v1.0.32/models/tinynext.md): Category: Efficient/Mobile · Code: `timm/models/tinynext.py` · Architectures: 3 · Pretrained weights: 3 (0 with ImageNet-1k results)
+
+### MLP and other token mixers
+
+- [MLP-Mixer, ResMLP and gMLP](https://huggingface.co/docs/timm/v1.0.32/models/mlp-mixer.md): Category: MLP · Code: `timm/models/mlp_mixer.py` · Architectures: 15 · Pretrained weights: 19 (14 with ImageNet-1k results)
+- [Sequencer](https://huggingface.co/docs/timm/v1.0.32/models/sequencer.md): Category: MLP · Code: `timm/models/sequencer.py` · Architectures: 3 · Pretrained weights: 3 (3 with ImageNet-1k results)
+
+### Multimodal model vision encoders
+
+- [DeepSeek ViT](https://huggingface.co/docs/timm/v1.0.32/models/deepseek-vit.md): Category: Encoder · Code: `timm/models/deepseek_vit.py` · Architectures: 3 · Pretrained weights: 6 (0 with ImageNet-1k results)
+- [Gemma 4 ViT](https://huggingface.co/docs/timm/v1.0.32/models/gemma4-vit.md): Category: Encoder · Code: `timm/models/gemma4_vit.py` · Architectures: 4 · Pretrained weights: 4 (0 with ImageNet-1k results)
+- [MobileNet-V5](https://huggingface.co/docs/timm/v1.0.32/models/mobilenetv5.md): Category: Encoder · Code: `timm/models/mobilenetv5.py` · Architectures: 3 · Pretrained weights: 1 (0 with ImageNet-1k results)
+- [Qwen3 ViT](https://huggingface.co/docs/timm/v1.0.32/models/qwen3-vit.md): Category: Encoder · Code: `timm/models/qwen3_vit.py` · Architectures: 9 · Pretrained weights: 39 (0 with ImageNet-1k results)
+
+## Reference
+
+- [Models](https://huggingface.co/docs/timm/v1.0.32/reference/models.md): This page contains the API reference documentation for creating and discovering `timm` models, their pretrained configs and the checkpoint / Hub helpers, and an overview of the interface shared by…
+- [Data](https://huggingface.co/docs/timm/v1.0.32/reference/data.md): This page contains the API reference documentation for the `timm.data` sub-package, and an overview of the input pipeline it provides: resolving a model's preprocessing config, building transforms…
+- [Losses](https://huggingface.co/docs/timm/v1.0.32/reference/loss.md): This page contains the API reference documentation for the classification losses included in `timm`, and an overview of how they are created and configured through the loss factory.
+- [Optimizers](https://huggingface.co/docs/timm/v1.0.32/reference/optimizers.md): This page contains the API reference documentation for the optimizers included in `timm`, and an overview of how they are selected and configured through the optimizer factory.
+- [Learning Rate Schedulers](https://huggingface.co/docs/timm/v1.0.32/reference/schedulers.md): This page contains the API reference documentation for the learning rate schedulers included in `timm`, and an overview of how they are created and stepped.

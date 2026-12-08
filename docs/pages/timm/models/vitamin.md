@@ -97,3 +97,6 @@ size of the pretrained classifier, none for weights without one.
   year={2024}
 }
 ```
+
+### CPUBone
+https://huggingface.co/docs/timm/v1.0.32/models/cpubone.md

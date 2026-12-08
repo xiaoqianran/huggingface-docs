@@ -263,5 +263,5 @@ Autoencoders](https://arxiv.org/abs/2301.00808).
 }
 ```
 
-### Inception-v3
-https://huggingface.co/docs/timm/v1.0.31/models/inception-v3.md
+### CSPNet (CSPResNet, CSPDarkNet, DarkNet)
+https://huggingface.co/docs/timm/v1.0.32/models/cspnet.md

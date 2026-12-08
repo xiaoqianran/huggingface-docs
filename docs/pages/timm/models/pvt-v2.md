@@ -87,5 +87,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### MambaOut
-https://huggingface.co/docs/timm/v1.0.31/models/mambaout.md
+### Segment Anything ViT
+https://huggingface.co/docs/timm/v1.0.32/models/vision-transformer-sam.md

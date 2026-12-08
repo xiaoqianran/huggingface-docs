@@ -80,5 +80,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### Qwen3 ViT
-https://huggingface.co/docs/timm/v1.0.31/models/qwen3-vit.md
+### Hiera
+https://huggingface.co/docs/timm/v1.0.32/models/hiera.md

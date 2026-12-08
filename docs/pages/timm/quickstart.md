@@ -10,7 +10,7 @@ pip install timm
 
 ## Load a Pretrained Model
 
-Pretrained models can be loaded using [create_model()](/docs/timm/v1.0.31/en/reference/models#timm.create_model).
+Pretrained models can be loaded using [create_model()](/docs/timm/v1.0.32/en/reference/models#timm.create_model).
 
 Here, we load the pretrained `mobilenetv3_large_100` model.
 
@@ -21,11 +21,12 @@ Here, we load the pretrained `mobilenetv3_large_100` model.
 >>> m.eval()
 ```
 
-    Note: The returned PyTorch model is set to train mode by default, so you must call .eval() on it if you plan to use it for inference.
+> [!TIP]
+> Note: The returned PyTorch model is set to train mode by default, so you must call .eval() on it if you plan to use it for inference.
 
 ## List Models with Pretrained Weights
 
-To list models packaged with `timm`, you can use [list_models()](/docs/timm/v1.0.31/en/reference/models#timm.list_models). If you specify `pretrained=True`, this function will only return model names that have associated pretrained weights available. 
+To list models packaged with `timm`, you can use [list_models()](/docs/timm/v1.0.32/en/reference/models#timm.list_models). If you specify `pretrained=True`, this function will only return model names that have associated pretrained weights available. 
 
 ```py
 >>> import timm
@@ -95,7 +96,7 @@ torch.Size([1, 960, 7, 7])
 
 ## Image Augmentation
 
-To transform images into valid inputs for a model, you can use [timm.data.create_transform()](/docs/timm/v1.0.31/en/reference/data#timm.data.create_transform), providing the desired `input_size` that the model expects.
+To transform images into valid inputs for a model, you can use [timm.data.create_transform()](/docs/timm/v1.0.32/en/reference/data#timm.data.create_transform), providing the desired `input_size` that the model expects.
 
 This will return a generic transform that uses reasonable defaults.
 
@@ -134,7 +135,7 @@ To figure out which transformations were used for a given pretrained model, we c
  'license': 'apache-2.0'}
 ```
 
-We can then resolve only the data related configuration by using [timm.data.resolve_model_data_config()](/docs/timm/v1.0.31/en/reference/data#timm.data.resolve_model_data_config).
+We can then resolve only the data related configuration by using [timm.data.resolve_model_data_config()](/docs/timm/v1.0.32/en/reference/data#timm.data.resolve_model_data_config).
 
 ```py
 >>> timm.data.resolve_model_data_config(model)
@@ -146,7 +147,7 @@ We can then resolve only the data related configuration by using [timm.data.reso
  'crop_mode': 'center'}
 ```
 
-We can pass this data config to [timm.data.create_transform()](/docs/timm/v1.0.31/en/reference/data#timm.data.create_transform) to initialize the model's associated transform.
+We can pass this data config to [timm.data.create_transform()](/docs/timm/v1.0.32/en/reference/data#timm.data.create_transform) to initialize the model's associated transform.
 
 ```py
 >>> data_cfg = timm.data.resolve_model_data_config(model)
@@ -160,7 +161,8 @@ Compose(
 )
 ```
 
-    Note: Here, the pretrained model's config happens to be the same as the generic config we made earlier. This is not always the case. So, it's safer to use the data config to create the transform as we did here instead of using the generic transform.
+> [!TIP]
+> Note: Here, the pretrained model's config happens to be the same as the generic config we made earlier. This is not always the case. So, it's safer to use the data config to create the transform as we did here instead of using the generic transform.
 
 ## Using Pretrained Models for Inference
 
@@ -178,6 +180,8 @@ First we'll need an image to do inference on. Here we load a picture of a leaf f
 ```
 
 Here's the image we loaded:
+
+![An Image from a link](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/timm/cat.jpg)
 
 Now, we'll create our model and transforms again. This time, we make sure to set our model in evaluation mode.
 
@@ -233,5 +237,5 @@ If we check the imagenet labels for the top index, we can see what the model pre
  {'label': 'motor_scooter, scooter', 'value': 0.004942195490002632}]
 ```
 
-### Sharing and Loading Models From the Hugging Face Hub
-https://huggingface.co/docs/timm/v1.0.31/hf_hub.md
+### Installation
+https://huggingface.co/docs/timm/v1.0.32/installation.md

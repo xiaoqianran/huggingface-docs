@@ -93,5 +93,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### Xception (legacy)
-https://huggingface.co/docs/timm/v1.0.31/models/xception.md
+### DaViT
+https://huggingface.co/docs/timm/v1.0.32/models/davit.md

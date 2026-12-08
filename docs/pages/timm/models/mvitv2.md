@@ -85,5 +85,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### TNT
-https://huggingface.co/docs/timm/v1.0.31/models/tnt.md
+### NaFlex ViT
+https://huggingface.co/docs/timm/v1.0.32/models/naflexvit.md

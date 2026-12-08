@@ -144,5 +144,5 @@ other.
 }
 ```
 
-### Gemma 4 ViT
-https://huggingface.co/docs/timm/v1.0.31/models/gemma4-vit.md
+### Sequencer
+https://huggingface.co/docs/timm/v1.0.32/models/sequencer.md

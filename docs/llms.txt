@@ -19,7 +19,7 @@
 - [Smolagents](https://huggingface.co/docs/smolagents) — 22 pages
 - [TEI](https://huggingface.co/docs/text-embeddings-inference) — 14 pages
 - [TGI](https://huggingface.co/docs/text-generation-inference) — 41 pages
-- [timm](https://huggingface.co/docs/timm) — 115 pages
+- [timm](https://huggingface.co/docs/timm) — 111 pages
 - [Tokenizers](https://huggingface.co/docs/tokenizers) — 19 pages
 - [Transformers.js](https://huggingface.co/docs/transformers.js) — 39 pages
 - [Transformers](https://huggingface.co/docs/transformers) — 701 pages

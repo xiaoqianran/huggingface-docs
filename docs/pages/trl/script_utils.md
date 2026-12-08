@@ -40,9 +40,9 @@ trl.TrlParser(dataclass_types: typing.Union[trl.scripts._hf_argparser.DataClassT
 
 dataclass_types (`DataClassType | Iterable[DataClassType]`, *optional*) : Dataclass types to use for argument parsing.
 
-- ****kwargs** : Additional keyword arguments passed to the [transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.24.1/en/internal/trainer_utils#transformers.HfArgumentParser) constructor.
+- ****kwargs** : Additional keyword arguments passed to the [transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser) constructor.
 
-A subclass of [transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.24.1/en/internal/trainer_utils#transformers.HfArgumentParser) designed for parsing command-line arguments with dataclass-backed
+A subclass of [transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser) designed for parsing command-line arguments with dataclass-backed
 configurations, while also supporting configuration file loading and environment variable management.
 
 Examples:
@@ -89,7 +89,7 @@ parse_args_and_config(args: collections.abc.Iterable[str] | None = None, return_
 
 Parse command-line args and config file into instances of the specified dataclass types.
 
-This method wraps [transformers.HfArgumentParser.parse_args_into_dataclasses](https://huggingface.co/docs/transformers/v5.24.1/en/internal/trainer_utils#transformers.HfArgumentParser.parse_args_into_dataclasses) and also parses the config file
+This method wraps [transformers.HfArgumentParser.parse_args_into_dataclasses](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser.parse_args_into_dataclasses) and also parses the config file
 specified with the `--config` flag. The config file (in YAML format) provides argument values that replace the
 default values in the dataclasses. Command line arguments can override values set by the config file. The
 method also sets any environment variables specified in the `env` field of the config file.
@@ -228,7 +228,7 @@ test_split_size (`float`, *optional*) : Size of the test split. Refer to the `te
 
 Configuration class for a mixture of datasets.
 
-Using [HfArgumentParser](https://huggingface.co/docs/transformers/v5.24.1/en/internal/trainer_utils#transformers.HfArgumentParser) we can turn this class into
+Using [HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser) we can turn this class into
 [argparse](https://docs.python.org/3/library/argparse#module-argparse) arguments that can be specified on the
 command line.
 

@@ -292,8 +292,9 @@ Mixup and CutMix controls:
 - **`prob`** sets the probability of mixing at all.
 - **`mode`** draws the parameters once per `batch`, per `pair` of elements or per `elem` (element).
 - **`multi_label=True`** mixes dense multi-label targets, smoothing each label towards 0.5.
-- **`mixup_enabled = False`** turns mixing off, e.g. for the final epochs (`--mixup-off-epoch`). For `FastCollateMixup`
-  it is read in the worker processes, persistent workers keep the value they started with.
+- **`mixup_enabled = False`** turns mixing off, e.g. for the final epochs (`--mixup-off-epoch`). `FastCollateMixup`
+  stores this flag in shared memory so updates propagate to persistent worker processes (with
+  `MultiEpochsDataLoader`, batches already prefetched for the next epoch before toggling may still be mixed).
 
 ### NaFlex variable resolution
 
@@ -330,7 +331,7 @@ The `train.py` options are:
 timm.data.resolve_data_config(args = None, pretrained_cfg = None, model = None, use_test_size = False, verbose = False)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/config.py#L10)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/config.py#L10)
 
 #### timm.data.resolve_model_data_config[[timm.data.resolve_model_data_config]]
 
@@ -338,7 +339,7 @@ timm.data.resolve_data_config(args = None, pretrained_cfg = None, model = None, 
 timm.data.resolve_model_data_config(model, args = None, pretrained_cfg = None, use_test_size = False, verbose = False)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/config.py#L107)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/config.py#L107)
 
 **Parameters:**
 
@@ -365,7 +366,7 @@ This is equivalent to resolve_data_config() but with arguments re-ordered to put
 timm.data.resolve_input_data_config(model, args: typing.Optional[typing.Dict[str, typing.Any]] = None, pretrained_cfg: typing.Optional[typing.Dict[str, typing.Any]] = None, use_test_size: bool = False, verbose: bool = False)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/model_config.py#L17)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/model_config.py#L17)
 
 Resolve preprocessing against the current model's input constraints.
 
@@ -381,7 +382,7 @@ Normalization uses the prefetch loaders' existing channel adaptation policy.
 timm.data.create_transform(input_size: typing.Union[int, typing.Tuple[int, int], typing.Tuple[int, int, int]] = 224, is_training: bool = False, no_aug: bool = False, train_crop_mode: typing.Optional[str] = None, scale: typing.Optional[typing.Tuple[float, float]] = None, ratio: typing.Optional[typing.Tuple[float, float]] = None, hflip: float = 0.5, vflip: float = 0.0, color_jitter: typing.Union[float, typing.Tuple[float, ...]] = 0.4, color_jitter_prob: typing.Optional[float] = None, grayscale_prob: float = 0.0, gaussian_blur_prob: float = 0.0, auto_augment: typing.Optional[str] = None, interpolation: str = 'bilinear', mean: typing.Tuple[float, ...] = (0.485, 0.456, 0.406), std: typing.Tuple[float, ...] = (0.229, 0.224, 0.225), re_prob: float = 0.0, re_mode: str = 'const', re_count: int = 1, re_num_splits: int = 0, crop_pct: typing.Optional[float] = None, crop_mode: typing.Optional[str] = None, crop_border_pixels: typing.Optional[int] = None, tf_preprocessing: bool = False, use_prefetcher: bool = False, normalize: bool = True, separate: bool = False, naflex: bool = False, patch_size: typing.Union[int, typing.Tuple[int, int]] = 16, max_seq_len: int = 576, patchify: bool = False, patchify_channels_last: bool = True, patchify_flatten: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/transforms_factory.py#L387)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/transforms_factory.py#L387)
 
 **Parameters:**
 
@@ -455,7 +456,7 @@ Composed transforms or tuple thereof
 timm.data.rand_augment_transform(config_str: str, hparams: typing.Optional[typing.Dict] = None, transforms: typing.Union[str, typing.Dict, typing.List, NoneType] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/auto_augment.py#L766)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/auto_augment.py#L766)
 
 **Parameters:**
 
@@ -480,7 +481,7 @@ Examples:
 timm.data.auto_augment_transform(config_str: str, hparams: typing.Optional[typing.Dict] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/auto_augment.py#L590)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/auto_augment.py#L590)
 
 **Parameters:**
 
@@ -503,7 +504,7 @@ Examples:
 timm.data.auto_augment.augment_and_mix_transform(config_str: str, hparams: typing.Optional[typing.Dict] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/auto_augment.py#L952)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/auto_augment.py#L952)
 
 **Parameters:**
 
@@ -523,7 +524,7 @@ Create AugMix PyTorch transform
 timm.data.random_erasing.RandomErasing(probability = 0.5, min_area = 0.02, max_area = 0.3333333333333333, min_aspect = 0.3, max_aspect = None, mode = 'const', min_count = 1, max_count = None, num_splits = 0, device = 'cuda')
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/random_erasing.py#L26)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/random_erasing.py#L26)
 
 **Parameters:**
 
@@ -555,7 +556,7 @@ per-image count is randomly chosen between 1 and this value.
 timm.data.create_dataset(name: str, root: typing.Optional[str] = None, split: str = 'validation', search_split: bool = True, class_map: dict = None, load_bytes: bool = False, is_training: bool = False, download: bool = False, batch_size: int = 1, num_samples: typing.Optional[int] = None, seed: int = 42, repeats: int = 0, input_img_mode: str = 'RGB', trust_remote_code: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/dataset_factory.py#L63)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/dataset_factory.py#L82)
 
 **Parameters:**
 
@@ -608,7 +609,7 @@ In parentheses after each arg are the type of dataset supported for each arg, on
 timm.data.ImageDataset(root, reader = None, split = 'train', class_map = None, load_bytes = False, input_img_mode = 'RGB', transform = None, target_transform = None, additional_features = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/dataset.py#L23)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/dataset.py#L23)
 
 #### timm.data.IterableImageDataset[[timm.data.IterableImageDataset]]
 
@@ -616,7 +617,7 @@ timm.data.ImageDataset(root, reader = None, split = 'train', class_map = None, l
 timm.data.IterableImageDataset(root, reader = None, split = 'train', class_map = None, is_training = False, batch_size = 1, num_samples = None, seed = 42, repeats = 0, download = False, input_img_mode = 'RGB', input_key = None, target_key = None, transform = None, target_transform = None, max_steps = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/dataset.py#L95)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/dataset.py#L95)
 
 #### timm.data.AugMixDataset[[timm.data.AugMixDataset]]
 
@@ -624,7 +625,7 @@ timm.data.IterableImageDataset(root, reader = None, split = 'train', class_map =
 timm.data.AugMixDataset(dataset, num_splits = 2)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/dataset.py#L175)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/dataset.py#L175)
 
 Dataset wrapper to perform AugMix or other clean/augmentation mixes
 
@@ -634,7 +635,7 @@ Dataset wrapper to perform AugMix or other clean/augmentation mixes
 timm.data.MultiLabelTarget(num_classes: int, dense: bool = False)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/target_transforms.py#L5)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/target_transforms.py#L5)
 
 Encode a multi-label target as a float32 multi-hot tensor of length num_classes.
 
@@ -652,7 +653,7 @@ and cast to float32, keeping soft values.
 timm.data.create_loader(dataset: typing.Union[timm.data.dataset.ImageDataset, timm.data.dataset.IterableImageDataset], input_size: typing.Union[int, typing.Tuple[int, int], typing.Tuple[int, int, int]], batch_size: int, is_training: bool = False, no_aug: bool = False, re_prob: float = 0.0, re_mode: str = 'const', re_count: int = 1, re_split: bool = False, train_crop_mode: typing.Optional[str] = None, scale: typing.Optional[typing.Tuple[float, float]] = None, ratio: typing.Optional[typing.Tuple[float, float]] = None, hflip: float = 0.5, vflip: float = 0.0, color_jitter: float = 0.4, color_jitter_prob: typing.Optional[float] = None, grayscale_prob: float = 0.0, gaussian_blur_prob: float = 0.0, auto_augment: typing.Optional[str] = None, num_aug_repeats: int = 0, num_aug_splits: int = 0, interpolation: str = 'bilinear', mean: typing.Tuple[float, ...] = (0.485, 0.456, 0.406), std: typing.Tuple[float, ...] = (0.229, 0.224, 0.225), num_workers: int = 1, distributed: bool = False, crop_pct: typing.Optional[float] = None, crop_mode: typing.Optional[str] = None, crop_border_pixels: typing.Optional[int] = None, collate_fn: typing.Optional[typing.Callable] = None, pin_memory: bool = False, fp16: bool = False, img_dtype: dtype = torch.float32, device: device = torch.device(), use_prefetcher: bool = True, use_multi_epochs_loader: bool = False, persistent_workers: bool = True, worker_seeding: str = 'all', tf_preprocessing: bool = False, input_size_choices: typing.Optional[typing.Sequence[typing.Union[int, typing.Tuple[int, int], typing.Tuple[int, int, int]]]] = None, batch_size_choices: typing.Optional[typing.Sequence[int]] = None, batch_choice_weights: typing.Optional[typing.Sequence[float]] = None, batch_choice_seed: int = 0, batch_choice_schedule: str = 'constant', batch_schedule_epochs: typing.Optional[int] = None, batch_schedule_spread: float = 0.65, batch_schedule_random_mix: float = 0.1, num_batches: typing.Optional[int] = None)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/loader.py#L223)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/loader.py#L223)
 
 **Parameters:**
 
@@ -762,7 +763,7 @@ DataLoader
 timm.data.Mixup(mixup_alpha = 1.0, cutmix_alpha = 0.0, cutmix_minmax = None, prob = 1.0, switch_prob = 0.5, mode = 'batch', correct_lam = True, label_smoothing = 0.1, num_classes = 1000, multi_label = False)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/mixup.py#L96)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/mixup.py#L96)
 
 **Parameters:**
 
@@ -794,11 +795,13 @@ Mixup/Cutmix that applies different params to each element or whole batch
 timm.data.FastCollateMixup(mixup_alpha = 1.0, cutmix_alpha = 0.0, cutmix_minmax = None, prob = 1.0, switch_prob = 0.5, mode = 'batch', correct_lam = True, label_smoothing = 0.1, num_classes = 1000, multi_label = False)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/mixup.py#L229)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/mixup.py#L229)
 
 Fast Collate w/ Mixup/Cutmix that applies different params to each element or whole batch
 
-A Mixup impl that's performed while collating the batches.
+A Mixup impl that's performed while collating the batches. `mixup_enabled` is stored in shared
+memory so updates propagate to persistent DataLoader workers (with `MultiEpochsDataLoader`,
+batches already prefetched across the epoch boundary before toggling may still use the previous value).
 
 ### NaFlex[[timm.data.create_naflex_loader]]
 
@@ -808,7 +811,7 @@ A Mixup impl that's performed while collating the batches.
 timm.data.create_naflex_loader(dataset, patch_size: typing.Union[int, typing.Tuple[int, int], NoneType] = None, patch_size_choices: typing.Optional[typing.List[int]] = None, patch_size_choice_probs: typing.Optional[typing.List[float]] = None, train_seq_lens: typing.Tuple[int, ...] = (128, 256, 576, 784, 1024), max_seq_len: int = 576, batch_size: int = 32, is_training: bool = False, mixup_fn: typing.Optional[typing.Callable] = None, no_aug: bool = False, re_prob: float = 0.0, re_mode: str = 'const', re_count: int = 1, re_split: bool = False, train_crop_mode: typing.Optional[str] = None, scale: typing.Optional[typing.Tuple[float, float]] = None, ratio: typing.Optional[typing.Tuple[float, float]] = None, hflip: float = 0.5, vflip: float = 0.0, color_jitter: float = 0.4, color_jitter_prob: typing.Optional[float] = None, grayscale_prob: float = 0.0, gaussian_blur_prob: float = 0.0, auto_augment: typing.Optional[str] = None, num_aug_repeats: int = 0, num_aug_splits: int = 0, interpolation: str = 'bilinear', mean: typing.Tuple[float, ...] = (0.485, 0.456, 0.406), std: typing.Tuple[float, ...] = (0.229, 0.224, 0.225), channels: int = 3, crop_pct: typing.Optional[float] = None, crop_mode: typing.Optional[str] = None, crop_border_pixels: typing.Optional[int] = None, num_workers: int = 4, distributed: bool = False, rank: int = 0, world_size: int = 1, seed: int = 42, epoch: int = 0, use_prefetcher: bool = True, pin_memory: bool = True, img_dtype: dtype = torch.float32, device: typing.Union[str, torch.device] = torch.device(), persistent_workers: bool = True, worker_seeding: str = 'all', patchify_channels_last: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/naflex_loader.py#L239)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/naflex_loader.py#L239)
 
 **Parameters:**
 
@@ -916,7 +919,7 @@ Create a data loader with dynamic sequence length sampling for training.
 timm.data.NaFlexMapDatasetWrapper(base_dataset: Dataset, patch_size: typing.Union[int, typing.Tuple[int, int], NoneType] = None, patch_size_choices: typing.Optional[typing.List[int]] = None, patch_size_choice_probs: typing.Optional[typing.List[float]] = None, seq_lens: typing.Tuple[int, ...] = (128, 256, 576, 784, 1024), max_tokens_per_batch: int = 16384, transform_factory: typing.Optional[typing.Callable] = None, mixup_fn: typing.Optional[typing.Callable] = None, seed: int = 42, shuffle: bool = True, distributed: bool = False, rank: int = 0, world_size: int = 1, epoch: int = 0, batch_divisor: int = 8, patchify_channels_last: bool = True)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/naflex_dataset.py#L200)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/naflex_dataset.py#L200)
 
 IterableDataset wrapper for a map-style base dataset.
 
@@ -933,7 +936,7 @@ across all ranks. Handles distributed training and multiple workers.
 set_epoch(epoch: int)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/naflex_dataset.py#L479)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/naflex_dataset.py#L479)
 
 **Parameters:**
 
@@ -947,7 +950,7 @@ Set the multiprocessing-safe epoch read by DataLoader workers.
 timm.data.NaFlexMixup(num_classes: int, mixup_alpha: float = 0.8, cutmix_alpha: float = 1.0, switch_prob: float = 0.5, prob: float = 1.0, local_shuffle: int = 4, label_smoothing: float = 0.0, mixup_off_epoch: int = 0, multi_label: bool = False)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/naflex_mixup.py#L168)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/naflex_mixup.py#L168)
 
 Callable wrapper that combines mixing and target generation.
 
@@ -957,9 +960,9 @@ Callable wrapper that combines mixing and target generation.
 set_epoch(epoch: int)
 ```
 
-[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.31/timm/data/naflex_mixup.py#L209)
+[Source](https://github.com/huggingface/pytorch-image-models/blob/v1.0.32/timm/data/naflex_mixup.py#L209)
 
 Update the mixup state for the given epoch.
 
-### Learning Rate Schedulers
-https://huggingface.co/docs/timm/v1.0.31/reference/schedulers.md
+### Losses
+https://huggingface.co/docs/timm/v1.0.32/reference/loss.md

@@ -629,7 +629,7 @@ const output = await summarizer(text, {
 **Parameters**
 
 - `texts` (`string` | `string[]`) — One or several articles (or one list of articles) to summarize.
-- `options` ([`GenerationFunctionParameters`](./generation/parameters#module_generation/parameters.GenerationFunctionParameters)) _optional_ — Additional keyword arguments to pass along to the generate method of the model.
+- `options` ([`Text2TextGenerationConfig`](./pipelines#module_pipelines.Text2TextGenerationConfig)) _optional_ — Tokenizer options (`padding`, `truncation`) and additional keyword arguments to pass along to the generate method of the model.
 
 **Returns:** `Promise`<[`SummarizationOutput`](./pipelines#module_pipelines.SummarizationOutput)>
 
@@ -812,7 +812,7 @@ const output = await generator('how can I become more healthy?', {
 **Parameters**
 
 - `texts` (`string` | `string[]`) — Input text for the encoder.
-- `options` (`Partial`<[`GenerationFunctionParameters`](./generation/parameters#module_generation/parameters.GenerationFunctionParameters)>) _optional_ — Additional keyword arguments to pass along to the generate method of the model.
+- `options` (`Partial`<[`Text2TextGenerationConfig`](./pipelines#module_pipelines.Text2TextGenerationConfig)>) _optional_ — Tokenizer options (`padding`, `truncation`) and additional keyword arguments to pass along to the generate method of the model.
 
 **Returns:** `Promise`<[`Text2TextGenerationOutput`](./pipelines#module_pipelines.Text2TextGenerationOutput)>
 
@@ -928,7 +928,7 @@ const output = await translator('संयुक्त राष्ट्र क
 **Parameters**
 
 - `texts` (`string` | `string[]`) — Texts to be translated.
-- `options` ([`GenerationFunctionParameters`](./generation/parameters#module_generation/parameters.GenerationFunctionParameters)) _optional_ — Additional keyword arguments to pass along to the generate method of the model.
+- `options` ([`Text2TextGenerationConfig`](./pipelines#module_pipelines.Text2TextGenerationConfig)) _optional_ — Tokenizer options (`padding`, `truncation`) and additional keyword arguments to pass along to the generate method of the model.
 
 **Returns:** `Promise`<[`TranslationOutput`](./pipelines#module_pipelines.TranslationOutput)>
 
@@ -1771,6 +1771,19 @@ _Type:_ [`TextToAudioOutput`](./pipelines#module_pipelines.TextToAudioOutput) | 
 
 - `generated_text` (`string`) — The generated text.
 
+### Text2TextGenerationSpecificParams
+
+Parameters specific to text2text-generation pipelines.
+
+**Properties**
+
+- `padding` (`boolean` | `'max_length'`) _optional_ — defaults to `true` — Whether to pad the input sequences. Use `'max_length'` to pad to the tokenizer's `model_max_length`.
+- `truncation` (`boolean`) _optional_ — defaults to `true` — Whether to truncate the input sequences to the tokenizer's `model_max_length`.
+
+### Text2TextGenerationConfig
+
+_Type:_ [`GenerationFunctionParameters`](./generation/parameters#module_generation/parameters.GenerationFunctionParameters) & [`Text2TextGenerationSpecificParams`](./pipelines#module_pipelines.Text2TextGenerationSpecificParams)
+
 ### Text2TextGenerationPipelineType
 
 _Type:_ [`TextPipelineConstructorArgs`](./pipelines#module_pipelines.TextPipelineConstructorArgs) & [`Text2TextGenerationPipelineCallback`](./pipelines#module_pipelines.Text2TextGenerationPipelineCallback) & [`Disposable`](./pipelines#module_pipelines.Disposable)
@@ -2041,7 +2054,7 @@ _Type:_ [`ZeroShotObjectDetectionOutput`](./pipelines#module_pipelines.ZeroShotO
 **Parameters**
 
 - `texts` (`string` | `string[]`) — One or several articles (or one list of articles) to summarize.
-- `options` ([`GenerationFunctionParameters`](./generation/parameters#module_generation/parameters.GenerationFunctionParameters)) _optional_ — Additional keyword arguments to pass along to the generate method of the model.
+- `options` ([`Text2TextGenerationConfig`](./pipelines#module_pipelines.Text2TextGenerationConfig)) _optional_ — Tokenizer options (`padding`, `truncation`) and additional keyword arguments to pass along to the generate method of the model.
 
 **Returns:** `Promise`<[`SummarizationOutput`](./pipelines#module_pipelines.SummarizationOutput)>
 
@@ -2077,7 +2090,7 @@ _Type:_ [`ZeroShotObjectDetectionOutput`](./pipelines#module_pipelines.ZeroShotO
 **Parameters**
 
 - `texts` (`string` | `string[]`) — Input text for the encoder.
-- `options` (`Partial`<[`GenerationFunctionParameters`](./generation/parameters#module_generation/parameters.GenerationFunctionParameters)>) _optional_ — Additional keyword arguments to pass along to the generate method of the model.
+- `options` (`Partial`<[`Text2TextGenerationConfig`](./pipelines#module_pipelines.Text2TextGenerationConfig)>) _optional_ — Tokenizer options (`padding`, `truncation`) and additional keyword arguments to pass along to the generate method of the model.
 
 **Returns:** `Promise`<[`Text2TextGenerationOutput`](./pipelines#module_pipelines.Text2TextGenerationOutput)>
 
@@ -2095,7 +2108,7 @@ _Type:_ [`ZeroShotObjectDetectionOutput`](./pipelines#module_pipelines.ZeroShotO
 **Parameters**
 
 - `texts` (`string` | `string[]`) — Texts to be translated.
-- `options` ([`GenerationFunctionParameters`](./generation/parameters#module_generation/parameters.GenerationFunctionParameters)) _optional_ — Additional keyword arguments to pass along to the generate method of the model.
+- `options` ([`Text2TextGenerationConfig`](./pipelines#module_pipelines.Text2TextGenerationConfig)) _optional_ — Tokenizer options (`padding`, `truncation`) and additional keyword arguments to pass along to the generate method of the model.
 
 **Returns:** `Promise`<[`TranslationOutput`](./pipelines#module_pipelines.TranslationOutput)>
 

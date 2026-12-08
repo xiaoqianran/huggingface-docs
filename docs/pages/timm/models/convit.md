@@ -75,5 +75,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### MViTv2
-https://huggingface.co/docs/timm/v1.0.31/models/mvitv2.md
+### CrossViT
+https://huggingface.co/docs/timm/v1.0.32/models/crossvit.md

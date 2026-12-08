@@ -79,5 +79,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### LowFormer
-https://huggingface.co/docs/timm/v1.0.31/models/lowformer.md
+### EfficientNet
+https://huggingface.co/docs/timm/v1.0.32/models/efficientnet.md

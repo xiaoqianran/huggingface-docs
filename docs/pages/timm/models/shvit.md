@@ -78,5 +78,5 @@ size of the pretrained classifier, none for weights without one.
 }
 ```
 
-### FocalNet
-https://huggingface.co/docs/timm/v1.0.31/models/focalnet.md
+### StarNet
+https://huggingface.co/docs/timm/v1.0.32/models/starnet.md
