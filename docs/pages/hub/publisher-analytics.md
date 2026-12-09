@@ -21,9 +21,11 @@ You can also access this data programmatically via the following API endpoint:
 
 ```bash
 curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  "https://huggingface.co/organizations/YOUR_ORG_NAME/settings/publisher-analytics/download-breakdown" \
+  "https://huggingface.co/api/organizations/YOUR_ORG_NAME/settings/publisher/analytics/export" \
   --output breakdown.csv
 ```
+
+The endpoint is also documented in the [OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/publisher/analytics/export).
 
 ### Response Structure
 
@@ -62,9 +64,11 @@ You can also access this data programmatically via the following endpoint:
 
 ```bash
 curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  "https://huggingface.co/organizations/YOUR_ORG_NAME/settings/publisher/blog-analytics/export" \
+  "https://huggingface.co/api/organizations/YOUR_ORG_NAME/settings/publisher/blog-analytics/export" \
   --output blog-analytics.csv
 ```
+
+The endpoint is also documented in the [OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/publisher/blog-analytics/export).
 
 ### Response Structure
 

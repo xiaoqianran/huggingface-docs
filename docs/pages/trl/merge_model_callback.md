@@ -6,7 +6,7 @@
 trl.experimental.merge_model_callback.MergeModelCallback(merge_config: MergeConfig | None = None, merge_at_every_checkpoint: bool = False, push_to_hub: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.19.0/trl/experimental/merge_model_callback.py#L294)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/trl/experimental/merge_model_callback.py#L301)
 
 **Parameters:**
 
@@ -29,5 +29,5 @@ Example:
 >>> trainer = DPOTrainer(..., callbacks=[merge_callback])
 ```
 
-### Reward Modeling
-https://huggingface.co/docs/trl/v1.19.0/reward_trainer.md
+### Online DPO
+https://huggingface.co/docs/trl/v1.20.0/online_dpo_trainer.md

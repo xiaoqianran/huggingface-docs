@@ -28,6 +28,8 @@ The blog post performs SFT on a range of models and datasets from the Hub, which
 | [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B) | [allenai/tulu-3-sft-mixture](https://huggingface.co/datasets/allenai/tulu-3-sft-mixture) |
 | [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B) | [open-thoughts/OpenThoughts-114k](https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k) |
 
+**Option: python**
+
 We can integrate these findings with the TRL Python API like so:
 
 ```python
@@ -59,6 +61,8 @@ trainer.train()
 
 ```
 
+**Option: jobs**
+
 ```bash
 
 hf jobs uv run \
@@ -84,6 +88,8 @@ hf jobs uv run \
 ```
 
 To use Hugging Face Jobs, log in to the Hub (`hf auth login`) and have a positive [credit balance](https://huggingface.co/settings/billing). See the [Jobs documentation](https://huggingface.co/docs/huggingface_hub/en/guides/jobs) for details.
+
+**Option: local**
 
 ```bash
 
@@ -121,6 +127,8 @@ The blog post performs GRPO on a range of models and datasets from the Hub, and 
 | [Qwen3-8b-base](https://huggingface.co/Qwen/Qwen3-8b-base) | [DeepMath-103K](https://huggingface.co/datasets/zwhe99/DeepMath-103K) |
 
 For reinforcement learning, the blog uses a math reasoning task that we can reproduce as a Python function.
+
+**Option: python**
 
 We can implement these recommendations with the TRL Python API like so:
 
@@ -164,6 +172,8 @@ trainer.train()
 > [!WARNING]
 > This snippet skips the reward function which is defined above to keep the example concise.
 
+**Option: jobs**
+
 ```bash
 
 hf jobs uv run \
@@ -200,6 +210,8 @@ hf jobs uv run \
 ```
 
 To use Hugging Face Jobs, log in to the Hub (`hf auth login`) and have a positive [credit balance](https://huggingface.co/settings/billing). See the [Jobs documentation](https://huggingface.co/docs/huggingface_hub/en/guides/jobs) for details.
+
+**Option: local**
 
 ```bash
 uv run "https://huggingface.co/datasets/burtenshaw/lora-without-regrets/resolve/main/grpo.py" \
@@ -321,5 +333,5 @@ Using TRL, you can efficiently implement LoRA adapters to match full fine-tuning
 }  
 ```
 
-### Reducing Memory Usage
-https://huggingface.co/docs/trl/v1.19.0/reducing_memory_usage.md
+### Callbacks
+https://huggingface.co/docs/trl/v1.20.0/callbacks.md

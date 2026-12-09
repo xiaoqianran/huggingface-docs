@@ -6,11 +6,15 @@ You can install TRL either from PyPI or from source:
 
 Install the library with pip or [uv](https://docs.astral.sh/uv/):
 
+**Option: uv**
+
 uv is a fast Rust-based Python package and project manager. Refer to [Installation](https://docs.astral.sh/uv/getting-started/installation/) for installation instructions.
 
 ```bash
 uv pip install trl
 ```
+
+**Option: pip**
 
 ```bash
 pip install trl
@@ -32,5 +36,5 @@ If you want the development install you can replace the pip install with the fol
 pip install -e ".[dev]"
 ```
 
-### DPO Trainer
-https://huggingface.co/docs/trl/v1.19.0/dpo_trainer.md
+### Quickstart
+https://huggingface.co/docs/trl/v1.20.0/quickstart.md

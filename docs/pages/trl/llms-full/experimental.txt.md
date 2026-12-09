@@ -5,7 +5,7 @@ This directory contains a minimal, clearly separated space for fast iteration on
 > [!WARNING]
 > **Stability contract:** Anything under `trl.experimental` may change or be removed in *any* release (including patch versions) without prior deprecation. Do not rely on these APIs for production workloads.
 
-## Promotion Path (Simple)
+## Promotion path (simple)
 
 1. **Prototype outside the main repo:** Start development in your own fork or a separate repository to iterate quickly.
 2. **Experimental inclusion:** Once it’s ready for early users, move the idea into `trl.experimental.<feature>`.
@@ -47,5 +47,5 @@ Yes. Anything under `trl.experimental` can be removed, paper implementations inc
 
 Use: `export TRL_EXPERIMENTAL_SILENCE=1`.
 
-### Data Utilities
-https://huggingface.co/docs/trl/v1.19.0/data_utils.md
+### Async Distillation
+https://huggingface.co/docs/trl/v1.20.0/async_distillation_trainer.md

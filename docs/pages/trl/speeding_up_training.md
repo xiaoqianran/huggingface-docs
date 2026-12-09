@@ -13,13 +13,14 @@ To use [vLLM](https://github.com/vllm-project/vllm), first install it using:
 pip install trl[vllm]
 ```
 
+**Option: Online DPO**
+
 First, start a vLLM server by running:
 
 ```bash
 VLLM_SERVER_DEV_MODE=1 vllm serve <model_name> --gpu-memory-utilization 0.9 \
     --weight-transfer-config '{"backend": "nccl"}' \
-    --logprobs-mode processed_logprobs \
-    --max-logprobs -1
+    --logprobs-mode processed_logprobs
 ```
 
 Then, run the training script and pass `use_vllm=True` in the training arguments.
@@ -30,13 +31,14 @@ from trl.experimental.online_dpo import OnlineDPOConfig
 training_args = OnlineDPOConfig(..., use_vllm=True, vllm_mode="server")
 ```
 
+**Option: GRPO**
+
 First, start a vLLM server by running:
 
 ```bash
 VLLM_SERVER_DEV_MODE=1 vllm serve <model_name> --gpu-memory-utilization 0.9 \
     --weight-transfer-config '{"backend": "nccl"}' \
-    --logprobs-mode processed_logprobs \
-    --max-logprobs -1
+    --logprobs-mode processed_logprobs
 ```
 
 Then, run the training script and pass `use_vllm=True` in the training arguments.
@@ -57,8 +59,7 @@ You can customize the server configuration by passing additional arguments. For 
 > ```sh
 > CUDA_VISIBLE_DEVICES=0,1,2,3 VLLM_SERVER_DEV_MODE=1 vllm serve <model_name> --gpu-memory-utilization 0.9 \
 >     --weight-transfer-config '{"backend": "nccl"}' \
->     --logprobs-mode processed_logprobs \
->     --max-logprobs -1
+>     --logprobs-mode processed_logprobs
 > ```  
 >
 > And GPUs **4-7** for training:
@@ -67,13 +68,14 @@ You can customize the server configuration by passing additional arguments. For 
 > CUDA_VISIBLE_DEVICES=4,5,6,7 torchrun --nproc_per_node 4 train.py
 > ```
 
+**Option: RLOO**
+
 First, start a vLLM server by running:
 
 ```bash
 VLLM_SERVER_DEV_MODE=1 vllm serve <model_name> --gpu-memory-utilization 0.9 \
     --weight-transfer-config '{"backend": "nccl"}' \
-    --logprobs-mode processed_logprobs \
-    --max-logprobs -1
+    --logprobs-mode processed_logprobs
 ```
 
 Then, run the training script and pass `use_vllm=True` in the training arguments.
@@ -94,8 +96,7 @@ You can customize the server configuration by passing additional arguments. For 
 > ```sh
 > CUDA_VISIBLE_DEVICES=0,1,2,3 VLLM_SERVER_DEV_MODE=1 vllm serve <model_name> --gpu-memory-utilization 0.9 \
 >     --weight-transfer-config '{"backend": "nccl"}' \
->     --logprobs-mode processed_logprobs \
->     --max-logprobs -1
+>     --logprobs-mode processed_logprobs
 > ```  
 >
 > And GPUs **4-7** for training:
@@ -108,6 +109,8 @@ You can customize the server configuration by passing additional arguments. For 
 
 TRL supports various optimized attention implementations that can significantly speed up training while reducing memory usage. You can use either a pre-optimized kernels directly from the [Kernels Hub](kernels_hub) or a manually built attention backend.
 
+**Option: Kernels from Hub**
+
 You can use pre-optimized attention kernels from the Hub without manual compilation:
 
 ```python
@@ -119,6 +122,8 @@ training_args = SFTConfig(..., model_init_kwargs={"attn_implementation": "kernel
 Other options include `kernels-community/vllm-flash-attn3` and `kernels-community/paged-attention`.
 
 Optimized attention works across all TRL trainers. For more details, see [Kernels Hub Integration](kernels_hub).
+
+**Option: Manual build**
 
 > [!WARNING]
 > Manually building optimized attention backends is complex and time-consuming. It's never recommended unless absolutely necessary. Consider using Kernels from the Hub instead, as described in the previous section.
@@ -143,5 +148,5 @@ training_args = SFTConfig(..., bf16=True)  # or fp16=True for older GPUs
 
 Use `bf16=True` for Ampere GPUs (A100, RTX 30xx) or newer, and `fp16=True` for older GPUs. Mixed precision training is supported across all TRL trainers.
 
-### Scripts Utilities
-https://huggingface.co/docs/trl/v1.19.0/script_utils.md
+### Distributing Training
+https://huggingface.co/docs/trl/v1.20.0/distributing_training.md

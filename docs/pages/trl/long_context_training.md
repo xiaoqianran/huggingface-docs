@@ -37,7 +37,11 @@ Everything below builds up from a setup we already know: one GPU, a few thousand
 
 Take Qwen3-4B on a single 80 GB card and grow the sequence. The first thing to run out of memory is not the model. It is the loss. Check the memory profile.
 
+![Memory through one training step, with a large block of memory between the forward and backward passes](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_profile_plain.png)
+
 The peak is between the forward and backward passes, which is where the loss is computed. To understand why the peak is there, we need to look at what the last stages of decoding do and how the loss is built from them.
+
+![Hidden states times the lm_head weights giving a logits matrix of sequence by vocabulary, then the per-token loss](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_plain_loss.png)
 
 The last layer of the decoder outputs a hidden state of shape \\( L \times H \\), where \\( L \\) is the sequence length and \\( H \\) is the hidden size. This hidden state is then multiplied by the language modeling head weights to produce a logits matrix of shape \\( L \times V \\), where \\( V \\) is the vocabulary size. This matrix is huge, because the sequence is long and the vocabulary is large (over a hundred thousand entries). The loss is then computed with a cross entropy function from that matrix and the target labels, and materializing it is precisely what the peak is.
 
@@ -47,15 +51,21 @@ Can we compute the loss without materializing the whole logits matrix? Yes, we c
 
 Instead of computing the logits for the whole sequence at once, we take a few hundred rows at a time, compute the loss for those, and sum the pieces. The entire logits matrix is never held in memory at once. Rows are the dimension that splits cleanly: the loss is a sum over rows, and the softmax inside it runs along the vocabulary of one row, so a chunk of rows carries everything its own loss needs.
 
+![The same computation one chunk of rows at a time, each chunk freed before the next, summing into the same loss](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_chunked_loss.png)
+
 One big multiplication becomes several smaller ones, and the memory saving is large enough that the loss is never the peak again. TRL uses 256 rows per chunk, which keeps each multiplication big enough to use the GPU well.
 
 The new profile looks like this.
 
+![The same step with the chunked loss, where the memory stays flat throughout](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_profile_chunked.png)
+
 The peak is gone.
 
-How to enable this in TRL? There is nothing to do: the chunked loss is the default. If you want to opt in to the plain loss, set `loss_type="nll"` in the [SFTConfig](/docs/trl/v1.19.0/en/sft_trainer#trl.SFTConfig).
+How to enable this in TRL? There is nothing to do: the chunked loss is the default. If you want to opt in to the plain loss, set `loss_type="nll"` in the [SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig).
 
 How far does this let us push the sequence? In memory terms, this one change alone takes us from 32k tokens to 160k.
+
+![Peak memory against sequence length, the plain loss running out of memory far earlier than the chunked loss](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_scaling.png)
 
 ### The model has never seen position 100,000: rescale the positions with YaRN
 
@@ -71,7 +81,11 @@ Qwen3-4B was trained on sequences of 40,960 tokens. The config says so:
 
 Every position beyond that is a position the model has never encountered. Nothing crashes, but the run just trains on tokens the model cannot place. Here is the loss on every token of a 160k-token sequence:
 
+![Per-token loss along a 160k-token sequence, flat for most of it then climbing steeply near the end](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_rope_pertoken_plain.png)
+
 The model does not fall over at 40,960. It keeps going for a while, and only starts to lose the thread past 70k or so. From there it climbs steadily, ending above the unigram entropy of the same text (6.45): worse than a model that ignores the context entirely and predicts from token frequencies alone.
+
+![The trained range of positions, the much longer range we ask for, and the same range rescaled to fit inside the trained one](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_rope_scaling.png)
 
 Each token comes with its position, and the model learned what positions between 0 and 40,960 mean. Ask it about position 100,000 and it has nothing to go on.
 
@@ -95,11 +109,15 @@ training_args = SFTConfig(
 
 The same measurement, with the rescaled run on top:
 
+![The same per-token loss with a second run using rescaled positions, which stays flat where the first one climbs](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_rope_pertoken.png)
+
 The rescaled run stays flat all the way to 160k. Over the last 20k tokens it averages a loss of 2.8, against 7.3 without the rescaling.
 
 ### The activations are what is left: offload them
 
 With the loss chunked and the positions rescaled, one GPU takes us to 160k tokens. Then it runs out again. What is filling the card this time?
+
+![Memory through one step at 96k tokens, with one red band per layer stacking up through the forward and draining through the backward](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/profile_layers_plain.png)
 
 The model and its optimizer account for a fixed 22 GB, whatever the sequence length. Above that, each red band is one layer's saved activation, 0.47 GB apiece. They stack up as the forward writes them, sit there, and come off one at a time as the backward consumes them. The grey on top is everything recomputed and thrown away within milliseconds.
 
@@ -111,7 +129,11 @@ The useful observation is that those tensors are not needed during the forward p
 training_args = SFTConfig(..., activation_checkpointing_kwargs={"offload": True})
 ```
 
+![The same step with the activations offloaded, where almost no red bands remain resident](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/profile_layers_offload.png)
+
 Same step, same length: instead of 38 bands stacking up, only 4 are ever resident at once, and the peak drops from 59.9 GB to 48.8 GB. Which buys sequence length:
+
+![Peak memory against sequence length with and without activation offload, the offload line running lower and reaching further](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_offload.png)
 
 Below 48k the two are the same, because at that length there is barely anything to move. Past it the offloaded run stays lower, and where the sequence used to stop at 160k it now reaches 256k on the same card.
 
@@ -139,6 +161,8 @@ act_fn(gate_proj(x)) * up_proj(x)        19 GB
 
 76 GB, inside one layer, on a card that has 80 and has already given 30 to the model and its optimizer.
 At this point the answer is not to store the sequence more cleverly. It is to give each GPU less of it.
+
+![A sequence of tokens overflowing a single GPU and running out of memory, then the same sequence cut into four slices that each fit on one GPU](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_cp.png)
 
 Give each GPU one slice of the sequence. With four of them, every GPU holds 262,144 tokens instead of 1,048,576. The four tensors shrink with it: 19 GB rather than 76, which alongside the model's 30 GB fits on the card.
 
@@ -175,12 +199,14 @@ The two knobs do not cross over today: `cp_size` requires FSDP2 and `sp_size` on
 
 Two things change once it is on:
 
-1. Sequences have to be padded to a multiple of `cp_size * 2`, so `pad_to_multiple_of=8` (in the [SFTConfig](/docs/trl/v1.19.0/en/sft_trainer#trl.SFTConfig)) for four GPUs.
+1. Sequences have to be padded to a multiple of `cp_size * 2`, so `pad_to_multiple_of=8` (in the [SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig)) for four GPUs.
 2. The causal-SDPA requirement rules out packing, which relies on a block-diagonal mask to keep documents from reading each other, and TRL raises if you ask for both. It also rules out models whose layers use sliding-window or chunked attention, which accelerate refuses: OpenAI GPT-OSS, Gemma 3 and 4, Qwen3.5 and later. Qwen3 and Qwen3-MoE are full attention throughout, which is why they are the models here.
 
 Passing the slices around costs less than you might expect. At 131k tokens on one node, a step takes 34.6 s across two GPUs, 17.8 s across four and 9.5 s across eight. Each doubling of the group nearly halves the step time, and going from two to eight recovers 3.7x of a possible 4x.
 
 And that is the last of the four levers:
+
+![Peak memory against sequence length on one GPU and on four with context parallelism, the four-GPU line reaching a million tokens where the single GPU stops just past 256k](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/long_context_cp_scaling.png)
 
 One card stops just past 256k. Four of them take the whole million!, landing at 63.6 GB with room to spare. The sequence this guide opened with fits.
 
@@ -193,5 +219,68 @@ One card stops just past 256k. Four of them take the whole million!, landing at 
 - [Ulysses and ring attention](https://huggingface.co/blog/exploding-gradients/ulysses-ring-attention), on how the two exchanges differ and what each costs to communicate.
 - [YaRN](https://huggingface.co/papers/2309.00071), the position rescaling used in the RoPE section.
 
-### Generalized Knowledge Distillation Trainer
-https://huggingface.co/docs/trl/v1.19.0/gkd_trainer.md
+### Using Trained Models
+https://huggingface.co/docs/trl/v1.20.0/use_model.md
+
+# Use model after training
+
+Once you have trained a model using either the SFTTrainer or DPOTrainer, you will have a fine-tuned model that can be used for text generation. In this section, we'll walk through the process of loading the fine-tuned model and generating text. If you need to run an inference server with the trained model, you can explore libraries such as [`text-generation-inference`](https://github.com/huggingface/text-generation-inference).
+
+## Load and generate
+
+If you have fine-tuned a model fully, meaning without the use of PEFT you can simply load it like any other language model in transformers:
+
+```python
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_name_or_path = "Qwen/Qwen3-0.6B" #path/to/your/model/or/name/on/hub
+device = torch.accelerator.current_accelerator() if torch.accelerator.is_available() else "cpu"
+
+model = AutoModelForCausalLM.from_pretrained(model_name_or_path).to(device)
+tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
+
+inputs = tokenizer.encode("This movie was really", return_tensors="pt").to(device)
+outputs = model.generate(inputs)
+print(tokenizer.decode(outputs[0]))
+```
+
+Alternatively you can also use the pipeline:
+
+```python
+from transformers import pipeline
+
+model_name_or_path = "Qwen/Qwen3-0.6B" #path/to/your/model/or/name/on/hub
+pipe = pipeline("text-generation", model=model_name_or_path)
+print(pipe("This movie was really")[0]["generated_text"])
+```
+
+## Use adapters PEFT
+
+```python
+from peft import PeftConfig, PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+base_model_name = "Qwen/Qwen3-0.6B" #path/to/your/model/or/name/on/hub
+adapter_model_name = "path/to/my/adapter"
+
+model = AutoModelForCausalLM.from_pretrained(base_model_name)
+model = PeftModel.from_pretrained(model, adapter_model_name)
+
+tokenizer = AutoTokenizer.from_pretrained(base_model_name)
+```
+
+You can also merge the adapters into the base model so you can use the model like a normal transformers model, however the checkpoint will be significantly bigger:
+
+```python
+model = AutoModelForCausalLM.from_pretrained(base_model_name)
+model = PeftModel.from_pretrained(model, adapter_model_name)
+
+model = model.merge_and_unload()
+model.save_pretrained("merged_adapters")
+```
+
+Once you have the model loaded and either merged the adapters or keep them separately on top you can run generation as with a normal model outlined above.
+
+### DeepSpeed
+https://huggingface.co/docs/trl/v1.20.0/deepspeed_integration.md

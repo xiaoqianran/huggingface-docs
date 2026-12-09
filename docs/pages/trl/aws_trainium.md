@@ -12,7 +12,7 @@ pip install trl
 
 ## Supervised fine-tuning
 
-The [SFTTrainer](/docs/trl/v1.19.0/en/sft_trainer#trl.SFTTrainer) quick start runs as is:
+The [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer) quick start runs as is:
 
 ```python
 from datasets import load_dataset
@@ -58,9 +58,11 @@ vLLM doesn't run on Neuron, so GRPO and RLOO generate with Transformers. With th
 from datasets import load_dataset
 from trl import GRPOConfig, GRPOTrainer
 
+
 # Reward completions close to 200 characters
 def reward_len(completions, **kwargs):
     return [-abs(200 - len(completion)) / 100 for completion in completions]
+
 
 trainer = GRPOTrainer(
     model="Qwen/Qwen3-0.6B",
@@ -96,5 +98,5 @@ In this setup, SFT runs 3.6x faster on 4 NeuronCores than on 1.
 
 To restrict a run to a subset of NeuronCores, set `NEURON_RT_VISIBLE_CORES` to `0,1`, `2,3`, or `0-3`. Other combinations such as `1,2` are not supported: the Neuron runtime fails to set up collectives across them.
 
-### KTO Trainer
-https://huggingface.co/docs/trl/v1.19.0/kto_trainer.md
+### Training on AMD GPUs
+https://huggingface.co/docs/trl/v1.20.0/amd_gpus.md

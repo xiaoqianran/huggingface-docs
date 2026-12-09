@@ -16,6 +16,8 @@ Sequence lengths in the dataset can vary widely. When data is batched, sequences
 
 To reduce memory usage, it's important to truncate sequences to a reasonable length. While TRL trainers truncate sequences by default, you may want to adjust the default truncation length to better align with your specific use case.
 
+**Option: DPO**
+
 DPO truncation is controlled via `max_length`, which truncates the combined prompt+completion sequence.
 
 ![DPO truncation](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/truncation_prompt_completion.png)
@@ -30,6 +32,8 @@ training_args = DPOConfig(..., max_length=...)
 
 > [!WARNING]
 > The legacy `max_prompt_length` and `max_completion_length` parameters are now removed; instead, filter or pre-truncate overlong prompts/completions in your dataset before training.
+
+**Option: SFT**
 
 SFT truncation is applied to the input sequence via the `max_length` parameter.
 
@@ -48,6 +52,8 @@ training_args = SFTConfig(..., max_length=...)
 If `max_length` is too small, a significant portion of your tokens will be discarded and won't contribute to training. If it's too large, memory usage can spike, potentially leading to out-of-memory (OOM) errors. Without packing or padding-free, a large `max_length` may also result in inefficient training, as many tokens will be padding.
 
 To help you choose an appropriate value, we provide a utility to visualize the sequence length distribution in your dataset.
+
+[https://trl-lib-dataset-length-profiler.hf.space](https://trl-lib-dataset-length-profiler.hf.space)
 
 ## Packing
 
@@ -119,14 +125,18 @@ Padding-free batching is an alternative approach for reducing memory usage. In t
 
 ![Padding-free](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/padding-free.png)
 
+**Option: DPO**
+
 > [!WARNING]
-> Padding-free is temporarily unavailable in [DPOTrainer](/docs/trl/v1.19.0/en/bema_for_reference_model#trl.DPOTrainer): since the DPO refactor, setting `padding_free=True` warns and falls back to standard padding. It is planned to return in a future update.
+> Padding-free is temporarily unavailable in [DPOTrainer](/docs/trl/v1.20.0/en/bema_for_reference_model#trl.DPOTrainer): since the DPO refactor, setting `padding_free=True` warns and falls back to standard padding. It is planned to return in a future update.
 
 ```python
 from trl import DPOConfig
 
 training_args = DPOConfig(..., padding_free=True, model_init_kwargs={"attn_implementation": "kernels-community/flash-attn2"})
 ```
+
+**Option: SFT**
 
 ```python
 from trl import SFTConfig
@@ -148,19 +158,24 @@ training_args = SFTConfig(..., activation_offloading=True)
 
 Under the hood, activation offloading implements PyTorch's [`saved_tensors_hooks`](https://pytorch.org/tutorials/intermediate/autograd_saved_tensors_hooks_tutorial.html#hooks-for-autograd-saved-tensors) to intercept activations during the forward pass. It intelligently manages which tensors to offload based on size and context, avoiding offloading output tensors that would be inefficient. For performance optimization, it can, via a flag (which is true by default), use CUDA streams to overlap computation with CPU-GPU transfers.
 
-## Padding Sequences to a Multiple
+## Padding sequences to a multiple
 
 > [!TIP]
-> This technique is supported for **SFT** and **Reward** trainers currently.
+> This technique is supported for **SFT**, **DPO**, **KTO**, **Reward**, **GRPO**, **RLOO** and **Distillation** trainers.
 
 When enabled, this option ensures that all sequences are **padded to a multiple** of the specified value.  
 This can improve computational efficiency on some hardware by aligning sequence lengths to memory-friendly boundaries.
+The default, `"auto"`, pads to a multiple of 128 on Neuron (AWS Trainium) and with SDPA attention on H100 and B200 GPUs, and does not pad elsewhere.
+
+**Option: SFT**
 
 ```python
 from trl import SFTConfig
 
 training_args = SFTConfig(..., pad_to_multiple_of=2048)
 ```
+
+**Option: Reward**
 
 ```python
 from trl import RewardConfig
@@ -180,11 +195,21 @@ export PYTORCH_ALLOC_CONF=expandable_segments:True  # canonical name since PyTor
 > [!WARNING]
 > With vLLM sleep mode (`vllm_enable_sleep_mode=True`), vLLM only reads `PYTORCH_CUDA_ALLOC_CONF` to work around this setting, so don't set only `PYTORCH_ALLOC_CONF`.
 
+## cuDNN attention on H100 and B200 GPUs
+
+On GPUs with compute capability 9.x or 10.x (H100, H200, B200, B300), PyTorch runs `attn_implementation="sdpa"` with cuDNN by default. cuDNN keeps a few megabytes of host memory for every new sequence length and never frees them ([pytorch/pytorch#202607](https://github.com/pytorch/pytorch/issues/202607)), so host memory keeps growing when sequence lengths vary. In training, the default [`pad_to_multiple_of="auto"`](#padding-sequences-to-a-multiple) pads to a multiple of 128 on these GPUs, which bounds the number of lengths. Generation with transformers still sees a new length at every step: make PyTorch prefer another attention backend:
+
+```bash
+export TORCH_CUDNN_SDPA_DEPRIORITIZED=1
+```
+
 ## Disabling model gathering for generation in online methods
 
 When using DeepSpeed ZeRO-3, model weights are sharded across multiple GPUs. Online methods involve generating completions from the model as part of the training process. During this step, the model weights are temporarily gathered on a single GPU for generation. For very large models, this gathering can lead to OOM errors, as described in this issue: [#2250](https://github.com/huggingface/trl/issues/2250#issue-2598304204).
 
 If you encounter this issue, you can disable the gathering of model weights for generation by setting the following parameter:
+
+**Option: GRPO**
 
 ```python
 from trl import GRPOConfig
@@ -192,11 +217,15 @@ from trl import GRPOConfig
 training_args = GRPOConfig(..., ds3_gather_for_generation=False)
 ```
 
+**Option: Online DPO**
+
 ```python
 from trl.experimental.online_dpo import OnlineDPOConfig
 
 training_args = OnlineDPOConfig(..., ds3_gather_for_generation=False)
 ```
+
+**Option: RLOO**
 
 ```python
 from trl import RLOOConfig
@@ -210,11 +239,15 @@ This adjustment prevents model weights from being gathered, avoiding OOM errors,
 
 When using **vLLM** as the generation backend for online training methods, you can enable _sleep mode_ to offload vLLM parameters and cache to CPU RAM during the optimization step and reload them back to GPU VRAM when needed for weight synchronization and generation.
 
+**Option: GRPO**
+
 ```python
 from trl import GRPOConfig
 
 training_args = GRPOConfig(..., vllm_enable_sleep_mode=True)
 ```
+
+**Option: RLOO**
 
 ```python
 from trl import RLOOConfig
@@ -239,7 +272,7 @@ training_args = SFTConfig(..., activation_checkpointing=True)
 
 ### Selective activation checkpointing
 
-With [SFTTrainer](/docs/trl/v1.19.0/en/sft_trainer#trl.SFTTrainer), you can save the attention output during the forward pass instead of recomputing it in the backward pass. This recovers most of the checkpointing slowdown at long context, for one extra hidden-state-sized tensor per layer. It forces non-reentrant checkpointing.
+With [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer), you can save the attention output during the forward pass instead of recomputing it in the backward pass. This recovers most of the checkpointing slowdown at long context, for one extra hidden-state-sized tensor per layer. It forces non-reentrant checkpointing.
 
 ```python
 from trl import SFTConfig
@@ -252,3 +285,6 @@ training_args = SFTConfig(
 ```
 
 For more memory optimization techniques, see the [Transformers Performance Guide](https://huggingface.co/docs/transformers/perf_train_gpu_one#gradient-checkpointing).
+
+### Speeding Up Training
+https://huggingface.co/docs/trl/v1.20.0/speeding_up_training.md

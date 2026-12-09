@@ -2,19 +2,19 @@
 
 > The Hugging Face Hub is the reference platform for open Artificial Intelligence.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/hub/llms-full.txt) (1.7 MB), and the text of each section in:
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/hub/llms-full.txt) (1.8 MB), and the text of each section in:
 
 - [Docs](https://huggingface.co/docs/hub/llms-full/docs.txt): 2 pages, 13 KB
 - [Team & Enterprise Plans](https://huggingface.co/docs/hub/llms-full/team-enterprise-plans.txt): 18 pages, 117 KB
 - [Repositories](https://huggingface.co/docs/hub/llms-full/repositories.txt): 24 pages, 175 KB
 - [Models](https://huggingface.co/docs/hub/llms-full/models.txt): 62 pages, 357 KB
-- [Datasets](https://huggingface.co/docs/hub/llms-full/datasets.txt): 50 pages, 354 KB
-- [Spaces](https://huggingface.co/docs/hub/llms-full/spaces.txt): 50 pages, 220 KB
+- [Datasets](https://huggingface.co/docs/hub/llms-full/datasets.txt): 50 pages, 355 KB
+- [Spaces](https://huggingface.co/docs/hub/llms-full/spaces.txt): 50 pages, 222 KB
 - [Storage Buckets](https://huggingface.co/docs/hub/llms-full/storage-buckets.txt): 6 pages, 78 KB
 - [Containers](https://huggingface.co/docs/hub/llms-full/containers.txt): 2 pages, 15 KB
 - [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 114 KB
 - [Agents](https://huggingface.co/docs/hub/llms-full/agents.txt): 9 pages, 42 KB
-- [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 272 KB
+- [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 275 KB
 - [Optional](https://huggingface.co/docs/hub/llms-full/optional.txt): 4 pages, 36 KB
 
 ## Docs
@@ -240,7 +240,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Spaces ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu.md): ZeroGPU is a shared infrastructure that optimizes GPU usage for AI models and demos on Hugging Face Spaces.
 - [Spaces Dev Mode](https://huggingface.co/docs/hub/spaces-dev-mode.md): Spaces Dev Mode is a feature that eases the debugging of your application and makes iterating on Spaces faster.
 - [Spaces Disk Usage & Storage](https://huggingface.co/docs/hub/spaces-storage.md): Every Space comes with a small amount of disk storage.
-- [Spaces Custom Domain](https://huggingface.co/docs/hub/spaces-custom-domain.md): Spaces Custom Domain allows you to host your Space on a custom domain of your choosing: `yourdomain.example.com`.
+- [Spaces Custom Domain](https://huggingface.co/docs/hub/spaces-custom-domain.md): Spaces Custom Domain allows you to host your Space on a custom domain or subdomain of your choosing: `yourdomain.com` or `sub.yourdomain.io`.
 - [Spaces as MCP servers](https://huggingface.co/docs/hub/spaces-mcp-servers.md): You can expose any public Space that has a visible `MCP` badge into a callable tool that will be available in any MCP-compatible client, you can add as many Spaces as you want and without writing a…
 - [Spaces as Agent Tools](https://huggingface.co/docs/hub/spaces-agents.md): Every Gradio Space exposes a plain-text `agents.md` that coding agents (Claude Code, Codex, OpenCode, Pi, etc.) can call directly.
 - [Spaces as API Endpoints](https://huggingface.co/docs/hub/spaces-api-endpoints.md): Every Gradio Space on Hugging Face is automatically available as an API endpoint.

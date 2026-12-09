@@ -13,7 +13,7 @@ training_args = SFTConfig(
 )
 ```
 
-## Organizing Your Experiments with Run Names and Projects
+## Organizing your experiments with run names and projects
 
 By default, Trackio will generate a name to identify each run. However, we highly recommend setting a descriptive `run_name` to make it easier to organize experiments. For example:
 
@@ -33,7 +33,7 @@ You can also group related experiments by project by setting the following envir
 export TRACKIO_PROJECT="my_project"
 ```
 
-## Hosting Your Logs on 🤗 Spaces
+## Hosting your logs on 🤗 Spaces
 
 Trackio has local-first design, meaning your logs stay on your machine. If you’d like to host them and deploy a dashboard on **🤗 Spaces**, set:
 
@@ -64,5 +64,7 @@ trainer.train()
 
 will give you a hosted dashboard at https://huggingface.co/spaces/trl-lib/trackio.
 
-### Chat Templates
-https://huggingface.co/docs/trl/v1.19.0/chat_templates.md
+[https://trl-lib-trackio.hf.space/?project=trl-documentation&sidebar=hidden&runs=sft_qwen3-0.6B_capybara](https://trl-lib-trackio.hf.space/?project=trl-documentation&sidebar=hidden&runs=sft_qwen3-0.6B_capybara)
+
+### Unsloth
+https://huggingface.co/docs/trl/v1.20.0/unsloth_integration.md
