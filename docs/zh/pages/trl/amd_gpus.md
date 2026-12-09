@@ -29,5 +29,5 @@ training_args = SFTConfig(model_init_kwargs={"attn_implementation": "kernels-com
 
 具有 `use_vllm=True` 的 GRPO 和 RLOO 需要 vLLM 的 ROCm 构建，请参阅[vLLM installation guide](https://docs.vllm.ai/en/latest/getting_started/installation/gpu.html)。
 
-### 内核中心集成和使用
-https://huggingface.co/docs/trl/v1.19.0/kernels_hub.md
+### 训练超过 100 万代币
+https://huggingface.co/docs/trl/v1.20.0/long_context_training.md

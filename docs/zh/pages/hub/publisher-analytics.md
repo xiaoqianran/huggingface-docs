@@ -23,9 +23,11 @@
 
 ```bash
 curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  "https://huggingface.co/organizations/YOUR_ORG_NAME/settings/publisher-analytics/download-breakdown" \
+  "https://huggingface.co/api/organizations/YOUR_ORG_NAME/settings/publisher/analytics/export" \
   --output breakdown.csv
 ```
+
+该端点也记录在[OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/publisher/analytics/export)中。
 
 ### 响应结构
 
@@ -62,9 +64,11 @@ CSV 中的每条记录包含：- `repoType`：存储库的类型（例如“模�
 
 ```bash
 curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  "https://huggingface.co/organizations/YOUR_ORG_NAME/settings/publisher/blog-analytics/export" \
+  "https://huggingface.co/api/organizations/YOUR_ORG_NAME/settings/publisher/blog-analytics/export" \
   --output blog-analytics.csv
 ```
+
+该端点也记录在 [OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/publisher/blog-analytics/export) 中。
 
 ### 响应结构CSV 的每一行都包含一天一篇博客文章的流量。每个帖子在过去 90 天（包括当天）每天都会获取一行，如果是最近发布的，则从其发布日期开始。没有任何流量的天数包含在 `0` 值中：
 

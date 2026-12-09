@@ -178,7 +178,7 @@ https://huggingface.co/docs/hub/datasets-libraries.md
 # 图书馆
 
 数据集中心支持开源生态系统中的多个库。
-借助 [huggingface_hub Python library](/docs/huggingface_hub)，您可以轻松地在 Hub 上共享数据集。
+借助 [huggingface_hub Python library](/docs/huggingface_hub)，您可以轻松在 Hub 上共享数据集。
 我们很高兴欢迎来到该中心的一组开源库，这些库正在推动机器学习的发展。
 
 ## 库表
@@ -198,19 +198,23 @@ https://huggingface.co/docs/hub/datasets-libraries.md
 
 其他库具有用于管理数据集的集成：[Embedding Atlas](./datasets-embedding-atlas)（嵌入可视化）、[Fenic](./datasets-fenic)（语义处理）、[FiftyOne](./datasets-fiftyone)（图像可视化和管理）。
 
+编排数据集管道并将其结果发布到中心：
+
+- [Dagster & HF Datasets](https://dagster.io/docs/integrations/libraries/hf-datasets) — 用于将数据集加载为 Dagster 资产、跟踪元数据、沿袭并将处理后的数据集发布到 Hub 的集成。
+- [Apache Airflow provider for Hugging Face](https://airflow.apache.org/registry/providers/huggingface/) — 用于加载、转换和发布数据集的 Airflow 提供程序（支持 Airflow 3.0+）。
 ## 数据处理库
 
 ### 流媒体
 
 数据集流允许逐步迭代 Hugging Face 中的数据集，而无需完全下载。
-它节省了本地磁盘空间，因为数据永远不在磁盘上。它可以节省内存，因为一次仅使用数据集的一小部分。而且它还可以节省时间，因为无需在 CPU 或 GPU 工作负载之前下载数据。
+它节省了本地磁盘空间，因为数据永远不在磁盘上。它可以节省内存，因为一次仅使用数据集的一小部分。而且它还可以节省时间，因为无需在 CPU 或 GPU 工作负载之前下载数据。除了从“Hugging Face”流式传输之外，许多库还支持“返回”Hugging Face 流式传输。
+Therefore, they can run end-to-end streaming pipelines: streaming from a source and writing to Hugging Face progressively, often overlapping the download, upload, and processing steps.
 
-除了从“Hugging Face”流式传输之外，许多库还支持“返回”Hugging Face 流式传输。
-因此，他们可以运行端到端的流传输管道：从源进行流传输并逐步写入 Hugging Face，通常会重叠下载、上传和处理步骤。
+For more details on how to do streaming, check out the documentation of a library that support streaming (see table above) or the [streaming datasets](./datasets-streaming) documentation if you want to stream datasets from Hugging Face by yourself.
 
-有关如何进行流式传输的更多详细信息，请查看支持流式传输的库的文档（参见上表），或者如果您想自己从 Hugging Face 流式传输数据集，请查看 [streaming datasets](./datasets-streaming) 文档。
+### 优化的 Parquet 文件
 
-### 优化的 Parquet 文件Hugging Face 上的 Parquet 文件经过优化，可提高存储效率、加速下载和上传，并实现高效的数据集流式传输和编辑。
+Parquet files on Hugging Face are optimized to improve storage efficiency, accelerate downloads and uploads, and enable efficient dataset streaming and editing.
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-optimized-parquet-banner.png)
 
@@ -219,37 +223,37 @@ https://huggingface.co/docs/hub/datasets-libraries.md
 * [Parquet Content Defined Chunking](https://huggingface.co/blog/parquet-cdc) 针对 Hugging Face 的存储后端[Xet](https://huggingface.co/docs/hub/en/xet/index) 优化了 Parquet。由于基于块的重复数据删除，它可以加速上传和下载，并允许高效的文件编辑
 * 页面索引可在流式传输时加速过滤器并实现高效的随机访问，例如在[Dataset Viewer](https://huggingface.co/docs/dataset-viewer)
 
-有些库需要额外的参数来编写优化的 Parquet 文件，例如 `Pandas` 和 `PyArrow`：
-
-* `use_content_defined_chunking=True` 为 [deduplication](https://huggingface.co/blog/parquet-cdc) 和 [editing](./datasets-editing) 启用 Parquet 内容定义分块
+有些库需要额外的参数来编写优化的 Parquet 文件，例如 `Pandas` 和 `PyArrow`：* `use_content_defined_chunking=True` 为 [deduplication](https://huggingface.co/blog/parquet-cdc) 和 [editing](./datasets-editing) 启用 Parquet 内容定义分块
 * `write_page_index=True` 在 Parquet 元数据中包含页面索引，对于 [streaming and random access](./datasets-streaming)
 
 ## 培训库
 
-与 Hub 数据集集成以进行模型训练的训练库。下表显示了它们的流功能 - 无需先下载数据集即可进行训练的能力。|图书馆 |描述 |从集线器传输 |
+与 Hub 数据集集成以进行模型训练的训练库。下表显示了它们的流功能 - 无需先下载数据集即可进行训练的能力。
+
+|图书馆 |描述 |从集线器传输 |
 | -------- | ----------- | ---------------- |
-| [Axolotl](https://docs.axolotl.ai/docs/streaming.html) | Low-code LLM fine-tuning framework | ✅ |
-| [LlamaFactory](https://github.com/hiyouga/LLaMA-Factory) | Unified fine-tuning for 100+ LLMs | ✅ |
-| [Sentence Transformers](https://sbert.net/docs/sentence_transformer/training_overview.html) | Text embeddings and semantic similarity | ✅ |
+| [Axolotl](https://docs.axolotl.ai/docs/streaming.html) |低代码LLM微调框架| ✅ |
+| [LlamaFactory](https://github.com/hiyouga/LLaMA-Factory) | 100+ LLM 统一微调 | ✅ |
+| [Sentence Transformers](https://sbert.net/docs/sentence_transformer/training_overview.html) |文本嵌入和语义相似度 | ✅ |
 | [Transformers](https://huggingface.co/docs/transformers/trainer) | 🤗 用于微调模型的 Transformers Trainer | ✅ |
 | [TRL](https://huggingface.co/docs/trl) |通过强化学习（SFT、DPO、GRPO）培训法学硕士 | ✅ |
 | [Unsloth](https://docs.unsloth.ai) |快速 LLM 微调（加速 2 倍，内存减少 70%）| ✅ |
-| [LeRobot](https://huggingface.co/docs/lerobot/main/en/training_dataset_streaming) | Training robotics policies | ✅ |
+| [LeRobot](https://huggingface.co/docs/lerobot/main/en/training_dataset_streaming) |培训机器人政策| ✅ |
 
 ### 从集线器流式传输
 
 流式传输允许对大量数据集进行训练，而无需先下载它们。这在以下情况下很有价值：
-- Your dataset is too large to fit on disk
+- 您的数据集太大，无法容纳在磁盘上
 - 您想立即开始训练
-- 您正在使用 [HF Jobs](https://huggingface.co/docs/hub/jobs)，其中共置计算可提供更快的流传输
+- 您正在使用 [HF Jobs](https://huggingface.co/docs/hub/jobs)，其中共置计算可提供更快的流传输最近的改进使流式传输[up to 100x more efficient](https://huggingface.co/blog/streaming-datasets)具有更快的启动、预取和更好的扩展到许多工作人员的能力。
 
-最近的改进使流式传输[up to 100x more efficient](https://huggingface.co/blog/streaming-datasets)具有更快的启动、预取和更好的扩展到许多工作线程的能力。
-
-**注意：** 流式处理需要在训练参数中使用`max_steps`，因为数据集长度未知，并且使用基于缓冲区的改组。 See [streaming datasets](./datasets-streaming) for more details.
+**注意：** 流式处理需要在训练参数中使用`max_steps`，因为数据集长度未知，并且使用基于缓冲区的改组。更多详情请参见[streaming datasets](./datasets-streaming)。
 
 ### 记录到集线器
 
-一些工具可以在训练期间将训练数据流回中心：- **[Trackio](https://github.com/gradio-app/trackio)**：将训练指标实时传输到 Hub 数据集
+一些工具可以在训练期间将训练数据流回中心：
+
+- **[Trackio](https://github.com/gradio-app/trackio)**：将训练指标实时传输到 Hub 数据集
 
 ## 将数据库和工具与 Hub 集成
 
@@ -262,22 +266,22 @@ https://huggingface.co/docs/hub/datasets-libraries.md
 
 ### 从集线器加载数据
 
-如果您有一个用于处理数据的库，那么您的用户从 Hub 加载数据会很有帮助。
+如果您有一个用于处理数据的库，那么您的用户从 Hub 加载数据会很有帮助。一般来说，我们建议依靠现有的库（如 `datasets`、`pandas` 或 `polars`）来执行此操作，除非您有特定原因要实现自己的库。如果您需要对加载过程进行更多控制，可以使用 `huggingface_hub` 库，例如，它允许您从存储库下载特定的文件子集。
 
-一般来说，我们建议依靠现有的库（如 `datasets`、`pandas` 或 `polars`）来执行此操作，除非您有特定原因要实现自己的库。如果您需要对加载过程进行更多控制，可以使用 `huggingface_hub` 库，例如，它允许您从存储库下载特定的文件子集。
+您可以找到有关从 Hub [here](https://huggingface.co/docs/hub/datasets-downloading) 加载数据的更多信息。
 
-您可以找到有关从集线器[here](https://huggingface.co/docs/hub/datasets-downloading)加载数据的更多信息。#### 通过数据集查看器和 Parquet 文件集成
+#### 通过数据集查看器和 Parquet 文件集成
 
 Hub 的数据集查看器和 Parquet 转换系统提供了一种与数据集集成的标准化方法，无论其原始格式如何。该基础设施是集线器和外部库之间的可靠集成层。
 
-如果数据集尚未采用 Parquet 格式，则 Hub 会自动将每个数据集的前 5GB 转换为 Parquet 格式，以支持数据集查看器并提供一致的访问模式。这种标准化为库集成提供了多种好处：
-
-- 无论原始格式如何，一致的数据访问模式
+如果数据集尚未采用 Parquet 格式，则 Hub 会自动将每个数据集的前 5GB 转换为 Parquet 格式，以支持数据集查看器并提供一致的访问模式。这种标准化为库集成提供了多种好处：- 无论原始格式如何，一致的数据访问模式
 - 通过 Hub 的数据集查看器进行内置数据集预览和探索。数据集查看器还可以作为 iframe 嵌入到您的应用程序中，从而轻松提供丰富的数据集预览。有关嵌入查看器的更多信息，请参阅[dataset viewer embedding documentation](https://huggingface.co/docs/hub/en/datasets-viewer-embed)。
 - 针对查询优化的高效列式存储。例如，您可以使用[DuckDB](https://duckdb.org/)之类的工具来查询或过滤特定的数据子集。
 - Parquet 在机器学习和数据科学生态系统中得到了良好的支持。
 
-有关使用数据集查看器 API 的更多详细信息，请参阅 [Dataset Viewer API documentation](https://huggingface.co/docs/dataset-viewer/index)### 上传数据到Hub
+有关使用数据集查看器 API 的更多详细信息，请参阅 [Dataset Viewer API documentation](https://huggingface.co/docs/dataset-viewer/index)
+
+### 上传数据到Hub
 
 本节介绍了添加将数据上传到库中的集线器的功能的可能方法，即如何实现 `push_to_hub` 方法。
 
@@ -287,9 +291,7 @@ Hub 的数据集查看器和 Parquet 转换系统提供了一种与数据集集�
 - 使用`pandas`写入Hub
 - 使用`huggingface_hub`库和`upload_folder`方法
 
-#### 使用`datasets`库
-
-将数据推送到 Hub 的最直接方法是依赖 `datasets` 库中现有的 [⟦T60⟧](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.push_to_hub) 方法。 `push_to_hub`方法会自动处理：
+#### 使用`datasets`库将数据推送到 Hub 的最直接方法是依赖 `datasets` 库中现有的 [⟦T60⟧](https://huggingface.co/docs/datasets/main/en/package_reference/main_classes#datasets.Dataset.push_to_hub) 方法。 `push_to_hub`方法会自动处理：
 
 - 存储库的创建
 - 将数据集转换为 Parquet
@@ -312,7 +314,9 @@ ds.push_to_hub("USERNAME_OR_ORG/repo_ID")
 
 #### 依赖现有库与 Hub 的集成
 
-Polars、Pandas、Dask、Spark、DuckDB 和 Daft 都可以写入 Hugging Face Hub 存储库。更多详情请参阅上面的[Libraries table](#libraries-table)。如果您已经在代码中使用这些库之一，则添加推送到 Hub 的功能非常简单。例如，如果您有一个可以返回 Pandas DataFrame 的合成数据生成库，则以下是您需要写入 Hub 的代码：
+Polars、Pandas、Dask、Spark、DuckDB 和 Daft 都可以写入 Hugging Face Hub 存储库。更多详情请参阅上面的[Libraries table](#libraries-table)。
+
+如果您已经在代码中使用这些库之一，则添加推送到 Hub 的功能非常简单。例如，如果您有一个可以返回 Pandas DataFrame 的合成数据生成库，则以下是您需要写入 Hub 的代码：
 
 ```python
 from huggingface_hub import HfApi
@@ -327,9 +331,7 @@ hf_api.create_repo(repo_id="username/my-dataset", repo_type="dataset", exist_ok=
 df.to_parquet("hf://datasets/username/my-dataset/data.parquet")
 ```
 
-#### 使用 Huggingface_hub Python 库
-
-`huggingface_hub` Python 库提供了一种更灵活的方法来将数据上传到 Hub。该库允许您将特定文件或文件子集上传到存储库。如果您有一个大型数据集，但不想将其转换为 Parquet，想要上传特定的文件子集，或者想要对存储库结构进行更多控制，则此功能非常有用。
+#### 使用 Huggingface_hub Python 库`huggingface_hub` Python 库提供了一种更灵活的方法来将数据上传到 Hub。该库允许您将特定文件或文件子集上传到存储库。如果您有一个大型数据集，但不想将其转换为 Parquet，想要上传特定的文件子集，或者想要对存储库结构进行更多控制，则此功能非常有用。
 
 根据您的使用案例，您可以在代码中的特定点上传文件或文件夹，即当用户单击“推送到集线器”时，将注释从工具导出到集线器。例如，
 
@@ -348,9 +350,11 @@ api.upload_folder(
 
 您可以找到有关如何将数据上传到集线器[here](https://huggingface.co/docs/huggingface_hub/main/en/guides/upload)的更多信息。
 
-或者，在某些情况下，您可能希望在后台上传数据，例如每 10 分钟生成一次合成数据。在这种情况下，您可以使用 `huggingface_hub` 库的 `CommitScheduler` 类。欲了解更多详情，请参阅[scheduled uploads documentation](https://huggingface.co/docs/huggingface_hub/main/en/guides/upload#scheduled-uploads)。您可以在以下位置查看使用此方法将数据上传到 Hub 的示例：
+或者，在某些情况下，您可能希望在后台上传数据，例如每 10 分钟生成一次合成数据。在这种情况下，您可以使用 `huggingface_hub` 库的 `CommitScheduler` 类。欲了解更多详情，请参阅[scheduled uploads documentation](https://huggingface.co/docs/huggingface_hub/main/en/guides/upload#scheduled-uploads)。
 
-- [fastdata](https://github.com/AnswerDotAI/fastdata/blob/main/nbs/00_core.ipynb) 库
+您可以在以下位置查看使用此方法将数据上传到 Hub 的示例：
+
+- [fastdata](https://github.com/AnswerDotAI/fastdata/blob/main/nbs/00_core.ipynb)图书馆
 - 这个[magpie](https://huggingface.co/spaces/davanstrien/magpie/blob/fc79672c740b8d3d098378dca37c0f191c208de0/app.py#L67)演示空间
 
 ## 更多支持

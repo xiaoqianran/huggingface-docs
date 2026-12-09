@@ -8,11 +8,15 @@
 
 使用 pip 或 [uv](https://docs.astral.sh/uv/) 安装库：
 
+**选项：紫外线**
+
 uv 是一个基于 Rust 的快速 Python 包和项目管理器。安装说明请参阅[Installation](https://docs.astral.sh/uv/getting-started/installation/)。
 
 ```bash
 uv pip install trl
 ```
+
+**选项：点**
 
 ```bash
 pip install trl
@@ -34,5 +38,5 @@ pip install -e .
 pip install -e ".[dev]"
 ```
 
-### DPO 培训师
-https://huggingface.co/docs/trl/v1.19.0/dpo_trainer.md
+### 快速入门
+https://huggingface.co/docs/trl/v1.20.0/quickstart.md

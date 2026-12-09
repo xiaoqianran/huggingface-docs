@@ -85,8 +85,8 @@
       "translatedAt": "2026-12-02T04:16:03.967Z"
     },
     "hub/billing.md": {
-      "hash": "0bbd868aa4d139261a57ce8da817d3553da96b4c",
-      "translatedAt": "2026-12-03T08:54:04.990Z"
+      "hash": "b5d226b107968866e2277ef9728956c6900f6a59",
+      "translatedAt": "2026-12-09T22:16:20.002Z"
     },
     "hub/collections.md": {
       "hash": "7ba5317842dd18f262c85c4c02578ad11634e614",
@@ -193,8 +193,8 @@
       "translatedAt": "2026-11-30T20:09:25.697Z"
     },
     "hub/datasets-ingesting.md": {
-      "hash": "6f309cc0a641ced3446080d606fc3c125db48e5d",
-      "translatedAt": "2026-11-30T20:09:44.599Z"
+      "hash": "027a11d7b5a20bc37527ee33fe6b105d90dfb869",
+      "translatedAt": "2026-12-09T22:16:24.822Z"
     },
     "hub/datasets-lance.md": {
       "hash": "62ee5c43e6f422121fd4720f1fa295ce3a1802f9",
@@ -305,8 +305,8 @@
       "translatedAt": "2026-10-29T14:07:17.956Z"
     },
     "hub/enterprise-blog-articles.md": {
-      "hash": "a4a582a3db8b74b5fc7f4743330f36aa173cd492",
-      "translatedAt": "2026-12-03T08:53:57.886Z"
+      "hash": "04480904d186e3b82eed72841d436cd51218d173",
+      "translatedAt": "2026-12-09T22:16:13.263Z"
     },
     "hub/dduf.md": {
       "hash": "a7a45f4117096438b7ce51a2737a6851eba3df6c",
@@ -617,8 +617,8 @@
       "translatedAt": "2026-11-12T15:55:10.289Z"
     },
     "hub/publisher-analytics.md": {
-      "hash": "0516ed2823566dae1885c7c0a5e084385d3173da",
-      "translatedAt": "2026-12-03T08:54:12.525Z"
+      "hash": "68860ba87abdd6dd0841804e75de4b9705131af6",
+      "translatedAt": "2026-12-09T22:16:17.994Z"
     },
     "hub/repositories-github-actions.md": {
       "hash": "980f45dda4f87a98a0518427b4e3c28819404192",
@@ -665,8 +665,8 @@
       "translatedAt": "2026-11-30T20:12:49.822Z"
     },
     "hub/security-git-ssh.md": {
-      "hash": "555ad09e087abf4c41a58f797333eac037d68656",
-      "translatedAt": "2026-11-30T20:12:56.626Z"
+      "hash": "d3568f6b2a3c16bc4d24fc0cbc0373222b2b7794",
+      "translatedAt": "2026-12-09T22:16:23.504Z"
     },
     "hub/sample-factory.md": {
       "hash": "1fd5f1e9afabca892ddb8905bd028a4cef8ae457",
@@ -801,8 +801,8 @@
       "translatedAt": "2026-11-30T20:13:25.016Z"
     },
     "hub/spaces-custom-domain.md": {
-      "hash": "b34d2241cc57fc1cff7e4f2f0e2ee365e584d603",
-      "translatedAt": "2026-11-30T20:13:29.922Z"
+      "hash": "8a26d87acbb154446ec8911570fc20ea7ba6e3b8",
+      "translatedAt": "2026-12-09T22:16:22.653Z"
     },
     "hub/spaces-dependencies.md": {
       "hash": "41e914d3472b5554719558162901ffcd94e16810",
@@ -1821,16 +1821,16 @@
       "translatedAt": "2026-12-04T15:53:27.311Z"
     },
     "trl/installation.md": {
-      "hash": "79190ebb76f64713a20127da4a1df47bbc8c212d",
-      "translatedAt": "2026-12-04T15:53:31.742Z"
+      "hash": "e4544280fb58b77248647ea4f149f86c2aee6d33",
+      "translatedAt": "2026-12-09T22:16:24.165Z"
     },
     "peft/package_reference/xlora.md": {
       "hash": "13df1b13cb12ee08b19a2c86b405d4343010d146",
       "translatedAt": "2026-12-04T15:53:27.167Z"
     },
     "trl/index.md": {
-      "hash": "874ed046b22dff14ca834bcec37aea619300b340",
-      "translatedAt": "2026-12-04T15:53:30.909Z"
+      "hash": "0084cfbd9ed46272336f208dcccee1786e45d46e",
+      "translatedAt": "2026-12-09T22:16:34.891Z"
     },
     "peft/package_reference/lora.md": {
       "hash": "6b6e44558e3e37a1346af1eebeffeba112313f5c",
@@ -2137,14 +2137,18 @@
       "translatedAt": "2026-12-04T15:53:21.197Z"
     },
     "trl/amd_gpus.md": {
-      "hash": "41afdd6cd9786994116d45e729e112405a003f17",
-      "translatedAt": "2026-12-04T15:53:38.093Z"
+      "hash": "40c7b81f3fab3ab30024703da98a1364e746f6de",
+      "translatedAt": "2026-12-09T22:16:25.249Z"
+    },
+    "trl/async_distillation_trainer.md": {
+      "hash": "476597f3b7a784b25a4b22601f93e97bd20b45f2",
+      "translatedAt": "2026-12-09T22:16:58.291Z"
     }
   },
-  "updatedAt": "2026-12-08T19:27:34.871Z",
+  "updatedAt": "2026-12-09T22:16:58.291Z",
   "stats": {
-    "translated": 8,
-    "skipped": 392,
+    "translated": 10,
+    "skipped": 390,
     "failed": 0,
     "total": 400
   }

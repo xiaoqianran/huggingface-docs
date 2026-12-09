@@ -43,11 +43,11 @@ PRO 订阅为认真的用户解锁了基本功能，包括：- 公共和私人�
 在即用即付模式下，超额费用将通过您的付款方式收取。
 
 我们的客户经理可以为大批量提供额外折扣。
-请参阅[huggingface.co/pricing](https://huggingface.co/pricing#storage)查看完整的定价等级。
+请在[huggingface.co/pricing](https://huggingface.co/pricing#storage)查看完整的定价等级。
 
 ## Hub 上的计算服务
 
-我们还直接提供[Spaces](./spaces)、[Inference Endpoints](https://huggingface.co/docs/inference-endpoints/index)和[Inference Providers](https://huggingface.co/docs/inference-providers/index)的计算服务。
+我们还直接通过[Spaces](./spaces)、[Inference Endpoints](https://huggingface.co/docs/inference-endpoints/index)和[Inference Providers](https://huggingface.co/docs/inference-providers/index)提供计算服务。
 
 虽然我们的一些计算服务有免费套餐，但用户和组织可以付费访问更强大的硬件加速器。
 
@@ -69,7 +69,7 @@ Hugging Face 使用 [Stripe](https://stripe.com) 安全地处理您的付款信�
 ## 云提供商合作伙伴关系
 
 我们与[AWS](https://huggingface.co/blog/aws-partnership)、[Azure](https://huggingface.co/blog/hugging-face-endpoints-on-azure)等云提供商合作，
-[Google Cloud](https://huggingface.co/blog/llama31-on-vertex-ai) 让客户可以轻松地直接在他们选择的云中使用 Hugging Face。
+[Google Cloud](https://huggingface.co/blog/llama31-on-vertex-ai)，让客户可以轻松地直接在他们选择的云中使用 Hugging Face。
 这些解决方案和使用量由云提供商直接计费。最终，我们希望人们无论何时何地都有使用 Hugging Face 的绝佳选择
 构建机器学习驱动的产品。
 
@@ -84,6 +84,17 @@ Hugging Face 使用 [Stripe](https://stripe.com) 安全地处理您的付款信�
 
 订阅获得批准后，已存档信用卡的组织将在下一个计费周期开始时切换到云市场计费。没有信用卡备案的免费层组织通常会立即切换，因此他们的付费使用会立即通过云市场进行计费。云市场计费仅适用于组织，并取代信用卡作为组织的付款方式。当组织通过云市场计费时，无法添加积分：而是对使用情况进行计量并向您的云提供商报告。云市场帐户的链接和取消链接记录在您组织的 [audit logs](./audit-logs) 中。
 
+## 从 CLI 检查并购买积分
+
+您可以检查您的信用余额或使用[⟦T1⟧ CLI](/docs/huggingface_hub/package_reference/cli#hf-billing)创建购买链接：
+
+```bash
+hf billing credits info              # add --namespace my-org for an organization
+hf billing credits purchase-link 50  # nothing is charged until confirmed in a browser
+```
+
+在Python中，使用[⟦T2⟧](/docs/huggingface_hub/package_reference/hf_api#huggingface_hub.HfApi.get_credits)和[⟦T3⟧](/docs/huggingface_hub/package_reference/hf_api#huggingface_hub.HfApi.create_credits_purchase_link)。
+
 ## 支持常见问题解答 
 
 **问。为什么我需要添加学分？我可以用它们做什么？**
@@ -97,19 +108,19 @@ A. 积分可让您使用 HF 按量付费服务：
 - ZeroGPU：每日津贴之外的额外配额
 - 私人存储：私人存储库的额外存储
 
-如果您有 PRO、Team 或 Enterprise 订阅，则订阅中包含的积分每月都会记入，并计入相同的服务。在对任何即用即付使用量进行计费之前，它们会自动应用。
+如果您有 PRO、Team 或 Enterprise 订阅，则订阅中包含的积分每月都会记入，并计入相同的服务。在对任何即用即付使用量进行计费之前，它们会自动应用。**问。如果我用完积分会怎样？**
 
-**问。如果我用完积分会怎样？**答：一旦您的余额达到 0 美元，付费计算服务（例如作业、付费空间硬件和推理提供商）就会停止，直到添加积分为止。我们建议启用自动充值，以避免积分用完后服务中断。
+答：一旦您的余额达到 0 美元，付费计算服务（例如作业、付费空间硬件和推理提供商）就会停止，直到添加积分为止。我们建议启用自动充值，以避免积分用完后服务中断。
 
 如果未启用自动充值，当您的积分按您当前的使用情况即将用完时，即您的余额达到 0 美元的前几天，您将收到一封电子邮件警告（发送给组织的组织管理员）。该电子邮件会显示您的剩余余额以及预计可以持续多长时间。
 
-这不适用于通过 [cloud marketplace](#cloud-providers-partnerships) 计费的组织：他们的使用量是按云提供商计量的，而不是从信用中提取，因此他们不会收到低信用警告，并且他们的服务不会停止在 0 美元信用余额。
+这不适用于通过 [cloud marketplace](#cloud-providers-partnerships) 计费的组织：它们的使用量是按云提供商计量的，而不是从信用中提取，因此他们不会收到低信用警告，并且他们的服务不会停止在 0 美元信用余额。
 
 **问。我的积分会过期吗？**
 
-答：是的。购买和授予的积分都有到期日，到期后任何未使用的金额将从您的余额中删除。您的 PRO、团队或企业订阅中包含的每月积分将每月再次记入。计费仪表板（在用户或组织的设置中）中的**积分**卡会显示您的下一个余额即将到期的时间。如果您有多个余额，请将鼠标悬停在到期日期旁边的信息图标上，以查看每个购买和授予的余额及其到期日期。
+答：是的。购买和授予的积分都有到期日，到期后任何未使用的金额将从您的余额中删除。您的 PRO、团队或企业订阅中每月包含的积分将每月再次存入。计费仪表板（在用户或组织的设置中）中的**积分**卡会显示您的下一个余额即将到期的时间。如果您有多个余额，请将鼠标悬停在到期日期旁边的信息图标上，以查看每个购买和授予的余额及其到期日期。
 
-在积分到期之前，您还会收到一封电子邮件提醒（发送给组织的组织管理员）。如果启用自动充值，请记住，过期的积分会降低您的余额，并可能触发您的付款方式充值。
+在积分到期之前，您还会收到一封电子邮件提醒（发送给组织的组织管理员）。如果启用了自动充值，请记住，过期的积分会降低您的余额，并可能触发您的付款方式充值。
 
 **问。我在添加卡时遇到问题。怎么了？**
 
@@ -125,7 +136,7 @@ A. 积分可让您使用 HF 按量付费服务：
 
 **问。我需要过去发票的副本，在哪里可以找到这些？**
 
-A. 在此处查看和下载所有发票：https://huggingface.co/settings/billing/invoices。发票也通过电子邮件发送。
+答：在此处查看并下载所有发票：https://huggingface.co/settings/billing/invoices。发票也通过电子邮件发送。
 
 **问。我需要更新我帐户中的信用卡。该怎么办？**
 
@@ -140,7 +151,7 @@ A. 在此处查看和下载所有发票：https://huggingface.co/settings/billin
 答：您可以随时在此处取消订阅：https://huggingface.co/settings/billing/subscription。 
 请通过 billing@huggingface.co 向我们发送您的反馈。
 
-**问。我的组织有团队或企业订阅，我需要更新席位数。我该怎么做？**A. 席位数量将在续订时自动调整，以反映上一时期组织成员数量的任何增加。由于是固定费用订阅，因此无需在当月或当年更新订阅的席位数。
+**问。我的组织有团队或企业订阅，我需要更新席位数。我该怎么做？**A. The number of seats will automatically be adjusted at the time of the subscription renewal to reflect any increases in the number of members in the organization during the previous period.由于是固定费用订阅，因此无需在当月或当年更新订阅的席位数。
 
 ### 适度
 https://huggingface.co/docs/hub/moderation.md
