@@ -320,5 +320,5 @@ Dataset v3.0 provides significant improvements for large datasets:
 - **Scalable processing**: Handles millions of episodes efficiently
 - **Storage optimization**: Reduced file count and improved compression
 
-### Language columns and recipes
-https://huggingface.co/docs/lerobot/v0.7.0/language_and_recipes.md
+### Feetech Motor Firmware Update
+https://huggingface.co/docs/lerobot/v0.7.1/feetech.md

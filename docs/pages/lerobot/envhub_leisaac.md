@@ -1,5 +1,11 @@
 # LeIsaac × LeRobot EnvHub
 
+  **Deprecated.** This page was written for LeRobot 0.4 and Isaac Lab on Python
+  3.11 (`lerobot==0.4.1` below), which requires Python 3.11, while LeRobot
+  requires Python 3.12 or newer since 0.5. It also predates [EnvHub](./envhub)
+  environments that can be served and driven as a sim robot. An updated version
+  is in progress.
+
 LeRobot EnvHub now supports **imitation learning in simulation** with LeIsaac.
 Spin up everyday manipulation tasks, teleoperate the robot, collect demos, push them to the Hub, and train policies in LeRobot — all in one loop.
 
@@ -285,5 +291,23 @@ env.initialize()
 # other operation with env...
 ```
 
-### Long-WAM
-https://huggingface.co/docs/lerobot/v0.7.0/longwam.md
+### Paper
+https://huggingface.co/docs/lerobot/v0.7.1/policy_act_README.md
+
+## Paper
+
+https://tonyzhaozh.github.io/aloha
+
+## Citation
+
+```bibtex
+@article{zhao2023learning,
+  title={Learning fine-grained bimanual manipulation with low-cost hardware},
+  author={Zhao, Tony Z and Kumar, Vikash and Levine, Sergey and Finn, Chelsea},
+  journal={arXiv preprint arXiv:2304.13705},
+  year={2023}
+}
+```
+
+### HopeJR
+https://huggingface.co/docs/lerobot/v0.7.1/hope_jr.md

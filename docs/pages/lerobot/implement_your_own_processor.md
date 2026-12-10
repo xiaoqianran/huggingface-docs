@@ -179,6 +179,20 @@ def transform_features(self, features: dict[str, PolicyFeature]) -> dict[str, Po
 - Always return the modified features dictionary
 - Document transformations clearly in the docstring
 
+### Loading custom processor code
+
+External step imports and custom tokenizer code require caller consent, including for local checkpoints. Resolved classes must inherit from `ProcessorStep`; saved configs and already loaded modules cannot grant consent. For policy CLIs, use `--policy.trust_remote_code=true`, independently of `--env.trust_remote_code=true`. Reward models use `--reward_model.trust_remote_code=true`, also defaulting to false and requiring fresh caller consent when reloading a checkpoint.
+
+Hub tokenizer and processor names support `repo@revision` (for example, `org/tokenizer@<commit-sha>`), including policy-specific loaders such as FineART, WALL-X and GR00T. Assets and custom code use the selected revision; use a full commit SHA for immutable pins. Existing local paths are used unchanged. The model checkpoint and each separate tokenizer repository need their own pins. Existing dedicated revision options remain supported, with an embedded `@revision` taking precedence.
+
+```python
+processor = PolicyProcessorPipeline.from_pretrained(
+    "user/policy", config_filename="policy_preprocessor.json", trust_remote_code=True,
+)
+```
+
+The same opt-in is available on `from_config`, `make_pre_post_processors`, and `PreTrainedConfig.from_pretrained`. Review the code and pin its revision before opting in. PI0-FAST requires consent for its FAST tokenizer.
+
 ### Using overrides
 
 You can override step parameters at load-time using `overrides`. This is handy for non-serializable objects or site-specific settings. It works both in policy factories and with `DataProcessorPipeline.from_pretrained(...)`.
@@ -274,42 +288,5 @@ Key principles for robust processors:
 
 Start simple, test thoroughly, and ensure your processors work seamlessly across different hardware configurations!
 
-### Paper
-https://huggingface.co/docs/lerobot/v0.7.0/policy_diffusion_README.md
-
-## Paper
-
-https://diffusion-policy.cs.columbia.edu
-
-## Training
-
-The reference implementation maintains an exponential moving average (EMA) of the policy weights during training and evaluates the EMA weights. To reproduce this behavior, enable the trainer's EMA:
-
-```bash
-lerobot-train \
-  --policy.type=diffusion \
-  --ema.type=warmup \
-  ...
-```
-
-Checkpoints then contain a directly loadable copy of the EMA weights next to the live ones, e.g. for evaluation:
-
-```bash
-lerobot-eval --policy.path=outputs/train/.../checkpoints/last/pretrained_model_ema ...
-```
-
-The `warmup` type (`--ema.inv_gamma`, `--ema.power`, ...) uses the reference implementation's values. Other types are a constant decay (`--ema.type=constant --ema.decay=0.99`, as in openpi's pi0/pi05 training) and the EDM2 power function (`--ema.type=power --ema.sigma_rel=0.1`).
-
-## Citation
-
-```bibtex
-@article{chi2024diffusionpolicy,
-	author = {Cheng Chi and Zhenjia Xu and Siyuan Feng and Eric Cousineau and Yilun Du and Benjamin Burchfiel and Russ Tedrake and Shuran Song},
-	title ={Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
-	journal = {The International Journal of Robotics Research},
-	year = {2024},
-}
-```
-
-### NVIDIA IsaacLab Arena & LeRobot
-https://huggingface.co/docs/lerobot/v0.7.0/envhub_isaaclab_arena.md
+### RoboMME
+https://huggingface.co/docs/lerobot/v0.7.1/robomme.md

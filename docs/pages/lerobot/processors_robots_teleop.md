@@ -150,5 +150,47 @@ Pick what you want to use for your policy action and observation space and confi
 
 Thats it! We hope this guide helps you get started with customizing your robot pipelines, If you run into any issues at any point, jump into our [Discord community](https://discord.com/invite/s3KuuzsPFb) for support.
 
-### Imitation Learning on Real-World Robots
-https://huggingface.co/docs/lerobot/v0.7.0/il_robots.md
+### Paper
+https://huggingface.co/docs/lerobot/v0.7.1/policy_lawam_README.md
+
+## Paper
+
+https://arxiv.org/abs/2606.15768
+
+## Project
+
+Project page: https://rlinf.github.io/LaWAM/
+
+Code: https://github.com/RLinf/LaWAM
+
+Released checkpoints: https://huggingface.co/collections/jialei02/lawam-checkpoints
+
+## LIBERO Benchmark
+
+Released LIBERO SFT checkpoint, 50 episodes per task, using MuJoCo 3.3.2:
+
+LIBERO benchmark success rates are sensitive to the MuJoCo simulator version. Newer MuJoCo releases can materially reduce measured LIBERO success rates, including for policies beyond LaWAM. This is an evaluation-environment compatibility issue rather than a LaWAM adapter issue; use `mujoco==3.3.2` to reproduce the released LaWAM LIBERO and paper results exactly.
+
+| Suite            | Successes | Episodes | Success rate |
+| ---------------- | --------: | -------: | -----------: |
+| `libero_spatial` |       492 |      500 |        98.4% |
+| `libero_object`  |       498 |      500 |        99.6% |
+| `libero_goal`    |       490 |      500 |        98.0% |
+| `libero_10`      |       490 |      500 |        98.0% |
+| `overall`        |      1970 |     2000 |        98.5% |
+
+## Citation
+
+```bibtex
+@misc{chen2026lawam,
+  title = {LaWAM: Latent World Action Models for Efficient Dynamics-Aware Robot Policies},
+  author = {Chen, Jialei and Wang, Kai and Chen, Kang and Chen, Shuaihang and Gao, Feng and Tang, Wenhao and Li, Zhiyuan and Liu, Weilin and Yao, Zhuyu and Li, Boxun and Xu, Yuanbo and Yu, Chao},
+  journal = {arXiv preprint arXiv:2606.15768},
+  year = {2026},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.RO},
+}
+```
+
+### VLA-JEPA
+https://huggingface.co/docs/lerobot/v0.7.1/policy_vla_jepa_README.md

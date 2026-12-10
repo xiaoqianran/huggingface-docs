@@ -2,74 +2,69 @@
 
 > The `huggingface_hub` library allows you to interact with the Hugging Face Hub, a machine learning platform for creators and collaborators.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/huggingface_hub/v2.6.0/llms-full.txt) (1.8 MB), and the text of each section in:
-
-- [Get started](https://huggingface.co/docs/huggingface_hub/v2.6.0/llms-full/get-started.txt): 3 pages, 18 KB
-- [How-to guides](https://huggingface.co/docs/huggingface_hub/v2.6.0/llms-full/how-to-guides.txt): 20 pages, 475 KB
-- [Conceptual guides](https://huggingface.co/docs/huggingface_hub/v2.6.0/llms-full/conceptual-guides.txt): 4 pages, 51 KB
-- [Reference](https://huggingface.co/docs/huggingface_hub/v2.6.0/llms-full/reference.txt): 26 pages, 1.3 MB
+Each page below links to its Markdown. The text of every page is in files that each fit in one fetch: [llms-full.txt](https://huggingface.co/docs/huggingface_hub/v2.7.0/llms-full.txt) lists them, and the pages each one holds.
 
 ## Get started
 
-- [Home](https://huggingface.co/docs/huggingface_hub/v2.6.0/index.md): The `huggingface_hub` library allows you to interact with the Hugging Face Hub, a machine learning platform for creators and collaborators.
-- [Quickstart](https://huggingface.co/docs/huggingface_hub/v2.6.0/quick-start.md): The Hugging Face Hub is the go-to place for sharing machine learning models, demos, datasets, and metrics.
-- [Installation](https://huggingface.co/docs/huggingface_hub/v2.6.0/installation.md): Before you start, you will need to set up your environment by installing the appropriate packages.
+- [Home](https://huggingface.co/docs/huggingface_hub/v2.7.0/index.md): The `huggingface_hub` library allows you to interact with the Hugging Face Hub, a machine learning platform for creators and collaborators.
+- [Quickstart](https://huggingface.co/docs/huggingface_hub/v2.7.0/quick-start.md): The Hugging Face Hub is the go-to place for sharing machine learning models, demos, datasets, and metrics.
+- [Installation](https://huggingface.co/docs/huggingface_hub/v2.7.0/installation.md): Before you start, you will need to set up your environment by installing the appropriate packages.
 
 ## How-to guides
 
-- [Overview](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/overview.md): In this section, you will find practical guides to help you achieve a specific goal.
-- [Download files](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/download.md): The `huggingface_hub` library provides functions to download files from the repositories stored on the Hub.
-- [Upload files](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/upload.md): Sharing your files and work is an important aspect of the Hub.
-- [Buckets](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/buckets.md): Buckets provide S3-like object storage on Hugging Face, powered by the Xet storage backend.
-- [Use the CLI](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/cli.md): The `huggingface_hub` Python package comes with a built-in CLI called `hf`.
-- [Create a CLI extension](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/cli-extensions.md): The `hf` CLI supports extensions, custom commands provided by the community that integrate seamlessly into the CLI.
-- [HfFileSystem](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/hf_file_system.md): In addition to the HfApi, the `huggingface_hub` library provides HfFileSystem, a pythonic fsspec-compatible file interface to the Hugging Face Hub.
-- [Repository](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/repository.md): The Hugging Face Hub is a collection of git repositories.
-- [Search](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/search.md): In this tutorial, you will learn how to search models, datasets and spaces on the Hub using `huggingface_hub`.
-- [Inference](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/inference.md): Inference is the process of using a trained model to make predictions on new data.
-- [Inference Endpoints](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/inference_endpoints.md): Inference Endpoints provides a secure production solution to easily deploy any `transformers`, `sentence-transformers`, and `diffusers` models on a dedicated and autoscaling infrastructure managed by…
-- [Jobs](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/jobs.md): The Hugging Face Hub provides compute for AI and data workflows via Jobs.
-- [Sandboxes](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/sandbox.md): A sandbox is an isolated cloud machine you can spin up in seconds, run commands in with live-streamed output, and move files in and out of — all from Python or the CLI.
-- [Community Tab](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/community.md): The `huggingface_hub` library provides a Python interface to interact with Pull Requests and Discussions on the Hub.
-- [Collections](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/collections.md): A collection is a group of related items on the Hub (models, datasets, Spaces, papers, collections, buckets) that are organized together on the same page.
-- [Cache](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/manage-cache.md): `huggingface_hub` uses a local file-based cache to store individual files downloaded from the Hub and avoid downloading unchanged files again when a repo gets updated.
-- [Model Cards](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/model-cards.md): The `huggingface_hub` library provides a Python interface to create, share, and update Model Cards.
-- [Manage your Space](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/manage-spaces.md): In this guide, we will see how to manage your Space runtime (secrets, hardware, and volumes) using `huggingface_hub`.
-- [Integrate a library](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/integrations.md): The Hugging Face Hub makes hosting and sharing models with the community easy.
-- [Webhooks](https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/webhooks.md): Webhooks are a foundation for MLOps-related features.
+- [Overview](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/overview.md): In this section, you will find practical guides to help you achieve a specific goal.
+- [Download files](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/download.md): The `huggingface_hub` library provides functions to download files from the repositories stored on the Hub.
+- [Upload files](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/upload.md): Sharing your files and work is an important aspect of the Hub.
+- [Buckets](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/buckets.md): Buckets provide S3-like object storage on Hugging Face, powered by the Xet storage backend.
+- [Use the CLI](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/cli.md): The `huggingface_hub` Python package comes with a built-in CLI called `hf`.
+- [Create a CLI extension](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/cli-extensions.md): The `hf` CLI supports extensions, custom commands provided by the community that integrate seamlessly into the CLI.
+- [HfFileSystem](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/hf_file_system.md): In addition to the HfApi, the `huggingface_hub` library provides HfFileSystem, a pythonic fsspec-compatible file interface to the Hugging Face Hub.
+- [Repository](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/repository.md): The Hugging Face Hub is a collection of git repositories.
+- [Search](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/search.md): In this tutorial, you will learn how to search models, datasets and spaces on the Hub using `huggingface_hub`.
+- [Inference](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/inference.md): Inference is the process of using a trained model to make predictions on new data.
+- [Inference Endpoints](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/inference_endpoints.md): Inference Endpoints provides a secure production solution to easily deploy any `transformers`, `sentence-transformers`, and `diffusers` models on a dedicated and autoscaling infrastructure managed by…
+- [Jobs](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/jobs.md): The Hugging Face Hub provides compute for AI and data workflows via Jobs.
+- [Sandboxes](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/sandbox.md): A sandbox is an isolated cloud machine you can spin up in seconds, run commands in with live-streamed output, and move files in and out of — all from Python or the CLI.
+- [Community Tab](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/community.md): The `huggingface_hub` library provides a Python interface to interact with Pull Requests and Discussions on the Hub.
+- [Collections](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/collections.md): A collection is a group of related items on the Hub (models, datasets, Spaces, papers, collections, buckets) that are organized together on the same page.
+- [Cache](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/manage-cache.md): `huggingface_hub` uses a local file-based cache to store individual files downloaded from the Hub and avoid downloading unchanged files again when a repo gets updated.
+- [Model Cards](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/model-cards.md): The `huggingface_hub` library provides a Python interface to create, share, and update Model Cards.
+- [Manage your Space](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/manage-spaces.md): In this guide, we will see how to manage your Space runtime (secrets, hardware, and volumes) using `huggingface_hub`.
+- [Integrate a library](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/integrations.md): The Hugging Face Hub makes hosting and sharing models with the community easy.
+- [Webhooks](https://huggingface.co/docs/huggingface_hub/v2.7.0/guides/webhooks.md): Webhooks are a foundation for MLOps-related features.
 
 ## Conceptual guides
 
-- [Git vs HTTP paradigm](https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/git_vs_http.md): The `huggingface_hub` library is a library for interacting with the Hugging Face Hub, which is a collection of git-based repositories (models, datasets or Spaces).
-- [Sandboxes under the hood](https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/sandbox.md): This guide explains how Sandboxes work internally, and why they are built the way they are and what their limitations are.
-- [Migrating to huggingface_hub v2.0](https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/migration_v2.md): `huggingface_hub` v2.0 replaces its HTTP dependency with `httpx2` and removes deprecated 1.x APIs.
-- [Migrating to huggingface_hub v1.0](https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/migration.md): The v1.0 release is a major milestone for the `huggingface_hub` library.
+- [Git vs HTTP paradigm](https://huggingface.co/docs/huggingface_hub/v2.7.0/concepts/git_vs_http.md): The `huggingface_hub` library is a library for interacting with the Hugging Face Hub, which is a collection of git-based repositories (models, datasets or Spaces).
+- [Sandboxes under the hood](https://huggingface.co/docs/huggingface_hub/v2.7.0/concepts/sandbox.md): This guide explains how Sandboxes work internally, and why they are built the way they are and what their limitations are.
+- [Migrating to huggingface_hub v2.0](https://huggingface.co/docs/huggingface_hub/v2.7.0/concepts/migration_v2.md): `huggingface_hub` v2.0 replaces its HTTP dependency with `httpx2` and removes deprecated 1.x APIs.
+- [Migrating to huggingface_hub v1.0](https://huggingface.co/docs/huggingface_hub/v2.7.0/concepts/migration.md): The v1.0 release is a major milestone for the `huggingface_hub` library.
 
 ## Reference
 
-- [Overview](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/overview.md): This section contains an exhaustive and technical description of `huggingface_hub` classes and methods.
-- [Authentication](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/authentication.md): The `huggingface_hub` library allows users to programmatically manage authentication to the Hub.
-- [Environment variables](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/environment_variables.md): `huggingface_hub` can be configured using environment variables.
-- [Hugging Face Hub API](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/hf_api.md): Below is the documentation for the `HfApi` class, which serves as a Python wrapper for the Hugging Face Hub's API.
-- [CLI](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cli.md): Hugging Face Hub CLI
-- [Downloading files](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/file_download.md): Parameters:
-- [Mixins & serialization methods](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/mixins.md): The `huggingface_hub` library offers a range of mixins that can be used as a parent class for your objects, in order to provide simple uploading and downloading functions.
-- [Inference Types](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/inference_types.md): This page lists the types (e.g. dataclasses) available for each task supported on the Hugging Face Hub.
-- [Inference Client](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/inference_client.md): Inference is the process of using a trained model to make predictions on new data.
-- [Inference Endpoints](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/inference_endpoints.md): Inference Endpoints provides a secure production solution to easily deploy models on a dedicated and autoscaling infrastructure managed by Hugging Face.
-- [MCP Client](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/mcp.md): The `huggingface_hub` library now includes an MCPClient, designed to empower Large Language Models (LLMs) with the ability to interact with external Tools via the Model Context Protocol (MCP).
-- [HfFileSystem](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/hf_file_system.md): The `HfFileSystem` class provides a pythonic file interface to the Hugging Face Hub based on `fsspec`.
-- [HF URIs](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/hf_uris.md): A HF URI is a URI-like string that identifies a location on the Hugging Face Hub.
-- [Utilities](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/utilities.md): The `huggingface_hub` package exposes a `logging` utility to control the logging level of the package itself.
-- [Discussions and Pull Requests](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/community.md): Check the HfApi documentation page for the reference of methods enabling interaction with Pull Requests and Discussions on the Hub.
-- [Cache-system reference](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cache.md): The caching system was updated in v0.8.0 to become the central cache-system shared across libraries that depend on the Hub.
-- [Repo Cards and Repo Card Data](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cards.md): The huggingface_hub library provides a Python interface to create, share, and update Model/Dataset Cards.
-- [Space runtime](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/space_runtime.md): Check the HfApi documentation page for the reference of methods to manage your Space on the Hub.
-- [Collections](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/collections.md): Check out the HfApi documentation page for the reference of methods to manage your Space on the Hub.
-- [TensorBoard logger](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/tensorboard.md): TensorBoard is a visualization toolkit for machine learning experimentation.
-- [Webhooks server](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/webhooks_server.md): Webhooks are a foundation for MLOps-related features.
-- [Serialization](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/serialization.md): `huggingface_hub` provides helpers to save and load ML model weights in a standardized way.
-- [Strict dataclasses](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/dataclasses.md): The `huggingface_hub` package provides a utility to create strict dataclasses.
-- [OAuth](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/oauth.md): OAuth is an open standard for access delegation, commonly used to grant applications limited access to a user's information without exposing their credentials.
-- [Jobs](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/jobs.md): Check the HfApi documentation page for the reference of methods to manage your Jobs on the Hub.
-- [Sandboxes](https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/sandbox.md): Check out the Sandboxes guide to learn how to use them.
+- [Overview](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/overview.md): This section contains an exhaustive and technical description of `huggingface_hub` classes and methods.
+- [Authentication](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/authentication.md): The `huggingface_hub` library allows users to programmatically manage authentication to the Hub.
+- [Environment variables](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/environment_variables.md): `huggingface_hub` can be configured using environment variables.
+- [Hugging Face Hub API](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/hf_api.md): Below is the documentation for the `HfApi` class, which serves as a Python wrapper for the Hugging Face Hub's API.
+- [CLI](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/cli.md): Hugging Face Hub CLI
+- [Downloading files](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/file_download.md): Parameters:
+- [Mixins & serialization methods](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/mixins.md): The `huggingface_hub` library offers a range of mixins that can be used as a parent class for your objects, in order to provide simple uploading and downloading functions.
+- [Inference Types](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/inference_types.md): This page lists the types (e.g. dataclasses) available for each task supported on the Hugging Face Hub.
+- [Inference Client](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/inference_client.md): Inference is the process of using a trained model to make predictions on new data.
+- [Inference Endpoints](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/inference_endpoints.md): Inference Endpoints provides a secure production solution to easily deploy models on a dedicated and autoscaling infrastructure managed by Hugging Face.
+- [MCP Client](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/mcp.md): The `huggingface_hub` library now includes an MCPClient, designed to empower Large Language Models (LLMs) with the ability to interact with external Tools via the Model Context Protocol (MCP).
+- [HfFileSystem](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/hf_file_system.md): The `HfFileSystem` class provides a pythonic file interface to the Hugging Face Hub based on `fsspec`.
+- [HF URIs](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/hf_uris.md): A HF URI is a URI-like string that identifies a location on the Hugging Face Hub.
+- [Utilities](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/utilities.md): The `huggingface_hub` package exposes a `logging` utility to control the logging level of the package itself.
+- [Discussions and Pull Requests](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/community.md): Check the HfApi documentation page for the reference of methods enabling interaction with Pull Requests and Discussions on the Hub.
+- [Cache-system reference](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/cache.md): The caching system was updated in v0.8.0 to become the central cache-system shared across libraries that depend on the Hub.
+- [Repo Cards and Repo Card Data](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/cards.md): The huggingface_hub library provides a Python interface to create, share, and update Model/Dataset Cards.
+- [Space runtime](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/space_runtime.md): Check the HfApi documentation page for the reference of methods to manage your Space on the Hub.
+- [Collections](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/collections.md): Check out the HfApi documentation page for the reference of methods to manage your Space on the Hub.
+- [TensorBoard logger](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/tensorboard.md): TensorBoard is a visualization toolkit for machine learning experimentation.
+- [Webhooks server](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/webhooks_server.md): Webhooks are a foundation for MLOps-related features.
+- [Serialization](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/serialization.md): `huggingface_hub` provides helpers to save and load ML model weights in a standardized way.
+- [Strict dataclasses](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/dataclasses.md): The `huggingface_hub` package provides a utility to create strict dataclasses.
+- [OAuth](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/oauth.md): OAuth is an open standard for access delegation, commonly used to grant applications limited access to a user's information without exposing their credentials.
+- [Jobs](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/jobs.md): Check the HfApi documentation page for the reference of methods to manage your Jobs on the Hub.
+- [Sandboxes](https://huggingface.co/docs/huggingface_hub/v2.7.0/package_reference/sandbox.md): Check out the Sandboxes guide to learn how to use them.

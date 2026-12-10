@@ -213,5 +213,5 @@ These results are consistent with the [original results](https://github.com/Phys
 | ------------------ | -------------- | ------------- | ----------- | --------- | --------- |
 | **Pi0.5 (OpenPI)** | 98.8           | 98.2          | 98.0        | 92.4      | **96.85** |
 
-### Training Dataset Streaming
-https://huggingface.co/docs/lerobot/v0.7.0/training_dataset_streaming.md
+### Porting Large Datasets to LeRobot Dataset v3.0
+https://huggingface.co/docs/lerobot/v0.7.1/porting_datasets_v3.md

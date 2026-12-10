@@ -163,5 +163,5 @@ the task string as low-level supervision when available and otherwise leaves the
 sample unchanged. For an annotated sample, if no recipe branch applies and no
 task fallback exists, rendering returns `None`, allowing a loader to retry another sample.
 
-### OpenGalaxea G0.5
-https://huggingface.co/docs/lerobot/v0.7.0/g05.md
+### TOPReward
+https://huggingface.co/docs/lerobot/v0.7.1/topreward.md

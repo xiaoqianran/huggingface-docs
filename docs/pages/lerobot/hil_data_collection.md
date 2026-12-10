@@ -293,5 +293,5 @@ This HIL data collection approach builds on ideas from interactive imitation lea
 }
 ```
 
-### RoboCasa365
-https://huggingface.co/docs/lerobot/v0.7.0/robocasa.md
+### Remote Inference
+https://huggingface.co/docs/lerobot/v0.7.1/remote_inference.md

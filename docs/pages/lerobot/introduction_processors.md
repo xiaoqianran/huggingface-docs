@@ -317,5 +317,5 @@ Processors solve the data translation problem in robotics by providing:
 
 The key insight: `RobotProcessorPipeline` handles unbatched robot hardware data, while `PolicyProcessorPipeline` handles batched model data. Choose the right tool for your data structure!
 
-### PyTorch accelerators
-https://huggingface.co/docs/lerobot/v0.7.0/torch_accelerators.md
+### ROBOMETER
+https://huggingface.co/docs/lerobot/v0.7.1/robometer.md

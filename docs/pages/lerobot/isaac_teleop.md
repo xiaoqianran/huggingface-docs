@@ -396,5 +396,5 @@ NVIDIA Isaac Teleop documentation ([docs home](https://nvidia.github.io/IsaacCap
   the [CloudXR SDK docs](https://docs.nvidia.com/cloudxr-sdk) — supported platforms, GPUs,
   CloudXR/OpenXR runtime versions, and headsets.
 
-### LeIsaac × LeRobot EnvHub
-https://huggingface.co/docs/lerobot/v0.7.0/envhub_leisaac.md
+### Third-Party Robots & Teleoperators
+https://huggingface.co/docs/lerobot/v0.7.1/third_party_robots.md

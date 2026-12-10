@@ -38,5 +38,5 @@ educational use in accordance with
 [Ai2's Responsible Use Guidelines](https://allenai.org/responsible-use),
 consistent with [allenai/molmoact2](https://github.com/allenai/molmoact2).
 
-### Human-In-the-Loop Data Collection
-https://huggingface.co/docs/lerobot/v0.7.0/hil_data_collection.md
+### Video encoding parameters
+https://huggingface.co/docs/lerobot/v0.7.1/video_encoding_parameters.md

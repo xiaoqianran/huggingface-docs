@@ -99,5 +99,5 @@ Once you have submitted your PR and completed a peer review, a member of the LeR
 
 Thank you for contributing to LeRobot!
 
-### Introduction to Processors
-https://huggingface.co/docs/lerobot/v0.7.0/introduction_processors.md
+### VLABench
+https://huggingface.co/docs/lerobot/v0.7.1/vlabench.md

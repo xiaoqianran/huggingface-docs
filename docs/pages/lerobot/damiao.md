@@ -164,5 +164,5 @@ If motors were configured with timeout=0, they won't respond to commands. Use Da
 ip -d link show can0 | grep fd
 ```
 
-### Multitask DiT Policy
-https://huggingface.co/docs/lerobot/v0.7.0/policy_multi_task_dit_README.md
+### Cosmos3
+https://huggingface.co/docs/lerobot/v0.7.1/cosmos3.md

@@ -323,5 +323,5 @@ Follower motor directions are selected internally from the motor family. The lea
 
 For assembly, wiring, and hardware-specific diagnostics, see the Seeed Studio guides for [B601-DM](https://wiki.seeedstudio.com/rebot_arm_b601_dm_lerobot/) and [B601-RS](https://wiki.seeedstudio.com/rebot_arm_b601_rs_lerobot/).
 
-### Video encoding parameters
-https://huggingface.co/docs/lerobot/v0.7.0/video_encoding_parameters.md
+### OpenArm
+https://huggingface.co/docs/lerobot/v0.7.1/openarm.md

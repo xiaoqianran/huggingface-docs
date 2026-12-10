@@ -132,5 +132,5 @@ lerobot-train \
 - Inspect the dataset task descriptions and the `info["is_success"]` keys when writing post-processing or logging so your success metrics line up with the benchmark.
 - Adjust `batch_size`, `steps`, and `env_eval_freq` to match your compute budget.
 
-### Multi-GPU Training
-https://huggingface.co/docs/lerobot/v0.7.0/multi_gpu_training.md
+### HIL-SERL Real Robot Training Workflow Guide
+https://huggingface.co/docs/lerobot/v0.7.1/hilserl.md

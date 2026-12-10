@@ -107,5 +107,5 @@ lerobot-train \
 
 The released checkpoint [`lerobot/smolvla_robocerebra`](https://huggingface.co/lerobot/smolvla_robocerebra) was trained on `lerobot/robocerebra_unified` and evaluated with the command in the [Evaluation](#evaluation) section. CI runs the same command with `--eval.n_episodes=1` as a smoke test on every PR touching the benchmark.
 
-### Using Dataset Tools
-https://huggingface.co/docs/lerobot/v0.7.0/using_dataset_tools.md
+### Parameter efficient fine-tuning with 🤗 PEFT
+https://huggingface.co/docs/lerobot/v0.7.1/peft_training.md

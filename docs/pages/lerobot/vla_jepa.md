@@ -259,5 +259,5 @@ If you want to change `world_model_num_views` to a value other than 2, load the 
 
 Weights are distributed under the license terms of the original [ginwind/VLA-JEPA](https://huggingface.co/ginwind/VLA-JEPA) repository (**Apache 2.0 License**). The LeRobot integration code follows the **Apache 2.0 License**.
 
-### 🤗 LeRobot Notebooks
-https://huggingface.co/docs/lerobot/v0.7.0/notebooks.md
+### Bring Your Own Hardware
+https://huggingface.co/docs/lerobot/v0.7.1/integrate_hardware.md

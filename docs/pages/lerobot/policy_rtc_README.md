@@ -37,5 +37,5 @@ If you use Real-Time Chunking in your work, please cite:
 
 This implementation follows the **Apache 2.0 License**, consistent with the LeRobot project.
 
-### Action Representations
-https://huggingface.co/docs/lerobot/v0.7.0/action_representations.md
+### Multi-GPU Training
+https://huggingface.co/docs/lerobot/v0.7.1/multi_gpu_training.md

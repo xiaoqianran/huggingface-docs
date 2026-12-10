@@ -230,5 +230,5 @@ A typical training preprocessor might chain: `raw absolute joint actions → rel
 - [Introduction to Processors](./introduction_processors) - How processor pipelines work in LeRobot.
 - [`examples/so100_to_so100_EE/`](https://github.com/huggingface/lerobot/tree/main/examples/so100_to_so100_EE) - Complete example of recording and evaluating with EE-space actions.
 
-### π₀ (Pi0)
-https://huggingface.co/docs/lerobot/v0.7.0/pi0.md
+### Environment Processors
+https://huggingface.co/docs/lerobot/v0.7.1/env_processor.md

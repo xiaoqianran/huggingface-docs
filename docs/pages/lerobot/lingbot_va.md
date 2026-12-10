@@ -202,5 +202,5 @@ These are the defaults of `LingBotVAConfig`; override any of them via `--policy.
 LingBot-VA is released under Apache-2.0. See the
 [upstream repository](https://github.com/Robbyant/lingbot-va).
 
-### OMX
-https://huggingface.co/docs/lerobot/v0.7.0/omx.md
+### Adding a Mobile Robot
+https://huggingface.co/docs/lerobot/v0.7.1/integrate_mobile_robot.md

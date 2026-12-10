@@ -359,5 +359,5 @@ lerobot-edit-dataset \
 
 There is also a tool for adding features to a dataset that is not yet covered in `lerobot-edit-dataset`.
 
-### SARM: Stage-Aware Reward Modeling
-https://huggingface.co/docs/lerobot/v0.7.0/sarm.md
+### Introduction to Processors
+https://huggingface.co/docs/lerobot/v0.7.1/introduction_processors.md

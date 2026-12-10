@@ -238,5 +238,5 @@ See `examples/rtc/eval_dataset.py` for a complete example of offline RTC visuali
 - [Training-Time Action Conditioning](https://arxiv.org/abs/2512.05964) - Efficient RTC with clean-prefix conditioning during training
 - [RLDX-1](https://github.com/RLWRLD/RLDX-1) - PyTorch reference used for the training-time RTC integration
 
-### Real-Time Chunking (RTC)
-https://huggingface.co/docs/lerobot/v0.7.0/policy_rtc_README.md
+### SO-101
+https://huggingface.co/docs/lerobot/v0.7.1/so101.md

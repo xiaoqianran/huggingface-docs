@@ -274,5 +274,5 @@ lerobot-record \
 # Optional: --dataset.rgb_encoder.vcodec=auto
 ```
 
-### FastWAM
-https://huggingface.co/docs/lerobot/v0.7.0/fastwam.md
+### Processors for Robots and Teleoperators
+https://huggingface.co/docs/lerobot/v0.7.1/processors_robots_teleop.md

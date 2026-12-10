@@ -11,10 +11,10 @@ See [Using LeRobotDataset](../lerobot-dataset-v3) for the format and the common 
 #### lerobot.datasets.LeRobotDataset[[lerobot.datasets.LeRobotDataset]]
 
 ```python
-lerobot.datasets.LeRobotDataset(repo_id: str, root: str | pathlib.Path | None = None, episodes: list[int] | None = None, episode_filter: collections.abc.Callable[[dict], bool] | None = None, image_transforms: collections.abc.Callable | None = None, delta_timestamps: dict[str, list[float]] | None = None, tolerance_s: float = 0.0001, revision: str | None = None, force_cache_sync: bool = False, download_videos: bool = True, video_backend: str | None = None, return_uint8: bool = False, depth_output_unit: str = 'mm', batch_encoding_size: int = 1, rgb_encoder: lerobot.configs.video.RGBEncoderConfig | None = None, depth_encoder: lerobot.configs.video.DepthEncoderConfig | None = None, encoder_threads: int | None = None, streaming_encoding: bool = False, encoder_queue_maxsize: int = 30, repo_type: str = 'dataset', token: str | bool | None = None, video_decoder_cache_size: int | None = None)
+lerobot.datasets.LeRobotDataset(repo_id: str, root: str | pathlib.Path | None = None, episodes: list[int] | None = None, episode_filter: collections.abc.Callable[[dict], bool] | None = None, image_transforms: collections.abc.Callable | None = None, delta_timestamps: dict[str, list[float]] | None = None, tolerance_s: float = 0.0001, revision: str | None = None, force_cache_sync: bool = False, download_videos: bool = True, video_backend: str | None = None, return_uint8: bool = False, depth_output_unit: str = 'mm', batch_encoding_size: int = 1, rgb_encoder: lerobot.configs.video.RGBEncoderConfig | None = None, depth_encoder: lerobot.configs.video.DepthEncoderConfig | None = None, encoder_threads: int | None = None, streaming_encoding: bool = False, encoder_queue_maxsize: int = 30, repo_type: typing.Literal['dataset', 'bucket'] = 'dataset', token: str | bool | None = None, video_decoder_cache_size: int | None = None, storage_options: dict[str, str] | None = None, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L52)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L51)
 
 #### add_frame[[lerobot.datasets.LeRobotDataset.add_frame]]
 
@@ -22,7 +22,7 @@ lerobot.datasets.LeRobotDataset(repo_id: str, root: str | pathlib.Path | None = 
 add_frame(frame: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L500)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L530)
 
 **Parameters:**
 
@@ -43,7 +43,7 @@ write mode (created via `create` or `resume`).
 clear_episode_buffer(delete_images: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L532)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L562)
 
 **Parameters:**
 
@@ -64,17 +64,17 @@ discarding a failed or interrupted recording episode.
 clear_image_transforms()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L639)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L669)
 
 Remove the transform applied to visual observations.
 
 #### create[[lerobot.datasets.LeRobotDataset.create]]
 
 ```python
-create(repo_id: str, fps: int, features: dict, root: str | pathlib.Path | None = None, robot_type: str | None = None, use_videos: bool = True, tolerance_s: float = 0.0001, image_writer_processes: int = 0, image_writer_threads: int = 0, video_backend: str | None = None, batch_encoding_size: int = 1, rgb_encoder: lerobot.configs.video.RGBEncoderConfig | None = None, depth_encoder: lerobot.configs.video.DepthEncoderConfig | None = None, metadata_buffer_size: int = 10, streaming_encoding: bool = False, encoder_queue_maxsize: int = 30, encoder_threads: int | None = None, video_files_size_in_mb: int | None = None, data_files_size_in_mb: int | None = None)
+create(repo_id: str, fps: int, features: dict, root: str | pathlib.Path | None = None, robot_type: str | None = None, use_videos: bool = True, tolerance_s: float = 0.0001, image_writer_processes: int = 0, image_writer_threads: int = 0, video_backend: str | None = None, batch_encoding_size: int = 1, rgb_encoder: lerobot.configs.video.RGBEncoderConfig | None = None, depth_encoder: lerobot.configs.video.DepthEncoderConfig | None = None, metadata_buffer_size: int = 10, streaming_encoding: bool = False, encoder_queue_maxsize: int = 30, encoder_drop_on_full: bool = True, encoder_threads: int | None = None, video_files_size_in_mb: int | None = None, data_files_size_in_mb: int | None = None, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L766)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L817)
 
 **Parameters:**
 
@@ -84,7 +84,7 @@ fps : Frames per second used during data collection.
 
 features : Feature specification dict mapping feature names to their type/shape metadata.
 
-root : Local directory for dataset storage. Defaults to `$HF_LEROBOT_HOME/&amp;lcub;repo_id}`.
+root : Local directory for dataset storage. Defaults to `$HF_LEROBOT_HOME/&amp;lcub;repo_id}`. With a `subfolder`, this is the local copy of the repository and the dataset lives in `root/subfolder`.
 
 robot_type : Optional robot type string stored in metadata.
 
@@ -112,6 +112,10 @@ streaming_encoding : If `True`, encode video frames in real-time during capture 
 
 encoder_queue_maxsize : Max buffered frames per camera when using streaming encoding.
 
+encoder_drop_on_full : When `True` (default), streaming encoding drops frames rather than blocking once a camera's queue is full, so a slow encoder cannot stall a live capture loop. Set to `False` for offline conversion, where waiting is harmless but a dropped frame silently shortens the video.
+
+subfolder : Path of the dataset inside its Hub repository, for repositories that hold several datasets.
+
 **Returns:**
 
 A new `LeRobotDataset` in write mode.
@@ -128,7 +132,7 @@ Returns a write-mode dataset with an active `DatasetWriter`. Use
 finalize()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L554)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L584)
 
 Flush all pending work and close writers.
 
@@ -144,7 +148,7 @@ safety net if this is never called explicitly.
 get_raw_item(idx)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L615)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L645)
 
 Get a raw frame without image transforms applied.
 
@@ -157,7 +161,7 @@ index with no delta-timestamp expansion, video decoding, or image transforms.
 has_pending_frames()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L547)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L577)
 
 Check if there are unsaved frames in the episode buffer.
 
@@ -167,7 +171,7 @@ Check if there are unsaved frames in the episode buffer.
 push_to_hub(branch: str | None = None, tags: list | None = None, license: str | None = 'apache-2.0', tag_version: bool = True, push_videos: bool = True, private: bool | None = None, allow_patterns: list[str] | str | None = None, upload_large_folder: bool = False, **card_kwargs)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L647)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L677)
 
 **Parameters:**
 
@@ -193,21 +197,23 @@ Upload the dataset to the Hugging Face Hub.
 
 Creates the repository if it does not exist, uploads all dataset files
 (optionally excluding videos), generates a dataset card, and tags the
-revision with the current codebase version.
+revision with the current codebase version. A dataset loaded from a
+repository subfolder is uploaded into that subfolder, with its card as
+`&amp;lt;subfolder>/README.md`.
 
 #### resume[[lerobot.datasets.LeRobotDataset.resume]]
 
 ```python
-resume(repo_id: str, root: str | pathlib.Path | None = None, tolerance_s: float = 0.0001, revision: str | None = None, force_cache_sync: bool = False, video_backend: str | None = None, batch_encoding_size: int = 1, rgb_encoder: lerobot.configs.video.RGBEncoderConfig | None = None, depth_encoder: lerobot.configs.video.DepthEncoderConfig | None = None, encoder_threads: int | None = None, image_writer_processes: int = 0, image_writer_threads: int = 0, streaming_encoding: bool = False, encoder_queue_maxsize: int = 30, token: str | bool | None = None)
+resume(repo_id: str, root: str | pathlib.Path | None = None, tolerance_s: float = 0.0001, revision: str | None = None, force_cache_sync: bool = False, video_backend: str | None = None, batch_encoding_size: int = 1, rgb_encoder: lerobot.configs.video.RGBEncoderConfig | None = None, depth_encoder: lerobot.configs.video.DepthEncoderConfig | None = None, encoder_threads: int | None = None, image_writer_processes: int = 0, image_writer_threads: int = 0, streaming_encoding: bool = False, encoder_queue_maxsize: int = 30, encoder_drop_on_full: bool = True, token: str | bool | None = None, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L880)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L949)
 
 **Parameters:**
 
 repo_id : Repository identifier of the existing dataset.
 
-root : Local directory of the dataset. When provided, Hub downloads are materialized directly into this directory. When omitted, Hub downloads use a revision-safe snapshot cache under `$HF_LEROBOT_HOME/hub`.
+root : Local directory of the dataset. When provided, Hub downloads are materialized directly into this directory. When omitted, Hub downloads use a revision-safe snapshot cache under `$HF_LEROBOT_HOME/hub`. With a `subfolder`, this is the local copy of the repository and the dataset lives in `root/subfolder`.
 
 tolerance_s : Timestamp synchronization tolerance in seconds.
 
@@ -233,7 +239,11 @@ streaming_encoding : If `True`, encode video in real-time during capture.
 
 encoder_queue_maxsize : Max buffered frames per camera for streaming.
 
+encoder_drop_on_full : When `True` (default), streaming encoding drops frames rather than blocking once a camera's queue is full. Set to `False` for offline conversion, where a dropped frame silently shortens the video.
+
 token : Authentication token used if metadata must be downloaded from the Hub. The token is not retained on the dataset instance.
+
+subfolder : Path of the dataset inside its Hub repository, for repositories that hold several datasets.
 
 **Returns:**
 
@@ -252,7 +262,7 @@ subsequently read.
 save_episode(episode_data: dict | None = None, parallel_encoding: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L515)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L545)
 
 **Parameters:**
 
@@ -275,7 +285,7 @@ parquet data, and updates metadata. The episode buffer is reset afterward.
 select_columns(column_names: str | list[str])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L607)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L637)
 
 Select specific columns from the underlying dataset.
 
@@ -288,7 +298,7 @@ Returns a `datasets.Dataset` containing only the requested columns.
 set_image_transforms(image_transforms: collections.abc.Callable | None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/lerobot_dataset.py#L634)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/lerobot_dataset.py#L664)
 
 Replace the transform applied to visual observations.
 
@@ -297,10 +307,10 @@ Replace the transform applied to visual observations.
 #### lerobot.datasets.LeRobotDatasetMetadata[[lerobot.datasets.LeRobotDatasetMetadata]]
 
 ```python
-lerobot.datasets.LeRobotDatasetMetadata(repo_id: str, root: str | pathlib.Path | None = None, revision: str | None = None, force_cache_sync: bool = False, metadata_buffer_size: int = 10, repo_type: typing.Literal['dataset', 'bucket'] = 'dataset', token: str | bool | None = None)
+lerobot.datasets.LeRobotDatasetMetadata(repo_id: str, root: str | pathlib.Path | None = None, revision: str | None = None, force_cache_sync: bool = False, metadata_buffer_size: int = 10, repo_type: typing.Literal['dataset', 'bucket'] = 'dataset', token: str | bool | None = None, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L67)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L69)
 
 Metadata container for a LeRobot dataset.
 
@@ -311,10 +321,10 @@ and statistics.
 #### create[[lerobot.datasets.LeRobotDatasetMetadata.create]]
 
 ```python
-create(repo_id: str, fps: int, features: dict, robot_type: str | None = None, root: str | pathlib.Path | None = None, use_videos: bool = True, metadata_buffer_size: int = 10, chunks_size: int | None = None, data_files_size_in_mb: int | None = None, video_files_size_in_mb: int | None = None)
+create(repo_id: str, fps: int, features: dict, robot_type: str | None = None, root: str | pathlib.Path | None = None, use_videos: bool = True, metadata_buffer_size: int = 10, chunks_size: int | None = None, data_files_size_in_mb: int | None = None, video_files_size_in_mb: int | None = None, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L797)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L824)
 
 **Parameters:**
 
@@ -326,7 +336,7 @@ features : Feature specification dict mapping feature names to their type/shape 
 
 robot_type : Optional robot type string stored in metadata.
 
-root : Local directory for the dataset. Defaults to `$HF_LEROBOT_HOME/&amp;lcub;repo_id}`. Must not already exist.
+root : Local directory for the dataset. Defaults to `$HF_LEROBOT_HOME/&amp;lcub;repo_id}`. With a `subfolder`, this is the local copy of the repository and the dataset lives in `root/subfolder`. The dataset directory must not already exist.
 
 use_videos : If `True`, visual modalities are encoded as MP4 videos.
 
@@ -337,6 +347,8 @@ chunks_size : Max number of files per chunk directory. `None` uses the default.
 data_files_size_in_mb : Max parquet file size in MB. `None` uses the default.
 
 video_files_size_in_mb : Max video file size in MB. `None` uses the default.
+
+subfolder : Path of the dataset inside its Hub repository, for repositories that hold several datasets.
 
 **Returns:**
 
@@ -353,7 +365,7 @@ schema and dataset settings. No episode data is written yet.
 ensure_readable()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L225)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L235)
 
 Guarantee metadata is fully loaded for read operations.
 
@@ -367,7 +379,7 @@ read mode on the same instance.
 filter_episodes(predicate: Callable, candidates: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L235)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L245)
 
 **Parameters:**
 
@@ -387,7 +399,7 @@ Filter episodes whose metadata satisfies a given predicate.
 finalize()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L202)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L212)
 
 Flush metadata buffer and close the parquet writer.
 
@@ -399,7 +411,7 @@ Idempotent — safe to call multiple times.
 get_chunk_settings()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L774)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L801)
 
 **Returns:**
 
@@ -413,7 +425,7 @@ Get current chunk and file size settings.
 get_data_file_path(ep_index: int)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L312)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L339)
 
 **Parameters:**
 
@@ -435,7 +447,7 @@ Return the relative parquet file path for the given episode index.
 get_task_index(task: str)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L533)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L560)
 
 Given a task in natural language, returns its task_index if the task already exists in the dataset,
 otherwise return None.
@@ -446,7 +458,7 @@ otherwise return None.
 get_video_file_path(ep_index: int, vid_key: str)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L336)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L363)
 
 **Parameters:**
 
@@ -471,7 +483,7 @@ Return the relative video file path for the given episode and video key.
 rescale_depth_stats(output_unit: str)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L416)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L443)
 
 Rescale depth feature stats in place from their recorded unit to `output_unit`.
 
@@ -486,7 +498,7 @@ stats match the frames consumers see.
 save_episode(episode_index: int, episode_length: int, episode_tasks: list, episode_stats: dict, episode_metadata: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L643)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L670)
 
 **Parameters:**
 
@@ -512,7 +524,7 @@ episode's statistics into the running dataset statistics.
 save_episode_tasks(tasks: list)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L543)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L570)
 
 **Parameters:**
 
@@ -533,7 +545,7 @@ sequential task indices and appended to the tasks parquet file.
 update_chunk_settings(chunks_size: int | None = None, data_files_size_in_mb: int | None = None, video_files_size_in_mb: int | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L739)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L766)
 
 **Parameters:**
 
@@ -555,7 +567,7 @@ creating new ones.
 update_video_info(video_key: str | None = None, video_encoder: lerobot.configs.video.VideoEncoderConfig | None = None, preserve_keys: collections.abc.Iterable[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/dataset_metadata.py#L685)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/dataset_metadata.py#L712)
 
 **Parameters:**
 
@@ -583,7 +595,7 @@ instead of being recomputed.
 lerobot.datasets.MultiLeRobotDataset(repo_ids: list, root: str | pathlib.Path | None = None, episodes: dict | None = None, image_transforms: collections.abc.Callable | None = None, delta_timestamps: dict[str, list[float]] | None = None, tolerances_s: dict | None = None, download_videos: bool = True, video_backend: str | None = None, token: str | bool | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/multi_dataset.py#L34)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/multi_dataset.py#L34)
 
 A dataset consisting of multiple underlying `LeRobotDataset`s.
 
@@ -596,7 +608,7 @@ structure of `LeRobotDataset`.
 clear_image_transforms()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/multi_dataset.py#L111)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/multi_dataset.py#L111)
 
 Remove the transform from this dataset and its children.
 
@@ -606,7 +618,7 @@ Remove the transform from this dataset and its children.
 set_image_transforms(image_transforms: collections.abc.Callable | None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/multi_dataset.py#L103)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/multi_dataset.py#L103)
 
 Replace the transform for this dataset and its children.
 
@@ -615,10 +627,10 @@ Replace the transform for this dataset and its children.
 #### lerobot.datasets.StreamingLeRobotDataset[[lerobot.datasets.StreamingLeRobotDataset]]
 
 ```python
-lerobot.datasets.StreamingLeRobotDataset(repo_id: str, root: str | pathlib.Path | None = None, episodes: list[int] | None = None, image_transforms: collections.abc.Callable[[torch.Tensor], torch.Tensor] | None = None, delta_timestamps: dict[str, list[float]] | None = None, tolerance_s: float = 0.0001, revision: str | None = None, force_cache_sync: bool = False, streaming: bool | None = None, buffer_size: int = 1000, max_num_shards: int = 16, seed: int = 42, rng: numpy.random._generator.Generator | None = None, shuffle: bool = True, return_uint8: bool = False, depth_output_unit: str = 'mm', video_backend: str | None = None, data_root: str | pathlib.Path | None = None, episode_pool_size: int | None = None, prefetch_episodes: int = 8, byte_budget_gb: float = 8.0, repeat: bool = False, repo_type: typing.Literal['dataset', 'bucket'] = 'dataset', token: str | bool | None = None, decode_threads: int = 2, decoded_queue_size: int = 8, video_decoder_cache_size: int | None = None, native_http_connections: int | None = None, native_http_subranges: int = 1, sidecar_lock_timeout_s: float = 1800, sampling_strategy: lerobot.streaming.episode_pool.StreamingSamplingStrategy | str = <StreamingSamplingStrategy.REMAINING: 'remaining'>)
+lerobot.datasets.StreamingLeRobotDataset(repo_id: str, root: str | pathlib.Path | None = None, episodes: list[int] | None = None, image_transforms: collections.abc.Callable[[torch.Tensor], torch.Tensor] | None = None, delta_timestamps: dict[str, list[float]] | None = None, tolerance_s: float = 0.0001, revision: str | None = None, force_cache_sync: bool = False, streaming: bool | None = None, buffer_size: int = 1000, max_num_shards: int = 16, seed: int = 42, rng: numpy.random._generator.Generator | None = None, shuffle: bool = True, return_uint8: bool = False, depth_output_unit: str = 'mm', video_backend: str | None = None, data_root: str | pathlib.Path | None = None, episode_pool_size: int | None = None, prefetch_episodes: int = 8, byte_budget_gb: float = 8.0, repeat: bool = False, repo_type: typing.Literal['dataset', 'bucket'] = 'dataset', token: str | bool | None = None, decode_threads: int = 2, decoded_queue_size: int = 8, video_decoder_cache_size: int | None = None, native_http_connections: int | None = None, native_http_subranges: int = 1, sidecar_lock_timeout_s: float = 1800, sampling_strategy: lerobot.configs.types.StreamingSamplingStrategy | str = <StreamingSamplingStrategy.REMAINING: 'remaining'>, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/streaming_dataset.py#L169)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/streaming_dataset.py#L171)
 
 Episode-scoped streaming reader for LeRobot datasets.
 
@@ -633,7 +645,7 @@ Example:
 
 Basic usage:
 ```python
-from lerobot.datasets.streaming_dataset import StreamingLeRobotDataset
+from lerobot.datasets import StreamingLeRobotDataset
 
 # Create a streaming dataset with delta timestamps
 delta_timestamps = {
@@ -660,7 +672,7 @@ for i, item in enumerate(dataset):
 load_state_dict(state: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/streaming_dataset.py#L975)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/streaming_dataset.py#L985)
 
 **Parameters:**
 
@@ -685,7 +697,7 @@ are not restored by this method.
 num_episodes_for_rank(rank: int, world_size: int)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/streaming_dataset.py#L775)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/streaming_dataset.py#L782)
 
 Return the number of whole episodes one training rank owns.
 
@@ -695,7 +707,7 @@ Return the number of whole episodes one training rank owns.
 num_frames_for_rank(rank: int, world_size: int, num_workers: int)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/streaming_dataset.py#L762)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/streaming_dataset.py#L769)
 
 Return frames owned by one training rank under balanced whole-episode sharding.
 
@@ -705,7 +717,7 @@ Return frames owned by one training rank under balanced whole-episode sharding.
 set_data_parallel_shard(rank: int, world_size: int)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/streaming_dataset.py#L671)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/streaming_dataset.py#L678)
 
 Pin the data-parallel rank and world size, ahead of `torch.distributed` and the environment.
 
@@ -717,7 +729,7 @@ A spawned DataLoader worker has no initialized `torch.distributed`; the values r
 set_epoch(epoch: int)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/streaming_dataset.py#L1005)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/streaming_dataset.py#L1015)
 
 **Parameters:**
 
@@ -735,7 +747,7 @@ Select a non-negative epoch and reset the rank-local resume offset.
 state_dict()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/datasets/streaming_dataset.py#L958)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/datasets/streaming_dataset.py#L968)
 
 **Returns:** `dict[str, int]`
 
@@ -748,5 +760,5 @@ With DataLoader prefetch, yielded samples may not yet have been consumed by trai
 The training pipeline restores its position from completed steps instead. With several
 DataLoader workers, each worker process holds only its own position.
 
-### Environments
-https://huggingface.co/docs/lerobot/v0.7.0/api/envs.md
+### Cameras
+https://huggingface.co/docs/lerobot/v0.7.1/api/cameras.md

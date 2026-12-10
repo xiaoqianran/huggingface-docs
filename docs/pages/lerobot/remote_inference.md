@@ -51,7 +51,7 @@ Three client settings shape this behavior. `refill_seconds` decides how early to
 
 A checkpoint can be served when its saved processors predict an action chunk from a single current observation; ACT needs temporal ensembling disabled. ACT, SmolVLA, XVLA, EVO1 and LaWAM checkpoints have run on real robots through this path. Several other policies are supported at the contract level but have not been validated on hardware, and history-dependent policies need additional integration. The [policy support table](https://github.com/huggingface/lerobot/blob/main/src/lerobot/remote_inference/README.md#policy-support) lists every policy's status and restrictions.
 
-The robot driver must declare position-hold support, because the client refreshes the last applied target while it waits for actions. SO, OMX, Koch, HopeJr, Rebot and YAM followers declare it; OpenArm, Reachy2 and bimanual wrappers depend on their configuration; the Unitree G1 declares it only with the SONIC controller, whose retained target is the last motion token; mobile bases do not. See the [hardware table](./integrate_hardware#waiting-between-predictions). Unsupported robot or policy contracts are rejected at admission, before any motion.
+The robot driver must declare position-hold support, because the client refreshes the last applied target while it waits for actions. SO, OMX, Koch, HopeJr, Rebot and YAM followers declare it; OpenArm and bimanual wrappers depend on their configuration; the Unitree G1 declares it only with the SONIC controller, whose retained target is the last motion token; mobile bases do not. See the [hardware table](./integrate_hardware#waiting-between-predictions). Unsupported robot or policy contracts are rejected at admission, before any motion.
 
 ## Start from a working rollout
 
@@ -78,7 +78,7 @@ Copy the [generic configuration](https://github.com/huggingface/lerobot/blob/mai
 cp examples/remote_inference/server.yaml server.yaml
 ```
 
-Set `model.repo_or_path` and `model.device`. For a Hub checkpoint, pin `model.revision` to the commit you intend to validate. Match `features`, `action_feature`, `semantics`, `robot_type` and `execution.action_fps` to your working setup; see the [schema and camera-renaming examples](#configuration-and-networking) below.
+Set `model.repo_or_path` and `model.device`. For a Hub checkpoint, pin `model.revision` to the commit you intend to validate. If the checkpoint's tokenizer needs custom code (PI0-FAST, FineART, WALL-X), review that code and set `model.trust_remote_code: true`; the checkpoint cannot grant this itself. Match `features`, `action_feature`, `semantics`, `robot_type` and `execution.action_fps` to your working setup; see the [schema and camera-renaming examples](#configuration-and-networking) below.
 
 ```bash
 uv run --no-sync lerobot-policy-server --config_path=server.yaml
@@ -422,5 +422,5 @@ For Unitree G1 with SONIC, follow the [G1 remote recipe](./unitree_g1#run-on-the
 
 For architecture, execution contracts and planned extensions, see the [engineering design reference](https://github.com/huggingface/lerobot/blob/main/src/lerobot/remote_inference/README.md).
 
-### Parameter efficient fine-tuning with 🤗 PEFT
-https://huggingface.co/docs/lerobot/v0.7.0/peft_training.md
+### Multitask DiT Policy
+https://huggingface.co/docs/lerobot/v0.7.1/multi_task_dit.md

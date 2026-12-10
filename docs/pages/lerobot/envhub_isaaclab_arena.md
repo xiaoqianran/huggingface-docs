@@ -1,5 +1,10 @@
 # NVIDIA IsaacLab Arena & LeRobot
 
+  **Deprecated.** This page was written for LeRobot 0.4 and Isaac Sim 5.1, which
+  requires Python 3.11, while LeRobot requires Python 3.12 or newer since 0.5.
+  It also predates [EnvHub](./envhub) environments that can be served and driven
+  as a sim robot. An updated version is in progress.
+
 LeRobot EnvHub now supports **GPU-accelerated simulation** with IsaacLab Arena for policy evaluation at scale.
 Train and evaluate imitation learning policies with high-fidelity simulation — all integrated into the LeRobot ecosystem.
 
@@ -303,7 +308,7 @@ git clone https://huggingface.co/nvidia/isaaclab-arena-envs
 ```
 
 Modify the `example_envs.yaml` file based on your new environment.
-[Upload](./envhub#step-3-upload-to-the-hub) your modified repo to HuggingFace EnvHub.
+[Upload](./envhub#publish) your modified repo to HuggingFace EnvHub.
 
   Your IsaacLab Arena environment code must be locally available during
   evaluation. Users can clone your environment repository separately, or you can
@@ -497,5 +502,5 @@ replay_cfgs:
 - [LW-BenchHub GitHub](https://github.com/LightwheelAI/LW-BenchHub)
 - [LW-BenchHub Documentation](https://docs.lightwheel.net/lw_benchhub/)
 
-### MolmoAct2
-https://huggingface.co/docs/lerobot/v0.7.0/policy_molmoact2_README.md
+### ACT (Action Chunking with Transformers)
+https://huggingface.co/docs/lerobot/v0.7.1/act.md

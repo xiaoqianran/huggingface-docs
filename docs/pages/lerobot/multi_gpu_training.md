@@ -201,5 +201,5 @@ Resume with `--resume=true --config_path=.../checkpoints/last/pretrained_model/t
 
 For background on the underlying machinery, see the [Accelerate FSDP guide](https://huggingface.co/docs/accelerate/usage_guides/fsdp). To go deeper on large-scale training, check out the [Ultrascale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook).
 
-### Debug Your Processor Pipeline
-https://huggingface.co/docs/lerobot/v0.7.0/debug_processor_pipeline.md
+### Simulation
+https://huggingface.co/docs/lerobot/v0.7.1/simulation.md

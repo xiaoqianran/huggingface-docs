@@ -44,5 +44,5 @@ If you use this work, please cite the following works:
 }
 ```
 
-### EVO1
-https://huggingface.co/docs/lerobot/v0.7.0/policy_evo1_README.md
+### LaWAM
+https://huggingface.co/docs/lerobot/v0.7.1/lawam.md

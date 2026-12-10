@@ -210,5 +210,5 @@ We use different IK initial guesses in the kinematic steps. As initial guess eit
 - Motion feels inverted: check one axis at a time, then adjust the sign flips in `MapPhoneActionToRobotAction` or swap axes to match your setup.
 - The arm barely moves or fights its limits: restart from a mid-range start pose (see above) — IK is solved from the arm's current configuration.
 
-### ROBOMETER
-https://huggingface.co/docs/lerobot/v0.7.0/robometer.md
+### Offline Reward-Model Scoring
+https://huggingface.co/docs/lerobot/v0.7.1/reward_scoring.md

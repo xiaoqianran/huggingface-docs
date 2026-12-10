@@ -285,5 +285,5 @@ must match the fine-tuned checkpoint.
 
 Wall-OSS-0.5 and Wall-X are released under the Apache 2.0 License.
 
-### How to contribute to 🤗 LeRobot
-https://huggingface.co/docs/lerobot/v0.7.0/contributing.md
+### Streaming Video Encoding Guide
+https://huggingface.co/docs/lerobot/v0.7.1/streaming_video_encoding.md

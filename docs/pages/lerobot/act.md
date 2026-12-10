@@ -88,5 +88,5 @@ lerobot-rollout \
   --duration=60
 ```
 
-### Adding a Policy
-https://huggingface.co/docs/lerobot/v0.7.0/bring_your_own_policies.md
+### NVIDIA RoboLab
+https://huggingface.co/docs/lerobot/v0.7.1/robolab.md

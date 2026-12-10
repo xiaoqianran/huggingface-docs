@@ -25,5 +25,5 @@ https://opengalaxea.github.io/G05/Galaxea_G0_5.pdf
 }
 ```
 
-### Third-Party Cameras & Sensors
-https://huggingface.co/docs/lerobot/v0.7.0/third_party_sensors.md
+### DM0.5 for LeRobot
+https://huggingface.co/docs/lerobot/v0.7.1/dm05.md

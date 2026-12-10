@@ -28,7 +28,7 @@ See [Bring Your Own Hardware](../integrate_hardware) for adding a new bus, and
 lerobot.motors.SerialMotorsBus(port: str, motors: dict[str, Motor], calibration: dict[str, MotorCalibration] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L156)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L156)
 
 Read and write a chain of servos daisy-chained on one serial port, Feetech or Dynamixel.
 
@@ -70,7 +70,7 @@ bus.disconnect()
 configure_motors(return_delay_time: int = 0, maximum_acceleration: int = 254, acceleration: int = 254)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L572)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L572)
 
 **Parameters:**
 
@@ -88,7 +88,7 @@ Write LeRobot's recommended settings to every motor.
 connect(handshake: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L396)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L396)
 
 **Parameters:**
 
@@ -108,7 +108,7 @@ Open the serial port and check the motors.
 disable_torque(motors: NameOrID | Sequence[NameOrID] | None = None, num_retry: int = 0)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L650)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L650)
 
 **Parameters:**
 
@@ -132,7 +132,7 @@ motors may remain torque-enabled.
 disconnect(disable_torque: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L440)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L440)
 
 **Parameters:**
 
@@ -149,7 +149,7 @@ disabling the torque fails.
 enable_torque(motors: NameOrID | Sequence[NameOrID] | None = None, num_retry: int = 0)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L669)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L669)
 
 **Parameters:**
 
@@ -169,7 +169,7 @@ Enable the torque of the selected motors, and close the lock of Feetech motors.
 ping(motor: NameOrID, num_retry: int = 0)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L1069)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L1069)
 
 **Parameters:**
 
@@ -192,7 +192,7 @@ round trip instead of two.
 read(data_name: str, motor: str, normalize: bool = True, num_retry: int = 0)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L1090)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L1090)
 
 **Parameters:**
 
@@ -222,7 +222,7 @@ Read a register of one motor.
 read_calibration()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L744)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L744)
 
 **Returns:** `dict[str, MotorCalibration]`
 
@@ -239,7 +239,7 @@ A motor without a homing offset register (Feetech SCS) reports 0, and one withou
 record_calibration(mode: str, full_turn_motors: Sequence[str], inverted_motors: Sequence[str] = (), motors: Sequence[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L931)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L931)
 
 **Parameters:**
 
@@ -281,7 +281,7 @@ it, and the device saves it.
 record_ranges_of_motion(motors: NameOrID | Sequence[NameOrID] | None = None, display_values: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L876)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L876)
 
 **Parameters:**
 
@@ -309,7 +309,7 @@ positions.
 reset_calibration(motors: NameOrID | Sequence[NameOrID] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L799)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L799)
 
 **Parameters:**
 
@@ -326,7 +326,7 @@ the whole encoder. The cached `calibration` is cleared.
 resolution(model: str)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L268)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L268)
 
 **Parameters:**
 
@@ -348,7 +348,7 @@ Encoder steps per turn of a motor model.
 set_baudrate(baudrate: int)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L707)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L707)
 
 **Parameters:**
 
@@ -364,7 +364,7 @@ The port opens at `default_baudrate` on every connect.
 set_half_turn_homings(motors: NameOrID | Sequence[NameOrID] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L820)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L820)
 
 **Parameters:**
 
@@ -390,7 +390,7 @@ must have a homing offset, which is checked before any register is written.
 set_operating_mode(mode: str, motors: NameOrID | Sequence[NameOrID] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L600)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L600)
 
 **Parameters:**
 
@@ -424,7 +424,7 @@ which is checked before any motor changes mode. Write it with the torque off.
 setup_motor(motor: str, initial_baudrate: int | None = None, initial_id: int | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L471)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L471)
 
 **Parameters:**
 
@@ -454,7 +454,7 @@ and the baud rate.
 setup_motors(motors: Sequence[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L530)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L530)
 
 **Parameters:**
 
@@ -468,7 +468,7 @@ Set up the motors one at a time, asking for each to be alone on the bus.
 sync_read(data_name: str, motors: NameOrID | Sequence[NameOrID] | None = None, normalize: bool = True, num_retry: int = 0)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L1193)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L1193)
 
 **Parameters:**
 
@@ -502,7 +502,7 @@ one after the other. The values are therefore not one simultaneous snapshot.
 sync_write(data_name: str, values: Value | dict[str, Value], normalize: bool = True, num_retry: int = 0)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L1253)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L1253)
 
 **Parameters:**
 
@@ -530,7 +530,7 @@ of motors sharing a protocol and the register's address and size.
 torque_disabled(motors: NameOrID | Sequence[NameOrID] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L684)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L684)
 
 **Parameters:**
 
@@ -553,7 +553,7 @@ Example:
 write(data_name: str, motor: str, value: Value, normalize: bool = True, num_retry: int = 0)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L1146)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L1146)
 
 **Parameters:**
 
@@ -584,7 +584,7 @@ reported: slower, but suited to configuring motors.
 write_calibration(calibration_dict: dict[str, MotorCalibration], cache: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L774)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L774)
 
 **Parameters:**
 
@@ -607,7 +607,7 @@ its own.
 lerobot.motors.Motor(id: int, model: str, norm_mode: MotorNormMode, motor_type_str: str | None = None, recv_id: int | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L148)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L148)
 
 ## MotorCalibration[[lerobot.motors.MotorCalibration]]
 
@@ -617,7 +617,7 @@ lerobot.motors.Motor(id: int, model: str, norm_mode: MotorNormMode, motor_type_s
 lerobot.motors.MotorCalibration(id: int, drive_mode: int, homing_offset: int, range_min: int, range_max: int)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L139)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L139)
 
 ## MotorNormMode[[lerobot.motors.MotorNormMode]]
 
@@ -627,7 +627,7 @@ lerobot.motors.MotorCalibration(id: int, drive_mode: int, homing_offset: int, ra
 lerobot.motors.MotorNormMode(*values)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L125)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L125)
 
 ## DriveMode[[lerobot.motors.DriveMode]]
 
@@ -644,9 +644,9 @@ bus.write("Drive_Mode", "elbow_flex", DriveMode.INVERTED.value)
 lerobot.motors.DriveMode(*values)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/motors/motors_bus.py#L131)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/motors/motors_bus.py#L131)
 
 Value of a Dynamixel `Drive_Mode` register, and of `MotorCalibration.drive_mode`.
 
-### Policies
-https://huggingface.co/docs/lerobot/v0.7.0/api/policies.md
+### Processors
+https://huggingface.co/docs/lerobot/v0.7.1/api/processor.md

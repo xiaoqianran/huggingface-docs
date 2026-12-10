@@ -5,7 +5,7 @@ disconnect. Writing a policy or a recording script against that interface means 
 arm without change.
 
 This page is the generated reference. For wiring, calibration and first-run instructions, start with the
-hardware guides — [SO-101](../so101), [LeKiwi](../lekiwi), [Hope Jr](../hope_jr), [Reachy 2](../reachy2),
+hardware guides — [SO-101](../so101), [LeKiwi](../lekiwi), [Hope Jr](../hope_jr),
 [OpenArm](../openarm) — or [Imitation Learning for Robots](../il_robots) for the end-to-end workflow. For
 community-maintained robots outside the core set, see [Third-Party Robots & Teleoperators](../third_party_robots).
 To add a robot of your own, see [Bring Your Own Hardware](../integrate_hardware).
@@ -21,7 +21,7 @@ policy or recording loop can rely on.
 lerobot.robots.Robot(config: RobotConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L33)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L33)
 
 **Parameters:**
 
@@ -40,7 +40,7 @@ Subclasses must implement all abstract methods and properties to be usable.
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L136)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L140)
 
 **Parameters:**
 
@@ -54,7 +54,7 @@ Establish communication with the robot.
 disconnect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L237)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L241)
 
 Disconnect from the robot and perform any necessary cleanup.
 
@@ -64,7 +64,7 @@ Disconnect from the robot and perform any necessary cleanup.
 configure()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L202)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L206)
 
 Apply any one-time or runtime configuration to the robot.
 This may include setting motor parameters, control modes, or initial state.
@@ -75,7 +75,7 @@ This may include setting motor parameters, control modes, or initial state.
 calibrate()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L153)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L157)
 
 Calibrate the robot if applicable. If not, this should be a no-op.
 
@@ -88,7 +88,7 @@ This method should collect any necessary data (e.g., motor offsets) and update t
 get_observation()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L210)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L214)
 
 **Returns:** `RobotObservation`
 
@@ -103,7 +103,7 @@ Retrieve the current observation from the robot.
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L222)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L226)
 
 **Parameters:**
 
@@ -122,7 +122,7 @@ Send an action command to the robot.
 observation_features()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L100)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L104)
 
 A dictionary describing the structure and types of the observations produced by the robot.
 Its structure (keys) should match the structure of what is returned by :pymeth:`get_observation`.
@@ -138,7 +138,7 @@ Note: this property should be able to be called regardless of whether the robot 
 action_features()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L114)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L118)
 
 A dictionary describing the structure and types of the actions expected by the robot. Its structure
 (keys) should match the structure of what is passed to :pymeth:`send_action`. Values for the dict
@@ -153,7 +153,7 @@ Note: this property should be able to be called regardless of whether the robot 
 is_connected()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L127)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L131)
 
 Whether the robot is currently connected or not. If `False`, calling :pymeth:`get_observation` or
 :pymeth:`send_action` should raise an error.
@@ -164,7 +164,7 @@ Whether the robot is currently connected or not. If `False`, calling :pymeth:`ge
 is_calibrated()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/robot.py#L147)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/robot.py#L151)
 
 Whether the robot is currently calibrated or not. Should be always `True` if not applicable
 
@@ -176,7 +176,7 @@ Whether the robot is currently calibrated or not. Should be always `True` if not
 lerobot.robots.RobotConfig(id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/config.py#L23)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/config.py#L23)
 
 ## make_robot_from_config[[lerobot.robots.make_robot_from_config]]
 
@@ -186,7 +186,7 @@ lerobot.robots.RobotConfig(id: str | None = None, calibration_dir: pathlib.Path 
 lerobot.robots.make_robot_from_config(config: RobotConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/utils.py#L28)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/utils.py#L28)
 
 ## SO-100 and SO-101 followers[[lerobot.robots.so_follower.SOFollower]]
 
@@ -200,7 +200,7 @@ of `SOFollowerRobotConfig`.
 lerobot.robots.so_follower.SOFollower(config: SOFollowerRobotConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/so_follower/so_follower.py#L54)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/so_follower/so_follower.py#L58)
 
 Generic SO follower base implementing common functionality for SO-100/101/10X.
 Designed to be subclassed with a per-hardware-model `config_class` and `name`.
@@ -211,7 +211,7 @@ Designed to be subclassed with a per-hardware-model `config_class` and `name`.
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/so_follower/so_follower.py#L110)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/so_follower/so_follower.py#L114)
 
 We assume that at connection time, arm is in a rest position,
 and torque can be safely disabled to run calibration.
@@ -222,7 +222,7 @@ and torque can be safely disabled to run calibration.
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/so_follower/so_follower.py#L187)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/so_follower/so_follower.py#L191)
 
 **Returns:** `RobotAction`
 
@@ -244,7 +244,7 @@ Thus, this function always returns the action actually sent.
 lerobot.robots.so_follower.SOFollowerRobotConfig(port: str, disable_torque_on_disconnect: bool = True, max_relative_target: float | dict[str, float] | None = None, cameras: dict = <factory>, use_degrees: bool = True, position_p_coefficient: int = 16, position_i_coefficient: int = 0, position_d_coefficient: int = 32, num_read_retries: int = 2, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/so_follower/config_so_follower.py#L59)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/so_follower/config_so_follower.py#L59)
 
 ## BiSOFollower[[lerobot.robots.bi_so_follower.BiSOFollower]]
 
@@ -256,7 +256,7 @@ Two SO followers driven as one bimanual robot.
 lerobot.robots.bi_so_follower.BiSOFollower(config: BiSOFollowerConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/bi_so_follower/bi_so_follower.py#L31)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/bi_so_follower/bi_so_follower.py#L31)
 
 [Bimanual SO Follower Arms](https://github.com/TheRobotStudio/SO-ARM100) designed by TheRobotStudio
 
@@ -266,7 +266,7 @@ lerobot.robots.bi_so_follower.BiSOFollower(config: BiSOFollowerConfig)
 lerobot.robots.bi_so_follower.BiSOFollowerConfig(left_arm_config: SOFollowerConfig, right_arm_config: SOFollowerConfig, cameras: dict = <factory>, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/bi_so_follower/config_bi_so_follower.py#L27)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/bi_so_follower/config_bi_so_follower.py#L27)
 
 Configuration class for Bi SO Follower robots.
 
@@ -278,7 +278,7 @@ Configuration class for Bi SO Follower robots.
 lerobot.robots.koch_follower.KochFollower(config: KochFollowerConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/koch_follower/koch_follower.py#L33)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/koch_follower/koch_follower.py#L37)
 
 - [Koch v1.0](https://github.com/AlexanderKoch-Koch/low_cost_robot), with and without the wrist-to-elbow
   expansion, developed by Alexander Koch from [Tau Robotics](https://tau-robotics.com)
@@ -290,7 +290,7 @@ lerobot.robots.koch_follower.KochFollower(config: KochFollowerConfig)
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/koch_follower/koch_follower.py#L89)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/koch_follower/koch_follower.py#L93)
 
 We assume that at connection time, arm is in a rest position,
 and torque can be safely disabled to run calibration.
@@ -301,7 +301,7 @@ and torque can be safely disabled to run calibration.
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/koch_follower/koch_follower.py#L176)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/koch_follower/koch_follower.py#L180)
 
 **Parameters:**
 
@@ -323,7 +323,7 @@ Thus, this function always returns the action actually sent.
 lerobot.robots.koch_follower.KochFollowerConfig(port: str, disable_torque_on_disconnect: bool = True, max_relative_target: float | dict[str, float] | None = None, cameras: dict = <factory>, use_degrees: bool = False, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/koch_follower/config_koch_follower.py#L24)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/koch_follower/config_koch_follower.py#L24)
 
 ## LeKiwi[[lerobot.robots.lekiwi.LeKiwi]]
 
@@ -336,7 +336,7 @@ and presents the same `Robot` interface.
 lerobot.robots.lekiwi.LeKiwi(config: LeKiwiConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/lekiwi.py#L36)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/lekiwi.py#L41)
 
 The robot includes a three omniwheel mobile base and a remote follower arm.
 The leader arm is connected locally (on the laptop) and its joint positions are recorded and then
@@ -349,7 +349,7 @@ In parallel, keyboard teleoperation is used to generate raw velocity commands fo
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/lekiwi.py#L339)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/lekiwi.py#L345)
 
 **Returns:** `RobotAction`
 
@@ -371,7 +371,7 @@ Thus, this function always returns the action actually sent.
 lerobot.robots.lekiwi.LeKiwiConfig(port: str = '/dev/ttyACM0', disable_torque_on_disconnect: bool = True, max_relative_target: float | dict[str, float] | None = None, cameras: dict = <factory>, use_degrees: bool = True, num_read_retries: int = 2, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/config_lekiwi.py#L47)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/config_lekiwi.py#L47)
 
 #### lerobot.robots.lekiwi.LeKiwiClient[[lerobot.robots.lekiwi.LeKiwiClient]]
 
@@ -379,7 +379,7 @@ lerobot.robots.lekiwi.LeKiwiConfig(port: str = '/dev/ttyACM0', disable_torque_on
 lerobot.robots.lekiwi.LeKiwiClient(config: LeKiwiClientConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/lekiwi_client.py#L40)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/lekiwi_client.py#L40)
 
 #### connect[[lerobot.robots.lekiwi.LeKiwiClient.connect]]
 
@@ -387,7 +387,7 @@ lerobot.robots.lekiwi.LeKiwiClient(config: LeKiwiClientConfig)
 connect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/lekiwi_client.py#L129)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/lekiwi_client.py#L120)
 
 Establishes ZMQ sockets with the remote mobile robot
 
@@ -397,7 +397,7 @@ Establishes ZMQ sockets with the remote mobile robot
 disconnect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/lekiwi_client.py#L351)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/lekiwi_client.py#L310)
 
 Cleans ZMQ comms
 
@@ -407,7 +407,7 @@ Cleans ZMQ comms
 get_observation()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/lekiwi_client.py#L269)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/lekiwi_client.py#L260)
 
 Capture observations from the remote robot: current follower arm positions,
 present wheel speeds (converted to body-frame velocities: x, y, theta),
@@ -419,7 +419,7 @@ and a camera frame. Receives over ZMQ, translate to body-frame vel
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/lekiwi_client.py#L323)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/lekiwi_client.py#L282)
 
 **Parameters:**
 
@@ -438,10 +438,10 @@ Command lekiwi to move to a target joint configuration. Translates to motor spac
 #### lerobot.robots.lekiwi.LeKiwiClientConfig[[lerobot.robots.lekiwi.LeKiwiClientConfig]]
 
 ```python
-lerobot.robots.lekiwi.LeKiwiClientConfig(remote_ip: str, port_zmq_cmd: int = 5555, port_zmq_observations: int = 5556, teleop_keys: dict = <factory>, cameras: dict = <factory>, polling_timeout_ms: int = 15, connect_timeout_s: int = 5, id: str | None = None, calibration_dir: pathlib.Path | None = None)
+lerobot.robots.lekiwi.LeKiwiClientConfig(remote_ip: str, port_zmq_cmd: int = 5555, port_zmq_observations: int = 5556, cameras: dict = <factory>, polling_timeout_ms: int = 15, connect_timeout_s: int = 5, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/lekiwi/config_lekiwi.py#L87)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/lekiwi/config_lekiwi.py#L87)
 
 ## OpenArmFollower[[lerobot.robots.openarm_follower.OpenArmFollower]]
 
@@ -451,7 +451,7 @@ lerobot.robots.lekiwi.LeKiwiClientConfig(remote_ip: str, port_zmq_cmd: int = 555
 lerobot.robots.openarm_follower.OpenArmFollower(config: OpenArmFollowerConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/openarm_follower.py#L40)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/openarm_follower.py#L38)
 
 OpenArms Follower Robot which uses CAN bus communication to control 7 DOF arm with a gripper.
 The arm uses Damiao motors in MIT control mode.
@@ -462,7 +462,7 @@ The arm uses Damiao motors in MIT control mode.
 calibrate()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/openarm_follower.py#L164)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/openarm_follower.py#L160)
 
 Run calibration procedure for OpenArms robot.
 
@@ -479,7 +479,7 @@ The calibration procedure:
 configure()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/openarm_follower.py#L215)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/openarm_follower.py#L211)
 
 Configure motors with appropriate settings.
 
@@ -489,7 +489,7 @@ Configure motors with appropriate settings.
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/openarm_follower.py#L130)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/openarm_follower.py#L128)
 
 Connect to the robot and optionally calibrate.
 
@@ -502,7 +502,7 @@ and torque can be safely disabled to run calibration if needed.
 disconnect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/openarm_follower.py#L345)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/openarm_follower.py#L341)
 
 Disconnect from robot.
 
@@ -512,7 +512,7 @@ Disconnect from robot.
 get_observation()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/openarm_follower.py#L226)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/openarm_follower.py#L222)
 
 Get current observation from robot including position, velocity, and torque.
 
@@ -525,7 +525,7 @@ instead of 3 separate reads.
 send_action(action: dict, custom_kp: dict[str, float] | None = None, custom_kd: dict[str, float] | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/openarm_follower.py#L266)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/openarm_follower.py#L262)
 
 **Parameters:**
 
@@ -549,7 +549,7 @@ The action magnitude may be clipped based on safety limits.
 lerobot.robots.openarm_follower.OpenArmFollowerConfig(port: str, side: str | None = None, can_interface: str = 'socketcan', use_can_fd: bool = True, can_bitrate: int = 1000000, can_data_bitrate: int = 5000000, disable_torque_on_disconnect: bool = True, use_velocity_and_torque: bool = False, max_relative_target: float | dict[str, float] | None = None, cameras: dict = <factory>, motor_config: dict = <factory>, position_kp: list = <factory>, position_kd: list = <factory>, joint_limits: dict = <factory>, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/openarm_follower/config_openarm_follower.py#L125)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/openarm_follower/config_openarm_follower.py#L125)
 
 ## BiOpenArmFollower[[lerobot.robots.bi_openarm_follower.BiOpenArmFollower]]
 
@@ -559,7 +559,7 @@ lerobot.robots.openarm_follower.OpenArmFollowerConfig(port: str, side: str | Non
 lerobot.robots.bi_openarm_follower.BiOpenArmFollower(config: BiOpenArmFollowerConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/bi_openarm_follower/bi_openarm_follower.py#L31)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/bi_openarm_follower/bi_openarm_follower.py#L31)
 
 Bimanual OpenArm Follower Arms
 
@@ -569,7 +569,7 @@ Bimanual OpenArm Follower Arms
 lerobot.robots.bi_openarm_follower.BiOpenArmFollowerConfig(id: str | None = 'bi_openarm_follower', calibration_dir: pathlib.Path | None = None, left_arm_config: OpenArmFollowerConfigBase, right_arm_config: OpenArmFollowerConfigBase, cameras: dict = <factory>)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/bi_openarm_follower/config_bi_openarm_follower.py#L27)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/bi_openarm_follower/config_bi_openarm_follower.py#L27)
 
 Configuration class for Bi OpenArm Follower robots.
 
@@ -581,7 +581,7 @@ Configuration class for Bi OpenArm Follower robots.
 lerobot.robots.omx_follower.OmxFollower(config: OmxFollowerConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/omx_follower/omx_follower.py#L33)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/omx_follower/omx_follower.py#L39)
 
 - [OMX](https://github.com/ROBOTIS-GIT/open_manipulator),
   expansion, developed by Woojin Wie and Junha Cha from [ROBOTIS](https://ai.robotis.com/)
@@ -592,7 +592,7 @@ lerobot.robots.omx_follower.OmxFollower(config: OmxFollowerConfig)
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/omx_follower/omx_follower.py#L89)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/omx_follower/omx_follower.py#L101)
 
 For OMX robots that come pre-calibrated:
 - If default calibration from package doesn't match motors, read from motors and save
@@ -605,7 +605,7 @@ For OMX robots that come pre-calibrated:
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/omx_follower/omx_follower.py#L190)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/omx_follower/omx_follower.py#L202)
 
 **Parameters:**
 
@@ -617,37 +617,18 @@ The action sent to the motors, potentially clipped.
 
 Command arm to move to a target joint configuration.
 
-The relative action magnitude may be clipped depending on the configuration parameter
-`max_relative_target`. In this case, the action sent differs from original action.
+The goal positions may be clipped to `joint_limits`, and the relative action magnitude may be clipped
+depending on the configuration parameter `max_relative_target`. In this case, the action sent differs
+from original action.
 Thus, this function always returns the action actually sent.
 
 #### lerobot.robots.omx_follower.OmxFollowerConfig[[lerobot.robots.omx_follower.OmxFollowerConfig]]
 
 ```python
-lerobot.robots.omx_follower.OmxFollowerConfig(port: str, disable_torque_on_disconnect: bool = True, max_relative_target: float | dict[str, float] | None = None, cameras: dict = <factory>, use_degrees: bool = False, id: str | None = None, calibration_dir: pathlib.Path | None = None)
+lerobot.robots.omx_follower.OmxFollowerConfig(port: str, disable_torque_on_disconnect: bool = True, max_relative_target: float | dict[str, float] | None = None, joint_limits: dict[str, tuple[float, float]] | None = None, cameras: dict = <factory>, use_degrees: bool = False, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/omx_follower/config_omx_follower.py#L24)
-
-## Reachy2Robot[[lerobot.robots.reachy2.Reachy2Robot]]
-
-#### lerobot.robots.reachy2.Reachy2Robot[[lerobot.robots.reachy2.Reachy2Robot]]
-
-```python
-lerobot.robots.reachy2.Reachy2Robot(config: Reachy2RobotConfig)
-```
-
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/reachy2/robot_reachy2.py#L75)
-
-[Reachy 2](https://www.pollen-robotics.com/reachy/), by Pollen Robotics.
-
-#### lerobot.robots.reachy2.Reachy2RobotConfig[[lerobot.robots.reachy2.Reachy2RobotConfig]]
-
-```python
-lerobot.robots.reachy2.Reachy2RobotConfig(max_relative_target: float | None = None, ip_address: str | None = 'localhost', port: int = 50065, disable_torque_on_disconnect: bool = False, use_external_commands: bool = False, with_mobile_base: bool = True, with_l_arm: bool = True, with_r_arm: bool = True, with_neck: bool = True, with_antennas: bool = True, with_left_teleop_camera: bool = False, with_right_teleop_camera: bool = False, with_torso_camera: bool = False, camera_width: int = 640, camera_height: int = 480, cameras: dict = <factory>, id: str | None = None, calibration_dir: pathlib.Path | None = None)
-```
-
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/reachy2/configuration_reachy2.py#L25)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/omx_follower/config_omx_follower.py#L24)
 
 ## UnitreeG1[[lerobot.robots.unitree_g1.UnitreeG1]]
 
@@ -657,15 +638,15 @@ lerobot.robots.reachy2.Reachy2RobotConfig(max_relative_target: float | None = No
 lerobot.robots.unitree_g1.UnitreeG1(config: UnitreeG1Config)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/unitree_g1/unitree_g1.py#L155)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/unitree_g1/unitree_g1.py#L155)
 
 #### lerobot.robots.unitree_g1.UnitreeG1Config[[lerobot.robots.unitree_g1.UnitreeG1Config]]
 
 ```python
-lerobot.robots.unitree_g1.UnitreeG1Config(kp: list[float] | None = None, kd: list[float] | None = None, default_positions: list = <factory>, control_dt: float = 0.004, is_simulation: bool = True, end_effector: G1EndEffector = <G1EndEffector.DEX1: 'dex1'>, sim_publish_images: bool = True, sim_camera_port: int = 5555, sim_onscreen: bool | None = None, robot_ip: str = '192.168.123.164', cameras: dict = <factory>, gravity_compensation: bool = False, controller: str | None = None, embodiment: str = 'g1_29', id: str | None = None, calibration_dir: pathlib.Path | None = None)
+lerobot.robots.unitree_g1.UnitreeG1Config(kp: list[float] | None = None, kd: list[float] | None = None, default_positions: list = <factory>, control_dt: float = 0.004, ease_in_s: float = 2.0, is_simulation: bool = True, end_effector: G1EndEffector = <G1EndEffector.DEX1: 'dex1'>, sim_publish_images: bool = True, sim_camera_port: int = 5555, sim_onscreen: bool | None = None, robot_ip: str = '192.168.123.164', cameras: dict = <factory>, gravity_compensation: bool = False, controller: str | None = None, embodiment: str = 'g1_29', id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/unitree_g1/config_unitree_g1.py#L30)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/unitree_g1/config_unitree_g1.py#L30)
 
 ## Hope Jr[[lerobot.robots.hope_jr.HopeJrArm]]
 
@@ -677,7 +658,7 @@ The Hope Jr humanoid is exposed as two independent robots, an arm and a hand.
 lerobot.robots.hope_jr.HopeJrArm(config: HopeJrArmConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/hope_jr/hope_jr_arm.py#L34)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/hope_jr/hope_jr_arm.py#L38)
 
 #### connect[[lerobot.robots.hope_jr.HopeJrArm.connect]]
 
@@ -685,7 +666,7 @@ lerobot.robots.hope_jr.HopeJrArm(config: HopeJrArmConfig)
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/hope_jr/hope_jr_arm.py#L88)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/hope_jr/hope_jr_arm.py#L92)
 
 We assume that at connection time, arm is in a rest position,
 and torque can be safely disabled to run calibration.
@@ -696,7 +677,7 @@ and torque can be safely disabled to run calibration.
 lerobot.robots.hope_jr.HopeJrArmConfig(port: str, disable_torque_on_disconnect: bool = True, max_relative_target: float | dict[str, float] | None = None, cameras: dict = <factory>, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/hope_jr/config_hope_jr.py#L42)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/hope_jr/config_hope_jr.py#L42)
 
 #### lerobot.robots.hope_jr.HopeJrHand[[lerobot.robots.hope_jr.HopeJrHand]]
 
@@ -704,7 +685,7 @@ lerobot.robots.hope_jr.HopeJrArmConfig(port: str, disable_torque_on_disconnect: 
 lerobot.robots.hope_jr.HopeJrHand(config: HopeJrHandConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/hope_jr/hope_jr_hand.py#L58)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/hope_jr/hope_jr_hand.py#L62)
 
 #### lerobot.robots.hope_jr.HopeJrHandConfig[[lerobot.robots.hope_jr.HopeJrHandConfig]]
 
@@ -712,7 +693,7 @@ lerobot.robots.hope_jr.HopeJrHand(config: HopeJrHandConfig)
 lerobot.robots.hope_jr.HopeJrHandConfig(port: str, side: str, disable_torque_on_disconnect: bool = True, cameras: dict = <factory>, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/hope_jr/config_hope_jr.py#L26)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/hope_jr/config_hope_jr.py#L26)
 
 ## RebotB601Follower[[lerobot.robots.rebot_b601_follower.RebotB601Follower]]
 
@@ -722,7 +703,7 @@ lerobot.robots.hope_jr.HopeJrHandConfig(port: str, side: str, disable_torque_on_
 lerobot.robots.rebot_b601_follower.RebotB601Follower(config: RebotB601FollowerRobotConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L62)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L62)
 
 Seeed Studio reBot B601 follower arm (6-DOF + gripper, CAN motors).
 
@@ -735,7 +716,7 @@ reached either through a Damiao serial bridge or MotorBridge's native CAN transp
 configure()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L224)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L224)
 
 Set each motor's control mode before enabling torque.
 
@@ -745,7 +726,7 @@ Set each motor's control mode before enabling torque.
 disable_torque()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L245)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L245)
 
 Disable motor torque so the arm can be moved by hand (read-only debugging).
 
@@ -755,7 +736,7 @@ Disable motor torque so the arm can be moved by hand (read-only debugging).
 disconnect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L444)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L444)
 
 Disconnect motors and cameras from the robot.
 
@@ -765,7 +746,7 @@ Disconnect motors and cameras from the robot.
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L313)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/rebot_b601_follower/rebot_b601_follower.py#L313)
 
 Command the arm to a target joint configuration.
 
@@ -779,7 +760,7 @@ always returned.
 lerobot.robots.rebot_b601_follower.RebotB601FollowerRobotConfig(port: str, motor_family: MotorFamily = <MotorFamily.DM: 'dm'>, can_adapter: str | None = None, dm_serial_baud: int = 921600, disable_torque_on_disconnect: bool = True, max_relative_target: float | dict[str, float] | None = None, cameras: dict = <factory>, motor_can_ids: dict[str, tuple[int, int]] | None = None, control_mode: ArmControlMode = <ArmControlMode.MIT: 'mit'>, gripper_control_mode: lerobot.robots.rebot_b601_follower.motor_family.GripperControlMode | None = None, mit_kp: float | dict[str, float] | None = None, mit_kd: float | dict[str, float] | None = None, pos_vel_velocity: float | dict[str, float] | None = None, gripper_torque_ratio: float | None = None, gripper_torque_limit: float | None = None, gripper_hold_torque_limit: float | None = None, joint_limits: dict[str, tuple[float, float]] | None = None, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/rebot_b601_follower/config_rebot_b601_follower.py#L119)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/rebot_b601_follower/config_rebot_b601_follower.py#L119)
 
 Registered configuration for the reBot B601 follower robot.
 
@@ -791,7 +772,7 @@ Registered configuration for the reBot B601 follower robot.
 lerobot.robots.bi_rebot_b601_follower.BiRebotB601Follower(config: BiRebotB601FollowerConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/bi_rebot_b601_follower/bi_rebot_b601_follower.py#L28)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/bi_rebot_b601_follower/bi_rebot_b601_follower.py#L28)
 
 Bimanual Seeed Studio reBot B601 follower.
 
@@ -804,7 +785,7 @@ action keys of each arm are namespaced with a `left_` / `right_` prefix.
 lerobot.robots.bi_rebot_b601_follower.BiRebotB601FollowerConfig(left_arm_config: RebotB601FollowerConfig, right_arm_config: RebotB601FollowerConfig, cameras: dict = <factory>, id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/bi_rebot_b601_follower/config_bi_rebot_b601_follower.py#L27)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/bi_rebot_b601_follower/config_bi_rebot_b601_follower.py#L27)
 
 Configuration class for the bimanual reBot B601 follower robot.
 
@@ -816,7 +797,7 @@ Configuration class for the bimanual reBot B601 follower robot.
 lerobot.robots.earthrover_mini_plus.EarthRoverMiniPlus(config: EarthRoverMiniPlusConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L73)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L73)
 
 **Parameters:**
 
@@ -841,7 +822,7 @@ The robot supports:
 calibrate()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L153)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L153)
 
 Calibration not needed for SDK-based robot.
 
@@ -851,7 +832,7 @@ Calibration not needed for SDK-based robot.
 configure()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L166)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L166)
 
 Configure robot (no-op for SDK-based robot).
 
@@ -861,7 +842,7 @@ Configure robot (no-op for SDK-based robot).
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L124)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L124)
 
 **Parameters:**
 
@@ -880,7 +861,7 @@ Connect to robot via Frodobots SDK.
 disconnect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L366)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L366)
 
 **Raises:** ``DeviceNotConnectedError``
 
@@ -896,7 +877,7 @@ Stops the robot and closes connection to SDK.
 get_observation()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L248)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L248)
 
 **Returns:** `RobotObservation`
 
@@ -941,7 +922,7 @@ All SDK values are normalized to appropriate ranges for dataset recording.
 send_action(action: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L334)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/robot_earthrover_mini_plus.py#L334)
 
 **Parameters:**
 
@@ -967,7 +948,7 @@ SDK expects commands in range [-1, 1].
 lerobot.robots.earthrover_mini_plus.EarthRoverMiniPlusConfig(sdk_url: str = 'http://localhost:8000', id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/robots/earthrover_mini_plus/config_earthrover_mini_plus.py#L25)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/earthrover_mini_plus/config_earthrover_mini_plus.py#L25)
 
 **Parameters:**
 
@@ -977,6 +958,3 @@ Configuration for EarthRover Mini Plus robot using Frodobots SDK.
 
 This robot uses cloud-based control via the Frodobots SDK HTTP API.
 Camera frames are accessed directly through SDK HTTP endpoints.
-
-### Datasets
-https://huggingface.co/docs/lerobot/v0.7.0/api/datasets.md

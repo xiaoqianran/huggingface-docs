@@ -153,5 +153,5 @@ Paper citation:
 }
 ```
 
-### Policy Deployment (lerobot-rollout)
-https://huggingface.co/docs/lerobot/v0.7.0/inference.md
+### MolmoAct2 Policy
+https://huggingface.co/docs/lerobot/v0.7.1/molmoact2.md

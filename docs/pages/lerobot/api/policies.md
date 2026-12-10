@@ -4,7 +4,8 @@ Every policy inherits `PreTrainedPolicy`, which combines a `torch.nn.Module` wit
 policy can be pushed to and loaded from the Hugging Face Hub with the same two calls.
 
 Each policy has its own guide with training recipes and results — [ACT](../act), [SmolVLA](../smolvla),
-[π₀](../pi0), [π₀.₅](../pi05) and the rest are listed under Policies. To add one, see
+[π₀](../pi0), [π₀.₅](../pi05) and the rest are listed under Policies. For community-maintained policies
+outside the core set, see [Third-Party Policies](../third_party_policies). To add one, see
 [Adding a Policy](../bring_your_own_policies).
 
 ## PreTrainedPolicy[[lerobot.policies.PreTrainedPolicy]]
@@ -15,7 +16,7 @@ Each policy has its own guide with training recipes and results — [ACT](../act
 lerobot.policies.PreTrainedPolicy(config: PreTrainedConfig, *inputs, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L73)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L97)
 
 Base class for policy models.
 
@@ -25,7 +26,7 @@ Base class for policy models.
 chunk_inference_spec()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L308)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L442)
 
 Declare the default current-observation chunk-serving author contract.
 
@@ -47,7 +48,7 @@ only within an exclusive session and reset() must clear it for a new run.
 count_queued_actions()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L263)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L397)
 
 Number of actions already computed and waiting to be served.
 
@@ -61,7 +62,7 @@ currently empty (about to compute a fresh chunk). Reads the same queues
 drop_queued_actions()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L245)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L379)
 
 Discard actions precomputed by earlier `select_action` calls.
 
@@ -77,7 +78,7 @@ a policy that keeps no action queue inherits a no-op.
 forward(batch: dict[str, Tensor])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L376)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L510)
 
 **Parameters:**
 
@@ -93,13 +94,17 @@ _summary_
 #### from_pretrained[[lerobot.policies.PreTrainedPolicy.from_pretrained]]
 
 ```python
-from_pretrained(pretrained_name_or_path: str | Path, config: PreTrainedConfig | None = None, force_download: bool = False, resume_download: bool | None = None, proxies: dict | None = None, token: str | bool | None = None, cache_dir: str | Path | None = None, local_files_only: bool = False, revision: str | None = None, strict: bool = False, **kwargs)
+from_pretrained(pretrained_name_or_path: str | Path, config: PreTrainedConfig | None = None, force_download: bool = False, resume_download: bool | None = None, proxies: dict | None = None, token: str | bool | None = None, cache_dir: str | Path | None = None, local_files_only: bool = False, revision: str | None = None, trust_remote_code: bool | None = None, strict: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L159)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L196)
 
 The policy is set in evaluation mode by default using `policy.eval()` (dropout modules are
 deactivated). To train it, you should first set it back in training mode with `policy.train()`.
+
+The weights are read from `model.safetensors`, or from the shards of
+`model.safetensors.index.json` when the checkpoint is sharded, in a local directory or a
+Hub repo.
 
 #### generate_text[[lerobot.policies.PreTrainedPolicy.generate_text]]
 
@@ -107,7 +112,7 @@ deactivated). To train it, you should first set it back in training mode with `p
 generate_text(batch: dict[str, Any])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L363)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L497)
 
 Run the policy's text head on a preprocessed observation batch.
 
@@ -122,7 +127,7 @@ mutate action-producing state (queues, observation history).
 get_optim_params()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L230)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L364)
 
 Returns the policy-specific parameters (parameters or param groups) to be passed on to the optimizer.
 
@@ -132,7 +137,7 @@ Returns the policy-specific parameters (parameters or param groups) to be passed
 predict_action_chunk(batch: dict[str, Tensor], **kwargs: Unpack[ActionSelectKwargs])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L389)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L523)
 
 Returns the action chunk (for action chunking policies) for a given observation, potentially in batch mode.
 
@@ -150,7 +155,7 @@ May return a `PolicyOutput` carrying the chunk and its prediction, as for `selec
 push_model_to_hub(cfg: TrainPipelineConfig, peft_model = None, state_dict: dict[str, Tensor] | None = None, dataset_meta: LeRobotDatasetMetadata | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L431)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L565)
 
 **Parameters:**
 
@@ -173,7 +178,7 @@ also publishes the pre/post-processors alongside the model.
 reset()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L237)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L371)
 
 To be called whenever the environment is reset.
 
@@ -185,7 +190,7 @@ Does things like clearing caches.
 select_action(batch: dict[str, Tensor], **kwargs: Unpack[ActionSelectKwargs])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L405)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L539)
 
 Return one action to run in the environment (potentially in batch mode).
 
@@ -213,7 +218,7 @@ through *generate_text*.
 supports_rtc()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L280)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L414)
 
 Whether this policy implements Real-Time Chunking inference semantics.
 
@@ -223,7 +228,7 @@ Whether this policy implements Real-Time Chunking inference semantics.
 supports_text_generation()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L359)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L493)
 
 Whether this policy implements `generate_text` (override both together).
 
@@ -233,7 +238,7 @@ Whether this policy implements `generate_text` (override both together).
 validate_chunk_input_features(features: tuple[FeatureSpec, ...])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L284)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L418)
 
 Validate canonical inputs before serving, with exact shapes by default.
 
@@ -247,7 +252,7 @@ The negotiated wire schema still fixes every supplied feature's shape.
 wrap_with_peft(peft_config = None, peft_cli_overrides: dict | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/pretrained.py#L471)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/pretrained.py#L605)
 
 **Parameters:**
 
@@ -266,10 +271,10 @@ override `_get_default_peft_targets()` to provide default target modules, and
 #### lerobot.configs.PreTrainedConfig[[lerobot.configs.PreTrainedConfig]]
 
 ```python
-lerobot.configs.PreTrainedConfig(n_obs_steps: int = 1, input_features: dict[str, lerobot.configs.types.PolicyFeature] | None = <factory>, output_features: dict[str, lerobot.configs.types.PolicyFeature] | None = <factory>, device: str | None = None, dtype: torch.dtype | None = None, use_amp: bool = False, use_peft: bool = False, push_to_hub: bool = True, repo_id: str | None = None, private: bool | None = None, tags: list[str] | None = None, license: str | None = None, pretrained_path: pathlib.Path | None = None, pretrained_revision: str | None = None)
+lerobot.configs.PreTrainedConfig(n_obs_steps: int = 1, input_features: dict[str, lerobot.configs.types.PolicyFeature] | None = <factory>, output_features: dict[str, lerobot.configs.types.PolicyFeature] | None = <factory>, device: str | None = None, dtype: torch.dtype | None = None, use_amp: bool = False, use_peft: bool = False, push_to_hub: bool = True, repo_id: str | None = None, private: bool | None = None, tags: list[str] | None = None, license: str | None = None, pretrained_path: pathlib.Path | None = None, pretrained_revision: str | None = None, trust_remote_code: bool = False)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/configs/policies.py#L42)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/configs/policies.py#L44)
 
 **Parameters:**
 
@@ -291,7 +296,7 @@ Base configuration class for policy models.
 lerobot.policies.make_policy(cfg: PreTrainedConfig, ds_meta: LeRobotDatasetMetadata | None = None, env_cfg: EnvConfig | None = None, rename_map: dict[str, str] | None = None, defer_weight_load: bool = False, pretrained_path: str | Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/policies/factory.py#L255)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/factory.py#L263)
 
 **Parameters:**
 
@@ -324,5 +329,5 @@ determining the input and output feature shapes. These shapes can be derived
 either from a `LeRobotDatasetMetadata` object or an `EnvConfig` object. The function
 can either initialize a new policy from scratch or load a pretrained one.
 
-### Robots
-https://huggingface.co/docs/lerobot/v0.7.0/api/robots.md
+### Motors
+https://huggingface.co/docs/lerobot/v0.7.1/api/motors.md

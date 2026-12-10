@@ -334,5 +334,5 @@ episode (parquet dictionary-encodes the one entry that repeats across
 frames), and `language_events` is empty on most frames — its size scales
 with the number of emissions, not `num_frames × num_emissions`.
 
-### GR00T Policy
-https://huggingface.co/docs/lerobot/v0.7.0/groot.md
+### SO-100
+https://huggingface.co/docs/lerobot/v0.7.1/so100.md

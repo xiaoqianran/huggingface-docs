@@ -91,5 +91,5 @@ lerobot-rollout \
 
 RoboLab's leaderboard evaluates 10 episodes per task with the default instruction, the `WRIST_LEFT` cameras and joint-position actions, which are LeRobot's defaults. It doesn't state which Isaac Sim version produced its numbers, and RoboLab's default is Isaac Sim 5.0: physics and rendering differ between Isaac Sim versions, so numbers from this Isaac Sim 6.0.1 setup are not directly comparable.
 
-### FineART-VLA
-https://huggingface.co/docs/lerobot/v0.7.0/fineart_vla.md
+### LingBot-VLA 2.0
+https://huggingface.co/docs/lerobot/v0.7.1/lingbot_vla_v2.md

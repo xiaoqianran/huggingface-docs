@@ -106,5 +106,5 @@ If you use this work, please cite both **OpenPI** and the π₀.₅ paper:
 
 This port follows the **Apache 2.0 License**, consistent with the original [OpenPI repository](https://github.com/Physical-Intelligence/openpi).
 
-### Processors for Robots and Teleoperators
-https://huggingface.co/docs/lerobot/v0.7.0/processors_robots_teleop.md
+### Using Dataset Tools
+https://huggingface.co/docs/lerobot/v0.7.1/using_dataset_tools.md

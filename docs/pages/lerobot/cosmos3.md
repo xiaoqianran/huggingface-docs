@@ -375,5 +375,5 @@ _Closed-loop success rates on LIBERO. Cosmos3-Nano-Policy-LIBERO and Cosmos3-Edg
 
 The LeRobot implementation follows the **Apache 2.0 License** of LeRobot. The Cosmos3 weights and the native code are released under the [OpenMDW-1.1 License](https://openmdw.ai/license/1-1/).
 
-### π₀-FAST (Pi0-FAST)
-https://huggingface.co/docs/lerobot/v0.7.0/pi0fast.md
+### Long-WAM
+https://huggingface.co/docs/lerobot/v0.7.1/longwam.md

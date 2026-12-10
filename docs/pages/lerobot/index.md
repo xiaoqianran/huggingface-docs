@@ -204,4 +204,4 @@ Running into issues? A few of the most frequent ones:
 - **Still stuck?** Ask on [Discord](https://discord.gg/s3KuuzsPFb) - the community (and the LeRobot team) is there to help.
 
 ### EarthRover Mini Plus
-https://huggingface.co/docs/lerobot/v0.7.0/earthrover_mini_plus.md
+https://huggingface.co/docs/lerobot/v0.7.1/earthrover_mini_plus.md

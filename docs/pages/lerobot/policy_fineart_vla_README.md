@@ -19,5 +19,5 @@ and inference.
 }
 ```
 
-### Cheat sheet
-https://huggingface.co/docs/lerobot/v0.7.0/cheat-sheet.md
+### Koch v1.1
+https://huggingface.co/docs/lerobot/v0.7.1/koch.md

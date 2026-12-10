@@ -226,5 +226,5 @@ LIBERO-plus is a drop-in extension of LIBERO:
 
 To use the original LIBERO benchmark, see [LIBERO](./libero) and use `--env.type=libero`.
 
-### Train RL in Simulation
-https://huggingface.co/docs/lerobot/v0.7.0/hilserl_sim.md
+### YAM
+https://huggingface.co/docs/lerobot/v0.7.1/yam.md

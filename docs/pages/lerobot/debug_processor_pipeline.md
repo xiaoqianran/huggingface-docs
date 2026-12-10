@@ -299,5 +299,5 @@ Now that you understand the three debugging approaches, you can tackle any pipel
 
 These three tools work together to give you the complete observability that complex pipelines naturally lack. With hooks watching for issues, step-through helping you understand behavior, and feature validation ensuring compatibility, you'll be able to debug any pipeline confidently and efficiently.
 
-### OpenArm
-https://huggingface.co/docs/lerobot/v0.7.0/openarm.md
+### LeRobot
+https://huggingface.co/docs/lerobot/v0.7.1/index.md

@@ -248,5 +248,5 @@ Use `policy.attn_implementation=sdpa` for a portable setup. Use `flash_attention
 
 This LeRobot integration follows the **Apache 2.0 License** used by LeRobot. Check the upstream EO-1 model and dataset pages for the licenses of released EO-1 checkpoints and data.
 
-### VLABench
-https://huggingface.co/docs/lerobot/v0.7.0/vlabench.md
+### NAT VLA
+https://huggingface.co/docs/lerobot/v0.7.1/policy_nat_vla_README.md

@@ -101,5 +101,5 @@ Notes:
 - The job defaults to a `2d` (48h) timeout. Override it with `--job.timeout=4h` (or any other valid duration string) to shorten or extend the timeout. The job automatically stops when the command completes.
 - For the full walkthrough — dataset upload, checkpoint streaming, resuming a run on a job — see the [imitation-learning training guide](./il_robots#train-using-hugging-face-jobs).
 
-### Installation
-https://huggingface.co/docs/lerobot/v0.7.0/installation.md
+### Real-Time Chunking (RTC)
+https://huggingface.co/docs/lerobot/v0.7.1/policy_rtc_README.md

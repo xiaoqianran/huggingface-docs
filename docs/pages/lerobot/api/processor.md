@@ -15,7 +15,7 @@ See [Introduction to Robot Processors](../introduction_processors) for the conce
 lerobot.processor.ProcessorStep()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L150)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L159)
 
 Abstract base class for a single step in a data processing pipeline.
 
@@ -31,7 +31,7 @@ Subclasses can optionally be stateful by implementing `state_dict` and `load_sta
 get_config()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L193)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L202)
 
 **Returns:**
 
@@ -45,7 +45,7 @@ Returns the configuration of the step for serialization.
 load_state_dict(state: dict[str, torch.Tensor])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L209)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L218)
 
 **Parameters:**
 
@@ -59,7 +59,7 @@ Loads the step's state from a state dictionary.
 reset()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L221)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L230)
 
 Resets the internal state of the processor step, if any.
 
@@ -69,7 +69,7 @@ Resets the internal state of the processor step, if any.
 save_artifacts(save_directory: Path)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L217)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L226)
 
 Save non-tensor assets and map constructor arguments to relative paths.
 
@@ -79,7 +79,7 @@ Save non-tensor assets and map constructor arguments to relative paths.
 state_dict()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L201)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L210)
 
 **Returns:**
 
@@ -93,7 +93,7 @@ Returns the state of the step (e.g., learned parameters, running means).
 transform_features(features: dict[PipelineFeatureType, dict[str, PolicyFeature]])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L225)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L234)
 
 **Parameters:**
 
@@ -116,7 +116,7 @@ as data flows through the pipeline, without needing to process actual data.
 lerobot.processor.DataProcessorPipeline(steps: Sequence[ProcessorStep] = <factory>, name: str = 'DataProcessorPipeline', to_transition: Callable[[TInput], EnvTransition] = <factory>, to_output: Callable[[EnvTransition], TOutput] = <factory>, before_step_hooks: list[Callable[[int, EnvTransition], None]] = <factory>, after_step_hooks: list[Callable[[int, EnvTransition], None]] = <factory>)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L273)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L282)
 
 **Parameters:**
 
@@ -141,10 +141,10 @@ which are handled by the `to_transition` and `to_output` converters.
 #### from_config[[lerobot.processor.DataProcessorPipeline.from_config]]
 
 ```python
-from_config(config: dict[str, Any], state_dict: dict[str, dict[str, torch.Tensor]] | None = None, overrides: dict[str, Any] | None = None, to_transition: Callable[[TInput], EnvTransition] | None = None, to_output: Callable[[EnvTransition], TOutput] | None = None)
+from_config(config: dict[str, Any], state_dict: dict[str, dict[str, torch.Tensor]] | None = None, overrides: dict[str, Any] | None = None, to_transition: Callable[[TInput], EnvTransition] | None = None, to_output: Callable[[EnvTransition], TOutput] | None = None, trust_remote_code: bool = False)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L792)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L805)
 
 **Parameters:**
 
@@ -158,6 +158,8 @@ to_transition : Optional converter from input data to `EnvTransition`.
 
 to_output : Optional converter from `EnvTransition` to output data.
 
+trust_remote_code : Caller consent for external step imports and custom tokenizer code. Config contents and already imported modules do not grant consent.
+
 **Returns:**
 
 A processor pipeline built from the config and optional state.
@@ -167,10 +169,10 @@ Build a pipeline from an in-memory config and optional state tensors.
 #### from_pretrained[[lerobot.processor.DataProcessorPipeline.from_pretrained]]
 
 ```python
-from_pretrained(pretrained_model_name_or_path: str | Path, config_filename: str, force_download: bool = False, resume_download: bool | None = None, proxies: dict[str, str] | None = None, token: str | bool | None = None, cache_dir: str | Path | None = None, local_files_only: bool = False, revision: str | None = None, overrides: dict[str, Any] | None = None, to_transition: Callable[[TInput], EnvTransition] | None = None, to_output: Callable[[EnvTransition], TOutput] | None = None, **kwargs)
+from_pretrained(pretrained_model_name_or_path: str | Path, config_filename: str, force_download: bool = False, resume_download: bool | None = None, proxies: dict[str, str] | None = None, token: str | bool | None = None, cache_dir: str | Path | None = None, local_files_only: bool = False, revision: str | None = None, overrides: dict[str, Any] | None = None, to_transition: Callable[[TInput], EnvTransition] | None = None, to_output: Callable[[EnvTransition], TOutput] | None = None, trust_remote_code: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L647)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L656)
 
 **Parameters:**
 
@@ -197,6 +199,8 @@ overrides : A dictionary to override the configuration of specific steps. Keys s
 to_transition : A custom function to convert input data to `EnvTransition`.
 
 to_output : A custom function to convert the final `EnvTransition` to the output format.
+
+trust_remote_code : Caller consent to import external step classes or run custom tokenizer code. Defaults to False, including for local checkpoints.
 
 - ****kwargs** : Additional arguments (not used).
 
@@ -276,7 +280,7 @@ postprocessor = DataProcessorPipeline.from_pretrained(
 get_config()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L451)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L460)
 
 **Returns:**
 
@@ -290,7 +294,7 @@ Return the JSON-serializable pipeline configuration.
 load_state_dict(state_dict: dict[str, dict[str, torch.Tensor]])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L515)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L524)
 
 **Parameters:**
 
@@ -308,7 +312,7 @@ Load pipeline state tensors into the existing steps.
 process_action(action: PolicyAction | RobotAction | EnvAction)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1786)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1840)
 
 **Parameters:**
 
@@ -326,7 +330,7 @@ Processes only the action part of a transition through the pipeline.
 process_complementary_data(complementary_data: dict[str, Any])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1853)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1907)
 
 **Parameters:**
 
@@ -344,7 +348,7 @@ Processes only the complementary data part of a transition through the pipeline.
 process_done(done: bool | torch.Tensor)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1814)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1868)
 
 **Parameters:**
 
@@ -362,7 +366,7 @@ Processes only the done flag of a transition through the pipeline.
 process_info(info: dict[str, Any])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1840)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1894)
 
 **Parameters:**
 
@@ -380,7 +384,7 @@ Processes only the info dictionary of a transition through the pipeline.
 process_observation(observation: RobotObservation)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1773)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1827)
 
 **Parameters:**
 
@@ -398,7 +402,7 @@ Processes only the observation part of a transition through the pipeline.
 process_reward(reward: float | torch.Tensor)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1801)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1855)
 
 **Parameters:**
 
@@ -416,7 +420,7 @@ Processes only the reward part of a transition through the pipeline.
 process_truncated(truncated: bool | torch.Tensor)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1827)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1881)
 
 **Parameters:**
 
@@ -434,7 +438,7 @@ Processes only the truncated flag of a transition through the pipeline.
 register_after_step_hook(fn: Callable[[int, EnvTransition], None])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1697)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1751)
 
 **Parameters:**
 
@@ -448,7 +452,7 @@ Registers a function to be called after each step.
 register_before_step_hook(fn: Callable[[int, EnvTransition], None])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1673)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1727)
 
 **Parameters:**
 
@@ -462,7 +466,7 @@ Registers a function to be called before each step.
 reset()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1721)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1775)
 
 Resets the state of all stateful steps in the pipeline.
 
@@ -472,7 +476,7 @@ Resets the state of all stateful steps in the pipeline.
 save_pretrained(save_directory: str | Path | None = None, repo_id: str | None = None, push_to_hub: bool = False, card_kwargs: dict[str, Any] | None = None, config_filename: str | None = None, **push_to_hub_kwargs)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L595)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L604)
 
 **Parameters:**
 
@@ -500,7 +504,7 @@ containing its state dictionary.
 state_dict()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L488)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L497)
 
 **Returns:**
 
@@ -514,7 +518,7 @@ Return pipeline state tensors grouped by state key.
 step_through(data: TInput)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L343)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L352)
 
 **Parameters:**
 
@@ -536,7 +540,7 @@ state of the data as it passes through the pipeline.
 transform_features(initial_features: dict[PipelineFeatureType, dict[str, PolicyFeature]])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1750)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1804)
 
 **Parameters:**
 
@@ -558,7 +562,7 @@ the output feature specification without processing any real data.
 unregister_after_step_hook(fn: Callable[[int, EnvTransition], None])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1705)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1759)
 
 **Parameters:**
 
@@ -576,7 +580,7 @@ Unregisters an 'after_step' hook.
 unregister_before_step_hook(fn: Callable[[int, EnvTransition], None])
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/processor/pipeline.py#L1681)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/processor/pipeline.py#L1735)
 
 **Parameters:**
 
@@ -596,5 +600,5 @@ Unregisters a 'before_step' hook.
 lerobot.processor.DataProcessorPipeline(*args, **kwargs)
 ```
 
-### Configuration
-https://huggingface.co/docs/lerobot/v0.7.0/api/configs.md
+### Robots
+https://huggingface.co/docs/lerobot/v0.7.1/api/robots.md

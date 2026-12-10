@@ -181,5 +181,5 @@ checkpoint's camera order, action/state definitions, and denoising mode.
 }
 ```
 
-### Wall-OSS-0.5
-https://huggingface.co/docs/lerobot/v0.7.0/wall_oss_05.md
+### Training Dataset Streaming
+https://huggingface.co/docs/lerobot/v0.7.1/training_dataset_streaming.md

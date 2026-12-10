@@ -398,5 +398,5 @@ the loop's fresh process per task matches the measured RNG-reset topology.
 
 This LeRobot integration follows the Apache 2.0 License used by LeRobot. Check the upstream EVO1 and InternVL3 model pages for the licenses of released checkpoints and data.
 
-### VLA-JEPA
-https://huggingface.co/docs/lerobot/v0.7.0/vla_jepa.md
+### Train RL in Simulation
+https://huggingface.co/docs/lerobot/v0.7.1/hilserl_sim.md

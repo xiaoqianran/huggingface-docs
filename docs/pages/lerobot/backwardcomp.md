@@ -146,5 +146,5 @@ action_values = predict_action(
 
 If you have questions or run into migration issues, feel free to ask them on [Discord](https://discord.gg/s3KuuzsPFb)
 
-### TOPReward
-https://huggingface.co/docs/lerobot/v0.7.0/topreward.md
+### π₀ (pi0)
+https://huggingface.co/docs/lerobot/v0.7.1/policy_pi0_README.md

@@ -178,5 +178,5 @@ lerobot-train \
 
 The released checkpoint [`lerobot/smolvla_vlabench`](https://huggingface.co/lerobot/smolvla_vlabench) was trained on the primitive-suite dataset above and is evaluated with the [Single-task](#single-task-evaluation-recommended-for-quick-iteration) / [Suite-wide](#suite-wide-evaluation) commands. CI runs a 10-primitive-task smoke eval (one episode each) on every PR touching the benchmark.
 
-### Processors
-https://huggingface.co/docs/lerobot/v0.7.0/api/processor.md
+### Adding a Policy
+https://huggingface.co/docs/lerobot/v0.7.1/bring_your_own_policies.md

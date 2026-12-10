@@ -237,5 +237,5 @@ echo https://huggingface.co/datasets/${HF_USER}/earthrover-navigation
 
 Your dataset will be tagged with `LeRobot` for community discovery.
 
-### Koch v1.1
-https://huggingface.co/docs/lerobot/v0.7.0/koch.md
+### Language columns and recipes
+https://huggingface.co/docs/lerobot/v0.7.1/language_and_recipes.md

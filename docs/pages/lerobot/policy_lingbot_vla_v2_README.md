@@ -32,5 +32,5 @@ cameras, RoboTwin evaluation and inference speed-ups.
 }
 ```
 
-### MolmoAct2 Policy
-https://huggingface.co/docs/lerobot/v0.7.0/molmoact2.md
+### How to contribute to 🤗 LeRobot
+https://huggingface.co/docs/lerobot/v0.7.1/contributing.md

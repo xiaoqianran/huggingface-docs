@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-09T22:16:10.429489+00:00",
+  "fetchedAt": "2026-12-10T23:56:59.799193+00:00",
   "method": "llms-full-split",
-  "ok": 2152,
+  "ok": 2120,
   "failed": 0,
   "pages": [
     {
@@ -921,7 +921,7 @@
     },
     {
       "rel": "cli/index.md",
-      "bytes": 114609,
+      "bytes": 114889,
       "source": "llms-full",
       "url": "https://huggingface.co/docs/cli",
       "track": "CLI",
@@ -6213,7 +6213,7 @@
     },
     {
       "rel": "hub/spaces-custom-domain.md",
-      "bytes": 3840,
+      "bytes": 3836,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/spaces-custom-domain.md",
       "track": "Hub",
@@ -6231,7 +6231,7 @@
     },
     {
       "rel": "hub/spaces-agents.md",
-      "bytes": 11904,
+      "bytes": 12544,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/spaces-agents.md",
       "track": "Hub",
@@ -6654,7 +6654,7 @@
     },
     {
       "rel": "hub/jobs-configuration.md",
-      "bytes": 26024,
+      "bytes": 26042,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-configuration.md",
       "track": "Hub",
@@ -7085,366 +7085,6 @@
       "title": "User Studies"
     },
     {
-      "rel": "huggingface_hub/quick-start.md",
-      "bytes": 8705,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/quick-start.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Quickstart"
-    },
-    {
-      "rel": "huggingface_hub/installation.md",
-      "bytes": 6921,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/installation.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Installation"
-    },
-    {
-      "rel": "huggingface_hub/llms-full/how-to-guides.txt.md",
-      "bytes": 1693,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/llms-full/how-to-guides.txt",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "How-to guides"
-    },
-    {
-      "rel": "huggingface_hub/guides/download.md",
-      "bytes": 48771,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/download.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Download files"
-    },
-    {
-      "rel": "huggingface_hub/guides/buckets.md",
-      "bytes": 26410,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/buckets.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Buckets"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/cli.md",
-      "bytes": 38277,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/cli.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "CLI"
-    },
-    {
-      "rel": "huggingface_hub/guides/search.md",
-      "bytes": 4471,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/search.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Search"
-    },
-    {
-      "rel": "huggingface_hub/index.md",
-      "bytes": 45326,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/index.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Home"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/jobs.md",
-      "bytes": 26637,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/jobs.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Jobs"
-    },
-    {
-      "rel": "huggingface_hub/guides/cli-extensions.md",
-      "bytes": 69969,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/cli-extensions.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Create a CLI extension"
-    },
-    {
-      "rel": "huggingface_hub/guides/inference_endpoints.md",
-      "bytes": 65262,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/inference_endpoints.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Inference Endpoints"
-    },
-    {
-      "rel": "huggingface_hub/guides/sandbox.md",
-      "bytes": 21295,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/sandbox.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Sandboxes"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/community.md",
-      "bytes": 9602,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/community.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Discussions and Pull Requests"
-    },
-    {
-      "rel": "huggingface_hub/guides/collections.md",
-      "bytes": 51937,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/collections.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Collections"
-    },
-    {
-      "rel": "huggingface_hub/guides/model-cards.md",
-      "bytes": 11022,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/model-cards.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Model Cards"
-    },
-    {
-      "rel": "huggingface_hub/guides/manage-spaces.md",
-      "bytes": 45933,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/manage-spaces.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Manage your Space"
-    },
-    {
-      "rel": "huggingface_hub/guides/webhooks.md",
-      "bytes": 15903,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/webhooks.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Webhooks"
-    },
-    {
-      "rel": "huggingface_hub/concepts/git_vs_http.md",
-      "bytes": 3878,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/git_vs_http.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Git vs HTTP paradigm"
-    },
-    {
-      "rel": "huggingface_hub/concepts/sandbox.md",
-      "bytes": 32452,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/sandbox.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Sandboxes under the hood"
-    },
-    {
-      "rel": "huggingface_hub/concepts/migration_v2.md",
-      "bytes": 3091,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/migration_v2.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Migrating to huggingface_hub v2.0"
-    },
-    {
-      "rel": "huggingface_hub/concepts/migration.md",
-      "bytes": 12058,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/concepts/migration.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Migrating to huggingface_hub v1.0"
-    },
-    {
-      "rel": "huggingface_hub/guides/overview.md",
-      "bytes": 223,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/overview.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Overview"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/authentication.md",
-      "bytes": 8190,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/authentication.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Authentication"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/environment_variables.md",
-      "bytes": 32159,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/environment_variables.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Environment variables"
-    },
-    {
-      "rel": "huggingface_hub/guides/upload.md",
-      "bytes": 654696,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/upload.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Upload files"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/file_download.md",
-      "bytes": 25721,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/file_download.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Downloading files"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/mixins.md",
-      "bytes": 94435,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/mixins.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Mixins & serialization methods"
-    },
-    {
-      "rel": "huggingface_hub/guides/inference.md",
-      "bytes": 217571,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/inference.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Inference"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/inference_endpoints.md",
-      "bytes": 26895,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/inference_endpoints.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Inference Endpoints"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/mcp.md",
-      "bytes": 23866,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/mcp.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "MCP Client"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/hf_uris.md",
-      "bytes": 19544,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/hf_uris.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "HF URIs"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/utilities.md",
-      "bytes": 56535,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/utilities.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Utilities"
-    },
-    {
-      "rel": "huggingface_hub/guides/manage-cache.md",
-      "bytes": 28112,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/manage-cache.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Cache"
-    },
-    {
-      "rel": "huggingface_hub/guides/repository.md",
-      "bytes": 42579,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/repository.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Repository"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/space_runtime.md",
-      "bytes": 11914,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/space_runtime.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Space runtime"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/tensorboard.md",
-      "bytes": 16217,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/tensorboard.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "TensorBoard logger"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/serialization.md",
-      "bytes": 54279,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/serialization.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Serialization"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/oauth.md",
-      "bytes": 8595,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/oauth.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "OAuth"
-    },
-    {
-      "rel": "huggingface_hub/guides/jobs.md",
-      "bytes": 9170,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/guides/jobs.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Jobs"
-    },
-    {
-      "rel": "huggingface_hub/package_reference/sandbox.md",
-      "bytes": 24155,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/huggingface_hub/v2.6.0/package_reference/sandbox.md",
-      "track": "Hub Client",
-      "package": "huggingface_hub",
-      "title": "Sandboxes"
-    },
-    {
       "rel": "inference-endpoints/index.md",
       "bytes": 5923,
       "source": "llms-full-split",
@@ -7671,7 +7311,7 @@
     },
     {
       "rel": "inference-providers/index.md",
-      "bytes": 32384,
+      "bytes": 32715,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/index.md",
       "track": "Inference Providers",
@@ -7770,12 +7410,30 @@
     },
     {
       "rel": "inference-providers/prompt-caching.md",
-      "bytes": 11069,
+      "bytes": 6117,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/prompt-caching.md",
       "track": "Inference Providers",
       "package": "inference-providers",
       "title": "Prompt Caching"
+    },
+    {
+      "rel": "inference-providers/guides/text-to-image.md",
+      "bytes": 4545,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/guides/text-to-image.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Text to Image"
+    },
+    {
+      "rel": "inference-providers/guides/text-to-video.md",
+      "bytes": 4868,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/guides/text-to-video.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Text to Video"
     },
     {
       "rel": "inference-providers/guides/speech-to-text.md",
@@ -7788,7 +7446,7 @@
     },
     {
       "rel": "inference-providers/guides/text-to-speech.md",
-      "bytes": 63088,
+      "bytes": 68310,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/guides/text-to-speech.md",
       "track": "Inference Providers",
@@ -8148,7 +7806,7 @@
     },
     {
       "rel": "kernels/builder/build.md",
-      "bytes": 12381,
+      "bytes": 12386,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/kernels/main/builder/build.md",
       "track": "Kernels",
@@ -8291,1075 +7949,1129 @@
       "title": "Blog posts"
     },
     {
-      "rel": "lerobot/pi05.md",
-      "bytes": 18895,
+      "rel": "lerobot/lingbot_va.md",
+      "bytes": 11633,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/pi05.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/lingbot_va.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "LingBot-VA"
+    },
+    {
+      "rel": "lerobot/integrate_mobile_robot.md",
+      "bytes": 6845,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/integrate_mobile_robot.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Adding a Mobile Robot"
+    },
+    {
+      "rel": "lerobot/pi05.md",
+      "bytes": 18879,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/pi05.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "\u03c0\u2080.\u2085 (Pi05) Policy"
     },
     {
-      "rel": "lerobot/act.md",
-      "bytes": 3883,
+      "rel": "lerobot/lelab.md",
+      "bytes": 2159,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/act.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/lelab.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "LeLab - LeRobot Guide"
+    },
+    {
+      "rel": "lerobot/unitree_g1.md",
+      "bytes": 19579,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/unitree_g1.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Unitree G1"
+    },
+    {
+      "rel": "lerobot/envhub_isaaclab_arena.md",
+      "bytes": 17510,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/envhub_isaaclab_arena.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "NVIDIA IsaacLab Arena & LeRobot"
+    },
+    {
+      "rel": "lerobot/act.md",
+      "bytes": 3866,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/act.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "ACT (Action Chunking with Transformers)"
     },
     {
-      "rel": "lerobot/bring_your_own_policies.md",
-      "bytes": 34060,
+      "rel": "lerobot/robolab.md",
+      "bytes": 8228,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/bring_your_own_policies.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/robolab.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Adding a Policy"
+      "title": "NVIDIA RoboLab"
     },
     {
-      "rel": "lerobot/env_processor.md",
-      "bytes": 3758,
+      "rel": "lerobot/lingbot_vla_v2.md",
+      "bytes": 14299,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/env_processor.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/lingbot_vla_v2.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Environment Processors"
+      "title": "LingBot-VLA 2.0"
+    },
+    {
+      "rel": "lerobot/xvla.md",
+      "bytes": 21165,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/xvla.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "X-VLA: The First Soft-Prompted Robot Foundation Model for Any Robot, Any Task"
+    },
+    {
+      "rel": "lerobot/debug_processor_pipeline.md",
+      "bytes": 14289,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/debug_processor_pipeline.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Debug Your Processor Pipeline"
     },
     {
       "rel": "lerobot/index.md",
       "bytes": 6320,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/index.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/index.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "LeRobot"
     },
     {
       "rel": "lerobot/earthrover_mini_plus.md",
-      "bytes": 6539,
+      "bytes": 6574,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/earthrover_mini_plus.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/earthrover_mini_plus.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "EarthRover Mini Plus"
     },
     {
-      "rel": "lerobot/koch.md",
-      "bytes": 9692,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/koch.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Koch v1.1"
-    },
-    {
-      "rel": "lerobot/lekiwi.md",
-      "bytes": 14131,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/lekiwi.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "LeKiwi"
-    },
-    {
-      "rel": "lerobot/hope_jr.md",
-      "bytes": 8697,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/hope_jr.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "HopeJR"
-    },
-    {
-      "rel": "lerobot/fastwam.md",
-      "bytes": 8924,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/fastwam.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "FastWAM"
-    },
-    {
-      "rel": "lerobot/smolvla.md",
-      "bytes": 6334,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/smolvla.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "SmolVLA"
-    },
-    {
-      "rel": "lerobot/policy_pi05_README.md",
-      "bytes": 5447,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_pi05_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "\u03c0\u2080.\u2085 (pi05)"
-    },
-    {
-      "rel": "lerobot/processors_robots_teleop.md",
-      "bytes": 9001,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/processors_robots_teleop.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Processors for Robots and Teleoperators"
-    },
-    {
-      "rel": "lerobot/il_robots.md",
-      "bytes": 32013,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/il_robots.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Imitation Learning on Real-World Robots"
-    },
-    {
-      "rel": "lerobot/implement_your_own_processor.md",
-      "bytes": 15716,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/implement_your_own_processor.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Implement your own Robot Processor"
-    },
-    {
-      "rel": "lerobot/envhub_isaaclab_arena.md",
-      "bytes": 17222,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/envhub_isaaclab_arena.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "NVIDIA IsaacLab Arena & LeRobot"
-    },
-    {
-      "rel": "lerobot/policy_molmoact2_README.md",
-      "bytes": 1999,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_molmoact2_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "MolmoAct2"
-    },
-    {
-      "rel": "lerobot/hil_data_collection.md",
-      "bytes": 14612,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/hil_data_collection.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Human-In-the-Loop Data Collection"
-    },
-    {
-      "rel": "lerobot/robocasa.md",
-      "bytes": 9371,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/robocasa.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "RoboCasa365"
-    },
-    {
-      "rel": "lerobot/lerobot-dataset-v3.md",
-      "bytes": 20063,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/lerobot-dataset-v3.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "LeRobotDataset v3.0"
-    },
-    {
-      "rel": "lerobot/rebot_b601.md",
-      "bytes": 13650,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/rebot_b601.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "reBot B601"
-    },
-    {
-      "rel": "lerobot/video_encoding_parameters.md",
-      "bytes": 14178,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/video_encoding_parameters.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Video encoding parameters"
-    },
-    {
-      "rel": "lerobot/so101.md",
-      "bytes": 13162,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/so101.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "SO-101"
-    },
-    {
-      "rel": "lerobot/lingbot_va.md",
-      "bytes": 11596,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/lingbot_va.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "LingBot-VA"
-    },
-    {
-      "rel": "lerobot/omx.md",
-      "bytes": 6397,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/omx.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "OMX"
-    },
-    {
-      "rel": "lerobot/policy_walloss_README.md",
-      "bytes": 1741,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_walloss_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "WALL-OSS"
-    },
-    {
-      "rel": "lerobot/simulation.md",
-      "bytes": 13366,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/simulation.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Simulation: local or served"
-    },
-    {
-      "rel": "lerobot/so100.md",
-      "bytes": 18321,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/so100.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "SO-100"
-    },
-    {
-      "rel": "lerobot/yam.md",
-      "bytes": 12948,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/yam.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "YAM"
-    },
-    {
-      "rel": "lerobot/robomme.md",
-      "bytes": 9037,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/robomme.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "RoboMME"
-    },
-    {
-      "rel": "lerobot/isaac_teleop.md",
-      "bytes": 23603,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/isaac_teleop.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Isaac Teleop"
-    },
-    {
-      "rel": "lerobot/envhub_leisaac.md",
-      "bytes": 13663,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/envhub_leisaac.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "LeIsaac \u00d7 LeRobot EnvHub"
-    },
-    {
-      "rel": "lerobot/longwam.md",
-      "bytes": 9022,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/longwam.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Long-WAM"
-    },
-    {
-      "rel": "lerobot/wall_oss_05.md",
-      "bytes": 12114,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/wall_oss_05.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Wall-OSS-0.5"
-    },
-    {
-      "rel": "lerobot/contributing.md",
-      "bytes": 4581,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/contributing.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "How to contribute to \ud83e\udd17 LeRobot"
-    },
-    {
-      "rel": "lerobot/introduction_processors.md",
-      "bytes": 15668,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/introduction_processors.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Introduction to Processors"
-    },
-    {
-      "rel": "lerobot/torch_accelerators.md",
-      "bytes": 4424,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/torch_accelerators.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "PyTorch accelerators"
-    },
-    {
-      "rel": "lerobot/robocerebra.md",
-      "bytes": 5645,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/robocerebra.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "RoboCerebra"
-    },
-    {
-      "rel": "lerobot/using_dataset_tools.md",
-      "bytes": 16629,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/using_dataset_tools.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Using Dataset Tools"
-    },
-    {
-      "rel": "lerobot/sarm.md",
-      "bytes": 23213,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/sarm.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "SARM: Stage-Aware Reward Modeling"
-    },
-    {
-      "rel": "lerobot/policy_cosmos3_README.md",
-      "bytes": 1942,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_cosmos3_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Cosmos3"
-    },
-    {
-      "rel": "lerobot/hardware_guide.md",
-      "bytes": 8339,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/hardware_guide.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Compute HW Guide for LeRobot Training"
-    },
-    {
-      "rel": "lerobot/installation.md",
-      "bytes": 13020,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/installation.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Installation"
-    },
-    {
-      "rel": "lerobot/lelab.md",
-      "bytes": 2204,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/lelab.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "LeLab - LeRobot Guide"
-    },
-    {
-      "rel": "lerobot/porting_datasets_v3.md",
-      "bytes": 10311,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/porting_datasets_v3.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Porting Large Datasets to LeRobot Dataset v3.0"
-    },
-    {
       "rel": "lerobot/language_and_recipes.md",
-      "bytes": 7392,
+      "bytes": 7391,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/language_and_recipes.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/language_and_recipes.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "Language columns and recipes"
     },
     {
-      "rel": "lerobot/g05.md",
-      "bytes": 20404,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/g05.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "OpenGalaxea G0.5"
-    },
-    {
-      "rel": "lerobot/cosmos3.md",
-      "bytes": 32984,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/cosmos3.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Cosmos3"
-    },
-    {
-      "rel": "lerobot/pi0fast.md",
-      "bytes": 17198,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/pi0fast.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "\u03c0\u2080-FAST (Pi0-FAST)"
-    },
-    {
-      "rel": "lerobot/walloss.md",
-      "bytes": 8936,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/walloss.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "WALL-OSS"
-    },
-    {
-      "rel": "lerobot/robolab.md",
-      "bytes": 8221,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/robolab.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "NVIDIA RoboLab"
-    },
-    {
-      "rel": "lerobot/fineart_vla.md",
-      "bytes": 15995,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/fineart_vla.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "FineART-VLA"
-    },
-    {
-      "rel": "lerobot/policy_fineart_vla_README.md",
-      "bytes": 1164,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_fineart_vla_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "FineART-VLA"
-    },
-    {
-      "rel": "lerobot/cheat-sheet.md",
-      "bytes": 8339,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/cheat-sheet.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Cheat sheet"
-    },
-    {
-      "rel": "lerobot/writing_docstrings.md",
-      "bytes": 11904,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/writing_docstrings.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Writing docstrings"
-    },
-    {
-      "rel": "lerobot/integrate_hardware.md",
-      "bytes": 26357,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/integrate_hardware.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Bring Your Own Hardware"
-    },
-    {
-      "rel": "lerobot/policy_pi0_README.md",
-      "bytes": 4851,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_pi0_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "\u03c0\u2080 (pi0)"
-    },
-    {
-      "rel": "lerobot/tools.md",
-      "bytes": 6275,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/tools.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Tools"
-    },
-    {
-      "rel": "lerobot/multi_task_dit.md",
-      "bytes": 15722,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/multi_task_dit.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Multitask DiT Policy"
-    },
-    {
-      "rel": "lerobot/libero.md",
-      "bytes": 10966,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/libero.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "LIBERO"
-    },
-    {
-      "rel": "lerobot/training_dataset_streaming.md",
-      "bytes": 15935,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/training_dataset_streaming.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Training Dataset Streaming"
-    },
-    {
-      "rel": "lerobot/remote_inference.md",
-      "bytes": 35360,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/remote_inference.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Remote Inference"
-    },
-    {
-      "rel": "lerobot/peft_training.md",
-      "bytes": 4017,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/peft_training.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Parameter efficient fine-tuning with \ud83e\udd17 PEFT"
-    },
-    {
-      "rel": "lerobot/metaworld.md",
-      "bytes": 5563,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/metaworld.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Meta-World"
-    },
-    {
-      "rel": "lerobot/multi_gpu_training.md",
-      "bytes": 13577,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/multi_gpu_training.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Multi-GPU Training"
-    },
-    {
-      "rel": "lerobot/debug_processor_pipeline.md",
-      "bytes": 14291,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/debug_processor_pipeline.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Debug Your Processor Pipeline"
-    },
-    {
-      "rel": "lerobot/openarm.md",
-      "bytes": 9404,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/openarm.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "OpenArm"
-    },
-    {
-      "rel": "lerobot/robotwin.md",
-      "bytes": 9794,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/robotwin.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "RoboTwin 2.0"
-    },
-    {
-      "rel": "lerobot/evo1.md",
-      "bytes": 16950,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/evo1.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "EVO1"
-    },
-    {
-      "rel": "lerobot/vla_jepa.md",
-      "bytes": 16752,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/vla_jepa.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "VLA-JEPA"
-    },
-    {
-      "rel": "lerobot/notebooks.md",
-      "bytes": 3572,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/notebooks.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "\ud83e\udd17 LeRobot Notebooks"
-    },
-    {
-      "rel": "lerobot/damiao.md",
-      "bytes": 4505,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/damiao.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Damiao Motors and CAN Bus"
-    },
-    {
-      "rel": "lerobot/policy_multi_task_dit_README.md",
-      "bytes": 1717,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_multi_task_dit_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Multitask DiT Policy"
-    },
-    {
-      "rel": "lerobot/policy_evo1_README.md",
-      "bytes": 591,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_evo1_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "EVO1"
-    },
-    {
-      "rel": "lerobot/hilserl.md",
-      "bytes": 37409,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/hilserl.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "HIL-SERL Real Robot Training Workflow Guide"
-    },
-    {
-      "rel": "lerobot/rename_map.md",
-      "bytes": 5808,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/rename_map.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Rename Map and Empty Cameras"
-    },
-    {
-      "rel": "lerobot/reachy2.md",
-      "bytes": 9829,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/reachy2.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Reachy 2"
-    },
-    {
-      "rel": "lerobot/backwardcomp.md",
-      "bytes": 6364,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/backwardcomp.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Backward compatibility"
-    },
-    {
       "rel": "lerobot/topreward.md",
-      "bytes": 7506,
+      "bytes": 9134,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/topreward.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/topreward.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "TOPReward"
     },
     {
-      "rel": "lerobot/phone_teleop.md",
-      "bytes": 11703,
+      "rel": "lerobot/il_robots.md",
+      "bytes": 31881,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/phone_teleop.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/il_robots.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Phone"
+      "title": "Imitation Learning on Real-World Robots"
     },
     {
-      "rel": "lerobot/robometer.md",
-      "bytes": 8147,
+      "rel": "lerobot/policy_dm05_README.md",
+      "bytes": 3115,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/robometer.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "ROBOMETER"
-    },
-    {
-      "rel": "lerobot/unitree_g1.md",
-      "bytes": 17971,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/unitree_g1.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Unitree G1"
-    },
-    {
-      "rel": "lerobot/rtc.md",
-      "bytes": 12081,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/rtc.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Real-Time Chunking (RTC)"
-    },
-    {
-      "rel": "lerobot/policy_rtc_README.md",
-      "bytes": 1305,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_rtc_README.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Real-Time Chunking (RTC)"
-    },
-    {
-      "rel": "lerobot/action_representations.md",
-      "bytes": 11963,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/action_representations.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Action Representations"
-    },
-    {
-      "rel": "lerobot/pi0.md",
-      "bytes": 6497,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/pi0.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "\u03c0\u2080 (Pi0)"
-    },
-    {
-      "rel": "lerobot/streaming_video_encoding.md",
-      "bytes": 13120,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/streaming_video_encoding.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Streaming Video Encoding Guide"
-    },
-    {
-      "rel": "lerobot/xvla.md",
-      "bytes": 21122,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/xvla.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "X-VLA: The First Soft-Prompted Robot Foundation Model for Any Robot, Any Task"
-    },
-    {
-      "rel": "lerobot/lawam.md",
-      "bytes": 8956,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/lawam.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "LaWAM"
-    },
-    {
-      "rel": "lerobot/dm05.md",
-      "bytes": 5820,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/dm05.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_dm05_README.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "DM0.5 for LeRobot"
     },
     {
-      "rel": "lerobot/lingbot_vla_v2.md",
-      "bytes": 14251,
+      "rel": "lerobot/rebot_b601.md",
+      "bytes": 13614,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/lingbot_vla_v2.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/rebot_b601.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "LingBot-VLA 2.0"
+      "title": "reBot B601"
+    },
+    {
+      "rel": "lerobot/openarm.md",
+      "bytes": 9417,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/openarm.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "OpenArm"
     },
     {
       "rel": "lerobot/policy_g05_README.md",
-      "bytes": 921,
+      "bytes": 894,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_g05_README.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_g05_README.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "OpenGalaxea G0.5"
     },
     {
-      "rel": "lerobot/third_party_sensors.md",
-      "bytes": 3199,
+      "rel": "lerobot/dm05.md",
+      "bytes": 5819,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/third_party_sensors.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Third-Party Cameras & Sensors"
-    },
-    {
-      "rel": "lerobot/annotation_pipeline.md",
-      "bytes": 20275,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/annotation_pipeline.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Annotation Pipeline"
-    },
-    {
-      "rel": "lerobot/groot.md",
-      "bytes": 8706,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/groot.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "GR00T Policy"
-    },
-    {
-      "rel": "lerobot/third_party_robots.md",
-      "bytes": 10971,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/third_party_robots.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Third-Party Robots & Teleoperators"
-    },
-    {
-      "rel": "lerobot/feetech.md",
-      "bytes": 3135,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/feetech.md",
-      "track": "LeRobot",
-      "package": "lerobot",
-      "title": "Feetech Motor Firmware Update"
-    },
-    {
-      "rel": "lerobot/policy_dm05_README.md",
-      "bytes": 3130,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_dm05_README.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/dm05.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "DM0.5 for LeRobot"
     },
     {
-      "rel": "lerobot/adding_benchmarks.md",
-      "bytes": 14044,
+      "rel": "lerobot/policy_cosmos3_README.md",
+      "bytes": 1905,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/adding_benchmarks.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_cosmos3_README.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Adding a Benchmark"
+      "title": "Cosmos3"
     },
     {
-      "rel": "lerobot/envhub.md",
-      "bytes": 21754,
+      "rel": "lerobot/pi0.md",
+      "bytes": 6457,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/envhub.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/pi0.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Loading Environments from the Hub"
+      "title": "\u03c0\u2080 (Pi0)"
     },
     {
-      "rel": "lerobot/cameras.md",
-      "bytes": 11573,
+      "rel": "lerobot/nat_vla.md",
+      "bytes": 6692,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/cameras.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/nat_vla.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Cameras"
+      "title": "NAT VLA"
     },
     {
-      "rel": "lerobot/policy_lingbot_vla_v2_README.md",
-      "bytes": 1704,
+      "rel": "lerobot/third_party_sensors.md",
+      "bytes": 3199,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_lingbot_vla_v2_README.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/third_party_sensors.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "LingBot-VLA 2.0"
+      "title": "Third-Party Cameras & Sensors"
     },
     {
-      "rel": "lerobot/molmoact2.md",
-      "bytes": 26922,
+      "rel": "lerobot/policy_multi_task_dit_README.md",
+      "bytes": 1705,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/molmoact2.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_multi_task_dit_README.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "MolmoAct2 Policy"
+      "title": "Multitask DiT Policy"
     },
     {
-      "rel": "lerobot/policy_vla_jepa_README.md",
-      "bytes": 2897,
+      "rel": "lerobot/lawam.md",
+      "bytes": 8531,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/policy_vla_jepa_README.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/lawam.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "VLA-JEPA"
+      "title": "LaWAM"
     },
     {
-      "rel": "lerobot/flux3.md",
-      "bytes": 16545,
+      "rel": "lerobot/fineart_vla.md",
+      "bytes": 16797,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/flux3.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/fineart_vla.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "FLUX 3 Action"
+      "title": "FineART-VLA"
+    },
+    {
+      "rel": "lerobot/damiao.md",
+      "bytes": 4471,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/damiao.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Damiao Motors and CAN Bus"
+    },
+    {
+      "rel": "lerobot/cosmos3.md",
+      "bytes": 32971,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/cosmos3.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Cosmos3"
+    },
+    {
+      "rel": "lerobot/longwam.md",
+      "bytes": 9051,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/longwam.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Long-WAM"
+    },
+    {
+      "rel": "lerobot/training_dataset_streaming.md",
+      "bytes": 17315,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/training_dataset_streaming.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Training Dataset Streaming"
+    },
+    {
+      "rel": "lerobot/third_party_policies.md",
+      "bytes": 2327,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/third_party_policies.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Third-Party Policies"
+    },
+    {
+      "rel": "lerobot/omx.md",
+      "bytes": 8313,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/omx.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "OMX"
+    },
+    {
+      "rel": "lerobot/robotwin.md",
+      "bytes": 9798,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/robotwin.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "RoboTwin 2.0"
+    },
+    {
+      "rel": "lerobot/libero.md",
+      "bytes": 10979,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/libero.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "LIBERO"
+    },
+    {
+      "rel": "lerobot/porting_datasets_v3.md",
+      "bytes": 10299,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/porting_datasets_v3.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Porting Large Datasets to LeRobot Dataset v3.0"
+    },
+    {
+      "rel": "lerobot/feetech.md",
+      "bytes": 2774,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/feetech.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Feetech Motor Firmware Update"
+    },
+    {
+      "rel": "lerobot/phone_teleop.md",
+      "bytes": 11727,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/phone_teleop.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Phone"
+    },
+    {
+      "rel": "lerobot/reward_scoring.md",
+      "bytes": 21897,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/reward_scoring.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Offline Reward-Model Scoring"
+    },
+    {
+      "rel": "lerobot/lekiwi.md",
+      "bytes": 16419,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/lekiwi.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "LeKiwi"
+    },
+    {
+      "rel": "lerobot/implement_your_own_processor.md",
+      "bytes": 15770,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/implement_your_own_processor.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Implement your own Robot Processor"
+    },
+    {
+      "rel": "lerobot/robomme.md",
+      "bytes": 7007,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/robomme.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "RoboMME"
     },
     {
       "rel": "lerobot/libero_plus.md",
-      "bytes": 10936,
+      "bytes": 10909,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/libero_plus.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/libero_plus.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "LIBERO-plus"
     },
     {
-      "rel": "lerobot/hilserl_sim.md",
-      "bytes": 4380,
+      "rel": "lerobot/yam.md",
+      "bytes": 12939,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/hilserl_sim.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/yam.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Train RL in Simulation"
+      "title": "YAM"
     },
     {
-      "rel": "lerobot/inference.md",
-      "bytes": 55579,
+      "rel": "lerobot/policy_molmoact2_README.md",
+      "bytes": 1997,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/inference.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_molmoact2_README.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Policy Deployment (lerobot-rollout)"
+      "title": "MolmoAct2"
+    },
+    {
+      "rel": "lerobot/video_encoding_parameters.md",
+      "bytes": 14169,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/video_encoding_parameters.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Video encoding parameters"
     },
     {
       "rel": "lerobot/eo1.md",
-      "bytes": 11389,
+      "bytes": 11401,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/eo1.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/eo1.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "EO-1"
     },
     {
-      "rel": "lerobot/vlabench.md",
-      "bytes": 8727,
+      "rel": "lerobot/policy_nat_vla_README.md",
+      "bytes": 8214,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/vlabench.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_nat_vla_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "NAT VLA"
+    },
+    {
+      "rel": "lerobot/annotation_pipeline.md",
+      "bytes": 20269,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/annotation_pipeline.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Annotation Pipeline"
+    },
+    {
+      "rel": "lerobot/so100.md",
+      "bytes": 19381,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/so100.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "SO-100"
+    },
+    {
+      "rel": "lerobot/isaac_teleop.md",
+      "bytes": 23616,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/isaac_teleop.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Isaac Teleop"
+    },
+    {
+      "rel": "lerobot/third_party_robots.md",
+      "bytes": 10949,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/third_party_robots.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Third-Party Robots & Teleoperators"
+    },
+    {
+      "rel": "lerobot/cameras.md",
+      "bytes": 13619,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/cameras.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Cameras"
+    },
+    {
+      "rel": "lerobot/action_representations.md",
+      "bytes": 11984,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/action_representations.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Action Representations"
+    },
+    {
+      "rel": "lerobot/env_processor.md",
+      "bytes": 3798,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/env_processor.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Environment Processors"
+    },
+    {
+      "rel": "lerobot/hardware_guide.md",
+      "bytes": 8356,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/hardware_guide.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Compute HW Guide for LeRobot Training"
+    },
+    {
+      "rel": "lerobot/policy_rtc_README.md",
+      "bytes": 1297,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_rtc_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Real-Time Chunking (RTC)"
+    },
+    {
+      "rel": "lerobot/multi_gpu_training.md",
+      "bytes": 13544,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/multi_gpu_training.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Multi-GPU Training"
+    },
+    {
+      "rel": "lerobot/simulation.md",
+      "bytes": 15873,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/simulation.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Simulation"
+    },
+    {
+      "rel": "lerobot/walloss.md",
+      "bytes": 10536,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/walloss.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "WALL-OSS"
+    },
+    {
+      "rel": "lerobot/cheat-sheet.md",
+      "bytes": 8338,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/cheat-sheet.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Cheat sheet"
+    },
+    {
+      "rel": "lerobot/robocasa.md",
+      "bytes": 9361,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/robocasa.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "RoboCasa365"
+    },
+    {
+      "rel": "lerobot/rtc.md",
+      "bytes": 12051,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/rtc.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Real-Time Chunking (RTC)"
+    },
+    {
+      "rel": "lerobot/so101.md",
+      "bytes": 13184,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/so101.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "SO-101"
+    },
+    {
+      "rel": "lerobot/envhub.md",
+      "bytes": 35998,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/envhub.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "EnvHub: Share a Simulator on the Hub"
+    },
+    {
+      "rel": "lerobot/installation.md",
+      "bytes": 12256,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/installation.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Installation"
+    },
+    {
+      "rel": "lerobot/metaworld.md",
+      "bytes": 5577,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/metaworld.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Meta-World"
+    },
+    {
+      "rel": "lerobot/hilserl.md",
+      "bytes": 39600,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/hilserl.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "HIL-SERL Real Robot Training Workflow Guide"
+    },
+    {
+      "rel": "lerobot/smolvla.md",
+      "bytes": 6338,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/smolvla.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "SmolVLA"
+    },
+    {
+      "rel": "lerobot/rename_map.md",
+      "bytes": 5807,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/rename_map.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Rename Map and Empty Cameras"
+    },
+    {
+      "rel": "lerobot/fastwam.md",
+      "bytes": 9369,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/fastwam.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "FastWAM"
+    },
+    {
+      "rel": "lerobot/backwardcomp.md",
+      "bytes": 6374,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/backwardcomp.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Backward compatibility"
+    },
+    {
+      "rel": "lerobot/policy_pi0_README.md",
+      "bytes": 4884,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_pi0_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "\u03c0\u2080 (pi0)"
+    },
+    {
+      "rel": "lerobot/policy_lingbot_vla_v2_README.md",
+      "bytes": 1724,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_lingbot_vla_v2_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "LingBot-VLA 2.0"
+    },
+    {
+      "rel": "lerobot/contributing.md",
+      "bytes": 4548,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/contributing.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "How to contribute to \ud83e\udd17 LeRobot"
+    },
+    {
+      "rel": "lerobot/vlabench.md",
+      "bytes": 8742,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/vlabench.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "VLABench"
     },
     {
-      "rel": "lerobot/api/processor.md",
-      "bytes": 19940,
+      "rel": "lerobot/bring_your_own_policies.md",
+      "bytes": 34094,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/processor.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/bring_your_own_policies.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Processors"
+      "title": "Adding a Policy"
     },
     {
-      "rel": "lerobot/api/configs.md",
-      "bytes": 6253,
+      "rel": "lerobot/evo1.md",
+      "bytes": 16967,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/configs.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/evo1.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Configuration"
+      "title": "EVO1"
     },
     {
-      "rel": "lerobot/api/motors.md",
-      "bytes": 24066,
+      "rel": "lerobot/hilserl_sim.md",
+      "bytes": 4361,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/motors.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/hilserl_sim.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Motors"
+      "title": "Train RL in Simulation"
     },
     {
-      "rel": "lerobot/api/policies.md",
-      "bytes": 14993,
+      "rel": "lerobot/molmoact2.md",
+      "bytes": 26920,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/policies.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/molmoact2.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Policies"
+      "title": "MolmoAct2 Policy"
     },
     {
-      "rel": "lerobot/api/robots.md",
-      "bytes": 38374,
+      "rel": "lerobot/pi0fast.md",
+      "bytes": 12783,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/robots.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/pi0fast.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Robots"
+      "title": "\u03c0\u2080-FAST (Pi0-FAST)"
     },
     {
-      "rel": "lerobot/api/datasets.md",
-      "bytes": 29844,
+      "rel": "lerobot/writing_docstrings.md",
+      "bytes": 11915,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/datasets.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/writing_docstrings.md",
       "track": "LeRobot",
       "package": "lerobot",
-      "title": "Datasets"
+      "title": "Writing docstrings"
+    },
+    {
+      "rel": "lerobot/hil_data_collection.md",
+      "bytes": 14625,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/hil_data_collection.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Human-In-the-Loop Data Collection"
+    },
+    {
+      "rel": "lerobot/remote_inference.md",
+      "bytes": 35502,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/remote_inference.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Remote Inference"
+    },
+    {
+      "rel": "lerobot/multi_task_dit.md",
+      "bytes": 15334,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/multi_task_dit.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Multitask DiT Policy"
+    },
+    {
+      "rel": "lerobot/adding_benchmarks.md",
+      "bytes": 15741,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/adding_benchmarks.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Adding a Benchmark"
+    },
+    {
+      "rel": "lerobot/flux3.md",
+      "bytes": 16559,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/flux3.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "FLUX 3 Action"
+    },
+    {
+      "rel": "lerobot/policy_fineart_vla_README.md",
+      "bytes": 1155,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_fineart_vla_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "FineART-VLA"
+    },
+    {
+      "rel": "lerobot/koch.md",
+      "bytes": 8955,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/koch.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Koch v1.1"
+    },
+    {
+      "rel": "lerobot/notebooks.md",
+      "bytes": 3703,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/notebooks.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "\ud83e\udd17 LeRobot Notebooks"
+    },
+    {
+      "rel": "lerobot/robocerebra.md",
+      "bytes": 5666,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/robocerebra.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "RoboCerebra"
+    },
+    {
+      "rel": "lerobot/peft_training.md",
+      "bytes": 4032,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/peft_training.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Parameter efficient fine-tuning with \ud83e\udd17 PEFT"
+    },
+    {
+      "rel": "lerobot/policy_pi05_README.md",
+      "bytes": 5422,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_pi05_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "\u03c0\u2080.\u2085 (pi05)"
+    },
+    {
+      "rel": "lerobot/using_dataset_tools.md",
+      "bytes": 16641,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/using_dataset_tools.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Using Dataset Tools"
+    },
+    {
+      "rel": "lerobot/introduction_processors.md",
+      "bytes": 15648,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/introduction_processors.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Introduction to Processors"
+    },
+    {
+      "rel": "lerobot/robometer.md",
+      "bytes": 10067,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/robometer.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "ROBOMETER"
+    },
+    {
+      "rel": "lerobot/g05.md",
+      "bytes": 20404,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/g05.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "OpenGalaxea G0.5"
+    },
+    {
+      "rel": "lerobot/policy_praxis_README.md",
+      "bytes": 59061,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_praxis_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Praxis-1"
+    },
+    {
+      "rel": "lerobot/policy_walloss_README.md",
+      "bytes": 1741,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_walloss_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "WALL-OSS"
+    },
+    {
+      "rel": "lerobot/sarm.md",
+      "bytes": 24442,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/sarm.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "SARM: Stage-Aware Reward Modeling"
+    },
+    {
+      "rel": "lerobot/robocolosseum.md",
+      "bytes": 19758,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/robocolosseum.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "RoboColosseum"
+    },
+    {
+      "rel": "lerobot/lerobot-dataset-v3.md",
+      "bytes": 23895,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/lerobot-dataset-v3.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "LeRobotDataset v3.0"
+    },
+    {
+      "rel": "lerobot/vla_jepa.md",
+      "bytes": 16762,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/vla_jepa.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "VLA-JEPA"
+    },
+    {
+      "rel": "lerobot/integrate_hardware.md",
+      "bytes": 25493,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/integrate_hardware.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Bring Your Own Hardware"
+    },
+    {
+      "rel": "lerobot/wall_oss_05.md",
+      "bytes": 12123,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/wall_oss_05.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Wall-OSS-0.5"
+    },
+    {
+      "rel": "lerobot/streaming_video_encoding.md",
+      "bytes": 14078,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/streaming_video_encoding.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Streaming Video Encoding Guide"
+    },
+    {
+      "rel": "lerobot/policy_evo1_README.md",
+      "bytes": 551,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_evo1_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "EVO1"
+    },
+    {
+      "rel": "lerobot/tools.md",
+      "bytes": 6285,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/tools.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Tools"
+    },
+    {
+      "rel": "lerobot/inference.md",
+      "bytes": 48141,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/inference.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Policy Deployment (lerobot-rollout)"
+    },
+    {
+      "rel": "lerobot/groot.md",
+      "bytes": 14355,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/groot.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "GR00T Policy"
+    },
+    {
+      "rel": "lerobot/torch_accelerators.md",
+      "bytes": 4441,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/torch_accelerators.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "PyTorch accelerators"
+    },
+    {
+      "rel": "lerobot/envhub_leisaac.md",
+      "bytes": 14389,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/envhub_leisaac.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "LeIsaac \u00d7 LeRobot EnvHub"
+    },
+    {
+      "rel": "lerobot/hope_jr.md",
+      "bytes": 8746,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/hope_jr.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "HopeJR"
+    },
+    {
+      "rel": "lerobot/processors_robots_teleop.md",
+      "bytes": 10616,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/processors_robots_teleop.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Processors for Robots and Teleoperators"
+    },
+    {
+      "rel": "lerobot/policy_vla_jepa_README.md",
+      "bytes": 2899,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/policy_vla_jepa_README.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "VLA-JEPA"
     },
     {
       "rel": "lerobot/api/envs.md",
-      "bytes": 4227,
+      "bytes": 4878,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/envs.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/envs.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "Environments"
     },
     {
       "rel": "lerobot/api/teleoperators.md",
-      "bytes": 6655,
+      "bytes": 6690,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/teleoperators.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/teleoperators.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "Teleoperators"
     },
     {
-      "rel": "lerobot/api/cameras.md",
-      "bytes": 4383,
+      "rel": "lerobot/api/configs.md",
+      "bytes": 6379,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/lerobot/v0.7.0/api/cameras.md",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/configs.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Configuration"
+    },
+    {
+      "rel": "lerobot/api/datasets.md",
+      "bytes": 31438,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/datasets.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Datasets"
+    },
+    {
+      "rel": "lerobot/api/cameras.md",
+      "bytes": 4451,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/cameras.md",
       "track": "LeRobot",
       "package": "lerobot",
       "title": "Cameras"
+    },
+    {
+      "rel": "lerobot/api/policies.md",
+      "bytes": 15343,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/policies.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Policies"
+    },
+    {
+      "rel": "lerobot/api/motors.md",
+      "bytes": 24069,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/motors.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Motors"
+    },
+    {
+      "rel": "lerobot/api/processor.md",
+      "bytes": 20304,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/processor.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Processors"
+    },
+    {
+      "rel": "lerobot/api/robots.md",
+      "bytes": 37149,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/lerobot/v0.7.1/api/robots.md",
+      "track": "LeRobot",
+      "package": "lerobot",
+      "title": "Robots"
     },
     {
       "rel": "optimum/installation.md",
@@ -19397,7 +19109,7 @@
       "toc": 0,
       "found": 1,
       "written": 1,
-      "full_bytes": 114063
+      "full_bytes": 114343
     },
     {
       "pkg": "dataset-viewer",
@@ -19425,14 +19137,14 @@
       "toc": 297,
       "found": 216,
       "written": 216,
-      "full_bytes": 1810119
+      "full_bytes": 1810773
     },
     {
       "pkg": "huggingface_hub",
-      "toc": 57,
-      "found": 40,
-      "written": 40,
-      "full_bytes": 1916027
+      "toc": 53,
+      "found": 0,
+      "written": 0,
+      "full_bytes": 3681
     },
     {
       "pkg": "inference-endpoints",
@@ -19443,24 +19155,24 @@
     },
     {
       "pkg": "inference-providers",
-      "toc": 63,
-      "found": 30,
-      "written": 30,
-      "full_bytes": 378480
+      "toc": 65,
+      "found": 32,
+      "written": 32,
+      "full_bytes": 388496
     },
     {
       "pkg": "kernels",
       "toc": 51,
       "found": 39,
       "written": 39,
-      "full_bytes": 297713
+      "full_bytes": 297718
     },
     {
       "pkg": "lerobot",
-      "toc": 129,
-      "found": 119,
-      "written": 119,
-      "full_bytes": 1466114
+      "toc": 136,
+      "found": 125,
+      "written": 125,
+      "full_bytes": 1617741
     },
     {
       "pkg": "optimum",

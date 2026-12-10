@@ -113,5 +113,5 @@ Optional flags you can add to the command above:
 
 To record evaluation episodes, with an optional teleoperator to reset the scene between them, use `--strategy.type=episodic` instead. See [Policy Deployment](./inference) for all strategies.
 
-### π₀.₅ (pi05)
-https://huggingface.co/docs/lerobot/v0.7.0/policy_pi05_README.md
+### Rename Map and Empty Cameras
+https://huggingface.co/docs/lerobot/v0.7.1/rename_map.md

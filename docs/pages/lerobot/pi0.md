@@ -137,5 +137,5 @@ lerobot-train \
 
 This model follows the **Apache 2.0 License**, consistent with the original [OpenPI repository](https://github.com/Physical-Intelligence/openpi).
 
-### Streaming Video Encoding Guide
-https://huggingface.co/docs/lerobot/v0.7.0/streaming_video_encoding.md
+### NAT VLA
+https://huggingface.co/docs/lerobot/v0.7.1/nat_vla.md

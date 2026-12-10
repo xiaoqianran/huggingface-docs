@@ -192,5 +192,5 @@ lerobot-eval \
 
 The released checkpoint [`lerobot/smolvla_robocasa`](https://huggingface.co/lerobot/smolvla_robocasa) is evaluated with the commands in the [Evaluation](#evaluation) section. CI runs a 10-atomic-task smoke eval (one episode each) on every PR touching the benchmark, picking fixture-centric tasks that don't require the objaverse asset pack.
 
-### LeRobotDataset v3.0
-https://huggingface.co/docs/lerobot/v0.7.0/lerobot-dataset-v3.md
+### Real-Time Chunking (RTC)
+https://huggingface.co/docs/lerobot/v0.7.1/rtc.md

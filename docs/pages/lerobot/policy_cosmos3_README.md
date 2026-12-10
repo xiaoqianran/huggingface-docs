@@ -49,5 +49,5 @@ Cosmos3 Nano trains with FSDP2 on several GPUs. The documentation gives the mult
 
 The LeRobot implementation follows the Apache 2.0 License of LeRobot. The Cosmos3 weights are released under the [OpenMDW-1.1 License](https://openmdw.ai/license/1-1/).
 
-### Compute HW Guide for LeRobot Training
-https://huggingface.co/docs/lerobot/v0.7.0/hardware_guide.md
+### π₀ (Pi0)
+https://huggingface.co/docs/lerobot/v0.7.1/pi0.md

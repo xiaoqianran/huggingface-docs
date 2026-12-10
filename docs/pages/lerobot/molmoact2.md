@@ -552,5 +552,5 @@ educational use in accordance with
 [Ai2's Responsible Use Guidelines](https://allenai.org/responsible-use),
 consistent with [allenai/molmoact2](https://github.com/allenai/molmoact2).
 
-### VLA-JEPA
-https://huggingface.co/docs/lerobot/v0.7.0/policy_vla_jepa_README.md
+### π₀-FAST (Pi0-FAST)
+https://huggingface.co/docs/lerobot/v0.7.1/pi0fast.md

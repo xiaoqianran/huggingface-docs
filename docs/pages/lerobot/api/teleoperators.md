@@ -17,7 +17,7 @@ of your own, see [Bring Your Own Hardware](../integrate_hardware).
 lerobot.teleoperators.Teleoperator(config: TeleoperatorConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L32)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L35)
 
 **Parameters:**
 
@@ -36,7 +36,7 @@ Subclasses must implement all abstract methods and properties to be usable.
 connect(calibrate: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L125)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L128)
 
 **Parameters:**
 
@@ -50,7 +50,7 @@ Establish communication with the teleoperator.
 disconnect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L224)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L227)
 
 Disconnect from the teleoperator and perform any necessary cleanup.
 
@@ -60,7 +60,7 @@ Disconnect from the teleoperator and perform any necessary cleanup.
 configure()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L190)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L193)
 
 Apply any one-time or runtime configuration to the teleoperator.
 This may include setting motor parameters, control modes, or initial state.
@@ -71,7 +71,7 @@ This may include setting motor parameters, control modes, or initial state.
 calibrate()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L142)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L145)
 
 Calibrate the teleoperator if applicable. If not, this should be a no-op.
 
@@ -84,7 +84,7 @@ This method should collect any necessary data (e.g., motor offsets) and update t
 get_action()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L198)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L201)
 
 **Returns:** `RobotAction`
 
@@ -99,7 +99,7 @@ Retrieve the current action from the teleoperator.
 send_feedback(feedback: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L209)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L212)
 
 **Parameters:**
 
@@ -118,7 +118,7 @@ Send a feedback action command to the teleoperator.
 action_features()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L90)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L93)
 
 A dictionary describing the structure and types of the actions produced by the teleoperator. Its
 structure (keys) should match the structure of what is returned by :pymeth:`get_action`. Values for
@@ -133,7 +133,7 @@ Note: this property should be able to be called regardless of whether the robot 
 feedback_features()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L103)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L106)
 
 A dictionary describing the structure and types of the feedback actions expected by the robot. Its
 structure (keys) should match the structure of what is passed to :pymeth:`send_feedback`. Values for
@@ -148,7 +148,7 @@ Note: this property should be able to be called regardless of whether the robot 
 is_connected()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L116)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L119)
 
 Whether the teleoperator is currently connected or not. If `False`, calling :pymeth:`get_action`
 or :pymeth:`send_feedback` should raise an error.
@@ -159,7 +159,7 @@ or :pymeth:`send_feedback` should raise an error.
 is_calibrated()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/teleoperator.py#L136)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/teleoperator.py#L139)
 
 Whether the teleoperator is currently calibrated or not. Should be always `True` if not applicable
 
@@ -171,17 +171,17 @@ Whether the teleoperator is currently calibrated or not. Should be always `True`
 lerobot.teleoperators.TeleoperatorConfig(id: str | None = None, calibration_dir: pathlib.Path | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/config.py#L23)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/config.py#L23)
 
 ## make_teleoperator_from_config[[lerobot.teleoperators.make_teleoperator_from_config]]
 
 #### lerobot.teleoperators.make_teleoperator_from_config[[lerobot.teleoperators.make_teleoperator_from_config]]
 
 ```python
-lerobot.teleoperators.make_teleoperator_from_config(config: TeleoperatorConfig)
+lerobot.teleoperators.make_teleoperator_from_config(config: TeleoperatorConfig, arm_action_prefix: str = '')
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/teleoperators/utils.py#L36)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/teleoperators/utils.py#L36)
 
-### Cameras
-https://huggingface.co/docs/lerobot/v0.7.0/api/cameras.md
+### Configuration
+https://huggingface.co/docs/lerobot/v0.7.1/api/configs.md

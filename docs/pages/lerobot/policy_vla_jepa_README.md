@@ -44,5 +44,5 @@ The correction to pairwise rotary frequencies keeps the world predictor's parame
 
 Weights are distributed under the license terms of the original [ginwind/VLA-JEPA](https://huggingface.co/ginwind/VLA-JEPA) repository (**Apache 2.0 License**). The LeRobot integration code follows the **Apache 2.0 License**.
 
-### FLUX 3 Action
-https://huggingface.co/docs/lerobot/v0.7.0/flux3.md
+### Environments
+https://huggingface.co/docs/lerobot/v0.7.1/api/envs.md

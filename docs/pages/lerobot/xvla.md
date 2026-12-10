@@ -522,5 +522,5 @@ If you use X-VLA in your research, please cite:
 
 We welcome contributions! If you've implemented a new action mode or processor for your robot, please consider submitting a PR to help the community.
 
-### LaWAM
-https://huggingface.co/docs/lerobot/v0.7.0/lawam.md
+### Debug Your Processor Pipeline
+https://huggingface.co/docs/lerobot/v0.7.1/debug_processor_pipeline.md

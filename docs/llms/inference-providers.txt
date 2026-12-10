@@ -2,11 +2,11 @@
 
 > Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (369 KB), and the text of each section in:
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (379 KB), and the text of each section in:
 
 - [Get Started](https://huggingface.co/docs/inference-providers/llms-full/get-started.txt): 2 pages, 30 KB
 - [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 8 KB
-- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 31 pages, 179 KB
+- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 33 pages, 189 KB
 - [Integrations](https://huggingface.co/docs/inference-providers/llms-full/integrations.txt): 11 pages, 41 KB
 - [Tutorials](https://huggingface.co/docs/inference-providers/llms-full/tutorials.txt): 7 pages, 92 KB
 - [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 19 KB
@@ -34,8 +34,8 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Structured Outputs](https://huggingface.co/docs/inference-providers/guides/structured-output.md): In this guide, we'll show you how to use Inference Providers to generate structured outputs that follow a specific JSON schema.
 - [Prompt Caching](https://huggingface.co/docs/inference-providers/prompt-caching.md): Agents resend the same long prompt on every turn: the system prompt, the tools and the conversation so far.
 - [Embeddings](https://huggingface.co/docs/inference-providers/guides/embeddings.md): Embedding models convert text into a list of numbers, called a vector.
-- [Text to Image](https://huggingface.co/docs/inference-providers/tasks/text-to-image.md): Generate an image based on a given text prompt.
-- [Text to Video](https://huggingface.co/docs/inference-providers/tasks/text-to-video.md): Generate a video based on a given text prompt.
+- [Text to Image](https://huggingface.co/docs/inference-providers/guides/text-to-image.md): Text-to-image models generate images from natural language prompts.
+- [Text to Video](https://huggingface.co/docs/inference-providers/guides/text-to-video.md): Text-to-video models generate short video clips from natural language prompts.
 - [Speech to Text](https://huggingface.co/docs/inference-providers/guides/speech-to-text.md): Speech-to-text (STT), also called automatic speech recognition (ASR), turns spoken audio into text.
 - [Text to Speech](https://huggingface.co/docs/inference-providers/guides/text-to-speech.md): Text-to-speech (TTS) models turn text into spoken audio.
 
@@ -55,6 +55,8 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Table Question Answering](https://huggingface.co/docs/inference-providers/tasks/table-question-answering.md): Table Question Answering (Table QA) is the task of answering a question about information in a given table.
 - [Text Classification](https://huggingface.co/docs/inference-providers/tasks/text-classification.md): Text Classification is the task of assigning a label or class to a given text.
 - [Text Generation](https://huggingface.co/docs/inference-providers/tasks/text-generation.md): Generate text based on a prompt.
+- [Text to Image](https://huggingface.co/docs/inference-providers/tasks/text-to-image.md): Generate an image based on a given text prompt.
+- [Text to Video](https://huggingface.co/docs/inference-providers/tasks/text-to-video.md): Generate a video based on a given text prompt.
 - [Token Classification](https://huggingface.co/docs/inference-providers/tasks/token-classification.md): Token classification is a task in which a label is assigned to some tokens in a text.
 - [Translation](https://huggingface.co/docs/inference-providers/tasks/translation.md): Translation is the task of converting text from one language to another.
 - [Zero Shot Classification](https://huggingface.co/docs/inference-providers/tasks/zero-shot-classification.md): Zero-shot text classification is super useful to try out classification with zero code, you simply pass a sentence/paragraph and the possible labels for that sentence, and you get a result.

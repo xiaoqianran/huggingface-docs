@@ -28,23 +28,29 @@ We provide a ready-to-run Google Colab notebook to help you train SmolVLA polici
 
 Expected training time for 20k steps: ~5 hours on an NVIDIA A100 GPU with batch size of `64`.
 
-### Paper
-https://huggingface.co/docs/lerobot/v0.7.0/policy_smolvla_README.md
+### Research Paper
+https://huggingface.co/docs/lerobot/v0.7.1/policy_longwam_README.md
 
-## Paper
+## Research Paper
 
-https://arxiv.org/abs/2506.01844
+Paper: [Long-WAM: Scaling the Context of World-Action Models](https://arxiv.org/abs/2610.10528)
 
 ## Citation
 
 ```bibtex
-@article{shukor2025smolvla,
-  title={SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics},
-  author={Shukor, Mustafa and Aubakirova, Dana and Capuano, Francesco and Kooijmans, Pepijn and Palma, Steven and Zouitine, Adil and Aractingi, Michel and Pascal, Caroline and Russi, Martino and Marafioti, Andres and Alibert, Simon and Cord, Matthieu and Wolf, Thomas and Cadene, Remi},
-  journal={arXiv preprint arXiv:2506.01844},
-  year={2025}
+@misc{huang2026longwamscalingcontextworldaction,
+  title={Long-WAM: Scaling the Context of World-Action Models},
+  author={Wei Huang and Bohan Zhang and Chenzhi Liu and Isabella Liu and
+          Shuai Yang and Weian Mao and Luozhou Wang and Yicheng Xiao and
+          Weifeng Lin and Qixin Hu and Bryan Chu and Sifei Liu and
+          Linxi Fan and Xiaojuan Qi and Song Han and Yukang Chen},
+  year={2026},
+  eprint={2610.10528},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2610.10528},
 }
 ```
 
-### Damiao Motors and CAN Bus
-https://huggingface.co/docs/lerobot/v0.7.0/damiao.md
+### RoboCerebra
+https://huggingface.co/docs/lerobot/v0.7.1/robocerebra.md

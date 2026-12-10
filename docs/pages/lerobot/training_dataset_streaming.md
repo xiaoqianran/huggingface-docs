@@ -191,16 +191,18 @@ lerobot-train \
 ```
 
 For a complete dataset stored in an HF Storage Bucket, use the bucket's identifier and repository
-type, or pass the bucket URI as `--dataset.root=hf://buckets/OWNER/BUCKET`. Metadata (`meta/`),
-Parquet and video files must all be present at the root of that bucket:
+type: `--dataset.repo_id=OWNER/BUCKET --dataset.repo_type=bucket`, or pass the bucket URI as
+`--dataset.root=hf://buckets/OWNER/BUCKET`. If the dataset lives under a subfolder of the bucket,
+also pass `--dataset.subfolder=SUBFOLDER`:
 
 ```bash
 lerobot-train \
   --dataset.repo_id=OWNER/BUCKET \
   --dataset.repo_type=bucket \
+  --dataset.subfolder=SUBFOLDER \
   --dataset.streaming=true \
-  --policy.type=act \
-  --output_dir=outputs/train/act_bucket_streaming
+  --policy.path=OWNER/POLICY \
+  --policy.push_to_hub=false
 ```
 
 Hub datasets use `repo_type=dataset` by default. For a complete local dataset, set `--dataset.root`
@@ -234,5 +236,42 @@ does not reproduce the same augmentations from one run to the next.
 | Remote reads cannot authenticate  | Make the Hugging Face token or fsspec credentials available to every worker. Sidecars never embed credentials.       |
 | Refill stalls are high            | Compare p95/p99 batch wait, reduce network contention, raise prefetch gradually, check the sidecar matches revision. |
 
-### Remote Inference
-https://huggingface.co/docs/lerobot/v0.7.0/remote_inference.md
+### Paper
+https://huggingface.co/docs/lerobot/v0.7.1/policy_diffusion_README.md
+
+## Paper
+
+https://diffusion-policy.cs.columbia.edu
+
+## Training
+
+The reference implementation maintains an exponential moving average (EMA) of the policy weights during training and evaluates the EMA weights. To reproduce this behavior, enable the trainer's EMA:
+
+```bash
+lerobot-train \
+  --policy.type=diffusion \
+  --ema.type=warmup \
+  ...
+```
+
+Checkpoints then contain a directly loadable copy of the EMA weights next to the live ones, e.g. for evaluation:
+
+```bash
+lerobot-eval --policy.path=outputs/train/.../checkpoints/last/pretrained_model_ema ...
+```
+
+The `warmup` type (`--ema.inv_gamma`, `--ema.power`, ...) uses the reference implementation's values. Other types are a constant decay (`--ema.type=constant --ema.decay=0.99`, as in openpi's pi0/pi05 training) and the EDM2 power function (`--ema.type=power --ema.sigma_rel=0.1`).
+
+## Citation
+
+```bibtex
+@article{chi2024diffusionpolicy,
+	author = {Cheng Chi and Zhenjia Xu and Siyuan Feng and Eric Cousineau and Yilun Du and Benjamin Burchfiel and Russ Tedrake and Shuran Song},
+	title ={Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
+	journal = {The International Journal of Robotics Research},
+	year = {2024},
+}
+```
+
+### Third-Party Policies
+https://huggingface.co/docs/lerobot/v0.7.1/third_party_policies.md

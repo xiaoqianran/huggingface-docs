@@ -90,5 +90,5 @@ lerobot-train \
 
 On Ampere and newer NVIDIA GPUs, LeRobot makes float32 matmuls and cuDNN convolutions use TF32 by default (`--tf32=true`). Use `--tf32=false` to keep them in full float32 precision, and `--tf32=null` leaves PyTorch's default settings.
 
-### RoboCerebra
-https://huggingface.co/docs/lerobot/v0.7.0/robocerebra.md
+### LeIsaac × LeRobot EnvHub
+https://huggingface.co/docs/lerobot/v0.7.1/envhub_leisaac.md

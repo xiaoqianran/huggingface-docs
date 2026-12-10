@@ -260,5 +260,5 @@ ip link show can0
 - [Safety Guide](https://docs.openarm.dev/getting-started/safety-guide)
 - [Damiao Motors and CAN Bus](./damiao)
 
-### RoboTwin 2.0
-https://huggingface.co/docs/lerobot/v0.7.0/robotwin.md
+### OpenGalaxea G0.5
+https://huggingface.co/docs/lerobot/v0.7.1/policy_g05_README.md

@@ -267,5 +267,5 @@ CPU tests cover packing, processors, PEFT updates and checkpoint/resume. Earlier
 preceded the current processor refactor. This exact revision still needs GPU and
 robot validation; existing checks do not establish four-GPU capacity or PEFT quality on a new embodiment.
 
-### LIBERO-plus
-https://huggingface.co/docs/lerobot/v0.7.0/libero_plus.md
+### FineART-VLA
+https://huggingface.co/docs/lerobot/v0.7.1/policy_fineart_vla_README.md

@@ -74,5 +74,5 @@ targets are documented in its [dedicated guide](./lingbot_va#training--fine-tuni
 
 `--policy.use_peft=true` on its own is equivalent to `--peft.method_type=LORA` with the default settings.
 
-### Meta-World
-https://huggingface.co/docs/lerobot/v0.7.0/metaworld.md
+### π₀.₅ (pi05)
+https://huggingface.co/docs/lerobot/v0.7.1/policy_pi05_README.md

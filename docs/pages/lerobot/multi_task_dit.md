@@ -399,23 +399,5 @@ For more details on the technical implementation and architecture, see:
 - [Large Behavior Models and Atlas Find New Footing](https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/)
 - [Dissecting and Open-Sourcing Multitask Diffusion Transformer Policy](https://brysonkjones.substack.com/p/dissecting-and-open-sourcing-multitask-diffusion-transformer-policy)
 
-### Paper
-https://huggingface.co/docs/lerobot/v0.7.0/policy_vqbet_README.md
-
-## Paper
-
-https://sjlee.cc/vq-bet/
-
-## Citation
-
-```bibtex
-@article{lee2024behavior,
-  title={Behavior generation with latent actions},
-  author={Lee, Seungjae and Wang, Yibin and Etukuru, Haritheja and Kim, H Jin and Shafiullah, Nur Muhammad Mahi and Pinto, Lerrel},
-  journal={arXiv preprint arXiv:2403.03181},
-  year={2024}
-}
-```
-
-### LIBERO
-https://huggingface.co/docs/lerobot/v0.7.0/libero.md
+### Adding a Benchmark
+https://huggingface.co/docs/lerobot/v0.7.1/adding_benchmarks.md

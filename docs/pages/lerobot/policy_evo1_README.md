@@ -17,5 +17,5 @@ The upstream EVO1 project is available at
 }
 ```
 
-### HIL-SERL Real Robot Training Workflow Guide
-https://huggingface.co/docs/lerobot/v0.7.0/hilserl.md
+### Tools
+https://huggingface.co/docs/lerobot/v0.7.1/tools.md

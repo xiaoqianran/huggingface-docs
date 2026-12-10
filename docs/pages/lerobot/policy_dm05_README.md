@@ -88,5 +88,5 @@ Use the complete checkpoint directory; policy weights, config, and processor sta
 
 The source code is licensed under Apache-2.0. Model weights follow the license attached to their model card.
 
-### Adding a Benchmark
-https://huggingface.co/docs/lerobot/v0.7.0/adding_benchmarks.md
+### reBot B601
+https://huggingface.co/docs/lerobot/v0.7.1/rebot_b601.md

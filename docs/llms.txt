@@ -8,11 +8,11 @@
 - [Datasets](https://huggingface.co/docs/datasets) — 62 pages
 - [Diffusers](https://huggingface.co/docs/diffusers) — 382 pages
 - [Hub](https://huggingface.co/docs/hub) — 216 pages
-- [Hub Client](https://huggingface.co/docs/huggingface_hub) — 40 pages
+- [Hub Client](https://huggingface.co/docs/huggingface_hub) — 0 pages
 - [Inference Endpoints](https://huggingface.co/docs/inference-endpoints) — 25 pages
-- [Inference Providers](https://huggingface.co/docs/inference-providers) — 30 pages
+- [Inference Providers](https://huggingface.co/docs/inference-providers) — 32 pages
 - [Kernels](https://huggingface.co/docs/kernels) — 39 pages
-- [LeRobot](https://huggingface.co/docs/lerobot) — 119 pages
+- [LeRobot](https://huggingface.co/docs/lerobot) — 125 pages
 - [Optimum](https://huggingface.co/docs/optimum) — 16 pages
 - [PEFT](https://huggingface.co/docs/peft) — 80 pages
 - [Safetensors](https://huggingface.co/docs/safetensors) — 10 pages

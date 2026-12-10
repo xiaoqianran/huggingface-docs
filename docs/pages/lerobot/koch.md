@@ -226,29 +226,5 @@ Congrats 🎉, your robot is all set to learn a task on its own. Start training 
 > [!TIP]
 > If you have any questions or need help, please reach out on [Discord](https://discord.com/invite/s3KuuzsPFb).
 
-### Research Paper
-https://huggingface.co/docs/lerobot/v0.7.0/policy_longwam_README.md
-
-## Research Paper
-
-Paper: [Long-WAM: Scaling the Context of World-Action Models](https://arxiv.org/abs/2610.10528)
-
-## Citation
-
-```bibtex
-@misc{huang2026longwamscalingcontextworldaction,
-  title={Long-WAM: Scaling the Context of World-Action Models},
-  author={Wei Huang and Bohan Zhang and Chenzhi Liu and Isabella Liu and
-          Shuai Yang and Weian Mao and Luozhou Wang and Yicheng Xiao and
-          Weifeng Lin and Qixin Hu and Bryan Chu and Sifei Liu and
-          Linxi Fan and Xiaojuan Qi and Song Han and Yukang Chen},
-  year={2026},
-  eprint={2610.10528},
-  archivePrefix={arXiv},
-  primaryClass={cs.RO},
-  url={https://arxiv.org/abs/2610.10528},
-}
-```
-
-### LeKiwi
-https://huggingface.co/docs/lerobot/v0.7.0/lekiwi.md
+### 🤗 LeRobot Notebooks
+https://huggingface.co/docs/lerobot/v0.7.1/notebooks.md

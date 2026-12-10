@@ -1,6 +1,6 @@
 # Cameras
 
-Cameras supply the image observations a policy sees. Every backend — OpenCV, Intel RealSense, Reachy 2 —
+Cameras supply the image observations a policy sees. Every backend — OpenCV, Intel RealSense, ZMQ —
 implements the `Camera` interface, so swapping hardware does not change the code that reads frames.
 
 See the [Cameras guide](../cameras) for choosing and configuring a camera, and
@@ -14,7 +14,7 @@ See the [Cameras guide](../cameras) for choosing and configuring a camera, and
 lerobot.cameras.Camera(config: CameraConfig)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/camera.py#L26)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/camera.py#L26)
 
 **Parameters:**
 
@@ -39,7 +39,7 @@ Manages basic camera properties (FPS, resolution) and core operations:
 connect(warmup: bool = True)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/camera.py#L99)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/camera.py#L99)
 
 **Parameters:**
 
@@ -53,7 +53,7 @@ Establish connection to the camera.
 disconnect()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/camera.py#L181)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/camera.py#L181)
 
 Disconnect from the camera and release resources.
 
@@ -63,7 +63,7 @@ Disconnect from the camera and release resources.
 read()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/camera.py#L110)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/camera.py#L110)
 
 **Returns:** `np.ndarray`
 
@@ -79,7 +79,7 @@ This is a blocking call that will wait for the hardware and its SDK.
 async_read(timeout_ms: float = Ellipsis)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/camera.py#L121)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/camera.py#L121)
 
 **Parameters:**
 
@@ -117,7 +117,7 @@ or if the camera is disconnected.
 find_cameras()
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/camera.py#L89)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/camera.py#L89)
 
 **Returns:** List[Dict[str, Any]]
 
@@ -134,7 +134,7 @@ Detects available cameras connected to the system.
 lerobot.cameras.CameraConfig(fps: int | None = None, width: int | None = None, height: int | None = None)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/configs.py#L60)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/configs.py#L60)
 
 ## make_cameras_from_configs[[lerobot.cameras.make_cameras_from_configs]]
 
@@ -144,4 +144,7 @@ lerobot.cameras.CameraConfig(fps: int | None = None, width: int | None = None, h
 lerobot.cameras.make_cameras_from_configs(camera_configs: dict)
 ```
 
-[Source](https://github.com/huggingface/lerobot/blob/v0.7.0/src/lerobot/cameras/utils.py#L25)
+[Source](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/utils.py#L25)
+
+### Policies
+https://huggingface.co/docs/lerobot/v0.7.1/api/policies.md

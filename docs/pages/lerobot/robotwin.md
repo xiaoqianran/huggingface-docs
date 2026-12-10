@@ -193,5 +193,5 @@ Results can be submitted to the [RoboTwin 2.0 leaderboard](https://robotwin-plat
 
 For submission instructions, refer to the [RoboTwin 2.0 documentation](https://robotwin-platform.github.io/doc/).
 
-### EVO1
-https://huggingface.co/docs/lerobot/v0.7.0/evo1.md
+### LIBERO
+https://huggingface.co/docs/lerobot/v0.7.1/libero.md

@@ -390,5 +390,5 @@ lerobot-record \
 
 Built your own LeRobot hardware integration? The plugin system makes it straightforward to add new robots and teleoperators — check out the [Bring Your Own Hardware](./integrate_hardware) guide to get started, and share your project with the community!
 
-### Feetech Motor Firmware Update
-https://huggingface.co/docs/lerobot/v0.7.0/feetech.md
+### Cameras
+https://huggingface.co/docs/lerobot/v0.7.1/cameras.md

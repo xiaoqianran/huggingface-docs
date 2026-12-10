@@ -108,10 +108,16 @@ embedded 70/30 subtask recipe. `--policy.path` loads the base checkpoint's own
 config, so fine-tuning keeps the FAST token layout (`fast_skip_tokens`) and the
 recipe the base was trained with; the other `--policy.*` flags override it.
 
+The default FAST action tokenizer loads custom Python code. Review the tokenizer
+repository before enabling `--policy.trust_remote_code=true`. This consent is
+required for FAST tokenizer fitting and loading, including local fitted copies,
+and must be supplied again when resuming or loading a checkpoint.
+
 ```bash
 lerobot-train \
     --dataset.repo_id=${HF_USER}/my_language_annotated_dataset \
     --policy.path=lerobot/fineart_vla_base \
+    --policy.trust_remote_code=true \
     --policy.tokenizer_max_length=256 \
     --policy.dtype=bfloat16 \
     --policy.device=cuda \
@@ -166,6 +172,10 @@ fine-tuning from a checkpoint such as `lerobot/fineart_vla_base`, so the FAST
 targets match the new robot's action distribution. The fitted tokenizer is saved
 inside the checkpoint's processor artifacts, so inference reuses it. Set
 `--policy.auto_fit_fast_tokenizer=false` to use `action_tokenizer_name` unchanged.
+Disabling automatic fitting does not remove the consent requirement for a
+tokenizer that loads custom code. When calling `fit_fast_tokenizer` directly in
+Python, pass `trust_remote_code=True` after reviewing the base tokenizer code.
+Pin the base FAST tokenizer with `--policy.action_tokenizer_name=physical-intelligence/fast@<full-commit-sha>`; this also pins the source used for fitting.
 
 ## Training performance
 
@@ -222,6 +232,7 @@ reduces generation cost but also slows replanning.
 ## Run a checkpoint
 
 Use `lerobot-rollout` with the robot/camera configuration matching the checkpoint,
+`--policy.trust_remote_code=true` when loading its custom FAST tokenizer,
 `--interactive=true`, and `--autosteer_interval_s=3`. Choose
 `--inference.type=sync` or `--inference.type=rtc`. In the interactive terminal,
 `/autosteer <goal>` enables generated subtasks, `/subtask <instruction>` supplies
@@ -274,5 +285,5 @@ FineART-VLA builds on [π₀.₅](https://arxiv.org/abs/2504.16054) and
 This model follows the **Apache 2.0 License**, consistent with the original
 [OpenPI repository](https://github.com/Physical-Intelligence/openpi) that the PI0.5 backbone is adapted from.
 
-### FineART-VLA
-https://huggingface.co/docs/lerobot/v0.7.0/policy_fineart_vla_README.md
+### Damiao Motors and CAN Bus
+https://huggingface.co/docs/lerobot/v0.7.1/damiao.md

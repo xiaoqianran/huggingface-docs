@@ -227,5 +227,5 @@ Distillation training downloads three frozen teachers under their own licenses (
 The DINO-Video weights are derived from Meta's DINOv3, so training with distillation means using them under the
 DINOv3 License, which among other terms asks you to acknowledge DINOv3 in publications and restricts some end uses.
 
-### OpenGalaxea G0.5
-https://huggingface.co/docs/lerobot/v0.7.0/policy_g05_README.md
+### X-VLA: The First Soft-Prompted Robot Foundation Model for Any Robot, Any Task
+https://huggingface.co/docs/lerobot/v0.7.1/xvla.md
