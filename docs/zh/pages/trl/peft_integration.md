@@ -2,11 +2,11 @@
 
 #PEFT 集成
 
-TRL 支持[PEFT](https://github.com/huggingface/peft)（参数高效微调）方法，以实现内存高效的模型训练。 PEFT 通过仅训练少量附加参数，同时保持基本模型冻结，可以对大型语言模型进行微调，从而显着降低计算成本和内存需求。
+TRL 支持[PEFT](https://github.com/huggingface/peft)（参数高效微调）方法进行内存高效模型训练。 PEFT 通过仅训练少量附加参数，同时保持基本模型冻结，从而能够对大型语言模型进行微调，从而显着降低计算成本和内存需求。
 
 本指南介绍了如何将 PEFT 与不同的 TRL 训练器结合使用，包括 LoRA、QLoRA 和提示调整技术。
 
-有关完整的工作示例，请参阅[SFT with LoRA/QLoRA notebook](https://github.com/huggingface/trl/blob/main/examples/notebooks/sft_trl_lora_qlora.ipynb)。
+有关完整的工作示例，请参阅[SFT with LoRA/QLoRA notebook](https://github.com/huggingface/trl/blob/main/examples/sft_qlora/sft_qlora.ipynb)。
 
 ## 安装
 
@@ -22,7 +22,7 @@ pip install trl[peft]
 pip install bitsandbytes
 ```
 
-## 快速入门
+## 快速开始
 
 所有 TRL 培训师都通过 `peft_config` 论点支持 PEFT。启用 PEFT 的最简单方法是使用带有 `--use_peft` 标志的命令行界面：
 
@@ -65,7 +65,7 @@ trainer = SFTTrainer(
 )
 ```
 
-## 配置 PEFT 的三种方法
+## 配置PEFT的三种方式
 
 TRL 提供了三种不同的方法来配置 PEFT，每种方法适合不同的用例：
 
@@ -115,7 +115,7 @@ trainer = SFTTrainer(
 
 **缺点**：需要Python代码
 
-### 3.直接将 PEFT 应用于模型（高级）
+### 3.直接将PEFT应用于模型（高级）
 
 为了获得最大的灵活性，您可以在将模型传递给训练器之前将 PEFT 应用于模型：
 
@@ -150,7 +150,7 @@ trainer = SFTTrainer(
 
 **缺点**：更冗长，需要了解 PEFT 内部结构
 
-## 学习率注意事项
+## 学习率考虑因素
 
 当使用 LoRA 或其他 PEFT 方法时，与完全微调相比，您通常需要使用**更高的学习率**（大约 10 倍）。这是因为 PEFT 方法仅训练一小部分参数，需要更大的学习率才能实现类似的参数更新。**推荐学习率：**
 
@@ -161,13 +161,15 @@ trainer = SFTTrainer(
 | **GRPO** | `1.0e-6` | `1.0e-5` |
 | **及时调整** |不适用 | `1.0e-2` 至 `3.0e-2` |
 
-> **为什么是 10x？** LoRA 适配器的可训练参数比完整模型少得多。更高的学习率可以补偿参数数量的减少，从而确保有效的训练。详细解释请参见[this blog post](https://thinkingmachines.ai/blog/lora/)。
+> **为什么是 10x？** LoRA 适配器的可训练参数比完整模型少得多。更高的学习率可以补偿参数数量的减少，从而确保有效的训练。详细解释参见[this blog post](https://thinkingmachines.ai/blog/lora/)。
 
 有关有效使用 LoRA 的其他最佳实践，请参阅 [LoRA Without Regret](lora_without_regret) 文档。
 
 ## PEFT 与不同的培训师
 
 TRL 的培训器支持各种培训范例的 PEFT 配置。以下是每个主要培训师的详细示例。
+
+**选项：sft**
 
 ### 监督微调（SFT）
 
@@ -221,9 +223,11 @@ trainer = SFTTrainer(
 trainer.train()
 ```
 
+**选项：dpo**
+
 ### 直接偏好优化 (DPO)
 
-[DPOTrainer](/docs/trl/v1.9.2/en/bema_for_reference_model#trl.DPOTrainer) 根据人类反馈实现偏好学习。
+[DPOTrainer](/docs/trl/v1.20.0/en/bema_for_reference_model#trl.DPOTrainer) 根据人类反馈实现偏好学习。
 
 #### 与洛拉
 
@@ -269,20 +273,25 @@ trainer = DPOTrainer(
     peft_config=peft_config,  # pass PEFT config here
 )
 trainer.train()
-```**注意：** 将 PEFT 与 DPO 结合使用时，无需提供单独的参考模型 (`ref_model`)。训练器自动使用冻结的基础模型作为参考。
+```**注意：** 当将 PEFT 与 DPO 结合使用时，您不需要提供单独的参考模型 (`ref_model`)。训练器自动使用冻结的基础模型作为参考。
+
+**选项：grpo**
 
 ### 组相关策略优化 (GRPO)
 
 `GRPOTrainer` 使用基于组的奖励来优化策略。
+`accuracy_reward` 需要 math-verify，您可以使用 `pip install trl[math_verify]` 安装它。
 
 #### 与洛拉
 
 ```bash
 python trl/scripts/grpo.py \
     --model_name_or_path Qwen/Qwen2-0.5B \
-    --dataset_name trl-lib/math-reasoning \
+    --dataset_name HuggingFaceH4/Polaris-Dataset-53K \
+    --reward_funcs accuracy_reward \
     --learning_rate 1.0e-5 \
     --per_device_train_batch_size 2 \
+    --gradient_accumulation_steps 8 \
     --use_peft \
     --lora_r 32 \
     --lora_alpha 16 \
@@ -294,6 +303,7 @@ python trl/scripts/grpo.py \
 ```python
 from peft import LoraConfig
 from trl import GRPOConfig, GRPOTrainer
+from trl.rewards import accuracy_reward
 
 # Configure LoRA
 peft_config = LoraConfig(
@@ -313,6 +323,7 @@ training_args = GRPOConfig(
 # Create trainer with PEFT config
 trainer = GRPOTrainer(
     model="Qwen/Qwen2-0.5B",  # can pass model name or loaded model
+    reward_funcs=accuracy_reward,
     args=training_args,
     train_dataset=dataset,
     peft_config=peft_config,  # pass PEFT config here
@@ -320,92 +331,15 @@ trainer = GRPOTrainer(
 trainer.train()
 ```
 
-### 近端策略优化（PPO）
-
-#### 多适配器强化学习训练
-
-您可以将具有多个 PEFT 适配器的单个基本模型用于整个 PPO 算法 - 包括检索参考 logits、计算活动 logits 和计算奖励。这种方法对于内存高效的强化学习训练非常有用。
-
-> [!警告]
-> 此功能是实验性的，收敛性尚未经过广泛测试。我们鼓励社区分享反馈并报告任何问题。
-
-**要求**
-
-为 8 位模型安装 PEFT 和可选的 bitsandbytes：
-
-```bash
-pip install peft bitsandbytes
-```
-
-**培训工作流程**
-
-多适配器方法需要三个阶段：1. **监督微调 (SFT)**：使用 `SFTTrainer` 在目标域（例如 IMDB 数据集）上训练基本模型
-2. **奖励模型训练**：使用PEFT和`RewardTrainer`训练奖励模型适配器（参见[reward modeling example](https://github.com/huggingface/trl/tree/main/examples/scripts/reward_modeling.py)）
-3. **PPO 培训**：使用 PPO 和奖励适配器微调新适配器
-
-> [!重要]
-> 对于阶段 2 和阶段 3 使用相同的基础模型（架构和权重）。
-
-**基本用法**
-
-训练您的奖励适配器并将其推送到 Hub 后：
-
-```python
-from peft import LoraConfig
-from trl.experimental.ppo import PPOTrainer, AutoModelForCausalLMWithValueHead
-
-model_name = "huggyllama/llama-7b"
-rm_adapter_id = "trl-lib/llama-7b-hh-rm-adapter"
-
-# Configure PPO adapter
-lora_config = LoraConfig(
-    r=16,
-    lora_alpha=32,
-    lora_dropout=0.05,
-    bias="none",
-    task_type="CAUSAL_LM",
-)
-
-# Load model with reward adapter
-model = AutoModelForCausalLMWithValueHead.from_pretrained(
-    model_name,
-    peft_config=lora_config,
-    reward_adapter=rm_adapter_id,
-)
-
-trainer = PPOTrainer(model=model, ...)
-```
-
-在训练循环中，使用以下方法计算奖励：
-
-```python
-rewards = trainer.model.compute_reward_score(**inputs)
-```
-
-**高级功能**
-
-**量化基础模型**
-
-为了节省内存的训练，请以 8 位或 4 位加载基本模型，同时将适配器保留为 float32：
-
-```python
-from transformers import BitsAndBytesConfig
-
-model = AutoModelForCausalLMWithValueHead.from_pretrained(
-    model_name,
-    peft_config=lora_config,
-    reward_adapter=rm_adapter_id,
-    quantization_config=BitsAndBytesConfig(load_in_8bit=True),
-)
-```
-
 ## QLoRA：量化低阶适应
 
 QLoRA 将 4 位量化与 LoRA 相结合，可以对消费类硬件上的大型模型进行微调。与标准 LoRA 相比，该技术可将内存需求减少多达 4 倍。
 
-### QLoRA 的工作原理1. **4位量化**：使用`bitsandbytes`以4位精度加载基础模型
+### QLoRA 的工作原理
+
+1. **4位量化**：使用`bitsandbytes`以4位精度加载基础模型
 2. **冻结权重**：量化模型权重在训练期间保持冻结
-3. **LoRA Adapters**：仅对LoRA适配器参数进行更高精度的训练
+3. **LoRA适配器**：仅对LoRA适配器参数进行更高精度的训练
 4. **内存效率**：能够在单个消费级 GPU 上对 Llama-70B 等模型进行微调
 
 ### 将 QLoRA 与 TRL 结合使用
@@ -427,9 +361,7 @@ python trl/scripts/sft.py \
     --output_dir Llama-2-7b-QLoRA
 ```
 
-#### Python 示例
-
-将 `quantization_config` 与 `peft_config` 一起直接传递给训练器 — 训练器为您加载并量化模型。相同的 `quantization_config` 参数可用于 [SFTTrainer](/docs/trl/v1.9.2/en/sft_trainer#trl.SFTTrainer)、[DPOTrainer](/docs/trl/v1.9.2/en/bema_for_reference_model#trl.DPOTrainer)、[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer) 和 [RLOOTrainer](/docs/trl/v1.9.2/en/rloo_trainer#trl.RLOOTrainer)。
+#### Python 示例将 `quantization_config` 与 `peft_config` 一起直接传递给训练器 — 训练器为您加载并量化模型。相同的 `quantization_config` 参数可用于 [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer)、[DPOTrainer](/docs/trl/v1.20.0/en/bema_for_reference_model#trl.DPOTrainer)、[GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer) 和 [RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer)。
 
 ```python
 import torch
@@ -520,15 +452,27 @@ python trl/scripts/sft.py \
     --use_peft \
     --lora_r 32 \
     --lora_alpha 16
-```## 及时调整
+```
+
+### 预量化检查点
+
+有些检查点是量化发布的，例如MXFP4中的[gpt-oss](https://huggingface.co/openai/gpt-oss-20b)或FP8中的[Mistral Medium 3.5](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B)。这些权重无法就地训练，因此当您按名称通过此类检查点时，训练器会对其进行反量化加载，无论是否带有`peft_config`。然后，模型获取其反量化权重的内存，例如，gpt-oss-20b 的 bfloat16 中的内存约为 42 GB，而 MXFP4 检查点的内存为 13 GB。与任何其他模型一样，将其加载到 bfloat16 中：
+
+```python
+from trl import SFTConfig
+
+training_args = SFTConfig(model_init_kwargs={"dtype": "bfloat16"})
+```FP8 检查点需要 Transformer 5.0.0 或更高版本。
+
+## 及时调整
 
 提示调整是另一种 PEFT 技术，它学习输入前的软提示（连续嵌入），同时保持整个模型冻结。这对于大型模型尤其有效。
 
-### 快速调整的工作原理
+### 即时调整的工作原理
 
 1. **虚拟令牌**：向输入添加可学习的连续嵌入（虚拟令牌）
 2. **冻结模型**：整个基础模型保持冻结状态
-3. **任务特定提示**：每个任务都会学习自己的提示嵌入
+3. **特定于任务的提示**：每个任务都会学习自己的提示嵌入
 4. **极高效率**：仅训练提示嵌入（通常为 8-20 个标记）
 
 ### 使用 TRL 进行提示调整
@@ -581,13 +525,13 @@ peft_config = PromptTuningConfig(
 - `task_type`：任务类型（`TaskType.CAUSAL_LM`用于语言建模）
 - `prompt_tuning_init`：初始化方法（`TEXT`、`RANDOM`）
 - `num_virtual_tokens`：要添加的虚拟令牌数量（通常为 8-20）
-- `prompt_tuning_init_text`：初始化虚拟令牌的文本（使用`TEXT` init 时）
+- `prompt_tuning_init_text`：用于初始化虚拟令牌的文本（使用`TEXT` init 时）
 - `tokenizer_name_or_path`：用于从文本初始化的标记器
 
 ### 快速调整与 LoRA|特色 |及时调整|洛拉 |
 |--------|----------------|------|
 | **参数训练** | ~0.001% | ~0.1-1% |
-| **内存使用情况** |最小 |低|
+| **内存使用情况** |最小|低|
 | **训练速度** |最快|快|
 | **模型修改** |无 |适配器层 |
 | **最适合** |大模型，多任务 |一般微调|
@@ -595,7 +539,7 @@ peft_config = PromptTuningConfig(
 
 ## 高级 PEFT 配置
 
-### LoRA 配置参数
+### LoRA配置参数
 
 ```python
 from peft import LoraConfig
@@ -709,16 +653,12 @@ from peft import PeftModel
 model = PeftModel.from_pretrained(base_model, "username/model-name-lora")
 ```
 
-## 多 GPU 训练
+## 多GPU训练
 
-PEFT 通过 `accelerate` 与 TRL 的多 GPU 支持无缝协作：
+PEFT 与 TRL 的多 GPU 支持无缝协作：
 
 ```bash
-# Configure accelerate
-accelerate config
-
-# Launch training
-accelerate launch trl/scripts/sft.py \
+torchrun --nproc_per_node 8 trl/scripts/sft.py \
     --model_name_or_path Qwen/Qwen2-0.5B \
     --dataset_name trl-lib/Capybara \
     --use_peft \
@@ -729,18 +669,18 @@ accelerate launch trl/scripts/sft.py \
 对于具有多个 GPU 的 QLoRA，基本模型会自动分片：
 
 ```bash
-accelerate launch trl/scripts/sft.py \
+torchrun --nproc_per_node 8 trl/scripts/sft.py \
     --model_name_or_path meta-llama/Llama-2-70b-hf \
     --load_in_4bit \
     --use_peft \
     --lora_r 32
 ```
 
-### 大型模型的朴素管道并行性 (NPP)对于非常大的模型（>60B 参数），TRL 支持 Naive Pipeline Parallelism (NPP)，它将模型和适配器分布在多个 GPU 上。激活和梯度通过 GPU 进行通信，支持 `int8` 和其他数据类型。
+### 大型模型的朴素管道并行性 (NPP)
 
-![NPP](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/trl-npp.png)
+对于非常大的模型（>60B 参数），TRL 支持 Naive Pipeline Parallelism (NPP)，它将模型和适配器分布在多个 GPU 上。激活和梯度通过 GPU 进行通信，支持 `int8` 和其他数据类型。
 
-**如何使用核电站**
+![NPP](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/trl-npp.png)**如何使用核电站**
 
 使用自定义 `device_map` 加载模型以将其拆分到多个设备上：
 
@@ -766,16 +706,16 @@ model = AutoModelForCausalLM.from_pretrained(
 > [!重要]
 > - 将`lm_head`模块保留在第一个GPU（设备0）上以避免错误
 > - 请参阅此[tutorial on device maps](https://github.com/huggingface/blog/blob/main/accelerate-large-models.md)以了解正确的配置
-> - 直接运行训练脚本（不使用`accelerate launch`）：`python script.py`
+> - 直接运行训练脚本（不使用`torchrun`）：`python script.py`
 > - NPP 尚不支持数据并行
 
 ## 资源
 
 ### TRL 示例和笔记本
 
-- **[SFT with LoRA/QLoRA Notebook](https://github.com/huggingface/trl/blob/main/examples/notebooks/sft_trl_lora_qlora.ipynb)** - 显示 LoRA 和 QLoRA 实现的完整工作示例
+- **[SFT with LoRA/QLoRA Notebook](https://github.com/huggingface/trl/blob/main/examples/sft_qlora/sft_qlora.ipynb)** - 显示 LoRA 和 QLoRA 实现的完整工作示例
 - **[TRL Examples Directory](https://github.com/huggingface/trl/tree/main/examples)** - 与不同培训师一起演示 PEFT 的培训脚本集合
-- **[TRL Cookbook Recipes](https://github.com/huggingface/cookbook/tree/main/notebooks/transformers)** - 常见 PEFT 训练场景的分步指南
+- **[TRL Cookbook Recipes](https://github.com/huggingface/cookbook/tree/main/notebooks/en)** - 常见 PEFT 训练场景的分步指南
 
 ### 文档
 
@@ -783,9 +723,11 @@ model = AutoModelForCausalLM.from_pretrained(
 - [TRL Documentation](https://huggingface.co/docs/trl) - 完整的 TRL 文档和培训师指南
 - [LoRA Without Regret](lora_without_regret) - 有效使用 LoRA 的最佳实践
 
-### 研究论文- [LoRA Paper](https://huggingface.co/papers/2106.09685) - 原始LoRA方法和结果
+### 研究论文
+
+- [LoRA Paper](https://huggingface.co/papers/2106.09685) - 原始LoRA方法论和结果
 - [QLoRA Paper](https://huggingface.co/papers/2305.14314) - 通过 4 位量化进行高效微调
 - [Prompt Tuning Paper](https://huggingface.co/papers/2104.08691) - 用于参数高效快速调整的规模力量
 
-### 蒸馏训练器
-https://huggingface.co/docs/trl/v1.9.2/distillation_trainer.md
+### RapidFire AI
+https://huggingface.co/docs/trl/v1.20.0/rapidfire_integration.md

@@ -374,7 +374,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 
 作业可以使用 `--network-group <name>` (CLI) 或 `network_group="<name>"` (Python API) 加入网络组。共享同一组的同一命名空间和资源组中的作业可以在每个端口上相互访问：`HF_NETWORK_GROUP_HOSTNAME` 解析为每个成员，`<alias>` 解析为使用 `--network-alias <alias>` (CLI) 或 `network_aliases=[<alias>]` (Python API) 声明别名的成员。
 
-这适用于 `hf jobs run` 和 `hf jobs uv run`。成员在准备好之前就可以解析，因此请重试进行连接。组名称和别名由小写字母数字和短划线组成，最多 46 和 34 个字符；作业的别名必须是唯一的。
+这适用于 `hf jobs run` 和 `hf jobs uv run`。成员在准备好之前就可以解析，因此请重试进行连接。组名称最多可包含 46 个字符，别名最多可包含 40 个字符，使用小写字母、数字和破折号。一个作业最多可以有 10 个别名。
 
 ### 命令行界面
 

@@ -28,6 +28,8 @@ LoRA 在基本模型之上添加了适配器层，其中包含的参数比基本
 | [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B) | [allenai/tulu-3-sft-mixture](https://huggingface.co/datasets/allenai/tulu-3-sft-mixture) |
 | [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B) | [open-thoughts/OpenThoughts-114k](https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k) |
 
+**选项：Python**
+
 我们可以将这些发现与 TRL Python API 集成，如下所示：
 
 ```python
@@ -59,6 +61,8 @@ trainer.train()
 
 ```
 
+**选项：工作**
+
 ```bash
 
 hf jobs uv run \
@@ -84,6 +88,8 @@ hf jobs uv run \
 ```
 
 要使用拥抱脸部作业，请登录中心（`hf auth login`）并获得积极的[credit balance](https://huggingface.co/settings/billing)。详情请参阅[Jobs documentation](https://huggingface.co/docs/huggingface_hub/en/guides/jobs)。
+
+**选项：本地**
 
 ```bash
 
@@ -112,15 +118,17 @@ uv run "https://raw.githubusercontent.com/huggingface/trl/main/trl/scripts/sft.p
 
 ### 强化学习（GRPO）
 
-该博文对来自 Hub 的一系列模型和数据集执行 GRPO，我们可以再次在 TRL 中重现结果。
+该博文对 Hub 中的一系列模型和数据集执行 GRPO，我们可以再次在 TRL 中重现结果。
 
 |型号|数据集 |
 | --- | --- |
 | [Llama-3.1-8B-Base](https://huggingface.co/meta-llama/Llama-3.2-1B) | [GSM8k](https://huggingface.co/datasets/openai/gsm8k) |
 | [Llama-3.1-8B-Base](https://huggingface.co/meta-llama/Llama-3.2-1B) | [DeepMath-103K](https://huggingface.co/datasets/zwhe99/DeepMath-103K) |
-| [Qwen3-8b-base](https://huggingface.co/Qwen/Qwen3-8b-base) | [DeepMath-103K](https://huggingface.co/datasets/zwhe99/DeepMath-103K) |
+| [Qwen3-8b-base](https://huggingface.co/Qwen/Qwen3-8b-base) | [DeepMath-103K](https://huggingface.co/datasets/zwhe99/DeepMath-103K) |对于强化学习，该博客使用了数学推理任务，我们可以将其重现为 Python 函数。
 
-对于强化学习，该博客使用了数学推理任务，我们可以将其重现为 Python 函数。我们可以使用 TRL Python API 来实现这些建议，如下所示：
+**选项：Python**
+
+我们可以使用 TRL Python API 来实现这些建议，如下所示：
 
 ```python
 
@@ -162,6 +170,8 @@ trainer.train()
 > [!警告]
 > 此代码片段跳过上面定义的奖励函数，以保持示例简洁。
 
+**选项：工作**
+
 ```bash
 
 hf jobs uv run \
@@ -198,6 +208,8 @@ hf jobs uv run \
 ```
 
 要使用拥抱脸部作业，请登录中心（`hf auth login`）并获得积极的[credit balance](https://huggingface.co/settings/billing)。详情请参阅[Jobs documentation](https://huggingface.co/docs/huggingface_hub/en/guides/jobs)。
+
+**选项：本地**
 
 ```bash
 uv run "https://huggingface.co/datasets/burtenshaw/lora-without-regrets/resolve/main/grpo.py" \
@@ -247,7 +259,7 @@ uv run "https://huggingface.co/datasets/burtenshaw/lora-without-regrets/resolve/
 |参数|洛拉 |完整金融时报 |
 | --- | --- | --- |
 | `--model_name_or_path` | HuggingFaceTB/SmolLM3-3B | HuggingFaceTB/SmolLM3-3B |
-| `--dataset_name` | HuggingFaceH4/OpenR1-Math-220k-默认-已验证 | HuggingFaceH4/OpenR1-Math-220k-默认-已验证 |
+| `--dataset_name` | HuggingFaceH4/OpenR1-Math-220k-默认-验证 | HuggingFaceH4/OpenR1-Math-220k-默认-验证 |
 | `--learning_rate` | 1.0e-5 | 1.0e-6 |
 | `--max_completion_length` | 4096 | 4096 |
 | `--lora_r` | 1 | - |
@@ -269,7 +281,7 @@ from peft import LoraConfig
 peft_config = LoraConfig(target_modules="all-linear")  
 ```
 
-### 2. *适配器需要足够的能力来从数据集中学习*
+### 2. *适配器需要足够的能力从数据集中学习*
 
 该博文建议使用足够的 LoRA 等级从数据集中学习。等级决定了 LoRA 适配器中可训练参数的数量。因此，“对于超过 LoRA 容量的数据集，LoRA 的性能低于 FullFT”。
 
@@ -311,5 +323,5 @@ peft_config = LoraConfig(target_modules="all-linear")
 }  
 ```
 
-### 数据集格式和类型
-https://huggingface.co/docs/trl/v1.9.2/dataset_formats.md
+### 回调
+https://huggingface.co/docs/trl/v1.20.0/callbacks.md

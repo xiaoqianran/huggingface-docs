@@ -1,1481 +1,1899 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-#GRPO 培训师
+# 面向推理的 GRPO 阶段的示例配置
+# 基于 Qwen-7B 的 Open-R1 配方
+训练参数 = GRPOConfig(
+    学习率=4.0e-5,
+    max_completion_length=32768, # 支持长思想链
+    num_ Generations=16, # 每个提示采样 16 个输出以获得组相对优势
+    beta=0.001, # KL系数
+    use_vllm=True, # 使用 vLLM 后端加速部署生成
+）
 
-[⟦T625⟧](https://huggingface.co/models?other=grpo,trl)
+培训师 = GRPPOTrainer(
+    型号=型号，
+    参数=训练参数，
+    train_dataset=数据集，
+    reward_funcs=[accuracy_reward, format_reward], # R1-Zero 使用基于规则的奖励
+）
 
-## 概述
-
-TRL 支持 GRPO Trainer 来训练语言模型，如 [Zhihong Shao](https://huggingface.co/syhia)、[Peiyi Wang](https://huggingface.co/peiyiwang89)、[Qihao Zhu](https://huggingface.co/zqh11)、Runxin Xu、[Junxiao Song](https://huggingface.co/haha-point)、Mingchuan Zhu、Y.K. Li、Y. Wu、[Daya Guo](https://huggingface.co/guoday) 的论文 [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://huggingface.co/papers/2402.03300) 中所述。
-
-论文摘要如下：
-
-> 由于其复杂性和结构化性质，数学推理对语言模型提出了重大挑战。在本文中，我们介绍了 DeepSeekMath 7B，它继续使用来自 Common Crawl 的 120B 数学相关标记以及自然语言和代码数据来预训练 DeepSeek-Coder-Base-v1.5 7B。 DeepSeekMath 7B 在不依赖外部工具包和投票技术的情况下，在竞赛级 MATH 基准测试中取得了 51.7% 的骄人成绩，接近 Gemini-Ultra 和 GPT-4 的性能水平。 DeepSeekMath 7B 的 64 个样本的自一致性在 MATH 上达到 60.9%。 DeepSeekMath 的数学推理能力归因于两个关键因素：首先，我们通过精心设计的数据选择管道来利用公开可用的网络数据的巨大潜力。其次，我们介绍组相对策略优化（GRPO），它是近端策略的一种变体优化（PPO），增强数学推理能力，同时优化 PPO 的内存使用。
-
-这个训练后的方法是[Quentin Gallouédec](https://huggingface.co/qgallouedec)贡献的。
-
-## 快速开始
-
-此示例演示如何使用 GRPO 方法训练模型。我们根据 [DeepMath-103K dataset](https://huggingface.co/datasets/trl-lib/DeepMath-103K) 的提示训练[Qwen2.5 0.5B Instruct model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)。您可以在此处查看数据集中的数据：
-
-<iframe
-  src="https://huggingface.co/datasets/trl-lib/DeepMath-103K/embed/viewer/default/train?row=0"
-  frameborder="0"
-  width="100%"
-  height="560px"
->
-
-下面是训练模型的脚本。
-
-```python
-# train_grpo.py
-from datasets import load_dataset
-from trl import GRPOTrainer
-from trl.rewards import accuracy_reward
-
-dataset = load_dataset("trl-lib/DeepMath-103K", split="train")
-
-trainer = GRPOTrainer(
-    model="Qwen/Qwen2.5-0.5B-Instruct",
-    reward_funcs=accuracy_reward,
-    train_dataset=dataset,
-)
-trainer.train()
+训练师.train()
 ```
 
-使用以下命令执行脚本：
+### Group Sequence Policy Optimization
 
-```bash
-accelerate launch train_grpo.py
-```
+**📜 Paper**: https://huggingface.co/papers/2507.18071
 
-分布在 8 个 GPU 上，训练大约需要 1 天。
-
-![GRPO curves](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/grpo_curves.png)
-
-> **注意：** 上面的奖励曲线是用`Qwen/Qwen2-0.5B-Instruct`生成的。 `Qwen/Qwen2.5-0.5B-Instruct` 的结果在质量上是相似的。
-
-## 深入研究 GRPO 方法
-
-GRPO 是一种在线学习算法，这意味着它通过使用训练模型本身在训练过程中生成的数据来迭代改进。 GRPO 目标背后的直觉是最大化生成的完井优势，同时确保模型保持接近参考政策。要了解 GRPO 的工作原理，可以将其分为四个主要步骤：**生成补全**、**计算优势**、**估计 KL 散度**和**计算损失**。![GRPO visual](https://huggingface.co/datasets/trl-lib/documentation-images/resolve/main/grpo_visual.png)
-
-### 生成补全
-
-在每个训练步骤中，我们对一批提示进行采样，并为每个提示生成一组 \\( G \\) 补全（表示为 \\( o_i \\)）。
-
-### 计算优势
-
-对于每个 \\( G \\) 序列，我们使用奖励模型或奖励函数计算奖励。为了与奖励模型的比较性质保持一致（通常在同一问题的输出之间的比较数据集上进行训练），计算优势以反映这些相对比较。其标准化如下：
-
-$$\hat{A}_{i,t} = \frac{r_i - \text{mean}(\mathbf{r})}{\text{std}(\mathbf{r})}$$
-
-这种方法的名称为：**组相对策略优化 (GRPO)**。
-
-> [!提示]
-> 论文[Understanding R1-Zero-Like Training: A Critical Perspective](https://huggingface.co/papers/2503.20783)表明，按 \\( \text{std}(\mathbf{r}) \\) 进行缩放可能会导致问题级别的难度偏差。您可以通过在 [GRPOConfig](/docs/trl/v1.9.2/en/grpo_trainer#trl.GRPOConfig) 中设置 `scale_rewards=False` 来禁用此缩放。
-> 请注意，关闭基于标准的缩放也会消除方差归一化，因此更新幅度直接取决于原始奖励规模和批次组成。> [!提示]
-> 如[Part I: Tricks or Traps? A Deep Dive into RL for LLM Reasoning (Lite PPO)](https://huggingface.co/papers/2508.08221)所示，计算本地（组）级别的平均值和全局（批次）级别的标准差可以实现更稳健的奖励塑造。您可以通过在[GRPOConfig](/docs/trl/v1.9.2/en/grpo_trainer#trl.GRPOConfig)中设置`scale_rewards="batch"`来使用此缩放策略。
-
-### 估计 KL 散度
-
-KL 散度是使用[Schulman et al. (2020)](http://joschu.net/blog/kl-approx.html)引入的近似器来估计的。近似器定义如下：
-
-$$\mathbb{D}_{\text{KL}}\left[\pi_\theta \|\pi_{\text{ref}}\right] = \frac{\pi_{\text{ref}}(o_{i,t} \mid q, o_{i,<t})}{\pi_\theta(o_{i,t} \mid q, o_{i,<t})} - \log \frac{\pi_{\text{ref}}(o_{i,t} \mid q, o_{i,<t})}{\pi_\theta(o_{i,t} \mid q, o_{i,<t})} - 1,
-$$
-
-### Computing the loss
-
-The objective is to maximize the advantage while ensuring that the model remains close to the reference policy. Consequently, the loss is defined as follows:
-
-$$
-\mathcal{L}_{\text{GRPO}}(\theta) = -\frac{1}{\sum_{i=1}^G |o_i|} \sum_{i=1}^G \sum_{t=1}^{|o_i|} \left[ \frac{\pi_\theta(o_{i,t} \mid q, o_{i,< t})}{\left[\pi_\theta(o_{i,t} \mid q, o_{i,< t})\right]_{\text{no grad}}} \hat{A}_{i,t} - \beta \mathbb{D}_{\text{KL}}\left[\pi_\theta \| \pi_{\text{ref}}\right] \right],
-$$
-
-where the first term represents the scaled advantage and the second term penalizes deviations from the reference policy through KL divergence.
-
-> [!提示]
-> 请注意，与 [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://huggingface.co/papers/2402.03300) 中的原始公式相比，我们不按 \\( \frac{1}{|o_i|} \\) 进行缩放，因为论文 [Understanding R1-Zero-Like Training: A Critical Perspective](https://huggingface.co/papers/2503.20783) 中表明这会引入响应级别长度偏差。更多详情参见[loss types](#loss-types)。> [!提示]
-> 请注意，与 [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://huggingface.co/papers/2402.03300) 中的原始公式相比，我们默认使用 \\( \beta = 0.0 \\)，这意味着不使用 KL 散度项。这一选择是由最近的几项研究（例如[Open-Reasoner-Zero: An Open Source Approach to Scaling Up Reinforcement Learning on the Base Model](https://huggingface.co/papers/2503.24290)）推动的，这些研究表明 KL 散度项对于 GRPO 训练来说并不是必需的。因此，排除它已成为常见做法（例如[Understanding R1-Zero-Like Training: A Critical Perspective](https://huggingface.co/papers/2503.20783)、[DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://huggingface.co/papers/2503.14476)）。如果您希望包含 KL 散度项，可以将 [GRPOConfig](/docs/trl/v1.9.2/en/grpo_trainer#trl.GRPOConfig) 中的 `beta` 设置为非零值。
-
-在原始论文中，该公式被推广为通过利用**裁剪代理目标**来解释每次生成后的多次更新（表示为 \\( \mu \\)，可以使用 [GRPOConfig](/docs/trl/v1.9.2/en/grpo_trainer#trl.GRPOConfig) 中的 `num_iterations` 设置）：
-
-$$
-\mathcal{L}_{\text{GRPO}}(\theta) = - \frac{1}{\sum_{i=1}^G |o_i|} \sum_{i=1}^G \sum_{t=1}^{|o_i|} \left[ \min \left( \frac{\pi_\theta(o_{i,t} \mid q, o_{i,< t})}{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,< t})} \hat{A}_{i,t}, \, \text{clip}\left( \frac{\pi_\theta(o_{i,t} \mid q, o_{i,< t})}{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,< t})}, 1 - \epsilon, 1 + \epsilon \right) \hat{A}_{i,t} \right) - \beta \mathbb{D}_{\text{KL}}\left[\pi_\theta \| \pi_{\text{ref}}\right] \right],
-$$
-
-where  \\(\text{clip}(\cdot, 1 - \epsilon, 1 + \epsilon) \\) ensures that updates do not deviate excessively from the reference policy by bounding the policy ratio between  \\( 1 - \epsilon \\) and  \\( 1 + \epsilon \\).
-When  \\( \mu = 1 \\) (default in TRL), the clipped surrogate objective simplifies to the original objective.
-
-#### Loss Types
-
-Several formulations of the objective have been proposed in the literature. Initially, the objective of GRPO was defined as follows:
-
-$$
-\mathcal{L}_{\text{GRPO}}(\theta) = - \frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} l_{i,t},
-$$
-
-where
-
-$$
-l_{i,t} = \frac{\pi_\theta(o_{i,t} \mid q, o_{i,< t})}{\left[\pi_\theta(o_{i,t} \mid q, o_{i,< t})\right]_{\text{no grad}}} \hat{A}_{i,t} - \beta \mathbb{D}_{\text{KL}}\left[\pi_\theta \| \pi_{\text{ref}}\right].
-$$
-
-The ⟦T652⟧ highlights the limitations of the GRPO algorithm’s sample-level loss in long-CoT scenarios, where longer responses are under-penalized, leading to poorer quality outputs. The proposed solution is a token-level normalization, which better handles longer sequences by assigning more balanced rewards to individual tokens, regardless of response length:
-
-$$
-\mathcal{L}_{\text{DAPO}}(\theta) = - \frac{1}{\sum_{i=1}^G |o_i|} \sum_{i=1}^G \sum_{t=1}^{|o_i|} l_{i,t},
-$$
-
-To use this formulation, set ⟦T39⟧ in ⟦T653⟧.
-
-Furthermore, it was demonstrated in the paper ⟦T654⟧ that the initial GRPO formulation introduces a response length bias. They show that while the DAPO formulation reduces this bias, it does not eliminate it completely. To fully remove this bias, they propose dividing by a constant instead of the sequence length, resulting in the following formulation:
-
-$$
-\mathcal{L}_{\text{Dr. GRPO}}(\theta) = - \frac{1}{LG} \sum_{i=1}^G \sum_{t=1}^{|o_i|} l_{i,t},
-$$
-
-This constant is recommended to be the maximum completion length. To use this formulation, set ⟦T40⟧ in the ⟦T655⟧.
-
-Alternatively, in the ⟦T656⟧, the Qwen team proposes replacing the "hard" clipping mechanism of GRPO with a smooth, temperature-controlled soft gating mechanism. While GRPO zeroes out gradients when the policy deviates too far from the reference, SAPO uses a soft trust region that smoothly decays the gradient weight. This allows the model to retain useful learning signals from "near-on-policy" tokens while suppressing noise from extreme deviations.
-
-The loss function is defined as:
-
-$$
-\mathcal{L}_{\text{SAPO}}(\theta) = - \frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} f_{i,t} \left( \frac{\pi_\theta(o_{i,t} | q, o_{i,<t})}{\pi_{\theta_{old}}(o_{i,t} | q, o_{i,<t})} \right) \hat{A}_{i,t}
-$$
-
-The soft-gating function  \\( f_{i,t} \\) is defined using the sigmoid function  \\( \sigma \\) as:
-
-$$
-f_{i,t}(x) = \sigma \left( \tau_{i,t} (x - 1) \right) \cdot \frac{4}{\tau_{i,t}}
-$$
-
-The temperature  \\( \tau_{i,t} \\) is chosen based on the sign of the advantage  \\( \hat{A}_{i,t} \\):
-
-$$
-\tau_{i,t} = \begin{cases} 
-\tau_{\text{pos}}, & \text{if } \hat{A}_{i,t} > 0 \\
-\tau_{\text{否定}}, & \text{否则}
-\结束{案例}
-$$他们建议使用不对称温度 \\( \tau_{\text{neg}} > \tau_{\text{pos}} \\) （默认值为 \\( \tau_{\text{pos}}=1.0, \tau_{\text{neg}}=1.05 \\) ）。这确保了模型对“坏”行为受到更严格的惩罚，以防止不稳定，同时对“好”行为更加宽容。
-
-要使用此公式，请在 [GRPOConfig](/docs/trl/v1.9.2/en/grpo_trainer#trl.GRPOConfig) 中设置 `loss_type="sapo"`。
-
-## 记录的指标
-
-在培训和评估时，我们记录以下指标：
-
-- `num_tokens`：迄今为止处理的令牌总数，包括提示和完成。使用工具时，仅计算非工具令牌。
-- `step_time`：每个训练步骤（包括生成）所花费的平均时间（以秒为单位）。
-- `completions/mean_length`：生成的补全的平均长度。使用工具时，仅计算非工具令牌。
-- `completions/min_length`：生成的补全的最小长度。使用工具时，仅计算非工具令牌。
-- `completions/max_length`：生成的补全的最大长度。使用工具时，仅计算非工具令牌。
-- `completions/mean_terminated_length`：以 EOS 终止的生成完成的平均长度。使用工具时，仅计算非工具令牌。- `completions/min_terminated_length`：以 EOS 终止的生成完成的最小长度。使用工具时，仅计算非工具令牌。
-- `completions/max_terminated_length`：以 EOS 终止的生成完成的最大长度。使用工具时，仅计算非工具令牌。
-- `completions/clipped_ratio`：截断（剪辑）完成的比率。
-- `rewards/{reward_func_name}/mean`：特定奖励函数的平均奖励。当环境通过 `get_reward` 拥有奖励时，`{reward_func_name}` 是环境的类名称。
-- `rewards/{reward_func_name}/std`：奖励与特定奖励函数的标准差。
-- `reward`：各功能奖励相加后的总体平均奖励（按`reward_weights`加权）。
-- `reward_std`：跨函数总奖励的标准差（由`reward_weights`加权），在整个批次上计算。
-- `frac_reward_zero_std`：生成批次中奖励标准为零的样本比例，这意味着该提示几乎没有多样性（所有答案都正确或不正确）。
-- `policy_loss`：策略梯度损失值（在任何熵奖励之前）。当`entropy_coef`非零或`use_adaptive_entropy=True`时记录。
-- `entropy`：生成的完成中标记预测的平均熵。 （如果`mask_truncated_completions=True`，则排除屏蔽序列标记。）- `entropy_coef`：当前熵正则化系数。当`entropy_coef`非零或`use_adaptive_entropy=True`时记录。当 `use_adaptive_entropy=True` 时，每个优化器步骤更新一次。
-- `kl`：模型和参考模型之间的平均 KL 散度，根据生成的补全计算得出。仅当 `beta` 非零时才记录。
-- `clip_ratio/region_mean`：GRPO 目标被剪切以保持在信任区域内的标记（或序列，如果`importance_sampling_level="sequence"`）概率的比率： \\( \text{clip}\left( r_{i,t}(\theta), 1 - \epsilon_\mathrm{low}, 1 + \epsilon_\mathrm{high} \right)\,, \quad r_{i,t}(\theta) = \frac{\pi_\theta(o_{i,t} \mid q, o_{i,< t})}{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,< t})} \\). A higher value means more tokens are clipped, which constrains how much the policy $\pi_\theta$ can change.
-- ⟦T73⟧: The average ratio of token (or sequence, if ⟦T74⟧) probabilities that were clipped on the lower bound of the trust region:  \\(r_{i,t}(\theta) < 1 - \epsilon_\mathrm{low}\\).
-- ⟦T75⟧: The smallest per-completion fraction of tokens (or the sequence itself, if ⟦T76⟧) clipped on the lower bound of the trust region:  \\(r_{i,t}(\theta) < 1 - \epsilon_\mathrm{low}\\).
-- ⟦T77⟧: The average ratio of token (or sequence, if ⟦T78⟧) probabilities that were clipped on the upper bound of the trust region:  \\(r_{i,t}(\theta) > 1 + \epsilon_\mathrm{high}\\)。
-- `clip_ratio/high_max`：在信任区域的上限上剪切的标记的最大每次完成分数（或序列本身，如果`importance_sampling_level="sequence"`）：\\(r_{i,t}(\theta) > 1 + \epsilon_\mathrm{high}\\)。
-
-## 定制
-
-### 利用 vLLM 驱动的生成加速训练
-
-使用在线方法进行训练时，生成通常是主要瓶颈。为了加速生成，您可以使用[vLLM](https://github.com/vllm-project/vllm)，这是一种适用于法学硕士的高吞吐量、低延迟推理引擎。要启用它，首先使用以下命令安装软件包
-
-```shell
-pip install trl[vllm]
-```我们支持在训练期间使用 vLLM 的两种方式：**服务器模式**和**共置模式**。
-
-> [!提示]
-> 默认情况下，vLLM 生成会激活截断重要性采样，以解决使用不同框架时出现的生成训练不匹配问题。可以通过设置`vllm_importance_sampling_correction=False`关闭此功能。欲了解更多信息，请参阅[Truncated Importance Sampling](paper_index#truncated-importance-sampling)
-
-#### 选项 1：共置模式
-
-在此模式下，vLLM 在训练器进程内运行并与训练模型共享 GPU 内存。这避免了启动单独的服务器，并且可以提高 GPU 利用率，但可能会导致训练 GPU 上的内存争用。这是默认模式。
+GSPO is a GRPO variant that computes importance sampling weights at the sequence level instead of per-token. To reproduce the paper's setting, use this configuration:
 
 ```python
-from trl import GRPOConfig
+从 trl 导入 GRPOConfig训练参数 = GRPOConfig(
+    important_sampling_level="序列",
+    loss_type =“grpo”，
+    beta=0.0, # GSPO 将 KL 正则化设置为零：https://github.com/volcengine/verl/pull/2775#issuecomment-3131807306
+    epsilon=3e-4, # GSPO 文件 (v2)，第 5.1 节
+    epsilon_high=4e-4, # GSPO 文件 (v2)，第 5.1 节
+    梯度累积步数=1，
+    Steps_per_Generation=4, # 将推出批次划分为 4 个小批次。 GSPO 文件 (v2)，第 5.1 节。必须是gradient_accumulation_steps的4倍
+）
+```
 
-training_args = GRPOConfig(
+Note that this method only has an effect when training goes slightly off-policy—for example, when `steps_per_generation > gradient_accumulation_steps` or `num_iterations > 1`. Otherwise, it is effectively equivalent to no modification.
+
+TRL shipped an experimental GSPO-token implementation up to v1.13; it is no longer part of the library and remains available in the git history. It differed from the sequence-level objective above only when the advantage varies with  \\( t \\), which TRL does not currently produce.
+
+#### Policy ratio: GRPO vs. GSPO
+
+In GSPO, the policy ratio is defined at the sequence-level. In other words, it is the ratio between the probability of the current policy generating a sequence over the old policy generating that same sequence.
+
+The sequence likelihood is defined as:
+
+$$
+\pi_\theta (o_i | q) = \prod_{t=1}^{|o_i|} \pi_\theta  (o_{i,t} | q, o_{i, < t} ),
+$$
+
+where  \\( \pi_\theta \\) is the policy  \\( \pi \\) with parameters  \\(\theta\\),  \\( o_i \\) is the  \\( i \\)-th output sequence  \\( o \\) and  \\(o_{i,t}\\) is the  \\( t \\)-th token in this sequence,  \\( q \\) is the input query. The sequence likelihood ratio  \\( s_i (\theta) \\) is defined as:
+
+$$
+s_i (\theta) = \left(\frac{\pi_\theta (o_i | q)}{\pi_{\theta_{old}} (o_i | q)} \right)^{\frac{1}{|o_i|}}
+$$
+
+The exponent  \\( \frac{1}{|o_i|} \\) represents a sequence-length normalization, minimizing the influence of sequence length in sequence likelihood. In other terms, it computes the geometric mean of token probabilities, ensuring a fair comparison across sequences of varying lengths.
+
+While GSPO defines the policy ratio at the sequence level, GRPO operates at the token level. Specifically, GRPO computes an importance ratio for each token in the sequence:
+
+$$
+w_{i,t}(\theta) = \frac{\pi_\theta (o_{i,t} | q, o_{i,< t})}{\pi_{\theta_{\text{old}}} (o_{i,t} | q, o_{i,< t})}
+$$
+
+This token-level ratio is then combined with a shared advantage  \\( \hat{A}_i \\), and the GRPO objective clips and optimizes each token independently across the sequence.
+
+### Geometric-Mean Policy Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2507.20673
+
+Geometric-Mean Policy Optimization (GMPO) is a GRPO variant that maximizes the *geometric* mean of the token-level importance ratios instead of the arithmetic mean. The geometric mean is far less sensitive to outlier ratios, so the policy update is more stable and tolerates a much wider clipping range. Clipping is applied per token, in log space, and is one-sided per the advantage sign (the standard PPO trust region) — crucially, *before* the geometric mean is taken. This is what distinguishes GMPO from GSPO (`importance_sampling_level="sequence"`), which clips the sequence-level ratio *after* averaging.
+
+The GMPO objective replaces GRPO's per-token arithmetic mean with the geometric mean of the (clipped) token ratios:
+
+$$
+\mathcal{J}_{\text{GMPO}}(\theta) = \mathbb{E}_{q, \{o_i\}} \left[ \frac{1}{G} \sum_{i=1}^{G} \left( \prod_{t=1}^{|o_i|} \min\left[ w_{i,t}(\theta)^{\operatorname{sgn}(\hat{A}_i)},\ \operatorname{clip}\left(w_{i,t}(\theta)^{\operatorname{sgn}(\hat{A}_i)}, \epsilon_1, \epsilon_2\right) \right]^{\operatorname{sgn}(\hat{A}_i)} \right)^{\frac{1}{|o_i|}} \hat{A}_i \right]
+$$
+
+where  \\( w_{i,t}(\theta) \\) is the per-token importance ratio. In practice the product and clipping are computed in log space for numerical stability, and the clip range  \\( (\epsilon_1, \epsilon_2) = (e^{-0.4}, e^{0.4}) \\) is markedly wider than GRPO/DAPO to encourage exploration.
+
+TRL provides an experimental implementation, see [Experimental - GMPO](gmpo):
+
+```python
+从 trl.experimental.gmpo 导入 GMPOConfig、GMPOTrainer
+
+训练参数 = GMPOConfig(
+    epsilon=0.4, # 对数空间剪辑范围 -> 比率剪辑为 (exp(-0.4), exp(0.4));纸，秒。 4
+    贝塔=0.0，
+）
+```
+
+### DAPO: An Open-Source LLM Reinforcement Learning System at Scale
+
+**📜 Paper**: https://huggingface.co/papers/2503.14476
+
+The DAPO algorithm includes 5 key components:
+
+- Overlong Filtering
+- Clip-Higher
+- Soft Overlong Punishment
+- Token-level Loss
+- Dynamic Sampling (⚠️ Not supported in TRL)
+
+To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 GRPOConfig、GRPOTrainer训练参数 = GRPOConfig(
+    # 超长过滤
+    mask_truncated_completions=真，
+    # 代币级别的损失
+    loss_type=“dapo”，
+    # 夹子更高
+    epsilon_high=0.28, # DAPO 论文：第 4.1 节
+    epsilon=0.2, # DAPO 论文：第 4.1 节
+    # 使用的其他参数
+    per_device_train_batch_size=512, # 论文中训练的小批量大小，DAPO论文：第4.1节
+    num_ Generations=16, # 论文中样本响应的数量，DAPO 论文：第 4.1 节
+    max_completion_length=20480, # 论文中生成的最大代币数量，DAPO论文：第4.1节
+    beta=0.0, # 第 2.3 节，DAPO 论文
+
+）
+# 软超长惩罚
+sop_reward = get_soft_overlong_punishment(max_completion_len=20480, soft_punish_cache=4096) # DAPO论文：第4.1节
+培训师 = GRPPOTrainer(
     ...,
-    use_vllm=True,  # vllm_mode="colocate" by default
-)
+    参数=训练参数，
+    奖励_funcs=[..., sop_reward],
+）
 ```
 
-#### 选项 2：服务器模式
+### Demystifying Long Chain-of-Thought Reasoning in LLMs
 
-在此模式下，vLLM 在单独的进程中运行（并使用单独的 GPU），并通过 HTTP 与训练器通信。如果您有用于推理的专用 GPU，那么这是理想的选择。
+**📜 Paper**: https://huggingface.co/papers/2502.03373
 
-1. **启动 vLLM 服务器**：
+This paper studies long chain-of-thought RL and introduces two complementary rule-based rewards:
 
-   ```bash
-   trl vllm-serve --model <model_name>
-   ```
+- A **cosine length-scaled reward** ([get_cosine_scaled_reward()](/docs/trl/v1.20.0/en/rewards#trl.rewards.get_cosine_scaled_reward), Appendix C.1) that scales the correctness reward by completion length: a correct completion is rewarded more when it is shorter, while a wrong completion is penalized less when it is longer (preserving exploration).
+- An **n-gram repetition penalty** ([get_repetition_penalty_reward()](/docs/trl/v1.20.0/en/rewards#trl.rewards.get_repetition_penalty_reward), Appendix C.2) that discourages the degenerate, repetitive completions that emerge as a reward-hacking strategy under length shaping.
 
-2. **在训练脚本中启用服务器模式**：
-
-   ```python
-   from trl import GRPOConfig
-
-   training_args = GRPOConfig(
-       ...,
-       use_vllm=True,
-       vllm_mode="server",
-   )
-   ```
-
-> [!警告]
-> 确保服务器使用与训练器不同的 GPU，否则可能会遇到 NCCL 错误。您可以通过 `CUDA_VISIBLE_DEVICES` 环境变量指定要使用的 GPU。> [!提示]
-> 根据模型大小和训练的总体 GPU 内存要求，您可能需要调整 [GRPOConfig](/docs/trl/v1.9.2/en/grpo_trainer#trl.GRPOConfig) 中的 `vllm_gpu_memory_utilization` 参数，以避免利用率不足或内存不足错误。
->
-> 我们提供了[HF Space](https://huggingface.co/spaces/trl-lib/recommend-vllm-memory)来帮助根据您的模型配置和实验设置估计建议的GPU内存利用率。只需如下使用即可获得`vllm_gpu_memory_utilization`推荐：
->
-> 
->
-> 如果推荐值在您的环境中不起作用，我们建议在推荐值的基础上添加一个小的缓冲区（例如+0.05或+0.1）以确保稳定性。
->
-> 如果您仍然发现出现内存不足错误，请将 `vllm_enable_sleep_mode` 设置为 True，并且 vllm 参数和缓存将在优化步骤期间卸载。欲了解更多信息，请参阅[Reducing Memory Usage with vLLM Sleep Mode](reducing_memory_usage#vllm-sleep-mode)。
-
-> [!提示]
-> 默认情况下，GRPO 对 vLLM 使用 `MASTER_ADDR=localhost` 和 `MASTER_PORT=12345`，但您可以通过相应设置环境变量来覆盖这些值。
-
-欲了解更多信息，请参阅[Speeding up training with vLLM](speeding_up_training#vllm-for-fast-generation-in-online-methods)。#### 处理训练与推理不匹配的问题
-虽然 vLLM 极大地加速了推理，但它也将推理引擎与训练引擎解耦。理论上，这些引擎在数学上是相同的，但实际上，由于精度效应和硬件特定的优化，它们可以产生不同的输出。这种差异反映了两个系统的不同优化目标。推理引擎旨在最大化采样吞吐量（通常以每秒令牌数来衡量），同时保持可接受的采样保真度。相反，训练框架关注梯度计算的数值稳定性和精度，通常使用更高精度的格式（例如 FP32）作为主权重和优化器状态。这些不同的优先级和限制导致训练和推理之间不可避免地出现微妙的不匹配。这种不匹配会导致梯度更新出现偏差，据观察，这种更新会破坏训练的稳定性([[1]](https://fengyao.notion.site/off-policy-rl)[[2]](https://yingru.notion.site/When-Speed-Kills-Stability-Demystifying-RL-Collapse-from-the-Training-Inference-Mismatch-271211a558b7808d8b12d403fd15e dda）[[3]]（https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/#true-on-policy-rl）[[4]]（https://huggingface.co/papers/2510.26788）[[5]]（https://huggingface.co/papers/2510.18855））。为简单起见，考虑 REINFORCE 策略梯度：
-
-$$
-\nabla_\theta \mathcal{J}(x,\theta)
-= \mathbb{E}_{y \sim \pi^\text{train}(\cdot \mid x,\theta)}
-\left[ \nabla_\theta \log \pi^\text{train}(y \mid x,\theta) \cdot R(x,y) \right]
-$$
-
-这里 \\( x \\) 表示从某些数据分布中采样的提示， \\( \pi^\text{train} \\) 是训练引擎实现的策略。通过循环中的 vLLM，我们获得单独的推理策略 \\( \pi^\text{inference} \\)，因此有效策略梯度变为$$
-\nabla_\theta \mathcal{J}_{\text{有偏差}}(x,\theta)
-= \mathbb{E}_{y \sim \pi^\text{推理}(\cdot \mid x,\theta)}
-\left[ \nabla_\theta \log \pi^\text{train}(y \mid x,\theta) \cdot R(x,y) \right]。
-$$
-
-这将原本基于策略的强化学习问题变成了基于策略的强化学习问题。
-
-纠正这种分布变化的标准方法是**重要性抽样（IS）**。我们提供两种 IS 变体：[Truncated Importance Sampling (TIS)](paper_index#truncated-importance-sampling) 和 [Masked Importance Sampling (MIS)](paper_index#masked-importance-sampling)。两种变体都可以应用于令牌级别或序列级别。让 \\( \rho \\) 表示重要性权重，例如每个标记 \\( \rho_t \\) 或每个序列 \\( \rho_{\text{seq}} \\) 。在 TIS 下，超出范围 `[vllm_importance_sampling_clip_min, vllm_importance_sampling_clip_max]` 的比率将被剪裁，
-
-$$
-\rho \leftarrow \text{clip}(\rho, C_{\min}, C_{\max})。
-$$
-
-最初的[TIS paper](https://huggingface.co/papers/1606.02647)提出了单一上限裁剪机制，即\\(\min(\rho, C_{\max})\\)。 TRL 中的实现通过引入下界来概括这一点，产生上面所示的双边公式，其灵感来自于 [IcePop](paper_index#masked-importance-sampling) 方法。  
-请注意，在 IcePop 中，边界标记为 \\( \alpha \\) 和 \\( \beta \\)，而在 TRL 中我们使用 \\( C_{\min} \\) 和 \\( C_{\max} \\)。在 MIS 下，超出此范围的比率将设置为零，因此这些样本对梯度没有贡献。换句话说，在 TIS 下，离群样本的权重会降低，在 MIS 下会被丢弃。配置标志`vllm_importance_sampling_mode`选择IS变体（屏蔽或截断）和粒度（令牌级别或序列级别）。
-
-重要性采样是对训练-推理不匹配的原则性算法响应。然而，还有更直接的方法试图减少两个发动机本身之间的不匹配。其中大部分是工程解决方案。例如，推理机中的[MiniMax M1 uses an FP32 language model head](https://huggingface.co/papers/2506.13585)。 Thinking Machines 已经探索了[deterministic inference kernels](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)，尽管这会带来显着的效率成本。 vLLM 通过在 Thinking Machines 的批量不变确定性内核上构建，已经展示了[bitwise consistent policies](https://blog.vllm.ai/2025/11/10/bitwise-consistent-train-inference.html)，但截至 2025 年 11 月，相对于标准 vLLM 推理，仍然存在相当大的吞吐量损失。
-
-### 使用 Transformer 连续批处理加速训练作为 vLLM 的替代方案，您可以使用 Transformer 的内置连续批处理引擎来加快生成速度。连续批处理会立即从批次中删除已完成的序列，而不是等待最慢的序列完成。对于具有可变完成长度的任务（例如，数学推理），在大批量大小（N≥32）下，与默认`generate()`相比，这会产生更快的生成速度和更低的 VRAM 使用率。
-
-> [!提示]
-> 连续批处理是一种直接升级，无需服务器设置或重量同步。它在进程内运行，非常适合单 GPU 训练或内存受限的环境。为了获得大规模的最大生成吞吐量，请改用 vLLM。
+The two are designed to be used together:
 
 ```python
-from trl import GRPOConfig
-
-training_args = GRPOConfig(
+从 trl 导入 GRPPOTrainer
+从 trl.rewards 导入 get_cosine_scaled_reward, get_repetition_penalty_reward# max_len 应匹配生成预算（以代币为单位）
+cosine_scaled_reward = get_cosine_scaled_reward(max_len=4096)
+# 对重复的 3-gram 进行惩罚，对于完全重复的完成，惩罚降至 -1.0
+重复惩罚 = get_repetition_penalty_reward(ngram_size=3, max_penalty=-1.0)
+培训师 = GRPPOTrainer(
     ...,
-    use_transformers_continuous_batching=True,
-    transformers_continuous_batching_config={
-        "use_cuda_graph": False,
-        "max_memory_percent": 0.4,  # lower values leave more VRAM for the training backward pass
-    },
-)
+    reward_funcs=[cosine_scaled_reward,repetition_penalty],
+）
 ```
 
-> [!提示]
-> TRL 默认 `max_memory_percent` 为 `0.5`（而不是 Transformer 的 `0.9`），以便为训练后向传递留下足够的 VRAM。对于大型生成批次 (N≥32) 或者如果您看到内存不足错误，请将其调低至 `0.3`–`0.4`。
+### INTELLECT-2: A Reasoning Model Trained Through Globally Decentralized Reinforcement Learning
 
-有关完整的训练示例，请参阅[⟦T96⟧](https://github.com/huggingface/trl/blob/main/examples/scripts/grpo_continuous_batching.py)。
+**📜 Paper**: https://huggingface.co/papers/2505.07291
 
-### 大规模 GRPO：在多个节点上训练 70B+ 模型
+INTELLECT-2 is the first globally distributed reinforcement learning training run of a 32 billion parameter language model using fully asynchronous RL across a dynamic, heterogeneous swarm of permissionless compute contributors. The authors propose modifications to the standard GRPO training recipe, including two-sided GRPO clipping for increased training stability. To reproduce the paper's setting, use this configuration:
 
-在训练像 **Qwen2.5-72B** 这样的大型模型时，您需要进行多项关键优化，以使训练高效且可跨多个 GPU 和节点进行扩展。这些包括：- **DeepSpeed ZeRO 第 3 阶段**：ZeRO 利用数据并行性在多个 GPU 和 CPU 之间分配模型状态（权重、梯度、优化器状态），从而减少每个设备上的内存和计算要求。由于大型模型无法适应单个 GPU，因此需要使用 ZeRO Stage 3 来训练此类模型。欲了解更多详情，请参阅[DeepSpeed Integration](deepspeed_integration)。
-- **Accelerate**：Accelerate 是一个简化跨多个 GPU 和节点的分布式训练的库。它提供了一个简单的API来启动分布式训练，并处理分布式训练的复杂性，例如数据并行、梯度累积和分布式数据加载。欲了解更多详情，请参阅[Distributing Training](distributing_training)。
-- **vLLM**：请参阅上一节，了解如何使用 vLLM 来加速生成。
+```python
+从 trl 导入 GRPOConfig
 
-下面是一个示例 SLURM 脚本，用于在多个节点上使用 GRPO 训练 70B 模型。该脚本在 4 个节点上训练模型，并使用第 5 个节点进行 vLLM 驱动的生成。
+训练参数 = GRPOConfig(
+    delta=4, # 论文第4.1节中的δ
+    epsilon=0.2, 论文第 4.1 节中的 # ε
+    beta=0.001, # 论文4.1节中的KL散度系数
+    num_ Generations=16, # 论文第 4.1 节中每个提示的响应
+    Learning_rate=3e-7, # 论文第4.1节
+）
+```
+
+### Skywork-OR1: Open Reasoning Models
+
+**📜 Paper**: https://huggingface.co/papers/2505.22312
+
+Skywork-OR1 is a family of open reasoning models trained with GRPO. The paper introduces **adaptive entropy control**: an entropy regularization term `−α·H(π_θ)` is added to the GRPO objective, and the coefficient `α` is automatically adjusted each optimizer step. When the model's mean per-token entropy falls at or below a target, `α` is incremented to encourage more exploration; otherwise it is decremented. The bonus is only applied while entropy is at or below the target. To replicate this adaptive entropy control, use the following configuration:
+
+```python
+从 trl 导入 GRPOConfig、GRPOTrainer训练参数 = GRPOConfig(
+    use_adaptive_entropy=True, # 启用自适应熵控制（论文第3.3节）
+    entropy_coef=0.01, # 初始熵正则化系数
+    entropy_target=5.0, # 目标平均每个令牌熵 (nats);调整您的模型
+    entropy_coef_delta=0.005, # 每个优化器步骤系数更新的步长
+）
+培训师 = GRPPOTrainer(
+    ...,
+    参数=训练参数，
+）
+```
+
+### Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning
+
+**📜 Paper**: https://huggingface.co/papers/2506.01939
+
+A minority of tokens with high entropy act as reasoning "forks" in the CoT path, driving exploration and performance gains for RLVR, while low-entropy majority tokens contribute little or even impede learning. RLVR mainly adjusts high-entropy tokens, largely preserving the base model’s overall entropy patterns. Thus landing on the 80/20 rule, training on only 20% of the tokens with the highest entropy is comparable or supasses full-gradient updates for Qwen3 models.
+
+The paper's main results use vanilla DAPO (⚠️ Dynamic Sampling is not supported in TRL). To replicate the main results, use the following configuration:
+
+```python
+从 trl 导入 GRPOConfig、GRPOTrainer
+从 trl.rewards 导入 get_soft_overlong_punishment训练参数 = GRPOConfig(
+    # --- 普通 DAPO 参数（80/20 规则：第 5.2 节） --- #
+    # 超长过滤
+    mask_truncated_completions=真，
+    # 代币级别的损失
+    loss_type=“dapo”，
+    # 夹子更高
+    epsilon_high=0.28, # DAPO 论文：第 4.1 节
+    epsilon=0.2, # DAPO 论文：第 4.1 节
+    # 使用的其他参数
+    per_device_train_batch_size=512, # 论文中训练的小批量大小，DAPO论文：第4.1节
+    num_ Generations=16, # 论文中样本响应的数量，DAPO 论文：第 4.1 节
+    max_completion_length=20480, # 论文中生成的最大代币数量，DAPO论文：第4.1节
+    beta=0.0, # 第 2.3 节，DAPO 论文
+    # --- 最高熵标记上的梯度 --- #
+    顶部熵分位数=0.2
+）
+# 软超长惩罚
+sop_reward = get_soft_overlong_punishment(max_completion_len=20480, soft_punish_cache=4096) # DAPO论文：第4.1节
+培训师 = GRPPOTrainer(
+    ...,
+    参数=训练参数，
+    奖励_funcs=[..., sop_reward],
+）
+```
+
+### Dr. GRPO: Understanding R1-Zero-Like Training: A Critical Perspective
+
+**📜 Paper**: https://huggingface.co/papers/2503.20783
+
+A study of R1-Zero training identifies pretraining effects on RL performance and proffers Dr. GRPO to enhance token efficiency, achieving superior accuracy on AIME 2024. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 GRPOConfig训练参数 = GRPOConfig(
+    loss_type =“dr_grpo”，
+    per_device_train_batch_size=1, # 存储库训练部分中的 train_batch_size_per_device
+    num_ Generations=8, # 存储库训练部分中的 num_samples
+    max_completion_length=3000, # 存储库训练部分中的generate_max_length
+    beta=0.0, # 存储库训练部分中的 β
+）
+```
+
+### Part I: Tricks or Traps? A Deep Dive into RL for LLM Reasoning (Lite PPO)
+
+**📜 Paper**: https://huggingface.co/papers/2508.08221
+
+The authors of this paper find that the combination of:
+
+1. scaling rewards by the standard deviation computed over the entire batch and
+2. aggregating loss over the total number of tokens
+
+can unlock the learning capability of critic-free policies using vanilla PPO loss. Their results demonstrate that this simple combination consistently improves performance, surpassing strategies like GRPO and [DAPO](https://huggingface.co/papers/2503.14476).
+
+TRL supports using these learnings to train a GRPO model by:
+
+```python
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    ...
+    scale_rewards=“批量”，
+    loss_type=“dapo”，
+    # 使用的其他参数
+    beta=0.0, #=论文中的init_kl_coef
+    顶部_p=0.99，
+    顶部_k = 100,
+    温度=0.99，
+    num_ Generations=8, # = 论文中的num_return_sequences
+    num_iterations=1, #=论文中的ppo_epochs
+    per_device_train_batch_size=4,
+    梯度累积步数=32，
+    steps_per_ Generation=8, # (rollout_batch_size*num_return_sequences) / (per_device_train_batch_size*gradient_accumulation_steps)
+）
+```
+
+Note that when using gradient accumulation, the loss is aggregated over the total number of tokens in the batch, but not over the accumulated batch. For more details, see the [GRPO Trainer - Loss types](grpo_trainer#loss-types).
+
+### Truncated Importance Sampling
+
+**📰 Blog**: https://fengyao.notion.site/off-policy-rl
+
+**📜 Paper**: https://huggingface.co/papers/1606.02647
+
+Online policy learning methods commonly use an optimized inference framework for rollout generation (e.g vLLM) that is separate from the training backend. This introduces a rollout-training mismatch, exemplified in the following PPO objective:
+
+$$
+\small{
+\mathbb{E}_{a\sim\textcolor{red}{\pi_{\text{inference}}}(\theta_{\mathrm{old}})}
+\Bigl[
+\min\Bigl(
+\frac{\textcolor{blue}{\pi_{\text{training}}}(a, \theta)}{\textcolor{blue}{\pi_{\text{training}}}(a, \theta_{\mathrm{old}})}\,\hat A,
+\;\mathrm{clip}\bigl(\frac{\textcolor{blue}{\pi_{\text{training}}}(a, \theta)}{\textcolor{blue}{\pi_{\text{training}}}(a, \theta_{\mathrm{old}})},\,1-\epsilon,\,1+\epsilon\bigr)\,\hat A
+\Bigr)
+\Bigr]
+}
+$$
+
+Despite  \\( \textcolor{red}{\pi_{\text{inference}}} \\) and  \\( \textcolor{blue}{\pi_{\text{training}}} \\) sharing the same model parameters  \\( \theta \\), they can produce significantly different token probabilities. This unexpected behavior implicitly breaks the on-policy assumption, and silently turns training off-policy.
+
+Truncated Importance Sampling (TIS) addresses this issue by adapting the model update via importance-sampling correction. The gradient computation of the aforementioned PPO objective becomes
+
+$$
+\small{
+\mathbb{E}_{a\sim\textcolor{red}{\pi_{\text{inference}}}(\theta_{\mathrm{old}})}
+\Bigl[
+\underbrace{\text{clip}\bigl(\frac{\textcolor{blue}{\pi_{\text{training}}}(a, \theta_{\mathrm{old}})}{\textcolor{red}{\pi_{\text{inference}}}(a, \theta_{\mathrm{old}})}, C_{\min}, C_{\max}\bigr)}_{\text{truncated importance ratio}} \cdot
+\nabla_\theta
+\min\Bigl(
+\frac{\textcolor{blue}{\pi_{\text{training}}}(a, \theta)}{\textcolor{blue}{\pi_{\text{training}}}(a, \theta_{\mathrm{old}})}\,\hat A,
+\;\mathrm{clip}\bigl(\frac{\textcolor{blue}{\pi_{\text{training}}}(a, \theta)}{\textcolor{blue}{\pi_{\text{training}}}(a, \theta_{\mathrm{old}})},\,1-\epsilon,\,1+\epsilon\bigr)\,\hat A
+\Bigr)
+\Bigr]
+}
+$$
+
+where  \\( C_{\min} \\) and  \\( C_{\max} \\) are hyper-parameters. TIS is implemented in GRPO, and is enabled by selecting a `vllm_importance_sampling_mode` variant that includes the term `truncate`, such as `"sequence_truncate"` or `"token_truncate"`.
+
+```python
+从 trl 导入 GRPOConfig训练参数 = GRPOConfig(
+    ...
+    use_vllm=真，
+    vllm_importance_sampling_ Correction=True, # 默认 True
+    vllm_importance_sampling_mode="sequence_truncate", # 或 "token_truncate"
+    vllm_importance_sampling_clip_max=2.0, # 超参数C_max
+）
+```
+
+### Masked Importance Sampling
+
+**📰 Blog**: https://ringtech.notion.site/icepop
+
+**📜 Paper**: https://huggingface.co/papers/2510.18855
+
+**📰 Blog**: https://yingru.notion.site/When-Speed-Kills-Stability-Demystifying-RL-Collapse-from-the-Training-Inference-Mismatch-271211a558b7808d8b12d403fd15edda
+
+Masked Importance Sampling (MIS) addresses the same issue as [Truncated Importance Sampling](#truncated-importance-sampling) but replaces clipping with masking. MIS takes a more decisive stance by discarding updates whose discrepancy falls outside the range  \\( [C_{\min}, C_{\max}] \\).
+
+$$
+\small{
+\mathbb{E}_{a\sim\textcolor{red}{\pi_{\text{inference}}}(\theta_{\mathrm{old}})}
+\Bigl[
+\underbrace{\mathbf{1}\left[
+C_{\min} \le \frac{\pi_{\text{training}}(a, \theta_{\mathrm{old}})}
+{\pi_{\text{inference}}(a, \theta_{\mathrm{old}})}
+\le C_{\max}
+\right]
+\cdot
+\frac{\pi_{\text{training}}(a, \theta_{\mathrm{old}})}
+{\pi_{\text{inference}}(a, \theta_{\mathrm{old}})}}_{\text{masked importance ratio}} \cdot
+\nabla_\theta
+\min\Bigl(
+\frac{\textcolor{blue}{\pi_{\text{training}}}(a, \theta)}{\textcolor{blue}{\pi_{\text{training}}}(a, \theta_{\mathrm{old}})}\,\hat A,
+\;\mathrm{clip}\bigl(\frac{\textcolor{blue}{\pi_{\text{training}}}(a, \theta)}{\textcolor{blue}{\pi_{\text{training}}}(a, \theta_{\mathrm{old}})},\,1-\epsilon,\,1+\epsilon\bigr)\,\hat A
+\Bigr)
+\Bigr]
+}
+$$
+
+MIS is implemented for GRPO, and is enabled by selecting a `vllm_importance_sampling_mode` variant that includes the term `"mask"`, such as `"sequence_mask"` or `"token_mask"`.
+
+```python
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    ...
+    use_vllm=真，
+    vllm_importance_sampling_ Correction=True, # 默认 True
+    vllm_importance_sampling_mode="sequence_mask", # 或 "token_mask"
+    vllm_importance_sampling_clip_max=2.0, # 超参数C_max
+    vllm_importance_sampling_clip_min=0.5, # 超参数C_min
+）
+```
+
+In the [AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer), the old log-probabilities are the sampler's, so the ratio is taken directly between the trained policy and the sampler, and tokens outside  \\( [C_{\min}, C_{\max}] \\) are dropped from the loss. It is on by default:
+
+```python
+从 trl 导入 AsyncGRPOConfig
+
+训练参数 = AsyncGRPOConfig(
+    ...,
+    vllm_importance_sampling_clip_min=0.5, # 超参数C_min
+    vllm_importance_sampling_clip_max=5.0, # 超参数C_max
+）
+```
+
+### Sequence-level Importance Sampling
+
+**📰 Blog**: https://yingru.notion.site/When-Speed-Kills-Stability-Demystifying-RL-Collapse-from-the-Training-Inference-Mismatch-271211a558b7808d8b12d403fd15edda
+
+The theoretically principled way to correct for the training-inference distribution shift is importance sampling, as introduced in the two papers above [Truncated Importance Sampling](#truncated-importance-sampling) and [Masked Importance Sampling](#masked-importance-sampling). However, the choice of formulation is crucial for keeping the gradient unbiased and ensuring stable training.
+
+This work shows that sequence-level importance sampling is the sound approach for addressing the training–inference mismatch. Although token-level importance sampling achieves lower variance than a sequence-level ratio, it introduces bias and is therefore argued to be unsuitable for autoregressive models. The token-level gradient estimator is
+
+$$
+\mathbb{E}_{x\sim\mathcal{D},\, y\sim \pi^{\text{inference}}_\theta(\cdot|x)}
+\Bigg[
+  R(x,y)\,\cdot\,
+  \sum_{t=0}^{|y|-1}
+    \frac{\pi^{\text{training}}_\theta(y_t\,|\,x, y_{<t})}
+         {\pi^{\text{inference}}_\theta(y_t\,|\,x, y_{<t})}
+    \,\nabla_\theta \log \pi^{\text{training}}_\theta(y_t\,|\,x, y_{<t})
+\Bigg]
+$$
+The correct, unbiased policy gradient estimator applies a single importance ratio over the entire generated sequence (trajectory)  \\( y \\), The Sequence-Level IS estimator looks like:
+
+$$
+\mathbb{E}_{x\sim\mathcal{D},\, y\sim \pi^{\text{inference}}_\theta(\cdot|x)}
+\Bigg[
+  \frac{\pi^{\text{training}}_\theta(y|x)}
+       {\pi^{\text{inference}}_\theta(y|x)}
+  \, R(x,y)\,
+  \nabla_\theta \log \pi^{\text{training}}_\theta(y|x)
+\Bigg]
+$$
+
+TRL exposes the Importance Sampling granularity level through the `vllm_importance_sampling_mode` configuration parameter where `"sequence_*"` modes implement a sequence-level importance sampling ratio and `"token_*"` a per-token ratio.
+
+### The Art of Scaling Reinforcement Learning
+
+**📜 Paper**: https://huggingface.co/papers/2510.13786
+
+A systematic study that defines a framework for analyzing and predicting reinforcement learning scaling in large language models, identifies key design choices that affect compute efficiency and propose a best-practice recipe called ScaleRL.
+
+You can partially reproduce the ScaleRL recipe using the [GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer) with the following configs:
+
+```python
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    loss_type=“cispo”，
+    epsilon_high=5.0,
+    代数=16，
+    scale_rewards=“批量”，
+    cast_lm_head_to_fp32=真
+）
+```
+
+### It Takes Two: Your GRPO Is Secretly DPO
+
+**📜 Paper**: https://huggingface.co/papers/2510.00977
+
+Shows that GRPO's effectiveness stems from an implicit contrastive objective rather than accurate advantage estimation via large group sizes. This establishes a formal connection between GRPO and DPO, where group size only affects Monte Carlo estimators of the contrastive objective. The authors introduce 2-GRPO — using just two rollouts — which matches the performance of 16-GRPO at significantly lower training cost. Used in TRL via [GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer) with `num_generations=2`. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 GRPOConfig、GRPOTrainer训练参数 = GRPOConfig(
+    num_ Generations=2, # 论文中的最小两次部署案例 (2-GRPO)
+    loss_type =“grpo”，
+）
+培训师 = GRPPOTrainer(
+    ...,
+    参数=训练参数，
+）
+```
+
+### Soft Adaptive Policy Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2511.20347
+
+Soft Adaptive Policy Optimization (SAPO), replaces hard clipping with a smooth, temperature-controlled gate that adaptively attenuates off-policy updates while preserving useful learning signals. Compared with GSPO and GRPO, SAPO is both sequence-coherent and token-adaptive. Like GSPO, SAPO maintains sequence-level coherence, but its soft gating forms a continuous trust region that avoids the brittle hard clipping band used in GSPO.
+
+To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    loss_type =“萨波”，
+    sapo_temper_pos=1.0, # 默认值
+    sapo_temper_neg=1.05, # 默认值
+    scale_rewards=“组”，
+    ...
+）
+```
+
+### DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models
+
+**📜 Paper**: https://huggingface.co/papers/2512.02556
+
+DeepSeek-V3.2 technical report introduces several techniques to enhance the performance of GRPO. In TRL we implement:
+
+- The **Unbiased KL Estimate**, which corrects the K3 estimator (as used in the original GRPO implementation) to obtain an unbiased KL estimate using the importance-sampling ratio between the current policy  \\( \pi_\theta \\) and the behavior policy  \\( \pi_{\text{old}} \\).
+
+$$
+\mathrm{D}_{\mathrm{KL}}\!\left(\pi_\theta(o_{i,t}) \,\|\, \pi_{\text{ref}}(o_{i,t})\right) =
+\textcolor{red}{\frac{\pi_\theta(o_{i,t}\mid q, o_{i,<t})}{\pi_{\text{old}}(o_{i,t}\mid q, o_{i,<t})}}
+\left(
+  \frac{\pi_{\text{ref}}(o_{i,t}\mid q, o_{i,<t})}{\pi_\theta(o_{i,t}\mid q, o_{i,<t})}
+  -
+  \log \frac{\pi_{\text{ref}}(o_{i,t}\mid q, o_{i,<t})}{\pi_\theta(o_{i,t}\mid q, o_{i,<t})}
+  - 1
+\right).
+$$
+
+This feature is enabled by default (`use_bias_correction_kl=True` in the [GRPOConfig](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOConfig)), so you only need to set `beta > 0`:
+
+```蟒蛇
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    ...,
+    beta=0.001, # 论文没有指定使用的值，因此我们使用“DeepSeek-R1 通过强化学习激励 LLM 中的推理”中的值
+）
+```
+
+- The **Off-Policy Masking**, which stabilizes training by ignoring sequences where the policy performs poorly (negative advantage) **and** has drifted significantly from the old policy (high KL divergence).
+
+The off-policy binary mask  \\(\textcolor{red}{M_{i,t}}\\) is defined as:
+
+$$
+\textcolor{red}{M_{i,t}} = \begin{cases}
+0 & \text{if } \hat{A}_{i,t} < 0 \quad \text{and} \quad \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \log \frac{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,<t})}{\pi_\theta(o_{i,t} \mid q, o_{i,<t})} > \textcolor{blue}{\delta} \\
+1 & \text{otherwise}
+\end{cases}
+$$
+
+This mask is then applied to the GRPO loss as follows:
+
+$$
+\mathcal{L}_{\text{GRPO}}(\theta) = -\frac{1}{G} \sum_{i=1}^G \frac{1}{|o_i|} \sum_{t=1}^{|o_i|} \left[ \min \left( \frac{\pi_\theta(o_{i,t} \mid q, o_{i,< t})}{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,< t})} \hat{A}_{i,t}, \, \text{clip}\left( \frac{\pi_\theta(o_{i,t} \mid q, o_{i,< t})}{\pi_{\theta_{\text{old}}}(o_{i,t} \mid q, o_{i,< t})}, 1 - \epsilon, 1 + \epsilon \right) \hat{A}_{i,t} \right) \textcolor{red}{M_{i,t}} - \beta \mathbb{D}_{\text{KL}}\left[\pi_\theta \| \pi_{\text{ref}}\right] \right]
+$$
+
+To enable this feature, use the `off_policy_mask_threshold` (corresponding to  \\( \textcolor{blue}{\delta} \\)) in the [GRPOConfig](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOConfig):
+
+```python
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    ...,
+    off_policy_mask_threshold=0.5，
+）
+```
+
+While the paper doesn't specify a  \\( \textcolor{blue}{\delta} \\) value used, a good starting point could be  \\( \textcolor{blue}{\delta} = 0.5 \\). If training seems too conservative or too many sequences are masked, you can increase the value.
+For reference,  \\( \textcolor{blue}{\delta} = 1.0 \\) corresponds to an average log-ratio divergence of 1 nat per token, i.e. on sequences where this threshold is exceeded, the old policy was on average  \\( e^1 \approx 2.7 \\) times more likely to generate these tokens than the current policy.
+
+- The **Keep Sampling Mask** strategy, which keeps top-k/top-p sampling unbiased. The sampler draws each token from a truncated support  \\( \textcolor{red}{\mathcal{S}_{i,t}} \\), the tokens left after truncation, so the policy log-probability is renormalized over that same support:
+
+$$
+\log \pi_\theta(o_{i,t} \mid q, o_{i,<t}) = z_{o_{i,t}} - \log \sum_{v \in \textcolor{red}{\mathcal{S}_{i,t}}} e^{z_v}.
+$$
+
+Without it the importance ratio is biased low and the gradient keeps pushing probability mass onto tokens the sampler never draws, which collapses training. This is supported in the [AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer): with `top_p < 1.0`, `top_k > 0` or `min_p > 0.0`, the rollout worker records each token's support from vLLM (>= 0.28, started with `--return-sampling-mask`, plus `--enable-scale-out` from vLLM 0.30) and the trainer renormalizes over it:
+
+```蟒蛇
+从 trl 导入 AsyncGRPOConfig
+
+训练参数 = AsyncGRPOConfig(
+    ...,
+    顶部_p=0.95，
+    顶部_k = 512，
+）
+```
+
+It is also supported in the [GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer) with vLLM in colocate mode (>= 0.28): with `top_k > 0` and the importance sampling correction enabled (the default), vLLM returns each token's support and the trainer renormalizes over it:
+
+```python
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    ...,
+    use_vllm=真，
+    顶部_p=0.95，
+    顶部_k = 512，
+）
+```
+
+### GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2601.05242
+
+GDPO is a reinforcement learning optimization method designed for multi-reward training. While existing approaches commonly apply Group Relative Policy Optimization (GRPO) in multi-reward settings, the authors show that this leads to reward advantages collapse, reducing training signal resolution and causing unstable or failed convergence. GDPO resolves this issue by decoupling reward normalization across individual rewards, preserving their relative differences and enabling more faithful preference optimization. To enable GDPO for multi-reward RL training, simply set:
+
+For a group of  \\( N \\) rewards and  \\( G \\) samples per group, GDPO normalizes each reward independently:
+
+$$
+A_n^{(i,j)} = \frac{r_n^{(i,j)} - \text{mean}\{r_n^{(i,1)}, \ldots, r_n^{(i,G)}\}}{\text{std}\{r_n^{(i,1)}, \ldots, r_n^{(i,G)}\} + \epsilon}
+$$
+
+The normalized group advantage is then aggregated across rewards:
+
+$$
+A^{(i,j)} = \sum_{n=1}^{N} w_n A_n^{(i,j)}
+$$
+
+The final per-batch normalization produces:
+
+$$
+\hat{A}^{(i,j)} = \frac{A^{(i,j)} - \text{mean}_{i',j'}\{A^{(i',j')}\}}{\text{std}_{i',j'}\{A^{(i',j')}\} + \epsilon}
+$$
+
+Here,  \\( \text{mean}_{i',j'}\{A^{(i',j')}\} \\) and  \\( \text{std}_{i',j'}\{A^{(i',j')}\} \\) denote statistics over all groups in the batch.
+
+```蟒蛇
+从 trl 导入 GRPOConfig
+
+
+训练参数 = GRPOConfig(
+    ...,
+    multi_objective_aggregation =“normalize_then_sum”，
+）
+```
+
+Note that this method only has an effect when training involve more than one reward function.
+
+The authors provide a easy-to-use, slurm-free training example that enable the community to quickly validate GDPO’s effectiveness over GRPO, see [Experiment-"Aha" moment](https://github.com/NVlabs/GDPO/tree/main/trl-GDPO).
+
+### Length-Unbiased Sequence Policy Optimization: Revealing and Controlling Response Length Variation in RLVR
+
+**📜 Paper**: https://huggingface.co/papers/2602.05261
+
+Length-Unbiased Sequence Policy Optimization (LUSPO) modifies GSPO by scaling each sequence's loss by its length. This corrects GSPO's gradient bias that penalizes longer responses. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 GRPOConfig训练参数 = GRPOConfig(
+    loss_type=“luspo”，
+    important_sampling_level="序列",
+    epsilon=2e-3, # 论文第 5.1 节
+    epsilon_high=2.5e-3, # 论文第 5.1 节
+）
+```
+
+### VESPO: Variational Sequence-Level Soft Policy Optimization for Stable Off-Policy LLM Training
+
+**📜 Paper**: https://huggingface.co/papers/2602.10693
+
+VESPO addresses training instability in off-policy RL caused by policy staleness, asynchronous updates, and train-inference mismatches. Rather than relying on heuristic token-level clipping (GRPO) or sequence-length normalization (GSPO), VESPO derives a principled reshaping kernel from a variational framework. In practice, this yields a smooth, asymmetric Gamma weighting function that gracefully suppresses extreme sequence-level importance weights without introducing length bias.
+
+$$
+\mathcal{L}_{\text{VESPO}}(\theta) = - \mathbb{E}_{\tau \sim \mu} \left[ \underbrace{W(\tau)^{k} \cdot \exp\left(\lambda
+(1 - W(\tau))\right)}_{\phi(W) \text{ detached }} \cdot \mathcal{A}(\tau) \cdot \log \pi_\theta(\tau) \right]
+$$
+
+with  \\( W(\tau) = \frac{\pi_\theta(\tau)}{\mu(\tau)} \\) the sequence level importance ratio, and  \\( \phi(W) \\) is detached from the computation graph to serve as a gradient scaling coefficient.
+
+```python
+从 trl 导入 GRPOConfig
+
+训练参数 = GRPOConfig(
+    loss_type=“vespo”，
+    use_vllm=True, # 如果不使用任何令牌级别 `vllm_importance_sampling_correction` 方法，则为 False
+    vllm_importance_sampling_mode="token_truncate", # VESPO默认校正模式，也支持`token_mask`
+    vespo_k_pos=2.0, # 正优势的幂指数（论文第 3.4 节中的 c1）
+    vespo_lambda_pos=3.0, # 积极优势的衰减因子（论文第 3.4 节中的 c2）
+    vespo_k_neg=3.0, # 负优势的幂指数（论文第 3.4 节中的 c1）
+    vespo_lambda_neg=2.0, # 负面优势的衰减因子（论文第 3.4 节中的 c2）
+）
+```
+
+### Score Centering Stabilizes Off-policy Reinforcement Learning
+
+**📜 Paper**: https://huggingface.co/papers/2609.20807
+
+Under a training-inference mismatch, the score  \\( \nabla_\theta \log \pi_\theta \\) does not average to zero under the sampler  \\( \mu \\), so every update drifts the policy toward the sampler, by an amount that grows with the advantage. Score centering subtracts that expectation at every position, so a constant advantage no longer moves the policy:
+
+$$
+\nabla_\theta \mathcal{L} = - \mathbb{E}_{o \sim \mu} \left[ \hat{A} \left( f(r_t) \nabla_\theta \log \pi_\theta(o_t) - \mathbb{E}_{v \sim \mu} \left[ f(r_v) \nabla_\theta \log \pi_\theta(v) \right] \right) \right], \quad r_v = \frac{\pi_\theta(v)}{\mu(v)},
+$$
+
+with  \\( f \\) the importance weight of [Masked Importance Sampling](#masked-importance-sampling):  \\( f(r) = r \\) inside  \\( [C_{\min}, C_{\max}] \\) and  \\( 0 \\) outside. The inner expectation is taken over the sampler's most likely tokens at each position, whose log-probabilities it reports; on the rest of the vocabulary the sampler is taken as the trained policy rescaled to the remaining mass.
+
+It is the default objective of the [AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer), whose rollout worker requests the top log-probabilities of every generated token from vLLM:
+
+```python
+从 trl 导入 AsyncGRPOConfig训练参数 = AsyncGRPOConfig(
+    ...,
+    Score_centering=True, # 默认值； `False` 使用裁剪后的目标进行训练
+    vllm_importance_sampling_clip_min=0.5, # 超参数C_min
+    vllm_importance_sampling_clip_max=5.0, # 超参数C_max
+    num_sampler_logprobs=8, # 期望被接管的每个位置的标记
+）
+```
+
+### s3: Simple Scaling of Swarms via Cooperative Multi-agent RL
+
+**📜 Paper**: https://huggingface.co/papers/2611.08615
+
+s3 trains a team of agents that share one model and talk through a message board. A whole team episode gets one reward, \\( R = S \left(1 - \lambda \min\left(1, \frac{\sum_i |\tau_i|}{N L}\right)\right) \\), with  \\( S \\) the team's success and a token cost  \\( \lambda = 0.25 \\). Advantages are standardized over  \\( G \\) team attempts at the same problem, and every agent's tokens get its team's advantage. The [`async_grpo_s3_aggregation`](https://github.com/huggingface/trl/tree/main/examples/async_grpo_s3_aggregation) example reproduces the paper's information aggregation task with the [AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer): one rollout is one team episode, its agents' turns become the team's training rows, `compute_advantages` divides each team's advantage by its length, and the trainer replaces TRL's per-micro-batch token mean with the paper's mean over the update's teams.
 
 ```sh
-#!/bin/bash
-#SBATCH --nodes=5
-#SBATCH --gres=gpu:8
-
-# Get the list of allocated nodes
-NODELIST=($(scontrol show hostnames $SLURM_JOB_NODELIST))
-
-# Assign the first 4 nodes for training and the 5th node for vLLM
-TRAIN_NODES="${NODELIST[@]:0:4}"  # Nodes 0, 1, 2, 3 for training
-VLLM_NODE="${NODELIST[4]}"  # Node 4 for vLLM
-
-# Run training on the first 4 nodes (Group 1)
-srun --nodes=4 --ntasks=4 --nodelist="${NODELIST[@]:0:4}" accelerate launch \
-     --config_file examples/accelerate_configs/deepspeed_zero3.yaml \
-     --num_processes 32 \
-     --num_machines 4 \
-     --main_process_ip ${NODELIST[0]} \
-     --machine_rank $SLURM_PROCID \
-     --rdzv_backend c10d \
-     train_grpo.py \
-     --server_ip $VLLM_NODE &
-
-# Run vLLM server on the 5th node (Group 2)
-srun --nodes=1 --ntasks=1 --nodelist="${NODELIST[4]}" trl vllm-serve --model Qwen/Qwen2.5-72B --tensor_parallel_size 8 &
-
-wait
+python 示例/async_grpo_s3_aggregation/async_grpo_s3_aggregation.py --vllm-url http://127.0.0.1:8000
 ```
+
+## Optimal Advantage Regression
+
+### Accelerating RL for LLM Reasoning with Optimal Advantage Regression
+
+**📜 Paper**: https://huggingface.co/papers/2505.20686
+
+A\*-PO (Optimal Advantage Regression) is a two-stage RL method for LLM reasoning that avoids both an online critic and multi-sample group rollouts. Stage 1 estimates the optimal value `V*(x) = β·log E_{y∼π_ref}[exp(r(x, y)/β)]` offline from reference-policy samples; Stage 2 performs on-policy updates with a single generation per prompt using a squared-error regression loss `(β·log(π(y|x)/π_ref(y|x)) − (r(x, y) − V*(x)))²`. This yields faster training and lower peak memory than PPO/GRPO/REBEL. The method assumes a binary verifiable reward and cannot exceed the reference policy's Pass@K. The official code can be found in [ZhaolinGao/A-PO](https://github.com/ZhaolinGao/A-PO). TRL shipped an implementation as `A2POTrainer` up to v1.19; it is no longer part of the library and remains available in the git history.
+
+## Direct Preference Optimization
+
+Papers relating to the [DPOTrainer](/docs/trl/v1.20.0/en/bema_for_reference_model#trl.DPOTrainer)
+
+### Direct Preference Optimization: Your Language Model is Secretly a Reward Model
+
+**📜 Paper**: https://huggingface.co/papers/2305.18290
+
+Direct Preference Optimization (DPO) fine-tunes language models more efficiently and with better performance compared to reinforcement learning from human feedback (RLHF), by directly optimizing policy training based on human preferences. To reproduce the paper's setting, use this configuration:
 
 ```python
-import argparse
+从 trl 导入 DPOConfig
 
-from datasets import load_dataset
-from trl import GRPOTrainer, GRPOConfig
-from trl.rewards import accuracy_reward
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--vllm_server_host", type=str, default="", help="The server IP")
-    args = parser.parse_args()
-
-    dataset = load_dataset("trl-lib/DeepMath-103K", split="train")
-
-    training_args = GRPOConfig(
-        per_device_train_batch_size=4,
-        use_vllm=True,
-        vllm_mode="server",
-        vllm_server_host=args.vllm_server_host.replace("ip-", "").replace("-", "."),  # from ip-X-X-X-X to X.X.X.X
-    )
-
-    trainer = GRPOTrainer(
-        model="Qwen/Qwen2.5-72B",
-        args=training_args,
-        reward_funcs=accuracy_reward,
-        train_dataset=dataset
-    )
-    trainer.train()
-
-if __name__=="__main__":
-    main()
+训练参数 = DPOConfig(
+    loss_type="sigmoid", #论文附录B中的损失
+    per_device_train_batch_size=64, # 论文附录B中的batch size
+    Learning_rate=1e-6, # 论文附录B中的学习率
+    beta=0.1, # 论文附录B中的β
+）
 ```
 
-### 使用自定义奖励函数
+### SLiC-HF: Sequence Likelihood Calibration with Human Feedback
 
-[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer) 支持使用自定义奖励函数而不是密集奖励模型。为了确保兼容性，您的奖励函数必须满足以下要求：奖励函数可以是同步 Python 可调用函数，也可以是异步 `async def` 协程。当您提供多个异步奖励函数时，它们会同时等待（通过`asyncio.gather`并行运行），因此它们的延迟会重叠。
+**📜 Paper**: https://huggingface.co/papers/2305.10425
 
-1. **输入参数**：
-   - 该函数必须接受以下作为关键字参数：
-     - `prompts`（包含提示），
-     - `completions`（包含生成的补全），
-     - `completion_ids`（包含标记化完成），
-     - `trainer_state` ([TrainerState](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/callback#transformers.TrainerState))：训练器的当前状态。这可用于实现动态奖励功能，例如课程学习，其中奖励根据训练进度进行调整。
-     - `log_extra`：可调用的`log_extra(column: str, values: list)`，用于向完成表添加额外的列。请参阅示例 6。在分布式训练中，所有进程都记录同一组密钥非常重要。
-     - `log_metric`：可调用的`log_metric(name: str, value: float)`，用于将标量指标与`kl`、`entropy`等一起记录为绘图。请参阅示例 6。在分布式训练中，所有进程都记录相同的键集非常重要。- `environments`：环境实例列表，每次完成一个。仅在提供 `environment_factory` 时出现。使用它来读取剧集期间累积的状态（例如，`env.counter`）。对于有状态的环境，更喜欢通过 `get_reward` 方法让环境拥有奖励——请参阅 [Rewards](#rewards)。
-     - 数据集可能具有的所有列名称（但`prompt`）。例如，如果数据集包含名为 `ground_truth` 的列，则将使用 `ground_truth` 作为关键字参数调用该函数。
-
-     满足此要求的最简单方法是在函数签名中使用`**kwargs`。
-   - 根据数据集格式，输入会有所不同：
-     - 对于 [standard format](dataset_formats#standard)、`prompts` 和 `completions` 将是字符串列表。
-     - 对于[conversational format](dataset_formats#conversational)，`prompts`和`completions`将是消息字典列表。
-
-2. **返回值**：函数必须返回浮点数列表。每个浮点数代表一次完成对应的奖励。
-
-#### 示例 1：奖励更长的完成时间
-
-以下是奖励较长完成时间的标准格式奖励函数的示例：
+Sequence Likelihood Calibration (SLiC) is shown to be an effective and simpler alternative to Reinforcement Learning from Human Feedback (RLHF) for learning from human preferences in language models. To reproduce the paper's setting, use this configuration:
 
 ```python
-def reward_func(completion_ids, **kwargs):
-    """Reward function that assigns higher scores to longer completions (in terms of token count)."""
-    return [float(len(ids)) for ids in completion_ids]
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type="hinge", # 论文第 2 节
+    per_device_train_batch_size=512, #论文第3.2节中的batch size
+    Learning_rate=1e-4, # 论文3.2节中的学习率
+）
 ```
 
-您可以按如下方式测试：
+These parameters only appear in the [published version](https://openreview.net/pdf?id=0qSOodKmJaN)
 
-```python
->>> prompts = ["The sky is", "The sun is"]  # not used in the reward function, but the trainer will pass it
->>> completions = [" blue.", " in the sky."]  # not used in the reward function, but the trainer will pass it
->>> completion_ids = [[6303, 13], [304, 279, 12884, 13]]
->>> reward_func(prompts=prompts, completions=completions, completion_ids=completion_ids)
-[2.0, 4.0]
-```
+### Statistical Rejection Sampling Improves Preference Optimization
 
-#### 示例 1.1：奖励更长的完成时间（基于字符数）与前面的示例相同，但这次奖励函数基于字符数而不是令牌。
+**📜 Paper**: https://huggingface.co/papers/2309.06657
 
-```python
-def reward_func(completions, **kwargs):
-    """Reward function that assigns higher scores to longer completions (in terms of character count)."""
-    return [float(len(completion)) for completion in completions]
-```
-
-您可以按如下方式测试：
-
-```python
->>> prompts = ["The sky is", "The sun is"]
->>> completions = [" blue.", " in the sky."]
->>> completion_ids = [[6303, 13], [304, 279, 12884, 13]]  # not used in the reward function, but the trainer will pass it
->>> reward_func(prompts=prompts, completions=completions, completion_ids=completion_ids)
-[6.0, 12.0]
-```
-
-#### 示例 2：以特定格式奖励完成情况
-
-下面是一个奖励函数的示例，用于检查完成是否具有特定格式。这个例子的灵感来自于论文[DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://huggingface.co/papers/2501.12948)中使用的_formatreward_函数。
-它专为对话格式而设计，其中提示和完成由结构化消息组成。
-
-```python
-import re
-
-def format_reward_func(completions, **kwargs):
-    """Reward function that checks if the completion has a specific format."""
-    pattern = r"^<think>.*?</think><answer>.*?</answer>$"
-    completion_contents = [completion[0]["content"] for completion in completions]
-    matches = [re.match(pattern, content) for content in completion_contents]
-    return [1.0 if match else 0.0 for match in matches]
-```
-
-您可以按如下方式测试该功能：
-
-```python
->>> prompts = [
-...     [{"role": "assistant", "content": "What is the result of (1 + 2) * 4?"}],
-...     [{"role": "assistant", "content": "What is the result of (3 + 1) * 2?"}],
-... ]
->>> completions = [
-...     [{"role": "assistant", "content": "<think>The sum of 1 and 2 is 3, which we multiply by 4 to get 12.</think><answer>(1 + 2) * 4 = 12</answer>"}],
-...     [{"role": "assistant", "content": "The sum of 3 and 1 is 4, which we multiply by 2 to get 8. So (3 + 1) * 2 = 8."}],
-... ]
->>> format_reward_func(prompts=prompts, completions=completions)
-[1.0, 0.0]
-```
-
-#### 示例 3：根据参考奖励完成情况
-
-下面是一个奖励函数的示例，用于检查完成是否正确。这个例子的灵感来自于论文[DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://huggingface.co/papers/2501.12948)中使用的_准确度奖励_函数。
-此示例是针对 [standard format](dataset_formats#standard) 设计的，其中数据集包含名为 `ground_truth` 的列。
-
-```python
-import re
-
-def reward_func(completions, ground_truth, **kwargs):
-    # Regular expression to capture content inside \boxed{}
-    matches = [re.search(r"\\boxed\{(.*?)\}", completion) for completion in completions]
-    contents = [match.group(1) if match else "" for match in matches]
-    # Reward 1 if the content is the same as the ground truth, 0 otherwise
-    return [1.0 if c == gt else 0.0 for c, gt in zip(contents, ground_truth)]
-```
-
-您可以按如下方式测试该功能：
-
-```python
->>> prompts = ["Problem: Solve the equation $2x + 3 = 7$. Solution:", "Problem: Solve the equation $3x - 5 = 10$."]
->>> completions = [r" The solution is \boxed{2}.", r" The solution is \boxed{6}."]
->>> ground_truth = ["2", "5"]
->>> reward_func(prompts=prompts, completions=completions, ground_truth=ground_truth)
-[1.0, 0.0]
-```
-
-#### 示例 4：多任务奖励函数下面是在[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer)中使用多个奖励函数的示例。在这个例子中，我们定义了两个特定于任务的奖励函数：`math_reward_func`和`coding_reward_func`。 `math_reward_func` 根据数学问题的正确性来奖励，而 `coding_reward_func` 根据解决方案是否有效来奖励编码问题。
-
-```python
-from datasets import Dataset
-from trl import GRPOTrainer
-
-# Define a dataset that contains both math and coding problems
-dataset = Dataset.from_list(
-    [
-        {"prompt": "What is 2+2?", "task": "math"},
-        {"prompt": "Write a function that returns the sum of two numbers.", "task": "code"},
-        {"prompt": "What is 3*4?", "task": "math"},
-        {"prompt": "Write a function that returns the product of two numbers.", "task": "code"},
-    ]
-)
-
-# Math-specific reward function
-def math_reward_func(prompts, completions, task, **kwargs):
-    rewards = []
-    for prompt, completion, t in zip(prompts, completions, task):
-        if t == "math":
-            # Calculate math-specific reward
-            correct = check_math_solution(prompt, completion)
-            reward = 1.0 if correct else -1.0
-            rewards.append(reward)
-        else:
-            # Return None for non-math tasks
-            rewards.append(None)
-    return rewards
-
-# Coding-specific reward function
-def coding_reward_func(prompts, completions, task, **kwargs):
-    rewards = []
-    for prompt, completion, t in zip(prompts, completions, task):
-        if t == "coding":
-            # Calculate coding-specific reward
-            works = test_code_solution(prompt, completion)
-            reward = 1.0 if works else -1.0
-            rewards.append(reward)
-        else:
-            # Return None for non-coding tasks
-            rewards.append(None)
-    return rewards
-
-# Use both task-specific reward functions
-trainer = GRPOTrainer(
-    model="Qwen/Qwen2.5-0.5B-Instruct",
-    reward_funcs=[math_reward_func, coding_reward_func],
-    train_dataset=dataset,
-)
-
-trainer.train()
-```
-
-在此示例中，`math_reward_func`和`coding_reward_func`设计用于处理包含数学和编码问题的混合数据集。数据集中的`task`列用于确定对每个问题应用哪个奖励函数。如果数据集中的样本没有相关的奖励函数，则奖励函数将返回`None`，[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer)将继续执行有效的函数和任务。这使得[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer)能够处理具有不同适用性的多种奖励功能。
-
-请注意，[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer)将忽略奖励函数返回的`None`奖励，仅考虑相关函数返回的奖励。这确保了模型针对相关任务进行训练，并忽略没有相关奖励函数的任务。
-
-#### 示例 5：异步奖励函数自定义奖励函数也可以定义为 `async def` 协程。如果您的奖励取决于缓慢的 I/O（例如，调用远程服务），这非常有用。当您传递多个异步奖励函数时，[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer)会同时执行它们，因此它们的延迟会重叠。
-
-下面是模拟 I/O 绑定操作的异步奖励函数的最小示例：
-
-```python
-import asyncio
-
-async def async_reward_func(prompts, completions, **kwargs):
-    # Simulate an I/O-bound call (e.g., HTTP request, database lookup)
-    await asyncio.sleep(0.01)
-    # Simple toy reward: 1.0 if the completion is non-empty, else 0.0
-    return [1.0 if completion else 0.0 for completion in completions]
-```
-
-#### 示例 6：记录额外的列和指标
-
-下面是一个奖励函数的示例，它将额外的列记录到完成表中，并将标量指标记录为绘图。
-
-```python
-import re
-
-def reward_func(completions, ground_truth, log_extra=None, log_metric=None, **kwargs):
-    extracted = [re.search(r"\\boxed\{(.*?)\}", c) for c in completions]
-    extracted = [m.group(1) if m else None for m in extracted]
-    rewards = [1.0 if e == gt else 0.0 for e, gt in zip(extracted, ground_truth)]
-
-    if log_extra:
-        log_extra("golden_answer", list(ground_truth))
-        log_extra("extracted_answer", [e or "[none]" for e in extracted])
-
-    if log_metric:
-        log_metric("accuracy", sum(rewards) / len(rewards))
-
-    return rewards
-```
-
-#### 将奖励函数传递给训练器
-
-要使用您的自定义奖励函数，请将其传递给[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer)，如下所示：
-
-```python
-from trl import GRPOTrainer
-
-trainer = GRPOTrainer(
-    reward_funcs=reward_func,
-    ...,
-)
-```
-
-您可以将多个奖励函数作为列表传递；该列表可能包括同步和异步函数：
-
-```python
-from trl import GRPOTrainer
-
-trainer = GRPOTrainer(
-    reward_funcs=[reward_func, async_reward_func1, async_reward_func2],
-    ...,
-)
-```
-
-奖励将计算为每个函数奖励的总和，或者如果配置中提供了`reward_weights`，则计算为加权总和。
-
-请注意，[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer)支持多种不同类型的奖励功能。有关更多详细信息，请参阅参数文档。
-
-### 熵正则化为了鼓励探索并防止策略崩溃为接近确定性的输出，您可以向训练目标添加熵奖励。熵正则化增强了 GRPO 损失，如下所示：
+Proposes **RSO**, selecting stronger preference pairs via statistical rejection sampling to boost offline preference optimization; complements DPO/SLiC. They also introduce a new loss defined as:
 
 $$
-\mathcal{L}(\theta) = \mathcal{L}_{\text{GRPO}}(\theta) - \alpha \cdot \mathcal{H}(\pi_\theta),
+\mathcal{L}_{\text{hinge-norm}}(\pi_\theta)
+= \mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}}
+\left[
+\max\left(0,\; 1 - \left[\gamma \log \frac{\pi_\theta(y_w \mid x)}{\pi_\text{ref}(y_w \mid x)} - \gamma \log \frac{\pi_\theta(y_l \mid x)}{\pi_\text{ref}(y_l \mid x)}\right]\right)
+\right]
 $$
 
-其中 \\(\mathcal{H}(\pi_\theta)\\) 是策略的平均每个令牌熵， \\(\alpha\\) 是熵系数。无论`loss_type`如何，奖励始终是每个令牌的平均熵；它不会重新调整以匹配损失类型的策略标准化（例如GRPO博士的`batch_size * max_completion_length`分母），因此`entropy_coef`对于每种损失类型具有相同的含义。
-
-**静态熵** — 整个训练过程中的固定系数：
+To train with RSO-filtered data and the hinge-norm loss, you can use the following code:
 
 ```python
-from trl import GRPOConfig, GRPOTrainer
+从 trl 导入 DPOConfig、DPOTrainer
 
-training_args = GRPOConfig(entropy_coef=0.05, ...)
-```
+数据集 = ...def rso_accept(example): # 替换为您的实际过滤器/评分逻辑
+    返回示例[“rso_keep”]
 
-**自适应熵** — 根据目标熵在每个优化器步骤中更新系数，如 [Skywork-OR1](https://huggingface.co/papers/2505.22312) 中所述。当当前熵等于或低于`entropy_target`时，系数增加`entropy_coef_delta`；否则它会递减。仅当熵等于或低于目标时才应用系数（即非零）：
+train_dataset = train_dataset.filter(rso_accept)
 
-```python
-training_args = GRPOConfig(
-    entropy_coef=0.01,          # initial coefficient
-    use_adaptive_entropy=True,
-    entropy_target=5.0,         # target mean per-token entropy (nats); tune for your model
-    entropy_coef_delta=0.005,   # step size per optimizer step
-    entropy_coef_min=0.0,
-    entropy_coef_max=1.0,
-    ...
-)
-```典型的语言模型的每个标记的熵为 2-10 nat，因此默认的`entropy_target=0.2`几乎从不触发正则化——只有当熵等于或低于目标时，即接近完全崩溃时，奖励才会起作用。将其设置为对您的模型有意义的值，例如接近您在训练早期观察到的熵（记录为 `entropy` 指标）。当使用`top_entropy_quantile < 1.0`时，`entropy_target`适用于高熵令牌子集——该子集的熵将高于记录的完整令牌`entropy`，因此请相应地进行校准。
+训练参数 = DPOConfig(
+    loss_type=“铰链”，
+    beta=0.05, # 对应论文中的γ
+）
 
-当`use_adaptive_entropy=True`时，当前熵系数`entropy_coef`与每个检查点一起保存并在恢复时恢复，因此训练是完全可恢复的。
-
-### GRPO 快速实验
-
-RapidFire AI 是一个开源实验引擎，位于 TRL 之上，让您可以一次启动多个 GRPO 配置，甚至在单个 GPU 上也是如此。 RapidFire 无需按顺序尝试配置，而是让您**更早地查看所有学习曲线，停止表现不佳的运行，并在飞行中使用新设置克隆有前途的运行**，而无需重新启动。欲了解更多信息，请参阅[RapidFire AI Integration](rapidfire_integration)。
-
-## 代理培训GRPO 支持**代理训练**：模型在生成过程中调用工具并从结果中学习。
-
-- **工具**是暴露给模型的普通 Python 函数（同步或异步）。使用 `tools` 进行无状态调用（计算器、网络搜索）。
-- **环境**是更通用的形式：每次部署时新鲜构建的有状态对象，其公共方法作为工具公开，加上一个`reset`生命周期挂钩和一个可选的`get_reward`，让它拥有奖励。当您需要每次部署状态、重置挂钩或环境拥有的奖励时，请使用`environment_factory`。
-
-它们组成 — 您可以将独立的 `tools` 与 `environment_factory` 一起传递。
-
-### 工具
-
-`tools` 参数需要一个 Python 函数列表（同步或异步），用于定义代理可用的工具：
-
-```python
-from trl import GRPOTrainer
-
-trainer = GRPOTrainer(
-    tools=[tool1, tool2],
+培训师 = DPOTrainer(
     ...,
-)
+    参数=训练参数，
+    训练数据集=训练数据集，
+）
+训练师.train()
 ```
 
-每个工具必须是一个标准的 Python 函数，具有 **类型提示的参数和返回类型**，以及描述其用途、参数和返回值的 **Google 风格的文档字符串**。
-欲了解更多详情，请参阅[Passing tools guide](https://huggingface.co/docs/transformers/en/chat_extras#passing-tools)。> [!提示]
-> GRPO 工具调用循环要求聊天模板“保留前缀”（附加工具消息不得更改较早消息的呈现方式）。对于已知的模型系列（例如 Qwen3、DeepSeek-V3），启用工具后，TRL 会自动交换已修补的训练模板。完整列表请参见[Chat Templates](chat_templates#training-templates)。
+### Beyond Reverse KL: Generalizing Direct Preference Optimization with Diverse Divergence Constraints
 
-示例：
+**📜 Paper**: https://huggingface.co/papers/2309.16240
+
+Proposes  \(( f \\)-DPO, extending DPO by replacing the usual reverse-KL regularizer with a general \(( f \\)-divergence, letting you trade off mode-seeking vs mass-covering behavior (e.g. forward KL, JS,  \(( \alpha \\)-divergences). The only change is replacing the DPO log-ratio margin with an **f′ score**:
+
+$$
+\mathcal{L}_{f\text{-DPO}}(\pi_\theta)
+= \mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}}
+\left[
+-\log \sigma\left(
+\beta \textcolor{red}{f'}\textcolor{red}{\Big(}\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)}\textcolor{red}{\Big)}
+-
+\beta \textcolor{red}{f'}\textcolor{red}{\Big(}\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}\textcolor{red}{\Big)}
+\right)
+\right]
+$$
+
+Where  \\( f' \\) is the derivative of the convex function defining the chosen  \(( f \\)-divergence.
+
+To reproduce:
 
 ```python
-from trl import GRPOTrainer
+从 trl 导入 DPOConfig
 
-def multiply(a: int, b: int) -> int:
-    """
-    Multiplies two integers.
+训练参数 = DPOConfig(
+    loss_type=“乙状结肠”，
+    贝塔=0.1，
+    f_divergence_type="js_divergence", # 或 "reverse_kl" (默认), "forward_kl", "js_divergence", "alpha_divergence"
+    f_alpha_divergence_coef=0.5, # 仅当 f_divergence_type="alpha_divergence" 时使用
+）
+```
 
-    Args:
-        a: The first integer.
-        b: The second integer.
+### A General Theoretical Paradigm to Understand Learning from Human Preferences
 
-    Returns:
-        The product of the two integers.
-    """
-    return a * b
+**📜 Paper**: https://huggingface.co/papers/2310.12036
 
-async def async_add(a: int, b: int) -> int:
-    """
-    Asynchronously adds two integers.
+Learning from human preferences can be written as a single KL-regularized objective over pairwise preference probabilities,
 
-    Args:
-        a: The first integer.
-        b: The second integer.
+$$
+\max_\pi ;\mathbb{E}\big[\Psi\left(p^*(y \succ y' \mid x)\right)\big] - \tau\mathrm{KL}(\pi||\pi_{\text{ref}}),
+$$
 
-    Returns:
-        The sum of the two integers.
-    """
-    return a + b
+which reveals RLHF and DPO as special cases corresponding to the logit choice of  \\( \Psi \\).
+The paper shows that this logit transform amplifies near-deterministic preferences and effectively weakens KL regularization, explaining overfitting.
+Using the **Identity transform (IPO)** avoids this pathology by optimizing preferences directly, without assuming a Bradley–Terry reward model.
+To reproduce the paper's setting, use this configuration:
 
-trainer = GRPOTrainer(
-    tools=[multiply, async_add],
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type="ipo", # 论文第5.1节
+    per_device_train_batch_size=90, # 论文第 C.1 节中的小批量大小
+    Learning_rate=1e-2, # 论文C.1节中的学习率
+）
+```
+
+These parameters only appear in the [published version](https://proceedings.mlr.press/v238/gheshlaghi-azar24a/gheshlaghi-azar24a.pdf)
+
+### Towards Efficient and Exact Optimization of Language Model Alignment
+
+**📜 Paper**: https://huggingface.co/papers/2402.00856
+
+The paper shows that direct preference methods like DPO optimize the wrong KL direction, leading to blurred preference capture, and proposes EXO as an efficient way to exactly optimize the human‑preference alignment objective by leveraging reverse KL probability matching rather than forward KL approximations. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 DPOConfig训练参数 = DPOConfig(
+    loss_type="exo_pair", # 论文第3.2节
+    # 来自论文的 B 部分
+    per_device_train_batch_size=64，
+    学习率=1e-6,
+    贝塔=0.1，
+）
+```
+
+### Noise Contrastive Alignment of Language Models with Explicit Rewards
+
+**📜 Paper**: https://huggingface.co/papers/2402.05369
+
+The paper reframes language-model alignment as a *noise-contrastive classification* problem, proposing InfoNCA to learn a policy from explicit rewards (or preferences) by matching a reward-induced target distribution over responses, and showing DPO is a special binary case. It then introduces NCA, which adds an absolute likelihood term to prevent the likelihood collapse seen in purely relative (contrastive) objectives.
+
+With pairwise preferences, treat the chosen/rejected \\( K=2 \\), define scores \\( r=\beta(\log\pi_\theta-\log\pi_{\text{ref}}) \\), and apply the NCA preference loss \\( -\log\sigma(r_w)-\tfrac12\log\sigma(-r_w)-\tfrac12\log\sigma(-r_l) \\).
+
+To reproduce the paper's setting, use this configuration:
+
+```蟒蛇
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type =“nca_pair”，
+    # 来自论文的 C 部分
+    per_device_train_batch_size=32，
+    学习率=5e-6,
+    贝塔=0.01，
+）
+```
+
+### Provably Robust DPO: Aligning Language Models with Noisy Feedback
+
+**📜 Paper**: https://huggingface.co/papers/2403.00409
+
+DPO breaks under noisy human preferences because label flips bias the objective. Robust DPO fixes this by analytically debiasing the DPO loss under a simple noise model, with provable guarantees.
+
+$$
+\mathcal{L}_{\text{robust}}(\pi_\theta) = \frac{(1-\varepsilon)\mathcal{L}_{\text{DPO}}(y_w, y_l) - \varepsilon\mathcal{L}_{\text{DPO}}(y_l, y_w)}
+{1-2\varepsilon}
+$$
+
+Where  \\( \mathcal{L}_{\text{DPO}} \\) is the DPO loss defined in [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](#direct-preference-optimization-your-language-model-is-secretly-a-reward-model) and  \\( \varepsilon \\) is the probability of a label flip.
+
+This single correction turns noisy preference data into an unbiased estimator of the clean DPO objective.
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type=“鲁棒”，
+    per_device_train_batch_size=16, #论文B节中的batch size
+    Learning_rate=1e-3, # 论文B部分的学习率
+    beta=0.1, # 论文B节中的β，
+    max_length=512, # 论文B节的最大长度
+    label_smoothing=0.1 # 论文第 6 节中的标签平滑 $\varepsilon$
+）
+```
+
+### Binary Classifier Optimization for Large Language Model Alignment
+
+**📜 Paper**: https://huggingface.co/papers/2404.04656
+
+Theoretical analysis and a new algorithm, Binary Classifier Optimization, explain and enhance the alignment of large language models using binary feedback signals. To reproduce the paper's setting, use this configuration:
+
+BCO reframes language-model alignment as behavioral cloning from an optimal reward-weighted distribution, yielding simple supervised objectives that avoid RL while remaining theoretically grounded.
+It supports both unpaired reward data and pairwise preference data, with a reward-shift–invariant formulation that reduces to a DPO-style loss in the preference setting.
+
+For the pairwise preference setting, the BCO loss is defined as:
+
+$$
+\mathcal{L}_{\text{bco\_pair}}(\pi_\theta) =
+\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}}
+\left[
+-\log \sigma\Big(
+\beta[(\log\pi_\theta-\log\pi_{\text{ref}})(y_w)
+-
+(\log\pi_\theta-\log\pi_{\text{ref}})(y_l)]
+\Big)
+\right]
+$$
+
+To reproduce the paper in this setting, use this configuration:
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type =“bco_pair”，
+    # 来自论文的 C 部分
+    per_device_train_batch_size=128，
+    学习率=5e-7,
+    贝塔=0.01，
+）
+```
+
+### Learn Your Reference Model for Real Good Alignment
+
+**📜 Paper**: https://huggingface.co/papers/2404.09656
+
+Trust Region DPO (TR-DPO) updates the reference policy during training, demonstrating effectiveness against DPO on the Anthropic HH and TLDR datasets, outperforming DPO by up to 19% measured by automatic evaluation with GPT-4, improving coherence, correctness, level of detail, helpfulness, and harmlessness. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 DPOConfig训练参数 = DPOConfig(
+    sync_ref_model=True, # 启用 TR-DPO（本文第 3 节）
+    ref_model_mixup_alpha=0.6, # α软更新权重（论文表1）
+    ref_model_sync_steps=512, # τ 更新频率，以步为单位（论文表 1）
+    beta=0.05, # β温度（论文表1）
+    Learning_rate=1e-6, # 学习率（论文表2）
+    num_train_epochs=1, # 论文表2
+    max_length=1024, # 最大tokens长度（论文表2）
+    max_grad_norm=2, # 最大梯度范数（论文表2）
+    Warmup_steps=100, # 预热步骤（论文表2）
+）
+```
+
+### Iterative Reasoning Preference Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2404.19733
+
+Iterative RPO improves reasoning by repeatedly generating chain-of-thought candidates, building preference pairs from correct vs. incorrect answers, and training with a DPO + NLL objective. The extra NLL term is key for learning to actually generate winning traces.
+
+TRL can express the DPO + NLL objective by mixing `"sigmoid"` (DPO) with `"sft"` (NLL):
+
+```python
+从 trl 导入 DPOConfig、DPOTrainer
+
+训练参数 = DPOConfig(
+    loss_type=["sigmoid", "sft"],
+    loss_weights=[1.0, 1.0], # 论文中的alpha，推荐值为1.0
+）
+培训师 = DPOTrainer(
     ...,
-)
+    参数=训练参数，
+）
 ```
 
-### 环境
+Note that the paper uses an iterative loop: each iteration regenerates CoT candidates with the current model, then retrains on fresh preference pairs. TRL does not automate that loop for you.
 
-您还可以通过`environment_factory`提供工具。在此模式下，[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer) 每次部署都会创建一个环境实例，并将环境的公共方法公开为工具。
+### Self-Play Preference Optimization for Language Model Alignment
 
-> [!重要]
-> `environment_factory` 需要 `transformers>=5.2.0`。
+**📜 Paper**: https://huggingface.co/papers/2405.00675
 
-当您使用`environment_factory`时，环境拥有数据：没有外部`train_dataset`。每次推出时，`reset()`都会生成任务——从环境所拥有的语料库中进行自我采样，或按程序生成状态——并返回提示。 `max_steps` 设置训练长度。以下是对目标进行自采样并公开 `increment` 方法（作为工具公开）的环境的最小示例。
+A self-play method called SPPO for language model alignment achieves state-of-the-art performance by approximating Nash equilibrium policy in a constant-sum game setting, outperforming other approaches with limited data. To reproduce the paper's setting, use this configuration:
 
 ```python
-import random
+从 trl 导入 DPOConfig
 
-from trl import GRPOConfig, GRPOTrainer
-
-class IncrementEnv:
-    # Reserved methods
-    def reset(self, **kwargs) -> str | None:  # required; called at the start of each rollout
-        self.counter = 0
-        self.target = random.randint(1, 6)  # self-sample the task
-        return f"Increment the counter by {self.target}."  # returned string becomes the prompt
-
-    def get_reward(self) -> float:  # optional: the environment scores itself from its own state
-        return float(self.counter == self.target)
-
-    # Public methods (exposed as tools)
-    def increment(self, step: int) -> int:
-        """
-        Increment the internal counter.
-
-        Args:
-            step: Value to add to the counter.
-
-        Returns:
-            The updated counter value.
-        """
-        self.counter += step
-        return self.counter
-
-trainer = GRPOTrainer(
-    model="Qwen/Qwen3-0.6B",
-    args=GRPOConfig(max_steps=1000, chat_template_kwargs={"enable_thinking": False}),
-    environment_factory=IncrementEnv,
-)
-trainer.train()
+训练参数 = DPOConfig(
+    loss_type =“sppo_hard”，
+    # 来自论文第 5 节
+    β=0.001, # β = η^−1
+    per_device_train_batch_size=64，
+    学习率=5e-7,
+）
 ```
 
-环境类有两个保留方法：`reset`和`get_reward`。与任何其他公共方法不同，这些方法不会作为工具暴露给模型。- `reset`（必需）在推出开始时调用。它可以返回 `None` 或字符串。在 GRPO 中，当它返回一个字符串时，该字符串就是用户提示符。
-- `get_reward`（可选，同步或异步）不接受任何参数并返回`float`：环境根据其自身的内部状态对刚刚运行的剧集进行评分（游戏是否以胜利结束？这个词被猜到了吗？）。每次完成的部署都会调用一次，并充当奖励来源。
+### Provably Mitigating Overoptimization in RLHF: Your SFT Loss is Implicitly an Adversarial Regularizer
 
-> [!注意]
-> 由于环境在每个 `reset()` 上进行自采样，GRPO 组的 `G` 成员可能不会共享相同的初始状态，从而使组基线稍微嘈杂。对于组内的相同状态，让`reset()`从共享密钥确定性地导出状态。
+**📜 Paper**: https://huggingface.co/papers/2405.16436
 
-#### 提供外部数据集（可选）
-
-您可以提供外部`train_dataset`，而不是让环境自行采样。例如，当您的任务已经存在于数据集中，或者在 [multiple environments](#multiple-environments) 之间路由时。每次推出时，训练器都会对一行进行采样，使用其 `"prompt"` 列作为提示，并将该行的其他列作为关键字参数传递给 `reset()`（以便环境从数据集中读取任务）。
+Regularized Preference Optimization (RPO) mitigates overoptimization in RLHF by fusing the DPO loss with the SFT loss, provably preventing the policy from choosing actions with spurious high proxy rewards. To reproduce the paper's setting, use this configuration:
 
 ```python
-from datasets import Dataset
-from trl import GRPOTrainer
-
-# Each row carries the prompt and the task data (here, the counter target to reach).
-dataset = Dataset.from_dict(
-    {
-        "prompt": [[{"role": "user", "content": f"Increment the counter to {i}."}] for i in range(1, 7)],
-        "target": list(range(1, 7)),
-    }
-)
-
-class IncrementEnv:
-    def reset(self, target, **kwargs) -> None:  # the row's `target` column arrives as a keyword argument
-        self.counter = 0
-        self.target = target
-
-    def get_reward(self) -> float:
-        return float(self.counter == self.target)
-
-    def increment(self, step: int) -> int:  # exposed as a tool (see the full docstring above)
-        self.counter += step
-        return self.counter
-
-trainer = GRPOTrainer(
-    model="Qwen/Qwen3-0.6B",
-    train_dataset=dataset,  # the dataset owns the task; the "target" column reaches reset(target=...)
-    environment_factory=IncrementEnv,
-)
-trainer.train()
+从 trl 导入 DPOConfig训练参数 = DPOConfig(
+    loss_type=["sigmoid", "sft"], # RPO 损失 = DPO + SFT（论文第 5 节）
+    loss_weights=[1.0, 0.005], # 论文附录E.1中的η=0.005 SFT权重
+    beta=0.01,#论文附录E.1中的β
+    Learning_rate=5e-7, # 论文附录E.1中的学习率
+    num_train_epochs=1, # 论文附录E.1
+）
 ```
 
-### 奖励环境拥有的奖励和训练师拥有的奖励并不排斥。通过`reward_funcs`获得从完成中自然计算的奖励（例如对文本的格式检查）并让环境通过`get_reward`返回其与状态相关的奖励。所有来源均已汇总； `reward_weights` 仅适用于`reward_funcs`（环境拥有自己的规模）。
+### Distributional Preference Alignment of LLMs via Optimal Transport
+
+**📜 Paper**: https://huggingface.co/papers/2406.05882
+
+Alignment via Optimal Transport (AOT) aligns large language models distributionally by penalizing violations of stochastic dominance between positive and negative sample distributions, achieving state-of-the-art performance on alignment benchmarks. To reproduce the paper's setting, use this configuration:
 
 ```python
-def format_reward(completions, **kwargs):  # trainer-owned: scores the completion text
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type =“aot”，
+    beta=0.01, # 来自图 2 的标题
+）
+```
+
+or, for the unpaired version:
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type =“aot_unpaired”，
+    beta=0.01, # 来自图 2 的标题
+）
+```
+
+There is no additional hyperparameter in the paper.
+
+### Discovering Preference Optimization Algorithms with and for Large Language Models
+
+**📜 Paper**: https://huggingface.co/papers/2406.08414
+
+An LLM-driven method automatically discovers performant preference optimization algorithms, leading to a new algorithm called DiscoPOP that blends logistic and exponential losses. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type="discopop",
+    per_device_train_batch_size=64, # 论文第 B.1 节中的批量大小
+    Learning_rate=5e-7, # 论文B.1节中的学习率
+    beta=0.05, # 论文B.1节中的β，
+    discopop_tau=0.05 # 论文 E 节中的 τ
+）
+```
+
+### WPO: Enhancing RLHF with Weighted Preference Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2406.11827
+
+WPO reweights preference pairs by their policy probabilities to reduce the off-policy gap in DPO-style training. The loss is:
+
+$$
+\mathcal{L}_{\text{WPO}} = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}} \left[ \textcolor{red}{w(x, y_w) w(x, y_l)} \log p(y_w \succ y_l \mid x) \right]
+$$
+
+where the weight  \\( w(x, y) \\) is defined as:
+
+$$
+w(x, y) = \exp\left(\frac{1}{|y|}\sum_{t=1}^{|y|} \log \frac{\pi_\theta(y_t \mid x, y_{<t})}{\sum_{v \in \mathcal{V}} \pi_\theta(v \mid x, y_{<t})^2}\right)
+$$
+
+To reproduce the paper's setting, use this configuration:
+
+```蟒蛇
+从 trl 导入 DPOConfig训练参数 = DPOConfig(
+    loss_type="sigmoid", # 论文中使用的DPO损失
+    beta=0.01, # 论文第 4 节
+    use_weighting=真，
+）
+```
+
+### Anchored Preference Optimization and Contrastive Revisions: Addressing Underspecification in Alignment
+
+**📜 Paper**: https://huggingface.co/papers/2408.06266
+
+CLAIR and APO enhance LLM alignment through more contrastive preference pairs and controlled alignment objectives, improving model performance close to GPT4-turbo. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type="apo_zero", # 论文第 4 节
+    per_device_train_batch_size=64, # 论文第 B.1 节中的批量大小
+    Learning_rate=2e-7, #论文5.2节中的学习率
+    beta=0.1, # 论文第 5.2 节中的 β，
+）
+```
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type="apo_down", # 论文第 4 节
+    per_device_train_batch_size=64, # 论文第 B.1 节中的批量大小
+    Learning_rate=2e-7, #论文5.2节中的学习率
+    beta=0.1, # 论文第 5.2 节中的 β，
+）
+```
+
+These parameters only appear in the [published version](https://aclanthology.org/2025.tacl-1.22.pdf)
+
+### Length Desensitization in Direct Preference Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2409.06411
+
+Shows that standard DPO is inherently length-sensitive, which often pushes models toward overly long or verbose generations. The paper proposes LD-DPO, which modifies the sequence log-prob aggregation by splitting the longer response into a shared prefix (up to the shorter response length) and an excess tail, then downweighting the tail with a factor  \\( \alpha \in [0,1] \\):
+
+$$
+\log \pi_\theta(y_{\text{long}}|x) = \log \pi_\theta(y_{1:l_p}|x) + \alpha \cdot \log \pi_\theta(y_{l_p+1:l}|x, y_{1:l_p}),
+\quad
+l_p=\min(|y_w|,|y_l|).
+$$
+
+Setting  \\( \alpha=1 \\) recovers standard DPO; smaller  \\( \alpha \\) reduces verbosity while preserving preference quality.
+The optimal  \\( \alpha \\) depends on the model family and whether you’re training a base vs. instruct model, but the paper suggests  \\( \alpha=0.5 \\) as a strong default starting point.
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    ld_alpha=0.5,
+）
+```
+
+### Enhancing the Reasoning Ability of Multimodal Large Language Models via Mixed Preference Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2411.10442
+
+Introduces Mixed Preference Optimization (MPO) to improve multimodal reasoning in MLLMs, addressing distribution shift and weak Chain-of-Thought (CoT) after standard pre-training and SFT. The paper contributes (1) MMPR, an automated pipeline for high-quality multimodal preference data, and (2) MPO, a combined preference objective (pairwise + BCO-style + SFT) that boosts CoT. InternVL2-8B-MPO reaches 67.0 on MathVista (+8.7 over InternVL2-8B), comparable to the 10× larger InternVL2-76B. Used in TRL via [DPOConfig](/docs/trl/v1.20.0/en/dpo_trainer#trl.DPOConfig) with composite loss. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl 导入 DPOConfig训练参数 = DPOConfig(
+    loss_type=["sigmoid", "bco_pair", "sft"], # ℒ = w_p·ℒ_p + w_q·ℒ_q + w_g·ℒ_g （论文第 3.2 节）
+    loss_weights=[0.8, 0.2, 1.0], # w_p, w_q, w_g 损失权重（论文第7节）
+    Learning_rate=5e-6, # 学习率（论文第7节）
+）
+```
+
+### TÜLU 3: Pushing Frontiers in Open Language Model Post-Training
+
+**📜 Paper**: https://huggingface.co/papers/2411.15124
+
+The length-normalized sigmoid loss addresses length bias in DPO by dividing chosen and rejected log-ratio scores by their respective completion lengths before computing the Bradley-Terry loss. This per-token normalization was introduced in [SimPO](https://huggingface.co/papers/2405.14734) (Appendix I "DPO w/ LN" ablation) as an average log-probability reward for a reference-free setting, and was later adopted for standard reference-model-based DPO in post-training recipes such as [Tülu 3](https://huggingface.co/papers/2411.15124) (Section 4.3). The loss is:
+
+$$
+\mathcal{L}_{\text{sigmoid\_norm}} = -\log\sigma\!\left(\beta \left({\color{red}\frac{1}{|y_w|}}\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)} - {\color{red}\frac{1}{|y_l|}}\log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}\right)\right),
+$$
+which can be set with:
+
+```蟒蛇
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type =“sigmoid_norm”，
+）
+```
+
+### Unbiased Alignment for Large Language Models with Noisy Preferences
+
+**📜 Paper**: https://huggingface.co/papers/2607.03248
+
+This paper models preference noise as labels flipped with probability  \\( \varepsilon \\) and inverts this transition, so that the policy trained on noisy preferences has the same optimum as with clean preferences. TRL implements the normalized form of the resulting Unbiased DPO (UDPO) loss, called α-UDPO in the paper:
+
+$$
+\mathcal{L}_{\text{UDPO}} = -\alpha \log \frac{e^{z} + a}{e^{z} + 1}, \quad z = \beta \left( \log \frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)} - \log \frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)} \right), \quad a = \frac{\varepsilon}{1 - \varepsilon}, \quad \alpha = \frac{1 + \sqrt{a}}{1 - \sqrt{a}},
+$$
+
+which is the DPO loss for  \\( a = 0 \\). The constant  \\( \alpha \\) keeps the maximum gradient magnitude at 1, as for DPO. Unlike [Robust DPO](#provably-robust-dpo-aligning-language-models-with-noisy-feedback), the paper shows that the optimum stays unbiased when the true flip probability is lower than the assumed  \\( \varepsilon \\) (Corollary 4.7), so  \\( \varepsilon \\) does not have to be estimated exactly. In TRL,  \\( \varepsilon \\) is set with `label_smoothing`. To use  \\( a = 0.8 \\), the value the paper recommends to practitioners:
+
+```python
+从 trl 导入 DPOConfig
+
+训练参数 = DPOConfig(
+    loss_type=“udpo”，
+    label_smoothing=4 / 9, # 翻转概率 ε，对于 a = ε / (1 - ε) = 0.8，如论文附录 B.1 中建议的
+    beta=0.1，# 0.1 表示 HH 和 UltraFeedback，0.5 表示 TL;DR（论文附录 B.1）
+    Learning_rate=5e-6, # 5e-6 表示 Llama-3.2-3B 和 Qwen3-1.7B，1e-6 表示 8B 模型（论文附录 B.1）
+    num_train_epochs=3, # 论文附录B.1
+    per_device_train_batch_size=16, # 8 个 GPU 上的总批量大小为 128（论文附录 B.1）
+    max_grad_norm=10.0, # 论文附录B.1
+    Warmup_ratio=0.1, # 论文附录B.1
+）
+```
+
+## Kahneman–Tversky Optimization
+
+Papers relating to the [KTOTrainer](/docs/trl/v1.20.0/en/kto_trainer#trl.KTOTrainer)
+
+### KTO: Model Alignment as Prospect Theoretic Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2402.01306
+
+KTO derives an alignment objective from prospect theory and learns directly from **binary** human feedback (liked/disliked), matching or surpassing DPO-style methods while handling imbalanced/noisy signals well.
+To reproduce the paper's setting, you can use the default configuration of [KTOTrainer](/docs/trl/v1.20.0/en/kto_trainer#trl.KTOTrainer):
+
+```蟒蛇
+从 trl 导入 KTOConfig、KTOTrainer
+从 Transformer 导入 AutoModelForCausalLM、AutoTokenizer模型 = AutoModelForCausalLM.from_pretrained(model_id)
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+训练师 = KTOTrainer(
+    型号=型号，
+    处理类=分词器，
+    args=KTOConfig(),
+    训练数据集=...,
+）
+训练师.train()
+```
+
+## Supervised Fine-Tuning
+
+Papers relating to the [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer)
+
+### TailSFT: Filtered Fine-Tuning Improves Post-Training Performance
+
+**📜 Paper**: https://huggingface.co/papers/2608.25756
+
+TailSFT preserves response coverage for subsequent reinforcement learning by filtering the sequences whose length-normalized loss has improved the most relative to the initial policy. The [`tail_sft_gsm8k`](https://github.com/huggingface/trl/tree/main/examples/tail_sft_gsm8k) example implements the paper's distributed selection-batch filtering by subclassing [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer). It records each sequence's initial-policy loss before training and filters examples independently in every selection batch.
+
+```sh
+python 示例/tail_sft_gsm8k/tail_sft.py
+```
+
+### EMA Without the Lag: Bias-Corrected Iterate Averaging Schemes
+
+**📜 Paper**: https://huggingface.co/papers/2508.00180
+
+Bias-Corrected Exponential Moving Average (BEMA) improves the stability and efficiency of language model fine-tuning by reducing stochasticity and eliminating bias. To use BEMA with SFT as described in the paper, you can use the [BEMACallback](/docs/trl/v1.20.0/en/bema_for_reference_model#trl.BEMACallback):
+
+```蟒蛇
+从 trl 导入 BEMACallback、SFTTrainer
+
+训练师 = SFTTrainer(
     ...
-
-trainer = GRPOTrainer(
-    model="Qwen/Qwen3-0.6B",
-    args=GRPOConfig(max_steps=1000),
-    reward_funcs=format_reward,          # trainer-owned: scores the completion
-    environment_factory=IncrementEnv,    # env-owned: scores its internal state via `get_reward`
-)
+    回调=[BEMACallback()],
+）
 ```
 
-`reward_func`还可以直接读取环境状态：当设置`environment_factory`时，训练器传递一个`environments` kwarg（每次完成一个实例）。这有时很有用，但对于依赖于状态的奖励，更喜欢`get_reward`。
+### On the Generalization of SFT: A Reinforcement Learning Perspective with Reward Rectification
 
-这对于 [⟦T180⟧](async_grpo_trainer) 来说是相同的。
+**📜 Paper**: https://huggingface.co/papers/2508.05629
 
-### 多个环境
+Dynamic Fine-Tuning (DFT) improves the generalization of Large Language Models (LLMs) by dynamically rescaling gradients, outperforming standard Supervised Fine-Tuning (SFT) and showing competitive results in offline reinforcement learning.
 
-要在一次运行中训练混合任务（例如编码任务和游戏），请将映射环境名称的字典传递给工厂，而不是单个可调用的。每个部署都会通过数据集中的 `environment` 字段选择其环境，并且**仅公开该环境的工具**。这可以避免泄漏不相关的工具（游戏的`move`工具到编码示例，反之亦然）。每个环境仍然拥有自己的数据并从`reset()`返回提示，因此数据集只需要`environment`列在它们之间路由。
+$$
+\mathcal{L}_{\text{DFT}}(\theta) = \mathbb{E}_{(x,y) \sim \mathcal{D}} \left[ - \sum_{t=1}^{|y|} \textcolor{red}{\text{sg}\big(\pi_\theta(y_t \mid y_{<t}, x)\big)} \; \log \pi_\theta(y_t \mid y_{<t}, x) \right]
+$$
 
-```python
-import random
+where  \\( \text{sg}(\cdot) \\) is the stop-gradient operator. To use DFT with SFT as described in the paper, you can use the `loss_type="dft"` argument:
 
-from datasets import Dataset
-from trl import GRPOConfig, GRPOTrainer
+```蟒蛇
+从 trl 导入 SFTConfig
 
-class CodingEnv:
-    def reset(self, **kwargs) -> str:
-        n = random.randint(1, 20)
-        return f"Compute the {n}th Fibonacci number."
-
-    def run_code(self, code: str) -> str:  # exposed as a tool only for "coding" examples
-        """Run the given Python code and return its stdout.
-
-        Args:
-            code: The Python source to execute.
-
-        Returns:
-            The captured standard output.
-        """
-        ...
-
-class GameEnv:
-    def reset(self, **kwargs) -> str:
-        return "Reach the goal tile."
-
-    def move(self, action: str) -> str:  # exposed as a tool only for "game" examples
-        """Apply an action to the game and return the new observation.
-
-        Args:
-            action: One of "up", "down", "left", "right".
-
-        Returns:
-            The observation after the move.
-        """
-        ...
-
-# The dataset only routes: each row picks the environment for that rollout
-dataset = Dataset.from_dict({"environment": ["coding", "game"] * 500})
-
-trainer = GRPOTrainer(
-    model="Qwen/Qwen3-0.6B",
-    args=GRPOConfig(chat_template_kwargs={"enable_thinking": False}),
-    train_dataset=dataset,
-    reward_funcs=reward_func,
-    environment_factory={"coding": CodingEnv, "game": GameEnv},
-)
-trainer.train()
-```奖励函数仍然通过`reward_kwargs["environments"]`接收每个示例的环境，因此它可以在环境类型上分支（例如`isinstance(env, CodingEnv)`）。环境实例可以跨步骤重用（在情节之间重置），因此昂贵的`__init__`只需支付一次，而不是每个步骤。 `environment` 字段由训练器消耗，并且**不**转发到 `reset`。
-
-### 多模式工具响应
-
-工具可以通过返回内容块列表来返回图像和文本。这对于 VLM 代理训练非常有用，其中该工具提供视觉反馈（例如屏幕截图、绘图、相机捕获）。
-
-```python
-from PIL import Image
-
-def take_screenshot() -> list:
-    """
-    Takes a screenshot of the current screen.
-
-    Returns:
-        The screenshot image with a description.
-    """
-    img = Image.open("screenshot.png")
-    return [{"type": "image", "image": img}, {"type": "text", "text": "Here is the screenshot."}]
+训练参数 = SFTConfig(
+    loss_type=“dft”，
+    ...
+）
 ```
 
-返回的图像会自动注入到对话中，并传递到 VLM 以供后续生成。
+To closely match the paper’s setup, you can use the following configuration (see Sec. 4.1). Authors also mention that the hyperparameters are not very sensitive (Sec. 4.3):
 
-### 支持的型号
+```python
+SFT配置(
+    loss_type=“dft”，
+    学习率=5e-5,
+    最大长度=2048，
+    # 目标批量大小256;通过每台设备批次 8 * 梯度累积 32 实现
+    per_device_train_batch_size=8，
+    梯度累积步数=32，
+）
+```
 
-测试用：
+### Fewer Truncations Improve Language Modeling
 
-- [**Gemma4**](https://huggingface.co/collections/google/gemma-4) — 例如，`google/gemma-4-E2B-it`
-- **GLM-4-MoE**（[4.5](https://huggingface.co/collections/zai-org/glm-45)、[4.6](https://huggingface.co/collections/zai-org/glm-46) 或 [4.7](https://huggingface.co/collections/zai-org/glm-47)） — 例如，`zai-org/GLM-4.7`
-- [**GPT-OSS**](https://huggingface.co/collections/openai/gpt-oss) — 例如，`openai/gpt-oss-20b`
-- [**Llama 3.1**](https://huggingface.co/collections/meta-llama/llama-31) — 例如，`meta-llama/Llama-3.1-8B-Instruct`
-- [**Llama 3.2**](https://huggingface.co/collections/meta-llama/llama-32) — 例如，`meta-llama/Llama-3.2-3B-Instruct`
-- [**Qwen2.5**](https://huggingface.co/collections/Qwen/qwen25) — 例如，`Qwen/Qwen2.5-0.5B-Instruct`
-- [**Qwen3**](https://huggingface.co/collections/Qwen/qwen3) — 例如，`Qwen/Qwen3-0.6B`
-- [**Qwen3-VL**](https://huggingface.co/collections/Qwen/qwen3-vl) — 例如，`Qwen/Qwen3-VL-2B-Instruct`
-- [**Qwen3.5**](https://huggingface.co/collections/Qwen/qwen35) — 例如，`Qwen/Qwen3.5-2B`
-- [**Qwen3.6**](https://huggingface.co/collections/Qwen/qwen36) — 例如，`Qwen/Qwen3.6-35B-A3B`> [!提示]
-> 不保证与所有法学硕士的兼容性。如果您认为应该支持某个模型，请随时在 GitHub 上提出问题 - 或者更好的是，提交包含所需更改的拉取请求。
+**📜 Paper**: https://huggingface.co/papers/2404.10830
 
-### 环境集成
+The paper shows that the standard concatenate-then-split preprocessing (`packing_strategy="wrapped"`) used for LLM training causes many documents to be arbitrarily truncated, which harms learning. It proposes packing document chunks into context windows using a Best-Fit Decreasing bin-packing algorithm, greatly reducing truncation while keeping high token utilization and improving model performance. TRL implements this as the `"bfd_split"` packing strategy in [SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig). For more details on packing, see the [SFT documentation](sft_trainer#packing).
 
-所有环境都插入同一个`environment_factory`插槽，因此它们可以在 TRL 级别互换 - 选择其生态系统适合您的任务的环境：
+```python
+从 trl 导入 SFTConfig
 
-|整合|它是什么 |当 | 时使用它
-|---|---|---|
-| [OpenEnv](openenv) |开放环境标准（Gymnasium 风格的 API，通过 WebSocket 或容器化执行提供服务），由 Hugging Face 和社区支持。 |您正在使用 Hub 中现成的 OpenEnv 环境，或者根据开放标准定义您自己的环境（例如 Wordle、Sudoku、Catch）。 |
-| [OpenReward](openreward) |与 ORS 环境集成（[openreward.ai](https://openreward.ai) 目录或您自己的 ORS 服务器）；任务**和**奖励通过 HTTP 提供。 |您想要针对 ORS 环境进行训练：目录（例如 `Eigent/SETA`）、您在自己的基础设施上自行托管的环境或您正在开发的本地服务器。 || [Harbor](harbor) |与Harbor任务套件的集成：每个任务都是一条指令，一个真实的沙箱图像（`docker`，`e2b`，...）和一个沙箱内验证器。 |您想要针对 Harbor 任务套件进行训练：一棵任务树，每个任务都有一个独立的沙箱和验证器（例如，一个数据分析代理，它探索沙箱中的文件并编写评分者检查的答案）。 |
+训练参数 = SFTConfig(
+    包装=真实，
+    包装策略=“bfd_split”，
+    最大长度=4096，
+）
+```
 
-## 视觉语言模型 (VLM) 训练
+### Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
 
-GRPO 支持在包含文本和图像的多模态数据集上训练视觉语言模型 (VLM)。
+**📜 Paper**: https://huggingface.co/papers/1910.10683
 
-### 支持的型号
+The T5 paper proposes a unified text-to-text framework for transfer learning and introduces **sequence packing** (Section 3.5.2): grouping multiple short sequences into fixed-length blocks to reduce padding and improve training efficiency. Packing is supported in TRL via [SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig) with the [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer). To enable packing with TRL, use this configuration:
 
-测试用：
+```python
+从 trl 导入 SFTConfig训练参数 = SFTConfig(
+    Packing=True, # 启用序列打包（论文第 3.5.2 节）
+    max_length=512, # 打包序列长度（论文第 3.5.2 节）
+）
+```
 
-- **Gemma3** — 例如，`google/gemma-3-4b-it`
-- **LLaVA-NeXT** — 例如，`llava-hf/llava-v1.6-mistral-7b-hf`
-- **Qwen2-VL** — 例如，`Qwen/Qwen2-VL-2B-Instruct`
-- **Qwen2.5-VL** — 例如，`Qwen/Qwen2.5-VL-3B-Instruct`
-- **SmolVLM2** — 例如，`HuggingFaceTB/SmolVLM2-2.2B-Instruct`
-  
-> [!提示]
-> 不保证与所有 VLM 的兼容性。如果您认为应该支持某个模型，请随时在 GitHub 上提出问题 - 或者更好的是，提交包含所需更改的拉取请求。
+### Reparameterizing Uniform Diffusion Models: the Leave-One-Out Denoiser
 
-### 快速入门
+**📜 Paper**: https://huggingface.co/papers/2605.22765
 
-使用 [grpo\_vlm.py](https://github.com/huggingface/trl/blob/main/examples/scripts/grpo_vlm.py) 微调 VLM。 [⟦T209⟧](https://huggingface.co/datasets/lmms-lab/multimodal-open-r1-8k-verified) 训练命令示例：
+For uniform discrete diffusion models, the usual plug-in cross-entropy does not learn the plain denoiser \\( \mathbb{E}[X_0 \mid X_t] \\) but the leave-one-out (LOO) posterior, which predicts each token without using its own corrupted value. The paper derives exact conversions between the denoiser, the LOO posterior, and the score, so a network can be trained as either parameterization with the same cross-entropy. Given logits \\( f_\theta \\) whose softmax parameterizes the LOO posterior, the denoiser used in the loss is
+
+$$
+d_\theta(x_t, t)^\ell = \mathrm{softmax}\!\left( f_\theta(x_t, t)^\ell + \log\!\left(1 + \frac{K\,\alpha_t}{1 - \alpha_t}\, x_t^\ell\right) \right),
+$$
+
+i.e. an additive correction on the logit of the observed token, where \\( K \\) is the vocabulary size and \\( \alpha_t \\) the probability the uniform forward keeps the clean token. The paper reports that the LOO parameterization consistently improves generation. The block-diffusion SFT example [`examples/sft_diffusion_gemma/sft_diffusion_gemma.py`](https://github.com/huggingface/trl/blob/main/examples/sft_diffusion_gemma/sft_diffusion_gemma.py) exposes both parameterizations via `--model_prediction_type` (`mean` for the plain denoiser, matching the released checkpoint, or `mean_loo` for the LOO posterior):
 
 ```bash
-accelerate launch \
-  --config_file=examples/accelerate_configs/deepspeed_zero3.yaml \
-  examples/scripts/grpo_vlm.py \
-  --model_name_or_path Qwen/Qwen2.5-VL-3B-Instruct \
-  --output_dir grpo-Qwen2.5-VL-3B-Instruct \
-  --learning_rate 1e-5 \
-  --dtype bfloat16 \
-  --max_completion_length 1024 \
-  --use_vllm \
-  --vllm_mode colocate \
-  --use_peft \
-  --lora_target_modules "q_proj", "v_proj" \
-  --log_completions
+torchrun --nproc_per_node 8 个示例/sft_diffusion_gemma/sft_diffusion_gemma.py \
+    --deepspeed 示例/deepspeed_configs/zero3.json \
+    --use_peft \
+    --activation_checkpointing \
+    --model_prediction_type Mean_loo \
+    --output_dir 扩散gemma-26B-A4B-it-gsm8k-lora
 ```
 
-### 配置提示- 在视觉语言投影层上使用 LoRA
-- 启用 4 位量化以减少内存使用
-- VLM 是内存密集型的 — 从较小的批量大小开始
-- 大多数型号与 vLLM 兼容（`server` 和 `colocate` 模式）
+### Reducing Activation Recomputation in Large Transformer Models
 
-### 数据集格式
+**📜 Paper**: https://huggingface.co/papers/2205.05198
 
-每个训练样本应包括：
-
-- `prompt`：通过处理器的聊天模板格式化的文本
-- `image`/`images`：PIL 图像或 PIL 图像列表
-
-训练器通过模型的图像处理器自动处理图像到张量的转换。
-
-## GRPOTrainer[[trl.GRPOTrainer]]
-
-- **型号**（`str`或[PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)或`PeftModel`）--
-  待训练的模型。可以是：- 一个字符串，是在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 id*，或者
-    包含使用保存的模型权重的*目录*的路径
-    [save_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained)，例如`'./my_model_directory/'`。模型已加载
-    使用`<ModelArchitecture>.from_pretrained`（其中`<ModelArchitecture>`源自模型
-    配置）与`args.model_init_kwargs`中的关键字参数。如果 `dtype` 未指定
-    `args.model_init_kwargs`，默认为`float32`。这不同于
-    [from_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel.from_pretrained)，其中（自 Transformers v5 起）推断 dtype
-    从模型配置。
-  - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)对象。仅支持因果语言模型。
-  - 一个`PeftModel`对象。仅支持因果语言模型。
-- **reward_funcs**（`RewardFunc | list[RewardFunc]`，*可选*）--
-  用于计算奖励的奖励函数。为了计算奖励，我们将所有奖励称为
-  具有提示和完成功能并总结奖励。提供奖励时可以省略
-  通过 `environment_factory` 受到环境影响（见下文）。可以是：- 单一奖励函数，例如：
-    - 字符串：huggingface.co 上模型存储库内托管的预训练模型的 *模型 ID*，或
-    包含使用保存的模型权重的*目录*的路径
-    [save_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained)，例如`'./my_model_directory/'`。模型已加载
-    使用 [from_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/model_doc/auto#transformers.AutoModelForSequenceClassification.from_pretrained) 与 `num_labels=1` 以及
-    `args.model_init_kwargs` 中的关键字参数。
-    - [PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel) 对象：仅支持序列分类模型。
-    - 自定义奖励功能：该功能提供提示和生成的完成，
-      加上数据集中的任何其他列。它应该返回奖励列表。定制奖励
-      函数可以是同步的也可以是异步的，并且当奖励是时也可以返回`None`
-      不适用于这些样品。这对于多任务训练非常有用，其中不同的奖励
-      函数适用于不同类型的样本。当奖励函数返回样本的`None`时，
-      该奖励函数被排除在该样本的奖励计算之外。有关更多详细信息，请参阅
-      [Using a custom reward
-      function](#using-a-custom-reward-function)。训练者的状态也会传递给奖励函数。训练器的状态是一个实例
-      [TrainerState](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/callback#transformers.TrainerState) 可以通过访问 `trainer_state` 参数来访问
-      奖励函数的签名。
-  - 奖励函数列表，其中每个项目可以独立地是上述任何类型。混合不同
-  列表中的类型（例如，字符串模型 ID 和自定义奖励函数）是允许的。
-- **参数**（[GRPOConfig](/docs/trl/v1.9.2/en/grpo_trainer#trl.GRPOConfig)，*可选*）--
-  该训练器的配置。如果`None`，则使用默认配置。
-- **train_dataset** （`Dataset` 或 `IterableDataset`，*可选*）--
-  用于训练的数据集。它必须包含列 `"prompt"`。数据集中的任何其他列都是
-  被忽略。样本的格式可以是：
-
-  - [Standard](dataset_formats#standard)：每个样本都包含纯文本。
-  - [Conversational](dataset_formats#conversational)：每个样本都包含结构化消息（例如，角色
-    和内容）。
-
-  仅当提供了 `environment_factory` 并且环境拥有（或程序上
-  生成）数据，从其 `reset()` 方法返回提示。在这种情况下，必须设置`max_steps`
-  定义训练长度。当`train_dataset`是`IterableDataset`（例如流数据集）时，`max_steps`必须是
-  在训练参数中设置，因为无法推断其长度和训练步骤的总数
-  需要限制训练循环并配置学习率调度程序。
-- **eval_dataset**（`Dataset`、`IterableDataset`、`DatasetDict`、`IterableDatasetDict` 或 `dict[str, Dataset | IterableDataset]`）--
-  用于评估的数据集。必须满足与`train_dataset`相同的要求。
-- **处理类**（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.14.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)，[ProcessorMixin](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）--
-  处理类用于处理数据。填充边必须设置为“左”。如果`None`，则
-  处理类从带有[from_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)的模型名称加载。一个
-  必须设置填充令牌`tokenizer.pad_token`。如果处理类没有设置填充标记，
-  `tokenizer.eos_token` 将用作默认值。
-- **奖励处理类**（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.14.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)或`list[PreTrainedTokenizerBase]`，*可选*）--
-  与`reward_funcs`中指定的奖励函数对应的处理类。可以是：- 单一处理类：当`reward_funcs`仅包含一个奖励函数时使用。
-  - 处理类列表：必须与`reward_funcs`中奖励函数的顺序和长度相匹配。
-  如果设置为`None`，或者如果对应于[PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)的列表元素是
-  `None`，模型的分词器自动加载使用
-  [from_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)。对于`reward_funcs`中属于自定义奖励的元素
-  函数（不是[PreTrainedModel](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/model#transformers.PreTrainedModel)），`reward_processing_classes`中的相应条目
-  被忽略。
-- **回调**（[TrainerCallback](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）--
-  用于自定义训练循环的回调列表。将它们添加到详细的默认回调列表中
-  在[here](https://huggingface.co/docs/transformers/main_classes/callback)。如果您想删除使用的默认回调之一，请使用 [remove_callback](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/trainer#transformers.Trainer.remove_callback)
-  方法。
-- **优化器**（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）--
-  包含要使用的优化器和调度器的元组。将默认为您的 `AdamW` 实例
-  模型和由[get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup)给出的调度器，由`args`控制。
-- **量化配置**（[BitsAndBytesConfig](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/quantization#transformers.BitsAndBytesConfig)，*可选*）--
-  从模型标识符加载模型时使用的量化配置。与`peft_config`结合
-  用于 QLoRA 培训。如果模型已实例化，则忽略。
-- **peft_config**（`PeftConfig`，*可选*）--
-  PEFT 配置用于包裹模型。如果`None`，则模型未包装。
-- **工具**（`Callable`列表，*可选*）--
-  模型在生成过程中可以调用的可调用工具函数（同步或异步）列表。每个工具
-  应该是一个标准的 Python 函数，具有正确类型提示的参数和返回值，以及
-  Google 风格的文档字符串描述其目的、参数和返回值。有关更多详细信息，请参阅：
-  https://huggingface.co/docs/transformers/en/chat_extras#passing-tools。该模型使用函数的名称，类型提示和文档字符串来确定如何调用它。确保模特的聊天模板支持工具
-  使用并且它已经针对工具调用进行了微调。
-- **rollout_func** (`RolloutFunc`，*可选*) --
-  用于生成补全的函数。它接收分配给当前的提示列表
-  流程和训练器实例。它必须返回一个带有 `"prompt_ids"`、`"completion_ids"` 的字典，并且
-  `"logprobs"`字段，并且可以选择返回`"logprob_token_ids"`（与`"logprobs"`形状相同）。任意
-  其他字段被转发到奖励函数。该函数接收原始的每进程提示符片段
-  没有重复；它负责返回每个提示的正确完成次数（请参阅
-  `num_generations` / `num_generations_eval` 在训练器上）。此功能是实验性的，可能会更改或
-  随时删除，恕不另行通知。
-- **环境工厂**（`EnvironmentFactory`或`dict[str, EnvironmentFactory]`，*可选*）--
-  创建并返回环境实例的可调用对象，或将环境名称映射到的字典
-  这样的可调用对象。环境类应该定义可以在生成过程中作为工具调用的方法。
-  每种方法应符合上述`tools`相同的要求。环境必须还实现了一个可调用的 `reset` 方法，可用于重置各代之间的状态。 `reset`
-  方法应该返回 `None` 或字符串：当它返回字符串时，该字符串将附加到
-  生成之前的最后一条用户消息。环境还可以定义一个`get_reward`方法，不需要
-  参数并返回 `float`：当存在时，环境拥有奖励，并且 `get_reward` 被调用
-  每次完成部署一次，根据环境的内部状态对其进行评分。它作为一个额外的
-  奖励源（权重为 1，记录在环境的类名下）与 `reward_funcs` 一起，其中
-  然后变成可选的。
-
-  对于单个可调用对象，每个示例都使用相同的环境，每个部署都有一个实例，因此它们的
-  交互保持隔离。对于字典，每个示例都必须带有一个 `environment` 字段来选择其
-  按名称指定环境，并且只有该环境的工具会在其提示中公开 - 让单个运行混合
-  任务（例如编码环境和游戏）。此功能是实验性的，可能会更改或删除
-  任何时间，恕不另行通知。组相对策略优化 (GRPO) 方法的培训师。该算法最初是在
-纸[DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language
-Models](https://huggingface.co/papers/2402.03300)。
-
-示例：
+Full activation checkpointing recomputes every op in a checkpointed region during backward, including attention, even though only a few ops (attention among them) account for most of the recomputation cost relative to the memory they'd cost to keep. The paper's selective activation recomputation checkpoints only those expensive ops instead of the whole region. TRL implements this as selective activation checkpointing (SAC) for [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer), saving the attention output during the forward pass so backward does not recompute it:
 
 ```python
->>> from trl import GRPOTrainer
->>> from trl.rewards import accuracy_reward
->>> from datasets import load_dataset
+从 trl 导入 SFTConfig
 
->>> dataset = load_dataset("trl-lib/DeepMath-103K", split="train")
-
->>> trainer = GRPOTrainer(
-...     model="Qwen/Qwen2.5-0.5B-Instruct",
-...     reward_funcs=accuracy_reward,
-...     train_dataset=dataset,
-... )
->>> trainer.train()
+训练参数 = SFTConfig(
+    activation_checkpointing=真，
+    activation_checkpointing_kwargs={"selective": True},
+）
 ```
 
-- **resume_from_checkpoint** （`str` 或 `bool`，*可选*）--
-  如果是 `str`，则为由 `Trainer` 的先前实例保存的已保存检查点的本地路径。如果一个
-  `bool` 且等于 `True`，加载 *args.output_dir* 中由前一个实例保存的最后一个检查点
-  `Trainer`。如果存在，训练将从此处加载的模型/优化器/调度器状态恢复。
-- **试用**（`optuna.Trial`或`dict[str, Any]`，*可选*）--
-  用于超参数搜索的试运行或超参数字典。
-- **ignore_keys_for_eval** (`list[str]`，*可选*) --
-  模型输出中的键列表（如果它是字典），在以下情况下应忽略这些键：
-  收集训练期间评估的预测。`~trainer_utils.TrainOutput`包含全局步数、训练损失和指标的对象。
+## Parameter-Efficient Fine-Tuning (PEFT)
 
-主要培训切入点。
+For general details on using PEFT with TRL, please refer to the [PEFT Integration](peft_integration) guide.
 
-将保存模型，以便您可以使用`from_pretrained()`重新加载它。
+### LoRA: Low-Rank Adaptation of Large Language Models
 
-只会从主进程中保存。- **commit_message** (`str`，*可选*，默认为`"End of training"`) --
-  推送时要提交的消息。
-- **阻塞**（`bool`，*可选*，默认为`True`）--
-  函数是否仅在 `git push` 完成时返回。
-- **令牌**（`str`，*可选*，默认为`None`）--
-  具有写入权限的令牌，可以覆盖 Trainer 的原始参数。
-- **修订**（`str`，*可选*）--
-  要提交的 git 修订版本。默认为“主”分支的头部。
-- **kwargs**（`dict[str, Any]`，*可选*）--
-  传递给 `~Trainer.create_model_card` 的其他关键字参数。如果是 `blocking=False`，则推送模型的存储库的 URL，或者跟踪模型的 `Future` 对象
-如果`blocking=True`，则提交进度。
+**📜 Paper**: https://huggingface.co/papers/2106.09685
 
-将 `self.model` 和 `self.processing_class` 上传到存储库 `self.args.hub_model_id` 上的 🤗 模型中心。
+Low-Rank Adaptation (LoRA) reduces the number of trainable parameters and GPU memory usage in large-scale pre-trained models while maintaining or improving performance on downstream tasks. TRL integrates LoRA via the [PEFT library](https://huggingface.co/docs/peft/index) and can be easily enabled in any TRL trainer by passing a [LoraConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/lora#peft.LoraConfig) to the `peft_config` argument. Here is an example of using LoRA with the [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer):
 
-## GRPOConfig[[trl.GRPOConfig]]"}, {"name": "batch_eval_metrics", "val": ": bool = False"}, {"name": "save_only_model", "val": ": bool = False"}, {"name": "save_strategy", "val": ": Transformers.trainer_utils.SaveStrategy | str = 'steps'"}, {"name": "save_steps", "val": ": float = 500"}, {"name": "save_on_each_node", "val": ": bool = False"}, {"name": "save_total_limit", "val": ": int |无 = 无"}, {"name": "enable_jit_checkpoint", "val": ": bool = False"}, {"name": "push_to_hub", "val": ": bool = False"}, {"name": "hub_token", "val": ": str |无 = 无"}, {"name": "hub_private_repo", "val": ": bool |无 = 无"}, {"name": "hub_model_id", "val": ": str |无=无”}，{“name”：“hub_strategy”，“val”：“：transformers.trainer_utils.HubStrategy | str = 'every_save'"}, {"name": "hub_always_push", "val": ": bool = False"}, {"name": "hub_revision", "val": ": str |无 = 无"}, {"name": "load_best_model_at_end", "val": ": bool = False"}, {"name": "metric_for_best_model", "val": ": str |无 = 无"}, {"name": "greater_is_better", "val": ": bool |无 = 无"}, {"name": "ignore_data_skip", "val": ": bool = False"}, {"name": "restore_callback_states_from_checkpoint", "val": ": bool = False"}, {"name": "full_决定论", "val": ": bool = False"}, {"name": "seed", "val": ": int = 42"}, {"name": "data_seed", "val": ": int |无 = 无"}, {"name": "use_cpu", "val": ": bool = False"}, {"name": "accelerator_config", "val": ": dict | STR |无=无”}，{“name”：“parallelism_config”，“val”：“：accelerate.parallelism_config.ParallelismConfig |无 = 无"}, {"name": "dataloader_drop_last", "val": ": bool = False"}, {"name": "dataloader_num_workers", "val": ": int = 0"}, {"name": "dataloader_pin_memory", "val": ": bool = True"}, {"name": "dataloader_persistent_workers", "val": ": bool = False"}, {"name": "dataloader_prefetch_factor", "val": ": int |无 = 无"}, {"name": "remove_unused_columns", "val": ": bool |无 = False"}, {"name": "label_names", "val": ": list[str] |无 = 无"}, {"name": "train_sampling_strategy", "val": ": str = 'random'"}, {"name": "length_column_name", "val": ": str = 'length'"}, {"name": "ddp_find_unused_pa​​rameters", "val": ": bool |无 = 无"}, {"name": "ddp_bucket_cap_mb", "val": ": int |无 = 无"}, {"name": "ddp_broadcast_buffers", "val": ": bool |无 = 无"}, {"name": "ddp_static_graph", "val": ": bool |无 = 无"}, {"name": "ddp_backend", "val": ": 字符串 |无 = 无"}, {"name": "ddp_timeout", "val": ": int = 1800"}, {"name": "fsdp", "val": ": str |无 = 无"}, {"name": "fsdp_config", "val": ": dict[str, Typing.Any] | STR |无 = 无"}, {"name": "deepspeed", "val": ": dict | STR | None = None"}, {"name": "debug", "val": ": str | list[transformers.debug_utils.DebugOption] = ''"}, {"name": "skip_memory_metrics", "val": ": bool = True"}, {"name": "do_train", "val": ": bool = False"}, {"name": "do_eval", "val": ": bool = False"}, {"name": "do_predict", "val": ": bool = False"}, {"name": "resume_from_checkpoint", "val": ": str |无 = 无"}, {"name": "warmup_ratio", "val": ": float |无 = 无"}, {"name": "logging_dir", "val": ": str | None = None"}, {"name": "local_rank", "val": ": int = -1"}, {"name": "model_init_kwargs", "val": ": dict[str, Typing.Any] | None = None"}, {"name": "local_rank", "val": ": int = -1"} STR |无 = 无"}, {"name": "trust_remote_code", "val": ": bool = False"}, {"name": "router_aux_loss_coef", "val": ": float = 0.001"}, {"name": "disable_dropout", "val": ": bool = False"}, {"name": "cast_lm_head_to_fp32", "val": ": bool = False"}, {"name": "num_ Generations", "val": ": int |无 = 8"}, {"name": "num_ Generations_eval", "val": ": int |无 = N一"}, {"name": "max_completion_length", "val": ": int |无 = 256"}，{"name"："ds3_gather_for_ Generation"，"val"："：bool = True"}，{"name"："shuffle_dataset"，"val"："：bool |无 = True"}, {"name": "pad_to_multiple_of", "val": ": int |无 = 无"}, {"name": " Generation_batch_size", "val": ": int |无 = 无"}, {"name": "steps_per_ Generation", "val": ": int |无 = 无"}, {"name": "温度", "val": ": float = 1.0"}, {"name": "top_p", "val": ": float = 1.0"}, {"name": "top_k", "val": ": int = 0"}, {"name": "min_p", "val": ": float |无 = 无"}, {"name": " Generation_kwargs", "val": ": dict |无 = 无"}, {"name": "chat_template_kwargs", "val": ": dict | None = None"}, {"name": "repetition_penalty", "val": ": float = 1.0"}, {"name": "cache_implementation", "val": ": str |无 = 无"}, {"name": "use_vllm", "val": ": bool = False"}, {"name": "vllm_mode", "val": ": str = 'colocate'"}, {"name": "vllm_model_impl", "val": ": str = 'vllm'"}, {"name": "vllm_enable_sleep_mode", “val”：“：bool = False”}，{“name”：“vllm_structed_outputs_regex”，“val”：“：str |无 = 无"}, {"name": "vllm_server_base_url", "val": ": str |无 = 无"}, {"name": "vllm_server_host", "val":": str = '0.0.0.0'"}, {"name": "vllm_server_port", "val": ": int = 8000"}, {"name": "vllm_server_timeout", "val": ": float = 240.0"}, {"name": "vllm_group_port", "val": ": int = 51216"}, {"name": "vllm_gpu_memory_utilization", "val": ": float = 0.3"}, {"name": "vllm_max_model_length", "val": ": int | None = None"}, {"name": "vllm_tensor_parallel_size", "val": ": int = 1"}, {"name": "beta", "val": ": float = 0.0"}, {"name": "num_iterations", "val": ": int = 1"}, {"name": "epsilon", "val": ": float = 0.2"}, {"name": "delta", "val": ": float | None = None"}, {"name": "epsilon_high", "val": ": None = None"}, {"name": "sapo_temp_neg", "val": ": float = 1.05"}, {"name": "sapo_Temperature_pos", "val": ": float = 1.0"}, {"name": "vespo_k_pos", "val": ": float = 2.0"}, {"name": "vespo_lambda_pos", "val": ": float = 3.0"}, {"name": "vespo_k_neg", "val": ": float = 3.0"}, {"name": "vespo_lambda_neg", "val": ": float = 2.0"}, {"name": "importance_sampling_level", "val": ": str = 'token'"}, {"name": "reward_weights", "val": ": list[float] | None = None"}, {"name": "multi_objective_aggregation", "val": ": str = 'sum_then_normalize'"}, {"name": "scale_rewards", "val": ": str = 'group'"}, {"name": "loss_type", "val": ": str = 'dapo'"}, {"name": "mask_truncated_completions", "val": ": bool = False"}, {"name": "sync_ref_model", "val": ": bool = False"}, {"name": "ref_model_mixup_alpha", "val": ": float = 0.6"}, {"name": "ref_model_sync_steps", "val": ": int = 512"}, {"name": "top_entropy_quantile", "val": ": float = 1.0"}, {"name": "entropy_coef", "val": ": float = 0.0"}, {"name": "use_adaptive_entropy", "val": ": bool = False"}, {"name": "entropy_coef_min", "val": ": float = 0.0"}, {"name": "entropy_coef_max", "val": ": float = 1.0"}, {"name": "entropy_coef_delta", "val": ": float = 0.005"}, {"name": "entropy_target", "val": ": float = 0.2"}, {"name": "max_tool_calling_iterations", "val": ": int |无 = 无"}, {"name": "vllm_importance_sampling_ Correction", "val": ": bool = True"}, {"name": "vllm_importance_sampling_mode", "val": ": str = 'sequence_mask'"}, {"name": "vllm_importance_sampling_clip_max", "val": ": float |无 = 3.0"}, {"name": "vllm_importance_sampling_clip_min", "val": ": float |无 = 无"}, {"name": "off_policy_mask_threshold", "val": ": float |无 = 无"}, {"name": "use_bias_ Correction_kl", "val": ": bool = False"}, {"name": "log_complitions", "val": ": bool = False"}, {"name": "log_multimodal", "val": ": bool = True"}, {"name": "num_completions_to_print", "val": ": int |无 = 无"}, {"name": "log_unique_prompts", "val": ": bool = False"}, {"name": "log_completions_hub_repo", "val": ": str |无 = 无"}, {"name": "use_transformers_continuous_batching", "val": ": bool = False"}, {"name": "transformers_continuous_batching_config", "val": ": dict |无 = 无"}, {"name": "use_transformers_paged", "val": ": bool = False"}, {"name": "vllm_importance_sampling_cap", "val": ": float |无 = 无"}]}>
-控制模型和参考模型的参数- **model_init_kwargs** (`str`, `dict[str, Any]`, *可选*) --
-  [from_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) 的关键字参数，在 `model` 时使用
-  [GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer) 的参数以字符串形式提供。
-- **trust_remote_code** (`bool`，*可选*，默认为`False`) --
-  是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至
-  [from_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained) 和
-  [from_pretrained](https://huggingface.co/docs/transformers/v5.14.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)。也适用于奖励模型和奖励标记器负载。
-- **router_aux_loss_coef** (`float`，*可选*，默认为`0.001`) --
-  负载平衡辅助损耗系数。仅在训练混合专家时有效
-  （教育部）模型；对于其他模型，它不执行任何操作。辅助损失被添加到训练损失中
-  重量。设置为 `0.0` 以禁用它。
-- **disable_dropout**（`bool`，*可选*，默认为`False`）--
-  是否在模型中禁用 dropout。这对于使用参考模型进行训练非常有用，因为它可以防止
-  该模型针对同一输入生成不同的对数概率。
-- **cast_lm_head_to_fp32**（`bool`，*可选*，默认为`False`）--
-  是否将策略和参考模型的语言建模头转换为 float32。根据推荐[ScaleRL](https://huggingface.co/papers/2510.13786)食谱。仅当模型支持此标志
-  具有解开的词嵌入和语言建模头层，即模型配置中的`tie_word_embeddings`
-  是假的。
+```python
+从 trl 导入 SFTTrainer
+从 peft 导入 LoraConfig
 
-控制数据预处理的参数
+训练师 = SFTTrainer(
+    ...,
+    peft_config=LoraConfig(),
+）
+```
 
-- **remove_unused_columns** (`bool`，*可选*，默认为`False`) --
-  是否仅保留数据集中`"prompt"`列。如果您使用自定义奖励函数
-  需要除`"prompts"`和`"completions"`之外的任何列，您应该将其保留为`False`。
-- **num_ Generations**（`int`，*可选*，默认为`8`）--
-  每次提示采样的代数。有效批量大小 (num_processes * per_device_batch_size
-  *gradient_accumulation_steps) 必须能被这个值整除。
-- **num_ Generations_eval** （`int` 或 `None`，*可选*）--
-  评估期间采样的代数。这允许在评估期间使用更少的代数
-  节省计算。如果`None`，则使用`num_generations`的值。
-- **max_completion_length**（`int`或`None`，*可选*，默认为`256`）--
-  生成的补全的最大长度。
-- **ds3_gather_for_ Generation**（`bool`，*可选*，默认为`True`）--此设置适用于 DeepSpeed ZeRO-3。如果启用，则会收集策略模型权重以进行生成，
-  提高生成速度。但是，禁用此选项允许训练超出 VRAM 的模型
-  单个 GPU 的容量，尽管代价是生成速度较慢。禁用此选项不兼容
-  与 vLLM 一代。
-- **shuffle_dataset**（`bool`，*可选*，默认为`True`）--
-  是否打乱训练数据集。
-- **pad_to_multiple_of** (`int`，*可选*) --
-  如果设置，提示 id 和完成 id 将被填充为此值的倍数。
+### DoRA: Weight-Decomposed Low-Rank Adaptation
 
-控制生成的参数- ** Generation_batch_size ** （`int`，*可选*）--
-  用于生成的批量大小。如果`None`，则默认为有效训练批量大小：
-  `per_device_train_batch_size * num_processes * steps_per_generation`。换句话说，有一个
-  每个优化步骤都会生成批处理。与`steps_per_generation`互斥。
-- **每代步数**（`int`，*可选*）--
-  每代的步数。如果`None`，则默认为`gradient_accumulation_steps`。互斥
-  与`generation_batch_size`。
-- **温度**（`float`，默认为`1.0`）--
-  取样温度。温度越高，完成的随机性越大。
-- **top_p** (`float`，*可选*，默认为`1.0`) --
-  控制要考虑的顶级令牌的累积概率的浮点数。必须在 (0, 1] 中。设置为
-  `1.0` 考虑所有代币。
-- **top_k** (`int`，*可选*，默认为`0`) --
-  要保留用于 top-k 过滤的最高概率词汇标记的数量。如果`0`，top-k-filtering是
-  禁用并考虑所有令牌。
-- **min_p** (`float`, *可选*) --
-  最小令牌概率，将按最可能令牌的概率进行缩放。它必须是一个
-  值介于 `0.0` 和 `1.0` 之间。典型值在`0.01-0.2`范围内。- ** Generation_kwargs ** （`dict[str, Any]`，*可选*）--
-  要传递给 [GenerationConfig](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/text_generation#transformers.GenerationConfig) 的其他关键字参数（如果使用变压器）或
-  采样完成时的`SamplingParams`（如果使用 vLLM）。这可用于进一步定制
-  生成行为，如设置`suppress_tokens`、`num_beams`等。如果包含冲突的key
-  使用其他生成参数（如`min_p`、`top_p`等），它们将覆盖它们。
-- **chat_template_kwargs** (`dict[str, Any]`，*可选*) --
-  生成补全时传递给 `apply_chat_template` 函数的附加关键字参数。
-- **重复惩罚**（`float`，*可选*，默认为`1.0`）--
-  根据新标记是否出现在提示中以及到目前为止生成的文本中对新标记进行惩罚的浮动。
-  值 > `1.0` 鼓励模型使用新代币，而值 < ⟦T379⟧ encourage the model to repeat
-  tokens.
-- **cache_implementation** (⟦T380⟧, *optional*) --
-  Implementation of the cache method for faster generation when ⟦T381⟧ is set to ⟦T382⟧.
+**📜 Paper**: https://huggingface.co/papers/2402.09353
 
-Parameters that control generation acceleration powered by vLLM
+Weight-Decomposed Low-Rank Adaptation (DoRA) can improve the performance of LoRA, especially at low ranks. DoRA decomposes pre-trained weight into two component: magnitude and direction. Direction is handled by normal LoRA, and magnitude is learnable parameters. TRL integrate DoRA via the [PEFT library](https://huggingface.co/docs/peft/index) and can be easily enable through setting `use_dora=True` to the [LoraConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/lora#peft.LoraConfig).
 
-- **use_vllm** (⟦T383⟧, *optional*, defaults to ⟦T384⟧) --
-  Whether to use vLLM for generating completions. If set to ⟦T385⟧, the trainer will use vLLM for generation
-  instead of the default model.generate(). Requires ⟦T386⟧ to be installed.
-- **vllm_mode** (⟦T387⟧, *optional*, defaults to ⟦T388⟧) --
-  Mode to use for vLLM integration when ⟦T389⟧ is set to ⟦T390⟧. Must be one of ⟦T391⟧ or
-  ⟦T392⟧.
+``` 蟒蛇
+从 peft 导入 LoraConfig
 
-  - ⟦T393⟧: The trainer will send generation requests to a separate vLLM server. Make sure a TRL vLLM
-    server is running (start with ⟦T394⟧).
-  - ⟦T395⟧: vLLM will run in the same process and share the training GPUs. This avoids the need for a
-    separate server but may cause resource contention with training.
-- **vllm_model_impl** (⟦T396⟧, *optional*, defaults to ⟦T397⟧) --
-  Model implementation to use for vLLM. Must be one of ⟦T398⟧ or ⟦T399⟧. ⟦T400⟧: Use
-  the ⟦T401⟧ backend for model implementation. ⟦T402⟧: Use the ⟦T403⟧ library for model
-  implementation.
-- **vllm_structured_outputs_regex** (⟦T404⟧, *optional*) --
-  Regex for vLLM structured outputs. If ⟦T405⟧ (default), structured outputs is disabled.
+配置 = LoraConfig(use_dora=True, ...)
+```
 
-Parameters that control the vLLM server (only used when ⟦T406⟧ is ⟦T407⟧)
+## Reinforce Leave-One-Out
 
-- **vllm_server_base_url** (⟦T408⟧, *optional*) --
-  Base URL for the vLLM server (e.g., ⟦T409⟧). If provided, ⟦T410⟧ and
-  ⟦T411⟧ are ignored.
-- **vllm_server_host** (⟦T412⟧, *optional*, defaults to ⟦T413⟧) --
-  Host of the vLLM server to connect to. Ignored if ⟦T414⟧ is provided.
-- **vllm_server_port** (⟦T415⟧, *optional*, defaults to ⟦T416⟧) --
-  Port of the vLLM server to connect to. Ignored if ⟦T417⟧ is provided.
-- **vllm_server_timeout** (⟦T418⟧, *optional*, defaults to ⟦T419⟧) --
-  Total timeout duration in seconds to wait for the vLLM server to be up. If the server is not up after the
-  timeout, a ⟦T420⟧ is raised.
-- **vllm_group_port** (⟦T421⟧, *optional*, defaults to ⟦T422⟧) --
-  Port number for the weight update group. This is used to communicate with the vLLM server. Unless the port
-  is occupied, there is no need to change it.
+Papers relating to the [RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer)
 
-Parameters that control colocated vLLM execution (only used when ⟦T423⟧ is ⟦T424⟧)
+### Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs
 
-- **vllm_gpu_memory_utilization** (⟦T425⟧, *optional*, defaults to ⟦T426⟧) --
-  Control the GPU memory utilization for vLLM. This setting only applies when ⟦T427⟧ is set to
-  ⟦T428⟧. If you are using ⟦T429⟧, this parameter must be passed separately when
-  launching the vLLM server via the ⟦T430⟧ flag.
-- **vllm_max_model_length** (⟦T431⟧, *optional*) --
-  Context window for vLLM. Set it to at least the maximum prompt length in the dataset plus
-  ⟦T432⟧; if omitted, it is inferred from the model config.
-- **vllm_tensor_parallel_size** (⟦T433⟧, *optional*, defaults to ⟦T434⟧) --
-  Control the tensor parallel size for vLLM. This setting only applies when ⟦T435⟧ is set to
-  ⟦T436⟧. If you are using ⟦T437⟧, this parameter must be passed separately when
-  launching the vLLM server via the ⟦T438⟧ flag.
-- **vllm_enable_sleep_mode** (⟦T439⟧, *optional*, defaults to ⟦T440⟧) --
-  Enable vLLM sleep mode to offload weights/cache during the optimizer step. Keeps GPU memory usage low, but
-  waking the engine adds host–device transfer latency.
+**📜 Paper**: https://huggingface.co/papers/2402.14740
 
-Parameters that control generation acceleration powered by transformers continuous batching
+RLOO is a variant of REINFORCE that reduces variance by using leave-one-out baselines. It computes rewards by comparing each sample against the average of all other samples in the batch, providing more stable gradients than standard REINFORCE. To reproduce the paper's setting, use this configuration:
 
-- **use_transformers_continuous_batching** (⟦T441⟧, *optional*, defaults to ⟦T442⟧) --
-  Whether to use transformers' continuous batching engine for generating completions. Requires
-  ⟦T443⟧.
-- **transformers_continuous_batching_config** (⟦T444⟧, *optional*) --
-  Keyword arguments for ⟦T445⟧.
+```python
+从 trl 导入 RLOOConfig训练参数 = RLOOConfig(
+    per_device_train_batch_size=512, # 论文的 C 节训练细节
+    steps_per_ Generation=2, # 论文的 C 部分训练细节
+    beta=0.03, # 论文的 C 部分训练细节
+    num_ Generations=2, # 不同论文的实验 num_ Generations={2,4}
+    Learning_rate=1e-6, # 论文的 C 部分训练细节
+）
+```
 
-Parameters that control the training
+### REINFORCE++: A Simple and Efficient Approach for Aligning Large Language Models
 
-- **beta** (⟦T446⟧, *optional*, defaults to ⟦T447⟧) --
-  KL coefficient. If ⟦T448⟧ (default), the reference model is not loaded, reducing memory usage and improving
-  training speed. ⟦T745⟧ use a value of ⟦T449⟧.
-- **num_iterations** (⟦T450⟧, *optional*, defaults to ⟦T451⟧) --
-  Number of iterations per batch (denoted as μ in the algorithm).
-- **epsilon** (⟦T452⟧, *optional*, defaults to ⟦T453⟧) --
-  Epsilon value for clipping.
-- **delta** (⟦T454⟧, *optional*) --
-  Enables the upper clipping bound in two-sided GRPO loss when set to a float. If ⟦T455⟧ (default), standard
-  GRPO clipping is used. Recommended to be greater than ⟦T456⟧ when enabled. This method is introduced in
-  the ⟦T746⟧.
-- **epsilon_high** (⟦T457⟧, *optional*) --
-  Upper-bound epsilon value for clipping. If not specified, it defaults to the same value as the lower-bound
-  specified in argument ⟦T458⟧. Paper ⟦T747⟧ recommends ⟦T459⟧.
-  When used with ⟦T460⟧, this corresponds to the ε_max param specified in the ⟦T748⟧ and the recommended value is ⟦T461⟧.
-- **sapo_temperature_neg** (⟦T462⟧, *optional*, defaults to ⟦T463⟧) --
-  Temperature for tokens with non-positive advantage scores used in the ⟦T464⟧ loss function. This parameter
-  is introduced in the ⟦T749⟧.
-- **sapo_temperature_pos** (⟦T465⟧, *optional*, defaults to ⟦T466⟧) --
-  Temperature for tokens with positive advantage scores used in the ⟦T467⟧ loss function. This parameter is
-  introduced in the ⟦T750⟧.
-- **vespo_k_pos** (⟦T468⟧, *optional*, defaults to ⟦T469⟧) --
-  k parameter for positive advantages, it is the power exponent in the VESPO loss. Controls how aggressively
-  we down-weight samples with low importance weights (when the importance sampling ratio < 1).
-- **vespo_lambda_pos** (⟦T470⟧, *optional*, defaults to ⟦T471⟧) --
-  lambda parameter for positive advantages, it is the decay factor in the VESPO loss. Controls how
-  aggressively we down-weight samples with high importance weights (when the importance sampling ratio > 1)。
-- **vespo_k_neg**（`float`，*可选*，默认为`3.0`）--
-  k参数表示负优势，它是VESPO损失的幂指数。控制攻击强度
-  我们降低重要性权重较低的样本的权重（当重要性采样率< 1).
-- **vespo_lambda_neg** (⟦T474⟧, *optional*, defaults to ⟦T475⟧) --
-  lambda parameter for negative advantages, it is the exponential decay factor in the VESPO loss. Controls
-  how aggressively we down-weight samples with high importance weights (when the importance sampling ratio >
-  1）。
-- **重要性采样级别**（`str`，*可选*，默认为`"token"`）--控制是否在`"token"`或`"sequence"`级别计算重要性采样率。 `"token"`
-  保留原始的每个令牌对数概率比（每个令牌一个权重）。 `"sequence"` 平均
-  对有效标记之间的概率比进行对数，以生成每个序列的单个比率。 [GSPO
-  paper](https://huggingface.co/papers/2507.18071) 表明序列级采样通常会产生更多结果
-  稳定的训练并与序列级奖励更好地保持一致。
-- **奖励权重**（`list[float]`，*可选*）--
-  每个奖励函数的权重。必须与奖励函数的数量相匹配。如果`None`，所有奖励都是
-  与重量 `1.0` 同等加权。
-- **多目标聚合**（`str`，*可选*，默认为`"sum_then_normalize"`）--
-  聚合多个奖励函数的方法。支持的值为：- `"sum_then_normalize"`（默认）：首先将每个奖励函数的加权奖励相加，然后应用
-    `scale_rewards`指定的奖励缩放/标准化（有关详细信息，请参阅`scale_rewards`）。
-  - `"normalize_then_sum"`：首先标准化/缩放跨代的每个奖励函数（在每个
-    组），然后使用指定的权重对标准化奖励求和。则总奖励为
-    形成优势时在批次级别标准化。这是论文中建议的方法
-    [GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL
-    Optimization](https://huggingface.co/papers/2601.05242)。
-- **scale_rewards**（`str`或`bool`，*可选*，默认为`"group"`）--
-  指定奖励的扩展策略。支持的值为：
+**📜 Paper**: https://huggingface.co/papers/2501.03262
 
-  - `True` 或 `"group"`（默认）：奖励按每组内的标准差缩放，确保
-    组内的单位方差。
-  - `"batch"`：奖励按照整个批次的标准差进行缩放，如
-    [PPO Lite paper](https://huggingface.co/papers/2508.08221)。
-  - `False` 或 `"none"`：不应用缩放。 [Dr. GRPO
-    paper](https://huggingface.co/papers/2503.20783) 建议不要扩展奖励，因为扩展的依据是
-    标准差引入了问题级别的难度偏差。
-- **loss_type** (`str`，*可选*，默认为`"dapo"`) --
-  指定要使用的损失公式。支持的值为：- `"grpo"`：通过对序列长度进行标准化来聚合令牌级别的损失。不推荐，因为
-    长度偏差——这种方法倾向于更喜欢具有积极优势的较短完成和较长的完成
-    具有负面优势。
-  - `"dr_grpo"`：通过使用全局常量标准化来聚合代币级别的损失。这个方法是
-    在[Dr. GRPO paper](https://huggingface.co/papers/2503.20783)中引入以消除长度偏差。
-    常数的值对应于`max_completion_length`。
-  - `"dapo"`（默认）：通过标准化中的活跃代币数量来聚合代币级别的损失
-    全球累计批次。该方法在[DAPO
-    paper](https://huggingface.co/papers/2503.14476)中引入，以消除长度偏差。
-  - `"bnpo"`：通过本地活跃代币数量标准化来聚合代币级别的损失
-    批次。请注意，标准化仅在本地批次上执行，因此结果可能略有不同
-    尽管有效批量大小恒定，但仍取决于本地批量大小。使用时
-    `per_device_train_batch_size==1`，损失相当于GRPO损失。
-  - `"cispo"`：剪辑重要性采样权重，而不是优势缩放重要性权重。这然后将剪裁后的权重乘以优势和策略模型的对数概率。个人代币
-    通过对全局累计批次中的活跃代币数量进行标准化来汇总损失。
-    该方法是在[MiniMax-M1 paper](https://huggingface.co/papers/2506.13585)中引入的。
-  - `"sapo"`：软自适应策略优化损失，如[Soft Adaptive Policy Optimization
-    paper](https://huggingface.co/papers/2511.20347)中介绍。用平滑的、
-    温度控制门，自适应地减弱离策略更新，同时保留有用的
-    学习信号。
-  - `"luspo"`：长度无偏序列策略优化损失。缩放每个序列的序列级损失
-    序列的长度损失。这是 GSPO 的修改，需要
-    `importance_sampling_level="sequence"`。在[LUSPO
-    paper](https://huggingface.co/papers/2602.05261)中引入。
-  - `"vespo"`：变分序列级软策略优化。用平滑的、
-    非对称伽玛加权函数直接应用于序列级重要性权重。引入于
-    [VESPO paper](https://huggingface.co/papers/2602.10693)。
-- **mask_truncated_completions**（`bool`，*可选*，默认为`False`）--
-  启用后，截断的完成将被排除在损失计算之外，从而防止它们被错误地惩罚并在训练期间引入噪音。根据
-  [DAPO](https://huggingface.co/papers/2503.14476)论文，这是训练稳定性的一个很好的实践。
-- **sync_ref_model**（`bool`，*可选*，默认为`False`）--
-  是否每`ref_model_sync_steps`步同步参考模型与活动模型，使用
-  `ref_model_mixup_alpha` 参数。这种同步源于
-  [TR-DPO](https://huggingface.co/papers/2404.09656)纸。
-- **ref_model_mixup_alpha** (`float`，*可选*，默认为`0.6`) --
-  [TR-DPO](https://huggingface.co/papers/2404.09656) 论文中的 α 参数，用于控制混合
-  更新期间当前策略和之前的参考策略之间的差异。参考政策是
-  根据等式更新：`π_ref = α * π_θ + (1 - α) * π_ref_prev`。要使用此参数，您
-  必须设置`sync_ref_model=True`。
-- **ref_model_sync_steps**（`int`，*可选*，默认为`512`）--
-  [TR-DPO](https://huggingface.co/papers/2404.09656) 论文中的 τ 参数，它决定了如何
-  当前策略经常与参考策略同步。要使用此参数，您必须
-  设置`sync_ref_model=True`。
-- **top_entropy_quantile** (`float`，*可选*，默认为`1.0`) --
-  来自 [Beyond the 80/20 Rule](https://huggingface.co/papers/2506.01939) 的 ρ 参数。保留在政策中
-  损失项仅是每个序列的概率分布熵的标记的 top-ρ 分位数定位，提高业绩。范围：`[0.0-1.0]`。 `0.0` 的值会掩盖除最高熵标记之外的所有标记；
-  `1.0` 保留所有令牌。论文推荐值为`0.2`。如果与使用
-  `mask_truncated_completions=True`，仅考虑来自非截断完成的标记。
-- **entropy_coef** (`float`，*可选*，默认为`0.0`) --
-  损失中熵正则化项的系数。正值会增加熵奖励
-  通过防止政策崩溃到接近确定性的输出来鼓励探索。奖金是
-  无论`loss_type`如何，始终是每个令牌的平均熵；它不会重新调整以匹配损失类型
-  政策正常化，因此`entropy_coef`对于每种损失类型都有相同的含义。当
-  `use_adaptive_entropy=True`，它作为初始系数，并在每个优化器步骤中更新。
-  设置为 `0.0`（默认）时无效。
-- **use_adaptive_entropy**（`bool`，*可选*，默认为`False`）--
-  是否使用自适应熵控制，介绍于
-  [Skywork-OR1](https://huggingface.co/papers/2505.22312)。启用后，熵系数
-  `entropy_coef` 会在每个优化器步骤中更新：当当前
-  熵低于`entropy_target`，否则递减。该系数仅适用于熵等于或低于`entropy_target`。
-- **entropy_coef_min** (`float`，*可选*，默认为`0.0`) --
-  使用自适应熵控制时熵系数的下界。
-- **entropy_coef_max** (`float`，*可选*，默认为`1.0`) --
-  使用自适应熵控制时熵系数的上限。
-- **entropy_coef_delta** (`float`，*可选*，默认为`0.005`) --
-  在自适应熵控制期间调整每个优化器步骤的熵系数的步长。
-- **entropy_target**（`float`，*可选*，默认为`0.2`）--
-  自适应熵控制使用的目标平均每个令牌熵（以 nat 为单位）。系数仅为
-  当当前熵降至或低于该值时应用。通过相同的令牌集进行测量
-  策略损失：默认情况下所有完成令牌，或仅高熵子集
-  `top_entropy_quantile < 1.0`。典型的语言模型的每个标记的熵在 2-10 范围内
-  nats，因此`0.2`的默认值几乎不会触发正则化（仅在接近完全熵的情况下）
-  崩溃）；将其设置为接近您在训练早期观察到的熵（记录为 `entropy`指标），因此奖金在政策崩溃之前参与（并在以下情况下考虑代币子集）
-  使用`top_entropy_quantile`）。
-- **max_tool_calling_iterations**（`int`，*可选*）--
-  训练代理时工具调用的最大轮次。如果`None`，则没有限制和代数
-  当模型在没有工具调用的情况下生成响应转弯或总响应长度达到
-  `max_model_length`。
-- **vllm_importance_sampling_ Correction**（`bool`，*可选*，默认为`True`）--
-  是否应用重要性采样 (IS) 来纠正 vLLM 完成日志概率和 vLLM 完成日志概率之间的不匹配
-  重新计算训练日志概率。如果设置为`False`，则不应用任何 IS，无论
-  `vllm_importance_sampling_mode`。当`True`时，所选模式决定如何计算 IS 比率
-  并受到约束。
-- **vllm_importance_sampling_mode**（`str`，*可选*，默认为`"sequence_mask"`）--
-  指定当`vllm_importance_sampling_correction=True`时如何执行重要性采样。可能
-  值为：- `"token_truncate"`：令牌级截断 IS（默认）。每个代币的比率被剪裁为
-  [C_最小值，C_最大值]。
-  - `"token_mask"`：令牌级屏蔽IS。 [C_min, C_max] 之外的每个代币比率设置为零。
-  - `"sequence_truncate"`：序列级截断 IS。单个序列比率被剪辑为
-  [C_min, C_max] 并应用于序列中的所有标记。
-  - `"sequence_mask"`：序列级屏蔽IS。比率超出 [C_min, C_max] 的序列被屏蔽
-  出来。
-- **vllm_importance_sampling_clip_max**（`float`，*可选*，默认为`3.0`）--
-  `vllm_importance_sampling_mode` 使用的重要性采样上限 C_max。对于 `*_truncate` 模式，
-  重要性比率在 C_max 处从上方剪裁。对于`*_mask`模式，大于C_max的比率设置为
-  零。
-- **vllm_importance_sampling_clip_min**（`float`，*可选*）--
-  `vllm_importance_sampling_mode` 使用的重要性采样下限 C_min。对于 `*_truncate` 模式，
-  比率在 C_min 处从下方剪裁。对于 `*_mask` 模式，低于 C_min 的比率设置为零。要严格
-  掩模比率低于 C_min，无上限，设置 `vllm_importance_sampling_clip_max=None`。
-- **off_policy_mask_threshold**（`float`，*可选*）--
-  离策略序列屏蔽的阈值。如果`None`，则禁用离策略序列屏蔽。设置后，具有负面优势和高 KL 散度的序列被屏蔽以稳定训练。这个
-  参数对应于[DeepSeek-V3.2
-  paper](https://huggingface.co/papers/2512.02556)公式9中的`delta`阈值。它期望一个正值（例如 0.5）。
-- **use_bias_ Correction_kl** （`bool`，*可选*，默认为`False`）--
-  是否使用具有重要性采样校正的无偏 KL 散度估计器。这纠正了
-  KL 散度通过乘以重要性采样率来估计。这在
-  [DeepSeek-V3.2 paper](https://huggingface.co/papers/2512.02556)。
+REINFORCE++ is an enhanced variant of the classical REINFORCE algorithm that incorporates key optimization techniques from PPO while eliminating the need for a critic network. It achieves simplicity, enhanced training stability, and reduced computational overhead through global advantage normalization across the entire batch. To approximate the paper's setting with the [RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer), use this configuration:
 
-控制日志记录的参数- **log_completions**（`bool`，*可选*，默认为`False`）--
-  是否每 `logging_steps` 步骤记录（提示、完成）对的样本。如果安装了`rich`，
-  它打印样本。如果启用了 `wandb` 和/或 `trackio` 日志记录，则会将其记录到 `wandb` 和/或
-  `trackio`。
-- **log_multimodal**（`bool`，*可选*，默认为`True`）--
-  是否将多模式内容（图像、视频等）与完成情况一起记录。禁用此功能可以减少
-  使用高分辨率多模式数据时的日志大小。
-- **num_completions_to_print** (`int`，*可选*) --
-  使用 `rich` 打印的完成数。如果`None`，则记录所有完成情况。
-- **log_unique_prompts**（`bool`，*可选*，默认为`False`）--
-  是否记录独特的提示。如果`True`，则仅记录唯一的提示。如果`False`，所有提示都是
-  已记录。
-- **log_completions_hub_repo**（`str`，*可选*）--
-  Hugging Face Hub 存储库以保存完成情况。应该是一个完整的存储库名称，例如
-  `'username/reponame'` 或 `'orgname/reponame'`，或者只是 `'reponame'` 在这种情况下，存储库将是
-  在当前登录的 Hugging Face 用户的命名空间中创建。请注意，该存储库将是公开的除非您设置 `hub_private_repo=True` 或您的组织默认创建私有存储库。”
+```python
+从 trl 导入 RLOOConfig
 
-已弃用的参数
+训练参数 = RLOOConfig(
+    Normalize_advantages=True, # 全局优势标准化，REINFORCE++的核心
+）
+```
 
-- **use_transformers_paged** --
+## Odds Ratio Preference Optimization
 
-  
+Papers relating to the [experimental.orpo.ORPOTrainer](/docs/trl/v1.20.0/en/orpo_trainer#trl.experimental.orpo.ORPOTrainer)
 
-  参数 `use_transformers_paged` 已弃用，并将在 v2.0.0 版本中删除。使用
-  `use_transformers_continuous_batching` 代替。
+### ORPO: Monolithic Preference Optimization without Reference Model
 
-  
+**📜 Paper**: https://huggingface.co/papers/2403.07691
 
-- **vllm_importance_sampling_cap** --
+The introduction of a reference model-free monolithic odds ratio preference optimization algorithm (ORPO) enhances preference alignment during supervised fine-tuning, surpassing larger models in key evaluations. To reproduce the paper's setting, use this configuration:
 
-  
+```蟒蛇
+从 trl.experimental.orpo 导入 ORPOConfig
 
-  参数 `vllm_importance_sampling_cap` 已弃用，并将在 v2.0.0 中删除。使用
-  `vllm_importance_sampling_clip_max` 代替。
+训练参数 = ORPOConfig(
+    beta=0.1, # λ 优势比损失权重（论文表7，Mistral-ORPO-β）
+    Learning_rate=5e-6, # 学习率（论文附录C）
+    lr_scheduler_type="inverse_sqrt", # 调度程序（论文附录C）
+    num_train_epochs=5, # 论文附录C
+    Warmup_steps=200, # 热身步骤（论文附录C）
+    per_device_train_batch_size=8, # 批量大小（论文附录C）
+）
+```
 
-  
+## Contrastive Preference Optimization
 
-[GRPOTrainer](/docs/trl/v1.9.2/en/gspo_token#trl.GRPOTrainer) 的配置类。
+Papers relating to the [experimental.cpo.CPOTrainer](/docs/trl/v1.20.0/en/cpo_trainer#trl.experimental.cpo.CPOTrainer)
 
-此类仅包含特定于 GRPO 训练的参数。有关训练参数的完整列表，
-请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/trainer#transformers.TrainingArguments)文档。请注意，此类中的默认值可能
-与[TrainingArguments](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/trainer#transformers.TrainingArguments)中的不同。
+### Contrastive Preference Optimization: Pushing the Boundaries of LLM Performance in Machine Translation
 
-使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.14.1/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以把这个类变成
-[argparse](https://docs.python.org/3/library/argparse#module-argparse) 可以在
-命令行。
+**📜 Paper**: https://huggingface.co/papers/2401.08417
 
-> [!注意]
-> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.14.1/en/main_classes/trainer#transformers.TrainingArguments)不同：
-> - `logging_steps`：默认为`10`，而不是`500`。
-> - `gradient_checkpointing`：默认为`True`，而不是`False`。
-> - `bf16`：如果未设置`fp16`，则默认为`True`，而不是`False`。
-> - `learning_rate`：默认为`1e-6`，而不是`5e-5`。
+Introduces Contrastive Preference Optimization (CPO), a preference-based method for machine translation that trains models to avoid adequate-but-imperfect translations instead of mimicking references as in SFT. The paper analyzes limitations of SFT on MT (including reference quality issues) and shows that applying CPO to ALMA with only 22K parallel sentences yields ALMA-R, which matches or exceeds WMT competition winners and GPT-4 on WMT'21–WMT'23. Used in TRL via [experimental.cpo.CPOTrainer](/docs/trl/v1.20.0/en/cpo_trainer#trl.experimental.cpo.CPOTrainer). To reproduce the paper's setting, use this configuration:
 
-### 异步GRPO
-https://huggingface.co/docs/trl/v1.9.2/async_grpo_trainer.md
+```python
+从 trl.experimental.cpo 导入 CPOConfig训练参数 = CPOConfig(
+    loss_type="sigmoid", # 偏好学习损失（论文第 3 节）
+    cpo_alpha=1.0, # NLL 正则化器权重（论文第 3 节）
+    beta=0.1, # β温度（论文第4.2节）
+    Learning_rate=1e-4, # 学习率（官方代码）
+    lr_scheduler_type="inverse_sqrt", # 调度器（官方代码）
+    num_train_epochs=1, # 论文第4.2节
+    Warmup_ratio=0.01, # 预热比率（论文第4.2节）
+    max_length=512, # 最大序列长度（论文第 4.2 节）
+）
+```
+
+### SimPO: Simple Preference Optimization with a Reference-Free Reward
+
+**📜 Paper**: https://huggingface.co/papers/2405.14734
+
+SimPO is a simpler yet more effective preference optimization approach that uses the average log probability of a sequence as the implicit reward, eliminating the need for a reference model. It introduces a target reward margin to the Bradley-Terry objective to encourage a larger margin between winning and losing responses. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl.experimental.cpo 导入 CPOConfig
+
+训练参数 = CPOConfig(
+    loss_type="simpo", # SimPO 损失（论文第 3 节）
+    cpo_alpha=0.0, # SimPO 没有 BC 正则化器
+    beta=2.5, # 论文附录B中的β
+    simpo_gamma=1.375, # γ目标奖励裕度，来自论文附录B中的γ/β=0.55
+    Learning_rate=1e-6, # 论文附录B中的学习率
+    num_train_epochs=1, # 论文附录B
+）
+```
+
+### AlphaPO -- Reward shape matters for LLM alignment
+
+**📜 Paper**: https://huggingface.co/papers/2501.03884
+
+AlphaPO is a new Direct Alignment Algorithms (DAAs) method that leverages an alpha-parameter to help change the shape of the reward function beyond the standard log reward. AlphaPO helps maintain fine-grained control over likelihood displacement and over-optimization. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl.experimental.cpo 导入 CPOConfig# 来自论文表 3 的 Mistral-Instruct
+训练参数 = CPOConfig(
+    loss_type =“阿尔法波”，
+    α=0.25，
+    贝塔=2.5，
+    simpo_gamma=0.1,
+    学习率=7e-7,
+    ...
+）
+```
+
+## Triple Preference Optimization
+
+### Triple Preference Optimization: Achieving Better Alignment using a Single Step Optimization
+
+**📜 Paper**: https://huggingface.co/papers/2405.16681
+
+Introduces Triple Preference Optimization (TPO), a preference learning method that aligns an LLM with three responses per prompt — a gold (`reference`) completion, a preferred (`chosen`) completion and a dispreferred (`rejected`) completion — in a single optimization step. TPO combines a contrastive objective on the (chosen, rejected) pair with a supervised NLL term on the gold response, removing the need for a separate SFT stage and the reference model used in DPO. TRL shipped an implementation as `TPOTrainer` up to v1.16; it is no longer part of the library and remains available in the git history.
+
+## Nash Learning from Human Feedback
+
+### Nash Learning from Human Feedback
+
+**📜 Paper**: https://huggingface.co/papers/2312.00886
+
+Introduces Nash-MD, an alternative to standard RLHF that learns a preference model conditioned on two inputs and finds a policy at the Nash equilibrium. Instead of optimizing against a reward model, Nash-MD produces policies that consistently generate responses preferred over those of any competing policy. The algorithm is based on mirror descent principles. TRL shipped an implementation as `NashMDTrainer` up to v1.13; it is no longer part of the library and remains available in the git history.
+
+## Reward Modeling
+
+Papers relating to the [RewardTrainer](/docs/trl/v1.20.0/en/reward_trainer#trl.RewardTrainer)
+
+### Helping or Herding? Reward Model Ensembles Mitigate but do not Eliminate Reward Hacking
+
+**📜 Paper**: https://huggingface.co/papers/2312.09244
+
+This paper proposed an auxiliary loss function designed to directly learn a centered reward model. This auxiliary loss minimizes the squared sum of the rewards, encouraging the model to naturally produce mean-zero outputs and thereby resolving the issue of underdetermination.
+
+$$
+\mathcal{L}(\theta) = - \mathbb{E}_{(x,y^+,y^-) \sim \mathcal{D}} \left[ \log \sigma(r_\theta(x, y^+) - r_\theta(x, y^-)) \textcolor{red}{- \eta \cdot (r_\theta(x, y^+) + r_\theta(x, y^-))^2} \right].
+$$
+
+To use this auxiliary loss with [RewardTrainer](/docs/trl/v1.20.0/en/reward_trainer#trl.RewardTrainer), you can use the `center_rewards_coefficient` argument in [RewardConfig](/docs/trl/v1.20.0/en/reward_trainer#trl.RewardConfig) as follows:
+
+```python
+从 trl 导入 RewardConfig
+
+训练参数 = RewardConfig(
+    center_rewards_coefficient=0.01, # 论文中的 η
+    ...
+）
+```
+
+### Llama 2: Open Foundation and Fine-Tuned Chat Models
+
+**📜 Paper**: https://huggingface.co/papers/2307.09288
+
+In this paper, the authors propose to leverage their preference ratings being decomposed as a scale of four points (e.g., _significantly better_) to provide more informative feedback to the reward model. This is done by adding a margin to the loss function, which encourages the reward model to assign larger gaps in scores for pairs with higher preference ratings.
+
+$$
+\mathcal{L}(\theta) = - \mathbb{E}_{(x,y^+,y^-,\textcolor{red}{m}) \sim \mathcal{D}} \left[ \log \sigma(r_\theta(x, y^+) - r_\theta(x, y^-) \textcolor{red}{- m}) \right].
+$$
+
+You can add a margin to the loss by adding a `margin` column to the dataset. The following example shows how to set up a the "Margin Small" setting of the paper.
+
+```python
+def add_margin（示例）：
+    利润偏好 = {
+        “明显更好”：1.0，
+        “更好”：2.0/3.0，
+        “稍微好一点”：1.0/3.0，
+        “好一点/不确定”：0.0，
+    }
+    返回 {“margin”：preference_to_margin[example[“preference_label”]]}
+
+数据集 = dataset.map(add_margin)
+```
+
+## Online Direct Preference Optimization
+
+Papers relating to the [experimental.online_dpo.OnlineDPOTrainer](/docs/trl/v1.20.0/en/online_dpo_trainer#trl.experimental.online_dpo.OnlineDPOTrainer)
+
+### Direct Language Model Alignment from Online AI Feedback
+
+**📜 Paper**: https://huggingface.co/papers/2402.04792
+
+Online DPO improves direct alignment from preferences methods by providing real-time feedback from a model, outperforming both DPO and PPO methods.
+
+To use Online DPO, you can use the [experimental.online_dpo.OnlineDPOTrainer](/docs/trl/v1.20.0/en/online_dpo_trainer#trl.experimental.online_dpo.OnlineDPOTrainer).
+
+### Exploratory Preference Optimization: Harnessing Implicit Q*-Approximation for Sample-Efficient RLHF
+
+**📜 Paper**: https://huggingface.co/papers/2405.21046
+
+XPO augments the DPO objective with a novel and principled exploration bonus, empowering the algorithm to explore outside the support of the initial model and human feedback data. It is a one-line change to online DPO that is provably sample-efficient and converges to a near-optimal language model policy. TRL shipped an implementation as `XPOTrainer` up to v1.13; it is no longer part of the library and remains available in the git history.
+
+## Distillation
+
+Papers relating to training a student model with the help of a teacher model.
+
+### On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes
+
+**📜 Paper**: https://huggingface.co/papers/2306.13649
+
+Introduces Generalized Knowledge Distillation (GKD), which addresses distribution mismatch in KD for auto-regressive models by training the student on its own generated outputs with teacher feedback, instead of a fixed set of sequences. GKD supports flexible loss functions (e.g. beyond KL when the student cannot match the teacher) and integrates with RL fine-tuning (RLHF). The paper reports results on summarization, translation, arithmetic reasoning, and instruction-tuning. Used in TRL via [experimental.gkd.GKDTrainer](/docs/trl/v1.20.0/en/gkd_trainer#trl.experimental.gkd.GKDTrainer), which exposes the paper's on/off-policy mixing (`lmbda`). [DistillationTrainer](/docs/trl/v1.20.0/en/distillation_trainer#trl.DistillationTrainer) implements the same generalized-JSD objective for the always-on-policy case. To reproduce the paper's setting, use this configuration:
+
+```python
+从 trl.experimental.gkd 导入 GKDConfig# XSum汇总任务（论文表A.1）
+训练参数 = GKDConfig(
+    lmbda=0.5, # λ 学生数据分数（论文第 3 节）
+    beta=0.5, # β 广义 JSD 插值，0=KL，1=反向 KL（论文第 3 节）
+    temp=1.0, # 学生训练温度（论文附录A）
+    max_steps=40000, # 训练步数（论文表A.1）
+    Learning_rate=3e-4, # 学习率（论文表A.1）
+    per_device_train_batch_size=32, # 批量大小（论文表A.1）
+    Warmup_steps=2000, # 预热步骤（论文表A.1）
+    max_new_tokens=64, # 最大输出tokens（论文表A.1）
+）
+```
+
+### MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training
+
+**📜 Paper**: https://huggingface.co/papers/2606.30406
+
+Structures post-training as three stages: general SFT, independent per-domain RL training of one expert per domain (e.g. verifiable-answer RL for math, sandboxed agent RL for software engineering), and a final MOPD stage that fuses the frozen domain experts into a single unified student. In that final stage, the student generates a trajectory per prompt, each trajectory is dispatched to its corresponding domain teacher (never averaged or ensembled across teachers), and the student is updated by minimizing the per-token reverse KL against that one teacher's distribution along the trajectory. Used in TRL via [experimental.async_distillation.AsyncDistillationTrainer](/docs/trl/v1.20.0/en/async_distillation_trainer#trl.experimental.async_distillation.AsyncDistillationTrainer) (more than one entry in `teacher_server_urls`) and [DistillationTrainer](/docs/trl/v1.20.0/en/distillation_trainer#trl.DistillationTrainer) (a mapping of teachers as `teacher_model`, see [Multiple teachers](distillation_trainer#multiple-teachers)), which implement this third, fusion stage, with each row's `teacher_id` column selecting which (already-trained) teacher scores it. Use `beta=1.0` to match the paper's reverse-KL objective.
+
+### On the Position Bias of On-Policy Distillation
+
+**📜 Paper**: https://huggingface.co/papers/2606.22600
+
+Introduces Importance-Weighted On-Policy Distillation (IW-OPD), which addresses the position bias in OPD by reweighting sampled-token distillation updates according to accumulated teacher-student prefix discrepancy. Early tokens keep larger weights, while later tokens after high drift are downweighted. Used in TRL via [experimental.iw_opd.IWOPDTrainer](/docs/trl/v1.20.0/en/iw_opd_trainer#trl.experimental.iw_opd.IWOPDTrainer) with `distillation_objective="iw_opd"`.
+
+The paper optimizes IW-OPD with a clipped policy-gradient setup (verl) and vLLM rollouts. `IWOPDTrainer` exposes the matching distillation and rollout settings below; policy-optimization settings from the paper such as clipping range `0.2`, dual-clip constant `3.0`, inner PPO epochs, entropy coefficient, KL reward penalty, auxiliary KL, and rollout importance correction are not `IWOPDConfig` parameters.
+
+```python
+从 trl.experimental.iw_opd 导入 IWOPDConfig# 论文的表 6 和算法 1，映射到可用的 IWOPDConfig。
+训练参数 = IWOPDConfig(
+    蒸馏目标=“iw_opd”，
+    iw_opd_gamma=0.5, # γ放大，算法1和附录C.3
+    lmbda=1.0, # 完全符合策略的部署
+    Learning_rate=1e-5, # 表 6
+    per_device_train_batch_size=1, # 表 6 使用每个 GPU 的 PPO 微批量大小 1
+    gradient_accumulation_steps=32, # 使用 32 个 GPU，这给出了论文的 1024 个提示批次
+    num_ Generations=1, # 表 6 每个提示的推出示例
+    temp=1.0, # 表6 训练解码温度
+    top_p=1.0, # 表6 训练解码top-p
+    max_prompt_length=2048, # 表 6
+    max_completion_length=16384, # 表 6
+    Warmup_ratio=0.0, # 表 6
+    use_vllm=True, # 表 6 使用 vLLM 部署
+    vllm_sync_Frequency=1, # 每次更新后刷新推出策略
+    save_steps=10, # 表6 检查点频率
+    eval_steps=10, # 表6 验证频率
+）
+```
+
+### On-Policy Distillation
+
+**📰 Blog**: https://thinkingmachines.ai/blog/on-policy-distillation/
+
+On-Policy Distillation involves a student model generating rollouts for each batch of training data. We subsequently obtain the probability distributions for each token of the rollouts from both the student and teacher models. The student model is then optimized to minimize the negative Kullback-Leibler (KL) divergence between its own token distributions and those of the teacher model.
+
+| Method                  | Sampling   | Reward signal |
+|-------------------------|------------|---------------|
+| Supervised finetuning   | off-policy | dense         |
+| Reinforcement learning  | on-policy  | sparse        |
+| On-policy distillation  | on-policy  | dense         |
+
+On-Policy Distillation has been shown to outperform SFT, GRPO and can be used to restore generalization capabilities lost during SFT.
+
+Additionally on-policy distillation is more compute efficient and is less prone to overfitting when trained with limited data.
+
+To train a model with on-policy distillation using TRL, you can use the following configuration, with the [DistillationTrainer](/docs/trl/v1.20.0/en/distillation_trainer#trl.DistillationTrainer) and [DistillationConfig](/docs/trl/v1.20.0/en/distillation_trainer#trl.DistillationConfig):
+
+```python
+从 trl 导入 DistillationConfig训练参数 = DistillationConfig(
+    beta=1.0, # 确保reverse-kl作为损失函数
+    Teacher_model_name_or_path="teacher-model", # 指定教师模型
+）
+```
+
+Alternatively, you can use the [experimental.gkd.GKDTrainer](/docs/trl/v1.20.0/en/gkd_trainer#trl.experimental.gkd.GKDTrainer) and [experimental.gkd.GKDConfig](/docs/trl/v1.20.0/en/gkd_trainer#trl.experimental.gkd.GKDConfig):
+
+```python
+从 trl.experimental.gkd 导入 GKDConfig
+
+训练参数 = GKDConfig(
+    lmbda=1.0, # 学生为所有批次制作卷展
+    beta=1.0, # 确保reverse-kl作为损失函数
+    Teacher_model_name_or_path="teacher-model", # 指定教师模型
+）
+```
+
+You can also use [experimental.gold.GOLDTrainer](/docs/trl/v1.20.0/en/gold_trainer#trl.experimental.gold.GOLDTrainer) for on-policy distillation; see [Unlocking On-Policy Distillation for Any Model Family](#unlocking-on-policy-distillation-for-any-model-family).
+
+### Unlocking On-Policy Distillation for Any Model Family
+
+**🌐 Project**: https://huggingface.co/spaces/HuggingFaceH4/general-on-policy-logit-distillation
+
+Introduces General Online Logit Distillation (GOLD), which extends on-policy distillation to student/teacher pairs with different tokenizers and model families. GOLD aligns textual spans across tokenizers and can apply Universal Logit Distillation (ULD) so completion tokens are not dropped. Used in TRL via [experimental.gold.GOLDTrainer](/docs/trl/v1.20.0/en/gold_trainer#trl.experimental.gold.GOLDTrainer).
+
+```蟒蛇
+从 trl.experimental.gold 导入 GOLDConfig训练参数 = GOLDConfig(
+    lmbda=1.0, # 学生为所有批次制作卷展
+    beta=1.0, # 确保reverse-kl作为损失函数
+    use_uld_loss=True, # 跨分词器对的通用 Logit 蒸馏
+）
+```
+
+### X-Token: Projection-Guided Cross-Tokenizer Knowledge Distillation
+
+**📜 Paper**: https://huggingface.co/papers/2605.21699
+
+X-Token extends the GOLD distillation framework to student-teacher pairs that **do not share a tokenizer**. It is an **off-policy** method (`lmbda=0`): the dataset provides the completion text, both student and teacher run forward passes on that text, and the cross-tokenizer KD loss is computed between their logits. No on-policy student rollouts are needed. A precomputed sparse projection matrix W ∈ ℝ^{V_s × V_t} maps each student token to the teacher tokens it most plausibly corresponds to, projecting the student distribution into the teacher vocab space so the two can be compared directly. Used in TRL via [experimental.gold.GOLDTrainer](/docs/trl/v1.20.0/en/gold_trainer#trl.experimental.gold.GOLDTrainer) with `xtoken_loss_type="p_kl"` or `"h_kl"`.
+
+Two loss formulations are provided:
+
+| Variant | `xtoken_loss_type` | Description |
+|---------|-------------------|-------------|
+| P-KL | `"p_kl"` | Projects the full student distribution into teacher vocab via W and computes forward KL on a global top-k subset. Implements Eq. (4) of the paper. |
+| H-KL | `"h_kl"` | Hybrid: forward KL on renormalized distributions over a relaxed common set (top-1 projection weight ≥ 0.6) and sorted-L1 on uncommon tokens. Implements Eq. (3) with the mapping from Eq. (5). |
+
+As in the reference implementation, H-KL slices the full-vocabulary log-probabilities to the common set and P-KL averages the teacher log-probabilities over each span without renormalizing, so the KD term can be negative. CE and KD use separate token and aligned-span counts over each accumulation window. Dynamic CE/KD balancing and P-KL top-k selection are computed per microbatch.
+
+This implementation uses a frozen projection matrix. The paper also jointly learns the matrix for P-KL; that variant is not implemented here.
+
+First build the projection matrix with the prep scripts in `examples/xtoken/`. Step 1 re-tokenizes the student vocab with the teacher tokenizer; the optional `--runtime-top-k` flag then sorts and trims the matrix in one go (equivalent to running `sort_and_cut_projection_matrix.py` afterwards):
+
+```bash
+python 示例/xtoken/build_projection_matrix.py \
+    --student-model meta-llama/Llama-3.2-1B-Instruct \
+    --教师模型 Qwen/Qwen3-4B \
+    --运行时-top-k 4 \
+    --output-dir cross_tokenizer_data
+```
+
+Then train with the example script (off-policy, no vLLM needed):
+
+```bash
+python 示例/xtoken/xtoken.py \
+    --model_name_or_path meta-llama/Llama-3.2-1B-指示 \
+    --teacher_model_name_or_path Qwen/Qwen3-4B \
+    --dataset_name trl-lib/chatbot_arena_completions \
+    --xtoken_loss_type p_kl \
+    --xtoken_projection_matrix_path cross_tokenizer_data/projection_map_Llama-3.2_to_Qwen3_multitoken_top_32_double_special_top4.pt \
+    --lmbda 0.0
+```
+
+or pass the path to [experimental.gold.GOLDConfig](/docs/trl/v1.20.0/en/gold_trainer#trl.experimental.gold.GOLDConfig) directly:
+
+```python
+从 trl.experimental.gold 导入 GOLDConfig配置=黄金配置（
+    lmbda=0.0, #“离策略知识蒸馏”
+    xtoken_Temperature=1.0, #“温度τ=1.0”
+    xtoken_dynamic_scaling=True, # 等式(7)：停止梯度CE/KD平衡
+    xtoken_loss_type =“p_kl”，
+    xtoken_projection_matrix_path="cross_tokenizer_data/projection_map_Llama-3.2_to_Qwen3_multitoken_top_32_double_special_top4.pt",
+    Teacher_tokenizer_name_or_path="Qwen/Qwen3-4B",
+）
+```
+
+### Knowledge Distillation of Large Language Models
+
+**📜 Paper**: https://huggingface.co/papers/2306.08543
+
+MiniLLM is the first on-policy knowledge distillation method, which minimizes the sequence-level reverse KLD between the teacher and the student model and is optimized by reinforcement learning.
+
+It is a generalized version of [Think Machine Lab's On-Policy Distillation](https://thinkingmachines.ai/blog/on-policy-distillation/), with the option to add distribution-level single-step distillation signals (like GKD when `beta=1`) and long-context reverse KLD signals.
+
+TRL shipped an implementation as `MiniLLMTrainer` up to v1.14; it is no longer part of the library and remains available in the git history.
+
+### Reinforcement Learning via Self-Distillation
+
+**📜 Paper**: https://huggingface.co/papers/2601.20802
+
+Self-Distillation Policy Optimization (SDPO) enhances reinforcement learning with verifiable rewards by converting rich textual feedback (e.g., runtime errors, judge evaluations) into a dense learning signal without any external teacher or explicit reward model. SDPO treats the current model conditioned on feedback as a self-teacher and distills its feedback-informed next-token predictions back into the policy. Notably, SDPO also outperforms baselines in standard RLVR environments that only return scalar feedback by using successful rollouts as implicit feedback for failed attempts.
+
+```python
+从 trl.experimental.sdpo 导入 SDPOConfig、SDPOTrainer训练参数 = SDPOConfig(
+    distillation_alpha=0.5, # Jensen-Shannon 散度（推荐）
+    distillation_mode="topk_logits", # 显式选择top-K logit蒸馏
+    distillation_topk=100, # top-K logit 蒸馏所需
+    蒸馏_is_clip=2.0, # 重要性采样裁剪
+    stillation_weight=1.0, # 凸权重：(1-w)*policy + w*distillation; 1.0 = 纯蒸馏
+    use_successful_as_teacher=True, # 使用成功的部署作为教师
+    Teacher_model_kind="ema", # 支持: "base", "live", "ema"
+    Teacher_update_rate=0.05, # EMA更新率
+    include_environment_feedback=True, # 使用数据集的privileged_context需要（默认为False）
+）
+
+训练师 = SDPOTrainer(
+    model="Qwen/Qwen2.5-1.5B-指令",
+    奖励函数=...,
+    参数=训练参数，
+    训练数据集=...,
+）
+训练师.train()
+```
+
+Expected dataset columns:
+
+- `prompt`
+- `privileged_context` for optional environment feedback
+
+For more details, see the [SDPO Trainer documentation](sdpo_trainer).
+
+### Self-Distillation Enables Continual Learning
+
+**📜 Paper**: https://huggingface.co/papers/2601.19897
+
+Self-Distilled Fine-Tuning (SDFT) performs on-policy self-distillation by generating completions during training, then distilling an explicit teacher-conditioned view of those same completions back into the student. The teacher is selected by `teacher_model_kind`: `"base"` (the initial student), `"live"` (the current student), or `"ema"` (an exponentially averaged teacher). The teacher prompt is composed internally from the student `prompt` plus the dataset `privileged_context`.
+
+```蟒蛇
+从数据集导入数据集
+
+从 trl.experimental.sdft 导入 SDFTConfig、SDFTTrainer数据集=数据集.from_dict(
+    {
+        "prompt": [[{"role": "user", "content": "求解2+2。"}]],
+        "privileged_context": ["示例答案：4。"],
+    }
+）
+
+训练参数 = SDFTConfig(
+    蒸馏_α=0.5，
+    蒸馏模式=“topk_logits”，
+    蒸馏_topk=5,
+    最大完成长度=64，
+）
+
+训练师 = SDFTTrainer(
+    model="Qwen/Qwen2.5-1.5B-指令",
+    参数=训练参数，
+    train_dataset=数据集，
+）
+训练师.train()
+```
+
+Expected dataset columns:
+
+- `prompt`
+- `privileged_context` containing only the extra teacher-only information
+
+For more details, see the [SDFT Trainer documentation](sdft_trainer).
+
+### Embarrassingly Simple Self-Distillation Improves Code Generation
+
+**📜 Paper**: https://huggingface.co/papers/2604.01193
+
+Simple Self-Distillation (SSD) improves code generation by sampling completions from the model at a training-time temperature and truncation configuration, then fine-tuning on those raw, unverified samples with standard cross-entropy loss. No reward model, verifier, teacher model, or reinforcement learning is needed. SSD reshapes token distributions in a context-dependent way: suppressing distractor tails at "lock" positions (where syntax leaves little ambiguity) while preserving diversity at "fork" positions (where multiple valid continuations exist).
+
+TRL shipped an implementation as `SSDTrainer` up to v1.15; it is no longer part of the library and remains available in the git history.
+
+### A Fix for Softmax and Cross-Entropy
+
+**📜 Paper**: https://huggingface.co/papers/2610.31642
+
+Identifies softmax collapse at high-confidence predictions and cancellation when student and teacher logits nearly
+agree. TRL's chunked log-probability and distillation heads use target-excluding normalization and log-space
+probability differences to preserve small gradients. The numerical fixes apply automatically, including to forward
+KL, reverse KL, and generalized JSD in [DistillationTrainer](/docs/trl/v1.20.0/en/distillation_trainer#trl.DistillationTrainer).
+
+Appendix B.4 of [Entropy-preserving reinforcement learning](https://huggingface.co/papers/2603.11682) previously
+identified the high-confidence policy-gradient failure and proposed selectively recomputing gradients in FP64.
+TRL's kernels preserve these gradients using stable FP32 formulas.
+
+The separate FSDP2 output-casting issue discussed in Appendix B.1 is addressed by
+[Accelerate #4403](https://github.com/huggingface/accelerate/pull/4403). Older Accelerate versions need a mixed
+precision policy with `output_dtype=None` to retain FP32 kernel outputs.
+
+The following example maps Section 7's reported hyperparameters to TRL's forward-KL objective, which shares the
+student gradient of soft-target cross-entropy. It illustrates language-model distillation rather than reproducing the
+paper's modular arithmetic experiment. The paper initializes the student with the teacher's weights; this must be
+handled when constructing the models, independently of the config. Other trainer defaults remain unchanged.
+
+```python
+从 trl 导入 DistillationConfig
+
+训练参数 = DistillationConfig(
+    beta=0.0, # Forward KL 与软目标交叉熵具有相同的学生梯度。
+    温度=4.0,#“蒸馏温度T=4”
+    Learning_rate=2e-3, #“eta=2 x 10^-3”
+    lr_scheduler_type =“常量”，
+    optim="adamw_torch", # 权重衰减为零的 AdamW 与 Adam 具有相同的更新。
+    weight_decay=0.0, #“lambda=0”
+    adam_epsilon=1e-8, # "epsilon=10^-8"
+    max_steps=2000, # "亚当的 2,000 步"
+）
+```
+
+## Distributed Training
+
+### ZeRO: Memory Optimizations Toward Training Trillion Parameter Models
+
+**📜 Paper**: https://huggingface.co/papers/1910.02054
+
+ZeRO (Zero Redundancy Optimizer) eliminates memory redundancies in data- and model-parallel training by partitioning optimizer states, gradients, and parameters across devices while retaining low communication volume and high computational granularity. This allows for the efficient training of large models that would otherwise not fit in GPU memory.
+
+TRL supports ZeRO via the [DeepSpeed integration](deepspeed_integration). To use it, provide a DeepSpeed configuration file with your desired settings,
+
+```json
+{
+  “零优化”：{“阶段”：3}，
+  "bf16": {"启用": "自动"},
+  "train_batch_size": "自动",
+  “train_micro_batch_size_per_gpu”：“自动”
+}
+```
+
+set `deepspeed="zero3.json"` in the training config, and launch the training script with torchrun.
+
+```sh
+torchrun --nproc_per_node 2 train.py
+````### 异步GRPO
+https://huggingface.co/docs/trl/v1.20.0/async_grpo_trainer.md

@@ -14,7 +14,7 @@
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/custom-domain-feature_light.png)
 
-### 设置您的域
+## 设置您的域
 
 您可以在空间设置中的“自定义域”下提交自定义域。
 
@@ -25,19 +25,19 @@
 对于 `www.example.com` 等子域，添加指向 `hf.space` 的 CNAME 记录。
 对于像 `example.com` 这样的根级域（也称为顶点），请阅读以下部分。
 
-#### 在根级别托管您的空间
+### 在根级别托管您的空间
 
-#####选项1.将根域指向`hf.space`
+#### 选项 1. 将根域指向`hf.space`
 
 使用 `ALIAS` 记录（某些 DNS 提供商称为 `ANAME`）或根部（也称为区域顶点）的 CNAME 扁平化。您的 DNS 提供商查找 `hf.space` 并返回其当前的 IP 地址，因此记录会自动跟踪地址更改。| DNS 提供商 |为 `example.com` 创建的记录 |
-| ---| ---|
+| --- | --- |
 | [Cloudflare](https://developers.cloudflare.com/dns/cname-flattening/) |在 `@` 处创建一个指向 `hf.space` 的 `CNAME` 并选择 **仅限 DNS**。 Cloudflare 扁平化根 CNAME。 |
 | [DNSimple](https://support.dnsimple.com/articles/alias-record/) |在根节点创建一个指向`hf.space`的`ALIAS`。 |
 | [Namecheap](https://www.namecheap.com/support/knowledgebase/article.aspx/10128/2237/how-to-create-an-alias-record/) |在 `@` 处创建一个 `ALIAS` 指向 `hf.space`。可用于 BasicDNS、FreeDNS 和 PremiumDNS。 |
 | [Porkbun](https://kb.porkbun.com/article/85-how-to-connect-your-root-domain-when-your-web-host-wont-provide-an-ip-address) |选择 **ALIAS - CNAME 扁平化**，将 **Host** 留空，然后输入 `hf.space` 作为答案。 |
 | [Google Cloud DNS](https://docs.cloud.google.com/dns/docs/records-overview#alias_records) |使用 gcloud CLI 或 API 在根指向 `hf.space` 创建一个 `ALIAS`。此预览功能需要禁用 DNSSEC 的公共区域。 |
 
-##### 选项 2. 在根设置 A 记录
+#### 选项 2. 在根设置 A 记录
 
 如果您的 DNS 提供商无法将根别名为外部主机名（例如 AWS Route 53），请将根的 A 记录设置为以下所有三个 IPv4 地址。在这个例子中，`@`代表`example.com`。
 
