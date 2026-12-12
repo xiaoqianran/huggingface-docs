@@ -397,8 +397,8 @@
       "translatedAt": "2026-12-10T23:57:06.175Z"
     },
     "hub/jobs-overview.md": {
-      "hash": "570a3f907db90fea698990767bd63712c88321d4",
-      "translatedAt": "2026-12-08T19:27:01.392Z"
+      "hash": "96443722f2e8bfb0a0ebfe97055fc164855a43af",
+      "translatedAt": "2026-12-12T00:22:31.187Z"
     },
     "hub/jobs-popular-images.md": {
       "hash": "4e385e5cfd86d3f7fae38b67222da018ec57d8d5",
@@ -425,8 +425,8 @@
       "translatedAt": "2026-12-04T15:48:56.866Z"
     },
     "hub/jobs-serving.md": {
-      "hash": "88819881f9527d978c67af42fb4ad2968e2ff805",
-      "translatedAt": "2026-11-30T20:10:55.618Z"
+      "hash": "fc85f4ca68ceb7574640ef56f514fb88240349f0",
+      "translatedAt": "2026-12-12T00:22:31.963Z"
     },
     "hub/keras.md": {
       "hash": "9401d5829a4e7a9bb8002046c3cb9e716c43b515",
@@ -581,8 +581,8 @@
       "translatedAt": "2026-10-29T14:09:07.262Z"
     },
     "hub/organizations-security.md": {
-      "hash": "3690b7da81204eb56936a6aa4dea68f24a737fd3",
-      "translatedAt": "2026-12-07T20:41:57.960Z"
+      "hash": "0cde2e47a84710703fd76efd7395156f178d7b0d",
+      "translatedAt": "2026-12-12T00:22:43.810Z"
     },
     "hub/organizations.md": {
       "hash": "13c928f8d70c760e2d31b6ed0a83009f2e1c9445",
@@ -997,8 +997,8 @@
       "translatedAt": "2026-11-30T20:14:19.821Z"
     },
     "hub/storage-buckets-integrations.md": {
-      "hash": "fa9c4791ff93f1623c93c68b7cc19f0564cfde29",
-      "translatedAt": "2026-12-08T19:27:16.096Z"
+      "hash": "fd4341b48669bb34b5e2a797a1846ca8c3a88608",
+      "translatedAt": "2026-12-12T00:22:46.112Z"
     },
     "hub/storage-buckets-security.md": {
       "hash": "03f5a2ee6155e191ee4f65ebd8aec40c6843b5b2",
@@ -2001,8 +2001,8 @@
       "translatedAt": "2026-08-11T13:59:27.535Z"
     },
     "hub/jobs-images.md": {
-      "hash": "5644dd497b04d16cd311a663ec4d9b3b69dd252b",
-      "translatedAt": "2026-12-08T19:27:01.049Z"
+      "hash": "92e9e7c161729a21aef0eba3b6549f2c837604a9",
+      "translatedAt": "2026-12-12T00:22:36.082Z"
     },
     "huggingface_hub/concepts/migration_v2.md": {
       "hash": "6f92fac19e2c7490cb8951f7240b941b3af94cb9",
@@ -2097,8 +2097,8 @@
       "translatedAt": "2026-11-30T20:11:13.865Z"
     },
     "hub/llms-full/storage-buckets.txt.md": {
-      "hash": "8b79bbc5e67af80ee6f22c84356215e73be41c49",
-      "translatedAt": "2026-12-03T08:54:18.173Z"
+      "hash": "33d40c8f8806fc7cd9a8b3d0c59130f3938dd062",
+      "translatedAt": "2026-12-12T00:22:42.037Z"
     },
     "peft/package_reference/errors.md": {
       "hash": "2cb86bce3b21d649ae7ceb33011092749720fb44",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-10T23:58:44.935Z",
+  "updatedAt": "2026-12-12T00:22:46.112Z",
   "stats": {
-    "translated": 44,
-    "skipped": 356,
+    "translated": 6,
+    "skipped": 394,
     "failed": 0,
     "total": 400
   }

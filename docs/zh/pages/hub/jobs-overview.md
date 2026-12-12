@@ -45,7 +45,7 @@ Python 脚本和 Docker 镜像
 + hf jobs uv run <script.py>
 ```
 
-### Docker 镜像将 `hf jobs run` 与 Docker 映像和要运行的命令结合使用。无论您使用的是 Python 还是其他语言，该映像都会提供您的工作负载所需的工具和库。从公共或私有 [Hugging Face Container Repo](./containers) (`cr.hf.co`) 中提取，使用另一个 [registry image](./jobs-images)，或使用 [Docker Space](./spaces-sdks-docker) 构建一个。
+### Docker 镜像将 `hf jobs run` 与 Docker 映像和要运行的命令结合使用。无论您使用的是 Python 还是其他语言，该映像都会提供您的工作负载所需的工具和库。从公共或私人 [Hugging Face Container Repo](./containers) (`cr.hf.co`) 中提取，使用另一个 [registry image](./jobs-images)，或者构建一个 [in a Job](./containers#build-an-image-in-a-job) 或使用 [Docker Space](./spaces-sdks-docker)。
 
 ```diff
 - docker run <image> <command>
@@ -56,7 +56,7 @@ Python 脚本和 Docker 镜像
 
 ## 自动化作业
 
-通过计划或使用 Webhooks 自动触发作业。
+通过计划或使用 Webhook 自动触发作业。
 
 通过计划，您可以每 X 分钟、几小时、几天、几周或几个月运行一次作业。调度作业使用 `cron` 语法，如 `"*/5 * * * *"` 表示“每 5 分钟”，或使用 `"@hourly"`、`"@daily"`、`"@weekly"` 或 `"@monthly"` 等别名。
 

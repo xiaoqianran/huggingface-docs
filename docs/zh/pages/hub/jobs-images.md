@@ -9,16 +9,16 @@
 当你的Python脚本的依赖可以用uv安装时，从`hf jobs uv run`开始，如[Quickstart](./jobs-quickstart)所示。当您需要额外的系统工具或想要使用准备好的软件环境时，请选择镜像。
 
 |您需要什么 |起点|
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 |运行带有声明的依赖项的 Python 脚本 | `hf jobs uv run script.py` |
 |使用镜像中已安装的工具或Python包 | `hf jobs run IMAGE COMMAND` |
 |使用 uv 管理的依赖项和其他系统工具运行脚本 | `hf jobs uv run --image IMAGE script.py` |
 
-默认图像包括Python和uv。有关当前默认图像和可用选项，请参阅[UV Jobs configuration](./jobs-configuration#uv-jobs)。您可以运行来自 [Hugging Face Container Repos](./containers) (`cr.hf.co`) 的公共或 [private](#host-your-own-image) 映像、来自其他注册表（例如 Docker Hub 和 `ghcr.io` 或 [build an image with a Docker Space](#build-your-own-image-with-a-docker-space)）的公共映像。
+默认图像包括Python和uv。有关当前默认图像和可用选项，请参阅[UV Jobs configuration](./jobs-configuration#uv-jobs)。您可以运行来自 [Hugging Face Container Repos](./containers) (`cr.hf.co`) 的公共镜像或 [private](#host-your-own-image) 镜像、来自其他注册表（例如 Docker Hub 和 `ghcr.io`）的公共镜像，或者构建镜像 [in a Job](./containers#build-an-image-in-a-job) 或 [with a Docker Space](#build-your-own-image-with-a-docker-space)。
 
 ## 使用现成的图像
 
-将 `hf jobs run` 与图像和在其中运行的命令一起使用。来自 [Hugging Face Container Repos](./containers) (`cr.hf.co`) 的任何公共或私有映像，或者来自 Docker Hub 或其他注册表的任何公共映像，都可以工作，包括特定标签。从小事开始：
+将 `hf jobs run` 与图像和在其中运行的命令一起使用。来自 [Hugging Face Container Repos](./containers) (`cr.hf.co`) 的任何公共或私有映像，或者来自 Docker Hub 或其他注册表的任何公共映像都可以使用，包括特定标签。从小事开始：
 
 ```bash
 hf jobs run ubuntu echo 'Hello from the cloud!'
@@ -39,7 +39,7 @@ hf jobs run --flavor t4-small --timeout 5m \
 
 ### 使用输入和输出文件运行您自己的脚本
 
-由 `hf jobs run` 运行的脚本必须在作业中可用。您可以使用图像中包含的脚本，或[mount a local directory](./jobs-configuration#local-directories)。例如，假设您有一个使用 `huggingface/trl` 图像中的 Transformers 和 PyTorch 包的推理脚本。您的本地 `work` 目录包含 `inference.py` 和 `inputs.jsonl`，并且脚本接受 `--input` 和 `--output` 路径。为结果创建 [Storage Bucket](./storage-buckets) 后，运行它：
+由 `hf jobs run` 运行的脚本必须在作业中可用。您可以使用图像中包含的脚本，或[mount a local directory](./jobs-configuration#local-directories)。例如，假设您有一个使用 `huggingface/trl` 图像中的 Transformers 和 PyTorch 包的推理脚本。您的本地 `work` 目录包含 `inference.py` 和 `inputs.jsonl`，并且脚本接受 `--input` 和 `--output` 路径。为结果创建 [Storage Bucket](./storage-buckets) 后，使用以下命令运行它：
 
 ```bash
 hf jobs run --flavor t4-small --timeout 10m \
@@ -49,7 +49,7 @@ hf jobs run --flavor t4-small --timeout 10m \
     -- python /work/inference.py --input /work/inputs.jsonl --output /output/results.jsonl
 ```
 
-将 `YOUR_USERNAME` 替换为存储桶所有者的命名空间。 CLI上传本地目录并将其挂载到`/work`。您的脚本读取那里的输入并将结果写入安装在 `/output` 的存储桶中，在作业完成后它们仍然可用。根据您的脚本调整命令的参数、硬件和超时；有关其他输入和输出选项，请参阅[Volumes](./jobs-configuration#volumes)。
+将 `YOUR_USERNAME` 替换为存储桶所有者的命名空间。 CLI上传本地目录并将其挂载到`/work`。您的脚本读取那里的输入并将结果写入安装在 `/output` 的存储桶中，在作业完成后它们仍然可用。使命令的参数、硬件和超时适应您的脚本；有关其他输入和输出选项，请参阅[Volumes](./jobs-configuration#volumes)。
 
 ## 使用带有 uv 的图像
 
@@ -61,7 +61,7 @@ hf jobs run --flavor t4-small --timeout 10m \
 
 例如，vLLM 脚本可能需要带有 CUDA 工具的映像，同时使用 uv 安装其自己声明的 Python 依赖项。系统工具仍然必须与 uv 安装的软件包兼容。
 
-如果您想直接使用镜像预装的 PyTorch、TRL 或 vLLM，请使用 `hf jobs run`。如果您还需要 uv 来安装额外的依赖项，请参阅[Reuse the image's packages and add dependencies with uv](#reuse-the-images-packages-and-add-dependencies-with-uv)。
+如果您想直接使用镜像预装的 PyTorch、TRL 或 vLLM，请使用 `hf jobs run`。如果您还需要 uv 安装额外的依赖项，请参阅[Reuse the image's packages and add dependencies with uv](#reuse-the-images-packages-and-add-dependencies-with-uv)。
 
 ## 托管您自己的图像
 
@@ -72,7 +72,7 @@ hf jobs run --flavor cpu-basic --timeout 5m \
     cr.hf.co/vllm/vllm:v0.34.0 -- python3 -c "import vllm; print(vllm.__version__)"
 ```
 
-私有容器存储库的工作方式相同，但没有`docker login`。该作业以运行它的用户的身份拉取图像，或者以 [scheduled Job](./jobs-schedule) 作为其创建者（需要 [read access](./containers-access) 到存储库）：
+私有容器存储库的工作方式相同，但没有`docker login`。该作业以运行它的用户的身份拉取图像，或者以 [scheduled Job](./jobs-schedule) 作为其创建者，需要 [read access](./containers-access) 到存储库：
 
 ```bash
 hf jobs run --flavor cpu-basic cr.hf.co/my-org/my-private-app:v1 -- python app.py
@@ -107,7 +107,7 @@ CMD ["ffmpeg", "-version"]
 ```bash
 hf jobs run --flavor cpu-basic --timeout 5m \
     hf.co/spaces/YOUR_USERNAME/video-tools -- ffmpeg -version
-```该版本显示在作业日志中。在空间 URL 之后提供不同的命令，以将 FFmpeg 或 Python 用于您的工作负载。要在映像中包含您自己的脚本，请将一行（例如 `COPY --chown=user:user process.py /app/process.py`）添加到 Dockerfile 并运行 `python /app/process.py`。有关安装数据和保存结果的信息，请参阅[input and output files](#run-your-own-script-with-input-and-output-files)。
+```该版本显示在作业日志中。在空间 URL 之后提供不同的命令，以将 FFmpeg 或 Python 用于您的工作负载。要在映像中包含您自己的脚本，请将一行（例如 `COPY --chown=user:user process.py /app/process.py`）添加到 Dockerfile 并运行 `python /app/process.py`。有关安装数据和保存结果，请参阅[input and output files](#run-your-own-script-with-input-and-output-files)。
 
 > [!注意]
 > 此示例打印版本并退出，因此 Space 在构建后显示运行时错误。这很好：作业只需要构建的映像，而不是正在运行的空间。
@@ -176,7 +176,7 @@ hf jobs uv run \
 
 ### 使用 GPU 库的框架图像
 
-一些 GPU 库需要额外的系统工具，例如 CUDA 编译器 (`nvcc`)、NCCL 或 cuDNN。安装他们的 Python 包并不能保证映像包含他们需要的所有工具。例如，当 FlashInfer 的采样器尝试在没有 CUDA 工具包的情况下编译映像中的内核时，可能会失败：
+一些 GPU 库需要额外的系统工具，例如 CUDA 编译器 (`nvcc`)、NCCL 或 cuDNN。安装他们的 Python 包并不能保证映像包含他们需要的所有工具。例如，FlashInfer 的采样器在尝试在没有 CUDA 工具包的情况下编译映像中的内核时可能会失败：
 
 ```text
 RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist

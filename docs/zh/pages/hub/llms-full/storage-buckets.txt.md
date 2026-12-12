@@ -14,7 +14,7 @@
 
 ## 存储桶与存储库Hub 提供两种类型的存储：基于 Git 的**存储库**，用于版本化、协作工作；**存储桶**，用于快速、可变的对象存储。
 
-|特色 |存储库（基于 Git）|存储桶|
+|特色|存储库（基于 Git）|存储桶|
 | ------------------ | ------------------------------------------- | ----------------------------------- |
 |版本控制 |完整的 Git 历史记录 |无（可变，就地覆盖）|
 |类型 |模型、数据集、空间 |独立桶|
@@ -58,6 +58,9 @@ hf buckets create my-org/shared-bucket
 
 # Create a bucket in a specific storage region (us or eu)
 hf buckets create my-org/shared-bucket --region eu
+
+# Create a bucket with a description
+hf buckets create my-bucket --description "Training checkpoints"
 ```
 
 ### 来自Python
@@ -76,13 +79,16 @@ create_bucket("my-org/shared-bucket")
 
 # Create a bucket in a specific storage region ("us" or "eu")
 create_bucket("my-org/shared-bucket", region="eu")
+
+# Create a bucket with a description
+create_bucket("my-bucket", description="Training checkpoints")
 ```
 
 如果没有`--region`（Python 中的`region`），新存储桶将使用命名空间的默认[storage region](./storage-regions)（默认为美国）。选择`us`或`eu`需要[Team or Enterprise](https://huggingface.co/enterprise)计划。
 
-### 改变可见性
+### 更改可见性和描述
 
-您可以在创建后更改存储桶的可见性：
+您可以在创建存储桶后更改其可见性或描述。传递空描述会将其删除：
 
 ```bash
 # Make a bucket private
@@ -90,6 +96,10 @@ hf buckets settings username/my-bucket --private
 
 # Make it public again
 hf buckets settings username/my-bucket --public
+
+# Set or remove the description
+hf buckets settings username/my-bucket --description "Training checkpoints"
+hf buckets settings username/my-bucket --description ""
 ```
 
 ```python
@@ -97,11 +107,13 @@ from huggingface_hub import update_bucket_settings
 
 update_bucket_settings("username/my-bucket", private=True)
 update_bucket_settings("username/my-bucket", private=False)
+update_bucket_settings("username/my-bucket", description="Training checkpoints")
+update_bucket_settings("username/my-bucket", description="")  # remove the description
 ```
 
 有关完整的 Python API 参考（包括删除、移动和列出存储桶），请参阅 [⟦T31⟧ Buckets guide](https://huggingface.co/docs/huggingface_hub/guides/buckets)。
 
-## 浏览集线器上的存储桶每个存储桶在 Hub 上都有一个页面，您可以在其中浏览其内容、导航目录和查看文件详细信息。 Bucket 页面可在 `https://huggingface.co/buckets/<owner>/<bucket-name>` 获取。
+## 浏览集线器上的存储桶每个存储桶在 Hub 上都有一个页面，您可以在其中浏览其内容、导航目录和查看文件详细信息。 Bucket 页面可在 `https://huggingface.co/buckets/<owner>/<bucket-name>` 找到。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/buckets/buckets-file-browser.png)
 
@@ -288,7 +300,7 @@ batch_bucket_files("username/my-bucket", delete=["old-model.bin", "logs/debug.lo
 
 有关更多删除选项（基于模式的过滤、递归删除等），请参阅[⟦T65⟧ delete guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#delete-files)。
 
-### 在存储库和存储桶之间复制文件您可以将 [Xet](./xet/index) 跟踪的文件从任何存储库（模型、数据集、空间）或存储桶复制到目标存储桶，而无需重新上传数据。副本是服务器端的：仅迁移 Xet 内容哈希值，因此即使非常大的文件也会立即复制，这要归功于 [chunk-level deduplication](./xet/deduplication)。
+### 在存储库和存储桶之间复制文件您可以将 [Xet](./xet/index) 跟踪的文件从任何存储库（模型、数据集、空间）或存储桶复制到目标存储桶，而无需重新上传数据。复制是在服务器端进行的：仅迁移 Xet 内容哈希，因此即使非常大的文件也会立即复制，这要归功于 [chunk-level deduplication](./xet/deduplication)。
 
 > [!注意]
 > 仅 Xet 跟踪的文件会在服务器之间复制。小的非 Xet 文件（例如配置文件和自述文件）会自动下载并重新上传。服务器端复制还要求源和目标位于同一存储区域。
@@ -321,6 +333,8 @@ api.copy_files(
 除了其内容之外，存储桶文件还可以存储修改时间（`mtime`，以毫秒为单位，加上可选的 `mtimeNanos`，从 0 到 999999）、`contentType` 和 POSIX `mode`（`st_mode`，十进制整数）。该模式允许文件系统工具（例如 [hf-mount](./storage-buckets-access#mount-as-a-local-filesystem) 持续存在 `chmod` 和符号链接）：- 权限位，例如`0o755` = `493`。
 - 可选的常规文件的文件类型位（`S_IFREG`，`0o100000`）或符号链接（`S_IFLNK`，`0o120000`）。符号链接是一个文件，其内容是链接目标。其他文件类型（例如目录）将被拒绝，并显示 `400`；目录没有存储模式。
 
+从带有 `huggingface_hub` 的本地路径上传保持文件的 POSIX 模式（公开为 `BucketFile.mode`）；下载后不会恢复。
+
 文件是用 `POST /api/buckets/<owner>/<bucket-name>/batch` 写入的，这是一个每行一个操作的 NDJSON 主体。 `addFile`、`copyFile` 和 `updateMetadata` 行必须位于 `deleteFile` 行之前：
 
 ```json
@@ -331,11 +345,11 @@ api.copy_files(
 
 `addFile`和`copyFile`设置文件的整个状态：`mtime`和`mode`在省略时被清除，因此不了解模式并覆盖符号链接的客户端会将其转换为常规文件。 `updateMetadata` 仅更改您在现有文件上传递的字段（`mtime`、`mtimeNanos`、`contentType`、`mode`），而不触及其内容或 `uploadedAt`；响应的 `failed` 列表中报告缺少文件。
 
-读取时，在树和路径信息条目上返回`mode`，`/buckets/<owner>/<bucket-name>/resolve/<path>`在`X-File-Mode`标头（十进制）中发送它，Xet文件信息（`Accept: application/vnd.xet-fileinfo+json`）包括`mtime`，`mtimeNanos`和`mode`。
+读取时，在树和路径信息条目上返回`mode`，`/buckets/<owner>/<bucket-name>/resolve/<path>`在`X-File-Mode`标头（十进制）中发送它，Xet文件信息（`Accept: application/vnd.xet-fileinfo+json`）包括`mtime`、`mtimeNanos`和`mode`。
 
-## 跟踪更改
+## 跟踪更改存储桶是可变的，因此保存存储桶视图的工具（挂载、文件系统层、同步守护进程、仪表板）需要知道文件何时发生更改。有两种机制可用：
 
-存储桶是可变的，因此保存存储桶视图的工具（挂载、文件系统层、同步守护进程、仪表板）需要知道文件何时发生更改。有两种机制可用：- [Webhooks](./webhooks#buckets)：对您控制的服务器的 HTTP 回调，或在每次更改时启动 [Job](./jobs) — 请参阅 [Process new files in a bucket with Jobs](./webhooks-guide-bucket-jobs)。
+- [Webhooks](./webhooks#buckets)：对您控制的服务器的 HTTP 回调，或在每次更改时启动 [Job](./jobs) — 请参阅[Process new files in a bucket with Jobs](./webhooks-guide-bucket-jobs)。
 - **实时关注**：您的客户端订阅的服务器发送的事件流。
 
 ### 直播关注
@@ -349,7 +363,7 @@ curl -N -H "Accept: text/event-stream" \
 ```
 
 > [!提示]
-> 在 Python 中，您不需要自己使用流。 [⟦T105⟧](/docs/huggingface_hub/guides/hf_file_system#keep-listings-fresh) 使用 `live_follow=True` 跟随它，因此当另一个进程更改存储桶时，其缓存的列表保持最新状态：
+> 在 Python 中，您不需要自己使用流。 [⟦T107⟧](/docs/huggingface_hub/guides/hf_file_system#keep-listings-fresh) 使用 `live_follow=True` 跟随它，因此当另一个进程更改存储桶时，其缓存的列表保持最新状态：
 >
 > ```python
 > from huggingface_hub import HfFileSystem
@@ -365,7 +379,7 @@ curl -N -H "Accept: text/event-stream" \
 | `ready` | `{"cursor": "..."}` |任何请求的重播均已完成，随后进行实时更改。                                         |
 | `changes` | `{"cursor": "...", "changes": [...]}` |一批文件更改在一个短窗口内合并。                                       |
 | `reset` | `{"reason": "cursor_too_old"}` |恢复点无法重播；流结束，您应该重新列出存储桶。       |
-| `reconnect` | `{"cursor": "..."}` |服务器故意关闭流；重新连接该光标。                      |`changes` 中的每个条目都有一个`path` 和一个`op`（`add`、`update` 或`delete`）。 `add` 或 `update` 还携带已更改的字段 — `size`、`xetHash`、`uploadedAt`、`mtime`、`mtimeNanos`、`mode` — 因此`update` 可以当文件以相同方式重新上传时，可以小到新的 `uploadedAt`，或者仅更改 [⟦T132⟧](#file-metadata) 的字段。 `contentType` 仅在更改它的 `update` 上发送。没有改变的字段被省略；当上传清除它们时，`mtime`/`mtimeNanos`/`mode`也可能是`null`，因此对待缺席和`null`一视同仁。
+| `reconnect` | `{"cursor": "..."}` |服务器故意关闭流；重新连接该光标。                      |`changes` 中的每个条目都有一个`path` 和一个`op`（`add`、`update` 或`delete`）。 `add` 或 `update` 还携带已更改的字段 — `size`、`xetHash`、`uploadedAt`、`mtime`、`mtimeNanos`、`mode` — 因此`update` 可以当文件以相同方式重新上传时，可以小到新的 `uploadedAt`，或者仅更改 [⟦T134⟧](#file-metadata) 的字段。 `contentType` 仅在更改它的 `update` 上发送。没有改变的字段被省略；当上传清除它们时，`mtime`/`mtimeNanos`/`mode`也可能是`null`，因此将缺席和`null`视为相同。
 
 ```
 event: ready
@@ -412,11 +426,11 @@ hf sync ./checkpoints hf://buckets/my-org/training-run-42/checkpoints
 
 请注意，在不重新上传的情况下将数据从存储桶传输到存储库尚不可用，但已在路线图上。
 
-### 代理存储人工智能代理需要临时存储来存储中间结果、工具输出、痕迹和工作内存。存储桶为这些数据提供了 Hub 原生位置：无需 Git 开销的快速可变访问、标准 Hugging Face 权限，并且可通过 Hub 生态系统中的 `hf://buckets/` 路径进行寻址。
+### 代理存储人工智能代理需要临时存储来存储中间结果、工具输出、痕迹和工作内存。存储桶为这些数据提供了 Hub 原生位置：快速可变访问，无需 Git 开销，标准 Hugging Face 权限，并且可通过 Hub 生态系统中的 `hf://buckets/` 路径进行寻址。
 
 ### 滚动备份
 
-存储桶非常适合维护滚动备份。使用基于 Git 的 [Dataset](./datasets) 存储库，删除过时的文件并不会释放存储空间 - Git 历史记录会保留每个过去的版本，因此您需要压缩提交或重写历史记录才能实际回收空间。使用存储桶，旧文件一旦删除就会真正消失，您只需为当前存储的内容付费。
+存储桶非常适合维护滚动备份。使用基于 Git 的 [Dataset](./datasets) 存储库，删除过时的文件并不会释放存储空间 — Git 历史记录会保留每个过去的版本，因此您需要压缩提交或重写历史记录才能实际回收空间。使用存储桶，旧文件一旦删除就会真正消失，您只需为当前存储的内容付费。
 
 ```bash
 # Sync today's backup, removing files that no longer exist locally
@@ -435,9 +449,9 @@ buckets:
 
 有关更多详细信息，请参阅模型卡文档中的[Specifying a bucket](./model-cards#specifying-a-bucket)。
 
-## 定价存储桶根据存储的数据量进行计费，并采用简单的按 TB 定价。企业计划受益于基于重复数据删除的计费，其中跨文件共享的块直接减少了计费占用空间。
+## 定价存储桶根据存储的数据量进行计费，并采用简单的按 TB 定价。企业计划受益于基于重复数据删除的计费，其中跨文件共享块直接减少计费占用空间。
 
-至于其他存储库，存储桶可以自由创建，并且有免费的存储空间。对于[free tier](https://huggingface.co/docs/hub/storage-limits)以上的用法，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
+至于其他存储库，存储桶可以自由创建，并且有免费的存储限额。对于[free tier](https://huggingface.co/docs/hub/storage-limits)以上的使用，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
 
 ### 迁移指南
 https://huggingface.co/docs/hub/storage-buckets-migration.md
