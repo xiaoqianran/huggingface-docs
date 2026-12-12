@@ -52,7 +52,7 @@ Create a new Tensor, either from raw data or by wrapping an `onnxruntime` tensor
 
 **Parameters**
 
-- `args` (`[DataType, DataArray, number[]]` | `[ONNXTensor]`)
+- `args` (`[DataType, DataArray, number[]]` | `[Tensor]`)
 
 #### `Tensor.dispose()`
 

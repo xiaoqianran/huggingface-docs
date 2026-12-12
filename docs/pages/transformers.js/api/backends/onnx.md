@@ -10,6 +10,14 @@ import { env } from '@huggingface/transformers';
 console.log(env.backends.onnx);
 ```
 
+## Constants
+
+### `Tensor` : `typeof Tensor`
+
+The Tensor class of the ONNX Runtime in use. It is taken from that runtime rather than imported from
+`onnxruntime-common`, because ONNX Runtime's builds bundle their own copy of `onnxruntime-common`:
+with a second copy, tensors created here fail the runtime's `instanceof` checks (see `isONNXTensor`).
+
 ## Type Definitions
 
 ### ONNXExecutionProviders

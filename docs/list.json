@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-10T23:56:59.799193+00:00",
+  "fetchedAt": "2026-12-12T00:22:29.467494+00:00",
   "method": "llms-full-split",
-  "ok": 2120,
+  "ok": 2096,
   "failed": 0,
   "pages": [
     {
@@ -695,229 +695,13 @@
       "title": "Extractive Question Answering with AutoTrain"
     },
     {
-      "rel": "bitsandbytes/installation.md",
-      "bytes": 19285,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/installation.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Installation Guide"
-    },
-    {
-      "rel": "bitsandbytes/fsdp_qlora.md",
-      "bytes": 7878,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/fsdp_qlora.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "FSDP-QLoRA"
-    },
-    {
-      "rel": "bitsandbytes/optimizers.md",
-      "bytes": 4839,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/optimizers.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "8-bit optimizers"
-    },
-    {
-      "rel": "bitsandbytes/errors.md",
-      "bytes": 2958,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/errors.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Troubleshoot"
-    },
-    {
-      "rel": "bitsandbytes/contributing.md",
-      "bytes": 1616,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/contributing.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Contribution Guide"
-    },
-    {
-      "rel": "bitsandbytes/quickstart.md",
-      "bytes": 4102,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/quickstart.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Quickstart"
-    },
-    {
       "rel": "bitsandbytes/index.md",
-      "bytes": 1041,
+      "bytes": 1361,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/index.md",
+      "url": "https://huggingface.co/docs/bitsandbytes/v0.51.0/index.md",
       "track": "BitsAndBytes",
       "package": "bitsandbytes",
       "title": "bitsandbytes"
-    },
-    {
-      "rel": "bitsandbytes/integrations.md",
-      "bytes": 6988,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/integrations.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Integrations"
-    },
-    {
-      "rel": "bitsandbytes/faqs.md",
-      "bytes": 527,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/faqs.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "FAQs"
-    },
-    {
-      "rel": "bitsandbytes/reference/functional.md",
-      "bytes": 15714,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/functional.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Overview"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/adamw.md",
-      "bytes": 11454,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/adamw.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "AdamW"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/lars.md",
-      "bytes": 5029,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/lars.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "LARS"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/rmsprop.md",
-      "bytes": 1722,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/rmsprop.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "RMSprop"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/adagrad.md",
-      "bytes": 5174,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/adagrad.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "AdaGrad"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/optim_overview.md",
-      "bytes": 7854,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/optim_overview.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Overview"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/adam.md",
-      "bytes": 11910,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/adam.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Adam"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/ademamix.md",
-      "bytes": 6573,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/ademamix.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "AdEMAMix"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/lamb.md",
-      "bytes": 6826,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/lamb.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "LAMB"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/sgd.md",
-      "bytes": 4718,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/sgd.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "SGD"
-    },
-    {
-      "rel": "bitsandbytes/reference/optim/lion.md",
-      "bytes": 8468,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/optim/lion.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Lion"
-    },
-    {
-      "rel": "bitsandbytes/reference/nn/embeddings.md",
-      "bytes": 5067,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/nn/embeddings.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Embedding"
-    },
-    {
-      "rel": "bitsandbytes/reference/nn/linear8bit.md",
-      "bytes": 3957,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/nn/linear8bit.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "LLM.int8()"
-    },
-    {
-      "rel": "bitsandbytes/reference/nn/linear4bit.md",
-      "bytes": 5857,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/reference/nn/linear4bit.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "4-bit quantization"
-    },
-    {
-      "rel": "bitsandbytes/explanations/optimizers.md",
-      "bytes": 4967,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/explanations/optimizers.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "8-bit optimizers"
-    },
-    {
-      "rel": "bitsandbytes/explanations/resources.md",
-      "bytes": 3876,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/bitsandbytes/v0.50.2/explanations/resources.md",
-      "track": "BitsAndBytes",
-      "package": "bitsandbytes",
-      "title": "Papers, related resources & how to cite"
     },
     {
       "rel": "cli/index.md",
@@ -6555,7 +6339,7 @@
     },
     {
       "rel": "hub/llms-full/storage-buckets.txt.md",
-      "bytes": 25805,
+      "bytes": 26554,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/llms-full/storage-buckets.txt",
       "track": "Hub",
@@ -6591,7 +6375,7 @@
     },
     {
       "rel": "hub/storage-buckets-integrations.md",
-      "bytes": 24643,
+      "bytes": 25181,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/storage-buckets-integrations.md",
       "track": "Hub",
@@ -6618,7 +6402,7 @@
     },
     {
       "rel": "hub/jobs-overview.md",
-      "bytes": 2978,
+      "bytes": 3030,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-overview.md",
       "track": "Hub",
@@ -6663,7 +6447,7 @@
     },
     {
       "rel": "hub/jobs-images.md",
-      "bytes": 13584,
+      "bytes": 13636,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-images.md",
       "track": "Hub",
@@ -6672,7 +6456,7 @@
     },
     {
       "rel": "hub/jobs-serving.md",
-      "bytes": 5595,
+      "bytes": 5547,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-serving.md",
       "track": "Hub",
@@ -6906,7 +6690,7 @@
     },
     {
       "rel": "hub/organizations-security.md",
-      "bytes": 19087,
+      "bytes": 19267,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/organizations-security.md",
       "track": "Hub",
@@ -11991,7 +11775,7 @@
     },
     {
       "rel": "transformers.js/api/backends/onnx.md",
-      "bytes": 661,
+      "bytes": 1010,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/backends/onnx.md",
       "track": "Transformers.js",
@@ -12009,7 +11793,7 @@
     },
     {
       "rel": "transformers.js/api/utils/tensor.md",
-      "bytes": 29224,
+      "bytes": 29220,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/utils/tensor.md",
       "track": "Transformers.js",
@@ -19100,9 +18884,9 @@
     {
       "pkg": "bitsandbytes",
       "toc": 25,
-      "found": 25,
-      "written": 25,
-      "full_bytes": 160705
+      "found": 1,
+      "written": 1,
+      "full_bytes": 1361
     },
     {
       "pkg": "cli",
@@ -19137,7 +18921,7 @@
       "toc": 297,
       "found": 216,
       "written": 216,
-      "full_bytes": 1810773
+      "full_bytes": 1812298
     },
     {
       "pkg": "huggingface_hub",
@@ -19235,7 +19019,7 @@
       "toc": 39,
       "found": 39,
       "written": 39,
-      "full_bytes": 518811
+      "full_bytes": 519156
     },
     {
       "pkg": "transformers",

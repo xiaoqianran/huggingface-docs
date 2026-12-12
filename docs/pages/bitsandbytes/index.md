@@ -1,14 +1,22 @@
-# bitsandbytes
+# bitsandbytes: full text
 
-bitsandbytes enables accessible large language models via k-bit quantization for PyTorch. bitsandbytes provides three main features for dramatically reducing memory consumption for inference and training:
+> The full text of these docs, split into files of at most 100,000 characters so each fits in one fetch. Each file lists the pages it holds: find your page in the lists below and fetch that file. For a single page, its Markdown link in llms.txt is smaller.
 
-* 8-bit optimizers uses block-wise quantization to maintain 32-bit performance at a small fraction of the memory cost.
-* LLM.int8() or 8-bit quantization enables large language model inference with only half the required memory and without any performance degradation. This method is based on vector-wise quantization to quantize most features to 8-bits and separately treating outliers with 16-bit matrix multiplication.
-* QLoRA or 4-bit quantization enables large language model training with several memory-saving techniques that don't compromise performance. This method quantizes a model to 4-bits and inserts a small set of trainable low-rank adaptation (LoRA) weights to allow training.
+The text of every page in one file: [llms-full/all.txt](https://huggingface.co/docs/bitsandbytes/v0.51.0/llms-full/all.txt) (162 KB).
 
-# License
+## Get started
 
-bitsandbytes is MIT licensed.
+- [Get started](https://huggingface.co/docs/bitsandbytes/v0.51.0/llms-full/get-started.txt): 3 pages, 25 KB: bitsandbytes, Installation, Quickstart
 
-### Integrations
-https://huggingface.co/docs/bitsandbytes/v0.50.2/integrations.md
+## Usage Guides
+
+- [Usage Guides](https://huggingface.co/docs/bitsandbytes/v0.51.0/llms-full/usage-guides.txt): 6 pages, 26 KB: 8-bit optimizers, FSDP-QLoRA, Integrations, Troubleshoot, Contribute, FAQs
+
+## Explanation
+
+- [Explanation](https://huggingface.co/docs/bitsandbytes/v0.51.0/llms-full/explanation.txt): 2 pages, 9 KB: 8-bit optimizers, Papers, resources & how to cite
+
+## API reference
+
+- [API reference, part 1 of 2](https://huggingface.co/docs/bitsandbytes/v0.51.0/llms-full/api-reference-1.txt): 13 pages, 97 KB: Functional, Overview, AdaGrad, Adam, AdamW, AdEMAMix, LAMB, LARS, Lion, RMSprop, SGD, LLM.int8(), 4-bit quantizer
+- [API reference, part 2 of 2](https://huggingface.co/docs/bitsandbytes/v0.51.0/llms-full/api-reference-2.txt): 1 page, 5 KB: Embedding
