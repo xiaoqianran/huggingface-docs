@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-13T22:45:31.778947+00:00",
+  "fetchedAt": "2026-12-15T03:27:17.638831+00:00",
   "method": "llms-full-split",
-  "ok": 2096,
+  "ok": 2058,
   "failed": 0,
   "pages": [
     {
@@ -6051,7 +6051,7 @@
     },
     {
       "rel": "hub/spaces-embed.md",
-      "bytes": 3478,
+      "bytes": 3823,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/spaces-embed.md",
       "track": "Hub",
@@ -6438,7 +6438,7 @@
     },
     {
       "rel": "hub/jobs-configuration.md",
-      "bytes": 26042,
+      "bytes": 26034,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-configuration.md",
       "track": "Hub",
@@ -7383,354 +7383,12 @@
     },
     {
       "rel": "kernels/index.md",
-      "bytes": 8606,
+      "bytes": 2416,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/kernels/main/index.md",
       "track": "Kernels",
       "package": "kernels",
       "title": "Kernels"
-    },
-    {
-      "rel": "kernels/api/kernels.md",
-      "bytes": 1742,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/api/kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Kernels"
-    },
-    {
-      "rel": "kernels/why_kernels.md",
-      "bytes": 1785,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/why_kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Why kernels?"
-    },
-    {
-      "rel": "kernels/installation.md",
-      "bytes": 2184,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/installation.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Installation"
-    },
-    {
-      "rel": "kernels/basic-usage.md",
-      "bytes": 6968,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/basic-usage.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Quickstart"
-    },
-    {
-      "rel": "kernels/layers.md",
-      "bytes": 18024,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/layers.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Use layers"
-    },
-    {
-      "rel": "kernels/locking.md",
-      "bytes": 2635,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/locking.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Lock kernel versions"
-    },
-    {
-      "rel": "kernels/env.md",
-      "bytes": 2271,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/env.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Environment variables"
-    },
-    {
-      "rel": "kernels/integrating-kernels.md",
-      "bytes": 2366,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/integrating-kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Projects using kernels"
-    },
-    {
-      "rel": "kernels/migration.md",
-      "bytes": 10665,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/migration.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Migrate from older versions"
-    },
-    {
-      "rel": "kernels/security.md",
-      "bytes": 8723,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/security.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Kernels security"
-    },
-    {
-      "rel": "kernels/faq.md",
-      "bytes": 32808,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/faq.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "FAQ"
-    },
-    {
-      "rel": "kernels/api/layers.md",
-      "bytes": 32666,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/api/layers.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Layers"
-    },
-    {
-      "rel": "kernels/cli.md",
-      "bytes": 1034,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Overview"
-    },
-    {
-      "rel": "kernels/cli-cache.md",
-      "bytes": 4325,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-cache.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels cache ls"
-    },
-    {
-      "rel": "kernels/cli-info.md",
-      "bytes": 3368,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-info.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels info"
-    },
-    {
-      "rel": "kernels/cli-describe-api.md",
-      "bytes": 2720,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-describe-api.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels describe-api"
-    },
-    {
-      "rel": "kernels/cli-variants.md",
-      "bytes": 6444,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-variants.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels variants"
-    },
-    {
-      "rel": "kernels/cli-lock.md",
-      "bytes": 1808,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-lock.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels lock"
-    },
-    {
-      "rel": "kernels/cli-download.md",
-      "bytes": 1444,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-download.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels download"
-    },
-    {
-      "rel": "kernels/cli-benchmark.md",
-      "bytes": 13540,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-benchmark.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels benchmark"
-    },
-    {
-      "rel": "kernels/cli-verify-signature.md",
-      "bytes": 2195,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-verify-signature.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels verify-signature"
-    },
-    {
-      "rel": "kernels/builder/writing-kernels.md",
-      "bytes": 27206,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/writing-kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Write kernels"
-    },
-    {
-      "rel": "kernels/builder/build.md",
-      "bytes": 12386,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/build.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Build with Nix"
-    },
-    {
-      "rel": "kernels/builder/local-dev.md",
-      "bytes": 3103,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/local-dev.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Develop locally"
-    },
-    {
-      "rel": "kernels/builder/ide-setup.md",
-      "bytes": 6469,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/ide-setup.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Set up your IDE"
-    },
-    {
-      "rel": "kernels/builder/metal.md",
-      "bytes": 2267,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/metal.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Set up for Metal kernels"
-    },
-    {
-      "rel": "kernels/builder/agents-guide.md",
-      "bytes": 10260,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/agents-guide.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Develop kernels with agents"
-    },
-    {
-      "rel": "kernels/builder/security.md",
-      "bytes": 13254,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/security.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Secure your kernels"
-    },
-    {
-      "rel": "kernels/builder-cli.md",
-      "bytes": 10133,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder-cli.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "CLI reference for kernel-builder"
-    },
-    {
-      "rel": "kernels/cli-skills.md",
-      "bytes": 3042,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-skills.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Install agent skills"
-    },
-    {
-      "rel": "kernels/builder/triton-autotune.md",
-      "bytes": 7107,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/triton-autotune.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Ship Triton autotune configurations"
-    },
-    {
-      "rel": "kernels/kernel-requirements.md",
-      "bytes": 19838,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/kernel-requirements.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Kernel requirements"
-    },
-    {
-      "rel": "kernels/builder/build-variants.md",
-      "bytes": 3735,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/build-variants.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Build variants"
-    },
-    {
-      "rel": "kernels/builder/why-nix.md",
-      "bytes": 3397,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/why-nix.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Why Nix?"
-    },
-    {
-      "rel": "kernels/builder/design-overview.md",
-      "bytes": 1490,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/design-overview.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Architecture overview"
-    },
-    {
-      "rel": "kernels/builder/design-nix-builder.md",
-      "bytes": 5479,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/design-nix-builder.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Nix builder design"
-    },
-    {
-      "rel": "kernels/talks.md",
-      "bytes": 541,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/talks.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Talks"
-    },
-    {
-      "rel": "kernels/blog.md",
-      "bytes": 921,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/blog.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Blog posts"
     },
     {
       "rel": "lerobot/lingbot_va.md",
@@ -18921,7 +18579,7 @@
       "toc": 297,
       "found": 216,
       "written": 216,
-      "full_bytes": 1812298
+      "full_bytes": 1812635
     },
     {
       "pkg": "huggingface_hub",
@@ -18946,10 +18604,10 @@
     },
     {
       "pkg": "kernels",
-      "toc": 51,
-      "found": 39,
-      "written": 39,
-      "full_bytes": 297718
+      "toc": 41,
+      "found": 1,
+      "written": 1,
+      "full_bytes": 2416
     },
     {
       "pkg": "lerobot",
