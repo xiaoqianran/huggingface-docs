@@ -393,8 +393,8 @@
       "translatedAt": "2026-12-03T08:54:06.757Z"
     },
     "hub/jobs-configuration.md": {
-      "hash": "4cfd8d2ee19798a4d7d035c566f8a1802f239fc0",
-      "translatedAt": "2026-12-10T23:57:06.175Z"
+      "hash": "6583a09fbffa6ec9c68d3acd5b6b1e51e2a010a3",
+      "translatedAt": "2026-12-15T03:27:23.701Z"
     },
     "hub/jobs-overview.md": {
       "hash": "96443722f2e8bfb0a0ebfe97055fc164855a43af",
@@ -813,8 +813,8 @@
       "translatedAt": "2026-11-30T20:13:36.054Z"
     },
     "hub/spaces-embed.md": {
-      "hash": "cff539e833618eb17949a57b36ec40c1fb9e8520",
-      "translatedAt": "2026-11-30T20:13:35.300Z"
+      "hash": "3428739c3a9956f6cec5623373558b420e7ef640",
+      "translatedAt": "2026-12-15T03:27:19.035Z"
     },
     "hub/spaces-config-reference.md": {
       "hash": "888b12fc87c860c370b3c8a6a76d6f54bc1b68be",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-13T22:45:31.900Z",
+  "updatedAt": "2026-12-15T03:27:23.701Z",
   "stats": {
-    "translated": 0,
-    "skipped": 400,
+    "translated": 2,
+    "skipped": 398,
     "failed": 0,
     "total": 400
   }

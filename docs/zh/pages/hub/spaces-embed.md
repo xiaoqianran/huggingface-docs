@@ -16,7 +16,7 @@
 
 您可以找到空间 URL 以及如何直接从选项菜单嵌入它的示例片段：
 
-![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-embed-option.png)
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-embed-option.png)公共空间和受保护空间的所有者还可以在空间设置的可见性部分中找到直接的 `*.hf.space` URL。从该 URL 打开空间对于使用 [Sign in with Hugging Face](./spaces-oauth) 的应用程序非常有用，该应用程序可能无法在 iframe 中正常工作（请参阅 [Cookie limitations in Spaces](./spaces-cookie-limitations)）。
 
 ## 嵌入 IFrame
 
@@ -29,7 +29,9 @@
     width="850"
     height="450"
 ></iframe>
-```例如使用[NimaBoscarino/hotdog-gradio](https://huggingface.co/spaces/NimaBoscarino/hotdog-gradio)空间：
+```
+
+例如使用 [NimaBoscarino/hotdog-gradio](https://huggingface.co/spaces/NimaBoscarino/hotdog-gradio) 空间：
 
 [https://nimaboscarino-hotdog-gradio.hf.space](https://nimaboscarino-hotdog-gradio.hf.space)
 
@@ -50,9 +52,7 @@
 ### 使用 Docker 运行空间
 https://huggingface.co/docs/hub/spaces-run-with-docker.md
 
-# 使用 Docker 运行
-
-您可以使用 Docker 在本地运行大多数 Space。
+# 使用 Docker 运行您可以使用 Docker 在本地运行大多数 Space。
 要查看下载和运行 Spaces 的 Docker 映像的说明，请单击 Space 页面右上角的“使用 Docker 运行”按钮：
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-run-with-docker.png)
@@ -61,5 +61,7 @@ https://huggingface.co/docs/hub/spaces-run-with-docker.md
 
 某些空间将要求您登录 Hugging Face 的 Docker 注册表。为此，您需要提供：
 - 您的 Hugging Face 用户名是 `username`
-- 用户访问令牌为`password`。生成一个[here](https://huggingface.co/settings/tokens)。### 空间配置参考
+- 用户访问令牌为`password`。生成一个[here](https://huggingface.co/settings/tokens)。
+
+### 空间配置参考
 https://huggingface.co/docs/hub/spaces-config-reference.md

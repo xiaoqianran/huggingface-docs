@@ -80,7 +80,7 @@ hf jobs uv run --flavor t4-small -- script.py --early-stopping-patience 3
 >>> hf jobs run ubuntu echo "Hello from the cloud!"
 ```
 
-在这里，`--help` 到达了 Python，而不是显示乔布斯帮助：
+在这里，`--help`到达Python而不是显示乔布斯帮助：
 
 ```bash
 >>> hf jobs run --flavor cpu-basic python:3.12 -- python --help
@@ -383,7 +383,7 @@ ssh 6a2bd1f1871c005b5352ad31@ssh.hf.jobs
 >>> hf jobs run --detach --network-group train --network-alias master python:3.12 python -m http.server 8000
 
 # Start a client in the same group
->>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://master:8000/"'
+>>> hf jobs run --detach --network-group train python:3.12 curl --retry 10 --retry-connrefused "http://master:8000/"
 ```
 
 ###Python
