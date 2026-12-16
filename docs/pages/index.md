@@ -16,7 +16,7 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`hub`](https://huggingface.co/docs/hub) | Hub | 216 | [full](hub/_full.md) |
 | [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub) | Hub Client | 0 | [full](huggingface_hub/_full.md) |
 | [`inference-endpoints`](https://huggingface.co/docs/inference-endpoints) | Inference Endpoints | 25 | [full](inference-endpoints/_full.md) |
-| [`inference-providers`](https://huggingface.co/docs/inference-providers) | Inference Providers | 32 | [full](inference-providers/_full.md) |
+| [`inference-providers`](https://huggingface.co/docs/inference-providers) | Inference Providers | 33 | [full](inference-providers/_full.md) |
 | [`kernels`](https://huggingface.co/docs/kernels) | Kernels | 1 | [full](kernels/_full.md) |
 | [`lerobot`](https://huggingface.co/docs/lerobot) | LeRobot | 125 | [full](lerobot/_full.md) |
 | [`optimum`](https://huggingface.co/docs/optimum) | Optimum | 16 | [full](optimum/_full.md) |
@@ -26,11 +26,11 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`text-embeddings-inference`](https://huggingface.co/docs/text-embeddings-inference) | TEI | 14 | [full](text-embeddings-inference/_full.md) |
 | [`text-generation-inference`](https://huggingface.co/docs/text-generation-inference) | TGI | 41 | [full](text-generation-inference/_full.md) |
 | [`timm`](https://huggingface.co/docs/timm) | timm | 111 | [full](timm/_full.md) |
-| [`tokenizers`](https://huggingface.co/docs/tokenizers) | Tokenizers | 19 | [full](tokenizers/_full.md) |
+| [`tokenizers`](https://huggingface.co/docs/tokenizers) | Tokenizers | 1 | [full](tokenizers/_full.md) |
 | [`transformers.js`](https://huggingface.co/docs/transformers.js) | Transformers.js | 39 | [full](transformers.js/_full.md) |
 | [`transformers`](https://huggingface.co/docs/transformers) | Transformers | 701 | [full](transformers/_full.md) |
 | [`trl`](https://huggingface.co/docs/trl) | TRL | 47 | [full](trl/_full.md) |
-| [`xet`](https://huggingface.co/docs/xet) | Xet | 12 | [full](xet/_full.md) |
+| [`xet`](https://huggingface.co/docs/xet) | Xet | 9 | [full](xet/_full.md) |
 
 ## Start here
 

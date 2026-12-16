@@ -6,7 +6,7 @@
 safetensors.paddle.load_file(filename: typing.Union[str, os.PathLike], device = 'cpu', backend: str = 'mmap')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L119)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L122)
 
 **Parameters:**
 
@@ -37,7 +37,7 @@ loaded = load_file(file_path)
 safetensors.paddle.load(data: bytes, device: str = 'cpu')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L88)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L91)
 
 **Parameters:**
 
@@ -67,7 +67,7 @@ loaded = load(data)
 safetensors.paddle.save_file(tensors: typing.Dict[str, paddle.Tensor], filename: typing.Union[str, os.PathLike], metadata: typing.Optional[typing.Dict[str, str]] = None)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L51)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L52)
 
 **Parameters:**
 
@@ -77,7 +77,11 @@ filename (`str`, or `os.PathLike`)) : The filename we're saving into.
 
 metadata (`Dict[str, str]`, *optional*, defaults to `None`) : Optional text only metadata you might want to save in your header. For instance it can be useful to specify more about the underlying tensors. This is purely informative and does not affect tensor loading.
 
-**Returns:** `None`
+**Returns:** `FileLayout`
+
+where the file holds each tensor: `data_offset`, the start of
+the data section, and `tensors`, each tensor's dtype, shape and offsets
+within that section, by name, in file order.
 
 Saves a dictionary of tensors into raw bytes in safetensors format.
 
@@ -97,7 +101,7 @@ save_file(tensors, "model.safetensors")
 safetensors.paddle.save(tensors: typing.Dict[str, paddle.Tensor], metadata: typing.Optional[typing.Dict[str, str]] = None)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L18)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/paddle.py#L19)
 
 **Parameters:**
 
@@ -121,5 +125,5 @@ tensors = {"embedding": paddle.zeros((512, 1024)), "attention": paddle.zeros((25
 byte_data = save(tensors)
 ```
 
-### Torch API[[safetensors.torch.load_file]]
-https://huggingface.co/docs/safetensors/main/api/torch.md
+### Flax API[[safetensors.flax.load_file]]
+https://huggingface.co/docs/safetensors/main/api/flax.md

@@ -2,11 +2,11 @@
 
 > Inference Providers offers the best open models for text, image, video and audio, ready to call from your app or your coding agent, at the provider's price with no markup.
 
-Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (379 KB), and the text of each section in:
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/inference-providers/llms-full.txt) (388 KB), and the text of each section in:
 
 - [Get Started](https://huggingface.co/docs/inference-providers/llms-full/get-started.txt): 2 pages, 30 KB
 - [Concepts](https://huggingface.co/docs/inference-providers/llms-full/concepts.txt): 3 pages, 8 KB
-- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 33 pages, 189 KB
+- [Capabilities](https://huggingface.co/docs/inference-providers/llms-full/capabilities.txt): 34 pages, 199 KB
 - [Integrations](https://huggingface.co/docs/inference-providers/llms-full/integrations.txt): 11 pages, 41 KB
 - [Tutorials](https://huggingface.co/docs/inference-providers/llms-full/tutorials.txt): 7 pages, 92 KB
 - [Reference](https://huggingface.co/docs/inference-providers/llms-full/reference.txt): 3 pages, 19 KB
@@ -38,6 +38,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Text to Video](https://huggingface.co/docs/inference-providers/guides/text-to-video.md): Text-to-video models generate short video clips from natural language prompts.
 - [Speech to Text](https://huggingface.co/docs/inference-providers/guides/speech-to-text.md): Speech-to-text (STT), also called automatic speech recognition (ASR), turns spoken audio into text.
 - [Text to Speech](https://huggingface.co/docs/inference-providers/guides/text-to-speech.md): Text-to-speech (TTS) models turn text into spoken audio.
+- [Decision Models](https://huggingface.co/docs/inference-providers/guides/decision-models.md): Decision models answer questions about a text with probabilities instead of generated text.
 
 ### Other Tasks
 

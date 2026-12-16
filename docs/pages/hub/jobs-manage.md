@@ -254,9 +254,9 @@ Specify your organization `namespace` to cancel a Job under your organization:
 hf jobs cancel --namespace <my-org-name> <job_id>
 ```
 
-## MacOS menu bar
+## macOS menu bar
 
-Find your list of Jobs in the MacOS [`hfjobs-menubar`](https://github.com/drbh/hfjobs-menubar) client:
+Find your list of Jobs in the macOS [`hfjobs-menubar`](https://github.com/drbh/hfjobs-menubar) client:
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-list.png)
 

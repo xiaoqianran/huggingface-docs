@@ -2,7 +2,7 @@
 
 > The full text of these docs, split into files of at most 100,000 characters so each fits in one fetch. Each file lists the pages it holds: find your page in the lists below and fetch that file. For a single page, its Markdown link in llms.txt is smaller.
 
-The text of every page in one file: [llms-full/all.txt](https://huggingface.co/docs/kernels/main/llms-full/all.txt) (291 KB).
+The text of every page in one file: [llms-full/all.txt](https://huggingface.co/docs/kernels/main/llms-full/all.txt) (292 KB).
 
 ## Get started
 
@@ -18,7 +18,7 @@ The text of every page in one file: [llms-full/all.txt](https://huggingface.co/d
 
 ## kernels CLI
 
-- [kernels CLI](https://huggingface.co/docs/kernels/main/llms-full/kernels-cli.txt): 10 pages, 38 KB: Overview, kernels cache ls, kernels info, kernels describe-api, kernels variants, kernels versions (deprecated), kernels lock, kernels download, kernels benchmark, kernels verify-signature
+- [kernels CLI](https://huggingface.co/docs/kernels/main/llms-full/kernels-cli.txt): 10 pages, 39 KB: Overview, kernels cache ls, kernels info, kernels describe-api, kernels variants, kernels versions (deprecated), kernels lock, kernels download, kernels benchmark, kernels verify-signature
 
 ## Build kernels
 

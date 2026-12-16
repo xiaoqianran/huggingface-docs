@@ -56,7 +56,7 @@ Chat, vision, agent, speech and embedding requests go through [OpenRouter](https
 
 ### Nebius
 
-`:nebius` · [On the Hub](https://huggingface.co/nebius) · [Privacy policy](https://docs.nebius.com/legal/studio/privacy/)
+`:nebius` · [On the Hub](https://huggingface.co/nebius) · [Privacy policy](https://docs.nebius.com/legal/privacy)
 
 ### Novita
 

@@ -328,5 +328,5 @@ sequenceDiagram
   end
 ```
 
-### File Reconstruction: Term-based Representation
-https://huggingface.co/docs/xet/file-reconstruction.md
+### CAS API
+https://huggingface.co/docs/xet/api.md

@@ -6,7 +6,7 @@
 safetensors.flax.load_file(filename: typing.Union[str, os.PathLike], backend: str = 'mmap')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/flax.py#L102)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/flax.py#L104)
 
 **Parameters:**
 
@@ -35,7 +35,7 @@ loaded = load_file(file_path)
 safetensors.flax.load(data: bytes)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/flax.py#L75)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/flax.py#L77)
 
 **Parameters:**
 
@@ -75,7 +75,11 @@ filename (`str`, or `os.PathLike`)) : The filename we're saving into.
 
 metadata (`Dict[str, str]`, *optional*, defaults to `None`) : Optional text only metadata you might want to save in your header. For instance it can be useful to specify more about the underlying tensors. This is purely informative and does not affect tensor loading.
 
-**Returns:** `None`
+**Returns:** `FileLayout`
+
+where the file holds each tensor: `data_offset`, the start of
+the data section, and `tensors`, each tensor's dtype, shape and offsets
+within that section, by name, in file order.
 
 Saves a dictionary of tensors into raw bytes in safetensors format.
 
@@ -118,3 +122,6 @@ from jax import numpy as jnp
 tensors = {"embedding": jnp.zeros((512, 1024)), "attention": jnp.zeros((256, 256))}
 byte_data = save(tensors)
 ```
+
+### Numpy API[[safetensors.numpy.load_file]]
+https://huggingface.co/docs/safetensors/main/api/numpy.md

@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-15T03:27:17.638831+00:00",
+  "fetchedAt": "2026-12-16T02:53:42.913106+00:00",
   "method": "llms-full-split",
-  "ok": 2058,
+  "ok": 2038,
   "failed": 0,
   "pages": [
     {
@@ -4989,7 +4989,7 @@
     },
     {
       "rel": "hub/publisher-analytics.md",
-      "bytes": 7035,
+      "bytes": 7080,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/publisher-analytics.md",
       "track": "Hub",
@@ -5160,7 +5160,7 @@
     },
     {
       "rel": "hub/xet/using-xet-storage.md",
-      "bytes": 19321,
+      "bytes": 19309,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/xet/using-xet-storage.md",
       "track": "Hub",
@@ -5331,7 +5331,7 @@
     },
     {
       "rel": "hub/fastai.md",
-      "bytes": 2431,
+      "bytes": 2444,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/fastai.md",
       "track": "Hub",
@@ -5493,7 +5493,7 @@
     },
     {
       "rel": "hub/unity-sentis.md",
-      "bytes": 14305,
+      "bytes": 14332,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/unity-sentis.md",
       "track": "Hub",
@@ -6042,7 +6042,7 @@
     },
     {
       "rel": "hub/spaces-sdks-static.md",
-      "bytes": 2470,
+      "bytes": 3048,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/spaces-sdks-static.md",
       "track": "Hub",
@@ -6348,7 +6348,7 @@
     },
     {
       "rel": "hub/storage-buckets.md",
-      "bytes": 20209,
+      "bytes": 24363,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/storage-buckets.md",
       "track": "Hub",
@@ -6555,7 +6555,7 @@
     },
     {
       "rel": "hub/agents-libraries.md",
-      "bytes": 2258,
+      "bytes": 2249,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/agents-libraries.md",
       "track": "Hub",
@@ -6591,7 +6591,7 @@
     },
     {
       "rel": "hub/paper-pages.md",
-      "bytes": 3735,
+      "bytes": 3736,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/paper-pages.md",
       "track": "Hub",
@@ -7095,7 +7095,7 @@
     },
     {
       "rel": "inference-providers/index.md",
-      "bytes": 32715,
+      "bytes": 32903,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/index.md",
       "track": "Inference Providers",
@@ -7113,7 +7113,7 @@
     },
     {
       "rel": "inference-providers/routing.md",
-      "bytes": 2712,
+      "bytes": 2832,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/routing.md",
       "track": "Inference Providers",
@@ -7230,12 +7230,21 @@
     },
     {
       "rel": "inference-providers/guides/text-to-speech.md",
-      "bytes": 68310,
+      "bytes": 3402,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/guides/text-to-speech.md",
       "track": "Inference Providers",
       "package": "inference-providers",
       "title": "Text to Speech"
+    },
+    {
+      "rel": "inference-providers/guides/decision-models.md",
+      "bytes": 74342,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/inference-providers/guides/decision-models.md",
+      "track": "Inference Providers",
+      "package": "inference-providers",
+      "title": "Decision Models"
     },
     {
       "rel": "inference-providers/llms-full/integrations.txt.md",
@@ -7374,7 +7383,7 @@
     },
     {
       "rel": "inference-providers/providers.md",
-      "bytes": 5179,
+      "bytes": 5171,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/inference-providers/providers.md",
       "track": "Inference Providers",
@@ -9381,7 +9390,7 @@
     },
     {
       "rel": "safetensors/index.md",
-      "bytes": 1094,
+      "bytes": 4292,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/index.md",
       "track": "Safetensors",
@@ -9389,26 +9398,8 @@
       "title": "Safetensors"
     },
     {
-      "rel": "safetensors/convert-weights.md",
-      "bytes": 1157,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/safetensors/main/convert-weights.md",
-      "track": "Safetensors",
-      "package": "safetensors",
-      "title": "Convert weights to safetensors"
-    },
-    {
-      "rel": "safetensors/torch_shared_tensors.md",
-      "bytes": 7445,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/safetensors/main/torch_shared_tensors.md",
-      "track": "Safetensors",
-      "package": "safetensors",
-      "title": "Torch shared tensors"
-    },
-    {
       "rel": "safetensors/metadata_parsing.md",
-      "bytes": 7023,
+      "bytes": 7047,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/metadata_parsing.md",
       "track": "Safetensors",
@@ -9416,8 +9407,17 @@
       "title": "Metadata Parsing"
     },
     {
+      "rel": "safetensors/convert-weights.md",
+      "bytes": 1138,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/safetensors/main/convert-weights.md",
+      "track": "Safetensors",
+      "package": "safetensors",
+      "title": "Convert weights to safetensors"
+    },
+    {
       "rel": "safetensors/speed.md",
-      "bytes": 3377,
+      "bytes": 3907,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/speed.md",
       "track": "Safetensors",
@@ -9425,35 +9425,17 @@
       "title": "Speed Comparison"
     },
     {
-      "rel": "safetensors/api/numpy.md",
-      "bytes": 3768,
+      "rel": "safetensors/torch_shared_tensors.md",
+      "bytes": 4266,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/safetensors/main/api/numpy.md",
+      "url": "https://huggingface.co/docs/safetensors/main/torch_shared_tensors.md",
       "track": "Safetensors",
       "package": "safetensors",
-      "title": "Numpy API[[safetensors.numpy.load_file]]"
-    },
-    {
-      "rel": "safetensors/api/paddle.md",
-      "bytes": 4024,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/safetensors/main/api/paddle.md",
-      "track": "Safetensors",
-      "package": "safetensors",
-      "title": "PaddlePaddle API[[safetensors.paddle.load_file]]"
-    },
-    {
-      "rel": "safetensors/api/torch.md",
-      "bytes": 6935,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/safetensors/main/api/torch.md",
-      "track": "Safetensors",
-      "package": "safetensors",
-      "title": "Torch API[[safetensors.torch.load_file]]"
+      "title": "Torch shared tensors"
     },
     {
       "rel": "safetensors/api/tensorflow.md",
-      "bytes": 3872,
+      "bytes": 4070,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/tensorflow.md",
       "track": "Safetensors",
@@ -9461,13 +9443,40 @@
       "title": "Tensorflow API[[safetensors.tensorflow.load_file]]"
     },
     {
+      "rel": "safetensors/api/paddle.md",
+      "bytes": 4207,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/safetensors/main/api/paddle.md",
+      "track": "Safetensors",
+      "package": "safetensors",
+      "title": "PaddlePaddle API[[safetensors.paddle.load_file]]"
+    },
+    {
       "rel": "safetensors/api/flax.md",
-      "bytes": 3601,
+      "bytes": 3891,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/flax.md",
       "track": "Safetensors",
       "package": "safetensors",
       "title": "Flax API[[safetensors.flax.load_file]]"
+    },
+    {
+      "rel": "safetensors/api/numpy.md",
+      "bytes": 3945,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/safetensors/main/api/numpy.md",
+      "track": "Safetensors",
+      "package": "safetensors",
+      "title": "Numpy API[[safetensors.numpy.load_file]]"
+    },
+    {
+      "rel": "safetensors/api/torch.md",
+      "bytes": 7143,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/safetensors/main/api/torch.md",
+      "track": "Safetensors",
+      "package": "safetensors",
+      "title": "Torch API[[safetensors.torch.load_file]]"
     },
     {
       "rel": "smolagents/guided_tour.md",
@@ -11162,175 +11171,13 @@
       "title": "Learning Rate Schedulers"
     },
     {
-      "rel": "tokenizers/v1.0.0-rc.5/index.md",
-      "bytes": 3113,
+      "rel": "tokenizers/index.md",
+      "bytes": 1745,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/index.md",
+      "url": "https://huggingface.co/docs/tokenizers/v1.0.0/index.md",
       "track": "Tokenizers",
       "package": "tokenizers",
       "title": "Tokenizers"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/node.md",
-      "bytes": 4441,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/node.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Node"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/pipeline.md",
-      "bytes": 14144,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/pipeline.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "The tokenization pipeline"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/training_from_memory.md",
-      "bytes": 4408,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/training_from_memory.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Training from memory"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/installation.md",
-      "bytes": 1563,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/installation.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Installation"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/components.md",
-      "bytes": 11971,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/components.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Components"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/quicktour.md",
-      "bytes": 14062,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/quicktour.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Quicktour"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/pre-tokenizers.md",
-      "bytes": 1683,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/pre-tokenizers.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Pre-tokenizers"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/tokenizer.md",
-      "bytes": 731,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/tokenizer.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Tokenizer"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/visualizer.md",
-      "bytes": 720,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/visualizer.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Visualizer"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/trainers.md",
-      "bytes": 987,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/trainers.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Trainers"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/models.md",
-      "bytes": 862,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/models.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Models"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/encode-inputs.md",
-      "bytes": 2443,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/encode-inputs.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Encode Inputs"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/decoders.md",
-      "bytes": 1344,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/decoders.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Decoders"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/encoding.md",
-      "bytes": 783,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/encoding.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Encoding"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/normalizers.md",
-      "bytes": 1635,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/normalizers.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Normalizers"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/added-tokens.md",
-      "bytes": 673,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/added-tokens.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Added Tokens"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/post-processors.md",
-      "bytes": 1035,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/post-processors.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Post-processors"
-    },
-    {
-      "rel": "tokenizers/v1.0.0-rc.5/api/input-sequences.md",
-      "bytes": 1501,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0-rc.5/api/input-sequences.md",
-      "track": "Tokenizers",
-      "package": "tokenizers",
-      "title": "Input Sequences"
     },
     {
       "rel": "transformers.js/index.md",
@@ -18417,7 +18264,7 @@
     },
     {
       "rel": "xet/index.md",
-      "bytes": 5256,
+      "bytes": 8673,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/xet/index.md",
       "track": "Xet",
@@ -18425,13 +18272,22 @@
       "title": "Xet Protocol Specification"
     },
     {
-      "rel": "xet/xorb.md",
-      "bytes": 9579,
+      "rel": "xet/upload-protocol.md",
+      "bytes": 11338,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/xet/xorb.md",
+      "url": "https://huggingface.co/docs/xet/upload-protocol.md",
       "track": "Xet",
       "package": "xet",
-      "title": "Xorb Formation & Serialization Format"
+      "title": "Upload Protocol"
+    },
+    {
+      "rel": "xet/download-protocol.md",
+      "bytes": 15611,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/xet/download-protocol.md",
+      "track": "Xet",
+      "package": "xet",
+      "title": "Download Protocol"
     },
     {
       "rel": "xet/api.md",
@@ -18440,11 +18296,11 @@
       "url": "https://huggingface.co/docs/xet/api.md",
       "track": "Xet",
       "package": "xet",
-      "title": "CAS API Documentation"
+      "title": "CAS API"
     },
     {
       "rel": "xet/auth.md",
-      "bytes": 5764,
+      "bytes": 7435,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/xet/auth.md",
       "track": "Xet",
@@ -18452,67 +18308,31 @@
       "title": "Authentication and Authorization"
     },
     {
-      "rel": "xet/upload-protocol.md",
-      "bytes": 11344,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/xet/upload-protocol.md",
-      "track": "Xet",
-      "package": "xet",
-      "title": "Upload Protocol"
-    },
-    {
-      "rel": "xet/shard.md",
-      "bytes": 33417,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/xet/shard.md",
-      "track": "Xet",
-      "package": "xet",
-      "title": "MDB Shard File Format Specification"
-    },
-    {
-      "rel": "xet/hashing.md",
-      "bytes": 10511,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/xet/hashing.md",
-      "track": "Xet",
-      "package": "xet",
-      "title": "Hashing"
-    },
-    {
-      "rel": "xet/file-id.md",
-      "bytes": 1622,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/xet/file-id.md",
-      "track": "Xet",
-      "package": "xet",
-      "title": "Getting a Xet File ID from the Hugging Face Hub"
-    },
-    {
-      "rel": "xet/download-protocol.md",
-      "bytes": 15666,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/xet/download-protocol.md",
-      "track": "Xet",
-      "package": "xet",
-      "title": "Download Protocol"
-    },
-    {
-      "rel": "xet/file-reconstruction.md",
-      "bytes": 9224,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/xet/file-reconstruction.md",
-      "track": "Xet",
-      "package": "xet",
-      "title": "File Reconstruction: Term-based Representation"
-    },
-    {
       "rel": "xet/chunking.md",
-      "bytes": 9467,
+      "bytes": 19929,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/xet/chunking.md",
       "track": "Xet",
       "package": "xet",
-      "title": "Content-Defined Chunking Algorithm"
+      "title": "Content-Defined Chunking"
+    },
+    {
+      "rel": "xet/file-reconstruction.md",
+      "bytes": 9197,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/xet/file-reconstruction.md",
+      "track": "Xet",
+      "package": "xet",
+      "title": "File Reconstruction"
+    },
+    {
+      "rel": "xet/xorb.md",
+      "bytes": 42998,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/xet/xorb.md",
+      "track": "Xet",
+      "package": "xet",
+      "title": "Xorb Format"
     },
     {
       "rel": "xet/deduplication.md",
@@ -18521,7 +18341,7 @@
       "url": "https://huggingface.co/docs/xet/deduplication.md",
       "track": "Xet",
       "package": "xet",
-      "title": "Xet Chunk-Level Deduplication Specification"
+      "title": "Deduplication"
     }
   ],
   "packageStats": [
@@ -18579,7 +18399,7 @@
       "toc": 297,
       "found": 216,
       "written": 216,
-      "full_bytes": 1812635
+      "full_bytes": 1817432
     },
     {
       "pkg": "huggingface_hub",
@@ -18597,10 +18417,10 @@
     },
     {
       "pkg": "inference-providers",
-      "toc": 65,
-      "found": 32,
-      "written": 32,
-      "full_bytes": 388496
+      "toc": 66,
+      "found": 33,
+      "written": 33,
+      "full_bytes": 398231
     },
     {
       "pkg": "kernels",
@@ -18635,7 +18455,7 @@
       "toc": 10,
       "found": 10,
       "written": 10,
-      "full_bytes": 42209
+      "full_bytes": 43819
     },
     {
       "pkg": "smolagents",
@@ -18667,10 +18487,10 @@
     },
     {
       "pkg": "tokenizers",
-      "toc": 19,
-      "found": 19,
-      "written": 19,
-      "full_bytes": 67877
+      "toc": 26,
+      "found": 1,
+      "written": 1,
+      "full_bytes": 1745
     },
     {
       "pkg": "transformers.js",
@@ -18695,10 +18515,10 @@
     },
     {
       "pkg": "xet",
-      "toc": 12,
-      "found": 12,
-      "written": 12,
-      "full_bytes": 145983
+      "toc": 15,
+      "found": 9,
+      "written": 9,
+      "full_bytes": 148244
     }
   ]
 }

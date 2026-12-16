@@ -93,7 +93,7 @@ blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews
 
 Each export is recorded in your organization's [audit logs](./audit-logs) as an `org.blog_analytics.export` event.
 
-## Advanced Publisher Analytics: unique downloaders and more granular logs
+## Advanced Publisher Analytics: unique downloaders and more granular logs[[unique-downloaders-and-more-granular-logs]]
 
 > [!WARNING]
 > This feature is an add-on to the [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) plan.

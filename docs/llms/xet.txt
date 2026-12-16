@@ -1,16 +1,30 @@
-# Xet
+# Xet Protocol Specification
+
+> This specification defines the end-to-end Xet protocol for content-addressed data: chunking and hashing rules, deduplication strategy, xorb and shard object formats, file reconstruction semantics…
+
+Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/xet/llms-full.txt) (152 KB), and the text of each section in:
+
+- [Docs](https://huggingface.co/docs/xet/llms-full/docs.txt): 1 page, 5 KB
+- [Building a client library for xet storage](https://huggingface.co/docs/xet/llms-full/building-a-client-library-for-xet-storage.txt): 5 pages, 64 KB
+- [Overall Xet architecture](https://huggingface.co/docs/xet/llms-full/overall-xet-architecture.txt): 6 pages, 82 KB
 
 ## Docs
 
-- [Xet Protocol Specification](https://huggingface.co/docs/xet/index.md)
-- [Xorb Formation & Serialization Format](https://huggingface.co/docs/xet/xorb.md)
-- [CAS API Documentation](https://huggingface.co/docs/xet/api.md)
-- [Authentication and Authorization](https://huggingface.co/docs/xet/auth.md)
-- [Upload Protocol](https://huggingface.co/docs/xet/upload-protocol.md)
-- [MDB Shard File Format Specification](https://huggingface.co/docs/xet/shard.md)
-- [Hashing](https://huggingface.co/docs/xet/hashing.md)
-- [Getting a Xet File ID from the Hugging Face Hub](https://huggingface.co/docs/xet/file-id.md)
-- [Download Protocol](https://huggingface.co/docs/xet/download-protocol.md)
-- [File Reconstruction: Term-based Representation](https://huggingface.co/docs/xet/file-reconstruction.md)
-- [Content-Defined Chunking Algorithm](https://huggingface.co/docs/xet/chunking.md)
-- [Xet Chunk-Level Deduplication Specification](https://huggingface.co/docs/xet/deduplication.md)
+- [Xet Protocol Specification](https://huggingface.co/docs/xet/index.md): This specification defines the end-to-end Xet protocol for content-addressed data: chunking and hashing rules, deduplication strategy, xorb and shard object formats, file reconstruction semantics…
+
+## Building a client library for xet storage
+
+- [Upload Protocol](https://huggingface.co/docs/xet/upload-protocol.md): This document describes how files are uploaded in the Xet protocol to the Content Addressable Storage (CAS) service.
+- [Download Protocol](https://huggingface.co/docs/xet/download-protocol.md): This document describes the complete process of downloading a single file from the Xet protocol using the Content Addressable Storage (CAS) reconstruction API.
+- [CAS API](https://huggingface.co/docs/xet/api.md): This document describes the HTTP API endpoints used by the Content Addressable Storage (CAS) client to interact with the remote CAS server.
+- [Authentication and Authorization](https://huggingface.co/docs/xet/auth.md): To invoke any API's mentioned in this specification a client MUST first acquire a token (and the URL) to authenticate against the server which serves these API's.
+- [Hugging Face Hub Files Conversion to Xet File ID's](https://huggingface.co/docs/xet/file-id.md): This section explains the Xet file ID used in the reconstruction API to download a file from the Hugging Face Hub using the xet protocol.
+
+## Overall Xet architecture
+
+- [Content-Defined Chunking](https://huggingface.co/docs/xet/chunking.md): The goal in chunking is to convert file data into smaller variable length chunks, approximately 64 KiB in length.
+- [Hashing Methods](https://huggingface.co/docs/xet/hashing.md): The Xet protocol utilizes a few different hashing types.
+- [File Reconstruction](https://huggingface.co/docs/xet/file-reconstruction.md): This document describes how a file can be represented and reconstructed from a compact, deduplicated form using a series of terms.
+- [Xorb Format](https://huggingface.co/docs/xet/xorb.md): A "Xorb" (Xet Orb, pronounced like "zorb") is a sequence of chunks and a serialization format for a series of chunks.
+- [Shard Format](https://huggingface.co/docs/xet/shard.md): A Shard is a serialized object containing file reconstruction information and xorb metadata for deduplication purposes.
+- [Deduplication](https://huggingface.co/docs/xet/deduplication.md): Chunk-level deduplication is a fundamental optimization technique in the Xet system that eliminates redundant data by identifying and sharing identical content blocks (chunks) across files and…
