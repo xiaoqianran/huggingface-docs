@@ -99,7 +99,7 @@ https://huggingface.co/docs/hub/organizations-security.md
 
 - `admin`：除了对存储库的写入权限之外，管理员成员还可以更新组织的配置文件、刷新组织的 API 令牌以及管理组织成员。
 
-作为组织 `admin`，请转到组织设置的 **成员** 部分来管理用户的角色。要以编程方式更改角色或资源组分配，请参阅 [Programmatic User Access Control Management](./programmatic-user-access-control) 指南。
+作为组织 `admin`，请转到组织设置的 **成员** 部分来管理用户的角色。要以编程方式更改角色或资源组分配，请参阅 [Programmatic User Access Control Management](./programmatic-user-access-control) 指南​​。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/org-members-page.png)
 
@@ -116,6 +116,60 @@ https://huggingface.co/docs/hub/organizations-security.md
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/org-members-page-emails.png)## 管理具有对我的组织的访问权限的访问令牌
 
 参见[Tokens Management](./enterprise-tokens-management)
+
+### OAuth 应用程序访问策略
+https://huggingface.co/docs/hub/security-oauth-apps.md
+
+# OAuth 应用程序访问策略
+
+> [!警告]
+> 此功能是 [Team & Enterprise](https://huggingface.co/enterprise) 计划的一部分。
+
+默认情况下，成员授权的任何 OAuth 应用程序都可以使用该成员的权限访问组织的资源。作为管理员，您只能限制对批准的应用程序的访问。
+
+有以下限制：
+
+- 来自未经批准的应用程序的 OAuth 令牌在组织中没有成员权限。它仍然可以读取组织的公共资源。
+- 批准是针对每个应用程序的。一旦您批准 OAuth 应用程序，之前请求访问权限的每个成员都会获得对该应用程序的访问权限，而无需再次授权该应用程序。
+- 始终允许使用 Hugging Face 应用程序和组织自己的应用程序（列在 [**Organization apps**](./oauth#organization-owned-oauth-apps) 下）。
+- 使用 [OAuth](./spaces-oauth) 的空间需要像任何其他应用程序一样获得批准，即使组织拥有它们，因为任何具有写入权限的成员都可以在空间中打开 OAuth。
+
+## 打开或关闭限制
+
+只有管理员可以更改策略。其他成员会在选项卡上看到通知。1. 转到您组织的设置，然后转到 **OAuth 应用程序** (`https://huggingface.co/organizations/<your-org>/settings/applications`)。
+2. 打开**访问策略**选项卡。
+3. 单击“**限制访问**”，然后确认。
+
+![Access policy tab of the organization OAuth Apps settings, with the Restrict access button](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/oauth-org-access-policy.png)
+
+未经批准的应用程序在下次请求时将失去对组织资源的访问权限。要关闭限制，请单击“**删除限制**”。现有的批准、拒绝和待处理的请求将被保留，因此，如果您稍后限制访问，它们将再次适用。
+
+## 请求访问 OAuth 应用程序
+
+当成员登录 OAuth 应用程序时，同意屏幕会列出他们的组织。尚未批准该应用程序的组织默认呈灰色且未选中：
+
+![OAuth consent screen with an organization grayed out and a Request access button](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/oauth-consent-org-approval.png)
+
+每个灰显行显示该组织的应用程序的状态：
+
+- **请求访问**：尚未有人请求该应用程序。单击它会发送一个请求，组织的管理员会收到一封电子邮件，其中包含用于审核该请求的链接。
+- **访问请求待处理**：请求已发送，但管理员尚未做出决定。
+- **拒绝**（红十字图标）：管理员拒绝了该应用程序。
+
+作为管理员，您会看到 **授予**，它会立即批准整个组织的应用程序。成员仍然可以选择灰显的组织，请求访问时会自动选择该组织。一旦您批准该应用程序，它就可以访问该组织，而无需成员再次授权。外部协作者和服务帐户无法请求访问权限。
+
+## 审查请求
+
+**访问策略**选项卡上的 **OAuth 应用程序请求**列表显示请求的每个应用程序成员，最新的在前。每个条目都显示应用程序的客户端 ID、它请求的权限、请求者、决定者及其状态。
+
+![OAuth app requests list with Approve and Deny buttons](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/oauth-org-app-requests.png)
+
+对于每个请求，您可以：
+
+- 单击“**批准**”以允许应用程序访问组织。提出请求的会员会收到一封电子邮件。
+- 单击“**拒绝**”以阻止它。该应用程序在下次请求时将失去对组织资源的访问权限，并且成员保留其个人授权。
+
+政策变更、请求和决策均记录在组织的[audit logs](./audit-logs#oauth-apps)中。
 
 ### 安全
 https://huggingface.co/docs/hub/security.md

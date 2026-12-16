@@ -7,7 +7,7 @@
 - **基于 fsspec** 构建的 Python 库（pandas、Dask、PyArrow 等）通过 [⟦T30⟧ filesystem interface](/docs/huggingface_hub/guides/hf_file_system) 读取和写入 `hf://buckets/` 路径。
 - **与 S3 通信的工具**（boto3、AWS CLI、rclone、DVC 等）针对 [S3-compatible API](./storage-buckets-s3) 工作。
 
-本页面涵盖具有内置存储桶支持的库，以及常见数据库的示例。对于安装和卷安装，请参阅[Access Patterns](./storage-buckets-access)。
+本页面介绍具有内置存储桶支持的库，以及常见数据库的示例。对于安装和卷安装，请参阅[Access Patterns](./storage-buckets-access)。
 
 ## 熊猫
 
@@ -292,10 +292,10 @@ https://huggingface.co/docs/hub/containers.md
 
 容器存储库是 Hugging Face Hub 上用于 Docker 和其他 [OCI](https://opencontainers.org/) 镜像的存储库类型，由 Hugging Face 容器注册表 `cr.hf.co` 提供服务，并由 [Xet](./xet/index) 存储后端提供支持。它们位于您组织中的模型、数据集和空间旁边。
 
-使用推荐的客户端[⟦T64⟧](#pushing-and-pulling-with-hf-containers)或使用 Docker 和任何其他 OCI 客户端推送和拉取映像，并在 Hub 上浏览其标签。
+使用推荐的客户端[⟦T64⟧](#pushing-and-pulling-with-hf-containers)，或者使用 Docker 和任何其他 OCI 客户端推送和拉取镜像，并在 Hub 上浏览它们的标签。请访问 [hf.co/containers](https://huggingface.co/containers) 了解概述和精选特色容器。
 
 > [!注意]
-> 要启用容器存储库，请在 [personal settings](https://huggingface.co/settings/account) 或组织的帐户设置中切换设置。
+> 要启用容器存储库，请在 [personal settings](https://huggingface.co/settings/account#container-repos) 或组织的帐户设置中切换设置。
 
 > [!提示]
 > 图像会计入您组织的 Hub 存储空间。有关示例，请参阅 [Pricing](#pricing)，有关定价详细信息，请参阅 [hf.co/storage](https://huggingface.co/storage)。
@@ -319,7 +319,7 @@ https://huggingface.co/docs/hub/containers.md
 
 ### 从 CLI
 
-对于 [⟦T66⟧](#pushing-and-pulling-with-hf-containers)：
+使用 [⟦T66⟧](#pushing-and-pulling-with-hf-containers)：
 
 ```bash
 hf extensions install hf-containers
@@ -337,7 +337,7 @@ curl -X POST https://huggingface.co/api/containers/my-org/my-app \
   -d '{"private": true}'
 ```
 
-在推送之前创建存储库：推送到缺失的存储库会失败，并显示 `NAME_UNKNOWN`。谁可以拉取和推送取决于存储库的可见性以及每个成员在组织中或其资源组中的角色：请参阅[Access Control](./containers-access)。
+在推送之前创建存储库：推送到缺失的存储库会失败，并显示 `NAME_UNKNOWN`。谁可以拉和推遵循存储库的可见性以及每个成员在组织中或其资源组中的角色：请参阅[Access Control](./containers-access)。
 
 ## 浏览 Hub 上的图像
 
@@ -389,7 +389,7 @@ docker pull cr.hf.co/my-org/my-app:v1
 
 ## 跑步时抱脸工作
 
-[Jobs](./jobs) 无需登录即可运行来自公共和私有 Container Repos 的镜像：`hf jobs run cr.hf.co/my-org/my-app:v1 <command>`。作业以运行图像的用户身份拉取图像，因此他们需要对存储库的读取权限。参见[Host your own image](./jobs-images#host-your-own-image)。
+[Jobs](./jobs) 无需登录即可运行公共和私有 Container Repos 中的镜像：`hf jobs run cr.hf.co/my-org/my-app:v1 <command>`。作业以运行图像的用户身份拉取图像，因此他们需要对存储库的读取权限。参见[Host your own image](./jobs-images#host-your-own-image)。
 
 ## 在 Job 中构建镜像
 
@@ -476,7 +476,7 @@ hf containers remove cr.hf.co/my-org/my-app:v1 --image        # the tag, and its
 hf containers remove cr.hf.co/my-org/my-app@sha256:<digest>   # the image
 ```
 
-删除其标签就足够了：[garbage collection](#garbage-collection) 几个小时后删除该图像。通过摘要删除它会立即删除它。如果某些内容仍然引用该图像，例如另一个标签，则会被拒绝并列出首先要删除的内容。删除多架构映像会将其平台映像留给垃圾回收。要删除存储库本身及其所有图像，请使用`hf containers delete my-org/my-app`：它首先询问，除非您通过`--yes`。
+删除其标签就足够了：[garbage collection](#garbage-collection) 会在几个小时后删除该图像。通过摘要删除它会立即删除它。如果某些内容仍然引用该图像，例如另一个标签，则会被拒绝并列出首先要删除的内容。删除多架构映像会将其平台映像留给垃圾回收。要删除存储库本身及其所有图像，请使用`hf containers delete my-org/my-app`：它首先询问，除非您通过`--yes`。
 
 其他删除标签的客户端也可以工作，例如起重机：
 
@@ -506,7 +506,7 @@ crane delete cr.hf.co/my-org/my-app:v1
 
 每个计划均包含私人存储：免费组织为 100 GB，团队和企业组织为每个席位 1 TB。除此之外，团队和企业组织每月每 TB 支付 18 美元，并按数量折扣；一个自由的组织需要升级。
 
-对于[free tier](./storage-limits#storage-plans)以上的使用，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
+对于[free tier](./storage-limits#storage-plans)以上的用法，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
 
 ### 访问控制
 https://huggingface.co/docs/hub/containers-access.md

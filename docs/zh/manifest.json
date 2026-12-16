@@ -57,8 +57,8 @@
       "translatedAt": "2026-10-29T14:06:03.191Z"
     },
     "hub/api.md": {
-      "hash": "83320ed7ba30c54a1791169d1c472dd8b04b923d",
-      "translatedAt": "2026-11-30T20:08:27.832Z"
+      "hash": "22b747a87b13275b5592e486e05d4076f74287eb",
+      "translatedAt": "2026-12-16T17:53:19.722Z"
     },
     "hub/agents-overview.md": {
       "hash": "5788a4d06217d73068491f22f4b134841defcd36",
@@ -81,8 +81,8 @@
       "translatedAt": "2026-11-30T20:08:30.456Z"
     },
     "hub/audit-logs.md": {
-      "hash": "f8c3ce94fd982ec5510400f493b0196122f94917",
-      "translatedAt": "2026-12-02T04:16:03.967Z"
+      "hash": "aea8ec09e6064074061de80896f9118e979f947b",
+      "translatedAt": "2026-12-16T17:53:17.065Z"
     },
     "hub/billing.md": {
       "hash": "b5d226b107968866e2277ef9728956c6900f6a59",
@@ -357,8 +357,8 @@
       "translatedAt": "2026-11-30T20:10:22.142Z"
     },
     "hub/enterprise-tokens-management.md": {
-      "hash": "53799db4e11f9e8f8708d91ab87ae339a0d299e6",
-      "translatedAt": "2026-12-07T20:41:38.989Z"
+      "hash": "959f2664c6745f0c8683be2375545cf9d4411140",
+      "translatedAt": "2026-12-16T17:53:17.109Z"
     },
     "hub/gguf-gpt4all.md": {
       "hash": "cbeffe298ec734f2e93416e3835c0fb5d30f34d2",
@@ -585,8 +585,8 @@
       "translatedAt": "2026-12-12T00:22:43.810Z"
     },
     "hub/organizations.md": {
-      "hash": "13c928f8d70c760e2d31b6ed0a83009f2e1c9445",
-      "translatedAt": "2026-11-30T20:12:25.696Z"
+      "hash": "5db881ee3776a421c79666671efbd89254872de1",
+      "translatedAt": "2026-12-16T17:53:20.633Z"
     },
     "hub/organizations-managing.md": {
       "hash": "79494e28277d867c504de143840ee649e961e030",
@@ -997,8 +997,8 @@
       "translatedAt": "2026-11-30T20:14:19.821Z"
     },
     "hub/storage-buckets-integrations.md": {
-      "hash": "fd4341b48669bb34b5e2a797a1846ca8c3a88608",
-      "translatedAt": "2026-12-12T00:22:46.112Z"
+      "hash": "bb581aeb07b4ef11a8fb80b0b41424a7865f64f5",
+      "translatedAt": "2026-12-16T17:53:23.887Z"
     },
     "hub/storage-buckets-security.md": {
       "hash": "03f5a2ee6155e191ee4f65ebd8aec40c6843b5b2",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "c3388c650440de914f65b9ee4ccb56cb1f91463a",
-      "translatedAt": "2026-12-08T19:27:34.871Z"
+      "hash": "fcde7032d932aa65a646e9108e883d8968905f9c",
+      "translatedAt": "2026-12-16T17:53:35.514Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-16T02:54:24.205Z",
+  "updatedAt": "2026-12-16T17:53:35.515Z",
   "stats": {
-    "translated": 12,
-    "skipped": 388,
+    "translated": 6,
+    "skipped": 394,
     "failed": 0,
     "total": 400
   }
