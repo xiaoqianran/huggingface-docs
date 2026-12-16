@@ -5,16 +5,16 @@
 Each page below links to its Markdown. The text of every page is in [llms-full.txt](https://huggingface.co/docs/hub/llms-full.txt) (1.8 MB), and the text of each section in:
 
 - [Docs](https://huggingface.co/docs/hub/llms-full/docs.txt): 2 pages, 13 KB
-- [Team & Enterprise Plans](https://huggingface.co/docs/hub/llms-full/team-enterprise-plans.txt): 18 pages, 117 KB
+- [Team & Enterprise Plans](https://huggingface.co/docs/hub/llms-full/team-enterprise-plans.txt): 18 pages, 119 KB
 - [Repositories](https://huggingface.co/docs/hub/llms-full/repositories.txt): 24 pages, 175 KB
 - [Models](https://huggingface.co/docs/hub/llms-full/models.txt): 62 pages, 357 KB
 - [Datasets](https://huggingface.co/docs/hub/llms-full/datasets.txt): 50 pages, 355 KB
 - [Spaces](https://huggingface.co/docs/hub/llms-full/spaces.txt): 50 pages, 223 KB
 - [Storage Buckets](https://huggingface.co/docs/hub/llms-full/storage-buckets.txt): 6 pages, 82 KB
-- [Containers](https://huggingface.co/docs/hub/llms-full/containers.txt): 2 pages, 15 KB
+- [Containers](https://huggingface.co/docs/hub/llms-full/containers.txt): 2 pages, 16 KB
 - [Jobs](https://huggingface.co/docs/hub/llms-full/jobs.txt): 14 pages, 114 KB
 - [Agents](https://huggingface.co/docs/hub/llms-full/agents.txt): 9 pages, 42 KB
-- [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 44 pages, 275 KB
+- [Other](https://huggingface.co/docs/hub/llms-full/other.txt): 45 pages, 280 KB
 - [Optional](https://huggingface.co/docs/hub/llms-full/optional.txt): 4 pages, 36 KB
 
 ## Docs
@@ -357,6 +357,7 @@ Each page below links to its Markdown. The text of every page is in [llms-full.t
 - [Managing Organizations](https://huggingface.co/docs/hub/organizations-managing.md): Visit the New Organization form to create an organization.
 - [Organization Cards](https://huggingface.co/docs/hub/organizations-cards.md): You can create an organization card to help users learn more about what your organization is working on and how users can use your libraries, models, datasets, and Spaces.
 - [Access Control in Organizations](https://huggingface.co/docs/hub/organizations-security.md): Members of organizations can have five different roles: `no_access`, `read`, `contributor`, `write`, or `admin`:
+- [OAuth Apps Access Policy](https://huggingface.co/docs/hub/security-oauth-apps.md): By default, any OAuth app a member authorizes can access the organization's resources with that member's permissions.
 
 ### Security
 

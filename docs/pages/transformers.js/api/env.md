@@ -57,8 +57,10 @@ Session-scopable variables that one pipeline or library can override without aff
 - `localModelPath` (`string`) — Path to load local models from. By default, it is `/models/` relative to the library's installed location when a file system is available (e.g., Node.js), and the `/models/` URL path otherwise (e.g., browsers).
 - `fetch` (`(input: string | URL, init?: any) => Promise<any>`) — The fetch function to use. Defaults to `fetch`.
 - `hfToken` (`string` | `null` | `undefined`) — Hugging Face access token to use for requests to the Hugging Face Hub. Defaults to the `HF_TOKEN` (or `HF_ACCESS_TOKEN`) environment variable, read on access. Set `null` to suppress inherited credentials.
-  The token is only sent over HTTPS to huggingface.co / hf.co, or to a custom `remoteHost` when both are set in the same session `env`
-  (e.g., `pipeline(task, model, { env: { remoteHost, hfToken } })`), so an `HF_ENDPOINT` host alone never receives it.
+  Node.js-like runtimes automatically send the token to `https://huggingface.co` and `https://hf.co` on port 443.
+  Browsers do not send automatic token headers.
+  To authorize an additional HTTP or HTTPS origin (including a non-default port), set `remoteHost` and `hfToken` together in the same `options.env`.
+  Requests must match that origin's scheme, hostname, and port; `HF_ENDPOINT` alone does not authorize an additional origin.
 - `cacheDir` (`string` | `null`) — The directory to use for caching files with the file system. By default, it is `.cache` relative to the library's installed location when a file system is available (e.g., Node.js), and `null` otherwise (e.g., browsers).
 
 ### TransformersEnvironmentGlobal
