@@ -9,7 +9,7 @@
 
 Hub 中的所有 Sentis 模型都附带代码和说明，可帮助您轻松开始在 Unity 中使用模型。 `unity`命名空间下的所有Sentis模型（例如，[unity/sentis-yolotinyv7](https://huggingface.co/unity/sentis-yolotinyv7)）都经过验证可以工作，因此您可以确定它们将在Unity中运行。
 
-要了解有关使用 Sentis 的更多详细信息，您可以阅读其[documentation](https://docs.unity3d.com/Packages/com.unity.sentis@latest)。要获得其他使用 Sentis 的帮助，您可以在其[discussion forum](https://discussions.unity.com/c/ai-beta/sentis)中询问
+要了解有关使用 Sentis 的更多详细信息，您可以阅读其[documentation](https://docs.unity3d.com/Packages/com.unity.sentis@latest)。要获得使用 Sentis 的其他人的帮助，您可以在其[discussion forum](https://discussions.unity.com/c/ai-and-machine-learning/ai-inference-engine/83)中询问
 
 ## 文件类型
 每个存储库将包含多种类型的文件：* ``sentis`` 文件：这些是包含在 Unity 上运行的神经网络的主要模型文件。
@@ -209,9 +209,9 @@ widget:
 2. **提供商可用性**：至少有一个提供商必须为特定模型提供服务
 3. **模型配置**：模型必须具有正确的元数据和配置文件
 
-要查看支持的任务的完整列表，请查看[our dedicated documentation page](https://huggingface.co/docs/inference-providers/tasks/index)。
+要查看支持任务的完整列表，请查看[our dedicated documentation page](https://huggingface.co/docs/inference-providers/tasks/index)。
 
-所有提供者及其支持的任务的列表可在 [this documentation page](https://huggingface.co/docs/inference-providers/index#partners) 中找到。
+所有提供者及其支持的任务的列表可在 [this documentation page](https://huggingface.co/docs/inference-providers/providers) 中找到。
 
 对于没有提供商支持的模型，您仍然可以在模型卡中使用 [example outputs](#example-outputs) 展示功能。如果社区有足够的兴趣，您还可以直接在模型页面上单击_请求提供商支持_，以鼓励提供商为模型提供服务。
 

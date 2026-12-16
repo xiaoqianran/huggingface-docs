@@ -74,7 +74,7 @@ base_model: "base model Hub identifier"
 
 您可以在模型卡元数据部分指定支持的库。了解有关我们支持的库[here](./models-libraries)的更多信息。库将按以下优先级顺序指定：
 
-1. 在型号卡中指定`library_name`（如果您的型号不是`transformers`型号，建议使用）。此信息可以通过元数据 UI 添加或直接在模型卡 YAML 部分中添加：```yaml
+1. 在型号卡中指定`library_name`（如果您的型号不是`transformers`型号，建议使用）。可以通过元数据 UI 或直接在模型卡 YAML 部分添加此信息：```yaml
 library_name: flair
 ```
 
@@ -85,7 +85,7 @@ tags:
 - flair
 ```
 
-如果未指定，Hub 将尝试自动检测库类型。但是，不鼓励这种方法，存储库创建者应尽可能使用显式的 `library_name`。
+如果未指定，Hub 将尝试自动检测库类型。但是，不鼓励这种方法，并且存储库创建者应尽可能使用显式的 `library_name`。
 
 1. 通过查看`*.nemo`或`*.mlmodel`等文件的存在，Hub可以确定模型是否来自NeMo或CoreML。
 2. 以前，如果没有检测到任何内容并且存在`config.json`文件，则认为该库是`transformers`。对于 2024 年 8 月之后创建的模型存储库，情况不再如此，因此您需要显式设置 `library_name: transformers`。
@@ -224,14 +224,14 @@ model-index:
 
 模型卡也是显示有关模型的二氧化碳影响信息的好地方。请访问我们的[guide on tracking and reporting CO2 emissions](./model-cards-co2)了解更多信息。
 
-### 链接论文如果模型卡包含指向 Paper 页面的链接（在 HF 或 Arxiv 摘要/PDF 上），Hugging Face Hub 将提取 arXiv ID 并将其包含在格式为 `arxiv:<PAPER ID>` 的模型标签中。单击该标签将使您：
+### 链接论文如果模型卡包含指向 Paper 页面的链接（在 HF 或 arXiv 摘要/PDF 上），Hugging Face Hub 将提取 arXiv ID 并将其包含在格式为 `arxiv:<PAPER ID>` 的模型标签中。单击该标签将使您：
 
 * 访问论文页面。
 * 过滤 Hub 上引用同一论文的其他模型。
 
 ![arxiv:2609.19969 tag on a model page, expanded to show the paper title, View paper page and List models citing this paper](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-arxiv-tag.png)
 
-该中心还在模型页面的右侧栏中列出了最多五篇链接的论文：
+该中心还在模型页面的右侧边栏中列出了最多五篇链接的论文：
 
 ![Papers for victor/Flash-8B-GGUF section in the right sidebar of a model page, listing two linked papers with their arXiv ID, publication date and upvotes](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-linked-papers.png)
 
@@ -249,7 +249,7 @@ model-index:
 
 ### 我可以向我的模型添加自定义标签吗？
 
-是的，您可以通过将自定义标签添加到模型卡元数据中的 `tags` 字段来将自定义标签添加到模型中。元数据 UI 会建议一些流行的标签，但您可以添加任何您想要的标签。例如，您可以通过添加 `finance` 标签来表明您的模型专注于金融。### 如何表明我的模型并不适合所有受众
+是的，您可以将自定义标签添加到模型中，方法是将它们添加到模型卡元数据中的 `tags` 字段。元数据 UI 会建议一些流行的标签，但您可以添加任何您想要的标签。例如，您可以通过添加 `finance` 标签来表明您的模型专注于金融。### 如何表明我的模型并不适合所有受众
 
 您可以将 `not-for-all-audiences` 标签添加到模型卡元数据中。当此标签存在时，模型页面上将显示一条消息，指示该模型并不适合所有受众。用户可以点击此消息来查看型号卡。
 
@@ -349,7 +349,7 @@ co2_eq_emissions:
 co2_eq_emissions: 
   emissions: 1.2345
 ```
-在模型卡元数据中，其中 `1.2345` 是以**克**为单位的排放值。 
+在模型卡元数据中，其中 `1.2345` 是以 **克** 为单位的排放值。 
 
 要了解有关变形金刚碳足迹的更多信息，请查看[video](https://www.youtube.com/watch?v=ftWlj4FBHTg)，这是拥抱脸部课程的一部分！
 

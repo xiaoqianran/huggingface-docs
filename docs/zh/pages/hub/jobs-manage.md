@@ -250,9 +250,9 @@ hf jobs cancel 693b06b8c67c9f186cfe239e
 hf jobs cancel --namespace <my-org-name> <job_id>
 ```
 
-## MacOS 菜单栏
+## macOS 菜单栏
 
-在 MacOS [⟦T70⟧](https://github.com/drbh/hfjobs-menubar) 客户端中找到您的职位列表：
+在 macOS [⟦T70⟧](https://github.com/drbh/hfjobs-menubar) 客户端中查找您的作业列表：
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-list.png)
 

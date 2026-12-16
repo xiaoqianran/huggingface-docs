@@ -91,7 +91,7 @@ blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews
 
 每次导出都会作为 `org.blog_analytics.export` 事件记录在您组织的 [audit logs](./audit-logs) 中。
 
-## 高级发布商分析：独特的下载器和更精细的日志
+## 高级发布商分析：独特的下载器和更精细的日志[[独特的下载器和更精细的日志]]
 
 > [!警告]
 > 此功能是 [Enterprise Plus](https://huggingface.co/contact/sales?from=enterprise) 计划的附加功能。作为一项高级功能，Hugging Face 可以导出组织发布的所有模型和数据集的匿名请求级访问日志。每行代表一个与下载相关的请求，为您提供模型和数据集下载数据的完整粒度。

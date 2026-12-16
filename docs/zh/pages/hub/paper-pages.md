@@ -8,7 +8,7 @@
 
 ## 将论文链接到模型、数据集或空间
 
-如果存储库卡 (`README.md`) 包含论文页面的链接（HF 或 Arxiv 摘要/PDF），Hugging Face Hub 将提取 arXiv ID 并将论文链接到存储库。
+如果存储库卡 (`README.md`) 包含论文页面的链接（HF 或 arXiv 摘要/PDF），Hugging Face Hub 将提取 arXiv ID 并将论文链接到存储库。
 
 在模型和数据集页面上，右侧边栏中最多列出五篇链接的论文：
 
@@ -43,9 +43,9 @@
 
 ### 你支持 ACL 选集吗？
 
-我们从 Arxiv 开始，因为它占 Hugging Face 用户在其存储库中有机链接的论文 URL 的 95%。我们将检查它是如何演变的，并可能在未来扩展到其他纸质主机。### 即使我没有模型/数据集/空间，我也可以拥有纸质页面吗？
+我们从 arXiv 开始，因为它占 Hugging Face 用户在其存储库中有机链接的论文 URL 的 95%。我们将检查它是如何演变的，并可能在未来扩展到其他纸质主机。### 即使我没有模型/数据集/空间，我也可以拥有纸质页面吗？
 
-是的。您可以前往[the main Papers page](https://huggingface.co/papers)，点击搜索并输入论文名称或完整的Arxiv id。如果该论文不存在，您将可以选择为其建立索引。您也可以访问页面 `hf.co/papers/xxxx.yyyyy` 并替换为您想要索引的论文的 arxiv id。
+是的。您可以前往[the main Papers page](https://huggingface.co/papers)，点击搜索并输入论文名称或完整的 arXiv ID。如果该论文不存在，您将可以选择为其建立索引。您也可以访问页面 `hf.co/papers/xxxx.yyyyy` 并替换为您想要索引的论文的 arXiv ID。
 
 ### 学术中心
 https://huggingface.co/docs/hub/academia-hub.md

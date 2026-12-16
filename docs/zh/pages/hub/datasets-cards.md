@@ -44,7 +44,7 @@ task_categories:
 
 ### 链接论文
 
-如果数据集卡包含指向 Paper 页面的链接（HF 或 Arxiv 摘要/PDF），Hub 将提取 arXiv ID 并将其包含在格式为 `arxiv:<PAPER ID>` 的数据集标签中。该中心还在数据集页面的右侧栏中列出了论文。单击该标签将使您：
+如果数据集卡包含指向 Paper 页面的链接（HF 或 arXiv 摘要/PDF），Hub 将提取 arXiv ID 并将其包含在格式为 `arxiv:<PAPER ID>` 的数据集标签中。该中心还在数据集页面的右侧栏中列出了论文。单击该标签将使您：
 
 * 访问论文页面。
 * 过滤 Hub 上引用同一论文的其他数据集。
@@ -120,7 +120,7 @@ https://huggingface.co/docs/hub/datasets-gate.md
 
 ### 审查访问请求
 
-启用访问请求后，您可以完全控制谁可以访问您的数据集，无论批准模式是手动还是自动。您可以从 UI 或通过 API 查看和管理请求。
+启用访问请求后，您可以完全控制谁可以访问您的数据集，无论审批模式是手动还是自动。您可以从 UI 或通过 API 查看和管理请求。
 
 ### 从用户界面您可以通过单击“**查看访问请求**”按钮，从设置页面查看谁有权访问您的门控数据集。这将打开一个包含 3 个用户列表的模式：
 - **待处理**：等待批准访问您的数据集的用户列表。除非您选择了**手动批准**，否则此列表为空。您可以**接受**或**拒绝**该需求。如果请求被拒绝，用户将无法访问您的数据集，也无法再次请求访问。
@@ -283,8 +283,8 @@ https://huggingface.co/docs/hub/datasets-upload-guide-llm.md
 
 ## 概述
 
-您的目标是帮助用户将数据集上传到 Hugging Face Hub。理想情况下，数据集应与数据集查看器（以及`load_dataset`功能）兼容，以确保轻松访问和可用性。您应该致力于满足以下标准：| **标准** | Description                                                                                                                                                                                                                                                                                                                                                                  | Priority                                          |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- || **尊重存储库限制** |确保数据集遵守 Hugging Face 的文件大小、存储库大小和文件计数的存储限制。有关具体限制，请参阅下面的关键约束部分。                                                                                                                                                                                               |必填 |
+您的目标是帮助用户将数据集上传到 Hugging Face Hub。理想情况下，数据集应与数据集查看器（以及`load_dataset`功能）兼容，以确保轻松访问和可用性。您应该致力于满足以下标准：| **标准** |描述 |优先|
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- || **尊重存储库限制** |确保数据集遵守 Hugging Face 的文件大小、存储库大小和文件计数的存储限制。有关具体限制，请参阅下面的关键约束部分。                                                                                                                                                                                               |必填 |
 | **使用集线器兼容的格式** |尽可能使用 Parquet 格式（最佳压缩、丰富的类型、大数据集支持）。对于较小的数据集 (<several GB), JSON/JSONL or CSV are acceptable. Raw files work well for images/audio in smaller datasets while respecting repo limits. Use WebDataset (.tar) for large media collections. Domain-specific formats can be used when conversion is impractical. | Desired                                           |
 | **Dataset Viewer compatibility**   | Structure data to work with the automatic Dataset Viewer, enabling preview and easy exploration. This typically means using supported formats and proper file organization. Validation steps are provided later in this guide.                                                                                                                                               | Desired                                           |
 | **Organize data sensibly**         | Use logical folder structures that match Hub conventions (e.g., train/test splits). Configs can be used to define different configurations of the dataset. This facilitates both human understanding and automatic data loading.                                                                                                                                             | Desired                                           |
@@ -530,7 +530,7 @@ Use when you have hub-compatible files (e.g., Parquet files) already prepared an
 
 |问题 |解决方案 |
 | -------------------------- | ------------------------------------------------ |
-| “找不到存储库” |运行`hf auth login` |
+| “找不到存储库”|运行`hf auth login` |
 |内存错误 |使用`max_shard_size="500MB"`|
 |数据集查看器无法工作 |等待5-10分钟，检查README.md配置|
 |文件 >200GB |分割成更小的文件 |
@@ -602,7 +602,7 @@ dataset.push_to_hub("username/dataset")
 
 ## 数据集卡
 
-提醒用户添加数据集卡（README.md）：
+提醒用户添加数据集卡 (README.md)：
 
 - 数据集描述和使用
 - 许可证信息
@@ -656,7 +656,7 @@ https://huggingface.co/docs/hub/datasets-downloading.md
 hf download HuggingFaceH4/ultrachat_200k --repo-type dataset
 ```
 
-请参阅[HF CLI download documentation](https://huggingface.co/docs/huggingface_hub/en/guides/cli#download-a-dataset-a-space-or-a-kernel)了解更多信息。You can also integrate this into your own library! For example, you can quickly load a CSV dataset with a few lines using Pandas.
+请参阅[HF CLI download documentation](https://huggingface.co/docs/huggingface_hub/en/guides/cli#download-a-dataset-a-space-or-a-kernel)了解更多信息。您还可以将其集成到您自己的库中！例如，您可以使用 Pandas 快速加载包含几行的 CSV 数据集。
 ```py
 from huggingface_hub import hf_hub_download
 import pandas as pd
@@ -671,7 +671,7 @@ dataset = pd.read_csv(
 
 ## 使用 Git
 
-Since all datasets on the Hub are Xet-backed Git repositories, you can clone the datasets locally by [installing git-xet](./xet/using-xet-storage#git-xet) and running:
+由于 Hub 上的所有数据集都是 Xet 支持的 Git 存储库，因此您可以通过 [installing git-xet](./xet/using-xet-storage#git-xet) 在本地克隆数据集并运行：
 
 ```bash
 git xet install
@@ -679,20 +679,20 @@ git lfs install
 git clone git@hf.co:datasets/<dataset ID> # example: git clone git@hf.co:datasets/allenai/c4
 ```
 
-If you have write-access to the particular dataset repo, you'll also have the ability to commit and push revisions to the dataset.
+如果您拥有对特定数据集存储库的写入访问权限，您还可以提交并推送对数据集的修订。
 
-Add your SSH public key to [your user settings](https://huggingface.co/settings/keys) to push changes and/or access private repos.
+将您的 SSH 公钥添加到 [your user settings](https://huggingface.co/settings/keys) 以推送更改和/或访问私有存储库。
 
 ## 更快的下载
 
-You can test your download speed from Hugging Face's CDN at [fast.hf.co](https://fast.hf.co). This runs a quick bandwidth test against the nearest HF edge server, helping you understand your baseline throughput. You can also measure download speed from the terminal using the [⟦T219⟧](https://github.com/julien-c/hf-speedtest) CLI extension:
+您可以从 Hugging Face 的 CDN [fast.hf.co](https://fast.hf.co) 测试您的下载速度。这会针对最近的 HF 边缘服务器运行快速带宽测试，帮助您了解基线吞吐量。您还可以使用 [⟦T219⟧](https://github.com/julien-c/hf-speedtest) CLI 扩展测量终端的下载速度：
 
 ```bash
 hf extensions install julien-c/hf-speedtest
 hf speedtest
 ```
 
-为了实现更快的传输，集线器使用具有自适应并发功能的[Xet storage backend](https://huggingface.co/docs/hub/en/xet/index)，可根据网络条件自动调整并行流。 See [Faster downloads for models](./models-downloading#faster-downloads) for details on tuning options like `HF_XET_HIGH_PERFORMANCE=1`.
+为了实现更快的传输，集线器使用具有自适应并发功能的[Xet storage backend](https://huggingface.co/docs/hub/en/xet/index)，可根据网络条件自动调整并行流。有关 `HF_XET_HIGH_PERFORMANCE=1` 等调整选项的详细信息，请参阅 [Faster downloads for models](./models-downloading#faster-downloads)。
 
 ## 使用 hf-mount对于大型数据集，您可以使用 [hf-mount](https://github.com/huggingface/hf-mount) 将存储库安装为本地文件系统，而不是下载完整的存储库。文件是延迟获取的——只有代码读取的字节才会到达网络。当您的工作流程需要本地文件路径（例如 `tarfile`、`zipfile`、`imagefolder`）而不是 Python 迭代器时很有用。
 

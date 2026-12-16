@@ -67,7 +67,7 @@ Hub 上的所有型号都具有有用的功能：
 
 `pip install sample-factory`
 
-众所周知，SF 可在 Linux 和 MacOS 上运行。目前没有 Windows 支持。
+众所周知，SF 可在 Linux 和 macOS 上运行。目前没有 Windows 支持。
 
 ## 从 Hub 加载模型
 ### 使用 load_from_hub要从 Hugging Face Hub 下载模型以与 Sample-Factory 一起使用，请使用 `load_from_hub` 脚本：

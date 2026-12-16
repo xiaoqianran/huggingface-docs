@@ -25,8 +25,8 @@
       "translatedAt": "2026-11-30T20:07:55.554Z"
     },
     "hub/agents-libraries.md": {
-      "hash": "4064b77075fbf3e5fdbb675cfbd3c5505fdf7dee",
-      "translatedAt": "2026-11-30T20:07:58.664Z"
+      "hash": "ff51aaccb95ece56a8ac779c96d6ba5860ec2db4",
+      "translatedAt": "2026-12-16T02:53:44.533Z"
     },
     "hub/agent-traces.md": {
       "hash": "80aebd53b96d951d670b8765356c15608b26921d",
@@ -113,8 +113,8 @@
       "translatedAt": "2026-11-30T20:08:53.947Z"
     },
     "hub/datasets-cards.md": {
-      "hash": "999b3522a3b51a49ad6f533d4a01ac32203710f7",
-      "translatedAt": "2026-11-30T20:09:26.463Z"
+      "hash": "6c44b813d87b06cb3ec96f3211eb1aec900676f7",
+      "translatedAt": "2026-12-16T02:54:11.862Z"
     },
     "hub/datasets-data-designer.md": {
       "hash": "b3dda1f94666a1cf569c98b95b655332fe979e9d",
@@ -349,8 +349,8 @@
       "translatedAt": "2026-11-03T14:58:39.928Z"
     },
     "hub/fastai.md": {
-      "hash": "53038426972f1c43729a244ce28763282399343c",
-      "translatedAt": "2026-11-30T20:10:20.791Z"
+      "hash": "66351d4b621a19cdabfe30430c3769b5ecf411f6",
+      "translatedAt": "2026-12-16T02:53:44.876Z"
     },
     "hub/flair.md": {
       "hash": "7cfca5d0a3a7f0239013ffd62ad5b02b12d624cd",
@@ -385,8 +385,8 @@
       "translatedAt": "2026-11-30T20:10:30.508Z"
     },
     "hub/jobs-manage.md": {
-      "hash": "804434878b622569160370cd0eddb6d50d89bbef",
-      "translatedAt": "2026-12-03T08:54:09.166Z"
+      "hash": "683505f474fe129edcfc6c6713ad6d1f625df1f1",
+      "translatedAt": "2026-12-16T02:53:49.994Z"
     },
     "hub/jobs-large-datasets.md": {
       "hash": "b8f8a5d2bd688c35493a258f9b343d33e221f3bf",
@@ -489,8 +489,8 @@
       "translatedAt": "2026-11-30T20:11:44.689Z"
     },
     "hub/model-cards.md": {
-      "hash": "de15957dd679e5ac0b033360b27e7f66494705f4",
-      "translatedAt": "2026-12-04T15:49:14.746Z"
+      "hash": "311be1587846d6d0ef17e9a5c76b207bca3a9b16",
+      "translatedAt": "2026-12-16T02:54:04.526Z"
     },
     "hub/model-release-checklist.md": {
       "hash": "e646cf1b6a9ad65785821474afdc163950d1beb6",
@@ -605,8 +605,8 @@
       "translatedAt": "2026-10-29T14:09:14.525Z"
     },
     "hub/paper-pages.md": {
-      "hash": "3f1714300988d357ee95bfa20c14d601cf8060c5",
-      "translatedAt": "2026-11-30T20:12:25.697Z"
+      "hash": "866c380076e37155da3c7c72b26d290263fbb5d7",
+      "translatedAt": "2026-12-16T02:53:52.344Z"
     },
     "hub/paddlenlp.md": {
       "hash": "5116cb32581e2687995b46ff7bd29d06338a6bc5",
@@ -617,8 +617,8 @@
       "translatedAt": "2026-11-12T15:55:10.289Z"
     },
     "hub/publisher-analytics.md": {
-      "hash": "68860ba87abdd6dd0841804e75de4b9705131af6",
-      "translatedAt": "2026-12-09T22:16:17.994Z"
+      "hash": "fb820fe05bfd0d17bb10a84d8f7bc8ef6235d087",
+      "translatedAt": "2026-12-16T02:53:59.391Z"
     },
     "hub/repositories-github-actions.md": {
       "hash": "980f45dda4f87a98a0518427b4e3c28819404192",
@@ -657,8 +657,8 @@
       "translatedAt": "2026-11-30T20:12:48.305Z"
     },
     "hub/rl-baselines3-zoo.md": {
-      "hash": "2728b01fb56c2803a4cbe7120f95f447a5a27715",
-      "translatedAt": "2026-11-30T20:12:50.684Z"
+      "hash": "2bb0ffbb3065eda141ad2524204e770613c97106",
+      "translatedAt": "2026-12-16T02:54:04.438Z"
     },
     "hub/search.md": {
       "hash": "df5747d996bbd38a954f5e5a5390118871574d6b",
@@ -945,8 +945,8 @@
       "translatedAt": "2026-11-30T20:14:10.753Z"
     },
     "hub/spaces-sdks-static.md": {
-      "hash": "3efe56a404149c98c598735662bb136c68b36bfd",
-      "translatedAt": "2026-11-30T20:14:08.210Z"
+      "hash": "17935d04aecc390f307fd933bc97dd3ca0325e46",
+      "translatedAt": "2026-12-16T02:54:07.111Z"
     },
     "hub/spaces-using-opencv.md": {
       "hash": "e51c674b4fb926ffccd8fcdfc0286c993edd14f7",
@@ -1029,16 +1029,16 @@
       "translatedAt": "2026-11-30T20:14:31.033Z"
     },
     "hub/storage-buckets.md": {
-      "hash": "743fbc9d4201617fb1f0433f89499df80d7b94fe",
-      "translatedAt": "2026-11-30T20:14:38.013Z"
+      "hash": "2aff6971f26f2166ae64117e17e1dff1570acabf",
+      "translatedAt": "2026-12-16T02:54:20.620Z"
     },
     "hub/transformers.md": {
       "hash": "f344e92885982cafb3adde2728358271e959363a",
       "translatedAt": "2026-11-30T20:14:34.069Z"
     },
     "hub/unity-sentis.md": {
-      "hash": "78860666949d1a407adfec9714ebaa1804f04d2f",
-      "translatedAt": "2026-11-30T20:14:43.439Z"
+      "hash": "7ed89c47a6ba1bf505041c07770047b3371ffe0c",
+      "translatedAt": "2026-12-16T02:54:15.808Z"
     },
     "hub/webhooks-guide-discussion-bot.md": {
       "hash": "350990a5069402dc9fdedc0de44ede18c3bd8779",
@@ -1093,8 +1093,8 @@
       "translatedAt": "2026-12-04T15:49:31.896Z"
     },
     "hub/xet/using-xet-storage.md": {
-      "hash": "cd8f1219ac1a87be4af5737acb2124d27de48f97",
-      "translatedAt": "2026-11-30T20:15:08.993Z"
+      "hash": "dfbb3d7a31b2f111ec4cf300edc0603c5c2ec49d",
+      "translatedAt": "2026-12-16T02:54:24.205Z"
     },
     "huggingface_hub/concepts/migration.md": {
       "hash": "5f8f3a850a4ea1832c4a6fff46683fa69c243dd7",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-15T03:27:23.701Z",
+  "updatedAt": "2026-12-16T02:54:24.205Z",
   "stats": {
-    "translated": 2,
-    "skipped": 398,
+    "translated": 12,
+    "skipped": 388,
     "failed": 0,
     "total": 400
   }

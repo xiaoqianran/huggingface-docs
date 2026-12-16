@@ -29,13 +29,22 @@ Spaces 还可以为您的应用程序容纳自定义 HTML，而不是使用 Stre
 
 在底层，它将[launch a build](https://huggingface.co/spaces/huggingface/space-build)，将生成的文件存储在特殊的`refs/convert/build`引用中。
 
-## 空间变量自定义[environment variables](./spaces-overview#managing-secrets)可以传递到您的空间。如果您的空间有 [enabled OAuth](./spaces-oauth)，则 OAuth 信息（例如客户端 ID 和范围）也可用作环境变量。
+## URL路由文件是相对于包含 `app_file` 的目录提供的（例如，如果 `app_file` 是 `dist/index.html`，则为 `dist/`）。为了支持多页面站点和静态站点生成器的输出，静态空间按如下方式解析 URL：
+
+- `/docs/`服务于`docs/index.html`。
+- `/docs` 提供`docs` 文件（如果存在）。否则，它服务于`docs.html`（如果存在）。否则，如果`docs/index.html`存在，它将重定向到`/docs/`（保留查询字符串），以便页面中的相对链接正确解析。
+
+## 空间变量
+
+自定义[environment variables](./spaces-overview#managing-secrets)可以传递到您的空间。如果您的空间有 [enabled OAuth](./spaces-oauth)，则 OAuth 信息（例如客户端 ID 和范围）也可以作为环境变量提供。
 
 要在 JavaScript 中使用这些变量，您可以使用 `window.huggingface.variables` 对象。例如，要访问 `OAUTH_CLIENT_ID` 变量，您可以使用 `window.huggingface.variables.OAUTH_CLIENT_ID`。
 
 以下是使用自定义环境变量并启用 oauth 并在 HTML 中显示变量的空间示例：
 
 * [Static Variables](https://huggingface.co/spaces/huggingfacejs/static-variables)
+
+秘密在静态空间中不可用。
 
 ### 嵌入您的空间
 https://huggingface.co/docs/hub/spaces-embed.md
