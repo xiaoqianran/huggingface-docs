@@ -17,12 +17,12 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub) | Hub Client | 0 | [full](huggingface_hub/_full.md) |
 | [`inference-endpoints`](https://huggingface.co/docs/inference-endpoints) | Inference Endpoints | 25 | [full](inference-endpoints/_full.md) |
 | [`inference-providers`](https://huggingface.co/docs/inference-providers) | Inference Providers | 33 | [full](inference-providers/_full.md) |
-| [`kernels`](https://huggingface.co/docs/kernels) | Kernels | 41 | [full](kernels/_full.md) |
+| [`kernels`](https://huggingface.co/docs/kernels) | Kernels | 1 | [full](kernels/_full.md) |
 | [`lerobot`](https://huggingface.co/docs/lerobot) | LeRobot | 125 | [full](lerobot/_full.md) |
 | [`optimum`](https://huggingface.co/docs/optimum) | Optimum | 16 | [full](optimum/_full.md) |
 | [`peft`](https://huggingface.co/docs/peft) | PEFT | 80 | [full](peft/_full.md) |
 | [`safetensors`](https://huggingface.co/docs/safetensors) | Safetensors | 10 | [full](safetensors/_full.md) |
-| [`smolagents`](https://huggingface.co/docs/smolagents) | Smolagents | 22 | [full](smolagents/_full.md) |
+| [`smolagents`](https://huggingface.co/docs/smolagents) | Smolagents | 0 | [full](smolagents/_full.md) |
 | [`text-embeddings-inference`](https://huggingface.co/docs/text-embeddings-inference) | TEI | 14 | [full](text-embeddings-inference/_full.md) |
 | [`text-generation-inference`](https://huggingface.co/docs/text-generation-inference) | TGI | 41 | [full](text-generation-inference/_full.md) |
 | [`timm`](https://huggingface.co/docs/timm) | timm | 111 | [full](timm/_full.md) |

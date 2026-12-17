@@ -1,4 +1,4 @@
-> Agents: page URLs you remember may be outdated. Fetch https://huggingface.co/docs/huggingface_hub/v2.7.0/llms.txt to find the right page first, and add `.md` to a page's path (before any `#`) to get Markdown instead of HTML. To search these docs, use the Hugging Face MCP server: https://huggingface.co/mcp
+> Agents: page URLs you remember may be outdated. Fetch https://huggingface.co/docs/huggingface_hub/v2.8.0/llms.txt to find the right page first, and add `.md` to a page's path (before any `#`) to get Markdown instead of HTML. To search these docs, use the Hugging Face MCP server: https://huggingface.co/mcp
 
 # Command Line Interface (CLI)
 
@@ -262,11 +262,11 @@ If you come across a leaked token (in a repo, a log, a pasted snippet…), you c
   count: 2
 ```
 
-The Hub doesn't say whether a token existed: any valid token passed to the command is revoked. The same is available in Python with [revoke_tokens()](/docs/huggingface_hub/v2.7.0/en/package_reference/authentication#huggingface_hub.revoke_tokens).
+The Hub doesn't say whether a token existed: any valid token passed to the command is revoked. The same is available in Python with [revoke_tokens()](/docs/huggingface_hub/v2.8.0/en/package_reference/authentication#huggingface_hub.revoke_tokens).
 
 ## hf download
 
-Use the `hf download` command to download files from the Hub directly. Internally, it uses the same [hf_hub_download()](/docs/huggingface_hub/v2.7.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) and [snapshot_download()](/docs/huggingface_hub/v2.7.0/en/package_reference/file_download#huggingface_hub.snapshot_download) helpers described in the [Download](./download) guide and prints the returned path to the terminal. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
+Use the `hf download` command to download files from the Hub directly. Internally, it uses the same [hf_hub_download()](/docs/huggingface_hub/v2.8.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) and [snapshot_download()](/docs/huggingface_hub/v2.8.0/en/package_reference/file_download#huggingface_hub.snapshot_download) helpers described in the [Download](./download) guide and prints the returned path to the terminal. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
 
 ```bash
 hf download --help
@@ -471,7 +471,7 @@ For more details, check out the [environment variables reference](../package_ref
 
 ## hf upload
 
-Use the `hf upload` command to upload files to the Hub directly. Internally, it uses the same [upload_file()](/docs/huggingface_hub/v2.7.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) and [upload_folder()](/docs/huggingface_hub/v2.7.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder) helpers described in the [Upload](./upload) guide. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
+Use the `hf upload` command to upload files to the Hub directly. Internally, it uses the same [upload_file()](/docs/huggingface_hub/v2.8.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) and [upload_folder()](/docs/huggingface_hub/v2.8.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder) helpers described in the [Upload](./upload) guide. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
 
 ```bash
 >>> hf upload --help
@@ -2276,7 +2276,7 @@ Pass `--network-group <name>` to `hf jobs run` (or `hf jobs uv run`) to let Jobs
 >>> hf jobs run --detach --network-group train --network-alias master python:3.12 python -m http.server 8000
 
 # Start a client in the same group
->>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://master:8000/"'
+>>> hf jobs run --detach --network-group train python:3.12 curl --retry 10 --retry-connrefused "http://master:8000/"
 ```
 
 Members are resolvable before they are ready, so connect with retries. Group names and aliases are lowercase alphanumerics and dashes, 46 and 40 characters max, with at most 10 aliases per Job.

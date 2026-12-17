@@ -1,26 +1,48 @@
-# Smolagents
+# `smolagents`
 
-## Docs
+> `smolagents` is an open-source Python library designed to make it extremely easy to build and run agents using just a few lines of code.
 
-- [Agents - Guided tour](https://huggingface.co/docs/smolagents/v1.26.0/guided_tour.md)
-- [Installation Options](https://huggingface.co/docs/smolagents/v1.26.0/installation.md)
-- [`smolagents`](https://huggingface.co/docs/smolagents/v1.26.0/index.md)
-- [Agents](https://huggingface.co/docs/smolagents/v1.26.0/reference/agents.md)
-- [Built-in Tools](https://huggingface.co/docs/smolagents/v1.26.0/reference/default_tools.md)
-- [Models](https://huggingface.co/docs/smolagents/v1.26.0/reference/models.md)
-- [Python code executors](https://huggingface.co/docs/smolagents/v1.26.0/reference/python_executors.md)
-- [Tools](https://huggingface.co/docs/smolagents/v1.26.0/reference/tools.md)
-- [Orchestrate a multi-agent system 🤖🤝🤖](https://huggingface.co/docs/smolagents/v1.26.0/examples/multiagents.md)
-- [Async Applications with Agents](https://huggingface.co/docs/smolagents/v1.26.0/examples/async_agent.md)
-- [Using different models](https://huggingface.co/docs/smolagents/v1.26.0/examples/using_different_models.md)
-- [Text-to-SQL](https://huggingface.co/docs/smolagents/v1.26.0/examples/text_to_sql.md)
-- [Web Browser Automation with Agents 🤖🌐](https://huggingface.co/docs/smolagents/v1.26.0/examples/web_browser.md)
-- [Agentic RAG](https://huggingface.co/docs/smolagents/v1.26.0/examples/rag.md)
-- [Human-in-the-Loop: Customize Agent Plan Interactively](https://huggingface.co/docs/smolagents/v1.26.0/examples/plan_customization.md)
-- [How do multi-step agents work?](https://huggingface.co/docs/smolagents/v1.26.0/conceptual_guides/react.md)
-- [What are agents? 🤔](https://huggingface.co/docs/smolagents/v1.26.0/conceptual_guides/intro_agents.md)
-- [Secure code execution](https://huggingface.co/docs/smolagents/v1.26.0/tutorials/secure_code_execution.md)
-- [Building good agents](https://huggingface.co/docs/smolagents/v1.26.0/tutorials/building_good_agents.md)
-- [Inspecting runs with OpenTelemetry](https://huggingface.co/docs/smolagents/v1.26.0/tutorials/inspect_runs.md)
-- [Tools](https://huggingface.co/docs/smolagents/v1.26.0/tutorials/tools.md)
-- [📚 Manage your agent's memory](https://huggingface.co/docs/smolagents/v1.26.0/tutorials/memory.md)
+Each page below links to its Markdown. The text of every page is in files that each fit in one fetch: [llms-full.txt](https://huggingface.co/docs/smolagents/v1.26.1/llms-full.txt) lists them, and the pages each one holds.
+
+## Get started
+
+- [Introduction](https://huggingface.co/docs/smolagents/v1.26.1/index.md): `smolagents` is an open-source Python library designed to make it extremely easy to build and run agents using just a few lines of code.
+- [Installation options](https://huggingface.co/docs/smolagents/v1.26.1/installation.md): The `smolagents` library can be installed using pip.
+- [Guided tour](https://huggingface.co/docs/smolagents/v1.26.1/guided_tour.md): In this guided visit, you will learn how to build an agent, how to run it, and how to customize it to make it work better for your use-case.
+
+## Tutorials
+
+- [✨ Building good agents](https://huggingface.co/docs/smolagents/v1.26.1/tutorials/building_good_agents.md): There's a world of difference between building an agent that works and one that doesn't.
+- [📊 Inspect your agent runs using telemetry](https://huggingface.co/docs/smolagents/v1.26.1/tutorials/inspect_runs.md): Agent runs are complicated to debug.
+- [🛠️ Tools - in-depth guide](https://huggingface.co/docs/smolagents/v1.26.1/tutorials/tools.md): Here, we're going to see advanced tool usage.
+- [🛡️ Secure code execution](https://huggingface.co/docs/smolagents/v1.26.1/tutorials/secure_code_execution.md): Multiple research papers have shown that having the LLM write its actions (the tool calls) in code is much better than the current standard format for tool calling, which is across the industry…
+- [📚 Manage your agent's memory](https://huggingface.co/docs/smolagents/v1.26.1/tutorials/memory.md): In the end, an agent can be defined by simple components: it has tools, prompts.
+
+## Conceptual guides
+
+- [🤖 What are agents?](https://huggingface.co/docs/smolagents/v1.26.1/conceptual_guides/intro_agents.md): Any efficient system using AI will need to provide LLMs some kind of access to the real world: for instance the possibility to call a search tool to get external information, or to act on certain…
+- [🤔 How do Multi-step agents work?](https://huggingface.co/docs/smolagents/v1.26.1/conceptual_guides/react.md): The ReAct framework (Yao et al., 2022) is currently the main approach to building agents.
+
+## Examples
+
+- [Self-correcting Text-to-SQL](https://huggingface.co/docs/smolagents/v1.26.1/examples/text_to_sql.md): In this tutorial, we’ll see how to implement an agent that leverages SQL using `smolagents`.
+- [Master your knowledge base with agentic RAG](https://huggingface.co/docs/smolagents/v1.26.1/examples/rag.md): Retrieval-Augmented Generation (RAG) combines the power of large language models with external knowledge retrieval to produce more accurate, factual, and contextually relevant responses.
+- [Orchestrate a multi-agent system](https://huggingface.co/docs/smolagents/v1.26.1/examples/multiagents.md): In this notebook we will make a multi-agent web browser: an agentic system with several agents collaborating to solve problems using the web!
+- [Build a web browser agent using vision models](https://huggingface.co/docs/smolagents/v1.26.1/examples/web_browser.md): In this notebook, we'll create an agent-powered web browser automation system!
+- [Using different models](https://huggingface.co/docs/smolagents/v1.26.1/examples/using_different_models.md): `smolagents` provides a flexible framework that allows you to use various language models from different providers.
+- [Human-in-the-Loop: Customize agent plan interactively](https://huggingface.co/docs/smolagents/v1.26.1/examples/plan_customization.md): This page demonstrates advanced usage of the smolagents library, with a special focus on Human-in-the-Loop (HITL) approaches for interactive plan creation, user-driven plan modification, and memory…
+- [Async Applications with Agents](https://huggingface.co/docs/smolagents/v1.26.1/examples/async_agent.md): This guide demonstrates how to integrate a synchronous agent from the `smolagents` library into an asynchronous Python web application using Starlette.
+
+## Reference
+
+- [Model-related objects](https://huggingface.co/docs/smolagents/v1.26.1/reference/models.md): To learn more about agents and tools make sure to read the introductory guide.
+
+### Agent-related objects
+
+- [Agents](https://huggingface.co/docs/smolagents/v1.26.1/reference/agents.md): To learn more about agents and tools make sure to read the introductory guide.
+- [Python executors](https://huggingface.co/docs/smolagents/v1.26.1/reference/python_executors.md): Python executors are responsible for running the code generated by code agents in a controlled environment.
+
+### Tools
+
+- [Tool-related objects](https://huggingface.co/docs/smolagents/v1.26.1/reference/tools.md): To learn more about agents and tools make sure to read the introductory guide.
+- [Built-in Tools](https://huggingface.co/docs/smolagents/v1.26.1/reference/default_tools.md): Ready-to-use tool implementations provided by the `smolagents` library.

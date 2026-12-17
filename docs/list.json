@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-16T17:53:11.360702+00:00",
+  "fetchedAt": "2026-12-17T14:07:45.688434+00:00",
   "method": "llms-full-split",
-  "ok": 2078,
+  "ok": 2016,
   "failed": 0,
   "pages": [
     {
@@ -705,7 +705,7 @@
     },
     {
       "rel": "cli/index.md",
-      "bytes": 114889,
+      "bytes": 114881,
       "source": "llms-full",
       "url": "https://huggingface.co/docs/cli",
       "track": "CLI",
@@ -6429,7 +6429,7 @@
     },
     {
       "rel": "hub/jobs-manage.md",
-      "bytes": 11042,
+      "bytes": 11311,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/jobs-manage.md",
       "track": "Hub",
@@ -6654,7 +6654,7 @@
     },
     {
       "rel": "hub/xet/security.md",
-      "bytes": 38389,
+      "bytes": 38396,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/xet/security.md",
       "track": "Hub",
@@ -6807,7 +6807,7 @@
     },
     {
       "rel": "hub/enterprise-scim.md",
-      "bytes": 8436,
+      "bytes": 8869,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/enterprise-scim.md",
       "track": "Hub",
@@ -7392,372 +7392,12 @@
     },
     {
       "rel": "kernels/index.md",
-      "bytes": 3432,
+      "bytes": 2416,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/kernels/main/index.md",
       "track": "Kernels",
       "package": "kernels",
       "title": "Kernels"
-    },
-    {
-      "rel": "kernels/cli-variants.md",
-      "bytes": 6278,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-variants.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels variants"
-    },
-    {
-      "rel": "kernels/migration.md",
-      "bytes": 10661,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/migration.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Migrate from older versions"
-    },
-    {
-      "rel": "kernels/cli-info.md",
-      "bytes": 3359,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-info.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels info"
-    },
-    {
-      "rel": "kernels/locking.md",
-      "bytes": 2641,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/locking.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Lock kernel versions"
-    },
-    {
-      "rel": "kernels/cli-skills.md",
-      "bytes": 3012,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-skills.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Install agent skills"
-    },
-    {
-      "rel": "kernels/cli-versions.md",
-      "bytes": 1717,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-versions.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels versions"
-    },
-    {
-      "rel": "kernels/faq.md",
-      "bytes": 2756,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/faq.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "FAQ"
-    },
-    {
-      "rel": "kernels/layers.md",
-      "bytes": 18008,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/layers.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Use layers"
-    },
-    {
-      "rel": "kernels/cli.md",
-      "bytes": 1030,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Overview"
-    },
-    {
-      "rel": "kernels/basic-usage.md",
-      "bytes": 6976,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/basic-usage.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Quickstart"
-    },
-    {
-      "rel": "kernels/env.md",
-      "bytes": 2244,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/env.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Environment variables"
-    },
-    {
-      "rel": "kernels/blog.md",
-      "bytes": 1002,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/blog.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Blog posts"
-    },
-    {
-      "rel": "kernels/cli-benchmark.md",
-      "bytes": 5691,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-benchmark.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels benchmark"
-    },
-    {
-      "rel": "kernels/installation.md",
-      "bytes": 2201,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/installation.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Installation"
-    },
-    {
-      "rel": "kernels/kernel-requirements.md",
-      "bytes": 19844,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/kernel-requirements.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Kernel requirements"
-    },
-    {
-      "rel": "kernels/cli-describe-api.md",
-      "bytes": 2720,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-describe-api.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels describe-api"
-    },
-    {
-      "rel": "kernels/cli-download.md",
-      "bytes": 1424,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-download.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels download"
-    },
-    {
-      "rel": "kernels/talks.md",
-      "bytes": 550,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/talks.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Talks"
-    },
-    {
-      "rel": "kernels/why_kernels.md",
-      "bytes": 1805,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/why_kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Why kernels?"
-    },
-    {
-      "rel": "kernels/cli-verify-signature.md",
-      "bytes": 2202,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-verify-signature.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels verify-signature"
-    },
-    {
-      "rel": "kernels/builder-cli.md",
-      "bytes": 11244,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder-cli.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "CLI reference for kernel-builder"
-    },
-    {
-      "rel": "kernels/cli-cache.md",
-      "bytes": 4346,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-cache.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels cache ls"
-    },
-    {
-      "rel": "kernels/integrating-kernels.md",
-      "bytes": 2354,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/integrating-kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Projects using kernels"
-    },
-    {
-      "rel": "kernels/security.md",
-      "bytes": 8737,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/security.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Kernels security"
-    },
-    {
-      "rel": "kernels/cli-lock.md",
-      "bytes": 1810,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/cli-lock.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "kernels lock"
-    },
-    {
-      "rel": "kernels/api/layers.md",
-      "bytes": 32633,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/api/layers.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Layers API Reference"
-    },
-    {
-      "rel": "kernels/api/kernels.md",
-      "bytes": 12714,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/api/kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Kernels API Reference"
-    },
-    {
-      "rel": "kernels/builder/github-actions.md",
-      "bytes": 9713,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/github-actions.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Building and testing kernels with GitHub Actions"
-    },
-    {
-      "rel": "kernels/builder/writing-kernels.md",
-      "bytes": 26544,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/writing-kernels.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Write kernels"
-    },
-    {
-      "rel": "kernels/builder/metal.md",
-      "bytes": 2252,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/metal.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Set up for Metal kernels"
-    },
-    {
-      "rel": "kernels/builder/ide-setup.md",
-      "bytes": 6468,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/ide-setup.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Set up your IDE"
-    },
-    {
-      "rel": "kernels/builder/build-variants.md",
-      "bytes": 3345,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/build-variants.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Build variants"
-    },
-    {
-      "rel": "kernels/builder/triton-autotune.md",
-      "bytes": 7112,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/triton-autotune.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Ship Triton autotune configurations"
-    },
-    {
-      "rel": "kernels/builder/design-overview.md",
-      "bytes": 1490,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/design-overview.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Architecture overview"
-    },
-    {
-      "rel": "kernels/builder/design-nix-builder.md",
-      "bytes": 4718,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/design-nix-builder.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Nix builder design"
-    },
-    {
-      "rel": "kernels/builder/build.md",
-      "bytes": 9974,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/build.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Build with Nix"
-    },
-    {
-      "rel": "kernels/builder/why-nix.md",
-      "bytes": 3400,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/why-nix.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Why Nix?"
-    },
-    {
-      "rel": "kernels/builder/agents-guide.md",
-      "bytes": 9739,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/agents-guide.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Develop kernels with agents"
-    },
-    {
-      "rel": "kernels/builder/local-dev.md",
-      "bytes": 3106,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/local-dev.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Develop locally"
-    },
-    {
-      "rel": "kernels/builder/security.md",
-      "bytes": 3436,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/kernels/main/builder/security.md",
-      "track": "Kernels",
-      "package": "kernels",
-      "title": "Secure your kernels"
     },
     {
       "rel": "lerobot/lingbot_va.md",
@@ -9839,204 +9479,6 @@
       "title": "Torch API[[safetensors.torch.load_file]]"
     },
     {
-      "rel": "smolagents/guided_tour.md",
-      "bytes": 32169,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/guided_tour.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Agents - Guided tour"
-    },
-    {
-      "rel": "smolagents/installation.md",
-      "bytes": 6121,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/installation.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Installation Options"
-    },
-    {
-      "rel": "smolagents/index.md",
-      "bytes": 5352,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/index.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "smolagents"
-    },
-    {
-      "rel": "smolagents/reference/agents.md",
-      "bytes": 22978,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/reference/agents.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Agents"
-    },
-    {
-      "rel": "smolagents/reference/default_tools.md",
-      "bytes": 7524,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/reference/default_tools.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Built-in Tools"
-    },
-    {
-      "rel": "smolagents/reference/models.md",
-      "bytes": 32331,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/reference/models.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Models"
-    },
-    {
-      "rel": "smolagents/reference/python_executors.md",
-      "bytes": 12685,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/reference/python_executors.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Python code executors"
-    },
-    {
-      "rel": "smolagents/reference/tools.md",
-      "bytes": 22622,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/reference/tools.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Tools"
-    },
-    {
-      "rel": "smolagents/examples/multiagents.md",
-      "bytes": 6753,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/examples/multiagents.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Orchestrate a multi-agent system \ud83e\udd16\ud83e\udd1d\ud83e\udd16"
-    },
-    {
-      "rel": "smolagents/examples/async_agent.md",
-      "bytes": 2889,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/examples/async_agent.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Async Applications with Agents"
-    },
-    {
-      "rel": "smolagents/examples/using_different_models.md",
-      "bytes": 4960,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/examples/using_different_models.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Using different models"
-    },
-    {
-      "rel": "smolagents/examples/text_to_sql.md",
-      "bytes": 6647,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/examples/text_to_sql.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Text-to-SQL"
-    },
-    {
-      "rel": "smolagents/examples/web_browser.md",
-      "bytes": 6890,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/examples/web_browser.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Web Browser Automation with Agents \ud83e\udd16\ud83c\udf10"
-    },
-    {
-      "rel": "smolagents/examples/rag.md",
-      "bytes": 9477,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/examples/rag.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Agentic RAG"
-    },
-    {
-      "rel": "smolagents/examples/plan_customization.md",
-      "bytes": 4025,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/examples/plan_customization.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Human-in-the-Loop: Customize Agent Plan Interactively"
-    },
-    {
-      "rel": "smolagents/conceptual_guides/react.md",
-      "bytes": 2940,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/conceptual_guides/react.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "How do multi-step agents work?"
-    },
-    {
-      "rel": "smolagents/conceptual_guides/intro_agents.md",
-      "bytes": 8726,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/conceptual_guides/intro_agents.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "What are agents? \ud83e\udd14"
-    },
-    {
-      "rel": "smolagents/tutorials/secure_code_execution.md",
-      "bytes": 20834,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/tutorials/secure_code_execution.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Secure code execution"
-    },
-    {
-      "rel": "smolagents/tutorials/building_good_agents.md",
-      "bytes": 26577,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/tutorials/building_good_agents.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Building good agents"
-    },
-    {
-      "rel": "smolagents/tutorials/inspect_runs.md",
-      "bytes": 7591,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/tutorials/inspect_runs.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Inspecting runs with OpenTelemetry"
-    },
-    {
-      "rel": "smolagents/tutorials/tools.md",
-      "bytes": 19150,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/tutorials/tools.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "Tools"
-    },
-    {
-      "rel": "smolagents/tutorials/memory.md",
-      "bytes": 4835,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/smolagents/v1.26.0/tutorials/memory.md",
-      "track": "Smolagents",
-      "package": "smolagents",
-      "title": "\ud83d\udcda Manage your agent's memory"
-    },
-    {
       "rel": "text-embeddings-inference/index.md",
       "bytes": 1687,
       "source": "llms-full-split",
@@ -11586,7 +11028,7 @@
     },
     {
       "rel": "transformers.js/api/tokenizers.md",
-      "bytes": 22590,
+      "bytes": 23091,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/tokenizers.md",
       "track": "Transformers.js",
@@ -18731,7 +18173,7 @@
       "toc": 0,
       "found": 1,
       "written": 1,
-      "full_bytes": 114343
+      "full_bytes": 114335
     },
     {
       "pkg": "dataset-viewer",
@@ -18759,7 +18201,7 @@
       "toc": 298,
       "found": 216,
       "written": 216,
-      "full_bytes": 1824239
+      "full_bytes": 1824948
     },
     {
       "pkg": "huggingface_hub",
@@ -18785,9 +18227,9 @@
     {
       "pkg": "kernels",
       "toc": 41,
-      "found": 41,
-      "written": 41,
-      "full_bytes": 263267
+      "found": 1,
+      "written": 1,
+      "full_bytes": 2416
     },
     {
       "pkg": "lerobot",
@@ -18820,9 +18262,9 @@
     {
       "pkg": "smolagents",
       "toc": 22,
-      "found": 22,
-      "written": 22,
-      "full_bytes": 271951
+      "found": 0,
+      "written": 0,
+      "full_bytes": 1767
     },
     {
       "pkg": "text-embeddings-inference",
@@ -18857,7 +18299,7 @@
       "toc": 39,
       "found": 39,
       "written": 39,
-      "full_bytes": 519548
+      "full_bytes": 520049
     },
     {
       "pkg": "transformers",
