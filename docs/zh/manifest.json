@@ -337,8 +337,8 @@
       "translatedAt": "2026-11-30T20:10:13.628Z"
     },
     "hub/enterprise-scim.md": {
-      "hash": "c16041b4c56ae46f9fdf86fa6d7cf3cb40b92397",
-      "translatedAt": "2026-12-07T20:41:35.826Z"
+      "hash": "ecc966f3bbc20002c90d63a8bc16327dde53d5d6",
+      "translatedAt": "2026-12-17T14:07:57.810Z"
     },
     "hub/espnet.md": {
       "hash": "01094671a95a37459264e1c9084aa29bebbc5e45",
@@ -385,8 +385,8 @@
       "translatedAt": "2026-11-30T20:10:30.508Z"
     },
     "hub/jobs-manage.md": {
-      "hash": "683505f474fe129edcfc6c6713ad6d1f625df1f1",
-      "translatedAt": "2026-12-16T02:53:49.994Z"
+      "hash": "15a3f961a526ecc57a8636498db0491bd7fb4abe",
+      "translatedAt": "2026-12-17T14:07:51.640Z"
     },
     "hub/jobs-large-datasets.md": {
       "hash": "b8f8a5d2bd688c35493a258f9b343d33e221f3bf",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "fcde7032d932aa65a646e9108e883d8968905f9c",
-      "translatedAt": "2026-12-16T17:53:35.514Z"
+      "hash": "674aed38a97a5548aac44e19179e81d6bdecc512",
+      "translatedAt": "2026-12-17T14:08:10.894Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -1297,8 +1297,8 @@
       "translatedAt": "2026-11-17T16:49:42.869Z"
     },
     "cli/index.md": {
-      "hash": "7e8e763d239edfb668aa2b4f00527113ccd92605",
-      "translatedAt": "2026-12-10T23:57:24.596Z"
+      "hash": "c92332d6b7b51d85d5a1ea3d3092a0ed483ae48f",
+      "translatedAt": "2026-12-17T14:08:43.770Z"
     },
     "accelerate/basic_tutorials/migration.md": {
       "hash": "0d8251cfff5162f59b08fffd615284fc76c1cc3e",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-16T17:53:35.515Z",
+  "updatedAt": "2026-12-17T14:08:43.770Z",
   "stats": {
-    "translated": 6,
-    "skipped": 394,
+    "translated": 4,
+    "skipped": 396,
     "failed": 0,
     "total": 400
   }

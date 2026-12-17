@@ -44,7 +44,7 @@ https://huggingface.co/docs/hub/security-tokens.md
 
 - `write`：具有此角色的令牌还授予对您有写访问权限的存储库的写访问权限。如果您需要创建内容或将内容推送到存储库（例如，在训练模型或修改模型卡时），请使用此令牌。如果您是具有读/写/管理员角色的组织成员，则您的用户访问令牌将能够根据令牌权限（读/写）和组织成员身份（读/写/管理员）读/写资源。
 
-对于组织的存储库，可以在三个级别授予细粒度的权限：
+对于您组织的存储库，可以在三个级别授予细粒度的权限：
 
 - **组织范围**：在组织的所有存储库中应用权限（例如，对存储库内容的读取或写入访问权限）。
 - **每个资源组**：授予对所选[Resource Groups](./security-resource-groups)中每个存储库的读取或写入访问权限，包括稍后添加到其中的存储库。您可以选择您所属的资源组以及您管理的组织的每个资源组。对于这些存储库，这些权限将取代组织范围的权限。仅当您的组织之一拥有资源组时，才会显示此部分。
@@ -140,7 +140,7 @@ model = AutoModel.from_pretrained("private/model", token=access_token)
 
 如果您自己的令牌之一已泄漏，请从设置的[Access Tokens tab](https://huggingface.co/settings/tokens)中删除或刷新它。
 
-如果您发现了其他人的 Hugging Face 访问令牌或 OAuth 令牌，您可以使用 [⟦T81⟧](https://huggingface-openapi.hf.space/#tag/tokens/POST/api/credentials/revoke) 端点使其失效。您不需要拥有该令牌的帐户或组织的任何权利。
+如果您发现了其他人的 Hugging Face 访问令牌或 OAuth 令牌，您可以使用 [⟦T81⟧](https://huggingface-openapi.hf.space/#tag/tokens/POST/api/credentials/revoke) 端点使其失效。您不需要对拥有该令牌的帐户或组织拥有任何权限。
 
 ```bash
 # LEAKED_HF_TOKEN should contain the raw token value to revoke
@@ -161,7 +161,7 @@ hf auth revoke hf_xxxx hf_yyyy
 from huggingface_hub import revoke_tokens
 
 revoke_tokens(["hf_xxxx", "hf_yyyy"])
-```每一个与现有令牌匹配的提交令牌都会立即失效，并在各处停止工作——与[organization-level revocation](./enterprise-tokens-management#revoking-via-api)不同，它只会切断令牌对单个组织的访问。令牌的所有者会收到电子邮件通知，需要创建新令牌才能恢复访问权限。
+```每个提交的与现有令牌匹配的令牌都会立即失效，并在所有地方停止工作 - 与[organization-level revocation](./enterprise-tokens-management#revoking-via-api)不同，它只会切断令牌对单个组织的访问。令牌的所有者会收到电子邮件通知，需要创建新令牌才能恢复访问权限。
 
 端点还接受通过 [Sign-In with HF](./oauth) 颁发的 OAuth 令牌：访问令牌 (`hf_oauth_...`) 和刷新令牌。每个提交的 OAuth 令牌都会被撤销并停止工作，并且颁发给该令牌的用户会收到电子邮件通知；他们可能需要再次登录该应用程序。撤销刷新令牌也会撤销随其颁发的访问令牌。
 
@@ -186,7 +186,7 @@ curl -X POST "https://huggingface.co/api/credentials/revoke" \
 
 当您创建范围仅限于需要管理员批准的组织的细粒度令牌时，令牌会自动进入 **待处理** 状态。这包括组织的存储库或资源组范围内的令牌。在管理员批准之前，它无法访问该组织的资源。当您的令牌被批准或拒绝时，您将收到电子邮件通知。当您添加该组织的权限、存储库或资源组时，编辑已批准的令牌会将其发送回 **待处理**。
 
-您可以从令牌列表页面检查状态，待处理的令牌在其权限徽章旁边显示橙色沙漏图标，被拒绝或撤销的令牌显示红色感叹号图标。如果您的令牌被拒绝或撤销，令牌的编辑页面上还会出现红色错误横幅。
+您可以从令牌列表页面检查状态，待处理的令牌在其权限徽章旁边显示橙色沙漏图标，被拒绝或撤销的令牌显示红色感叹号图标。如果您的令牌被拒绝或撤销，令牌的编辑页面上也会出现红色错误横幅。
 
 > [!注意]
 > 如果您是组织的管理员，您创建的范围仅限于该组织的细粒度令牌将自动获得批准 - 无需审核步骤。
@@ -222,7 +222,7 @@ https://huggingface.co/docs/hub/trusted-publishers.md
 
 | |个人访问令牌 |值得信赖的出版商 |
 | --- | --- | --- |
-|终身|直至撤销| 1小时|
+|终身|直至撤销 | 1小时|
 |存储| CI秘密|没有什么可存储的 |
 |旋转|手册|自动，每次运行 |
 |如果泄露|有效期至您撤销为止 |最多约 1 小时，范围仅限于一个存储库 |受信任的发布者与 PyPI 的 [Trusted Publishers](https://docs.pypi.org/trusted-publishers/) 和 [npm's Trusted Publishing](https://docs.npmjs.com/trusted-publishers) 的想法相同。
@@ -404,7 +404,7 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="<service-account-username>" hf do
 
 要知道的事情：- 交换的令牌是只读的，无法访问私人存储库，包括您组织自己的存储库。对于这些，请使用 [service account token](./enterprise-service-accounts#managing-access-tokens)。
 - 一旦服务帐户的访问请求被接受，加上发布者上启用的任何[optional capabilities](#optional-capabilities-for-account-tokens)，交换的令牌还可以读取其他组织的门控存储库。
-- 使用**允许推理提供程序调用**，请求将记入服务帐户本身，除非您使用 `X-HF-Bill-To: <org>` 标头（`huggingface_hub` / `huggingface.js` 客户端中的`bill_to`）向您的组织计费。
+- 对于**允许推理提供程序调用**，您必须使用 `X-HF-Bill-To: <org>` 标头（`huggingface_hub` / `huggingface.js` 客户端中的`bill_to`）向您的组织收取请求费用。服务帐户没有自己的计费帐户。
 - 交换的代币受您组织的 [Network Security](./enterprise-network-security) IP 限制。您组织的 SSO 不适用于他们。
 - 删除发布者会停止新的交易，但已发行的代币在过期之前仍然有效。删除服务帐户会立即撤销其令牌。
 - 发行者必须可通过公共 HTTPS 访问，以便中心可以获取其 OIDC 发现文档。对于自托管 Kubernetes 集群，公开发布集群的服务帐户颁发者发现文档和密钥。
@@ -445,7 +445,7 @@ HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="<service-account-username>" hf do
 
 **请求正文：**
 
-|领域 |必填 |价值|
+|领域 |必填|价值|
 | --- | --- | --- |
 | `grant_type` |是的 | `urn:ietf:params:oauth:grant-type:token-exchange` |
 | `subject_token_type` |是的 | `urn:ietf:params:oauth:token-type:id_token` |
