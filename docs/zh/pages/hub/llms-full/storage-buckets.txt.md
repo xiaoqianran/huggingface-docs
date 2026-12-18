@@ -14,7 +14,7 @@
 
 ## 存储桶与存储库Hub 提供两种类型的存储：基于 Git 的**存储库**，用于版本化、协作工作；**存储桶**，用于快速、可变的对象存储。
 
-|特色|存储库（基于 Git）|存储桶|
+|特色 |存储库（基于 Git）|存储桶|
 | ------------------ | ------------------------------------------- | ----------------------------------- |
 |版本控制 |完整的 Git 历史记录 |无（可变，就地覆盖）|
 |类型 |模型、数据集、空间 |独立桶|
@@ -175,7 +175,7 @@ hf buckets list julien-c/my-training-bucket --tree -h -R
 
 ## 管理文件
 
-您可以直接从 Hub 上的存储桶页面上传和下载文件，或使用 CLI 和 Python API 进行编程访问。使用 `hf://buckets/` 路径（例如 `hf://buckets/username/my-bucket/path/to/file`）引用存储桶文件。 `hf buckets cp` 命令处理单个文件传输，而 `hf buckets sync` 更适合目录。所有命令都双向工作——本地到远程和远程到本地。
+您可以直接从 Hub 上的存储桶页面上传和下载文件，也可以使用 CLI 和 Python API 进行编程访问。使用 `hf://buckets/` 路径（例如 `hf://buckets/username/my-bucket/path/to/file`）引用存储桶文件。 `hf buckets cp` 命令处理单个文件传输，而 `hf buckets sync` 更适合目录。所有命令都双向工作——本地到远程和远程到本地。
 
 如果您的数据已经存在于模型、数据集或空间存储库（或另一个存储桶）中，您可以使用 `hf buckets cp` 将其复制到**服务器端** — 无需下载或重新上传。参见[Copying files between repos and buckets](#copying-files-between-repos-and-buckets)。
 
@@ -300,7 +300,7 @@ batch_bucket_files("username/my-bucket", delete=["old-model.bin", "logs/debug.lo
 
 有关更多删除选项（基于模式的过滤、递归删除等），请参阅[⟦T65⟧ delete guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#delete-files)。
 
-### 在存储库和存储桶之间复制文件您可以将 [Xet](./xet/index) 跟踪的文件从任何存储库（模型、数据集、空间）或存储桶复制到目标存储桶，而无需重新上传数据。复制是在服务器端进行的：仅迁移 Xet 内容哈希，因此即使非常大的文件也会立即复制，这要归功于 [chunk-level deduplication](./xet/deduplication)。
+### 在存储库和存储桶之间复制文件您可以将 [Xet](./xet/index) 跟踪的文件从任何存储库（模型、数据集、空间）或存储桶复制到目标存储桶，而无需重新上传数据。副本是服务器端的：仅迁移 Xet 内容哈希值，因此即使非常大的文件也会立即复制，这要归功于 [chunk-level deduplication](./xet/deduplication)。
 
 > [!注意]
 > 仅 Xet 跟踪的文件会在服务器之间复制。小的非 Xet 文件（例如配置文件和自述文件）会自动下载并重新上传。服务器端复制还要求源和目标位于同一存储区域。
@@ -333,7 +333,7 @@ api.copy_files(
 除了其内容之外，存储桶文件还可以存储修改时间（`mtime`，以毫秒为单位，加上可选的 `mtimeNanos`，从 0 到 999999）、`contentType` 和 POSIX `mode`（`st_mode`，十进制整数）。该模式允许文件系统工具（例如 [hf-mount](./storage-buckets-access#mount-as-a-local-filesystem) 持续存在 `chmod` 和符号链接）：- 权限位，例如`0o755` = `493`。
 - 可选的常规文件的文件类型位（`S_IFREG`，`0o100000`）或符号链接（`S_IFLNK`，`0o120000`）。符号链接是一个文件，其内容是链接目标。其他文件类型（例如目录）将被拒绝，并显示 `400`；目录没有存储模式。
 
-从带有 `huggingface_hub` 的本地路径上传保持文件的 POSIX 模式（公开为 `BucketFile.mode`）；下载后不会恢复。
+从带有 `huggingface_hub` 的本地路径上传将保留文件的 POSIX 模式（显示为 `BucketFile.mode`）。在 Unix 下载中，`huggingface_hub` 仅恢复可执行位（如 git），并将其他权限位留给本地 umask； Windows 和无模式上传的文件保持不变。详情请参阅[⟦T82⟧ download guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#download-files)。
 
 文件是用 `POST /api/buckets/<owner>/<bucket-name>/batch` 写入的，这是一个每行一个操作的 NDJSON 主体。 `addFile`、`copyFile` 和 `updateMetadata` 行必须位于 `deleteFile` 行之前：
 
@@ -343,18 +343,18 @@ api.copy_files(
 {"type": "deleteFile", "path": "data/old.txt"}
 ```
 
-`addFile`和`copyFile`设置文件的整个状态：`mtime`和`mode`在省略时被清除，因此不了解模式并覆盖符号链接的客户端会将其转换为常规文件。 `updateMetadata` 仅更改您在现有文件上传递的字段（`mtime`、`mtimeNanos`、`contentType`、`mode`），而不触及其内容或 `uploadedAt`；响应的 `failed` 列表中报告缺少文件。
+`addFile`和`copyFile`设置文件的整个状态：`mtime`和`mode`在省略时被清除，因此不了解模式并覆盖符号链接的客户端会将其转换为常规文件。 `updateMetadata` 仅更改您在现有文件上传递的字段（`mtime`、`mtimeNanos`、`contentType`、`mode`），而不触及其内容或 `uploadedAt`；响应的 `failed` 列表中报告缺少文件。读取时，在树和路径信息条目上返回`mode`，`/buckets/<owner>/<bucket-name>/resolve/<path>`在`X-File-Mode`标头（十进制）中发送它，Xet文件信息（`Accept: application/vnd.xet-fileinfo+json`）包括`mtime`，`mtimeNanos`和`mode`。
 
-读取时，在树和路径信息条目上返回`mode`，`/buckets/<owner>/<bucket-name>/resolve/<path>`在`X-File-Mode`标头（十进制）中发送它，Xet文件信息（`Accept: application/vnd.xet-fileinfo+json`）包括`mtime`、`mtimeNanos`和`mode`。
+## 跟踪更改
 
-## 跟踪更改存储桶是可变的，因此保存存储桶视图的工具（挂载、文件系统层、同步守护进程、仪表板）需要知道文件何时发生更改。有两种机制可用：
+存储桶是可变的，因此保存存储桶视图的工具（挂载、文件系统层、同步守护进程、仪表板）需要知道文件何时发生更改。有两种机制可用：
 
 - [Webhooks](./webhooks#buckets)：对您控制的服务器的 HTTP 回调，或在每次更改时启动 [Job](./jobs) — 请参阅[Process new files in a bucket with Jobs](./webhooks-guide-bucket-jobs)。
 - **实时关注**：您的客户端订阅的服务器发送的事件流。
 
 ### 直播关注
 
-`GET https://huggingface.co/api/buckets/<owner>/<bucket-name>/events` 将存储桶的文件更改流式传输为 [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)。该请求必须携带`Accept: text/event-stream`（否则返回`400`），并且它需要与列出存储桶相同的读取访问权限 - 公共存储桶不需要令牌。有关完整参数和响应架构，请参阅[OpenAPI spec](https://huggingface.co/spaces/huggingface/openapi#tag/buckets/GET/api/buckets/{namespace}/{repo}/events)。
+`GET https://huggingface.co/api/buckets/<owner>/<bucket-name>/events` 将存储桶的文件更改流式传输为 [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)。该请求必须携带`Accept: text/event-stream`（否则返回`400`），并且它需要与列出存储桶相同的读取访问权限 - 公共存储桶不需要令牌。有关完整参数和响应模式，请参阅[OpenAPI spec](https://huggingface.co/spaces/huggingface/openapi#tag/buckets/GET/api/buckets/{namespace}/{repo}/events)。
 
 ```bash
 curl -N -H "Accept: text/event-stream" \
@@ -363,7 +363,7 @@ curl -N -H "Accept: text/event-stream" \
 ```
 
 > [!提示]
-> 在 Python 中，您不需要自己使用流。 [⟦T107⟧](/docs/huggingface_hub/guides/hf_file_system#keep-listings-fresh) 使用 `live_follow=True` 跟随它，因此当另一个进程更改存储桶时，其缓存的列表保持最新状态：
+> 在 Python 中，您不需要自己使用流。 [⟦T109⟧](/docs/huggingface_hub/guides/hf_file_system#keep-listings-fresh) 使用 `live_follow=True` 跟随它，因此当另一个进程更改存储桶时，其缓存的列表保持最新状态：
 >
 > ```python
 > from huggingface_hub import HfFileSystem
@@ -379,7 +379,7 @@ curl -N -H "Accept: text/event-stream" \
 | `ready` | `{"cursor": "..."}` |任何请求的重播均已完成，随后进行实时更改。                                         |
 | `changes` | `{"cursor": "...", "changes": [...]}` |一批文件更改在一个短窗口内合并。                                       |
 | `reset` | `{"reason": "cursor_too_old"}` |恢复点无法重播；流结束，您应该重新列出存储桶。       |
-| `reconnect` | `{"cursor": "..."}` |服务器故意关闭流；重新连接该光标。                      |`changes` 中的每个条目都有一个`path` 和一个`op`（`add`、`update` 或`delete`）。 `add` 或 `update` 还携带已更改的字段 — `size`、`xetHash`、`uploadedAt`、`mtime`、`mtimeNanos`、`mode` — 因此`update` 可以当文件以相同方式重新上传时，可以小到新的 `uploadedAt`，或者仅更改 [⟦T134⟧](#file-metadata) 的字段。 `contentType` 仅在更改它的 `update` 上发送。没有改变的字段被省略；当上传清除它们时，`mtime`/`mtimeNanos`/`mode`也可能是`null`，因此将缺席和`null`视为相同。
+| `reconnect` | `{"cursor": "..."}` |服务器故意关闭流；重新连接该光标。                      |`changes` 中的每个条目都有一个`path` 和一个`op`（`add`、`update` 或`delete`）。 `add` 或 `update` 还携带已更改的字段 — `size`、`xetHash`、`uploadedAt`、`mtime`、`mtimeNanos`、`mode` — 因此`update` 可以当文件以相同方式重新上传时，可以小到新的 `uploadedAt`，或者仅更改 [⟦T136⟧](#file-metadata) 的字段。 `contentType` 仅在更改它的 `update` 上发送。没有改变的字段被省略；当上传清除它们时，`mtime`/`mtimeNanos`/`mode`也可能是`null`，因此请以类似方式对待缺席和`null`。
 
 ```
 event: ready
@@ -389,7 +389,7 @@ event: changes
 data: {"cursor":"...","changes":[{"path":"data/train.txt","op":"add","size":20,"uploadedAt":"2026-09-16T09:21:45.000Z"},{"path":"data/old.txt","op":"delete"}]}
 ```
 
-**正在恢复。** 新的流从您连接的那一刻开始。为了也获得您错过的更改，请将您收到的最后一个`cursor`（每个`ready`和`changes`事件携带一个）作为`?cursor=<cursor>`，或将时间戳作为`?since=<ISO timestamp>`（包括在内，例如`2026-09-16T09:21:45Z`）。
+**正在恢复。** 新的流从您连接的那一刻开始。为了还获得您错过的更改，请将您收到的最后一个`cursor`（每个`ready`和`changes`事件携带一个）作为`?cursor=<cursor>`，或将时间戳作为`?since=<ISO timestamp>`（包括在内，例如`2026-09-16T09:21:45Z`）。
 
 只能重播**最后 ~15 分钟**的更改。如果您的 `cursor` 或 `since` 早于该时间，您将收到 `reset` 而不是重播：列出存储桶一次以重建您的视图，然后从新流的 `ready` 事件的 `cursor` 再次跟踪。恢复旨在弥补短暂的间隙，例如连接断开或重新启动；离开时间较长的客户应该会重新列出。**重新连接。** 长期连接会被回收：大约每 20 分钟（以及在部署期间）服务器发送 `reconnect`，然后结束流。以相同的方式处理流的*任何*结尾 - 重新连接您收到的最后一个光标。每 30 秒发送一次 `: ping` 注释以保持连接处于活动状态，因此完全静默的流可以被视为已死。
 
@@ -430,7 +430,7 @@ hf sync ./checkpoints hf://buckets/my-org/training-run-42/checkpoints
 
 ### 滚动备份
 
-存储桶非常适合维护滚动备份。使用基于 Git 的 [Dataset](./datasets) 存储库，删除过时的文件并不会释放存储空间 — Git 历史记录会保留每个过去的版本，因此您需要压缩提交或重写历史记录才能实际回收空间。使用存储桶，旧文件一旦删除就会真正消失，您只需为当前存储的内容付费。
+存储桶非常适合维护滚动备份。使用基于 Git 的 [Dataset](./datasets) 存储库，删除过时的文件并不会释放存储空间 - Git 历史记录会保留每个过去的版本，因此您需要压缩提交或重写历史记录才能实际回收空间。使用存储桶，旧文件一旦删除就会真正消失，您只需为当前存储的内容付费。
 
 ```bash
 # Sync today's backup, removing files that no longer exist locally
@@ -451,7 +451,7 @@ buckets:
 
 ## 定价存储桶根据存储的数据量进行计费，并采用简单的按 TB 定价。企业计划受益于基于重复数据删除的计费，其中跨文件共享块直接减少计费占用空间。
 
-至于其他存储库，存储桶可以自由创建，并且有免费的存储限额。对于[free tier](https://huggingface.co/docs/hub/storage-limits)以上的使用，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
+至于其他存储库，存储桶可以自由创建，并且有免费的存储限额。对于[free tier](https://huggingface.co/docs/hub/storage-limits)以上的用法，请参阅[hf.co/storage](https://huggingface.co/storage)。有关一般计费信息，请参阅 [Billing](./billing) 文档。
 
 ### 迁移指南
 https://huggingface.co/docs/hub/storage-buckets-migration.md

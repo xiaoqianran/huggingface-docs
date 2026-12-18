@@ -581,8 +581,8 @@
       "translatedAt": "2026-10-29T14:09:07.262Z"
     },
     "hub/organizations-security.md": {
-      "hash": "0cde2e47a84710703fd76efd7395156f178d7b0d",
-      "translatedAt": "2026-12-12T00:22:43.810Z"
+      "hash": "9cbf968398d6aea5696a66930601505231ebd23d",
+      "translatedAt": "2026-12-18T13:45:07.109Z"
     },
     "hub/organizations.md": {
       "hash": "5db881ee3776a421c79666671efbd89254872de1",
@@ -621,8 +621,8 @@
       "translatedAt": "2026-12-16T02:53:59.391Z"
     },
     "hub/repositories-github-actions.md": {
-      "hash": "980f45dda4f87a98a0518427b4e3c28819404192",
-      "translatedAt": "2026-11-30T20:12:27.385Z"
+      "hash": "3ae49868660310d99e0f80aba2caf86ba77ef4f8",
+      "translatedAt": "2026-12-18T13:44:59.551Z"
     },
     "hub/rate-limits.md": {
       "hash": "07b004b2002cb0c3891ea8708a82c7ff165f1e20",
@@ -837,8 +837,8 @@
       "translatedAt": "2026-10-29T14:10:09.727Z"
     },
     "hub/spaces-more-ways-to-create.md": {
-      "hash": "64327172368920d602b80a11ef6a3856f4d5cc89",
-      "translatedAt": "2026-11-30T20:13:37.733Z"
+      "hash": "a064fef1638aa0999595606059576a317811fe91",
+      "translatedAt": "2026-12-18T13:45:01.243Z"
     },
     "hub/spaces-organization-cards.md": {
       "hash": "74b6beb67e893f283a3afbc0828370e508edbb6d",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "674aed38a97a5548aac44e19179e81d6bdecc512",
-      "translatedAt": "2026-12-17T14:08:10.894Z"
+      "hash": "6af117956bf583c5ce43067a91fbe8c6cd62376f",
+      "translatedAt": "2026-12-18T13:45:11.687Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -2097,8 +2097,8 @@
       "translatedAt": "2026-11-30T20:11:13.865Z"
     },
     "hub/llms-full/storage-buckets.txt.md": {
-      "hash": "33d40c8f8806fc7cd9a8b3d0c59130f3938dd062",
-      "translatedAt": "2026-12-12T00:22:42.037Z"
+      "hash": "cd9d95453cf0a2f8db96e74bf9fcfc7c6b359915",
+      "translatedAt": "2026-12-18T13:45:07.692Z"
     },
     "peft/package_reference/errors.md": {
       "hash": "2cb86bce3b21d649ae7ceb33011092749720fb44",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-17T14:08:43.770Z",
+  "updatedAt": "2026-12-18T13:45:11.687Z",
   "stats": {
-    "translated": 4,
-    "skipped": 396,
+    "translated": 5,
+    "skipped": 395,
     "failed": 0,
     "total": 400
   }
