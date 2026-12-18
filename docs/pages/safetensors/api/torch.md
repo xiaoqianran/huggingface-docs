@@ -6,7 +6,7 @@
 safetensors.torch.load_file(filename: typing.Union[str, os.PathLike], device: typing.Union[str, int] = 'cpu', backend: str = 'mmap')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L330)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L344)
 
 **Parameters:**
 
@@ -14,7 +14,7 @@ filename (`str`, or `os.PathLike`) : The name of the file which contains the ten
 
 device (`Union[str, int]`, *optional*, defaults to `cpu`) : The device where the tensors need to be located after load. available options are all regular torch device locations.
 
-backend (`str`, *optional*, defaults to `"mmap"`) : Storage backend used to serve tensor bytes. `"mmap"` (default) and `"pread"` uses `pread(2)` to read tensor bytes. On Linux, `"pread"` on the CPU reads the tensors in parallel.
+backend (`str`, *optional*, defaults to `"mmap"`) : Storage backend used to serve tensor bytes. `"mmap"` (default) and `"pread"` uses `pread(2)` to read tensor bytes. On Linux and macOS, `"pread"` on the CPU reads a file larger than 2 MiB in parallel.
 
 **Returns:** `Dict[str, torch.Tensor]`
 
@@ -37,7 +37,7 @@ loaded = load_file(file_path)
 safetensors.torch.load(data: bytes)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L366)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L381)
 
 **Parameters:**
 
@@ -64,10 +64,10 @@ loaded = load(data)
 #### safetensors.torch.save_file[[safetensors.torch.save_file]]
 
 ```python
-safetensors.torch.save_file(tensors: typing.Dict[str, torch.Tensor], filename: typing.Union[str, os.PathLike], metadata: typing.Optional[typing.Dict[str, str]] = None)
+safetensors.torch.save_file(tensors: typing.Dict[str, torch.Tensor], filename: typing.Union[str, os.PathLike], metadata: typing.Optional[typing.Dict[str, str]] = None, direct: typing.Optional[bool] = None)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L289)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L293)
 
 **Parameters:**
 
@@ -76,6 +76,8 @@ tensors (`Dict[str, torch.Tensor]`) : The incoming tensors. Tensors need to be c
 filename (`str`, or `os.PathLike`)) : The filename we're saving into.
 
 metadata (`Dict[str, str]`, *optional*, defaults to `None`) : Optional text only metadata you might want to save in your header. For instance it can be useful to specify more about the underlying tensors. This is purely informative and does not affect tensor loading.
+
+direct (`bool`, *optional*) : Whether to write the file directly to the disk, bypassing the page cache. `None`, the default, does so for a file larger than 16 MiB; `True` for any file; `False` for none. Filesystems that do not support direct writes always go through the cache. Linux only.
 
 **Returns:** `FileLayout`
 
@@ -104,7 +106,7 @@ save_file(tensors, "model.safetensors")
 safetensors.torch.save(tensors: typing.Dict[str, torch.Tensor], metadata: typing.Optional[typing.Dict[str, str]] = None)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L257)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L261)
 
 **Parameters:**
 
@@ -134,7 +136,7 @@ byte_data = save(tensors)
 safetensors.torch.load_model(model: Module, filename: typing.Union[str, os.PathLike], strict: bool = True, device: typing.Union[str, int] = 'cpu', backend: str = 'mmap')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L198)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L202)
 
 **Parameters:**
 
@@ -162,7 +164,7 @@ not allowed in `safetensors`. [More information on tensor sharing](../torch_shar
 #### safetensors.torch.save_model[[safetensors.torch.save_model]]
 
 ```python
-safetensors.torch.save_model(model: Module, filename: str, metadata: typing.Optional[typing.Dict[str, str]] = None, force_contiguous: bool = True)
+safetensors.torch.save_model(model: Module, filename: str, metadata: typing.Optional[typing.Dict[str, str]] = None, force_contiguous: bool = True, direct: typing.Optional[bool] = None)
 ```
 
 [Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L146)
@@ -176,6 +178,8 @@ filename (`str`) : The filename location to save the file
 metadata (`Dict[str, str]`, *optional*) : Extra information to save along with the file. Some metadata will be added for each dropped tensors. This information will not be enough to recover the entire shared structure but might help understanding things
 
 force_contiguous (`boolean`, *optional*, defaults to True) : Forcing the state_dict to be saved as contiguous tensors. This has no effect on the correctness of the model, but it could potentially change performance if the layout of the tensor was chosen specifically for that reason.
+
+direct (`bool`, *optional*) : Whether to write the file directly to the disk, see `save_file`.
 
 **Returns:** `FileLayout`
 

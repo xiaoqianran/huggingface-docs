@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T14:07:45.688434+00:00",
+  "fetchedAt": "2026-12-18T13:44:58.055506+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -5115,7 +5115,7 @@
     },
     {
       "rel": "hub/repositories-github-actions.md",
-      "bytes": 3099,
+      "bytes": 5012,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/repositories-github-actions.md",
       "track": "Hub",
@@ -6339,7 +6339,7 @@
     },
     {
       "rel": "hub/llms-full/storage-buckets.txt.md",
-      "bytes": 26554,
+      "bytes": 26850,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/llms-full/storage-buckets.txt",
       "track": "Hub",
@@ -6654,7 +6654,7 @@
     },
     {
       "rel": "hub/xet/security.md",
-      "bytes": 38396,
+      "bytes": 38775,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/xet/security.md",
       "track": "Hub",
@@ -6690,7 +6690,7 @@
     },
     {
       "rel": "hub/organizations-security.md",
-      "bytes": 19267,
+      "bytes": 19328,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/organizations-security.md",
       "track": "Hub",
@@ -9417,7 +9417,7 @@
     },
     {
       "rel": "safetensors/speed.md",
-      "bytes": 3907,
+      "bytes": 3927,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/speed.md",
       "track": "Safetensors",
@@ -9435,7 +9435,7 @@
     },
     {
       "rel": "safetensors/api/tensorflow.md",
-      "bytes": 4070,
+      "bytes": 4399,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/tensorflow.md",
       "track": "Safetensors",
@@ -9444,7 +9444,7 @@
     },
     {
       "rel": "safetensors/api/paddle.md",
-      "bytes": 4207,
+      "bytes": 4537,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/paddle.md",
       "track": "Safetensors",
@@ -9453,7 +9453,7 @@
     },
     {
       "rel": "safetensors/api/flax.md",
-      "bytes": 3891,
+      "bytes": 4220,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/flax.md",
       "track": "Safetensors",
@@ -9462,7 +9462,7 @@
     },
     {
       "rel": "safetensors/api/numpy.md",
-      "bytes": 3945,
+      "bytes": 4462,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/numpy.md",
       "track": "Safetensors",
@@ -9471,7 +9471,7 @@
     },
     {
       "rel": "safetensors/api/torch.md",
-      "bytes": 7143,
+      "bytes": 7629,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/torch.md",
       "track": "Safetensors",
@@ -18201,7 +18201,7 @@
       "toc": 298,
       "found": 216,
       "written": 216,
-      "full_bytes": 1824948
+      "full_bytes": 1827597
     },
     {
       "pkg": "huggingface_hub",
@@ -18257,7 +18257,7 @@
       "toc": 10,
       "found": 10,
       "written": 10,
-      "full_bytes": 43819
+      "full_bytes": 45830
     },
     {
       "pkg": "smolagents",

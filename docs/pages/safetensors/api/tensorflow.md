@@ -6,7 +6,7 @@
 safetensors.tensorflow.load_file(filename: typing.Union[str, os.PathLike], backend: str = 'mmap')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/tensorflow.py#L105)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/tensorflow.py#L112)
 
 **Parameters:**
 
@@ -35,7 +35,7 @@ loaded = load_file(file_path)
 safetensors.tensorflow.load(data: bytes)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/tensorflow.py#L78)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/tensorflow.py#L85)
 
 **Parameters:**
 
@@ -62,7 +62,7 @@ loaded = load(data)
 #### safetensors.tensorflow.save_file[[safetensors.tensorflow.save_file]]
 
 ```python
-safetensors.tensorflow.save_file(tensors: typing.Dict[str, tensorflow.Tensor], filename: typing.Union[str, os.PathLike], metadata: typing.Optional[typing.Dict[str, str]] = None)
+safetensors.tensorflow.save_file(tensors: typing.Dict[str, tensorflow.Tensor], filename: typing.Union[str, os.PathLike], metadata: typing.Optional[typing.Dict[str, str]] = None, direct: typing.Optional[bool] = None)
 ```
 
 [Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/tensorflow.py#L41)
@@ -74,6 +74,8 @@ tensors (`Dict[str, tf.Tensor]`) : The incoming tensors. Tensors need to be cont
 filename (`str`, or `os.PathLike`)) : The filename we're saving into.
 
 metadata (`Dict[str, str]`, *optional*, defaults to `None`) : Optional text only metadata you might want to save in your header. For instance it can be useful to specify more about the underlying tensors. This is purely informative and does not affect tensor loading.
+
+direct (`bool`, *optional*) : Whether to write the file directly to the disk, bypassing the page cache. `None`, the default, does so for a file larger than 16 MiB; `True` for any file; `False` for none. Filesystems that do not support direct writes always go through the cache. Linux only.
 
 **Returns:** `FileLayout`
 
