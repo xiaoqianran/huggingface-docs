@@ -113,8 +113,8 @@
       "translatedAt": "2026-11-30T20:08:53.947Z"
     },
     "hub/datasets-cards.md": {
-      "hash": "6c44b813d87b06cb3ec96f3211eb1aec900676f7",
-      "translatedAt": "2026-12-16T02:54:11.862Z"
+      "hash": "2182aa764aa48efecb0103f14579a7b5ff664c67",
+      "translatedAt": "2026-12-19T13:04:10.010Z"
     },
     "hub/datasets-data-designer.md": {
       "hash": "b3dda1f94666a1cf569c98b95b655332fe979e9d",
@@ -289,8 +289,8 @@
       "translatedAt": "2026-11-30T20:09:52.480Z"
     },
     "hub/download-analytics.md": {
-      "hash": "d92a2ed36f187c6d2c07374c869bbc0d21898f56",
-      "translatedAt": "2026-12-04T15:48:47.004Z"
+      "hash": "b18819820e9419e11ea43ea12a2093f83b7cda01",
+      "translatedAt": "2026-12-19T13:03:58.574Z"
     },
     "hub/diffusers.md": {
       "hash": "87761d39057e2161f9d64a5922cb3bb22d9f42d0",
@@ -553,8 +553,8 @@
       "translatedAt": "2026-11-30T20:12:23.272Z"
     },
     "hub/moderation.md": {
-      "hash": "108be4d66bd356e65451f248731b0ecc6181ccee",
-      "translatedAt": "2026-11-30T20:12:16.195Z"
+      "hash": "cdf5e095ce3890c35aebb10440efccb9b53efe52",
+      "translatedAt": "2026-12-19T13:03:59.626Z"
     },
     "hub/notebooks.md": {
       "hash": "0c32f0a813a965358867bc7b20f3f22146684aa2",
@@ -2053,8 +2053,8 @@
       "translatedAt": "2026-11-30T20:13:04.379Z"
     },
     "hub/models-release-announcements.md": {
-      "hash": "ddb44c5bb00f48cad5f695401e0086a2a896f43a",
-      "translatedAt": "2026-12-07T20:41:51.971Z"
+      "hash": "c12c0b15b6b2e353f2d208cf37276c517a3694b4",
+      "translatedAt": "2026-12-19T13:04:03.590Z"
     },
     "hub/enterprise-nightwatch.md": {
       "hash": "36941bd915da8a87de438b7afc40d8f81eed01fe",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-18T13:45:11.687Z",
+  "updatedAt": "2026-12-19T13:04:10.010Z",
   "stats": {
-    "translated": 5,
-    "skipped": 395,
+    "translated": 4,
+    "skipped": 396,
     "failed": 0,
     "total": 400
   }

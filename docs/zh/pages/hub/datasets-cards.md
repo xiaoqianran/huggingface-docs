@@ -90,7 +90,7 @@ tags:
 支持的环境框架标签有：
 
 |标签 |框架|
-| --- | --- |
+| ---| ---|
 | `harbor` | [Harbor](https://github.com/harbor-framework/harbor) |
 | `verifiers` | [Verifiers](https://github.com/PrimeIntellect-ai/verifiers) |
 | `openenv` | [OpenEnv](https://github.com/huggingface/OpenEnv) |
@@ -120,7 +120,7 @@ https://huggingface.co/docs/hub/datasets-gate.md
 
 ### 审查访问请求
 
-启用访问请求后，您可以完全控制谁可以访问您的数据集，无论审批模式是手动还是自动。您可以从 UI 或通过 API 查看和管理请求。
+启用访问请求后，您可以完全控制谁可以访问您的数据集，无论批准模式是手动还是自动。您可以从 UI 或通过 API 查看和管理请求。
 
 ### 从用户界面您可以通过单击“**查看访问请求**”按钮，从设置页面查看谁有权访问您的门控数据集。这将打开一个包含 3 个用户列表的模式：
 - **待处理**：等待批准访问您的数据集的用户列表。除非您选择了**手动批准**，否则此列表为空。您可以**接受**或**拒绝**该需求。如果请求被拒绝，用户将无法访问您的数据集，也无法再次请求访问。
@@ -132,7 +132,7 @@ https://huggingface.co/docs/hub/datasets-gate.md
 #### 通过 API
 
 您可以使用 API 自动批准访问请求。您必须通过 `token` 和 `write` 访问门控存储库。要生成令牌，请转到[your user settings](https://huggingface.co/settings/tokens)。|方法|统一资源定位符 |描述 |标题 |有效载荷
-| ------ | --- | ----------- | -------- | -------- |
+| ------ | ---| ----------- | -------- | -------- |
 | `GET` | [⟦T77⟧](https://huggingface.co/spaces/huggingface/openapi#tag/datasets/GET/api/datasets/{namespace}/{repo}/user-access-request/{status}) |列出具有给定 `status` 的请求：`pending`、`accepted`、`rejected` 或 `reset`。每个请求都有一个 `requestId`，如果收集了用户名，则有一个 `user`。 | `{"authorization": "Bearer $token"}` | |
 | `POST` | [⟦T87⟧](https://huggingface.co/spaces/huggingface/openapi#tag/datasets/POST/api/datasets/{namespace}/{repo}/user-access-request/handle) |将给定访问请求的状态更改为`status`。 | `{"authorization": "Bearer $token"}` | `{"status": "accepted"/"rejected"/"pending"/"reset", "user": "username" (or "requestId": "request id"), "rejectionReason": "Optional rejection reason that will be visible to the user (max 200 characters).", "resetReason": "Optional reset reason that will be included in the email sent to the user (max 200 characters)."}` |
 | `POST` | [⟦T92⟧](https://huggingface.co/spaces/huggingface/openapi#tag/datasets/POST/api/datasets/{namespace}/{repo}/user-access-request/grant) |允许特定用户访问您的存储库。 | `{"authorization":  "Bearer $token"}` | `{"user": "username"} ` |
@@ -162,7 +162,7 @@ https://huggingface.co/docs/hub/datasets-gate.md
 
 您仍然会收到 [custom form fields](#customize-requested-information) 的答案，因此您可以在那里询问您需要的任何联系方式。这些设置仅适用于新请求：现有请求保留发出时的设置。
 
-对于[Gating Group Collection](./enterprise-gating-group-collections)中的数据集，这些选项是在集合上配置的。
+对于 [Gating Group Collection](./enterprise-gating-group-collections) 中的数据集，这些选项是在集合上配置的。
 
 ### 自定义请求的信息默认情况下，登陆您的门控数据集的用户将被要求通过单击“**同意并发送请求访问存储库**”按钮来分享他们的 Hugging Face 信息（电子邮件和用户名，除非您[disabled their collection](#choose-which-profile-data-hugging-face-shares-with-you)）。
 
@@ -196,7 +196,7 @@ extra_gated_fields:
         value: other
   I agree to use this dataset for non-commercial use ONLY: checkbox
 ---
-```在某些情况下，您可能还想修改门标题、描述和按钮中的默认文本。对于这些用例，您可以像这样修改 `extra_gated_heading`、`extra_gated_description` 和 `extra_gated_button_content`：
+```在某些情况下，您可能还想修改门标题、说明和按钮中的默认文本。对于这些用例，您可以像这样修改 `extra_gated_heading`、`extra_gated_description` 和 `extra_gated_button_content`：
 
 ```yaml
 ---
@@ -340,7 +340,7 @@ See https://huggingface.co/docs/hub/storage-limits for current storage plans and
 | **Very large datasets (100GB+)**    | Use ⟦T152⟧ to control memory usage                                                                 | ⟦T153⟧                                  |
 | **Many files / directories (>10k)** |使用`upload_folder`/`hf upload`（处理大/多文件上传）| `hf upload username/dataset ./data --repo-type=dataset` |
 | **流媒体大媒体** |用于高效流式传输的 WebDataset 格式 |创建 .tar 分片，然后 `hf upload` |
-| **科学数据（HDF5、NetCDF）** |使用数组功能转换为 Parquet |参见[Scientific Data](#scientific-data)部分|| **自定义/专有格式** |如果无法转换，请彻底记录 | `hf upload` 带有全面的自述文件 |
+| **科学数据（HDF5、NetCDF）** |使用数组功能转换为 Parquet |请参阅[Scientific Data](#scientific-data)部分|| **自定义/专有格式** |如果无法转换，请彻底记录 | `hf upload` 带有全面的自述文件 |
 
 ## 上传工作流程
 
@@ -530,7 +530,7 @@ Use when you have hub-compatible files (e.g., Parquet files) already prepared an
 
 |问题 |解决方案 |
 | -------------------------- | ------------------------------------------------ |
-| “找不到存储库”|运行`hf auth login` |
+| “找不到存储库” |运行`hf auth login` |
 |内存错误 |使用`max_shard_size="500MB"`|
 |数据集查看器无法工作 |等待5-10分钟，检查README.md配置|
 |文件 >200GB |分割成更小的文件 |
@@ -602,7 +602,7 @@ dataset.push_to_hub("username/dataset")
 
 ## 数据集卡
 
-提醒用户添加数据集卡 (README.md)：
+提醒用户添加数据集卡（README.md）：
 
 - 数据集描述和使用
 - 许可证信息
@@ -642,7 +642,7 @@ https://huggingface.co/docs/hub/datasets-downloading.md
 
 ## 集成库
 
-如果集线器上的数据集与[supported library](./datasets-libraries)绑定，则只需几行即可加载数据集。有关访问数据集的信息，您可以单击数据集页面上的“使用此数据集”按钮以了解如何执行此操作。例如，[⟦T215⟧](https://huggingface.co/datasets/knkarthick/samsum?library=datasets) 显示了如何使用下面的 `datasets` 执行此操作。
+如果集线器上的数据集绑定到[supported library](./datasets-libraries)，则只需几行即可加载数据集。有关访问数据集的信息，您可以单击数据集页面上的“使用此数据集”按钮以了解如何执行此操作。例如，[⟦T215⟧](https://huggingface.co/datasets/knkarthick/samsum?library=datasets) 显示了如何使用下面的 `datasets` 执行此操作。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datasets-usage.png)
 
@@ -685,7 +685,10 @@ git clone git@hf.co:datasets/<dataset ID> # example: git clone git@hf.co:dataset
 
 ## 更快的下载
 
-您可以从 Hugging Face 的 CDN [fast.hf.co](https://fast.hf.co) 测试您的下载速度。这会针对最近的 HF 边缘服务器运行快速带宽测试，帮助您了解基线吞吐量。您还可以使用 [⟦T219⟧](https://github.com/julien-c/hf-speedtest) CLI 扩展测量终端的下载速度：
+您可以从 Hugging Face 的 CDN [fast.hf.co](https://fast.hf.co) 测试您的下载速度。这会针对最近的 HF 边缘服务器运行快速带宽测试，帮助您了解基线吞吐量。
+有关下载流量的全局视图，请参阅[live CDN map](https://hf.co/cdn)。
+
+您还可以使用 [⟦T219⟧](https://github.com/julien-c/hf-speedtest) CLI 扩展测量终端的下载速度：
 
 ```bash
 hf extensions install julien-c/hf-speedtest
@@ -701,7 +704,7 @@ brew install hf-mount
 hf-mount start repo datasets/stanfordnlp/imdb /tmp/imdb
 ```
 
-存储库以只读方式安装。有关完整设置详细信息、后端选项和缓存，请参阅 [Mount as a Local Filesystem](./storage-buckets-access#mount-as-a-local-filesystem)。
+存储库以只读方式安装。有关完整设置详细信息、后端选项和缓存，请参阅[Mount as a Local Filesystem](./storage-buckets-access#mount-as-a-local-filesystem)。
 
 ## 在代理或防火墙后面下载
 
@@ -804,7 +807,7 @@ with hffs.open(f"datasets/{repo_id}/{path_in_repo}") as f:
 例如，`tarfile`可以迭代TAR存档的文件，`zipfile`可以从ZIP存档读取文件，`pyarrow`可以访问Parquet文件的行组。
 
 > [!提示]
-> Rust 中有一个等效的文件系统实现，可在 [OpenDAL](https://github.com/apache/opendal) 中找到。
+> [OpenDAL](https://github.com/apache/opendal) 中有一个等效的 Rust 文件系统实现。
 
 ## 使用卷曲
 

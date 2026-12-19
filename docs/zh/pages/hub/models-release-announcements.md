@@ -33,7 +33,7 @@ release_date: "2026-07-27T15:00:00Z"
 一些可选的元数据字段可让您自定义预发布页面：
 
 |领域 |效果|
-| --- | --- |
+| ---| ---|
 | `description` |预发布页面的英雄标语，也用作页面的元描述。 |
 | `pretty_name` |显示人类可读的名称，而不是英雄标题中的存储库名称。 |
 | `approximate_eta` |如果 `release_date` 只是估计值，则设置为 `true`：然后用 **当前预计到达时间** 徽章标记日期。 |
@@ -57,7 +57,7 @@ description: "A short tagline shown on the pre-release page"
 虽然模型是私有的并且设置了`release_date`（并且您的组织符合资格），但访问者会看到预发布页面而不是 404 页面：
 
 - 英雄带有**即将发布**标签、模特名称、您的口号以及发布日期的实时**倒计时**。英雄的颜色源自您组织的头像。
-- **发布时点赞和通知**按钮：单击该按钮会点赞该存储库并向用户订阅该发布的电子邮件通知。用户需要登录，不喜欢该模型则需要取消订阅。
+- **发布时点赞和通知**按钮：单击它会点赞该存储库，并向用户订阅该发布的电子邮件通知。用户需要登录，不喜欢该模型则需要取消订阅。
 - 模型卡内容。
 - 侧边栏显示点赞数（当用户**等待发布**时）以及最近的点赞者、预计发布日期以及您组织的最新型号。
 - 专用的社交分享缩略图，使用与英雄相同的颜色。
@@ -282,6 +282,7 @@ git clone git@hf.co:<MODEL ID> # example: git clone git@hf.co:bigscience/bloom
 ## 更快的下载
 
 ### 测试你的下载速度您可以从 Hugging Face 的 CDN [fast.hf.co](https://fast.hf.co) 测试您的下载速度。这会针对最近的 HF 边缘服务器运行快速带宽测试，帮助您在调整任何设置之前了解基线吞吐量。
+有关下载流量的全局视图，请参阅[live CDN map](https://hf.co/cdn)。
 
 您还可以使用 [⟦T61⟧](https://github.com/julien-c/hf-speedtest) CLI 扩展直接从终端测量下载速度：
 
@@ -298,7 +299,7 @@ hf speedtest
 
 ```bash
 HF_XET_HIGH_PERFORMANCE=1 hf download ...
-```从 `hf_xet` 1.7.0 开始，下载缓冲区大小基于 `hf_xet` 可用的内存，包括容器内存限制，无论是否有 `HF_XET_HIGH_PERFORMANCE=1`。对于早期版本，仅在 RAM 至少为 64 GB 的计算机上使用 `HF_XET_HIGH_PERFORMANCE=1`。使用的值请参见[Download Buffers](./xet/using-xet-storage#download-buffers)。
+```从 `hf_xet` 1.7.0 开始，下载缓冲区大小基于 `hf_xet` 可用的内存，包括容器内存限制，无论是否有 `HF_XET_HIGH_PERFORMANCE=1`。对于早期版本，仅在 RAM 至少为 64 GB 的计算机上使用 `HF_XET_HIGH_PERFORMANCE=1`。有关使用的值，请参阅[Download Buffers](./xet/using-xet-storage#download-buffers)。
 
 ## 使用 hf-mount
 
@@ -368,7 +369,7 @@ https://huggingface.co/docs/hub/models-inference.md
 
 Hugging Face 的模型页面具有数千个模型的即用即付推理，因此您可以直接在浏览器中尝试所有模型。服务由推理提供商提供支持，每月为 PRO 用户以及团队和企业组织提供积分。
 
-推理提供商为开发人员提供了对数百种机器学习模型的简化、统一访问，这些模型由最好的无服务器推理合作伙伴提供支持。 👉 **如需完整文档，请访问 [Inference Providers Documentation](https://huggingface.co/docs/inference-providers)**。
+推理提供商为开发人员提供了对数百种机器学习模型的简化、统一访问，这些模型由最好的无服务器推理合作伙伴提供支持。 👉 **如需完整文档，请访问[Inference Providers Documentation](https://huggingface.co/docs/inference-providers)**。
 
 ## Hub 上的推理提供程序
 
