@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T13:44:58.055506+00:00",
+  "fetchedAt": "2026-12-19T13:03:52.328939+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -5016,7 +5016,7 @@
     },
     {
       "rel": "hub/download-analytics.md",
-      "bytes": 9859,
+      "bytes": 9957,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/download-analytics.md",
       "track": "Hub",
@@ -5241,7 +5241,7 @@
     },
     {
       "rel": "hub/models-release-announcements.md",
-      "bytes": 28972,
+      "bytes": 29054,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/models-release-announcements.md",
       "track": "Hub",
@@ -5619,7 +5619,7 @@
     },
     {
       "rel": "hub/datasets-cards.md",
-      "bytes": 59067,
+      "bytes": 59150,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/datasets-cards.md",
       "track": "Hub",
@@ -6582,7 +6582,7 @@
     },
     {
       "rel": "hub/moderation.md",
-      "bytes": 2130,
+      "bytes": 2580,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/moderation.md",
       "track": "Hub",
@@ -18201,7 +18201,7 @@
       "toc": 298,
       "found": 216,
       "written": 216,
-      "full_bytes": 1827597
+      "full_bytes": 1828310
     },
     {
       "pkg": "huggingface_hub",
