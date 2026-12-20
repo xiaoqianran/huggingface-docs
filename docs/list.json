@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T13:03:52.328939+00:00",
+  "fetchedAt": "2026-12-20T13:09:52.606365+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -9471,7 +9471,7 @@
     },
     {
       "rel": "safetensors/api/torch.md",
-      "bytes": 7629,
+      "bytes": 7700,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/safetensors/main/api/torch.md",
       "track": "Safetensors",
@@ -18257,7 +18257,7 @@
       "toc": 10,
       "found": 10,
       "written": 10,
-      "full_bytes": 45830
+      "full_bytes": 45901
     },
     {
       "pkg": "smolagents",

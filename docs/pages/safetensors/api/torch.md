@@ -6,7 +6,7 @@
 safetensors.torch.load_file(filename: typing.Union[str, os.PathLike], device: typing.Union[str, int] = 'cpu', backend: str = 'mmap')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L344)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L345)
 
 **Parameters:**
 
@@ -37,7 +37,7 @@ loaded = load_file(file_path)
 safetensors.torch.load(data: bytes)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L381)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L382)
 
 **Parameters:**
 
@@ -48,6 +48,7 @@ data (`bytes`) : The content of a safetensors file
 dictionary that contains name as key, value as `torch.Tensor` on cpu
 
 Loads a safetensors file into torch format from pure bytes.
+For packed FP4 tensors, the last dimension counts pairs of FP4 values.
 
 Example:
 
@@ -67,7 +68,7 @@ loaded = load(data)
 safetensors.torch.save_file(tensors: typing.Dict[str, torch.Tensor], filename: typing.Union[str, os.PathLike], metadata: typing.Optional[typing.Dict[str, str]] = None, direct: typing.Optional[bool] = None)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L293)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L294)
 
 **Parameters:**
 
@@ -106,7 +107,7 @@ save_file(tensors, "model.safetensors")
 safetensors.torch.save(tensors: typing.Dict[str, torch.Tensor], metadata: typing.Optional[typing.Dict[str, str]] = None)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L261)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L262)
 
 **Parameters:**
 
@@ -136,7 +137,7 @@ byte_data = save(tensors)
 safetensors.torch.load_model(model: Module, filename: typing.Union[str, os.PathLike], strict: bool = True, device: typing.Union[str, int] = 'cpu', backend: str = 'mmap')
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L202)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L203)
 
 **Parameters:**
 
@@ -167,7 +168,7 @@ not allowed in `safetensors`. [More information on tensor sharing](../torch_shar
 safetensors.torch.save_model(model: Module, filename: str, metadata: typing.Optional[typing.Dict[str, str]] = None, force_contiguous: bool = True, direct: typing.Optional[bool] = None)
 ```
 
-[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L146)
+[Source](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/torch.py#L147)
 
 **Parameters:**
 
