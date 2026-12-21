@@ -429,5 +429,5 @@ For this demo, we will build and deploy our application to [Hugging Face Spaces]
 
 **That's it!** Your application should now be live at `https://huggingface.co/spaces/<your-username>/<your-space-name>`!
 
-### Server-side Inference in Node.js
-https://huggingface.co/docs/transformers.js/tutorials/node.md
+### Building a browser extension
+https://huggingface.co/docs/transformers.js/tutorials/browser-extension.md

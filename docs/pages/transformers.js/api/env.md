@@ -93,5 +93,5 @@ Global configuration, combining application-wide and session-scopable settings.
 
 _Type:_ [`TransformersEnvironmentGlobal`](./env#module_env.TransformersEnvironmentGlobal) & [`TransformersEnvironmentSession`](./env#module_env.TransformersEnvironmentSession)
 
-### pipelines
-https://huggingface.co/docs/transformers.js/api/pipelines.md
+### tokenizers
+https://huggingface.co/docs/transformers.js/api/tokenizers.md

@@ -24,5 +24,5 @@ with a second copy, tensors created here fail the runtime's `instanceof` checks 
 
 _Type:_ `InferenceSession.ExecutionProviderConfig`
 
-### utils/core
-https://huggingface.co/docs/transformers.js/api/utils/core.md
+### Using quantized models (dtypes)
+https://huggingface.co/docs/transformers.js/guides/dtypes.md

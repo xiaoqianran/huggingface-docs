@@ -44,5 +44,5 @@ Returns a promise that resolves when all disposals are complete.
 
 **Returns:** `Promise`<`void`> — Promise that resolves when all GPU tensors are disposed.
 
-### generation/logits_process
-https://huggingface.co/docs/transformers.js/api/generation/logits_process.md
+### utils/maths
+https://huggingface.co/docs/transformers.js/api/utils/maths.md

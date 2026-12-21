@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T13:09:52.606365+00:00",
+  "fetchedAt": "2026-12-21T16:46:41.361436+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -10983,7 +10983,7 @@
     },
     {
       "rel": "transformers.js/index.md",
-      "bytes": 106883,
+      "bytes": 107168,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/index.md",
       "track": "Transformers.js",
@@ -11010,7 +11010,7 @@
     },
     {
       "rel": "transformers.js/pipelines.md",
-      "bytes": 22484,
+      "bytes": 22537,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/pipelines.md",
       "track": "Transformers.js",
@@ -11018,22 +11018,121 @@
       "title": "The `pipeline` API"
     },
     {
-      "rel": "transformers.js/api/models.md",
-      "bytes": 17821,
+      "rel": "transformers.js/tutorials/next-ai-sdk.md",
+      "bytes": 14986,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/models.md",
+      "url": "https://huggingface.co/docs/transformers.js/tutorials/next-ai-sdk.md",
       "track": "Transformers.js",
       "package": "transformers.js",
-      "title": "models"
+      "title": "Building a Next.js AI Chatbot with Vercel AI SDK"
+    },
+    {
+      "rel": "transformers.js/tutorials/next.md",
+      "bytes": 15744,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/tutorials/next.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Building a Next.js application"
+    },
+    {
+      "rel": "transformers.js/tutorials/browser-extension.md",
+      "bytes": 303,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/tutorials/browser-extension.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Building a browser extension"
+    },
+    {
+      "rel": "transformers.js/tutorials/electron.md",
+      "bytes": 309,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/tutorials/electron.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Building an Electron application"
+    },
+    {
+      "rel": "transformers.js/tutorials/vanilla-js.md",
+      "bytes": 11591,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/tutorials/vanilla-js.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Building a Vanilla JavaScript Application"
+    },
+    {
+      "rel": "transformers.js/tutorials/react.md",
+      "bytes": 16081,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/tutorials/react.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Building a React application"
+    },
+    {
+      "rel": "transformers.js/tutorials/node.md",
+      "bytes": 7809,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/tutorials/node.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Server-side Inference in Node.js"
+    },
+    {
+      "rel": "transformers.js/integrations/vercel-ai-sdk.md",
+      "bytes": 8690,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/integrations/vercel-ai-sdk.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Using Transformers.js with the Vercel AI SDK"
+    },
+    {
+      "rel": "transformers.js/api/processors.md",
+      "bytes": 24313,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/processors.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "processors"
+    },
+    {
+      "rel": "transformers.js/api/env.md",
+      "bytes": 6498,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/env.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "env"
     },
     {
       "rel": "transformers.js/api/tokenizers.md",
-      "bytes": 23091,
+      "bytes": 23095,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/tokenizers.md",
       "track": "Transformers.js",
       "package": "transformers.js",
       "title": "tokenizers"
+    },
+    {
+      "rel": "transformers.js/api/pipelines.md",
+      "bytes": 105007,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/pipelines.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "pipelines"
+    },
+    {
+      "rel": "transformers.js/api/models.md",
+      "bytes": 20508,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/models.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "models"
     },
     {
       "rel": "transformers.js/api/configs.md",
@@ -11046,7 +11145,7 @@
     },
     {
       "rel": "transformers.js/api/transformers.md",
-      "bytes": 2021,
+      "bytes": 2071,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/transformers.md",
       "track": "Transformers.js",
@@ -11054,139 +11153,13 @@
       "title": "transformers"
     },
     {
-      "rel": "transformers.js/api/env.md",
-      "bytes": 6496,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/env.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "env"
-    },
-    {
-      "rel": "transformers.js/api/pipelines.md",
-      "bytes": 104043,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/pipelines.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "pipelines"
-    },
-    {
-      "rel": "transformers.js/api/processors.md",
-      "bytes": 22730,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/processors.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "processors"
-    },
-    {
-      "rel": "transformers.js/api/backends/onnx.md",
-      "bytes": 1010,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/backends/onnx.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "backends/onnx"
-    },
-    {
-      "rel": "transformers.js/api/utils/core.md",
-      "bytes": 3129,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/core.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/core"
-    },
-    {
-      "rel": "transformers.js/api/utils/tensor.md",
-      "bytes": 29220,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/tensor.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/tensor"
-    },
-    {
-      "rel": "transformers.js/api/utils/audio.md",
-      "bytes": 1633,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/audio.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/audio"
-    },
-    {
-      "rel": "transformers.js/api/utils/model_registry.md",
-      "bytes": 15672,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/model_registry.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/model_registry"
-    },
-    {
-      "rel": "transformers.js/api/utils/image.md",
-      "bytes": 6109,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/image.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/image"
-    },
-    {
-      "rel": "transformers.js/api/utils/video.md",
-      "bytes": 1839,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/video.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/video"
-    },
-    {
-      "rel": "transformers.js/api/utils/random.md",
-      "bytes": 4009,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/random.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/random"
-    },
-    {
-      "rel": "transformers.js/api/utils/maths.md",
-      "bytes": 1812,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/maths.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/maths"
-    },
-    {
-      "rel": "transformers.js/api/utils/hub.md",
-      "bytes": 3968,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/utils/hub.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "utils/hub"
-    },
-    {
       "rel": "transformers.js/api/generation/stopping_criteria.md",
-      "bytes": 3924,
+      "bytes": 3942,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/generation/stopping_criteria.md",
       "track": "Transformers.js",
       "package": "transformers.js",
       "title": "generation/stopping_criteria"
-    },
-    {
-      "rel": "transformers.js/api/generation/cache.md",
-      "bytes": 1636,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/api/generation/cache.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "generation/cache"
     },
     {
       "rel": "transformers.js/api/generation/logits_process.md",
@@ -11217,7 +11190,7 @@
     },
     {
       "rel": "transformers.js/api/generation/streamers.md",
-      "bytes": 4269,
+      "bytes": 4238,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/generation/streamers.md",
       "track": "Transformers.js",
@@ -11225,13 +11198,112 @@
       "title": "generation/streamers"
     },
     {
-      "rel": "transformers.js/guides/node-audio-processing.md",
-      "bytes": 4576,
+      "rel": "transformers.js/api/generation/cache.md",
+      "bytes": 1608,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/guides/node-audio-processing.md",
+      "url": "https://huggingface.co/docs/transformers.js/api/generation/cache.md",
       "track": "Transformers.js",
       "package": "transformers.js",
-      "title": "Server-side Audio Processing in Node.js"
+      "title": "generation/cache"
+    },
+    {
+      "rel": "transformers.js/api/utils/maths.md",
+      "bytes": 1818,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/maths.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/maths"
+    },
+    {
+      "rel": "transformers.js/api/utils/random.md",
+      "bytes": 4005,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/random.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/random"
+    },
+    {
+      "rel": "transformers.js/api/utils/hub.md",
+      "bytes": 3952,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/hub.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/hub"
+    },
+    {
+      "rel": "transformers.js/api/utils/model_registry.md",
+      "bytes": 15672,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/model_registry.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/model_registry"
+    },
+    {
+      "rel": "transformers.js/api/utils/video.md",
+      "bytes": 1839,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/video.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/video"
+    },
+    {
+      "rel": "transformers.js/api/utils/tensor.md",
+      "bytes": 29220,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/tensor.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/tensor"
+    },
+    {
+      "rel": "transformers.js/api/utils/image.md",
+      "bytes": 6107,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/image.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/image"
+    },
+    {
+      "rel": "transformers.js/api/utils/core.md",
+      "bytes": 3127,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/core.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/core"
+    },
+    {
+      "rel": "transformers.js/api/utils/audio.md",
+      "bytes": 1619,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/utils/audio.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "utils/audio"
+    },
+    {
+      "rel": "transformers.js/api/backends/onnx.md",
+      "bytes": 1030,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/api/backends/onnx.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "backends/onnx"
+    },
+    {
+      "rel": "transformers.js/guides/dtypes.md",
+      "bytes": 4893,
+      "source": "llms-full-split",
+      "url": "https://huggingface.co/docs/transformers.js/guides/dtypes.md",
+      "track": "Transformers.js",
+      "package": "transformers.js",
+      "title": "Using quantized models (dtypes)"
     },
     {
       "rel": "transformers.js/guides/private.md",
@@ -11244,7 +11316,7 @@
     },
     {
       "rel": "transformers.js/guides/webgpu.md",
-      "bytes": 4312,
+      "bytes": 4335,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/guides/webgpu.md",
       "track": "Transformers.js",
@@ -11252,85 +11324,13 @@
       "title": "Running models on WebGPU"
     },
     {
-      "rel": "transformers.js/guides/dtypes.md",
-      "bytes": 4919,
+      "rel": "transformers.js/guides/node-audio-processing.md",
+      "bytes": 4478,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/guides/dtypes.md",
+      "url": "https://huggingface.co/docs/transformers.js/guides/node-audio-processing.md",
       "track": "Transformers.js",
       "package": "transformers.js",
-      "title": "Using quantized models (dtypes)"
-    },
-    {
-      "rel": "transformers.js/integrations/vercel-ai-sdk.md",
-      "bytes": 8710,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/integrations/vercel-ai-sdk.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Using Transformers.js with the Vercel AI SDK"
-    },
-    {
-      "rel": "transformers.js/tutorials/next.md",
-      "bytes": 15735,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/tutorials/next.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Building a Next.js application"
-    },
-    {
-      "rel": "transformers.js/tutorials/node.md",
-      "bytes": 7800,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/tutorials/node.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Server-side Inference in Node.js"
-    },
-    {
-      "rel": "transformers.js/tutorials/vanilla-js.md",
-      "bytes": 11603,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/tutorials/vanilla-js.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Building a Vanilla JavaScript Application"
-    },
-    {
-      "rel": "transformers.js/tutorials/browser-extension.md",
-      "bytes": 296,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/tutorials/browser-extension.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Building a browser extension"
-    },
-    {
-      "rel": "transformers.js/tutorials/react.md",
-      "bytes": 16085,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/tutorials/react.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Building a React application"
-    },
-    {
-      "rel": "transformers.js/tutorials/electron.md",
-      "bytes": 317,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/tutorials/electron.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Building an Electron application"
-    },
-    {
-      "rel": "transformers.js/tutorials/next-ai-sdk.md",
-      "bytes": 14888,
-      "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/transformers.js/tutorials/next-ai-sdk.md",
-      "track": "Transformers.js",
-      "package": "transformers.js",
-      "title": "Building a Next.js AI Chatbot with Vercel AI SDK"
+      "title": "Server-side Audio Processing in Node.js"
     },
     {
       "rel": "transformers/index.md",
@@ -18299,7 +18299,7 @@
       "toc": 39,
       "found": 39,
       "written": 39,
-      "full_bytes": 520049
+      "full_bytes": 525543
     },
     {
       "pkg": "transformers",

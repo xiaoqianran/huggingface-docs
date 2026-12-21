@@ -195,5 +195,5 @@ Convert the image to a Sharp instance.
 Load an image from a URL, file path, `Blob`, `HTMLCanvasElement`, or
 `OffscreenCanvas`. Equivalent to `RawImage.read`.
 
-### utils/video
-https://huggingface.co/docs/transformers.js/api/utils/video.md
+### utils/core
+https://huggingface.co/docs/transformers.js/api/utils/core.md

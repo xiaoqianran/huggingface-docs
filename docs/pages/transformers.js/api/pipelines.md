@@ -747,6 +747,18 @@ console.log(output[0].generated_text.at(-1)?.content);
 Text-to-audio generation pipeline using any `AutoModelForTextToWaveform` or `AutoModelForTextToSpectrogram`.
 This pipeline generates an audio file from an input text and optional other conditional inputs.
 
+**Example:** Phonon speech with one of the voices in the model repo.
+For direct use, prepare prompts with `PocketTTSProcessor`, then call `model.generate()` to get `audio_values`.
+```javascript
+import { pipeline } from '@huggingface/transformers';
+
+const tts = await pipeline('text-to-speech', 'onnx-community/phonon-31m-en-ONNX', { dtype: 'q4' });
+const speaker_embeddings = 'https://huggingface.co/onnx-community/phonon-31m-en-ONNX/resolve/main/voices/LMDIYE0Oa377Qh6Z.bin';
+const audio = await tts('Hello from Phonon!', { speaker_embeddings });
+await audio.save('phonon.wav');
+await tts.dispose();
+```
+
 **Example:** Generate audio from text with `onnx-community/Supertonic-TTS-ONNX`.
 ```javascript
 import { pipeline } from '@huggingface/transformers';
@@ -1753,9 +1765,13 @@ Parameters specific to text-to-audio pipelines.
 **Properties**
 
 - `speaker_embeddings` ([`Tensor`](./utils/tensor#module_utils/tensor.Tensor) | `Float32Array` | `string` | `URL`) _optional_ — defaults to `null` — The speaker embeddings (if the model requires it).
+  Phonon voices are flat float32 data in `[1, voice_dim, frames]` order, given as a URL (e.g. a `voices/*.bin` file
+  of the model repo), an array or a tensor.
 - `num_inference_steps` (`number`) _optional_ — The number of denoising steps (if the model supports it).
   More denoising steps usually lead to higher quality audio but slower inference.
 - `speed` (`number`) _optional_ — The speed of the generated audio (if the model supports it).
+- `temperature` (`number`) _optional_ — Phonon flow noise variance (as in Python transformers); 0 = deterministic.
+- `max_new_tokens` (`number`) _optional_ — Maximum audio frames per Phonon text chunk.
 
 ### TextToAudioPipelineType
 
@@ -2152,5 +2168,5 @@ _Type:_ [`ZeroShotObjectDetectionOutput`](./pipelines#module_pipelines.ZeroShotO
 
 **Returns:** `Promise`<[`ZeroShotObjectDetectionPipelineResult`](./pipelines#module_pipelines.ZeroShotObjectDetectionPipelineResult)<[`ImageInput`](./pipelines#module_pipelines.ImageInput) | [`ImageInput`](./pipelines#module_pipelines.ImageInput)[]>>
 
-### processors
-https://huggingface.co/docs/transformers.js/api/processors.md
+### models
+https://huggingface.co/docs/transformers.js/api/models.md

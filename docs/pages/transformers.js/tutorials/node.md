@@ -205,5 +205,5 @@ You can also disable loading of remote models by setting `env.allowRemoteModels`
 env.allowRemoteModels = false;
 ```
 
-### Building a Vanilla JavaScript Application
-https://huggingface.co/docs/transformers.js/tutorials/vanilla-js.md
+### Using Transformers.js with the Vercel AI SDK
+https://huggingface.co/docs/transformers.js/integrations/vercel-ai-sdk.md

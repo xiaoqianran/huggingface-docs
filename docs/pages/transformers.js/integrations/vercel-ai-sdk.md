@@ -288,5 +288,5 @@ const { sendMessage, messages, stop } = useChat<TransformersUIMessage>({
 - [`@browser-ai/transformers-js` documentation](https://www.browser-ai.dev/docs/ai-sdk-v6/transformers-js)
 - [Vercel AI SDK documentation](https://ai-sdk.dev/)
 
-### Building a Next.js application
-https://huggingface.co/docs/transformers.js/tutorials/next.md
+### processors
+https://huggingface.co/docs/transformers.js/api/processors.md

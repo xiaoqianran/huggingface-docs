@@ -108,5 +108,5 @@ Interrupts generation, stopping every sequence on the next call.
 
 Clears a previous interruption, allowing generation to continue.
 
-### generation/cache
-https://huggingface.co/docs/transformers.js/api/generation/cache.md
+### generation/logits_process
+https://huggingface.co/docs/transformers.js/api/generation/logits_process.md

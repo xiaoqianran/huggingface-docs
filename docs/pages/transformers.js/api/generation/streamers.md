@@ -104,5 +104,5 @@ Callback functions are invoked when each of the following events occur:
 
 - `value` (`bigint[][]`)
 
-### Server-side Audio Processing in Node.js
-https://huggingface.co/docs/transformers.js/guides/node-audio-processing.md
+### generation/cache
+https://huggingface.co/docs/transformers.js/api/generation/cache.md

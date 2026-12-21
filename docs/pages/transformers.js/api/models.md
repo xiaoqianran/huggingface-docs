@@ -36,7 +36,7 @@ const decoded = tokenizer.decode(outputs[0], { skip_special_tokens: true });
 
 ## On this page
 
-**Classes** — [`AutoModel`](#module_models.AutoModel) · [`AutoModelForSequenceClassification`](#module_models.AutoModelForSequenceClassification) · [`AutoModelForTokenClassification`](#module_models.AutoModelForTokenClassification) · [`AutoModelForSeq2SeqLM`](#module_models.AutoModelForSeq2SeqLM) · [`AutoModelForSpeechSeq2Seq`](#module_models.AutoModelForSpeechSeq2Seq) · [`AutoModelForTextToSpectrogram`](#module_models.AutoModelForTextToSpectrogram) · [`AutoModelForTextToWaveform`](#module_models.AutoModelForTextToWaveform) · [`AutoModelForCausalLM`](#module_models.AutoModelForCausalLM) · [`AutoModelForMaskedLM`](#module_models.AutoModelForMaskedLM) · [`AutoModelForQuestionAnswering`](#module_models.AutoModelForQuestionAnswering) · [`AutoModelForVision2Seq`](#module_models.AutoModelForVision2Seq) · [`AutoModelForImageClassification`](#module_models.AutoModelForImageClassification) · [`AutoModelForImageSegmentation`](#module_models.AutoModelForImageSegmentation) · [`AutoModelForSemanticSegmentation`](#module_models.AutoModelForSemanticSegmentation) · [`AutoModelForUniversalSegmentation`](#module_models.AutoModelForUniversalSegmentation) · [`AutoModelForObjectDetection`](#module_models.AutoModelForObjectDetection) · [`AutoModelForZeroShotObjectDetection`](#module_models.AutoModelForZeroShotObjectDetection) · [`AutoModelForMaskGeneration`](#module_models.AutoModelForMaskGeneration) · [`AutoModelForCTC`](#module_models.AutoModelForCTC) · [`AutoModelForAudioClassification`](#module_models.AutoModelForAudioClassification) · [`AutoModelForXVector`](#module_models.AutoModelForXVector) · [`AutoModelForAudioFrameClassification`](#module_models.AutoModelForAudioFrameClassification) · [`AutoModelForDocumentQuestionAnswering`](#module_models.AutoModelForDocumentQuestionAnswering) · [`AutoModelForImageMatting`](#module_models.AutoModelForImageMatting) · [`AutoModelForImageToImage`](#module_models.AutoModelForImageToImage) · [`AutoModelForDepthEstimation`](#module_models.AutoModelForDepthEstimation) · [`AutoModelForNormalEstimation`](#module_models.AutoModelForNormalEstimation) · [`AutoModelForPoseEstimation`](#module_models.AutoModelForPoseEstimation) · [`AutoModelForImageFeatureExtraction`](#module_models.AutoModelForImageFeatureExtraction) · [`AutoModelForImageTextToText`](#module_models.AutoModelForImageTextToText) · [`AutoModelForAudioTextToText`](#module_models.AutoModelForAudioTextToText) · [`PreTrainedModel`](#module_models.PreTrainedModel)
+**Classes** — [`AutoModel`](#module_models.AutoModel) · [`AutoModelForSequenceClassification`](#module_models.AutoModelForSequenceClassification) · [`AutoModelForTokenClassification`](#module_models.AutoModelForTokenClassification) · [`AutoModelForSeq2SeqLM`](#module_models.AutoModelForSeq2SeqLM) · [`AutoModelForSpeechSeq2Seq`](#module_models.AutoModelForSpeechSeq2Seq) · [`AutoModelForTextToSpectrogram`](#module_models.AutoModelForTextToSpectrogram) · [`AutoModelForTextToWaveform`](#module_models.AutoModelForTextToWaveform) · [`AutoModelForCausalLM`](#module_models.AutoModelForCausalLM) · [`AutoModelForMaskedLM`](#module_models.AutoModelForMaskedLM) · [`AutoModelForQuestionAnswering`](#module_models.AutoModelForQuestionAnswering) · [`AutoModelForVision2Seq`](#module_models.AutoModelForVision2Seq) · [`AutoModelForImageClassification`](#module_models.AutoModelForImageClassification) · [`AutoModelForImageSegmentation`](#module_models.AutoModelForImageSegmentation) · [`AutoModelForSemanticSegmentation`](#module_models.AutoModelForSemanticSegmentation) · [`AutoModelForUniversalSegmentation`](#module_models.AutoModelForUniversalSegmentation) · [`AutoModelForObjectDetection`](#module_models.AutoModelForObjectDetection) · [`AutoModelForZeroShotObjectDetection`](#module_models.AutoModelForZeroShotObjectDetection) · [`AutoModelForMaskGeneration`](#module_models.AutoModelForMaskGeneration) · [`AutoModelForCTC`](#module_models.AutoModelForCTC) · [`AutoModelForAudioClassification`](#module_models.AutoModelForAudioClassification) · [`AutoModelForXVector`](#module_models.AutoModelForXVector) · [`AutoModelForAudioFrameClassification`](#module_models.AutoModelForAudioFrameClassification) · [`AutoModelForDocumentQuestionAnswering`](#module_models.AutoModelForDocumentQuestionAnswering) · [`AutoModelForImageMatting`](#module_models.AutoModelForImageMatting) · [`AutoModelForImageToImage`](#module_models.AutoModelForImageToImage) · [`AutoModelForDepthEstimation`](#module_models.AutoModelForDepthEstimation) · [`AutoModelForNormalEstimation`](#module_models.AutoModelForNormalEstimation) · [`AutoModelForPoseEstimation`](#module_models.AutoModelForPoseEstimation) · [`AutoModelForImageFeatureExtraction`](#module_models.AutoModelForImageFeatureExtraction) · [`AutoModelForImageTextToText`](#module_models.AutoModelForImageTextToText) · [`AutoModelForAudioTextToText`](#module_models.AutoModelForAudioTextToText) · [`GradiumPhononTTSPreTrainedModel`](#module_models.GradiumPhononTTSPreTrainedModel) · [`GradiumPhononTTSForConditionalGeneration`](#module_models.GradiumPhononTTSForConditionalGeneration) · [`PreTrainedModel`](#module_models.PreTrainedModel)
 
 ## Classes
 
@@ -352,6 +352,43 @@ import { AutoModelForAudioTextToText } from '@huggingface/transformers';
 const model = await AutoModelForAudioTextToText.from_pretrained('onnx-community/Voxtral-Mini-4B-Realtime-2602-ONNX');
 ```
 
+### GradiumPhononTTSPreTrainedModel
+
+Base class for Gradium Phonon TTS models.
+
+### GradiumPhononTTSForConditionalGeneration
+
+Gradium Phonon speech generation from text and precomputed voice latents.
+
+#### `GradiumPhononTTSForConditionalGeneration.generate(options)`
+
+Generate a waveform for one prompt prepared by `PocketTTSProcessor`.
+Runs both the speech generator and the Mimi decoder, trimming unused frames before decoding.
+Drops masked text tokens and strips the voice placeholders and audio BOS before passing the
+prompt to ONNX. Padded voices are not supported. Unlike Python's `generate()`, which returns
+audio latents, this method returns the decoded waveform.
+The exported graph fixes the block size and number of flow-solver steps.
+Sampling and end-of-speech settings default to the checkpoint's `generation_config.json`.
+
+**Parameters**
+
+- `options` (`Object`) — Processor outputs and generation options.
+  - `input_ids` ([`Tensor`](./utils/tensor#module_utils/tensor.Tensor)) — Prompt tokens, including audio placeholders, of shape `[1, sequence_length]`.
+  - `attention_mask` ([`Tensor`](./utils/tensor#module_utils/tensor.Tensor)) _optional_ — Mask of non-padding prompt tokens.
+  - `audio_prompt_latents` ([`Tensor`](./utils/tensor#module_utils/tensor.Tensor)) _optional_ — Unpadded float32 voice latents of shape `[1, frames, audio_prompt_dim]`.
+  - `audio_prompt_latents_mask` ([`Tensor`](./utils/tensor#module_utils/tensor.Tensor)) _optional_ — Optional all-ones mask of shape `[1, frames]`.
+  - `frames_after_eos` ([`Tensor`](./utils/tensor#module_utils/tensor.Tensor) | `number`) _optional_ — defaults to `1` — Frames to retain after the EOS frame.
+  - `generation_config` (`Object`) _optional_ — Overrides for the checkpoint's generation config.
+  - `max_new_tokens` (`number`) _optional_ — Maximum number of audio frames.
+  - `max_length` (`number`) _optional_ — Maximum prompt-plus-audio sequence length.
+  - `temperature` (`number`) _optional_ — Noise variance; zero is deterministic.
+  - `do_sample` (`boolean`) _optional_ — Whether to sample Gaussian noise.
+  - `num_flow_steps` (`number`) _optional_ — Solver steps per frame (fixed by the export).
+  - `eos_threshold` (`number`) _optional_ — End-of-speech logit threshold.
+  - `min_frames_before_eos` (`number`) _optional_ — Frames before EOS may be detected.
+
+**Returns:** `Promise`<`{ audio_values: Tensor }`> — Waveform of shape `[1, 1, samples]`. The caller owns the returned tensor.
+
 ### PreTrainedModel
 
 A base class for pretrained models that provides the model configuration and inference sessions.
@@ -424,5 +461,5 @@ Generate token sequences with a language-modeling head.
 
 **Returns:** `Promise`<`ModelOutput` | [`Tensor`](./utils/tensor#module_utils/tensor.Tensor)> — The output of the model, which can contain the generated token ids, attentions, and scores.
 
-### tokenizers
-https://huggingface.co/docs/transformers.js/api/tokenizers.md
+### configs
+https://huggingface.co/docs/transformers.js/api/configs.md

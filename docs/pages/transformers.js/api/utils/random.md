@@ -118,5 +118,5 @@ random.gauss(0, 1);  // normal-distributed value
 random.choices(['a', 'b'], [3, 1]);  // weighted pick
 ```
 
-### utils/maths
-https://huggingface.co/docs/transformers.js/api/utils/maths.md
+### utils/hub
+https://huggingface.co/docs/transformers.js/api/utils/hub.md

@@ -49,5 +49,5 @@ Options for loading a pretrained model.
 
 _Type:_ [`PretrainedOptions`](./hub#module_utils/hub.PretrainedOptions) & [`ModelSpecificPretrainedOptions`](./hub#module_utils/hub.ModelSpecificPretrainedOptions)
 
-### generation/stopping_criteria
-https://huggingface.co/docs/transformers.js/api/generation/stopping_criteria.md
+### utils/model_registry
+https://huggingface.co/docs/transformers.js/api/utils/model_registry.md

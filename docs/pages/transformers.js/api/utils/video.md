@@ -61,5 +61,5 @@ Load and sample frames from a video.
 
 **Returns:** `Promise`<[`RawVideo`](./video#module_utils/video.RawVideo)> — The loaded video.
 
-### utils/random
-https://huggingface.co/docs/transformers.js/api/utils/random.md
+### utils/tensor
+https://huggingface.co/docs/transformers.js/api/utils/tensor.md

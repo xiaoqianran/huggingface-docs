@@ -425,5 +425,5 @@ _Type:_ `string` | [`BatchEncodingItem`](./tokenizers#module_tokenizers.BatchEnc
 
 **Returns:** [`BatchEncoding`](./tokenizers#module_tokenizers.BatchEncoding)<[`BatchEncodingItem`](./tokenizers#module_tokenizers.BatchEncodingItem)<`string` | `string[]`, `boolean`>>
 
-### configs
-https://huggingface.co/docs/transformers.js/api/configs.md
+### pipelines
+https://huggingface.co/docs/transformers.js/api/pipelines.md

@@ -27,7 +27,7 @@ const { input_features } = await processor(audio);
 
 ## On this page
 
-**Classes** — [`FeatureExtractor`](#module_processors.FeatureExtractor) · [`ImageProcessor`](#module_processors.ImageProcessor) · [`AutoFeatureExtractor`](#module_processors.AutoFeatureExtractor) · [`AutoImageProcessor`](#module_processors.AutoImageProcessor) · [`AutoProcessor`](#module_processors.AutoProcessor) · [`Processor`](#module_processors.Processor)
+**Classes** — [`FeatureExtractor`](#module_processors.FeatureExtractor) · [`ImageProcessor`](#module_processors.ImageProcessor) · [`AutoFeatureExtractor`](#module_processors.AutoFeatureExtractor) · [`AutoImageProcessor`](#module_processors.AutoImageProcessor) · [`AutoProcessor`](#module_processors.AutoProcessor) · [`PocketTTSProcessor`](#module_processors.PocketTTSProcessor) · [`Processor`](#module_processors.Processor)
 
 ## Classes
 
@@ -288,6 +288,45 @@ property of the config object (either passed as an argument or loaded from `pret
 
 **Returns:** `Promise`<[`Processor`](./processors#module_processors.Processor)> — A new processor instance.
 
+### PocketTTSProcessor
+
+Prepares Pocket TTS prompts and precomputed voices, and splits long text.
+
+#### `PocketTTSProcessor(text, [options])`
+
+Prepare a rendered chat prompt and a precomputed voice for generation.
+Accepts one prompt and at most one voice per call.
+
+**Parameters**
+
+- `text` (`string`) — Prompt from `apply_chat_template(..., { add_generation_prompt: true })`.
+- `options` (`Object`) _optional_
+  - `audio_prompt_latents` ([`Tensor`](./utils/tensor#module_utils/tensor.Tensor)[]) _optional_ — One voice tensor of shape `[frames, audio_prompt_dim]`.
+
+**Returns:** `Promise`<`Object`> — `input_ids`, `attention_mask`, voice latents and masks, and `frames_after_eos`.
+
+#### `PocketTTSProcessor.constructor(config, components, chat_template)`
+
+Create a processor from parsed config and its tokenizer.
+
+**Parameters**
+
+- `config` (`Object`) — Processor configuration.
+- `components` (`Record`<`string`, `Object`>) — The loaded tokenizer.
+- `chat_template` (`string` | `null`) — Optional chat template loaded from the model repo.
+
+#### `PocketTTSProcessor.split_text(text, [max_tokens])`
+
+Split text into sentence-aligned chunks of at most `max_tokens` tokens, as Python's `PocketTTSProcessor.split_text`.
+Audio marker strings in the text are removed before tokenization, as in Python.
+
+**Parameters**
+
+- `text` (`string`) — The text to split.
+- `max_tokens` (`number`) _optional_ — defaults to `50` — Maximum number of tokens per chunk (a soft limit).
+
+**Returns:** `string[]` — The text chunks, in order.
+
 ### Processor
 
 Multi-modal preprocessor that delegates to the tokenizer, image processor,
@@ -461,5 +500,5 @@ Additional processor-specific properties.
 
 _Type:_ [`PretrainedOptions`](./utils/hub#module_utils/hub.PretrainedOptions) & [`ProcessorProperties`](./processors#module_processors.ProcessorProperties)
 
-### backends/onnx
-https://huggingface.co/docs/transformers.js/api/backends/onnx.md
+### env
+https://huggingface.co/docs/transformers.js/api/env.md

@@ -374,5 +374,5 @@ Loading and file-selection options consumed by the model registry. Discovery doe
 
 _Type:_ [`RegistryLoadingOptions`](./model_registry#module_utils/model_registry.RegistryLoadingOptions) & `Pick`<[`ModelSpecificPretrainedOptions`](./hub#module_utils/hub.ModelSpecificPretrainedOptions), `'dtype'` | `'device'` | `'model_file_name'`> & `{ include_tokenizer?: boolean, include_processor?: boolean }`
 
-### utils/image
-https://huggingface.co/docs/transformers.js/api/utils/image.md
+### utils/video
+https://huggingface.co/docs/transformers.js/api/utils/video.md
