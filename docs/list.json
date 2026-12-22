@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T16:46:41.361436+00:00",
+  "fetchedAt": "2026-12-22T14:53:58.419461+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -5043,7 +5043,7 @@
     },
     {
       "rel": "hub/audit-logs.md",
-      "bytes": 13085,
+      "bytes": 13248,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/audit-logs.md",
       "track": "Hub",
@@ -6636,7 +6636,7 @@
     },
     {
       "rel": "hub/api.md",
-      "bytes": 23000,
+      "bytes": 24710,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/api.md",
       "track": "Hub",
@@ -6654,7 +6654,7 @@
     },
     {
       "rel": "hub/xet/security.md",
-      "bytes": 38775,
+      "bytes": 39020,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/xet/security.md",
       "track": "Hub",
@@ -18201,7 +18201,7 @@
       "toc": 298,
       "found": 216,
       "written": 216,
-      "full_bytes": 1828310
+      "full_bytes": 1830428
     },
     {
       "pkg": "huggingface_hub",
