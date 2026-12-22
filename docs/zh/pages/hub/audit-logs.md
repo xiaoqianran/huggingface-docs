@@ -31,13 +31,13 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
 
 使用具有组织的 **导出审核日志** 权限 (`org.auditLog.write`) 的用户访问令牌或服务帐户令牌进行身份验证。响应是日志条目的 JSON 数组，与从设置页面下载的文件相同。与手动导出一样，API 调用记录为`org.audit_log.export`。
 
-该端点也记录在 [OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/audit-log/export) 中。
+该端点也记录在[OpenAPI reference](https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/audit-log/export)中。
 
 ### 流式传输到存储桶
 
 在 Enterprise Plus 计划中，审核事件和存储库访问日志可以流式传输到组织中的专用存储桶，然后从那里传输到 SIEM。参见[Audit Logs Streaming](./audit-logs-streaming)。## 跟踪哪些事件？
 
-每个操作都有一个 **事件名称**，采用 `scope.action` 格式（例如 `repo.create`、`collection.delete`）。这是每个日志条目和导出的 JSON 中的 `type` 字段 - 在搜索或过滤日志时使用它。
+每个操作都有一个`scope.action`格式的**事件名称**（例如`repo.create`、`collection.delete`）。这是每个日志条目和导出的 JSON 中的 `type` 字段 - 在搜索或过滤日志时使用它。
 
 ### 组织管理与安全
 
@@ -98,7 +98,7 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
   - **活动：** `oauth.token`
 - **OAuth 应用程序访问策略** — 打开或关闭 [OAuth app access restrictions](./security-oauth-apps)、成员对应用程序的请求以及管理员批准和拒绝。请求、批准和拒绝事件包括应用程序的名称和客户端 ID。
   - **活动：** `org.oauth_app_approval.enabled`、`org.oauth_app_approval.disabled`、`org.oauth_app_approval.requested`、`org.oauth_app_approval.approved`、`org.oauth_app_approval.denied`
-- **令牌撤销**：在将具有组织访问权限的 OAuth 令牌提交到 [⟦T91⟧](./security-tokens#revoking-a-leaked-token) 端点后，撤销该令牌。
+- **令牌撤销**：在将其提交到 [⟦T91⟧](./security-tokens#revoking-a-leaked-token) 端点后，或由 OAuth 应用程序本身通过 [⟦T92⟧](./oauth#revoking-tokens) 端点撤销具有组织访问权限的 OAuth 令牌。该事件的`reason`分别为`leaked`或`client`。
   - **活动：** `oauth.token.revoke`
 
 ### 内容和资源管理- **存储库管理** — 创建、删除、移动、禁用/重新启用、重复设置、DOI 删除、资源组分配和常规存储库设置（可见性、门控、讨论等）。还有LFS文件删除。
@@ -118,7 +118,7 @@ GET https://huggingface.co/api/organizations/{org}/audit-log/export
 - **资源组成员** — 添加和删除用户以及角色更改。
   - **活动：** `resource_group.add_users`、`resource_group.remove_users`、`resource_group.change_role`
 - **资源组邀请** — 邀请组织外部的用户加入资源组，并撤销这些邀请。
-  - **活动：** `resource_group.invite_user`，`resource_group.invite.revoke`
+  - **活动：** `resource_group.invite_user`、`resource_group.invite.revoke`
 
 ### 作业和预定作业
 

@@ -2,15 +2,15 @@
 
 # 集线器 API 端点
 
-我们有开放的端点，您可以使用它们从中心检索信息以及执行某些操作，例如创建模型、数据集或空间存储库。我们提供了一个包装器Python客户端[⟦T9⟧](https://github.com/huggingface/huggingface_hub)和一个JS客户端[⟦T10⟧](https://github.com/huggingface/huggingface.js)，可以轻松访问这些端点。我们还提供[webhooks](./webhooks)来接收有关回购的实时增量信息。享受！
+我们有开放的端点，您可以使用它们从中心检索信息以及执行某些操作，例如创建模型、数据集或空间存储库。我们提供了一个包装器Python客户端[⟦T10⟧](https://github.com/huggingface/huggingface_hub)和一个JS客户端[⟦T11⟧](https://github.com/huggingface/huggingface.js)，可以轻松访问这些端点。我们还提供[webhooks](./webhooks)来接收有关回购的实时增量信息。享受！
 
 > [!注意]
 > 我们已将 Hub API 端点文档移至 [OpenAPI Playground](https://huggingface.co/spaces/huggingface/openapi)，它提供了始终最新的全面参考。您还可以直接在[https://huggingface.co/.well-known/openapi.json](https://huggingface.co/.well-known/openapi.json)访问OpenAPI规范，或者如果您想将其发送给您的代理，则可以使用Markdown版本：[https://huggingface.co/.well-known/openapi.md](https://huggingface.co/.well-known/openapi.md)。仅适用于特定付费计划的组织的端点标有列出所需计划的徽章（以及 Markdown 版本中的“需要计划”行）。
 
 > [!注意]
-> 所有 API 调用均遵循 HF 范围的[Rate limits](./rate-limits)。如果您需要提升的大规模访问权限，请升级您的帐户。
+> 所有 API 调用均受 HF 范围内的 [Rate limits](./rate-limits) 约束。如果您需要提升的大规模访问权限，请升级您的帐户。
 
-[⟦T86⟧](https://huggingface.co/spaces/huggingface/openapi)
+[⟦T99⟧](https://huggingface.co/spaces/huggingface/openapi)
 
 ### OAuth / 使用 HF 登录
 https://huggingface.co/docs/hub/oauth.md
@@ -25,7 +25,7 @@ https://huggingface.co/docs/hub/oauth.md
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/oauth-accept-application.png)
 
-## Creating an oauth app
+## 创建一个 oauth 应用程序
 
 您可以在[settings](https://huggingface.co/settings/applications/new)中创建您的应用程序：
 
@@ -53,7 +53,7 @@ OAuth 应用程序也可以由组织而不是个人帐户拥有。这对于您�
 - **创建应用程序时**：创建新的 OAuth 应用程序时，您可以选择在不使用密钥的情况下创建它。
 - **创建后**：对于现有应用程序，您可以在应用程序设置中删除客户端密钥。然后该应用程序将作为公共应用程序运行。
 
-公共应用程序仅使用客户端 ID 进行身份验证（例如，在带有 PKCE 的设备代码或授权代码流中）。具有机密的应用程序仍然可以在需要时使用该机密（例如用于令牌请求的`Authorization: Basic`）。
+公共应用程序仅使用客户端 ID 进行身份验证（例如，在带有 PKCE 的设备代码或授权代码流中）。拥有秘密的应用程序仍然可以在需要时使用该秘密（例如用于令牌请求的`Authorization: Basic`）。
 
 ### 重定向 URI授权请求中发送的 `redirect_uri` 必须与您的应用程序上注册的重定向 URI 之一完全匹配。
 
@@ -68,7 +68,7 @@ OAuth 应用程序也可以由组织而不是个人帐户拥有。这对于您�
 ### 如果您在 Spaces 中托管
 
 > [!提示]
-> 如果您将应用程序托管在 Spaces 上，那么流程将更容易实现（并直接内置到 Gradio 中）；检查我们的[Spaces OAuth guide](https://huggingface.co/docs/hub/spaces-oauth)。
+> 如果您将应用程序托管在 Spaces 上，那么流程将更容易实现（并且直接内置到 Gradio 中）；检查我们的[Spaces OAuth guide](https://huggingface.co/docs/hub/spaces-oauth)。
 
 ### 自动创建 oauth 应用程序Hugging Face 支持 CIMD 又名 [Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/)，它允许您以自动方式为您的网站创建 oauth 应用程序：
 
@@ -129,13 +129,31 @@ curl -X POST https://huggingface.co/oauth/token \
   -d "device_code=$DEVICE_CODE" \
   -d "client_id=$CLIENT_ID"
 ```> [!注意]
-> 对于具有客户端密钥的 OAuth 应用程序，请在设备代码请求和令牌请求上包含 `Authorization: Basic` 标头（带有 Base64 编码的 `client_id:client_secret`）。
+> 对于具有客户端密钥的 OAuth 应用程序，请在设备代码请求和令牌请求中包含 `Authorization: Basic` 标头（带有 Base64 编码的 `client_id:client_secret`）。
+
+## 撤销令牌
+
+当用户退出您的应用程序或断开其 Hugging Face 帐户的连接时，您可以使用 `POST https://huggingface.co/oauth/revoke` 端点使您为他们持有的令牌失效，如 [RFC 7009](https://datatracker.ietf.org/doc/html/rfc7009) 中所定义。该端点还在 [OpenID metadata](https://huggingface.co/.well-known/openid-configuration) 中通告为 `revocation_endpoint`。
+
+将令牌作为表单数据发送，并带有可选的 `token_type_hint`（`access_token` 或 `refresh_token`）。以与令牌端点相同的方式进行身份验证：具有秘密的应用程序使用 `Authorization: Basic` 标头（`client_id:client_secret` 的 Base64）或在正文中传递 `client_id` 和 `client_secret`；公共应用程序仅通过`client_id`。
+
+```sh
+curl -X POST https://huggingface.co/oauth/revoke \
+  -H "Authorization: Basic $(echo -n "$CLIENT_ID:$CLIENT_SECRET" | base64)" \
+  -d "token=$REFRESH_TOKEN" \
+  -d "token_type_hint=refresh_token"
+```- 撤销刷新令牌也会撤销随其颁发的访问令牌。撤销访问令牌还会撤销其配对的刷新令牌（如果有）以及随该刷新令牌颁发的其他访问令牌。
+- 只有颁发给您的应用程序的令牌才能被撤销。用户的其他会话及其对您应用程序的授权不受影响。
+- 接受过期的访问令牌，因此您仍然可以撤销配对的刷新令牌。
+- 不会通过电子邮件通知用户。
+- 一旦您的应用程序经过身份验证，端点就会返回`200`，即使令牌无效、已撤销或已颁发给另一个应用程序。
+
+> [!提示]
+> 要报告您不拥有的泄露令牌，请改用 [⟦T46⟧](./security-tokens#revoking-a-leaked-token)。
 
 ## 目前支持的范围
 
-目前支持的范围有：
-
-- `openid`：除了访问令牌之外，还接收 ID 令牌。
+目前支持的范围有：- `openid`：除了访问令牌之外，还接收 ID 令牌。
 - `profile`：读取用户的个人资料信息（用户名、头像等）
 - `email`：读取用户的电子邮件地址。
 - `read-billing`：了解用户是否设置了支付方式。
@@ -144,15 +162,15 @@ curl -X POST https://huggingface.co/oauth/token \
 - `gated-repos`：读取用户已被授予访问权限的公共门控存储库的内容。与 `read-repos` 不同，这不会授予对私人存储库的访问权限。
 - `request-gated-repos`：代表用户请求访问门控存储库。根据存储库的门控设置，用户的个人资料作为请求的一部分与存储库作者共享。
 - `contribute-repos`：创建存储库并访问此应用程序创建的存储库。除非授予额外权限，否则无法访问任何其他存储库。
-- `write-repos`：读写用户的个人存储库。- `manage-repos`：全面管理用户的个人仓库，包括创建和删除它们。
+- `write-repos`：读写用户的个人存储库。
+- `manage-repos`：全面管理用户的个人仓库，包括创建和删除它们。
 - `read-collections`：阅读用户的个人收藏。
-- `write-collections`：读写用户的个人收藏，包括创建和删除它们。
-- `inference-api`：代表用户向[Inference Providers](https://huggingface.co/docs/inference-providers/index)提出推理请求。
+- `write-collections`：读写用户的个人收藏，包括创建和删除它们。- `inference-api`：代表用户向[Inference Providers](https://huggingface.co/docs/inference-providers/index)提出推理请求。
 - `read-endpoints`：查看用户的[Inference Endpoints](https://huggingface.co/docs/inference-endpoints/index)，并代表用户向其发出推理请求。
-- `write-endpoints`：管理用户的推理端点，包括创建和删除它们。包括 `read-endpoints` 访问权限。
+- `write-endpoints`：管理用户的推理端点，包括创建和删除它们。包括 `read-endpoints` 访问。
 - `jobs`：运行[jobs](https://huggingface.co/docs/huggingface_hub/main/en/guides/jobs)
 - `webhooks`：管理[webhooks](https://huggingface.co/docs/huggingface_hub/main/en/guides/webhooks)
-- `write-discussions`：代表用户打开讨论和拉取请求，并与讨论互动（包括反应、发布/编辑评论、结束讨论……）。要在私有存储库上打开拉取请求，您还需要请求 `read-repos` 范围。
+- `write-discussions`：代表用户打开讨论和拉取请求，并与讨论互动（包括反应、发布/编辑评论、结束讨论等）。要在私有存储库上打开拉取请求，您还需要请求 `read-repos` 范围。
 
 所有其他信息均可在 [OpenID metadata](https://huggingface.co/.well-known/openid-configuration) 中找到。
 
@@ -163,9 +181,9 @@ curl -X POST https://huggingface.co/oauth/token \
 
 默认情况下，oauth 应用程序不需要访问组织资源。
 
-但某些范围（例如 `read-repos` 或 `read-billing`）也适用于组织。用户在授权应用程序时可以选择向哪些组织授予访问权限。如果您需要访问特定组织，可以将 `orgIds=ORG_ID` 作为查询参数添加到 OAuth 授权 URL。组织 ID 可在 userinfo 响应的 `orgs[].sub` 字段中找到。
+但某些范围（例如 `read-repos` 或 `read-billing`）也适用于组织。
 
-团队或企业计划中的组织可以在 OAuth 应用程序访问其资源之前[require admin approval](./security-oauth-apps)。在您的应用程序获得批准之前，其代币在该组织中没有成员权利，并且`userinfo`和`whoami`响应列表`oauth-app-policy`位于`securityRestrictions`中。用户可以从同意屏幕请求访问。
+用户在授权应用程序时可以选择向哪些组织授予访问权限。如果您需要访问特定组织，可以将 `orgIds=ORG_ID` 作为查询参数添加到 OAuth 授权 URL。组织 ID 可在 userinfo 响应的 `orgs[].sub` 字段中找到。采用团队或企业计划的组织可以在 OAuth 应用程序访问其资源之前[require admin approval](./security-oauth-apps)。在您的应用程序获得批准之前，其代币在该组织中没有成员权利，并且`userinfo`和`whoami`响应列表`oauth-app-policy`位于`securityRestrictions`中。用户可以从同意屏幕请求访问。
 
 ## 将组织成员身份同步为组
 
@@ -182,56 +200,56 @@ userinfo 响应 (`https://huggingface.co/oauth/userinfo`) 包含一个 `groups` 
 
 许多 OIDC 客户端（例如 Discourse、Grafana、Argo CD、Vault、Kubernetes）可以从包含字符串数组的声明同步组成员身份，并且通常配置有 `groups` 声明。您可以使用它将 Hugging Face 组织映射到应用程序中的角色或组。有关每个组织的更多详细信息（ID、角色等），请改用 `orgs` 字段。
 
-需要记住以下几点：- `groups` 声明仅由 userinfo 端点返回，而不是在 ID 令牌中返回。
-- 它包含组织名称，而不是 ID。如果组织被重命名，使用其旧名称的映射将停止匹配。
-- 不包括资源组。对于采用付费计划的组织，用户的资源组和角色在 `orgs[].resourceGroups` 中列出。
+需要记住以下几点：
 
-## 品牌推广
+- `groups` 声明仅由 userinfo 端点返回，而不是在 ID 令牌中返回。
+- 它包含组织名称，而不是 ID。如果组织被重命名，使用其旧名称的映射将停止匹配。
+- 不包括资源组。对于采用付费计划的组织，用户的资源组和角色在 `orgs[].resourceGroups` 中列出。## 品牌推广
 
 您可以自由地使用自己设计的按钮。下面是一些有用的 SVG 图像。
 
 查看 [our badges](https://huggingface.co/datasets/huggingface/badges#sign-in-with-hugging-face) 以及将它们集成到 Markdown 或 HTML 中的说明。
 
-[⟦T94⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
-[⟦T95⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T107⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T108⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
 
-[⟦T96⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
-[⟦T97⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T109⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T110⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
 
-[⟦T98⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
-[⟦T99⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T111⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T112⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
 
-[⟦T100⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
-[⟦T101⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T113⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
+[⟦T114⟧](https://huggingface.co/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=openid%20profile&state=STATE)
 
 ## 组织令牌交换 (RFC 8693)
 
 > [!警告]
 > 此功能是 [Enterprise](https://huggingface.co/enterprise) 计划的一部分。
 
-令牌交换允许组织以编程方式为其成员颁发访问令牌，而无需交互式用户同意。这对于构建需要代表组织成员访问 Hugging Face 资源的内部工具、自动化管道和企业集成特别有用。> [!提示]
-> 如果您只需要 CI/CD 工作流程（GitHub Actions、GitLab CI、CircleCI 等）中的无密钥身份验证（无需为每个成员颁发令牌），请参阅[Trusted Publishers](./trusted-publishers)，它也使用 `/oauth/token`，但采用 CI 提供商铸造的 OIDC `id_token` 作为主题令牌（无需企业计划，无需客户端凭据）。
+令牌交换允许组织以编程方式为其成员颁发访问令牌，而无需交互式用户同意。这对于构建需要代表组织成员访问 Hugging Face 资源的内部工具、自动化管道和企业集成特别有用。
+
+> [!提示]
+> 如果您只需要 CI/CD 工作流程（GitHub Actions、GitLab CI、CircleCI 等）中的无密钥身份验证（无需为每个成员颁发令牌），请参阅[Trusted Publishers](./trusted-publishers)，它也使用 `/oauth/token`，但采用 CI 提供商铸造的 OIDC `id_token` 作为主题令牌（不需要企业计划，不需要客户端凭据）。
 
 该功能实现了[RFC 8693 - OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html)，一种用于代币交换场景的标准协议。
 
 ### 用例
 
-令牌交换专为您的组织需要的场景而设计：
-
-- **构建内部平台**：创建代表您的团队成员访问 Hugging Face 资源的仪表板或门户，无需每个用户手动进行身份验证。
+令牌交换专为您的组织需要的场景而设计：- **构建内部平台**：创建代表您的团队成员访问 Hugging Face 资源的仪表板或门户，无需每个用户手动进行身份验证。
 - **自动化 CI/CD 管道**：为需要将模型或数据集推送到组织存储库的自动化工作流程发出短暂的、有范围的令牌。
 - **与企业身份系统集成**：通过根据您的内部用户目录颁发令牌，将您现有的身份提供商与 Hugging Face 连接起来。
 - **实施自定义访问控制**：构建中间件，根据组织的内部策略颁发具有特定范围的令牌。
 
-### 它是如何工作的1. 您的组织有一个 OAuth 应用程序绑定到您的组织，并具有 `token-exchange` 权限。
+### 它是如何工作的
+
+1. 您的组织有一个 OAuth 应用程序绑定到您的组织，并具有 `token-exchange` 权限。
 2. 您的后端服务使用客户端凭据对此 OAuth 应用程序进行身份验证。
 3. 您的服务请求特定组织成员（通过电子邮件标识）的访问令牌。
 4. Hugging Face 验证用户是否是您组织的成员并颁发范围令牌。
 5. 发行的Token只能访问您组织范围内的资源。
 
-### 先决条件
-
-要使用令牌交换，您需要具有 `token-exchange` 权限的组织绑定 OAuth 应用程序。请联系 Hugging Face 支持人员，为您的组织设置符合条件的 OAuth 应用程序。
+### 先决条件要使用令牌交换，您需要具有 `token-exchange` 权限的组织绑定 OAuth 应用程序。请联系 Hugging Face 支持人员，为您的组织设置符合条件的 OAuth 应用程序。
 
 配置完成后，您将收到：
 - **客户端 ID**（例如，`a1b2c3d4-e5f6-7890-abcd-ef1234567890`）
@@ -240,7 +258,9 @@ userinfo 响应 (`https://huggingface.co/oauth/userinfo`) 包含一个 `groups` 
 > [!警告]
 > 组织管理员可以在创建后管理 OAuth 应用程序，包括刷新客户端密钥和配置令牌持续时间。该应用程序列在组织设置的 **OAuth 应用程序** 部分中，对其所做的更改记录在组织的 [audit logs](./audit-logs#oauth-apps) 中。
 
-＃＃＃ 验证令牌交换将 HTTP 基本身份验证与您的 OAuth 应用程序凭据结合使用。通过对 `client_id:client_secret` 进行 Base64 编码来创建授权标头：
+### 身份验证
+
+令牌交换将 HTTP 基本身份验证与您的 OAuth 应用程序凭据结合使用。通过对 `client_id:client_secret` 进行 Base64 编码来创建授权标头：
 
 ```bash
 # Create the authorization header
@@ -286,9 +306,7 @@ curl "https://huggingface.co/api/whoami-v2" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
-### 范围控制
-
-默认情况下，颁发的令牌继承 OAuth 应用程序上配置的所有范围。您可以通过添加 `scope` 参数来请求特定范围。有关可用值，请参阅[Currently supported scopes](#currently-supported-scopes)。
+### 范围控制默认情况下，颁发的令牌继承 OAuth 应用程序上配置的所有范围。您可以通过添加 `scope` 参数来请求特定范围。有关可用值，请参阅[Currently supported scopes](#currently-supported-scopes)。
 
 令牌的有效权限受到请求的范围和用户在组织内的角色的限制。
 

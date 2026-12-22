@@ -57,8 +57,8 @@
       "translatedAt": "2026-10-29T14:06:03.191Z"
     },
     "hub/api.md": {
-      "hash": "22b747a87b13275b5592e486e05d4076f74287eb",
-      "translatedAt": "2026-12-16T17:53:19.722Z"
+      "hash": "009f44b160de9b16a0bcb821b6f633f4c20a5a2e",
+      "translatedAt": "2026-12-22T14:54:07.989Z"
     },
     "hub/agents-overview.md": {
       "hash": "5788a4d06217d73068491f22f4b134841defcd36",
@@ -81,8 +81,8 @@
       "translatedAt": "2026-11-30T20:08:30.456Z"
     },
     "hub/audit-logs.md": {
-      "hash": "aea8ec09e6064074061de80896f9118e979f947b",
-      "translatedAt": "2026-12-16T17:53:17.065Z"
+      "hash": "792149b33aca0db2df515b43616871d0d2699918",
+      "translatedAt": "2026-12-22T14:54:05.254Z"
     },
     "hub/billing.md": {
       "hash": "b5d226b107968866e2277ef9728956c6900f6a59",
@@ -1061,8 +1061,8 @@
       "translatedAt": "2026-11-30T20:14:43.203Z"
     },
     "hub/xet/security.md": {
-      "hash": "6af117956bf583c5ce43067a91fbe8c6cd62376f",
-      "translatedAt": "2026-12-18T13:45:11.687Z"
+      "hash": "7efab27ca025936d4856f9c3a6363c3d30f8afb5",
+      "translatedAt": "2026-12-22T14:54:14.342Z"
     },
     "hub/webhooks.md": {
       "hash": "31a13ba056a54c01c25d04b354f674c0a8851ac6",
@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-10T23:58:44.935Z"
     }
   },
-  "updatedAt": "2026-12-21T16:46:41.510Z",
+  "updatedAt": "2026-12-22T14:54:14.342Z",
   "stats": {
-    "translated": 0,
-    "skipped": 400,
+    "translated": 3,
+    "skipped": 397,
     "failed": 0,
     "total": 400
   }
