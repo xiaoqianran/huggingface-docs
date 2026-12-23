@@ -145,7 +145,8 @@ Decodes a sequence of token IDs back to a string.
 - `token_ids` (`number[]` | `bigint[]` | [`Tensor`](./utils/tensor#module_utils/tensor.Tensor)) — List/Tensor of token IDs to decode.
 - `decode_args` (`Object`) _optional_ — defaults to `{}`
   - `skip_special_tokens` (`boolean`) _optional_ — defaults to `false` — If true, special tokens are removed from the output string.
-  - `clean_up_tokenization_spaces` (`boolean`) _optional_ — defaults to `true` — If true, spaces before punctuation and abbreviated forms are removed.
+  - `clean_up_tokenization_spaces` (`boolean` | `null`) _optional_ — defaults to `null` — If true, spaces before punctuation and abbreviated forms are removed.
+    If null, BPE tokenizers whose tokens contain their own spaces (e.g. GPT-2 and Llama) are not cleaned up, and other tokenizers use the value in their config (defaulting to `true`).
 
 **Returns:** `string` — The decoded string.
 
@@ -252,7 +253,7 @@ Decode a single list of token ids to a string.
 - `decode_args` (`Object`) — Optional arguments for decoding
   - `skip_special_tokens` (`boolean`) _optional_ — defaults to `false` — Whether to skip special tokens during decoding
   - `clean_up_tokenization_spaces` (`boolean` | `null`) _optional_ — defaults to `null` — Whether to clean up tokenization spaces during decoding.
-    If null, the value is set to `this.decoder.cleanup` if it exists, falling back to `this.clean_up_tokenization_spaces` if it exists, falling back to `true`.
+    If null, the tokenizer's default is used (see `decode`).
 
 **Returns:** `string` — The decoded string
 

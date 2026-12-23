@@ -1456,10 +1456,13 @@ Parameters specific to automatic-speech-recognition pipelines.
 **Properties**
 
 - `return_timestamps` (`boolean` | `'word'`) _optional_ — Whether to return timestamps or not. Default is `false`.
+  For Cohere Transcribe 2.0, both `true` and `'word'` return word-level timestamps.
 - `chunk_length_s` (`number`) _optional_ — The length of audio chunks to process in seconds. Default is 0 (no chunking).
 - `stride_length_s` (`number`) _optional_ — The length of overlap between consecutive audio chunks in seconds. If not provided, defaults to `chunk_length_s / 6`.
 - `force_full_sequences` (`boolean`) _optional_ — Whether to force outputting full sequences or not. Default is `false`.
 - `language` (`string`) _optional_ — The source language. Default is `null`, meaning it should be auto-detected. Use this to potentially improve performance if the source language is known.
+- `transcript_mode` (`'verbatim'` | `'clean'`) _optional_ — Whether to keep (`'verbatim'`) or remove (`'clean'`) disfluencies such as fillers and repetitions.
+  Only available for Cohere Transcribe 2.0. Default is `'verbatim'`.
 - `task` (`string`) _optional_ — The task to perform. Default is `null`, meaning it should be auto-detected.
 - `num_frames` (`number`) _optional_ — The number of frames in the input audio.
 

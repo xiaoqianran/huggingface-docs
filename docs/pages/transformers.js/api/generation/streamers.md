@@ -38,7 +38,8 @@ Function that is called by `.generate()` to signal the end of generation
 
 ### TextStreamer
 
-Simple text streamer that prints the token(s) to stdout as soon as entire words are formed.
+Simple text streamer that prints the token(s) to stdout as soon as they are decoded.
+Characters split across multiple tokens are only printed once complete.
 
 #### `TextStreamer.constructor(tokenizer, options)`
 
@@ -54,7 +55,7 @@ Simple text streamer that prints the token(s) to stdout as soon as entire words 
 
 #### `TextStreamer.put(value)`
 
-Receives tokens, decodes them, and prints them to stdout as soon as they form entire words.
+Receives tokens, decodes them, and prints them to stdout as soon as they are decoded.
 
 **Parameters**
 
@@ -62,7 +63,7 @@ Receives tokens, decodes them, and prints them to stdout as soon as they form en
 
 #### `TextStreamer.end()`
 
-Flushes any remaining cache and prints a newline to stdout.
+Prints any remaining text, followed by a newline when printing to stdout.
 
 #### `TextStreamer.on_finalized_text(text, stream_end)`
 
