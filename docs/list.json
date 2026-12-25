@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T14:45:52.976149+00:00",
+  "fetchedAt": "2026-12-25T14:39:05.989191+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -10976,7 +10976,7 @@
       "rel": "tokenizers/index.md",
       "bytes": 1745,
       "source": "llms-full-split",
-      "url": "https://huggingface.co/docs/tokenizers/v1.0.0/index.md",
+      "url": "https://huggingface.co/docs/tokenizers/v1.0.1/index.md",
       "track": "Tokenizers",
       "package": "tokenizers",
       "title": "Tokenizers"
