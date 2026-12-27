@@ -154,7 +154,7 @@ pip install trl[vllm]
 
 #### 选项 1：共置模式
 
-在此模式下，vLLM 在训练器进程内运行并与训练模型共享 GPU 内存。这可以避免启动单独的服务器，并且可以提高 GPU 利用率，但可能会导致训练 GPU 上出现内存争用。这是默认模式。
+在此模式下，vLLM 在训练器进程内运行并与训练模型共享 GPU 内存。这避免了启动单独的服务器，并且可以提高 GPU 利用率，但可能会导致训练 GPU 上的内存争用。这是默认模式。
 
 ```python
 from trl import RLOOConfig
@@ -188,7 +188,7 @@ training_args = RLOOConfig(
        vllm_mode="server",
    )
    ```> [!警告]
-> 确保服务器使用与训练器不同的 GPU，否则您可能会遇到 NCCL 错误。您可以通过 `CUDA_VISIBLE_DEVICES` 环境变量指定要使用的 GPU。
+> 确保服务器使用与训练器不同的 GPU，否则可能会遇到 NCCL 错误。您可以通过 `CUDA_VISIBLE_DEVICES` 环境变量指定要使用的 GPU。
 
 > [!提示]
 > 根据模型大小和训练的总体 GPU 内存要求，您可能需要调整 [RLOOConfig](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOConfig) 中的 `vllm_gpu_memory_utilization` 参数，以避免利用率不足或内存不足错误。
@@ -288,7 +288,7 @@ if __name__=="__main__":
      - `prompts`（包含提示），
      - `completions`（包含生成的补全），
      - `completion_ids`（包含标记化完成），
-     - `trainer_state` ([TrainerState](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerState))：训练器的当前状态。这可用于实现动态奖励功能，例如课程学习，其中奖励根据训练进度进行调整。
+     - `trainer_state` ([TrainerState](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerState))：训练器的当前状态。这可用于实现动态奖励功能，例如课程学习，其中奖励根据训练进度进行调整。
      - `log_extra`：可调用的`log_extra(column: str, values: list)`，用于向完成表添加额外的列。参见示例 6。
      - `log_metric`：可调用的`log_metric(name: str, value: float)`，用于将标量指标记录为与`kl`、`entropy` 等一起绘制的图。请参阅示例 6。
      - 数据集可能具有的所有列名称（但`prompt`）。例如，如果数据集包含名为 `ground_truth` 的列，则将使用 `ground_truth` 作为关键字参数调用该函数。满足此要求的最简单方法是在函数签名中使用`**kwargs`。
@@ -369,7 +369,7 @@ def format_reward_func(completions, **kwargs):
 
 #### 示例 3：根据参考奖励完成情况
 
-下面是一个奖励函数的示例，用于检查完成是否正确。这个例子的灵感来自于论文[DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://huggingface.co/papers/2501.12948)中使用的_准确度奖励_函数。
+下面是一个奖励函数的示例，用于检查完成是否正确。这个例子的灵感来自论文[DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://huggingface.co/papers/2501.12948)中使用的_准确度奖励_函数。
 此示例是针对 [standard format](dataset_formats#standard) 设计的，其中数据集包含名为 `ground_truth` 的列。
 
 ```python
@@ -575,19 +575,19 @@ trl.RLOOTrainer(model: str | PreTrainedModel | PeftModel, reward_funcs: str | tr
 
 [Source](https://github.com/huggingface/trl/blob/v1.20.0/trl/trainer/rloo_trainer.py#L120)
 
-**参数：**model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) or [PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)) ：要训练的模型。可以是： - 字符串，即在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。使用`<ModelArchitecture>.from_pretrained`（其中`<ModelArchitecture>`源自模型配置）以及`args.model_init_kwargs`中的关键字参数加载模型。如果`args.model_init_kwargs`中未指定`dtype`，则默认为`float32`。这与 [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) 不同，其中（自 Transformers v5 起）dtype 是从模型配置推断的。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)对象。仅支持因果语言模型。 - 一个[PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)对象。仅支持因果语言模型。reward_funcs (`RewardFunc | list[RewardFunc]`) ：用于计算奖励的奖励函数。为了计算奖励，我们使用提示和完成来调用所有奖励函数，并对奖励进行求和。可以是： - 单个奖励函数，例如： - 字符串：huggingface.co 上模型存储库内托管的预训练模型的 *模型 ID*，或包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。使用 [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForSequenceClassification.from_pretrained) 和 `num_labels=1` 以及 `args.model_init_kwargs` 中的关键字参数加载模型。 - [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)对象：仅支持序列分类模型。 - 自定义奖励函数：该函数提供提示和生成的完成，以及数据集中的任何其他列。它应该返回奖励列表。自定义奖励函数可以是同步或异步的，并且当奖励不适用于这些样本时也可以返回`None`。这对于多任务训练非常有用，其中不同的奖励函数适用于不同类型的样本。当奖励函数为样本返回 `None` 时，该奖励函数将从该样本的奖励计算中排除。欲了解更多详情，请参阅[Using a custom reward function](#using-a-custom-reward-function)。  训练师的状态也是o 传递给奖励函数。训练器的状态是[TrainerState](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerState)的实例，可以通过访问奖励函数签名的`trainer_state`参数来访问。 - 奖励函数列表，其中每个项目可以独立地是上述任何类型。允许在列表中混合不同类型（例如，字符串模型 ID 和自定义奖励函数）。
+**参数：**model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel) or [PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)) ：要训练的模型。可以是： - 字符串，即在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。使用`<ModelArchitecture>.from_pretrained`（其中`<ModelArchitecture>`源自模型配置）以及`args.model_init_kwargs`中的关键字参数加载模型。如果`args.model_init_kwargs`中未指定`dtype`，则默认为`float32`。这与 [from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) 不同，其中（自 Transformers v5 起）dtype 是从模型配置推断的。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)对象。仅支持因果语言模型。 - 一个[PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)对象。仅支持因果语言模型。reward_funcs (`RewardFunc | list[RewardFunc]`) ：用于计算奖励的奖励函数。为了计算奖励，我们使用提示和完成来调用所有奖励函数，并对奖励进行求和。可以是： - 单个奖励函数，例如： - 字符串：huggingface.co 上模型存储库内托管的预训练模型的 *模型 ID*，或包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。使用 [from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForSequenceClassification.from_pretrained) 和 `num_labels=1` 以及 `args.model_init_kwargs` 中的关键字参数加载模型。 - [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)对象：仅支持序列分类模型。 - 自定义奖励函数：该函数提供提示和生成的完成，以及数据集中的任何其他列。它应该返回奖励列表。自定义奖励函数可以是同步或异步的，并且当奖励不适用于这些样本时也可以返回`None`。这对于多任务训练非常有用，其中不同的奖励函数适用于不同类型的样本。当奖励函数为样本返回 `None` 时，该奖励函数将从该样本的奖励计算中排除。欲了解更多详情，请参阅[Using a custom reward function](#using-a-custom-reward-function)。  训练师的状态也是o 传递给奖励函数。训练器的状态是[TrainerState](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerState)的实例，可以通过访问奖励函数签名的`trainer_state`参数来访问。 - 奖励函数列表，其中每个项目可以独立地是上述任何类型。允许在列表中混合不同类型（例如，字符串模型 ID 和自定义奖励函数）。
 
 args（[RLOOConfig](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOConfig)，*可选*）：此训练器的配置。如果`None`，则使用默认配置。
 
 train_dataset（[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset)或[IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)）：用于训练的数据集。它必须包含一列 `"prompt"`。数据集中的任何其他列都将被忽略。示例的格式可以是： - [Standard](dataset_formats#standard)：每个示例都包含纯文本。 - [Conversational](dataset_formats#conversational)：每个样本都包含结构化消息（例如角色和内容）。  当`train_dataset`是[IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)（例如流数据集）时，`max_steps`必须在训练参数中设置，因为它的长度无法推断，并且需要训练步骤的总数来限制训练循环并配置学习率调度器。
 
-eval_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset), [IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset), [DatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.DatasetDict), [IterableDatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDatasetDict) 或 `dict[str, Dataset | IterableDataset]`, *可选*) ：用于评估的数据集。必须满足与`train_dataset`相同的要求。处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：用于处理数据的处理类。填充边必须设置为“左”。如果`None`，则从具有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)的模型名称加载处理类。必须设置填充令牌`tokenizer.pad_token`。如果处理类没有设置填充标记，则`tokenizer.eos_token`将用作默认值。
+eval_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset), [IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset), [DatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.DatasetDict), [IterableDatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDatasetDict) 或 `dict[str, Dataset | IterableDataset]`, *可选*) ：用于评估的数据集。必须满足与`train_dataset`相同的要求。处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：用于处理数据的处理类。填充边必须设置为“左”。如果`None`，则从具有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)的模型名称加载处理类。必须设置填充令牌`tokenizer.pad_token`。如果处理类没有设置填充标记，则`tokenizer.eos_token`将用作默认值。
 
-奖励_处理_类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)或`list[PreTrainedTokenizerBase]`，*可选*）：与`reward_funcs`中指定的奖励函数对应的处理类。可以是： - 单个处理类：当 `reward_funcs` 仅包含一个奖励函数时使用。 - 处理类列表：必须与`reward_funcs`中奖励函数的顺序和长度相匹配。如果设置为`None`，或者如果对应于[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)的列表元素是`None`，则使用[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)自动加载模型的分词器。对于`reward_funcs`中属​​于自定义奖励函数的元素（不是[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)），`reward_processing_classes`中的相应条目将被忽略。
+奖励_处理_类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)或`list[PreTrainedTokenizerBase]`，*可选*）：与`reward_funcs`中指定的奖励函数对应的处理类。可以是： - 单个处理类：当 `reward_funcs` 仅包含一个奖励函数时使用。 - 处理类列表：必须与`reward_funcs`中奖励函数的顺序和长度相匹配。如果设置为`None`，或者如果对应于[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)的列表元素是`None`，则使用[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)自动加载模型的分词器。对于`reward_funcs`中属​​于自定义奖励函数的元素（不是[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)），`reward_processing_classes`中的相应条目将被忽略。
 
-回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表。将它们添加到[here](https://huggingface.co/docs/transformers/main_classes/callback)中详细说明的默认回调列表中。  如果您想删除使用的默认回调之一，请使用 [remove_callback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.remove_callback) 方法。优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。将默认为模型上的 `AdamW` 实例以及由 [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) 给出的由 `args` 控制的调度程序。
+回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表。将它们添加到[here](https://huggingface.co/docs/transformers/main_classes/callback)中详细说明的默认回调列表中。  如果您想删除使用的默认回调之一，请使用 [remove_callback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.Trainer.remove_callback) 方法。优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。将默认为模型上的 `AdamW` 实例以及由 [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) 给出的由 `args` 控制的调度程序。
 
-quantization_config（[BitsAndBytesConfig](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.BitsAndBytesConfig)，*可选*）：从模型标识符加载模型时使用的量化配置。与`peft_config`结合进行QLoRA训练。如果模型已实例化，则忽略。
+quantization_config（[BitsAndBytesConfig](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/quantization#transformers.BitsAndBytesConfig)，*可选*）：从模型标识符加载模型时使用的量化配置。与`peft_config`结合进行QLoRA训练。如果模型已实例化，则忽略。
 
 peft_config ([PeftConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/config#peft.PeftConfig), *可选*) ：用于包装模型的 PEFT 配置。如果`None`，则模型未包装。
 
@@ -638,7 +638,7 @@ ignore_keys_for_eval (`list[str]`, *可选*) ：模型输出中的键列表（�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -650,7 +650,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -683,9 +683,9 @@ trl.RLOOConfig(output_dir: str | None = None, per_device_train_batch_size: int =
 
 **控制模型和参考模型的参数：**
 
-model_init_kwargs（`str`或`dict[str, Any]`，*可选*）：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，当[RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer)的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
+model_init_kwargs（`str`或`dict[str, Any]`，*可选*）：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，当[RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer)的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)。也适用于奖励模型和奖励标记器负载。router_aux_loss_coef（`float`，*可选*）：混合专家（MoE）模型的负载平衡辅助损失系数，添加到具有此权重的训练损失中。如果未设置，则使用模型配置声明的值。设置为`0.0`以禁用它。与非 MoE 型号一起使用时失败。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)。也适用于奖励模型和奖励标记器负载。router_aux_loss_coef（`float`，*可选*）：混合专家（MoE）模型的负载平衡辅助损失系数，添加到具有此权重的训练损失中。如果未设置，则使用模型配置声明的值。设置为`0.0`以禁用它。与非 MoE 型号一起使用时失败。
 
 disable_dropout (`bool`, *可选*, 默认为`False`) : 是否禁用模型中的dropout。这对于使用参考模型进行训练非常有用，因为它可以防止模型为同一输入生成不同的对数概率。
 
@@ -713,7 +713,7 @@ top_k（`int`，*可选*，默认为`0`）：为 top-k 过滤保留的最高概�
 
 min_p (`float`, *可选*) ：最小标记概率，将按最可能标记的概率进行缩放。它必须是 `0.0` 和 `1.0` 之间的值。典型值在`0.01-0.2`范围内。
 
-Generation_kwargs (`dict[str, Any]`, *可选*) ：在采样完成时传递给[GenerationConfig](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationConfig)（如果使用变压器）或`SamplingParams`（如果使用vLLM）的附加关键字参数。这可以用于进一步自定义生成行为，例如设置`suppress_tokens`、`num_beams`等。如果它包含与其他生成参数冲突的键（如`min_p`、`top_p`等），它们将覆盖它们。
+Generation_kwargs (`dict[str, Any]`, *可选*) ：在采样完成时传递给[GenerationConfig](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/text_generation#transformers.GenerationConfig)（如果使用变压器）或`SamplingParams`（如果使用vLLM）的附加关键字参数。这可以用于进一步自定义生成行为，例如设置`suppress_tokens`、`num_beams`等。如果它包含与其他生成参数冲突的键（如`min_p`、`top_p`等），它们将覆盖它们。
 
 chat_template_kwargs (`dict[str, Any]`, *可选*) ：生成补全时传递给 `apply_chat_template` 函数的附加关键字参数。repetition_penalty (`float`，*可选*，默认为 `1.0`) ：根据新标记是否出现在提示和迄今为止生成的文本中来惩罚新标记的浮点数。值 > `1.0` 鼓励模型使用新代币，而值 < ⟦T365⟧ encourage the model to repeat tokens.
 
@@ -806,7 +806,7 @@ Using ⟦T954⟧ we can turn this class into
 command line.
 
 > [!NOTE]
-> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)不同：
+> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)不同：
 > - `logging_steps`：默认为`10`，而不是`500`。
 > - `gradient_checkpointing`：默认为`True`，而不是`False`。
 > - `bf16`：如果未设置`fp16`，则默认为`True`，而不是`False`。
@@ -825,7 +825,7 @@ command line.
 
 随着版本 0.22.0 的发布，我们对 [RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer) 进行了改进，使其与库中的其他在线培训师（例如 [GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer)）更加一致。这个新的实现对训练器的配置参数和整体结构进行了一些更改。
 以下是 [RLOOConfig](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOConfig) 的主要变更摘要：| TRL ≤ 0.21.x | TRL ≥ 0.22.0 |
-| --- | --- |
+| ---| ---|
 | `rloo_k` |更名为`num_generations` |
 | `cliprange` |更名为`epsilon` |
 | `kl_coef` |更名为`beta` |
@@ -844,7 +844,7 @@ command line.
 | `missing_eos_penalty` | **删除** – 使用自定义奖励函数进行复制，检查 `eos_token_id` 是否在 `completion_ids` |
 
 以下是 [RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer) 的主要变更摘要：| TRL ≤ 0.21.x | TRL ≥ 0.22.0 |
-| --- | --- |
+| ---| ---|
 | `config` |更名为`args` |
 | `reward_model` |更名为`reward_funcs`，现已支持奖励模型和自定义奖励功能 |
 | `policy` |更名为`model` |
@@ -1186,29 +1186,29 @@ trl.SFTTrainer(model: str | PreTrainedModel | PeftModel, args: trl.trainer.sft_c
 
 [Source](https://github.com/huggingface/trl/blob/v1.20.0/trl/trainer/sft_trainer.py#L558)
 
-**参数：**model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) or [PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)) ：要训练的模型。可以是： - 字符串，即在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。使用`<ModelArchitecture>.from_pretrained`（其中`<ModelArchitecture>`源自模型配置）以及`args.model_init_kwargs`中的关键字参数加载模型。如果`args.model_init_kwargs`中未指定`dtype`，则默认为`float32`。这与 [from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) 不同，其中（自 Transformers v5 起）dtype 是从模型配置推断的。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)对象。仅支持因果语言模型。 - 一个[PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)对象。仅支持因果语言模型。
+**参数：**model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel) or [PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)) ：要训练的模型。可以是： - 字符串，即在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。使用`<ModelArchitecture>.from_pretrained`（其中`<ModelArchitecture>`源自模型配置）以及`args.model_init_kwargs`中的关键字参数加载模型。如果`args.model_init_kwargs`中未指定`dtype`，则默认为`float32`。这与 [from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel.from_pretrained) 不同，其中（自 Transformers v5 起）dtype 是从模型配置推断的。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)对象。仅支持因果语言模型。 - 一个[PeftModel](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/peft_model#peft.PeftModel)对象。仅支持因果语言模型。
 
 args（[SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig)，*可选*）：此训练器的配置。如果`None`，则使用默认配置。
 
 data_collat​​or (`DataCollator`, *可选*) ：用于从已处理的`train_dataset`或`eval_dataset`的元素列表中形成批次的函数。默认为`DataCollatorForLanguageModeling`，如果数据集包含图像则默认为`DataCollatorForVisionLanguageModeling`。train_dataset（[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset)或[IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)）：用于训练的数据集。本训练器支持[language modeling](#language-modeling)类型和[prompt-completion](#prompt-completion)类型。示例的格式可以是： - [Standard](dataset_formats#standard)：每个示例都包含纯文本。 - [Conversational](dataset_formats#conversational)：每个样本都包含结构化消息（例如角色和内容）。  训练器还支持预标记化数据集，由所需的 `input_ids` 列识别。可选的`labels`列（`-100`针对从损失中排除的代币）按原样使用（如果存在）；否则，标签是从可选的 `assistant_masks` / `completion_mask` 列构建的（折叠然后丢弃，仅当 `completion_only_loss=True` 时才使用 `completion_mask`），或者默认为 `input_ids` 的副本。在准备过程中，序列被截断为`max_length`。使用`skip_prepare_dataset=True`，将跳过准备工作，并且整理器应按原样处理数据集。  当`train_dataset`是[IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)（例如流数据集）时，`max_steps`必须在训练参数中设置，因为它的长度无法推断，并且需要训练步骤的总数来限制训练循环并配置学习率调度程序。
 
-eval_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset), [IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset), [DatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.DatasetDict), [IterableDatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDatasetDict) 或 `dict[str, Dataset | IterableDataset]`, *可选*) ：用于评估的数据集。必须满足与`train_dataset`相同的要求。处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：用于处理数据的处理类。如果`None`，则从具有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)的模型名称加载处理类。必须设置填充令牌`tokenizer.pad_token`。如果处理类没有设置填充标记，则将使用`tokenizer.eos_token`作为默认值。
+eval_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset), [IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset), [DatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.DatasetDict), [IterableDatasetDict](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDatasetDict) 或 `dict[str, Dataset | IterableDataset]`, *可选*) ：用于评估的数据集。必须满足与`train_dataset`相同的要求。处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：用于处理数据的处理类。如果`None`，则从具有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)的模型名称加载处理类。必须设置填充令牌`tokenizer.pad_token`。如果处理类没有设置填充标记，则将使用`tokenizer.eos_token`作为默认值。
 
-compute_loss_func (`Callable`, *可选*) ：接受模型输出、标签和整个累积批次中的项目数 (batch_size *gradient_accumulation_steps) 并返回损失的函数。这已被弃用，并将在 v2.0.0 中删除：子类 [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer) 并覆盖 `compute_loss` 。compute_metrics (`Callable[[EvalPrediction], dict]`, *可选*) ：将用于在评估时计算指标的函数。必须采用 [EvalPrediction](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.EvalPrediction) ​​并返回度量值的字典字符串。当传递 [SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig) 并将 `batch_eval_metrics` 设置为 `True` 时，您的 `compute_metrics` 函数必须采用布尔值 `compute_result` 参数。这将在最后一个 eval 批次之后触发，以表明该函数需要计算并返回全局汇总统计信息，而不是累积批次级别的统计信息。它收到的 logits 通过额外的前向传递重新计算。这已被弃用，并将在 v2.0.0 中删除。
+compute_loss_func (`Callable`, *可选*) ：接受模型输出、标签和整个累积批次中的项目数 (batch_size *gradient_accumulation_steps) 并返回损失的函数。这已被弃用，并将在 v2.0.0 中删除：子类 [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer) 并覆盖 `compute_loss` 。compute_metrics (`Callable[[EvalPrediction], dict]`, *可选*) ：将用于在评估时计算指标的函数。必须采用 [EvalPrediction](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.EvalPrediction) ​​并返回度量值的字典字符串。当传递 [SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig) 并将 `batch_eval_metrics` 设置为 `True` 时，您的 `compute_metrics` 函数必须采用布尔值 `compute_result` 参数。这将在最后一个 eval 批次之后触发，以表明该函数需要计算并返回全局汇总统计信息，而不是累积批次级别的统计信息。它收到的 logits 通过额外的前向传递重新计算。这已被弃用，并将在 v2.0.0 中删除。
 
-回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表。将它们添加到[here](https://huggingface.co/docs/transformers/main_classes/callback)中详细说明的默认回调列表中。  如果您想删除使用的默认回调之一，请使用 [remove_callback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.remove_callback) 方法。
+回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表。将它们添加到[here](https://huggingface.co/docs/transformers/main_classes/callback)中详细说明的默认回调列表中。  如果您想删除使用的默认回调之一，请使用 [remove_callback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.Trainer.remove_callback) 方法。
 
-优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。将默认为模型上的 `AdamW` 实例以及由 `args` 控制的 [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) 给出的调度程序。Optimizer_cls_and_kwargs (`tuple[type[torch.optim.Optimizer], dict[str, Any]]`, *可选*) ：包含要使用的优化器类和关键字参数的元组。覆盖 `args` 中的 `optim` 和 `optim_args`。与 `optimizers` 参数不兼容。  与`optimizers`不同，此参数避免了在初始化 Trainer 之前将模型参数放置在正确的设备上的需要。
+优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。将默认为模型上的 `AdamW` 实例以及由 `args` 控制的 [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) 给出的调度程序。Optimizer_cls_and_kwargs (`tuple[type[torch.optim.Optimizer], dict[str, Any]]`, *可选*) ：包含要使用的优化器类和关键字参数的元组。覆盖 `args` 中的 `optim` 和 `optim_args`。与 `optimizers` 参数不兼容。  与`optimizers`不同，此参数避免了在初始化 Trainer 之前将模型参数放置在正确的设备上的需要。
 
 preprocess_logits_for_metrics (`Callable[[torch.Tensor, torch.Tensor], torch.Tensor]`, *可选*) ：在每个评估步骤缓存 logits 之前对其进行预处理的函数。必须采用两个张量：logits 和标签，并在根据需要处理后返回 logits。该函数所做的修改将反映在`compute_metrics`收到的预测中。  请注意，如果数据集没有标签（第二个参数），则标签（第二个参数）将为 `None`。
 
-quantization_config（[BitsAndBytesConfig](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/quantization#transformers.BitsAndBytesConfig)，*可选*）：从模型标识符加载模型时使用的量化配置。与`peft_config`结合进行QLoRA训练。如果模型已实例化，则忽略。
+quantization_config（[BitsAndBytesConfig](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/quantization#transformers.BitsAndBytesConfig)，*可选*）：从模型标识符加载模型时使用的量化配置。与`peft_config`结合进行QLoRA训练。如果模型已实例化，则忽略。
 
-peft_config ([PeftConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/config#peft.PeftConfig), *可选*) ：用于包装模型的 PEFT 配置。如果`None`，则模型未包装。formatting_func (`Callable`, *可选*) ：在标记化之前应用于数据集的格式化函数。应用格式化函数显式地将数据集转换为[language modeling](#language-modeling)类型。
+peft_config ([PeftConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/config#peft.PeftConfig), *可选*) ：用于包装模型的 PEFT 配置。如果`None`，则模型未包装。formatting_func (`Callable`, *可选*) ：在标记化之前应用于数据集的格式化函数。应用格式化函数将数据集显式转换为 [language modeling](#language-modeling) 类型。
 
 用于监督微调（SFT）方法的训练器。
 
-该类是 [Trainer](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) 类的包装器，并继承其所有属性和方法。
+该类是 [Trainer](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.Trainer) 类的包装器，并继承其所有属性和方法。
 
 示例：
 
@@ -1251,7 +1251,7 @@ ignore_keys_for_eval (`list[str]`, *可选*) ：模型输出中的键列表（�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -1263,7 +1263,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -1296,9 +1296,9 @@ trl.SFTConfig(output_dir: str | None = None, per_device_train_batch_size: int = 
 
 **控制模型的参数：**
 
-model_init_kwargs (`dict[str, Any]`, *可选*) ：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，当[SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer)的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
+model_init_kwargs (`dict[str, Any]`, *可选*) ：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，当[SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer)的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)。
 
 router_aux_loss_coef（`float`，*可选*）：混合专家（MoE）模型的负载平衡辅助损失系数，添加到具有此权重的训练损失中。如果未设置，则使用模型配置声明的值。设置为`0.0`以禁用它。与非 MoE 型号一起使用时失败。
 
@@ -1339,13 +1339,13 @@ pad_token ：参数 `pad_token` 已弃用，并将在 v2.0.0 中删除。直接�
 [SFTTrainer](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTTrainer) 的配置类。
 
 此类仅包含特定于 SFT 训练的参数。有关训练参数的完整列表，
-请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)文档。请注意，此类中的默认值可能
-与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)中的不同。使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以将这个类变成
+请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)文档。请注意，此类中的默认值可能
+与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)中的不同。使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以将这个类变成
 [argparse](https://docs.python.org/3/library/argparse#module-argparse) 可以在
 命令行。
 
 > [!注意]
-> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)不同：
+> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)不同：
 > - `logging_steps`：默认为`10`，而不是`500`。
 > - `gradient_checkpointing`：默认为`True`，而不是`False`。
 > - `bf16`：如果未设置`fp16`，则默认为`True`，而不是`False`。
@@ -1356,7 +1356,7 @@ https://huggingface.co/docs/trl/v1.20.0/clis.md
 
 # 命令行界面 (CLI)
 
-TRL 提供了强大的命令行界面 (CLI)，可以使用监督微调 (SFT)、直接偏好优化 (DPO) 等方法来微调大型语言模型 (LLM)。 CLI 抽象了大部分样板文件，让您可以快速且可重复地启动培训作业。
+TRL 提供了强大的命令行界面 (CLI)，可以使用监督微调 (SFT)、直接偏好优化 (DPO) 等方法来微调大型语言模型 (LLM)。 CLI 抽象了大部分样板文件，让您可以快速且可重复地启动训练作业。
 
 ## 命令
 
@@ -1677,7 +1677,7 @@ trl kto --config kto_config.yaml
 
 ### DeepSpeed 和 FSDP
 
-DeepSpeed ZeRO 和 FSDP 通过训练参数进行配置，就像任何 [Trainer](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) 一样：`--deepspeed` 采用 DeepSpeed JSON 配置，`--fsdp` 打开 FSDP，并使用 `--fsdp_config` 进行调整。命令行上裸露的`--fsdp`需要变压器5.10或更高版本；对于旧版本，请在配置文件中设置`fsdp: true`。即用型配置位于 [⟦T757⟧](https://github.com/huggingface/trl/tree/main/examples/deepspeed_configs) 和 [⟦T758⟧](https://github.com/huggingface/trl/tree/main/examples/fsdp_configs) 中。如果您使用 pip 安装了 TRL，请将此 ZeRO-2 配置保存为 `zero2.json` 并传递 `--deepspeed zero2.json`：
+DeepSpeed ZeRO 和 FSDP 通过训练参数进行配置，就像任何 [Trainer](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.Trainer) 一样：`--deepspeed` 采用 DeepSpeed JSON 配置，`--fsdp` 打开 FSDP，并使用 `--fsdp_config` 进行调整。命令行上裸露的`--fsdp`需要变压器5.10或更高版本；对于旧版本，请在配置文件中设置`fsdp: true`。即用型配置位于 [⟦T757⟧](https://github.com/huggingface/trl/tree/main/examples/deepspeed_configs) 和 [⟦T758⟧](https://github.com/huggingface/trl/tree/main/examples/fsdp_configs) 中。如果您使用 pip 安装了 TRL，请将此 ZeRO-2 配置保存为 `zero2.json` 并传递 `--deepspeed zero2.json`：
 
 ```json
 {
@@ -2241,7 +2241,7 @@ run_uv_job(
 > [!提示]
 > 每个检查点保存模型和优化器状态，是模型大小的几倍。添加 `--save_total_limit 2` 仅保留最新的。如果还传递`--push_to_hub`，请设置`--hub_model_id`，或者存储库以输出路径的最后部分命名。
 
-## 多个 GPU具有多个 GPU 的风格可以缩短运行时间。为此，请使用 `hf jobs run`，它在 Docker 映像（而不是脚本）中运行命令，以及安装了 TRL 和 Accelerate 的 [⟦T812⟧](https://hub.docker.com/r/huggingface/trl) 映像。然后为每个 GPU 启动一个进程。这适用于 TRL 脚本和您自己的训练代码。
+## 多个 GPU具有多个 GPU 的风格可以缩短运行时间。为此，请使用 `hf jobs run`，它在 Docker 映像而不是脚本中运行命令，并使用安装了 TRL 和 Accelerate 的 [⟦T812⟧](https://hub.docker.com/r/huggingface/trl) 映像。然后为每个 GPU 启动一个进程。这适用于 TRL 脚本和您自己的训练代码。
 
 ### 加速 TRL 脚本
 
@@ -2318,7 +2318,7 @@ run_job(
     secrets={"HF_TOKEN": "hf_..."},
     volumes=[code],
 )
-```该脚本使用映像中安装的 TRL 运行，因此不需要脚本标头。 `GRPOTrainer` 默认情况下使用转换器生成完成，因此它在没有 vLLM 服务器的单个作业中运行。为了更快地生成，请参阅[vLLM Integration](vllm_integration)。下一节将解释`hf jobs run`如何使用图像。
+```该脚本使用映像中安装的 TRL 运行，因此不需要脚本标头。 `GRPOTrainer` 默认使用转换器生成完成，因此它在没有 vLLM 服务器的单个作业中运行。为了更快地生成，请参阅[vLLM Integration](vllm_integration)。下一节将解释`hf jobs run`如何使用图像。
 
 ## Docker 镜像
 
@@ -2381,9 +2381,9 @@ run_job(
 ```该图像以三种标签发布：
 
 |标签 |内容 |
-| --- | --- |
+| ---| ---|
 | `X.Y.Z` |该版本的 TRL 版本，在该版本发布时构建 |
-| `latest` |最新发布|
+| `latest` |最新发布 |
 | `dev` | `main` 分支，在每次合并时重建 |
 
 使用 `dev` 运行开发版本，这对于尝试已登陆 `main` 但尚未发布的修复程序很有用：

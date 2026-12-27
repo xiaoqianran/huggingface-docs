@@ -1,6 +1,6 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-# Async Distillation
+# 异步蒸馏
 
 > [!重要]
 > 该训练器需要 `vllm`、`transformers>=5.2.0` 和 `kernels`（训练通过 Hub 从 Hub 加载 FlashAttention）。对于分布式训练，仅支持 FSDP2（不支持 DeepSpeed ZeRO）。
@@ -19,7 +19,7 @@
 
 ### 多教师策略蒸馏（MOPD）
 
-MOPD 不是该培训师核心目标所基于的[2306.13649](https://huggingface.co/papers/2306.13649) 论文的一部分（该论文描述了同步、单教师设置）；这是一个单独的方法，在[MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training]( https://huggingface.co/papers/2606.30406)中描述。在那里，MOPD 是三个阶段中的第三个阶段：一般 SFT，然后每个领域一名专家的独立每个领域 RL 训练，然后 MOPD 将这些冻结的专家融合为单个学生。 `AsyncDistillationTrainer` 仅实现第三个融合阶段：每个领域的专家教师必须已经存在（例如，使用 [GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer)/[RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer) 单独进行培训），并且在您将 `teacher_server_urls` 指向他们之前通过 HTTP 提供服务。论文自己的第3阶段使用反向KL（`beta=1.0`），而不是这个训练器默认的`beta=0.0`（前向KL）。`teacher_server_urls` 接受多于一份参赛作品。通过单个条目，每个样本都由一位老师评分（简单的策略蒸馏）。通过多个条目，每个训练样本的`teacher_id`列选择哪个老师对其进行评分 - 例如，将数学提示发送给数学专家老师，将代码提示发送给代码专家老师，每个提示都是独立服务的。每个样本都会发送给一位匹配的教师，不会在教师之间进行平均或整合。缺少或未映射 `teacher_id` 的样本会引发问题，而不是默默地回到错误的老师那里。请参阅 `examples/async_distillation_mopd/async_distillation_mopd.py` 了解可运行示例，该示例将随 [Open-MOPD](https://huggingface.co/papers/2608.19098) 发布的数学、代码和指令跟踪专家融合到其共享 SFT 检查点中，并使用 `examples/async_distillation_mopd/launcher.py` 使用单个 [Hugging Face Jobs](https://huggingface.co/docs/huggingface_hub/guides/jobs) 命令在 4 个 GPU 上运行它。> [!警告]
+MOPD 不是该培训师核心目标所基于的[2306.13649](https://huggingface.co/papers/2306.13649) 论文的一部分（该论文描述了同步、单教师设置）；这是一个单独的方法，在[MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training]( https://huggingface.co/papers/2606.30406)中描述。在那里，MOPD 是三个阶段中的第三个阶段：一般 SFT，然后每个领域一名专家的独立每个领域 RL 训练，然后 MOPD 将这些冻结的专家融合为单个学生。 `AsyncDistillationTrainer` 仅实现第三个融合阶段：每个领域的专家教师必须已经存在（例如，使用 [GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer)/[RLOOTrainer](/docs/trl/v1.20.0/en/rloo_trainer#trl.RLOOTrainer) 单独进行培训），并且在您将 `teacher_server_urls` 指向他们之前通过 HTTP 提供服务。论文自己的第3阶段使用反向KL（`beta=1.0`），而不是这个训练器默认的`beta=0.0`（前向KL）。`teacher_server_urls` 接受多于一份参赛作品。通过单个条目，每个样本都由一位老师评分（简单的策略蒸馏）。通过多个条目，每个训练样本的`teacher_id`列选择哪个老师对其进行评分 - 例如，将数学提示发送给数学专家老师，将代码提示发送给代码专家老师，每个提示都是独立服务的。每个样本都会发送给一位匹配的教师，不会在教师之间进行平均或整合。缺少或未映射 `teacher_id` 的样本会引发问题，而不是默默地回落到错误的老师那里。请参阅 `examples/async_distillation_mopd/async_distillation_mopd.py` 了解可运行示例，该示例将随 [Open-MOPD](https://huggingface.co/papers/2608.19098) 发布的数学、代码和指令跟踪专家融合到其共享 SFT 检查点中，并使用 `examples/async_distillation_mopd/launcher.py` 使用单个 [Hugging Face Jobs](https://huggingface.co/docs/huggingface_hub/guides/jobs) 命令在 4 个 GPU 上运行它。> [!警告]
 > 每个老师都必须共享学生的分词器。完成结果作为原始令牌 ID 传送给教师，教师报告回来的候选 ID 直接在 `compute_loss` 中索引学生自己的词汇。来自与学生相同模型家庭的教师（如 MOPD 示例中，SmolLM3 学生是由同一检查点训练的 SmolLM3 专家融合而成）满足这一点；拥有不同词汇量的老师会默默地训练学生对抗错误的标记，除非其词汇量比学生的词汇量大。**检查点和恢复**：`ignore_data_skip`默认为`True`；基本训练器的跳过和重播循环不适用于实时推出队列。相反，尚未训练的第一个提示的索引会保存到每个检查点旁边的`rollout_state.json`，并在恢复时恢复，因此工作人员快进到该提示而无需重放样本。这是“训练过的”位置，而不是生成器的位置：工作线程按照推出队列深度提前运行，并且在运行结束时这些缓冲的样本会丢失，因此从生成器的位置恢复将跳过已生成但从未训练过的提示。推出是不按顺序完成的，因此该索引之后的一些提示可能已经被训练：它们的位置也被保存，并且工作人员在恢复时跳过它们而不是再次生成它们。流数据集（`IterableDataset`）无法重新定位；他们的工作人员在恢复时从提示 0 重新启动。在使用 `bf16=True`（默认）或 `fp16=True` 的 FSDP 下，即使主权重是 fp32，`model.safetensors` 也会以该 dtype 写入，因此推送的检查点是所服务模型的大小，而不是其两倍； fp32 主权重和优化器状态仍然会转到简历文件（`pytorch_model_fsdp.bin`、`optimizer.bin`），这是简历读取的内容，因此重新苏明不受影响。如果没有 FSDP，检查点也是恢复文件，因此它保留主数据类型。
 
 ## 它与[DistillationTrainer](/docs/trl/v1.20.0/en/distillation_trainer#trl.DistillationTrainer)有何不同
@@ -139,7 +139,7 @@ Dataset row = PROMPT (message list + optional `teacher_id`)
 
 我们还定义一些术语以使令牌指标明确：- **生成**令牌是学生生成的（`completions/*`）。
 - **转发**令牌是 _forward_ pass 处理的每个令牌：提示和生成的令牌。
-- **训练过的**令牌是损失被接管的子集，其中`completion_mask == 1`。训练≠生成：教师没有为候选人评分的完成位置被掩盖在分歧之外，但仍被转发。
+- **训练过的**令牌是损失被接管的子集，其中`completion_mask == 1`。训练 ≠ 生成：教师未对候选人评分的完成位置被掩盖在分歧之外，但仍被转发。
 
 每个**日志窗口**记录一次指标：自上一个日志以来记录的所有内容，涵盖最后的`logging_steps`优化器步骤。窗户上方：
 
@@ -210,8 +210,8 @@ sample                                     sample/forwarded_tokens_mean
 | `rollout/score_s` |其中，老师拨打`/v1/completions`电话的时间 || `teacher/<id>/score_s` |仅 MOPD：相同，每位老师。一位缓慢的专家仅限制路由到它的卷展，而混合均值隐藏了这些卷展 |
 | `rollout/generated_tokens_per_s` |上一个时间间隔（窗口）的生成吞吐量，因此出现停顿 |
 | `rollout/concurrency` |飞行中的推出，即生成或评分 |
-| `rollout/vllm_retry_count` |向学生的服务器或教师的服务器重试 vLLM 请求。否则，降级的服务器看起来就像无法解释的缓慢。它位于此处而不是`completions/`，因为它计算对服务器的请求，而不是生成的文本 || `rollout/backpressure_s` |这一代人等了多久，因为它领先了`max_staleness`一步。参见[the rollout queue](#the-rollout-queue) |
-| `rollout/queue_size` |对在推出队列中等待的样本进行评分，测量培训师将它们拉到的位置。参见[the rollout queue](#the-rollout-queue)|
+| `rollout/vllm_retry_count` |向学生的服务器或教师的服务器重试 vLLM 请求。否则，降级的服务器看起来就像无法解释的缓慢。它位于此处而不是`completions/`，因为它计算对服务器的请求，而不是生成的文本 || `rollout/backpressure_s` |这一代人等了多久，因为它领先了`max_staleness`一步。参见[the rollout queue](#the-rollout-queue)|
+| `rollout/queue_size` |对等待推出队列中的样本进行评分，测量训练员将它们拉到的位置。参见[the rollout queue](#the-rollout-queue)|
 
 ### 从队列中到达的样本
 
@@ -228,8 +228,8 @@ sample                                     sample/forwarded_tokens_mean
 | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `batch/forwarded_tokens_per_step`、`batch/trained_tokens_per_step` |一个优化器步骤中的令牌，分别转发和训练 |
 | `batch/samples_per_step` |每个优化器步骤的训练样本 |
-| `batch/microbatches_per_step` |算了，没有读出配置|
-| `batch/masked_token_frac` |具有 `completion_mask == 0` 的转发代币 — 不获得梯度的转发份额 || `batch/samples_per_row`、`batch/row_tokens_mean`、`batch/row_tokens_max` |规划者将每个等级的行排列得有多密集？
+| `batch/microbatches_per_step` |算了，没读过配置|
+| `batch/masked_token_frac` |具有 `completion_mask == 0` 的转发代币 — 不赚取梯度的转发份额 || `batch/samples_per_row`、`batch/row_tokens_mean`、`batch/row_tokens_max` |规划者将每个等级的行排列得有多密集？
 | `batch/row_fill_frac` |针对 `token_budget` 的行标记。低意味着预算没有被使用 |
 | `batch/row_imbalance` | `max Σ Lᵢ² / mean Σ Lᵢ²` 跨行。注意力是 O(L²)，因此这可以预测哪个等级会阻止梯度全归约。 1.0完美|
 | `batch/pad_frac` |行间填充。仅花费广播字节；它在前进之前被剥离|
@@ -261,7 +261,7 @@ sample                                     sample/forwarded_tokens_mean
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `perf/step_s` |优化器步骤之间的间隔时间：包括计算、优化器、权重同步和队列等待
 | `perf/fwd_bwd_s` |向前 + 向后，对步骤的微批次求和。这是下面每个 `fwd_bwd_` 指标的分母 |
-| `perf/fwd_s` |它的前部。 `fwd_s / fwd_bwd_s` 接近 1/3 是通常的分割；较高意味着后向成本较低，或者前向需要重新计算 || `perf/optimizer_s` | `optimizer.step()` |
+| `perf/fwd_s` |它的前部。 `fwd_s / fwd_bwd_s` 接近 1/3 是通常的分割；较高意味着后向成本较低或前向需要重新计算 || `perf/optimizer_s` | `optimizer.step()` |
 | `perf/rollout_wait_s` |由于队列空了，培训师被阻塞了多长时间。参见[the rollout queue](#the-rollout-queue)|
 | `perf/weight_sync_s` |完全同步，加上 `_pause_s`（等待 vLLM）、`_barrier_s`（排名倾斜）和 `_transfer_s`（字节）|
 | `perf/fwd_bwd_forwarded_tokens_per_s`、`perf/wall_clock_forwarded_tokens_per_s` |每秒转发的令牌数 |
@@ -282,9 +282,9 @@ trl.experimental.async_distillation.AsyncDistillationConfig(output_dir: str | No
 
 **控制模型的参数：**
 
-model_init_kwargs（`dict[str, Any]`或`str`，*可选*）：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，在从路径实例化学生模型时使用。加载处理类时也会使用`revision`值。dtype (`str`，*可选*，默认为`"float32"`)：加载学生模型的数据类型，`"auto"`、`"bfloat16"`、`"float16"`或`"float32"`之一。它默认为`"float32"`，因为异步训练器测量的训练推理不匹配（[Defeating the Training-Inference Mismatch via FP16](https://huggingface.co/papers/2510.26788)）对训练器自身的精度很敏感。缩小端到端差距还需要以相同的数据类型 (`vllm serve --dtype`) 为学生的 vLLM 服务器提供服务。 `model_init_kwargs` 中的`dtype` 优先。教师服务器不受影响：它们永远不会更新。  这仅设置加载权重的数据类型。在具有混合精度的 FSDP 下（`bf16=True` 是默认值），在分片之前将每个可训练参数加速向上转换为 fp32，因此主权重和优化器状态是 fp32，无论 `dtype` 说什么，而前向和后向运行在 bf16 或 fp16 中。然后检查点以混合精度数据类型写入，而不是以 fp32 写入。如果没有 FSDP，则不会有任何升级：`dtype="bfloat16"` 和 `bf16=True` 保持 bf16 权重和优化器状态，​​这是纯粹的 bf16 训练。
+model_init_kwargs（`dict[str, Any]`或`str`，*可选*）：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，在从路径实例化学生模型时使用。加载处理类时也会使用`revision`值。dtype (`str`，*可选*，默认为`"float32"`)：加载学生模型的数据类型，`"auto"`、`"bfloat16"`、`"float16"`或`"float32"`之一。它默认为`"float32"`，因为异步训练器测量的训练推理不匹配（[Defeating the Training-Inference Mismatch via FP16](https://huggingface.co/papers/2510.26788)）对训练器自身的精度很敏感。缩小端到端差距还需要以相同的数据类型 (`vllm serve --dtype`) 为学生的 vLLM 服务器提供服务。 `model_init_kwargs` 中的`dtype` 优先。教师服务器不受影响：它们永远不会更新。  这仅设置加载权重的数据类型。在具有混合精度的 FSDP 下（`bf16=True` 是默认值），在分片之前将每个可训练参数加速向上转换为 fp32，因此主权重和优化器状态是 fp32，无论 `dtype` 说什么，而前向和后向运行在 bf16 或 fp16 中。然后检查点以混合精度数据类型写入，而不是以 fp32 写入。如果没有 FSDP，则不会有任何升级：`dtype="bfloat16"` 和 `bf16=True` 保持 bf16 权重和优化器状态，​​这是纯粹的 bf16 训练。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)。router_aux_loss_coef (`float`, *可选*) ：混合专家（MoE）模型的负载平衡辅助损失系数，添加到具有此权重的训练损失中。如果未设置，则使用模型配置声明的值。设置为`0.0`以禁用它。与非 MoE 型号一起使用时失败。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)。router_aux_loss_coef (`float`, *可选*) ：混合专家（MoE）模型的负载平衡辅助损失系数，添加到具有此权重的训练损失中。如果未设置，则使用模型配置声明的值。设置为`0.0`以禁用它。与非 MoE 型号一起使用时失败。
 
 **控制生成的参数：**
 
@@ -347,7 +347,7 @@ values in this class may differ from those in ⟦T398⟧. Its structure mirrors
 replaced by the teacher-distillation loss fields below.
 
 > [!NOTE]
-> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)不同：
+> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)不同：
 > - `logging_steps`：默认为`1`，而不是`500`。
 > - `gradient_checkpointing`：默认为`True`，而不是`False`。
 > - `bf16`：如果未设置`fp16`，则默认为`True`，而不是`False`。
@@ -364,15 +364,15 @@ trl.experimental.async_distillation.AsyncDistillationTrainer(model: str | PreTra
 
 [Source](https://github.com/huggingface/trl/blob/v1.20.0/trl/experimental/async_distillation/async_distillation_trainer.py#L1089)
 
-**参数：**model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)) ：要训练的学生模型。可以是： - 一个字符串，是在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径。该模型加载了其配置中声明的架构：[AutoModelForImageTextToText](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForImageTextToText)用于视觉语言检查点，[AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM)否则。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)对象。其注意力实现切换到训练器的 FlashAttention 后端进行无填充训练。  配置中的模型名称用于识别 vLLM 服务器上的学生模型。
+**参数：**model (`str` or [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)) ：要训练的学生模型。可以是： - 一个字符串，是在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径。该模型加载了其配置中声明的架构：[AutoModelForImageTextToText](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForImageTextToText)用于视觉语言检查点，[AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM)否则。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)对象。其注意力实现切换到训练器的 FlashAttention 后端进行无填充训练。  配置中的模型名称用于识别 vLLM 服务器上的学生模型。
 
 args（[experimental.async_distillation.AsyncDistillationConfig](/docs/trl/v1.20.0/en/async_distillation_trainer#trl.experimental.async_distillation.AsyncDistillationConfig)，*可选*）：此训练器的配置。如果`None`，则使用默认配置。
 
 train_dataset（[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset)或[IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)）：用于训练的数据集。必须包含 `"prompt"` 列（[conversational](dataset_formats#conversational) 格式）。任何附加列都将被忽略。
 
-processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *可选*) ：用于处理数据的处理类。如果是`None`，则从带有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)的模型名称加载。如果没有填充令牌，则使用`tokenizer.eos_token`。
+processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *可选*) ：用于处理数据的处理类。如果是`None`，则从带有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)的模型名称加载。如果没有填充令牌，则使用`tokenizer.eos_token`。
 
-回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表，添加到默认回调中（请参阅[here](https://huggingface.co/docs/transformers/main_classes/callback)）。优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。默认为 `AdamW` 并由 `args` 控制的线性计划。
+回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表，添加到默认回调中（请参阅[here](https://huggingface.co/docs/transformers/main_classes/callback)）。优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。默认为 `AdamW` 并由 `args` 控制的线性计划。
 
 peft_config ([PeftConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/config#peft.PeftConfig), *可选*) ：用于包装模型的 PEFT 配置。如果`None`，则模型未包装。当学生的 vLLM 服务器使用`--enable-lora`启动时，LoRA 适配器会作为适配器而不是合并权重同步到它；请参阅 AsyncDistillation 文档的 LoRA 部分。
 

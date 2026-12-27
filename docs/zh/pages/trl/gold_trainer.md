@@ -8,9 +8,9 @@
 
 通用在线 Logit 蒸馏 (GOLD) 是通用 Logit 蒸馏 (ULD) 的扩展，支持具有不同分词器的学生/教师对。它对齐两个标记生成器生成的文本范围并合并关联的逻辑，因此不会丢失完成标记。这使得跨分词器知识蒸馏成为可能，包括混合模型系列（例如，LLaMA 学生与 Qwen 教师）。
 
-关键能力：1. **跨标记器对齐** – GOLD 增量解码学生和教师标记，对具有相同可见文本的段落进行分组，并合并每个组内的概率。这保证了即使令牌边界不同，损失项也会在完全完成时计算。
-2. **混合 ULD 损失** – 当启用 `uld_use_hybrid_loss` 时，GOLD 直接比较精确的词汇匹配，并针对不匹配的标记回退到原始排序概率 ULD 损失。这提高了词汇量仅与老师部分重叠的学生的稳定性。
-3. **与 GKD 无缝集成** – GOLD 从 [experimental.gkd.GKDTrainer](/docs/trl/v1.20.0/en/gkd_trainer#trl.experimental.gkd.GKDTrainer) 继承了在策略与离策略调度，因此您可以在一次训练运行中结合序列级 KD、广义 JSD 和交叉分词器蒸馏。
+关键能力：1. **Cross-tokenizer alignment** – GOLD incrementally decodes the student and teacher tokens, groups passages with the same visible text, and merges probabilities inside each group.这保证了即使令牌边界不同，损失项也会在完全完成时计算。
+2. **Hybrid ULD loss** – when `uld_use_hybrid_loss` is enabled, GOLD compares exact vocabulary matches directly and falls back to the original sorted-probability ULD loss for unmatched tokens.这提高了词汇量仅与老师部分重叠的学生的稳定性。
+3. **Seamless integration with GKD** – GOLD inherits the on-policy vs. off-policy scheduling from the [experimental.gkd.GKDTrainer](/docs/trl/v1.20.0/en/gkd_trainer#trl.experimental.gkd.GKDTrainer), so you can combine sequence-level KD, generalized JSD, and cross-tokenizer distillation in a single training run.
 
 > [!注意]
 > GOLD 目前是 `trl.experimental` 命名空间的一部分。当功能迭代时，API 可能会发生更改，恕不另行通知。
@@ -102,7 +102,7 @@ GOLD 需要 [conversational](dataset_formats#conversational) [language modeling]
               {"role": "assistant", "content": "It is blue."}]}
 ```
 
-`GOLDTrainer` 保留原始消息，以便 ChatML 整理器可以构建具有正确边界的提示和完成。
+`GOLDTrainer` 保留原始消息，以便 ChatML 整理器可以构建具有正确边界的提示和补全。
 
 ## 特权上下文
 
@@ -304,7 +304,7 @@ generate_on_policy_outputs(model, inputs, generation_config)
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -316,7 +316,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -475,7 +475,7 @@ This class includes only the parameters that are specific to GOLD training. For 
 please refer to the ⟦T295⟧ and ⟦T296⟧ documentation.
 
 > [!NOTE]
-> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)不同：
+> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)不同：
 > - `learning_rate`：默认为`1e-7`，而不是`5e-5`。
 
 ### IW-OPD

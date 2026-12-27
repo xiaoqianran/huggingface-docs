@@ -47,7 +47,7 @@ trainer.train()
 
 ## 从 vLLM 服务器为教师提供服务
 
-对于 `teacher_model_kind="live"`，教师是当前的学生，其权重 vLLM **服务器** 已保存（它们在每个步骤的生成中都是同步的）。设置 `use_teacher_server=True` 对同一服务器上的教师对数概率进行评分，而不是运行单独的本地教师转发，从而将教师完全从训练步骤中删除：
+对于 `teacher_model_kind="live"`，教师是当前的学生，其权重 vLLM **服务器** 已经保存（它们在每个步骤的生成中都是同步的）。设置 `use_teacher_server=True` 对同一服务器上的教师对数概率进行评分，而不是运行单独的本地教师转发，从而将教师完全从训练步骤中删除：
 
 ```python
 training_args = SDFTConfig(
@@ -149,7 +149,7 @@ Teacher_prompt_template（`str`，*可选*，默认为`"{prompt}\n\n{privileged_
 
 model_init_kwargs (`dict[str, Any]`, *可选*) ：`transformers.AutoModelForCausalLM.from_pretrained`的关键字参数，当`SDFTTrainer`的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)，供学生和老师使用。disable_dropout (`bool`, *可选*, 默认为`True`) : 是否在学生和教师模型中禁用 dropout。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)，供学生和老师使用。disable_dropout (`bool`, *可选*, 默认为`True`) : 是否在学生和教师模型中禁用 dropout。
 
 **控制数据预处理的参数：**
 
@@ -173,7 +173,7 @@ top_k（`int`，*可选*，默认为`0`）：为 top-k 过滤保留的最高概�
 
 min_p (`float`, *可选*) ：最小标记概率，将按最可能标记的概率进行缩放。它必须是 0.0 到 1.0 之间的值。典型值在 0.01-0.2 范围内。
 
-repetition_penalty（`float`，*可选*，默认为`1.0`）：根据新标记是否出现在提示和到目前为止生成的文本中来惩罚新标记的浮点数。值 > 1.0 鼓励模型使用新令牌，而值 < 1.0 鼓励模型重复令牌。cache_implementation (`str`, *可选*) ：当 use_vllm 设置为 False 时，实现缓存方法以加快生成速度。
+repetition_penalty (`float`，*可选*，默认为`1.0`)：根据新标记是否出现在提示和迄今为止生成的文本中来惩罚新标记的浮点数。值 > 1.0 鼓励模型使用新令牌，而值 < 1.0 鼓励模型重复令牌。cache_implementation (`str`, *可选*) ：当 use_vllm 设置为 False 时，实现缓存方法以加快生成速度。
 
 Generation_kwargs (`dict[str, Any]`, *可选*) ：采样完成时传递给`GenerationConfig`（如果使用变压器）或`SamplingParams`（如果使用vLLM）的附加关键字参数。这可以用于进一步自定义生成行为，例如设置`suppress_tokens`、`num_beams`等。如果它包含与其他生成参数冲突的键（如`min_p`、`top_p`等），它们将覆盖它们。
 
@@ -249,7 +249,7 @@ resume_from_checkpoint（`str`或`bool`，*可选*）：如果是`str`，则为�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -261,7 +261,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 

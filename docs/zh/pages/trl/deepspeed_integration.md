@@ -18,7 +18,7 @@ pip install deepspeed
 
 ## 使用 DeepSpeed 运行训练脚本
 
-无需修改您的训练脚本。 DeepSpeed 通过训练参数启用，就像任何 [Trainer](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer) 一样：将 `deepspeed` 设置为 DeepSpeed 配置文件的路径，并使用 torchrun 启动。
+无需修改您的训练脚本。 DeepSpeed 通过训练参数启用，就像任何 [Trainer](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.Trainer) 一样：将 `deepspeed` 设置为 DeepSpeed 配置文件的路径，并使用 torchrun 启动。
 
 ```python
 training_args = SFTConfig(..., deepspeed="<DEEPSPEED_CONFIG_FILE.json>")

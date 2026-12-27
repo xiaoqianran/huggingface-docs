@@ -18,7 +18,7 @@ merge_at_every_checkpoint (`bool`, *可选*, 默认为`False`) : 是否在每个
 
 push_to_hub (`bool`, *可选*, 默认为`False`) : 合并后是否将合并后的模型推送到Hub。
 
-[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) 将策略模型（正在训练的模型）与另一个基于模型的模型合并
+[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback) 将策略模型（正在训练的模型）与另一个基于模型的模型合并
 在合并配置上。
 
 示例：

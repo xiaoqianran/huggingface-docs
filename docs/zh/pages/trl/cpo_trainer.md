@@ -74,7 +74,7 @@ SimPO 损失集成在[experimental.cpo.CPOTrainer](/docs/trl/v1.20.0/en/cpo_trai
 ## 损失函数CPO 算法支持多种损失函数。损失函数可以使用[experimental.cpo.CPOConfig](/docs/trl/v1.20.0/en/cpo_trainer#trl.experimental.cpo.CPOConfig)中的`loss_type`参数进行设置。支持以下损失函数：
 
 | `loss_type=` |描述 |
-| --- | --- |
+| ---| ---|
 | `"sigmoid"`（默认）|给定偏好数据，我们可以根据 Bradley-Terry 模型拟合二元分类器，事实上，[DPO](https://huggingface.co/papers/2305.18290) 作者提出了通过 `logsigmoid` 归一化似然的 sigmoid 损失来拟合逻辑回归。 |
 | `"hinge"` | [RSO](https://huggingface.co/papers/2309.06657) 作者建议在 [SLiC](https://huggingface.co/papers/2305.10425) 论文中的归一化似然上使用铰链损失。在这种情况下，`beta`是边距的倒数。 |
 | `"ipo"` | [IPO](https://huggingface.co/papers/2310.12036) 作者提供了对 DPO 算法更深入的理论理解，并识别了过度拟合的问题并提出了替代损失。在这种情况下，`beta`是所选完成对与拒绝完成对的对数似然比之间差距的倒数，因此`beta`越小，该差距就越大。根据论文，损失是对完成的对数似然进行平均的（与仅求和的 DPO 不同）。 || `"simpo"` | [SimPO](https://huggingface.co/papers/2405.14734)方法也在[experimental.cpo.CPOTrainer](/docs/trl/v1.20.0/en/cpo_trainer#trl.experimental.cpo.CPOTrainer)中实现。 SimPO 是一种替代损失，它增加了奖励裕度，允许长度标准化，并且不使用 BC 正则化。要使用此损失，只需将[experimental.cpo.CPOConfig](/docs/trl/v1.20.0/en/cpo_trainer#trl.experimental.cpo.CPOConfig)和`simpo_gamma`中的`loss_type="simpo"`和`cpo_alpha=0.0`设置为推荐值即可。 |
@@ -85,7 +85,7 @@ SimPO 损失集成在[experimental.cpo.CPOTrainer](/docs/trl/v1.20.0/en/cpo_trai
 如果负载在专家之间平均分配，MOE 的效率最高。  
 为了确保我们在偏好调整期间以类似的方式训练 MOE，将负载均衡器的辅助损失添加到最终损失中是有益的。
 
-通过在模型配置中设置`output_router_logits=True`（例如[MixtralConfig](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/mixtral#transformers.MixtralConfig)）来启用此选项。  
+通过在模型配置中设置`output_router_logits=True`（例如[MixtralConfig](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/mixtral#transformers.MixtralConfig)）来启用此选项。  
 要缩放辅助损失对总损失的贡献程度，请在模型配置中使用超参数`router_aux_loss_coef=...`（默认值：`0.001`）。
 
 ## CPOTrainer[[trl.experimental.cpo.CPOTrainer]]
@@ -98,7 +98,7 @@ trl.experimental.cpo.CPOTrainer(model: typing.Union[transformers.modeling_utils.
 
 [Source](https://github.com/huggingface/trl/blob/v1.20.0/trl/experimental/cpo/cpo_trainer.py#L82)**参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)) ：要训练的模型，最好是[AutoModelForSequenceClassification](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForSequenceClassification)。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)) ：要训练的模型，最好是[AutoModelForSequenceClassification](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForSequenceClassification)。
 
 args ([experimental.cpo.CPOConfig](/docs/trl/v1.20.0/en/cpo_trainer#trl.experimental.cpo.CPOConfig)) ：用于训练的 CPO 配置参数。
 
@@ -108,7 +108,7 @@ train_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_
 
 eval_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset), *可选*) ：用于评估的数据集。
 
-处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)，[BaseImageProcessor](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/image_processor#transformers.BaseImageProcessor)，[FeatureExtractionMixin](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/feature_extractor#transformers.FeatureExtractionMixin)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：用于处理数据的处理类。如果提供，将用于自动处理模型的输入，并将与模型一起保存，以便更轻松地重新运行中断的训练或重用微调后的模型。
+处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)，[BaseImageProcessor](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/image_processor#transformers.BaseImageProcessor)，[FeatureExtractionMixin](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/feature_extractor#transformers.FeatureExtractionMixin)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：用于处理数据的处理类。如果提供，将用于自动处理模型的输入，并将与模型一起保存，以便更轻松地重新运行中断的训练或重用微调后的模型。
 
 model_init (`Callable[[], transformers.PreTrainedModel]`, *可选*) ：用于训练的模型初始值设定项。如果未指定 None，则将使用默认模型初始值设定项。
 
@@ -148,7 +148,7 @@ ignore_keys_for_eval (`list[str]`, *可选*) ：模型输出中的键列表（�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -160,7 +160,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -213,20 +213,20 @@ generate_during_eval（`bool`，*可选*，默认为`False`）：如果`True`，
 
 model_init_kwargs (`dict[str, Any]`, *可选*) ：从字符串实例化模型时传递给`AutoModelForCausalLM.from_pretrained`的关键字参数。加载处理类时也会使用`revision`值。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)。
 
 dataset_num_proc (`int`, *可选*) ：用于处理数据集的进程数。
 
 [experimental.cpo.CPOTrainer](/docs/trl/v1.20.0/en/cpo_trainer#trl.experimental.cpo.CPOTrainer) 的配置类。
 
 此类仅包含特定于 CPO 培训的参数。有关训练参数的完整列表，
-请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)文档。请注意，此类中的默认值可能
-与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)中的不同。
+请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)文档。请注意，此类中的默认值可能
+与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)中的不同。
 
-使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以把这个类变成
+使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以把这个类变成
 [argparse](https://docs.python.org/3/library/argparse#module-argparse) 可以在上指定的参数
 命令行。> [!注意]
-> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)不同：
+> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)不同：
 > - `logging_steps`：默认为`10`，而不是`500`。
 > - `gradient_checkpointing`：默认为`True`，而不是`False`。
 > - `bf16`：如果未设置`fp16`，则默认为`True`，而不是`False`。
@@ -257,7 +257,7 @@ GKD 的关键方面是：1. 它通过在其自生成的输出序列上训练学�
 * `beta`：控制广义 Jensen-Shannon 散度中的插值。  当`beta=0.0`时，损失近似于正向KL散度，而对于`beta=1.0`，损失近似于反向KL散度。对于 [0, 1] 之间的值，它会在两者之间进行插值。作者发现，在政策数据（高`lmbda`）表现更好，并且最佳`beta`根据任务和评估方法而变化。
 
 > [!警告]
-> 训练[Gemma models](https://huggingface.co/models?other=gemma2)时确保`attn_implementation="kernels-community/flash-attn2"`。否则，由于该架构采用的[soft capping technique](https://huggingface.co/blog/gemma2#soft-capping-and-attention-implementations)，您将在 logits 中遇到 NaN。
+> 训练[Gemma models](https://huggingface.co/models?other=gemma2)时确保`attn_implementation="kernels-community/flash-attn2"`。否则，由于该架构采用 [soft capping technique](https://huggingface.co/blog/gemma2#soft-capping-and-attention-implementations)，您将在 logits 中遇到 NaN。
 
 基本API如下：
 
@@ -328,9 +328,9 @@ trl.experimental.gkd.GKDTrainer(model: typing.Union[transformers.modeling_utils.
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) 或 `torch.nn.Module` 或 `str`, *可选*) ：要训练的模型，或要从预训练模型实例化的模型的字符串标识符。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel) 或 `torch.nn.Module` 或 `str`, *可选*) ：要训练的模型，或要从预训练模型实例化的模型的字符串标识符。
 
-Teacher_model（[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)或`torch.nn.Module`或`str`，*可选*）：用于知识蒸馏的教师模型，或从预训练模型实例化的模型的字符串标识符。
+Teacher_model（[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)或`torch.nn.Module`或`str`，*可选*）：用于知识蒸馏的教师模型，或从预训练模型实例化的模型的字符串标识符。
 
 args ([experimental.gkd.GKDConfig](/docs/trl/v1.20.0/en/gkd_trainer#trl.experimental.gkd.GKDConfig), *可选*) ：训练参数。data_collat​​or (`DataCollator`，*可选*)：用于对数据集中的样本进行批处理的数据整理器。它默认为使用 `processing_class` 的 `experimental.utils.DataCollatorForChatML`。
 
@@ -338,11 +338,11 @@ train_dataset ([Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_
 
 eval_dataset（[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset)或[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset)的`dict`，*可选*）：用于评估的数据集。
 
-处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)，[BaseImageProcessor](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/image_processor#transformers.BaseImageProcessor)，[FeatureExtractionMixin](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/feature_extractor#transformers.FeatureExtractionMixin)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：处理数据的类。
+处理类（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)，[BaseImageProcessor](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/image_processor#transformers.BaseImageProcessor)，[FeatureExtractionMixin](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/feature_extractor#transformers.FeatureExtractionMixin)或[ProcessorMixin](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/processors#transformers.ProcessorMixin)，*可选*）：处理数据的类。
 
-compute_metrics (`Callable`, *可选*) ：计算评估指标的函数。必须接受一个 [EvalPrediction](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.EvalPrediction) 并返回一个浮动字典字符串。
+compute_metrics (`Callable`, *可选*) ：计算评估指标的函数。必须接受一个 [EvalPrediction](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.EvalPrediction) 并返回一个浮动字典字符串。
 
-回调（`list` of [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)，*可选*）：训练期间使用的回调。
+回调（`list` of [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)，*可选*）：训练期间使用的回调。
 
 优化器（`torch.optim.Optimizer`和`torch.optim.lr_scheduler.LambdaLR`的`tuple`，*可选*，默认为`(None, None)`）：包含用于训练的优化器和学习率调度器的元组。
 
@@ -383,7 +383,7 @@ ignore_keys_for_eval (`list[str]`, *可选*) ：模型输出中的键列表（�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)将保存模型，以便您可以使用`from_pretrained()`重新加载它。
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
 只会从主进程中保存。
 
@@ -393,7 +393,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -443,7 +443,7 @@ disable_dropout (`bool`, *可选*, 默认为`True`) : 是否禁用模型中的dr
 [experimental.gkd.GKDTrainer](/docs/trl/v1.20.0/en/gkd_trainer#trl.experimental.gkd.GKDTrainer)的配置类。
 
 该类仅包含特定于 GKD 训练的参数。有关训练参数的完整列表，
-请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)和[SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig)文档。
+请参阅[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)和[SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig)文档。
 
 ### GMPO
 https://huggingface.co/docs/trl/v1.20.0/gmpo.md

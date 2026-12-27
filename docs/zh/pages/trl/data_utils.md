@@ -245,9 +245,9 @@ trl.TrlParser(dataclass_types: typing.Union[trl.scripts._hf_argparser.DataClassT
 
 dataclass_types (`DataClassType | Iterable[DataClassType]`, *可选*) ：用于参数解析的数据类类型。
 
-- ****kwargs** ：传递给 [transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser) 构造函数的附加关键字参数。
+- ****kwargs** ：传递给 [transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.HfArgumentParser) 构造函数的附加关键字参数。
 
-[transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser) 的子类，设计用于解析具有数据类支持的命令行参数
+[transformers.HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.HfArgumentParser) 的子类，设计用于解析具有数据类支持的命令行参数
 配置，同时还支持配置文件加载和环境变量管理。
 
 示例：
@@ -294,7 +294,7 @@ parse_args_and_config(args: collections.abc.Iterable[str] | None = None, return_
 
 将命令行参数和配置文件解析为指定数据类类型的实例。
 
-该方法包装[transformers.HfArgumentParser.parse_args_into_dataclasses](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser.parse_args_into_dataclasses)并解析配置文件
+该方法包装[transformers.HfArgumentParser.parse_args_into_dataclasses](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.HfArgumentParser.parse_args_into_dataclasses)并解析配置文件
 用 `--config` 标志指定。配置文件（YAML 格式）提供了替换
 数据类中的默认值。命令行参数可以覆盖配置文件设置的值。的
 方法还设置配置文件的 `env` 字段中指定的任何环境变量。
@@ -320,7 +320,7 @@ args_filename ：如果不是 None，将使用此文件而不是上一个参数�
 **返回：** `Tuple consisting of`
 
 - 数据类实例的顺序与传递给initializer.abspath的顺序相同
-- 如果适用，将更多（非数据类支持的）参数添加到解析器的附加命名空间
+- 如果适用，将更多（非数据类支持的）参数的附加命名空间添加到解析器
   初始化后。
 - 剩余参数字符串的潜在列表。 （与 argparse.ArgumentParser.parse_known_args 相同）
 
@@ -425,7 +425,7 @@ Streaming (`bool`，*可选*，默认为`False`)：是否流式传输数据集�
 
 混合数据集的配置类。
 
-使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以将这个类变成
+使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以将这个类变成
 [argparse](https://docs.python.org/3/library/argparse#module-argparse) 可以在
 命令行。
 

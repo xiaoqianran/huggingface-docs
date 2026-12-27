@@ -57,7 +57,7 @@ CUDA_VISIBLE_DEVICES=1 python train_async_grpo.py
 
 - 生成始终在单独的 vLLM 服务器上运行，以 `vllm serve` 开头。没有共置模式。
 - 数据集的提示必须采用[conversational](dataset_formats#conversational)格式。对于`environment_factory`，数据集可能没有`prompt`列，而`reset()`提供了它。
-- 奖励函数必须是 Python 可调用函数。不支持以模型 ID 或 [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel) 形式给出的奖励模型，请参阅 [Using a custom reward function](#using-a-custom-reward-function)。
+- 奖励函数必须是 Python 可调用函数。不支持以模型 ID 或 [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel) 形式给出的奖励模型，请参阅 [Using a custom reward function](#using-a-custom-reward-function)。
 - 训练师需要`transformers>=5.2.0`。
 - 分片训练使用 FSDP2。不支持 DeepSpeed，也不支持上下文和序列并行（`cp_size > 1` 或 `parallelism_config` 中的 `sp_size > 1`）。
 - 不支持`use_liger_kernel=True`。
@@ -69,7 +69,7 @@ CUDA_VISIBLE_DEVICES=1 python train_async_grpo.py
 
 ## 深入研究异步 GRPO 方法
 
-在[GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer)中，生成和训练是连续的：生成批次，计算损失，更新权重，重复。即使在[colocate mode](grpo_trainer#option-1-colocate-mode)中，一个阶段也必须在另一阶段开始之前完成。在[AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer)中，部署工作人员在后台进程中生成完成情况并对其进行评分，同时训练循环计算损失并更新模型。要理解它是如何工作的，它可以分为三个主要步骤：**生成完成**、**计算优势**和**计算损失**。没有参考模型，因此没有 KL 散度项（GRPO 的默认值，`beta=0.0`）。
+在[GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer)中，生成和训练是连续的：生成批次，计算损失，更新权重，重复。即使在 [colocate mode](grpo_trainer#option-1-colocate-mode) 中，一个阶段也必须在另一阶段开始之前完成。在[AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer)中，部署工作人员在后台进程中生成完成情况并对其进行评分，同时训练循环计算损失并更新模型。要理解它是如何工作的，它可以分为三个主要步骤：**生成完成**、**计算优势**和**计算损失**。没有参考模型，因此没有 KL 散度项（GRPO 的默认值，`beta=0.0`）。
 
 ### 生成补全部署工作人员最多可向 vLLM 服务器发送 `max_concurrent_rollouts` 请求。对于每个提示，它都会生成一组 \\( G \\) 完成项 (`num_generations`)，并且一旦整个组完成，就对其进行评分并计算其优势。生成的训练样本进入队列，训练循环从中提取。仅当比训练提前`max_staleness`步时，生成才会等待（请参阅[Concurrency](#concurrency)），并且训练步骤仅在队列为空时等待。
 
@@ -86,7 +86,7 @@ CUDA_VISIBLE_DEVICES=1 python train_async_grpo.py
 
 对于组中的每个 \\( G \\) 次完成，奖励是每个奖励函数的奖励之和。优势在组内标准化，如 GRPO 中：
 
-$$\hat{A}_{i,t} = \frac{r_i - \text{mean}(\mathbf{r})}{\text{std}(\mathbf{r})}$$没有 `scale_rewards` 选项：优势总是按组的标准差来衡量。每个奖励函数返回 `None` 的完成被排除在组的平均值和标准差之外，并且获得的优势为零。
+$$\hat{A}_{i,t} = \frac{r_i - \text{mean}(\mathbf{r})}{\text{std}(\mathbf{r})}$$没有 `scale_rewards` 选项：优势始终按群体的标准差来衡量。每个奖励函数返回 `None` 的完成被排除在组的平均值和标准差之外，并且获得的优势为零。
 
 奖励全部相等的组将被丢弃：默认优势在任何地方都为零，因此对其进行训练将花费向前和向后传递并且不会移动任何东西。此类组的分数记录为 `frac_zero_std_groups`。该步骤是从保留的组中填充的，因此许多丢弃的组意味着每一步有更多的生成。掉落的组仍然计入纪元，这会在提示中保留一次。
 
@@ -216,7 +216,7 @@ While training, we record the following metrics:
 - `batch/row_imbalance`：最昂贵行的注意力成本与平均关注成本的比率。成本最高的行的进程以梯度全归约方式停止其他进程； `1.0`是完美的平衡。
 - `batch/packing_ratio`：每个转发令牌打包之前的令牌数量：打包缩小转发的因子，当没有任何共享时，`1.0`。
 - `batch/pad_frac`：为使行长度相同而添加的填充部分。它只需要传输费用，在转发之前将其删除。
-- `batch/dropped_oversize_count`：超过`token_budget`而被丢弃的样本数量。
+- `batch/dropped_oversize_count`：超过`token_budget`而丢弃的样本数。
 
 ### 性能指标- `perf/step_s`：一个步骤的wall time，包括优化器、权重同步和等待样本的时间。
 - `perf/fwd_bwd_s`、`perf/fwd_s`：一步向前和向后传递以及单独向前传递所花费的时间。
@@ -245,7 +245,7 @@ VLLM_SERVER_DEV_MODE=1 VLLM_V1_OUTPUT_PROC_CHUNK_SIZE=1 vllm serve <model_name> 
 - `--api-server-count 8` 保留得分居中请求便宜的最高对数概率（请参阅下面的警告）。- `--max-model-len` 是您期望的最大总序列长度（提示和完成）。较低的值会减少服务器上的 GPU 内存使用量，从而为 KV 缓存释放更多内存并提高吞吐量。一个好的起点是提示长度加上配置中的`max_completion_length`。使用工具时，每回合加起来就是 `max_completion_length` 代币加上工具结果，因此将其设置为您期望的最长对话。如果回合的提示加上`max_completion_length`长于`--max-model-len`，则服务器拒绝请求，并且运行因服务器错误而停止。使用`top_k`或`top_p`，服务器会在到达`--max-model-len`时停止该回合，并且仅拒绝已经那么长的提示。这也是默认的`token_budget`。
 
 有些模型拥有很大的权重，训练永远不会改变，例如 Qwen4 的 41 GB n-gram 表。使用 `--sleep-preserve-parameter-names '<pattern>'`（vLLM 0.32 或更高版本）启动服务器，它会保留自己的名称匹配的权重副本，然后训练器将其从每个权重同步中删除。 vLLM 将模式与其权重名称进行匹配，并将训练器与检查点的名称进行匹配，因此请选择与两者都匹配的一个，例如 Qwen4 的 `'*.ple_embedding.*'`。在 Qwen4-35B-A3B 上，权重同步时间从 22.6 秒缩短到 1.75 秒。> [!警告]
-> 确保服务器使用与训练器不同的 GPU，否则您可能会遇到 NCCL 错误。您可以通过 `CUDA_VISIBLE_DEVICES` 环境变量指定要使用的 GPU。
+> 确保服务器使用与训练器不同的 GPU，否则可能会遇到 NCCL 错误。您可以通过 `CUDA_VISIBLE_DEVICES` 环境变量指定要使用的 GPU。
 
 > [!警告]
 > 序列化最高日志概率是 vLLM 的 API 服务器中的 CPU 工作，并且使用其默认的单个 API 服务器 `num_sampler_logprobs=8` 将生成吞吐量减半。在 vLLM 0.32 或更高版本上使用 `--api-server-count 8` 启动服务器：在具有 1.5B 至 7B 模型的一台 H100 上测量，前 8 个对数概率的成本低于生成吞吐量的 3%。在 vLLM 0.31 上，相同的标志仍然会留下 20% 到 40% 的损失，由 [vllm-project/vllm#58181](https://github.com/vllm-project/vllm/pull/58181) 修复上游。> [!警告]
@@ -283,29 +283,29 @@ training_args = AsyncGRPOConfig(
 - `rollout/backpressure_s`：一代人等待了多长时间，因为它比训练提前了`max_staleness`步。最后两张是镜像。与队列大小一起阅读，它们会告诉您哪一侧是瓶颈：
 
 - 队列接近空，`perf/rollout_wait_s`高：**世代限制**。训练师正在挨饿；查看 `rollout/generated_tokens_per_s`、`rollout/concurrency` 和 `rollout/score_queue_size`。
-- 队列持有约 `max_staleness` 步的代币，`rollout/backpressure_s` 高：**受训练者限制**。生成受到阻碍，`sample/staleness_mean`位于其边界附近。
+- 队列持有大约 `max_staleness` 步的代币，`rollout/backpressure_s` 高：**受训练者限制**。生成受到阻碍，`sample/staleness_mean`位于其边界附近。
 - 都高：`max_staleness` 限制本身太紧。在样品到达队列之前，飞行中的部署就将其填满，因此培训师会在生成被阻止的同时等待。提高`max_staleness`。
 - 均接近于零：平衡。
 
 ### 饱和度和重复项
 
 该策略从一个组的推出之间的差异中学习：每个优势都是针对该组的平均奖励。当一个组的每次推出都获得相同的奖励时，它们都获得零优势，因此该组被丢弃（参见[Logged metrics](#logged-metrics)）并且不会向策略传授任何内容。随着运行的饱和，越来越多的组最终会出现这样的情况，要么是因为每次部署都解决了提示问题，要么因为没有一个解决了问题。四个指标可以区分这些情况，每个指标都回答自己的问题，因此您可以直接从图表中阅读它们：|公制|问题|
-| --- | --- |
+| ---| ---|
 | `frac_zero_std_groups` |有多少群体没有信号？
 | `reward_zero_std_groups` |这些群体陷入困境的地方是：他们的平均奖励。对于 0/1 奖励，它是每次推出通过的奖励所占的份额，因此 0.9 意味着几乎所有奖励都已解决，0.1 意味着几乎所有奖励每次推出都失败 |
 | `reward` |该策略对每个评分组（包括掉线组）的效果如何？
-| `completions/duplicate_frac` |对于相同的提示，采样是否仍会提供不同的推出 |
+| `completions/duplicate_frac` |采样是否仍然为相同的提示提供不同的推出 |
 
 根据您的奖励范围，一起阅读前三部分：| `frac_zero_std_groups` | `reward_zero_std_groups` | `reward` |诊断 |做什么|
-| --- | --- | --- | --- | --- |
+| ---| ---| ---| ---| ---|
 |低|任何（对少数群体有噪音）|任何| **健康**：大多数群体产生梯度 |什么都没有|
 |攀登|接近该范围的顶部|攀登| **在顶部饱和**：对于策略来说，提示变得太容易了，这就是成功运行通常的结束方式 |停止运行，或转向更难的提示 |
 |高|接近该范围的底部|低而平坦| **卡在底部**：提示太难，或者奖励功能从来不给积分 |首先检查`completions/clipped_ratio`，因为补全在其答案得分为 0 之前就被切断，然后读取一些补全以检查奖励函数是否解析它们 |
 |攀登|坠落|坠落| **回归**：过去通过的小组现在一起失败 |检查 `completions/duplicate_frac` 和 `entropy` 是否塌陷 |
-|高|在中间|任何| **混合**：奖励为 0/1，有些提示太简单，有些提示太难。通过部分学分奖励，小组也可以陷入相同的部分分数 |阅读发布 |`completions/duplicate_frac` 是在所有轮次中重复早期推出其组代币以代币的推出份额。相同的推出会获得相同的奖励，因此重复也会推高`frac_zero_std_groups`。
+|高|在中间|任何| **混合**：奖励为 0/1，有些提示太简单，有些提示太难。通过部分学分奖励，小组也可以陷入相同的部分分数|阅读发布 |`completions/duplicate_frac` 是在所有轮次中重复早期推出其组代币以代币的推出份额。相同的推出会获得相同的奖励，因此重复也会推高`frac_zero_std_groups`。
 
 | `completions/duplicate_frac` |诊断 |
-| --- | --- |
+| ---| ---|
 |接近 0，对于完成时间短到足以偶然重复的任务有一个较小的基线 | **健康**：组的推出是独立采样的 |
 |跳转至`(num_generations - 1) / num_generations` | **采样不再是随机的**：每个组都作为一次部署的副本返回。例如，温度为 0，或数据并行 vLLM 引擎解码相同的文本，因为它们共享采样种子（工作器在每个请求中发送一个唯一的种子以防止出现这种情况）|
 |缓慢爬升，`entropy` 下降 | **崩溃**：该策略正在收敛为每个提示的一个答案 |
@@ -338,7 +338,7 @@ training_args = AsyncGRPOConfig(
 ```
 
 一些后果：- **任何公共前缀都是共享的**：提示的推出，以及跨提示的公共系统提示或工具架构。示例将转到已保存其组的行，其提示已在该行。当该行已满时，如果进程仍然有空行，或者如果没有提升加载最多的行（这会设置微批次的时间），则样本将转到另一行；否则微批次将关闭。
-- **没有共享的内容是普通包装**：每个样本都是它自己的段，这是普通的无填充包装。
+- **没有共享的内容是普通包装**：每个样本都是其自己的段，这是普通的无填充包装。
 - **仅 K/V 被重复**：每个后代片段收集一次共享前缀，这大约是解包训练所容纳的内容，并且具有分组查询注意力的小内容。
 - **支持门控 DeltaNet 混合**（Qwen3.5、Qwen3.6、Qwen3-Next，...）：它们的卷积读取每个令牌自己的前辈，并且它们的分块增量规则从其父级的最终状态开始每个段。
 - **支持 Mamba2 混合体**（Nemotron-H、Nemotron 3）：与门控 DeltaNet 一样，它们的卷积读取每个标记自己的前身，并且它们的分块扫描从其父级的最终状态开始每个段。- **支持 LFM2**：它的短卷积读取每个标记自己的前身。
@@ -668,11 +668,11 @@ class CurriculumTrainer(AsyncGRPOTrainer):
 
 举一个更大的例子，[⟦T397⟧](https://github.com/huggingface/trl/tree/main/examples/async_grpo_s3_aggregation)训练一个多智能体团队：它的`generate_one`运行整个团队的episode（多个智能体通过`generate_one_turn`进行采样并互相发送消息）作为一次部署，并且它的`compute_advantages`和`compute_loss`使每个团队在损失中同等计算。奖励在`reward_funcs`、定义`get_reward`的环境以及`reward`（自定义`generate_one`在其[Rollout](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.trainer.async_grpo_trainer.Rollout)上设置）上求和：与法官评分、通过异步奖励函数或在`generate_one`内评分。 `compute_advantages` 为每个组运行，包括因所有得分奖励相等而被丢弃的组；下降看的是奖励，而不是优势。该循环是在生成的进程中构建的，因此在模块级别定义子类并将训练代码保留在`if __name__ == "__main__":`下。在`setup`中创建客户端，它在循环的事件循环上运行，而不是覆盖`__init__`。 `filter_prompt` 拒绝的提示将在该时期被跳过并计入该时期，就像删除的组一样。如果它拒绝一个纪元的每个提示，则会引发循环。
 
-### 从检查点恢复基础[Trainer](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer)通过跳过并重播它已经训练过的批次来恢复，这不适用于实时推出队列，因此`ignore_data_skip`始终是`True`。相反，尚未训练的第一个提示的索引会保存到每个检查点旁边的`rollout_state.json`，并在恢复时恢复，因此工作人员快进到该提示而无需重放样本。这是“训练过的”位置，而不是生成器的位置：工作线程按照推出队列深度提前运行，并且在运行结束时这些缓冲的样本会丢失，因此从生成器的位置恢复将跳过已生成但从未训练过的提示。流数据集 ([IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)) 无法重新定位，因此其工作线程会从恢复时的第一个提示重新启动。
+### 从检查点恢复基础[Trainer](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.Trainer)通过跳过并重播它已经训练过的批次来恢复，这不适用于实时推出队列，因此`ignore_data_skip`始终是`True`。相反，尚未训练的第一个提示的索引会保存到每个检查点旁边的`rollout_state.json`，并在恢复时恢复，因此工作人员快进到该提示而无需重放样本。这是“训练过的”位置，而不是生成器的位置：工作线程按照推出队列深度提前运行，并且在运行结束时这些缓冲的样本会丢失，因此从生成器的位置恢复将跳过已生成但从未训练过的提示。流数据集 ([IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)) 无法重新定位，因此其工作线程会从恢复时的第一个提示重新启动。
 
 ## 代理培训
 
-异步GRPO支持**代理训练**：模型在生成过程中调用工具并从结果中学习。- **工具**是暴露给模型的普通 Python 函数（同步或异步）。使用 `tools` 进行无状态调用（计算器、网络搜索）。
+异步 GRPO 支持 **代理训练**：模型在生成过程中调用工具并从结果中学习。- **工具**是暴露给模型的普通 Python 函数（同步或异步）。使用 `tools` 进行无状态调用（计算器、网络搜索）。
 - **环境**是更通用的形式：每次部署时新鲜构建的有状态对象，其公共方法作为工具公开，加上一个`reset`生命周期挂钩和一个可选的`get_reward`，让它拥有奖励。当您需要每次部署状态、重置挂钩或环境拥有的奖励时，请使用`environment_factory`。
 
 它们组成 — 您可以将独立的 `tools` 与 `environment_factory` 一起传递。
@@ -740,7 +740,7 @@ trainer = AsyncGRPOTrainer(
 您还可以通过`environment_factory`提供工具。在此模式下，[AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer) 每次部署都会创建一个环境实例，并将环境的公共方法公开为工具。> [!注意]
 > 训练器为每次运行的部署保留一个环境实例，并在部署之间重复使用，因此一次最多存在 `max_concurrent_rollouts` 实例。如果每个实例在远程环境服务器上打开一个会话（如[OpenEnv](openenv)），则该服务器必须接受那么多并发会话。参见[Server concurrency](openenv#server-concurrency)。
 
-当您使用`environment_factory`时，环境拥有数据：没有外部`train_dataset`。每次推出时，`reset()`都会生成任务——从环境所拥有的语料库中进行自我采样，或按程序生成状态——并返回提示。 `max_steps` 设置训练长度。以下是对目标进行自采样并公开 `increment` 方法（作为工具公开）的环境的最小示例。
+当您使用`environment_factory`时，环境拥有数据：没有外部`train_dataset`。每次推出时，`reset()`都会生成任务——从环境所拥有的语料库中进行自我采样，或者按程序生成状态——并返回提示。 `max_steps` 设置训练长度。以下是对目标进行自采样并公开 `increment` 方法（作为工具公开）的环境的最小示例。
 
 ```python
 import random
@@ -920,15 +920,15 @@ trl.AsyncGRPOTrainer(model: str | PreTrainedModel, reward_funcs: collections.abc
 
 [Source](https://github.com/huggingface/trl/blob/v1.20.0/trl/trainer/async_grpo_trainer.py#L3004)
 
-**参数：**model (`str` 或 [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)) ：要训练的模型。可以是： - 字符串，即在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。该模型加载了其配置中声明的架构：[AutoModelForImageTextToText](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForImageTextToText)用于视觉语言检查点（其视觉塔已加载但冻结，请参阅[Training Vision Language Models](async_grpo_trainer#training-vision-language-models)），[AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM)否则。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)对象。其注意力实现切换到训练器的树注意力后端进行打包训练。  配置中的模型名称用于标识 vLLM 服务器上用于生成的模型。reward_funcs (`RewardFunc | list[RewardFunc]`, *可选*) ：用于计算奖励的奖励函数。为了计算奖励，我们使用提示和完成来调用所有奖励函数，并对奖励进行求和。当环境通过`environment_factory`提供奖励时可以省略（见下文）。可以是： - 单个奖励函数：该函数提供提示和生成的完成，以及数据集中的任何其他列。它应该返回奖励列表。奖励函数可以是同步的，也可以是异步的，当奖励不适用于这些样本时，也可以返回`None`。这对于多任务训练非常有用，其中不同的奖励函数适用于不同类型的样本。当奖励函数为样本返回 `None` 时，该奖励函数将从该样本的奖励计算中排除。欲了解更多详情，请参阅[Using a custom reward function](#using-a-custom-reward-function)。 - 奖励函数列表，其中每一项都是如上所述的奖励函数。所有功能的奖励相加。  与[GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer)不同，奖励是在生成的子进程中计算的，因此每个奖励函数（以及`tools`和`environment_factory`）必须是可挑选的：使用模块级函数`functools.partial`，或者一个可调用的类实例——lambda 和闭包将在启动时失败。工具注册在其`__name__`下，因此它们必须是模块级函数。子进程也使用 `CUDA_VISIBLE_DEVICES=""` 运行，因此 GPU 支持的奖励模型在 CPU 上运行（速度较慢），而不是在训练器的 GPU 上运行。
+**参数：**model (`str` 或 [PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)) ：要训练的模型。可以是： - 字符串，即在 Huggingface.co 上的模型存储库中托管的预训练模型的 *模型 ID*，或者是包含使用 [save_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel.save_pretrained) 保存的模型权重的 *目录* 的路径，例如 `'./my_model_directory/'`。该模型加载了其配置中声明的架构：[AutoModelForImageTextToText](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForImageTextToText)用于视觉语言检查点（其视觉塔已加载但冻结，请参阅[Training Vision Language Models](async_grpo_trainer#training-vision-language-models)），[AutoModelForCausalLM](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM)否则。 - 一个[PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)对象。其注意力实现切换到训练器的树注意力后端进行打包训练。  配置中的模型名称用于标识 vLLM 服务器上用于生成的模型。reward_funcs (`RewardFunc | list[RewardFunc]`, *可选*) ：用于计算奖励的奖励函数。为了计算奖励，我们使用提示和完成来调用所有奖励函数，并对奖励进行求和。当环境通过`environment_factory`提供奖励时可以省略（见下文）。 Can be either:  - A single reward function: The function is provided with the prompts and the generated completions, plus any additional columns in the dataset.它应该返回奖励列表。奖励函数可以是同步的，也可以是异步的，当奖励不适用于这些样本时，也可以返回`None`。这对于多任务训练非常有用，其中不同的奖励函数适用于不同类型的样本。当奖励函数为样本返回 `None` 时，该奖励函数将从该样本的奖励计算中排除。欲了解更多详情，请参阅[Using a custom reward function](#using-a-custom-reward-function)。 - 奖励函数列表，其中每一项都是如上所述的奖励函数。所有功能的奖励相加。  Unlike [GRPOTrainer](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOTrainer), rewards are computed in a spawned child process, so each reward function (along with `tools` and `environment_factory`) must be picklable: use a module-level function, `functools.partial`,或者一个可调用的类实例——lambda 和闭包将在启动时失败。工具注册在其`__name__`下，因此它们必须是模块级函数。子进程也使用 `CUDA_VISIBLE_DEVICES=""` 运行，因此 GPU 支持的奖励模型在 CPU 上运行（速度较慢），而不是在训练器的 GPU 上运行。
 
 args（[AsyncGRPOConfig](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOConfig)，*可选*）：此训练器的配置。如果`None`，则使用默认配置。
 
 train_dataset（[Dataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.Dataset)或[IterableDataset](https://huggingface.co/docs/datasets/v5.2.0/en/package_reference/main_classes#datasets.IterableDataset)，*可选*）：用于训练的数据集。它必须包含列 `"prompt"`。数据集中的任何其他列都将被忽略。样本必须采用 [conversational](dataset_formats#conversational) 格式：每个样本包含结构化消息（例如角色和内容）。  仅当提供 `environment_factory` 并且环境拥有（或按程序生成）数据时才可以省略，并从其 `reset()` 方法返回提示。在这种情况下，必须设置`max_steps`来定义训练长度。
 
-processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *可选*) ：用于处理数据的处理类。填充边必须设置为“左”。如果`None`，则从具有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)的模型名称加载处理类。必须设置填充令牌`tokenizer.pad_token`。如果处理类没有设置填充标记，则将使用`tokenizer.eos_token`作为默认值。回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表。将它们添加到[here](https://huggingface.co/docs/transformers/main_classes/callback)中详细说明的默认回调列表中。  如果您想删除使用的默认回调之一，请使用 [remove_callback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.Trainer.remove_callback) 方法。
+processing_class ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase), *可选*) ：用于处理数据的处理类。填充边必须设置为“左”。如果`None`，则从具有[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)的模型名称加载处理类。必须设置填充令牌`tokenizer.pad_token`。如果处理类没有设置填充标记，则将使用`tokenizer.eos_token`作为默认值。回调（[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)列表，*可选*）：用于自定义训练循环的回调列表。将它们添加到[here](https://huggingface.co/docs/transformers/main_classes/callback)中详细说明的默认回调列表中。  如果您想删除使用的默认回调之一，请使用 [remove_callback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.Trainer.remove_callback) 方法。
 
-优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。将默认为模型上的 `AdamW` 实例以及由 `args` 控制的 [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) 给出的调度程序。
+优化器（`tuple[torch.optim.Optimizer | None, torch.optim.lr_scheduler.LambdaLR | None]`，*可选*，默认为`(None, None)`）：包含要使用的优化器和调度器的元组。将默认为模型上的 `AdamW` 实例以及由 `args` 控制的 [get_linear_schedule_with_warmup](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/optimizer_schedules#transformers.get_linear_schedule_with_warmup) 给出的调度程序。
 
 peft_config ([PeftConfig](https://huggingface.co/docs/peft/v0.22.0/en/package_reference/config#peft.PeftConfig), *可选*) ：用于包装模型的 PEFT 配置。如果`None`，则模型未包装。当 vLLM 服务器使用`--enable-lora`启动时，LoRA 适配器会作为适配器而不是合并权重同步到它；请参阅 AsyncGRPO 文档的 LoRA 部分。工具（`Callable`列表，*可选*）：模型在生成过程中可以调用的可调用工具函数（同步或异步）列表。每个工具都应该是一个标准的 Python 函数，具有正确类型提示的参数和返回值，以及描述其用途、参数和返回值的 Google 风格的文档字符串。有关更多详细信息，请参阅：https://huggingface.co/docs/transformers/en/chat_extras#passing-tools。该模型使用函数的名称、类型提示和文档字符串来确定如何调用它。确保模型的聊天模板支持工具使用，并且已针对工具调用进行了微调。environment_factory (`EnvironmentFactory` 或 `dict[str, EnvironmentFactory]`, *可选*) ：创建并返回环境实例的可调用对象，或将环境名称映射到此类可调用对象的字典。环境类应该定义可以在生成过程中作为工具调用的方法。每种方法应符合上述`tools`相同的要求。环境还必须实现一个可调用的 `reset` 方法，可用于重置各代之间的状态。 `reset` 方法应返回 `None` 或字符串：当它返回字符串时，该字符串会在生成之前附加到最后一条用户消息中。环境还可以定义一个不带参数并返回 `float` 的 `get_reward` 方法：当存在时，环境拥有奖励，并且每次完成的部署都会调用 `get_reward` 来根据环境的内部状态对其进行评分。它与 `reward_funcs` 一起充当额外的奖励源（权重为 1，记录在环境的类名称下），然后变得可选。  通过单个可调用，每个示例都使用相同的环境，每个部署都有一个实例，因此它们的交互保持隔离。对于字典，每个示例必须带有 `environment` 字段选择按名称指定其环境，并且只有该环境的工具会在其提示中公开 - 让单个运行混合任务（例如编码环境和游戏）。此功能是实验性的，可能随时更改或删除，恕不另行通知。
 
@@ -991,7 +991,7 @@ ignore_keys_for_eval (`list[str]`, *可选*) ：模型输出中的键列表（�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -1003,7 +1003,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -1036,9 +1036,9 @@ trl.AsyncGRPOConfig(output_dir: str | None = None, per_device_train_batch_size: 
 
 **控制模型的参数：**
 
-model_init_kwargs（`dict[str, Any]`或`str`，*可选*）：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，在从路径实例化模型时使用。加载处理类时也会使用`revision`值。dtype (`str`，*可选*，默认为`"float32"`)：加载模型的数据类型，`"auto"`，`"bfloat16"`，`"float16"`或`"float32"`之一。它默认为`"float32"`，因为该训练器测量的训练推理不匹配（[Defeating the Training-Inference Mismatch via FP16](https://huggingface.co/papers/2510.26788)）对训练器自身的精度很敏感。缩小端到端差距还需要以相同的数据类型 (`vllm serve --dtype`) 为 vLLM 服务器提供服务；火车启动时，不匹配会被记录为警告。 `model_init_kwargs` 中的`dtype` 优先。  这仅设置加载权重的数据类型。在具有混合精度的 FSDP 下（`bf16=True` 是默认值），在分片之前将每个可训练参数加速向上转换为 fp32，因此无论`dtype` 所说，主权重和优化器状态都是 fp32，而前向和后向运行在 bf16 或 fp16 中。然后检查点以混合精度数据类型写入，而不是以 fp32 写入。如果没有 FSDP，则不会有任何升级：`dtype="bfloat16"` 和 `bf16=True` 保持 bf16 权重和优化器状态，​​这是纯粹的 bf16 训练。
+model_init_kwargs（`dict[str, Any]`或`str`，*可选*）：[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)的关键字参数，在从路径实例化模型时使用。加载处理类时也会使用`revision`值。dtype (`str`，*可选*，默认为`"float32"`)：加载模型的数据类型，`"auto"`，`"bfloat16"`，`"float16"`或`"float32"`之一。它默认为`"float32"`，因为该训练器测量的训练推理不匹配（[Defeating the Training-Inference Mismatch via FP16](https://huggingface.co/papers/2510.26788)）对训练器自身的精度很敏感。缩小端到端差距还需要以相同的数据类型 (`vllm serve --dtype`) 为 vLLM 服务器提供服务；火车启动时，不匹配会被记录为警告。 `model_init_kwargs` 中的`dtype` 优先。  这仅设置加载权重的数据类型。在具有混合精度的 FSDP 下（`bf16=True` 是默认值），在分片之前将每个可训练参数加速向上转换为 fp32，因此无论`dtype` 所说，主权重和优化器状态都是 fp32，而前向和后向运行在 bf16 或 fp16 中。然后检查点以混合精度数据类型写入，而不是以 fp32 写入。如果没有 FSDP，则不会有任何升级：`dtype="bfloat16"` 和 `bf16=True` 保持 bf16 权重和优化器状态，​​这是纯粹的 bf16 训练。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)。router_aux_loss_coef（`float`，*可选*）：混合专家（MoE）模型的负载平衡辅助损失系数，添加到具有此权重的训练损失中。如果未设置，则使用模型配置声明的值。设置为`0.0`以禁用它。与非 MoE 型号一起使用时失败。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)。router_aux_loss_coef（`float`，*可选*）：混合专家（MoE）模型的负载平衡辅助损失系数，添加到具有此权重的训练损失中。如果未设置，则使用模型配置声明的值。设置为`0.0`以禁用它。与非 MoE 型号一起使用时失败。
 
 **控制生成的参数：**
 
@@ -1070,7 +1070,7 @@ vllm_importance_sampling_clip_min（`float`，*可选*，默认为`0.5`）：策
 
 vllm_importance_sampling_clip_max (`float`，*可选*，默认为`5.0`)：重要性比的上限C_max。num_sampler_logprobs（`int`，*可选*，默认为`8`）：vLLM 采样器为每个生成的标记请求的最高对数概率数，由分数居中使用。更多覆盖采样器的概率质量，但序列化成本更高；服务器的 `--max-logprobs` 对其进行限制。
 
-token_budget (`int`, *可选*) ：单行转发的最大代币数量（一个 DP 级别的转发）。 `TokenBudgetBatcher` 形成注意力成本平衡的微批次，其每行都保持在此预算范围内，从而独立于样本计数限制峰值内存（每行的样本数量变为动态）。预算限制了唯一的令牌而不是原始令牌，因此多个样本共享的令牌计数一次，并且它也限制了行的损失项。如果 `None`（默认），则将其设置为 vLLM 服务器的 `max_model_len`（在训练开始时查询）——提示上限 + 完成长度——因此任何推出样本都不会超出预算。长度超过 `token_budget` 的样本不适合任何行，并且会被删除并发出警告。
+token_budget (`int`, *可选*) ：单行转发的最大代币数量（一个 DP 级别的转发）。 `TokenBudgetBatcher` 形成注意力成本平衡的微批次，其每行都保持在此预算范围内，从而独立于样本计数限制峰值内存（每行的样本数量变为动态）。预算限制了唯一的令牌而不是原始令牌，因此多个样本共享的令牌计数一次，并且它也限制了行的损失项。如果 `None`（默认），则将其设置为 vLLM 服务器的 `max_model_len`（在训练开始时查询）——提示上限 + 完成长度——因此任何推出样本都不会超出预算。长度超过 `token_budget` 的样本不适合任何行，并会被删除并发出警告。
 
 **控制异步推出管道的参数：**max_concurrent_rollouts（`int`，*可选*，默认为`512`）：一次运行的最大推出数量。每个都拥有一个环境，可以运行同步工具调用，并保持与 vLLM 服务器的连接，因此将其设置为这些资源可以占用的资源。在其下方，正在运行的部署数量遵循 vLLM 服务器的 KV 缓存使用情况和`max_staleness`。
 
@@ -1087,11 +1087,11 @@ num_completions_to_print (`int`, *可选*) ：使用 `rich` 打印的完成数�
 [AsyncGRPOTrainer](/docs/trl/v1.20.0/en/async_grpo_trainer#trl.AsyncGRPOTrainer) 的配置类。
 
 此类仅包含特定于异步 GRPO 训练的参数。完整列表
-训练参数请参考[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)文档。注意默认值
-该类别中的内容可能与 [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments) 中的内容不同。
+训练参数请参考[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)文档。注意默认值
+该类别中的内容可能与 [TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments) 中的内容不同。
 
 > [!注意]
-> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)不同：
+> 这些参数的默认值与[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)不同：
 > - `logging_steps`：默认为`1`，而不是`500`。
 > - `gradient_checkpointing`：默认为`True`，而不是`False`。
 > - `bf16`：如果未设置`fp16`，则默认为`True`，而不是`False`。
@@ -1104,7 +1104,7 @@ num_completions_to_print (`int`, *可选*) ：使用 `rich` 打印的完成数�
 > 开始一个新行），因此每个时期的样本数以及优化器步骤数不是
 > 预先知道。结果是：
 > - `num_train_epochs` 通过对 *prompt* 数据集进行完整遍历来限制训练，计算为
-> 实际训练过的不同提示。这与叉子产生的行数无关，因此要求
+> 实际训练过的不同提示。这与叉子产生的行数无关，因此请求
 > N epoch 总是对数据进行 N 次训练。当`max_steps`未设置时，这是停止条件
 > 而`max_steps`只是一个安全上限。
 > - `max_steps`，如果显式设置 (`> 0`)，则接管作为停止条件（由优化器步骤限制，而不是
@@ -1170,7 +1170,7 @@ generate_one(prompt: list[dict[str, str]], tools: list[collections.abc.Callable]
 
 **参数：**
 
-提示（`list[dict[str, Any]]`）：提示信息。
+提示（`list[dict[str, Any]]`）：提示消息。
 
 工具 (`list[Callable]`) ：此部署可用的工具：训练器的`tools`，加上使用`environment_factory`时环境的公共方法。
 

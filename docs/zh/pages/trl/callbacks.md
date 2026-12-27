@@ -12,7 +12,7 @@ trl.RichProgressCallback()
 
 [Source](https://github.com/huggingface/trl/blob/v1.20.0/trl/trainer/callbacks.py#L157)
 
-使用 Rich 显示训练或评估进度的[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)。
+使用 Rich 显示训练或评估进度的[TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)。
 
 ## LogCompletionsCallback[[trl.LogCompletionsCallback]]
 
@@ -28,13 +28,13 @@ trl.LogCompletionsCallback(trainer: Trainer, generation_config: transformers.gen
 
 trainer (`Trainer`) ：回调将附加到的训练器。培训师的评估数据集必须包含一个`"prompt"`列，其中包含生成完成的提示。
 
-Generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationConfig), *可选*) ：用于生成完成的生成配置。
+Generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/text_generation#transformers.GenerationConfig), *可选*) ：用于生成完成的生成配置。
 
 num_prompts (`int`, *可选*) ：生成补全的提示数量。如果未提供，则默认为评估数据集中的示例数。
 
 freq (`int`, *可选*) ：记录完成的频率。如果未提供，则默认为训练师的`eval_steps`。
 
-一个 [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback) 将完成情况记录到权重和偏差和/或 Comet。
+一个 [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback) 将完成情况记录到权重和偏差和/或 Comet。
 
 用途：
 ```python
@@ -67,7 +67,7 @@ update_after (`int`，*可选*，默认为`0`)：开始更新 BEMA 权重之前�
 
 device（`str`，*可选*，默认为`"cpu"`）：用于 BEMA 缓冲区的设备，例如`"cpu"` 或 `"cuda"`。请注意，在大多数情况下，该设备应该与用于训练的设备不同，以避免 OOM。
 
-实现 [BEMA](https://huggingface.co/papers/2508.00180) 的 [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)
+实现 [BEMA](https://huggingface.co/papers/2508.00180) 的 [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)
 （偏差校正指数移动平均线）由 [Adam Block](https://huggingface.co/abblock) 和 [Cyril
 Zhang](https://huggingface.co/cyrilzhang) 计算。代码来自 https://github.com/abblock/bema，并获得 MIT 许可。
 
@@ -121,13 +121,13 @@ project_name (`str`, *可选*) ：将记录数据的 Weave 项目的名称。如
 
 记分器（`dict[str, Callable]`，*可选*）：将记分器名称映射到记分器函数的字典。如果`None`，则在跟踪模式下运行（仅预测）。如果提供，则以评估模式运行（预测+分数+摘要）。记分器函数应具有签名：`scorer(prompt: str, completion: str) -> float | int`
 
-Generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/text_generation#transformers.GenerationConfig), *可选*) ：用于生成完成的生成配置。
+Generation_config ([GenerationConfig](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/text_generation#transformers.GenerationConfig), *可选*) ：用于生成完成的生成配置。
 
 num_prompts (`int`, *可选*) ：生成补全的提示数量。如果未提供，则默认为评估数据集中的示例数。dataset_name（`str`，*可选*，默认为`"eval_dataset"`）：Weave 中数据集元数据的名称。
 
 model_name (`str`, *可选*) ：Weave 中模型元数据的名称。如果未提供，则尝试从模型配置中提取。
 
-将跟踪和评估记录到 W&B Weave 的 [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/callback#transformers.TrainerCallback)。回调使用
+将跟踪和评估记录到 W&B Weave 的 [TrainerCallback](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/callback#transformers.TrainerCallback)。回调使用
 https://weave-docs.wandb.ai/guides/evaluation/evaluation_logger/ 在每次评估时记录跟踪和评估
 步骤。
 

@@ -69,7 +69,7 @@ resume_from_checkpoint（`str`或`bool`，*可选*）：如果是`str`，则为�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -81,7 +81,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -120,7 +120,7 @@ epsilon_high (`float`, *可选*) ：上限裁剪值，以对数空间表示。�
 
 [experimental.gmpo.GMPOTrainer](/docs/trl/v1.20.0/en/gmpo#trl.experimental.gmpo.GMPOTrainer) 的配置类别。[experimental.gmpo.GMPOConfig](/docs/trl/v1.20.0/en/gmpo#trl.experimental.gmpo.GMPOConfig)继承了[GRPOConfig](/docs/trl/v1.20.0/en/grpo_trainer#trl.GRPOConfig)的所有参数；它只是改变了意义并且
 剪切范围的默认值。在 GMPO 中，剪裁应用于每个令牌 *log* 重要性比率（即在 log
-空间）在取几何平均值之前，因此 `epsilon` 和 `epsilon_high` 以对数空间表示：
+空间）在取几何平均值之前，因此`epsilon`和`epsilon_high`以对数空间表示：
 有效比率削波范围为`(exp(-epsilon), exp(epsilon_high))`。 [GMPO
 paper](https://huggingface.co/papers/2507.20673) 建议比 GRPO/DAPO 明显更宽的范围，`(exp(-0.4)，
 exp(0.4))`，鼓励探索。

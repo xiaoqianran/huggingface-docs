@@ -42,7 +42,7 @@ trl.experimental.iw_opd.IWOPDTrainer(model: typing.Union[transformers.modeling_u
 重要性加权按策略蒸馏 (IW-OPD) 培训师。
 
 IW-OPD ([On the Position Bias of On-Policy Distillation](https://huggingface.co/papers/2606.22600)) 重新加权
-通过积累的师生前缀差异来采样令牌蒸馏信号，降低后面令牌的权重
+通过累积的师生前缀差异来采样令牌蒸馏信号，降低后面令牌的权重
 其监督已经脱离了分布。使用 *distillation_objective="iw_opd"* 选择它。> [!提示]
 > 该训练器是重构前 `DistillationTrainer` 的冻结快照，作为 IW-OPD 的家（a
 > 教师指导的策略梯度方法不适合稳定的、完整的词汇`DistillationTrainer`)。
@@ -81,7 +81,7 @@ Trial（`optuna.Trial`或`dict[str, Any]`，*可选*）：试运行或用于超�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -93,7 +93,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 
@@ -128,7 +128,7 @@ trl.experimental.iw_opd.IWOPDConfig(output_dir: str | None = None, per_device_tr
 
 model_init_kwargs (`dict[str, Any]`, *可选*) ：`AutoModelForCausalLM.from_pretrained`的关键字参数，当训练器的`model`参数以字符串形式提供时使用。加载处理类时也会使用`revision`值。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)，供学生和老师使用。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoTokenizer.from_pretrained)，供学生和老师使用。
 
 max_length（`int`或`None`，*可选*，默认为`1024`）：标记化和截断的最大总序列长度（提示+完成）。
 
@@ -206,10 +206,10 @@ num_completions_to_print（`int`或`None`，*可选*）：要打印的完成数�
 
 [experimental.iw_opd.IWOPDTrainer](/docs/trl/v1.20.0/en/iw_opd_trainer#trl.experimental.iw_opd.IWOPDTrainer) 的配置类。
 
-使用特定于知识蒸馏的参数扩展[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/trainer#transformers.TrainingArguments)。这个配置是
+使用特定于知识蒸馏的参数扩展[TrainingArguments](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/trainer#transformers.TrainingArguments)。这个配置是
 独立于[SFTConfig](/docs/trl/v1.20.0/en/sft_trainer#trl.SFTConfig)——所有必需的字段都在这里声明。
 
-使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.0/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以把这个类变成
+使用[HfArgumentParser](https://huggingface.co/docs/transformers/v5.27.1/en/internal/trainer_utils#transformers.HfArgumentParser)我们可以把这个类变成
 [argparse](https://docs.python.org/3/library/argparse#module-argparse) 可以在
 命令行。
 

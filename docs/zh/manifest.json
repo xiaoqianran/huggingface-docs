@@ -1845,12 +1845,12 @@
       "translatedAt": "2026-08-11T13:58:40.332Z"
     },
     "trl/bema_for_reference_model.md": {
-      "hash": "b2b989a662792fe7983f88907e582f72c37e752d",
-      "translatedAt": "2026-12-10T23:57:10.142Z"
+      "hash": "e4459d662602202a220ab97bdc06a597eb6f4d91",
+      "translatedAt": "2026-12-27T14:22:40.912Z"
     },
     "trl/callbacks.md": {
-      "hash": "5cdfe163dcdd6611b3f43346ec1bdeaa771f185a",
-      "translatedAt": "2026-12-10T23:57:12.015Z"
+      "hash": "a86943f4def26965ed026815bd4a3478cf1791fa",
+      "translatedAt": "2026-12-27T14:22:46.313Z"
     },
     "trl/chat_template_utils.md": {
       "hash": "717b49088cd4e6dea8eb2675d03e47af23d393ef",
@@ -1873,20 +1873,20 @@
       "translatedAt": "2026-12-10T23:57:28.702Z"
     },
     "trl/data_utils.md": {
-      "hash": "58f84f6edbca95f498385657037140cd6146cd01",
-      "translatedAt": "2026-12-10T23:57:33.045Z"
+      "hash": "0196f9fa178aed85fa2225fed343f08301952583",
+      "translatedAt": "2026-12-27T14:23:21.709Z"
     },
     "trl/async_grpo_trainer.md": {
-      "hash": "dd5708579b4af53f5253c90566e791a507250690",
-      "translatedAt": "2026-12-10T23:57:33.803Z"
+      "hash": "56da273c40a771d52be54c5ab0e0d8245cc7a2e4",
+      "translatedAt": "2026-12-27T14:23:53.192Z"
     },
     "trl/deepspeed_integration.md": {
-      "hash": "6ebfe1f459923cffd6373db8c9bd80ec47cf7cb3",
-      "translatedAt": "2026-12-10T23:57:33.605Z"
+      "hash": "aef177a90806e521f59d71b3ae2813bbb786e213",
+      "translatedAt": "2026-12-27T14:23:17.437Z"
     },
     "trl/cpo_trainer.md": {
-      "hash": "6acf0b168475e304584dddc4cc0c08b91f3a55ea",
-      "translatedAt": "2026-12-10T23:57:36.908Z"
+      "hash": "46eacfbfaedb801f35601c353053354d0bc7055c",
+      "translatedAt": "2026-12-27T14:23:11.824Z"
     },
     "trl/distributing_training.md": {
       "hash": "45cf95c7a59643b36cb348fbb1033460fc0529f6",
@@ -1897,8 +1897,8 @@
       "translatedAt": "2026-08-11T13:58:50.804Z"
     },
     "trl/distillation_trainer.md": {
-      "hash": "18c83d58ec7886b5356577a2a10c5f1b985b268d",
-      "translatedAt": "2026-12-10T23:58:04.039Z"
+      "hash": "c4a3d2c7b0f57d46ea4c91411a974006d00e0b99",
+      "translatedAt": "2026-12-27T14:24:39.190Z"
     },
     "trl/experimental_overview.md": {
       "hash": "1c3e6b5d3704b4bdd619c5eb1d63d29f304e2864",
@@ -1913,8 +1913,8 @@
       "translatedAt": "2026-08-11T13:58:55.708Z"
     },
     "trl/gmpo.md": {
-      "hash": "155646c59278dcc509cbf5efa2233a561f1ca068",
-      "translatedAt": "2026-12-10T23:57:37.227Z"
+      "hash": "052494ef5b4f6988284b3781200e04e412f291f1",
+      "translatedAt": "2026-12-27T14:23:26.584Z"
     },
     "trl/grpo_with_replay_buffer.md": {
       "hash": "b7fc836fd2dcf50ab22e38401a0c5bddadcab04d",
@@ -1925,8 +1925,8 @@
       "translatedAt": "2026-08-11T13:58:59.514Z"
     },
     "trl/gold_trainer.md": {
-      "hash": "da769d3d242c88662b2edb5e4f1d421817840764",
-      "translatedAt": "2026-12-10T23:57:41.978Z"
+      "hash": "6e3c7d88a476413045e75b4bc466780903214825",
+      "translatedAt": "2026-12-27T14:23:37.732Z"
     },
     "trl/jobs_training.md": {
       "hash": "5ed5dfed5bce859417b2623c8fe8fa6ed6135335",
@@ -1949,8 +1949,8 @@
       "translatedAt": "2026-08-11T13:59:03.009Z"
     },
     "trl/merge_model_callback.md": {
-      "hash": "4efeebd69168186f3c2278e1b1e955c7c75bb3e6",
-      "translatedAt": "2026-12-10T23:58:01.425Z"
+      "hash": "7909aa534c2cd1ad9856939dca2b880f54dacfc0",
+      "translatedAt": "2026-12-27T14:24:09.153Z"
     },
     "trl/lora_without_regret.md": {
       "hash": "5487e88c8cff905628912a8f9a7d276cbe8043ee",
@@ -1965,12 +1965,12 @@
       "translatedAt": "2026-08-11T13:59:09.535Z"
     },
     "trl/kto_trainer.md": {
-      "hash": "d1a4cb34379342a718ad56d80b8d502d681685b1",
-      "translatedAt": "2026-12-10T23:58:03.727Z"
+      "hash": "768ef9559314bbcfe7626369e5e8292050451d9d",
+      "translatedAt": "2026-12-27T14:24:46.261Z"
     },
     "trl/online_dpo_trainer.md": {
-      "hash": "c0d22c68650c257d24c4728732f38e204a60fcca",
-      "translatedAt": "2026-12-10T23:58:07.118Z"
+      "hash": "63d8342d878b9844543b2e3f0024a6f56446c008",
+      "translatedAt": "2026-12-27T14:24:24.610Z"
     },
     "trl/openreward.md": {
       "hash": "b26d66c9e3078a24c14f9d1ddfdfd78cc8a41403",
@@ -1985,12 +1985,12 @@
       "translatedAt": "2026-12-10T23:58:09.326Z"
     },
     "trl/grpo_trainer.md": {
-      "hash": "98067f1575e85eee8ba8a573b2e5797baf710bd1",
-      "translatedAt": "2026-12-10T23:57:48.452Z"
+      "hash": "834b7c2c172c90423f57e7d63174d471ffa83836",
+      "translatedAt": "2026-12-27T14:24:08.684Z"
     },
     "trl/orpo_trainer.md": {
-      "hash": "bc22677db7a56afa5ca2903455fb59c5a28a8e8b",
-      "translatedAt": "2026-12-10T23:58:11.843Z"
+      "hash": "a29ff6bef70e7fc1288f3ff2747d8c9b1ec36117",
+      "translatedAt": "2026-12-27T14:24:38.618Z"
     },
     "trl/peft_integration.md": {
       "hash": "6189806b82fe85847f880a0fb2f31f0bbc712532",
@@ -2141,16 +2141,16 @@
       "translatedAt": "2026-12-09T22:16:25.249Z"
     },
     "trl/async_distillation_trainer.md": {
-      "hash": "476597f3b7a784b25a4b22601f93e97bd20b45f2",
-      "translatedAt": "2026-12-09T22:16:58.291Z"
+      "hash": "774edb99c2ff5f4308dac5fb17defccabed7a0ba",
+      "translatedAt": "2026-12-27T14:23:15.317Z"
     },
     "trl/aws_trainium.md": {
       "hash": "0f5ed7445a3a0def583e5ba07f229368df027fd7",
       "translatedAt": "2026-12-10T23:57:07.417Z"
     },
     "trl/iw_opd_trainer.md": {
-      "hash": "62ad7acbcf6694a1273700fbced5972ca7a1e8cc",
-      "translatedAt": "2026-12-10T23:57:46.165Z"
+      "hash": "0d956b618d81449ff58e1c70ba3896c0f071883a",
+      "translatedAt": "2026-12-27T14:24:04.715Z"
     },
     "trl/llms-full/examples.txt.md": {
       "hash": "d135e6b2ef936b9b7f9c388c63217336921fb253",
@@ -2181,12 +2181,12 @@
       "translatedAt": "2026-12-10T23:58:16.773Z"
     },
     "trl/rewards.md": {
-      "hash": "028fbf1063a55b557e164bcd3604d59c7bd7770e",
-      "translatedAt": "2026-12-10T23:58:19.705Z"
+      "hash": "b1941bee5d349b66cc997c90c4a69d20932a7229",
+      "translatedAt": "2026-12-27T14:24:49.882Z"
     },
     "trl/sdft_trainer.md": {
-      "hash": "29c60335ac0203e688d877b6de22e6da3d0b7d2b",
-      "translatedAt": "2026-12-10T23:58:23.750Z"
+      "hash": "98774637c4834a631ba22bff9837f83ffe15ce79",
+      "translatedAt": "2026-12-27T14:25:05.578Z"
     },
     "trl/sft_trainer.md": {
       "hash": "01f2b4113cb84fe25c3316f195d2821dd9418063",
@@ -2201,18 +2201,18 @@
       "translatedAt": "2026-12-10T23:58:26.293Z"
     },
     "trl/sdpo_trainer.md": {
-      "hash": "5b7f81d01412491915eb46302bfd12367e7d6e69",
-      "translatedAt": "2026-12-10T23:58:29.136Z"
+      "hash": "aac546122473712655f5127089f3f87f9eddee94",
+      "translatedAt": "2026-12-27T14:25:10.194Z"
     },
     "trl/rloo_trainer.md": {
-      "hash": "52a1e1c2385852efc2de1bd87852456df2f1652f",
-      "translatedAt": "2026-12-10T23:58:44.935Z"
+      "hash": "3d85d7dc34fa398e14a1f9eb1e4c78a15447015c",
+      "translatedAt": "2026-12-27T14:25:44.733Z"
     }
   },
-  "updatedAt": "2026-12-26T14:03:32.709Z",
+  "updatedAt": "2026-12-27T14:25:44.733Z",
   "stats": {
-    "translated": 0,
-    "skipped": 400,
+    "translated": 20,
+    "skipped": 380,
     "failed": 0,
     "total": 400
   }

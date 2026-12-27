@@ -49,7 +49,7 @@ trainer = SDPOTrainer(
     train_dataset=dataset,
 )
 trainer.train()
-```SDPO 始终需要`prompt` 色谱柱。要使用环境反馈，还需包含 `privileged_context` 列并设置 `include_environment_feedback=True`。 SDPO 将使用成功的部署，并且在启用后，该文本将用于构建教师自我提炼的重新提示。
+```SDPO 始终需要`prompt` 色谱柱。要使用环境反馈，还需包含 `privileged_context` 列并设置 `include_environment_feedback=True`。 SDPO 将使用成功的部署以及启用后的文本来构建教师自我提炼的重新提示。
 
 ## 从 vLLM 服务器为教师提供服务
 
@@ -132,7 +132,7 @@ epsilon_high (`float`, *可选*) ：用于裁剪的上限 epsilon 值。如果�
 
 important_sampling_level（`str`，*可选*，默认为`"token"`）：控制是否在`'token'`或`'sequence'`级别计算重要性采样率。 `'token'` 保留原始的每个令牌对数概率比（每个令牌一个权重）。 `'sequence'` 对有效标记的对数概率比进行平均，以生成每个序列的单个比率。 GSPO 论文表明，序列级采样通常会产生更稳定的训练，并与序列级奖励更好地保持一致。
 
-reward_weights (`list[float]`, *可选*) ：每个奖励函数的权重。必须与奖励函数的数量相匹配。如果`None`，则所有奖励的权重与权重`1.0`相等。scale_rewards（`str`或`bool`，*可选*，默认为`"group"`）：指定奖励的缩放策略。支持的值为： `True` 或 `'group'`（默认）：奖励按每个组内的标准差进行缩放，确保组内的单位方差。 `'batch'`：按照 PPO Lite 论文中的建议，奖励按整个批次的标准差进行缩放。 `False` 或 `'none'`：不应用缩放。 GRPO 博士的论文建议不要缩放奖励，因为按标准差缩放会引入问题级别的难度偏差。
+reward_weights (`list[float]`, *可选*) ：每个奖励函数的权重。必须与奖励函数的数量相匹配。如果`None`，则所有奖励的权重与权重`1.0`相等。scale_rewards（`str`或`bool`，*可选*，默认为`"group"`）：指定奖励的扩展策略。支持的值为： `True` 或 `'group'`（默认）：奖励按每个组内的标准差进行缩放，确保组内的单位方差。 `'batch'`：按照 PPO Lite 论文中的建议，奖励按整个批次的标准差进行缩放。 `False` 或 `'none'`：不应用缩放。 GRPO 博士的论文建议不要缩放奖励，因为按标准差缩放会引入问题级别的难度偏差。
 
 **控制SDPO损失的参数：**
 
@@ -182,7 +182,7 @@ Diagnostics_flat_tolerance（`float`，*可选*，默认为`1e-8`）：用于决
 
 model_init_kwargs (`dict[str, Any]`, *可选*) ：`transformers.AutoModelForCausalLM.from_pretrained`的关键字参数，当`SDPOTrainer`的`model`参数作为字符串提供时使用。加载处理类时也会使用`revision`值。
 
-trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.0/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)。也适用于奖励模型和奖励标记器负载。disable_dropout (`bool`, *可选*, 默认为`True`) : 是否禁用模型中的dropout。这对于使用参考模型进行训练非常有用，因为它可以防止模型为同一输入生成不同的对数概率。
+trust_remote_code（`bool`，*可选*，默认为`False`）：是否允许加载从 Hub 发送自定义 Python 代码的模型和标记器。转发至[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoModelForCausalLM.from_pretrained)和[from_pretrained](https://huggingface.co/docs/transformers/v5.27.1/en/model_doc/auto#transformers.AutoProcessor.from_pretrained)。也适用于奖励模型和奖励标记器负载。disable_dropout (`bool`, *可选*, 默认为`True`) : 是否禁用模型中的dropout。这对于使用参考模型进行训练非常有用，因为它可以防止模型为同一输入生成不同的对数概率。
 
 **控制数据预处理的参数：**
 
@@ -285,7 +285,7 @@ ignore_keys_for_eval (`list[str]`, *可选*) ：模型输出中的键列表（�
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 将保存模型，以便您可以使用`from_pretrained()`重新加载它。
 
@@ -297,7 +297,7 @@ save_model(output_dir: str | None = None, _internal_call: bool = False)
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **参数：**
 

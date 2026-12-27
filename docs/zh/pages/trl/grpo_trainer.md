@@ -1236,7 +1236,7 @@ python 示例/tail_sft_gsm8k/tail_sft.py
 
 **📜 Paper**: https://huggingface.co/papers/2508.00180
 
-Bias-Corrected Exponential Moving Average (BEMA) improves the stability and efficiency of language model fine-tuning by reducing stochasticity and eliminating bias. To use BEMA with SFT as described in the paper, you can use the [BEMACallback](/docs/trl/v1.20.0/en/bema_for_reference_model#trl.BEMACallback):
+Bias-Corrected Exponential Moving Average (BEMA) improves the stability and efficiency of language model fine-tuning by reducing stochasticity and eliminating bias. To use BEMA with SFT as described in the paper, you can use the [BEMACallback](/docs/trl/v1.20.0/en/callbacks#trl.BEMACallback):
 
 ```蟒蛇
 从 trl 导入 BEMACallback、SFTTrainer
@@ -1342,7 +1342,7 @@ Full activation checkpointing recomputes every op in a checkpointed region durin
 
 训练参数 = SFTConfig(
     activation_checkpointing=真，
-    activation_checkpointing_kwargs={"selective": True},
+    activate_checkpointing_kwargs={"selective": True},
 ）
 ```
 
@@ -1599,7 +1599,7 @@ Introduces Generalized Knowledge Distillation (GKD), which addresses distributio
     Learning_rate=3e-4, # 学习率（论文表A.1）
     per_device_train_batch_size=32, # 批量大小（论文表A.1）
     Warmup_steps=2000, # 预热步骤（论文表A.1）
-    max_new_tokens=64, # 最大输出tokens（论文表A.1）
+    max_new_tokens=64, # 最大输出令牌数（论文表A.1）
 ）
 ```
 

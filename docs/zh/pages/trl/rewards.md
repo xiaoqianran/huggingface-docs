@@ -235,7 +235,7 @@ trl.rewards.get_soft_overlong_punishment(max_completion_len: int, soft_punish_ca
 
 **参数：**
 
-max_completion_len (`int`) : 完成的最大长度，\( L_{\max} \)。
+max_completion_len (`int`) ：完成的最大长度，\(L_{\max}\)。
 
 soft_punish_cache (`int`) : 完成的最小长度，\( L_{\text{cache}} \)。如果设置为 `0`，则不应用最小长度。
 
@@ -277,18 +277,18 @@ trl.clone_chat_template(model: PreTrainedModel, tokenizer: PreTrainedTokenizerBa
 
 **参数：**
 
-model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel)) ：要更新的模型。
+model ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel)) ：要更新的模型。
 
-tokenizer ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)) ：要更新的Tokenizer。
+tokenizer ([PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)) ：要更新的Tokenizer。
 
 source_tokenizer_path (`str`) ：要从中克隆的预训练分词器的路径或标识符。
 
 resize_to_multiple_of（`int`或`None`，*可选*，默认为`64`）：嵌入层将调整为新的词汇大小。如果这不是`None`，它将把新的词汇量大小四舍五入到该值的最接近的倍数。
 
-**退货：** 型号 ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.0/en/main_classes/model#transformers.PreTrainedModel))
+**退货：** 型号 ([PreTrainedModel](https://huggingface.co/docs/transformers/v5.27.1/en/main_classes/model#transformers.PreTrainedModel))
 
 更新了模型，调整了令牌嵌入的大小并配置了 EOS 令牌。
-分词器（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.0/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)）：
+分词器（[PreTrainedTokenizerBase](https://huggingface.co/docs/transformers/v5.27.1/en/internal/tokenization_utils#transformers.PreTrainedTokenizerBase)）：
 使用聊天模板和应用的特殊令牌更新了令牌生成器。
 添加的令牌（`list[int]`）：
 从源标记生成器添加到标记生成器的标记列表。
