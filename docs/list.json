@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T14:03:32.529811+00:00",
+  "fetchedAt": "2026-12-27T14:22:35.963991+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -17724,7 +17724,7 @@
     },
     {
       "rel": "trl/grpo_trainer.md",
-      "bytes": 99432,
+      "bytes": 99417,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/trl/v1.20.0/grpo_trainer.md",
       "track": "TRL",
@@ -18313,7 +18313,7 @@
       "toc": 63,
       "found": 47,
       "written": 47,
-      "full_bytes": 1358588
+      "full_bytes": 1358573
     },
     {
       "pkg": "xet",

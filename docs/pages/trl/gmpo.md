@@ -71,7 +71,7 @@ Main training entry point.
 save_model(output_dir: str | None = None, _internal_call: bool = False)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4129)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4133)
 
 Will save the model, so you can reload it using `from_pretrained()`.
 
@@ -83,7 +83,7 @@ Will only save from the main process.
 push_to_hub(commit_message: str | None = 'End of training', blocking: bool = True, token: str | None = None, revision: str | None = None, private: bool | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4389)
+[Source](https://github.com/huggingface/trl/blob/v1.20.0/transformers/trainer.py#L4393)
 
 **Parameters:**
 

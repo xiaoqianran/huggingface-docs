@@ -1268,7 +1268,7 @@ python examples/tail_sft_gsm8k/tail_sft.py
 
 **📜 Paper**: https://huggingface.co/papers/2508.00180
 
-Bias-Corrected Exponential Moving Average (BEMA) improves the stability and efficiency of language model fine-tuning by reducing stochasticity and eliminating bias. To use BEMA with SFT as described in the paper, you can use the [BEMACallback](/docs/trl/v1.20.0/en/bema_for_reference_model#trl.BEMACallback):
+Bias-Corrected Exponential Moving Average (BEMA) improves the stability and efficiency of language model fine-tuning by reducing stochasticity and eliminating bias. To use BEMA with SFT as described in the paper, you can use the [BEMACallback](/docs/trl/v1.20.0/en/callbacks#trl.BEMACallback):
 
 ```python
 from trl import BEMACallback, SFTTrainer
