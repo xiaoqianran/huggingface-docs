@@ -2209,10 +2209,10 @@
       "translatedAt": "2026-12-27T14:25:44.733Z"
     }
   },
-  "updatedAt": "2026-12-27T14:25:44.733Z",
+  "updatedAt": "2026-12-28T17:38:52.050Z",
   "stats": {
-    "translated": 20,
-    "skipped": 380,
+    "translated": 0,
+    "skipped": 400,
     "failed": 0,
     "total": 400
   }
