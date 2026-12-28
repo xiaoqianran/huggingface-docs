@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T14:22:35.963991+00:00",
+  "fetchedAt": "2026-12-28T17:38:51.859278+00:00",
   "method": "llms-full-split",
   "ok": 2016,
   "failed": 0,
@@ -10983,7 +10983,7 @@
     },
     {
       "rel": "transformers.js/index.md",
-      "bytes": 107579,
+      "bytes": 107780,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/index.md",
       "track": "Transformers.js",
@@ -10992,7 +10992,7 @@
     },
     {
       "rel": "transformers.js/custom_usage.md",
-      "bytes": 5132,
+      "bytes": 5125,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/custom_usage.md",
       "track": "Transformers.js",
@@ -11001,7 +11001,7 @@
     },
     {
       "rel": "transformers.js/installation.md",
-      "bytes": 608,
+      "bytes": 601,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/installation.md",
       "track": "Transformers.js",
@@ -11118,7 +11118,7 @@
     },
     {
       "rel": "transformers.js/api/pipelines.md",
-      "bytes": 105321,
+      "bytes": 105839,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/transformers.js/api/pipelines.md",
       "track": "Transformers.js",
@@ -18299,7 +18299,7 @@
       "toc": 39,
       "found": 39,
       "written": 39,
-      "full_bytes": 526626
+      "full_bytes": 527331
     },
     {
       "pkg": "transformers",
