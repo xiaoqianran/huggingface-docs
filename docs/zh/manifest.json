@@ -1829,8 +1829,8 @@
       "translatedAt": "2026-12-04T15:53:27.167Z"
     },
     "trl/index.md": {
-      "hash": "0084cfbd9ed46272336f208dcccee1786e45d46e",
-      "translatedAt": "2026-12-09T22:16:34.891Z"
+      "hash": "002f927d72e4e9b8fd6fe2904d3df960d00af5bb",
+      "translatedAt": "2026-12-29T15:43:01.695Z"
     },
     "peft/package_reference/lora.md": {
       "hash": "6b6e44558e3e37a1346af1eebeffeba112313f5c",
@@ -2207,12 +2207,184 @@
     "trl/rloo_trainer.md": {
       "hash": "3d85d7dc34fa398e14a1f9eb1e4c78a15447015c",
       "translatedAt": "2026-12-27T14:25:44.733Z"
+    },
+    "datasets/installation.md": {
+      "hash": "5cc7bd691932e1d75966524685fdf198ef633c40",
+      "translatedAt": "2026-12-29T15:43:01.555Z"
+    },
+    "datasets/index.md": {
+      "hash": "dd9bd0f0b5f071e73f2e4e296cb0b03554419dc1",
+      "translatedAt": "2026-12-29T15:43:01.693Z"
+    },
+    "datasets/tutorial.md": {
+      "hash": "b2a1d78b911a41f6eed194d137b83d4b02fe17a1",
+      "translatedAt": "2026-12-29T15:43:02.119Z"
+    },
+    "datasets/about_arrow.md": {
+      "hash": "5606996a3d00f14694e53a576d1991fffca38cfc",
+      "translatedAt": "2026-12-29T15:43:02.606Z"
+    },
+    "datasets/about_cache.md": {
+      "hash": "3810c7cdbe4c72789092ed6213400e58dabbf028",
+      "translatedAt": "2026-12-29T15:43:04.037Z"
+    },
+    "datasets/about_map_batch.md": {
+      "hash": "bc7a2b1b0787b16ffcb63e6d9a542d94108d92fc",
+      "translatedAt": "2026-12-29T15:43:05.368Z"
+    },
+    "datasets/about_dataset_features.md": {
+      "hash": "8d9af921558ba27b6c07003ed8255d2be5fdb92d",
+      "translatedAt": "2026-12-29T15:43:05.925Z"
+    },
+    "datasets/about_dataset_load.md": {
+      "hash": "073e3800cb47fda85d17a2c92530e4c531699105",
+      "translatedAt": "2026-12-29T15:43:06.124Z"
+    },
+    "datasets/access.md": {
+      "hash": "9bb822c6cfaf903457a062cb52a0c2cca193b6e0",
+      "translatedAt": "2026-12-29T15:43:07.074Z"
+    },
+    "datasets/audio_dataset.md": {
+      "hash": "badaa13553d314b7d9f71d0e0c8b86b767801a6a",
+      "translatedAt": "2026-12-29T15:43:08.034Z"
+    },
+    "datasets/audio_load.md": {
+      "hash": "0a0d962419050948a66bc0ba9c1ce0dfc7ec7e0d",
+      "translatedAt": "2026-12-29T15:43:08.237Z"
+    },
+    "datasets/audio_process.md": {
+      "hash": "8aa3821d8796b3be7cb0df309faf42300117ce5d",
+      "translatedAt": "2026-12-29T15:43:08.788Z"
+    },
+    "datasets/about_mapstyle_vs_iterable.md": {
+      "hash": "91ba6a1736e59d9ac319126e3f3ab72454d07790",
+      "translatedAt": "2026-12-29T15:43:09.114Z"
+    },
+    "datasets/cli.md": {
+      "hash": "75d8f05016f831011ee803143218d1ba8924e64e",
+      "translatedAt": "2026-12-29T15:43:09.308Z"
+    },
+    "datasets/cache.md": {
+      "hash": "29fedc9528e7dd68c93c396730a78932323f4da4",
+      "translatedAt": "2026-12-29T15:43:09.710Z"
+    },
+    "datasets/dataset_card.md": {
+      "hash": "51d53f5d3e9de2cf0f0084f58916ffda74a78fe6",
+      "translatedAt": "2026-12-29T15:43:10.114Z"
+    },
+    "datasets/create_dataset.md": {
+      "hash": "dc35c6d20632ca334dbda087a0ac3d7fcc20b3a3",
+      "translatedAt": "2026-12-29T15:43:11.022Z"
+    },
+    "datasets/depth_estimation.md": {
+      "hash": "3e9c265594ce03c4b1abc2807ac606e7facb805c",
+      "translatedAt": "2026-12-29T15:43:11.176Z"
+    },
+    "datasets/document_dataset.md": {
+      "hash": "330f3dcfff8bc009d2f991c728d34602058009aa",
+      "translatedAt": "2026-12-29T15:43:11.609Z"
+    },
+    "datasets/faiss_es.md": {
+      "hash": "202e673a0dd3e169f2b50bb1d6a265743e75bdcc",
+      "translatedAt": "2026-12-29T15:43:11.921Z"
+    },
+    "datasets/document_load.md": {
+      "hash": "a54b9da7159c27bc6b383284d6ef3884469dc4db",
+      "translatedAt": "2026-12-29T15:43:12.616Z"
+    },
+    "datasets/filesystems.md": {
+      "hash": "4cbaa4e5177758ae0dd6770d0375956fb7b7cf9f",
+      "translatedAt": "2026-12-29T15:43:12.966Z"
+    },
+    "datasets/how_to.md": {
+      "hash": "e57f0c90b5c4659e0726317f66c0a279c5c38c6a",
+      "translatedAt": "2026-12-29T15:43:13.144Z"
+    },
+    "datasets/harbor_load.md": {
+      "hash": "f80999658180f66a2ebda7649ce37e2c0242df74",
+      "translatedAt": "2026-12-29T15:43:13.165Z"
+    },
+    "datasets/image_classification.md": {
+      "hash": "8a1f8352eeb842f42010cd755161bbf0d0b52de3",
+      "translatedAt": "2026-12-29T15:43:13.685Z"
+    },
+    "datasets/image_process.md": {
+      "hash": "ec36bdf5a4192ce8640bcb3e866041485cf71683",
+      "translatedAt": "2026-12-29T15:43:15.147Z"
+    },
+    "datasets/image_load.md": {
+      "hash": "f7e860fd92527b1e0c8a488799bf3e94b713a5ac",
+      "translatedAt": "2026-12-29T15:43:15.342Z"
+    },
+    "datasets/image_dataset.md": {
+      "hash": "761af1b5d77e1d143e1bb16e59106272d3459a6a",
+      "translatedAt": "2026-12-29T15:43:15.386Z"
+    },
+    "datasets/load_hub.md": {
+      "hash": "d392d023c66a6fbad41aa62093f8a9d265a490e2",
+      "translatedAt": "2026-12-29T15:43:15.786Z"
+    },
+    "datasets/mesh_dataset.md": {
+      "hash": "9ec4fd4fdbfe972a943140a52f7f913088f06d57",
+      "translatedAt": "2026-12-29T15:43:16.481Z"
+    },
+    "datasets/mesh_load.md": {
+      "hash": "cc2662e3cba213158956fee8e63fa267d80e6470",
+      "translatedAt": "2026-12-29T15:43:17.368Z"
+    },
+    "datasets/nlp_load.md": {
+      "hash": "4b7126178406d74142c9b9c2f17e6614f8ed5aff",
+      "translatedAt": "2026-12-29T15:43:17.851Z"
+    },
+    "datasets/nlp_process.md": {
+      "hash": "14758eae4ab4d49ea5d9ad22618d0ce4459181e9",
+      "translatedAt": "2026-12-29T15:43:18.440Z"
+    },
+    "datasets/nifti_dataset.md": {
+      "hash": "45fcd4d74ad66306cb746854f8c597f8c9e28ee3",
+      "translatedAt": "2026-12-29T15:43:18.621Z"
+    },
+    "datasets/object_detection.md": {
+      "hash": "f03cd8e90a8194576ddb2b787b941b46ac39ed04",
+      "translatedAt": "2026-12-29T15:43:19.704Z"
+    },
+    "datasets/loading.md": {
+      "hash": "b2e7a0e9b094af9392be8ec94e0d9c33c362f742",
+      "translatedAt": "2026-12-29T15:43:22.048Z"
+    },
+    "datasets/package_reference/builder_classes.md": {
+      "hash": "13dccd116ecbf2437b62c514267a4ef81bb8afec",
+      "translatedAt": "2026-12-29T15:43:27.319Z"
+    },
+    "datasets/package_reference/loading_methods.md": {
+      "hash": "8287f512cd2b7823586ddb2f724c18fe17ff10fc",
+      "translatedAt": "2026-12-29T15:43:29.552Z"
+    },
+    "datasets/package_reference/utilities.md": {
+      "hash": "c92deafa6cb4bff355ca5035f97e9d0beac3166e",
+      "translatedAt": "2026-12-29T15:43:31.369Z"
+    },
+    "datasets/process.md": {
+      "hash": "dde9919a478339c4834d54c8bb3a57ce29e456e9",
+      "translatedAt": "2026-12-29T15:43:39.459Z"
+    },
+    "datasets/quickstart.md": {
+      "hash": "c25a752102d2aa0ab0be666e7298c1f8f49f07d2",
+      "translatedAt": "2026-12-29T15:43:44.745Z"
+    },
+    "datasets/package_reference/table_classes.md": {
+      "hash": "ab69c9ff1ca5f849a57982cf39803538979a822c",
+      "translatedAt": "2026-12-29T15:43:46.769Z"
+    },
+    "datasets/package_reference/main_classes.md": {
+      "hash": "343f79057dc37284da6ee58c15d6df3511281321",
+      "translatedAt": "2026-12-29T15:44:48.251Z"
     }
   },
-  "updatedAt": "2026-12-28T17:38:52.050Z",
+  "updatedAt": "2026-12-29T15:44:48.251Z",
   "stats": {
-    "translated": 0,
-    "skipped": 400,
+    "translated": 44,
+    "skipped": 356,
     "failed": 0,
     "total": 400
   }
