@@ -18,5 +18,5 @@ image = pipeline("An image of a squirrel in Picasso style").images[0]
 > [!TIP]
 > For Gaudi-optimized diffusion pipeline implementations, we recommend using [Optimum for Intel Gaudi](https://huggingface.co/docs/optimum/main/en/habana/index).
 
-### ParaAttention
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/para_attn.md
+### AWS Trainium
+https://huggingface.co/docs/diffusers/v0.44.0/optimization/neuron.md

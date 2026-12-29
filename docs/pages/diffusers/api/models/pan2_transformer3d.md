@@ -19,7 +19,7 @@ transformer = PAN2Transformer3DModel.from_pretrained("IFM/PAN2", subfolder="tran
 diffusers.PAN2Transformer3DModel(patch_size: tuple[int, int, int] = (1, 2, 2), in_channels: int = 97, out_channels: int = 48, num_attention_heads: int = 32, attention_head_dim: int = 128, num_layers: int = 44, num_refiner_layers: int = 4, mlp_ratio: float = 8.0, context_mlp_ratio: float = 4.0, refiner_mlp_ratio: float = 4.0, text_embed_dim: int = 4096, rope_axes_dim: tuple[int, int, int] = (16, 56, 56), rope_theta: float = 256.0, rope_temporal_scale: float = 0.6666666666666666)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/transformer_pan2.py#L325)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/transformers/transformer_pan2.py#L325)
 
 **Parameters:**
 
@@ -63,7 +63,7 @@ the channel axis, so the same model serves text-to-video and image-to-video.
 forward(hidden_states: Tensor, timestep: Tensor, encoder_hidden_states: Tensor, attention_kwargs: dict[str, typing.Any] | None = None, return_dict: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/transformer_pan2.py#L438)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/transformers/transformer_pan2.py#L438)
 
 **Parameters:**
 
@@ -75,13 +75,13 @@ encoder_hidden_states (`torch.Tensor` of shape `(batch_size, text_seq_len, text_
 
 attention_kwargs (`dict`, *optional*) : A kwargs dictionary passed along to the `AttentionProcessor`; only used for the LoRA scale.
 
-return_dict (`bool`, *optional*, defaults to `True`) : Whether or not to return a [Transformer2DModelOutput](/docs/diffusers/v0.43.0/en/api/models/cogview3plus_transformer2d#diffusers.models.modeling_outputs.Transformer2DModelOutput) instead of a plain tuple.
+return_dict (`bool`, *optional*, defaults to `True`) : Whether or not to return a [Transformer2DModelOutput](/docs/diffusers/v0.44.0/en/api/models/consisid_transformer3d#diffusers.models.modeling_outputs.Transformer2DModelOutput) instead of a plain tuple.
 
-**Returns:** [Transformer2DModelOutput](/docs/diffusers/v0.43.0/en/api/models/cogview3plus_transformer2d#diffusers.models.modeling_outputs.Transformer2DModelOutput) or `tuple`
+**Returns:** [Transformer2DModelOutput](/docs/diffusers/v0.44.0/en/api/models/consisid_transformer3d#diffusers.models.modeling_outputs.Transformer2DModelOutput) or `tuple`
 
 The predicted velocity of shape `(batch_size, out_channels, num_frames, height, width)`.
 
-The [PAN2Transformer3DModel](/docs/diffusers/v0.43.0/en/api/models/pan2_transformer3d#diffusers.PAN2Transformer3DModel) forward method.
+The [PAN2Transformer3DModel](/docs/diffusers/v0.44.0/en/api/models/pan2_transformer3d#diffusers.PAN2Transformer3DModel) forward method.
 
-### AutoencoderSAME
-https://huggingface.co/docs/diffusers/v0.43.0/api/models/autoencoder_same.md
+### MochiTransformer3DModel
+https://huggingface.co/docs/diffusers/v0.44.0/api/models/mochi_transformer3d.md

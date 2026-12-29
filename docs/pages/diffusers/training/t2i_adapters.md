@@ -186,7 +186,6 @@ pipeline = StableDiffusionXLAdapterPipeline.from_pretrained(
 )
 
 pipeline.scheduler = EulerAncestralDiscreteSchedulerTest.from_config(pipe.scheduler.config)
-pipeline.enable_xformers_memory_efficient_attention()
 pipeline.enable_model_cpu_offload()
 
 control_image = load_image("./conditioning_image_1.png")
@@ -206,4 +205,4 @@ Congratulations on training a T2I-Adapter model! 🎉 To learn more:
 - Read the [Efficient Controllable Generation for SDXL with T2I-Adapters](https://huggingface.co/blog/t2i-sdxl-adapters) blog post to learn more details about the experimental results from the T2I-Adapter team.
 
 ### Reinforcement learning training with DDPO
-https://huggingface.co/docs/diffusers/v0.43.0/training/ddpo.md
+https://huggingface.co/docs/diffusers/v0.44.0/training/ddpo.md

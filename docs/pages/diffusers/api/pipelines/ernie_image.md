@@ -71,5 +71,5 @@ images = pipe(
 images[0].save("ernie-image-turbo-output.png")
 ```
 
-### AuraFlow
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/aura_flow.md
+### DiT
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/dit.md

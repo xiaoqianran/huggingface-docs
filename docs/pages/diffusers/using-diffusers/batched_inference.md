@@ -164,7 +164,7 @@ Each image is tied to a seed, so you can pick an image you like and regenerate i
 
 ## Serve concurrent requests
 
-A server also increases throughput by handling requests from many users at the same time. Load the pipeline once and share it across requests so the models stay in GPU memory only once. Schedulers aren't thread-safe, so give each request its own scheduler with [from_pipe()](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pipe). Sharing one scheduler across threads raises errors like `IndexError: index 21 is out of bounds for dimension 0 with size 21`.
+A server also increases throughput by handling requests from many users at the same time. Load the pipeline once and share it across requests so the models stay in GPU memory only once. Schedulers aren't thread-safe, so give each request its own scheduler with [from_pipe()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pipe). Sharing one scheduler across threads raises errors like `IndexError: index 21 is out of bounds for dimension 0 with size 21`.
 
 ```py
 scheduler = shared_pipeline.scheduler.from_config(shared_pipeline.scheduler.config)
@@ -177,5 +177,5 @@ For complete servers built with [FastAPI](https://fastapi.tiangolo.com/), see th
 
 - When a batch doesn't fit on one GPU, or you have more prompts than one GPU can process, spread the prompts across GPUs with [Data parallelism](../optimization/data_parallelism).
 
-### Text-to-image
-https://huggingface.co/docs/diffusers/v0.43.0/using-diffusers/conditional_image_generation.md
+### Command line interface
+https://huggingface.co/docs/diffusers/v0.44.0/using-diffusers/cli.md

@@ -136,5 +136,5 @@ images.save("flux-quanto-compile.png")
 - int4
 - int2
 
-### BFL (fp8r / nvfp4)
-https://huggingface.co/docs/diffusers/v0.43.0/quantization/bfl.md
+### Nunchaku Lite
+https://huggingface.co/docs/diffusers/v0.44.0/quantization/nunchaku.md

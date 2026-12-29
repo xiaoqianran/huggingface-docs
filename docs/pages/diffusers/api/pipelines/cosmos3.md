@@ -220,7 +220,7 @@ export_to_video(result.video, "cosmos3_v2v.mp4", fps=24, macro_block_size=1)
 
 ## Video-to-video with sound
 
-When the checkpoint carries a `sound_tokenizer`, add `enable_sound=True` to the video-to-video call to jointly generate a synchronized audio track. The waveform is returned alongside the video and can be muxed into the MP4 with [encode_video()](/docs/diffusers/v0.43.0/en/api/utilities#diffusers.utils.encode_video).
+When the checkpoint carries a `sound_tokenizer`, add `enable_sound=True` to the video-to-video call to jointly generate a synchronized audio track. The waveform is returned alongside the video and can be muxed into the MP4 with [encode_video()](/docs/diffusers/v0.44.0/en/api/utilities#diffusers.utils.encode_video).
 
 ```python
 import json
@@ -312,7 +312,7 @@ encode_video(
 
 ## Text-to-video with sound
 
-When the checkpoint carries a `sound_tokenizer`, pass `enable_sound=True` to jointly generate a synchronized audio track. The waveform is returned alongside the video and can be muxed into the MP4 with [encode_video()](/docs/diffusers/v0.43.0/en/api/utilities#diffusers.utils.encode_video).
+When the checkpoint carries a `sound_tokenizer`, pass `enable_sound=True` to jointly generate a synchronized audio track. The waveform is returned alongside the video and can be muxed into the MP4 with [encode_video()](/docs/diffusers/v0.44.0/en/api/utilities#diffusers.utils.encode_video).
 
 This is the same call as the text-to-video example above with `enable_sound=True` added:
 
@@ -384,7 +384,7 @@ encode_video(
 
 ## Action-conditioned generation
 
-Action runs group every action-specific input into a [CosmosActionCondition](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.CosmosActionCondition) passed via the `action` argument instead of the top-level `image` / `video` / `height` / `width` arguments. Set `resolution_tier` (`256`/`480`/`704`/`720`) close to the input video's native resolution; it selects the conditioning canvas. Cosmos 3 supports three action modes — `policy`, `forward_dynamics`, and `inverse_dynamics`. `policy` and `forward_dynamics` condition only on the first frame (so an `image` or a `video` both work), while `inverse_dynamics` requires a `video`. The conditioning video for an action run is set on `action.video` (or `action.image`), not on the pipeline's top-level `video` argument.
+Action runs group every action-specific input into a [CosmosActionCondition](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.CosmosActionCondition) passed via the `action` argument instead of the top-level `image` / `video` / `height` / `width` arguments. Set `resolution_tier` (`256`/`480`/`704`/`720`) close to the input video's native resolution; it selects the conditioning canvas. Cosmos 3 supports three action modes — `policy`, `forward_dynamics`, and `inverse_dynamics`. `policy` and `forward_dynamics` condition only on the first frame (so an `image` or a `video` both work), while `inverse_dynamics` requires a `video`. The conditioning video for an action run is set on `action.video` (or `action.image`), not on the pipeline's top-level `video` argument.
 
 Pass a plain task description as `prompt` and pick the camera with `action.view_point` (default `"ego_view"`; also `"third_person_view"`, `"wrist_view"`, `"concat_view"`). The pipeline turns these into the structured JSON caption the model was trained on, so action prompts should not be LLM-upsampled.
 
@@ -482,7 +482,7 @@ if result.action is not None:
 
 ## SeaCache
 
-SeaCache is disabled by default. Cosmos 3 supports enabling it explicitly with [SeaCacheConfig](/docs/diffusers/v0.43.0/en/api/cache#diffusers.SeaCacheConfig). SeaCache reuses
+SeaCache is disabled by default. Cosmos 3 supports enabling it explicitly with [SeaCacheConfig](/docs/diffusers/v0.44.0/en/api/cache#diffusers.SeaCacheConfig). SeaCache reuses
 transformer residuals when the Spectral-Evolution-Aware indicator changes slowly, reducing the number of full
 transformer executions. It computes the indicator from the raw vision latents, including clean conditioning frames for
 image-to-video generation. Enable it on the transformer with scheduler metadata callbacks from the pipeline:
@@ -498,8 +498,8 @@ pipe = Cosmos3OmniPipeline.from_pretrained(
 pipe.transformer.enable_cache(SeaCacheConfig(threshold=0.2, max_consecutive_cached=2))
 ```
 
-The same model-level API works with [Cosmos3OmniPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline), [Cosmos3OmniModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline), and
-[Cosmos3DistilledModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3DistilledModularPipeline). SeaCache is approximate and can change generated outputs. Disable it with
+The same model-level API works with [Cosmos3OmniPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline), [Cosmos3OmniModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline), and
+[Cosmos3DistilledModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3DistilledModularPipeline). SeaCache is approximate and can change generated outputs. Disable it with
 `pipe.transformer.disable_cache()` when you need every denoising step to execute the full transformer. Cache state is
 reset after each pipeline call, and conditional and unconditional guidance branches keep independent histories.
 
@@ -535,7 +535,7 @@ Two requirements are specific to Cosmos 3:
 
 ### Run it
 
-The full CLI [`examples/cosmos3/inference_cosmos3.py`](https://github.com/huggingface/diffusers/blob/main/examples/cosmos3/inference_cosmos3.py) uses [Cosmos3OmniModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline) and reuses these helpers, so **any modality** (text-to-image/video, image-to-video, sound, action modes) runs multi-GPU via `--tp-degree` / `--cp-degree`. Launch with [torchrun](https://docs.pytorch.org/docs/stable/elastic/run.html); `--tp-degree * --cp-degree` must equal `--nproc_per_node`. Every rank produces the same output; rank 0 writes it.
+The full CLI [`examples/cosmos3/inference_cosmos3.py`](https://github.com/huggingface/diffusers/blob/main/examples/cosmos3/inference_cosmos3.py) uses [Cosmos3OmniModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline) and reuses these helpers, so **any modality** (text-to-image/video, image-to-video, sound, action modes) runs multi-GPU via `--tp-degree` / `--cp-degree`. Launch with [torchrun](https://docs.pytorch.org/docs/stable/elastic/run.html); `--tp-degree * --cp-degree` must equal `--nproc_per_node`. Every rank produces the same output; rank 0 writes it.
 
 ```bash
 # CP only — Nano (fits one GPU); CP degree must divide 32 query heads.
@@ -553,7 +553,39 @@ torchrun --nproc_per_node=4 examples/cosmos3/inference_cosmos3.py \
 
 ### Fitting large models with tensor parallelism
 
-CP shards *activations* but replicates every weight on every rank, so it does not reduce a model's weight footprint — a model that doesn't fit on one GPU still won't fit under CP alone. To shard the **weights**, `enable_cosmos3_tensor_parallel(transformer, tp_mesh)` applies Megatron-style tensor parallelism on a second, orthogonal mesh axis:
+CP shards *activations* but replicates every weight on every rank, so it does not reduce a model's weight footprint — a model that doesn't fit on one GPU still won't fit under CP alone.
+
+For TP-only inference, follow the [tensor parallelism guide](../../optimization/tensor_parallelism)
+for distributed setup, launching, seeding, and rank-zero output handling. After initializing the process group
+and selecting each rank's CUDA device, load the modular pipeline as follows:
+
+```python
+import torch
+from diffusers import Cosmos3OmniModularPipeline, Cosmos3OmniTransformer, TensorParallelConfig
+
+model_id = "nvidia/Cosmos3-Super"
+device = torch.device("cuda", torch.cuda.current_device())
+transformer = Cosmos3OmniTransformer.from_pretrained(
+    model_id,
+    subfolder="transformer",
+    dtype=torch.bfloat16,
+    parallel_config=TensorParallelConfig(tp_degree=4),
+)
+pipe = Cosmos3OmniModularPipeline.from_pretrained(model_id)
+pipe.update_components(transformer=transformer)
+pipe.load_components(dtype=torch.bfloat16)
+pipe.enable_safety_checker()
+pipe.to(device)
+```
+
+Continue with the [existing modular workflow](#modular-examples-for-all-existing-workflows)'s scheduler,
+prompts, and generation settings. To use Nano, set `model_id = "nvidia/Cosmos3-Nano"`.
+
+Nano and Super support TP degrees 1, 2, 4, and 8; the degree must divide the query and KV head counts
+and the MLP intermediate size.
+
+To combine TP with CP, the existing example helper
+`enable_cosmos3_tensor_parallel(transformer, tp_mesh)` shards the weights on a second, orthogonal mesh axis:
 
 - The attention and MLP projections are column/row sharded across the TP group (`to_q/to_k/to_v` + `add_q/k/v` and the MLPs' `gate/up` are column-parallel; `to_out/to_add_out` and the MLPs' `down` are row-parallel with an all-reduce). Each rank ends up owning `query_heads / tp` query heads and `kv_heads / tp` KV heads.
 - TP composes with CP on a 2-D `(tp, cp)` device mesh: TP splits heads/weights persistently, CP shards the sequence on top. The constraints are `tp` divides the KV heads (8), and `tp * cp` divides the query heads (32 for `Nano`, 64 for `Super`).
@@ -564,7 +596,7 @@ CP shards *activations* but replicates every weight on every rank, so it does no
 
 ### Use it in your own modular pipeline
 
-The CLI flags are convenient, but you can call the helpers directly with [Cosmos3OmniModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline). Load the pipeline configuration and components on CPU, apply TP *before* moving the pipeline to the rank-local GPU, switch to the `native` backend, and then enable CP. Do not use `device_map` for this flow:
+The CLI flags are convenient, but you can call the helpers directly with [Cosmos3OmniModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline). Load the pipeline configuration and components on CPU, apply TP *before* moving the pipeline to the rank-local GPU, switch to the `native` backend, and then enable CP. Do not use `device_map` for this flow:
 
 ```python
 import os
@@ -711,7 +743,7 @@ pipe = Cosmos3OmniPipeline.from_pretrained(
 diffusers.Cosmos3OmniPipeline(transformer: Cosmos3OmniTransformer, text_tokenizer: AutoTokenizer, vae: AutoencoderKLWan, scheduler: UniPCMultistepScheduler, sound_tokenizer: diffusers.models.autoencoders.autoencoder_cosmos3_audio.Cosmos3AVAEAudioTokenizer | None = None, safety_checker: diffusers.pipelines.cosmos.pipeline_cosmos3_omni.CosmosSafetyChecker | None = None, enable_safety_checker: bool = True, default_use_system_prompt: bool = True, use_native_flow_schedule: bool = False)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L413)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L413)
 
 #### decode_sound[[diffusers.Cosmos3OmniPipeline.decode_sound]]
 
@@ -719,7 +751,7 @@ diffusers.Cosmos3OmniPipeline(transformer: Cosmos3OmniTransformer, text_tokenize
 decode_sound(latent: Tensor)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L517)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L517)
 
 Decode a sound latent `[C, T]` to a waveform `[audio_ch, N]`.
 
@@ -731,7 +763,7 @@ Adds/removes the batch dimension expected by the sound tokenizer decoder.
 prepare_latents(image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, NoneType] = None, video: typing.Union[list[PIL.Image.Image], torch.Tensor, numpy.ndarray, NoneType] = None, condition_frame_indexes_vision: collections.abc.Iterable[int] = (0, 1), condition_video_keep: typing.Literal['first', 'last'] = 'first', num_frames: int | None = None, height: int | None = None, width: int | None = None, fps: float = 24.0, latents: typing.Optional[torch.Tensor] = None, sound_latents: typing.Optional[torch.Tensor] = None, action_latents: typing.Optional[torch.Tensor] = None, generator: typing.Optional[torch.Generator] = None, device: str = 'cuda', dtype: dtype = torch.bfloat16, enable_sound: bool = False, action: CosmosActionCondition | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L763)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L763)
 
 **Returns:**
 
@@ -745,7 +777,7 @@ Build conditioning + initial noise for a single sample.
 tokenize_prompt(prompt: str, negative_prompt: str | None = None, num_frames: int = 189, height: int = 720, width: int = 1280, fps: float = 24.0, use_system_prompt: bool | None = None, add_resolution_template: bool = True, add_duration_template: bool = True, action_mode: str | None = None, action_view_point: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L1132)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L1132)
 
 **Returns:**
 
@@ -769,7 +801,7 @@ flat metadata templates are skipped because the JSON already carries duration/fp
 
 ## Cosmos3OmniModularPipeline
 
-Cosmos 3 is also available as a Modular Diffusers pipeline. The task-based [Cosmos3OmniPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline) remains available; the modular pipeline coexists with it and covers the same modes (`text2image`, `text2video`, `image2video`, `video2video`, action-conditioned generation, and `transfer` (structural control), with optional sound when supported by the checkpoint).
+Cosmos 3 is also available as a Modular Diffusers pipeline. The task-based [Cosmos3OmniPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline) remains available; the modular pipeline coexists with it and covers the same modes (`text2image`, `text2video`, `image2video`, `video2video`, action-conditioned generation, and `transfer` (structural control), with optional sound when supported by the checkpoint).
 
 ```python
 import torch
@@ -794,7 +826,7 @@ videos = pipe(
 image = videos[0]
 ```
 
-You can also load through [ModularPipeline](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline) and let the repository config select the blocks class:
+You can also load through [ModularPipeline](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline) and let the repository config select the blocks class:
 
 ```python
 import torch
@@ -973,10 +1005,10 @@ Transfer follows a **precomputed control video** (edge, blur, depth, segmentatio
 | Segmentation | 3.0 | 2.0 | 10.0 | 121 frames @ 30 FPS |
 | World scenario (WSM) | 1.0 | 3.0 | 10.0 | 101 frames @ 10 FPS |
 
-Diffusers does not ship the control assets. Ready-made ones (a control video + matching `prompt.json` per hint, plus a shared `negative_prompt.json`) live in the [Cosmos cookbook](https://github.com/NVIDIA/cosmos/tree/main/cookbooks/cosmos3/generator/transfer/assets). For the edge example below, download them into a local `assets/` folder:
+Diffusers does not ship the control assets. Ready-made ones (a control video + matching `prompt.json` per hint, plus a shared `negative_prompt.json`) live in the [Cosmos cookbook](https://github.com/NVIDIA/cosmos/tree/6e2c69afafd6444c1ca14a021aba93fcc6b7996a/cookbooks/cosmos3/generator/transfer/assets). For the edge example below, download them into a local `assets/` folder:
 
 ```bash
-base=https://github.com/NVIDIA/cosmos/raw/refs/heads/main/cookbooks/cosmos3/generator/transfer/assets
+base=https://github.com/NVIDIA/cosmos/raw/6e2c69afafd6444c1ca14a021aba93fcc6b7996a/cookbooks/cosmos3/generator/transfer/assets
 mkdir -p assets/edge
 curl -sL "$base/edge/control_edge.mp4" -o assets/edge/control_edge.mp4
 curl -sL "$base/edge/prompt.json"      -o assets/edge/prompt.json
@@ -1020,8 +1052,8 @@ export_to_video(videos, "cosmos3_modular_transfer_edge.mp4", fps=30, macro_block
 
 ### Distilled (few-step) text-to-image and image-to-video[[diffusers.Cosmos3OmniModularPipeline]]
 
-Few-step distilled checkpoints are served by [Cosmos3DistilledModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3DistilledModularPipeline) (blocks:
-`Cosmos3DistilledBlocks`); the base [Cosmos3OmniModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline) and [Cosmos3OmniPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline) do
+Few-step distilled checkpoints are served by [Cosmos3DistilledModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3DistilledModularPipeline) (blocks:
+`Cosmos3DistilledBlocks`); the base [Cosmos3OmniModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniModularPipeline) and [Cosmos3OmniPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline) do
 not support them. `num_inference_steps` is fixed to the length of the `distilled_sigmas` pipeline
 config (from the checkpoint's `modular_model_index.json`) and `guidance_scale` is forced to
 1.0 since guidance is baked into the weights — passing any other value for either raises an error,
@@ -1088,7 +1120,7 @@ export_to_video(videos, "cosmos3_distilled_i2v.mp4", fps=24, macro_block_size=1)
 diffusers.Cosmos3OmniModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/cosmos/modular_pipeline.py#L7)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/cosmos/modular_pipeline.py#L7)
 
 A ModularPipeline for Cosmos 3 omni generation.
 
@@ -1103,7 +1135,7 @@ A ModularPipeline for Cosmos 3 omni generation.
 diffusers.Cosmos3DistilledModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/cosmos/modular_pipeline.py#L121)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/cosmos/modular_pipeline.py#L121)
 
 A ModularPipeline for distilled (few-step) Cosmos 3 omni generation.
 
@@ -1122,7 +1154,7 @@ pipeline's `distilled_sigmas` config (populated from `modular_model_index.json`)
 diffusers.CosmosActionCondition(mode: typing.Literal['policy', 'forward_dynamics', 'inverse_dynamics'], chunk_size: int, domain_name: str, resolution_tier: int = 480, raw_actions: typing.Optional[torch.Tensor] = None, image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, NoneType] = None, video: typing.Union[list, numpy.ndarray, torch.Tensor, NoneType] = None, view_point: str = 'ego_view')
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L302)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L302)
 
 **Parameters:**
 
@@ -1155,7 +1187,7 @@ Pass this to `Cosmos3OmniPipeline.__call__()` via the `action` argument instead 
 diffusers.pipelines.cosmos.pipeline_cosmos3_omni.Cosmos3OmniPipelineOutput(video: Any, sound: typing.Optional[torch.Tensor] = None, action: list[torch.Tensor] | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L283)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py#L283)
 
 **Parameters:**
 
@@ -1165,7 +1197,7 @@ sound : Decoded audio waveform of shape `[C, N]`. `None` when `enable_sound=Fals
 
 action : Predicted action tokens. `None` unless an action mode predicts actions.
 
-Output dataclass for [Cosmos3OmniPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline).
+Output dataclass for [Cosmos3OmniPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/cosmos3#diffusers.Cosmos3OmniPipeline).
 
-### DDIM
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/ddim.md
+### MiniMax-H3-Image
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/minimax_h3_image.md

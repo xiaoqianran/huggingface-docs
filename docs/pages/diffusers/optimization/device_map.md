@@ -131,5 +131,5 @@ with torch.no_grad():
 
 By selectively loading and unloading the models you need at a given stage and sharding the largest models across multiple GPUs, you can run inference with large models on consumer GPUs.
 
-### AWS Trainium
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/neuron.md
+### Outpainting
+https://huggingface.co/docs/diffusers/v0.44.0/advanced_inference/outpaint.md

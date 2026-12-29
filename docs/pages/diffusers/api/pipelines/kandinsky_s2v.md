@@ -19,10 +19,10 @@ only; there is no standard `DiffusionPipeline` class for it.
 
 | Checkpoint | Transformer | Blocks | Scheduler | Steps | Guidance |
 |---|---|---|---|---|---|
-| [Lite][lite] | 2B | [KandinskyS2VAutoBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VAutoBlocks) | [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) | 50 | 3.0 |
-| [Pro][pro] | 21B | [KandinskyS2VAutoBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VAutoBlocks) | [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) | 50 | 3.0 |
-| [Lite distilled][lite-distill] | 2B | [KandinskyS2VDistilledAutoBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VDistilledAutoBlocks) | [PiflowScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/piflow#diffusers.PiflowScheduler) | 16 | off |
-| [Pro distilled][pro-distill] | 21B | [KandinskyS2VDistilledAutoBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VDistilledAutoBlocks) | [PiflowScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/piflow#diffusers.PiflowScheduler) | 16 | off |
+| [Lite][lite] | 2B | [KandinskyS2VAutoBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VAutoBlocks) | [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) | 50 | 3.0 |
+| [Pro][pro] | 21B | [KandinskyS2VAutoBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VAutoBlocks) | [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) | 50 | 3.0 |
+| [Lite distilled][lite-distill] | 2B | [KandinskyS2VDistilledAutoBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VDistilledAutoBlocks) | [PiflowScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/piflow#diffusers.PiflowScheduler) | 16 | off |
+| [Pro distilled][pro-distill] | 21B | [KandinskyS2VDistilledAutoBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/kandinsky_s2v#diffusers.KandinskyS2VDistilledAutoBlocks) | [PiflowScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/piflow#diffusers.PiflowScheduler) | 16 | off |
 
 The distilled checkpoints configure `PiflowScheduler` with `shift=10.0` and `n_grid=5`, not its defaults.
 
@@ -116,7 +116,7 @@ so it applies to every component.
 diffusers.KandinskyS2VModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_pipeline.py#L91)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_pipeline.py#L91)
 
 A ModularPipeline for Kandinsky S2V 1.0 speech-to-video generation.
 
@@ -128,16 +128,21 @@ A ModularPipeline for Kandinsky S2V 1.0 speech-to-video generation.
 diffusers.KandinskyS2VAutoBlocks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_blocks_kandinsky_s2v.py#L108)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_blocks_kandinsky_s2v.py#L109)
 
 Modular pipeline for speech-to-video generation with Kandinsky S2V 1.0: an avatar video from a reference frame and
 a speech track, generated chunk by chunk.
 
 Components:
-text_encoder (`Qwen2_5OmniThinkerForConditionalGeneration`) tokenizer (`Qwen2_5OmniProcessor`) text_encoder_2
-(`CLIPTextModel`) tokenizer_2 (`CLIPTokenizer`) vae (`AutoencoderKLHunyuanVideo`) video_processor
-(`VideoProcessor`) transformer (`KandinskyS2VTransformer3DModel`) scheduler
-(`FlowMatchEulerDiscreteScheduler`) guider (`ClassifierFreeGuidance`)
+- text_encoder (`Qwen2_5OmniThinkerForConditionalGeneration`)
+- tokenizer (`Qwen2_5OmniProcessor`)
+- text_encoder_2 (`CLIPTextModel`)
+- tokenizer_2 (`CLIPTokenizer`)
+- vae (`AutoencoderKLHunyuanVideo`)
+- video_processor (`VideoProcessor`)
+- transformer (`KandinskyS2VTransformer3DModel`)
+- scheduler (`FlowMatchEulerDiscreteScheduler`)
+- guider (`ClassifierFreeGuidance`)
 
 Inputs:
 prompt (`str`, *optional*, defaults to The video presents a stable medium close-up of a subject facing the
@@ -191,7 +196,7 @@ The generated videos.
 diffusers.KandinskyS2VDistilledModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_pipeline.py#L109)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_pipeline.py#L109)
 
 A ModularPipeline for the pi-Flow distilled Kandinsky S2V 1.0 checkpoints.
 
@@ -206,15 +211,20 @@ pass runs per segment.
 diffusers.KandinskyS2VDistilledAutoBlocks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_blocks_kandinsky_s2v_distilled.py#L103)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/kandinsky_s2v/modular_blocks_kandinsky_s2v_distilled.py#L104)
 
 Modular pipeline for speech-to-video generation with the pi-Flow distilled Kandinsky S2V 1.0 checkpoints: 16
 segments per chunk and no guidance, which is distilled into the student.
 
 Components:
-text_encoder (`Qwen2_5OmniThinkerForConditionalGeneration`) tokenizer (`Qwen2_5OmniProcessor`) text_encoder_2
-(`CLIPTextModel`) tokenizer_2 (`CLIPTokenizer`) vae (`AutoencoderKLHunyuanVideo`) video_processor
-(`VideoProcessor`) transformer (`KandinskyS2VTransformer3DModel`) scheduler (`PiflowScheduler`)
+- text_encoder (`Qwen2_5OmniThinkerForConditionalGeneration`)
+- tokenizer (`Qwen2_5OmniProcessor`)
+- text_encoder_2 (`CLIPTextModel`)
+- tokenizer_2 (`CLIPTokenizer`)
+- vae (`AutoencoderKLHunyuanVideo`)
+- video_processor (`VideoProcessor`)
+- transformer (`KandinskyS2VTransformer3DModel`)
+- scheduler (`PiflowScheduler`)
 
 Inputs:
 prompt (`str`, *optional*, defaults to The video presents a stable medium close-up of a subject facing the
@@ -257,5 +267,5 @@ Outputs:
 videos (`list`):
 The generated videos.
 
-### Kandinsky 5.0 Video
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/kandinsky5_video.md
+### Kandinsky 3
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/kandinsky3.md

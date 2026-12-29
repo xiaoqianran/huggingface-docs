@@ -2,10 +2,10 @@
 
 Pipelines provide a simple way to run state-of-the-art diffusion models in inference by bundling all of the necessary components (multiple independently-trained models, schedulers, and processors) into a single end-to-end class. Pipelines are flexible and they can be adapted to use different schedulers or even model components.
 
-All pipelines are built from the base [DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) class which provides basic functionality for loading, downloading, and saving all the components. Specific pipeline types (for example [StableDiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/stable_diffusion/text2img#diffusers.StableDiffusionPipeline)) loaded with [from_pretrained()](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained) are automatically detected and the pipeline components are loaded and passed to the `__init__` function of the pipeline.
+All pipelines are built from the base [DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) class which provides basic functionality for loading, downloading, and saving all the components. Specific pipeline types (for example [StableDiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/stable_diffusion/text2img#diffusers.StableDiffusionPipeline)) loaded with [from_pretrained()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained) are automatically detected and the pipeline components are loaded and passed to the `__init__` function of the pipeline.
 
 > [!WARNING]
-> You shouldn't use the [DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) class for training. Individual components (for example, [UNet2DModel](/docs/diffusers/v0.43.0/en/api/models/unet2d#diffusers.UNet2DModel) and [UNet2DConditionModel](/docs/diffusers/v0.43.0/en/api/models/unet2d-cond#diffusers.UNet2DConditionModel)) of diffusion pipelines are usually trained individually, so we suggest directly working with them instead.
+> You shouldn't use the [DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) class for training. Individual components (for example, [UNet2DModel](/docs/diffusers/v0.44.0/en/api/models/unet2d#diffusers.UNet2DModel) and [UNet2DConditionModel](/docs/diffusers/v0.44.0/en/api/models/unet2d-cond#diffusers.UNet2DConditionModel)) of diffusion pipelines are usually trained individually, so we suggest directly working with them instead.
 >
 > 
 >
@@ -21,11 +21,11 @@ Use **API > Pipelines** in the sidebar to browse all pipeline references by moda
 diffusers.DiffusionPipeline()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L198)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L199)
 
 Base class for all pipelines.
 
-[DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) stores all components (models, schedulers, and processors) for diffusion pipelines and
+[DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) stores all components (models, schedulers, and processors) for diffusion pipelines and
 provides methods for loading, downloading and saving models. It also includes methods to:
 
 - move all PyTorch modules to the device of your choice
@@ -52,7 +52,7 @@ Call self as a function.
 device()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L600)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L601)
 
 **Returns:** `torch.device`
 
@@ -66,7 +66,7 @@ device is returned.
 to(*args, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L397)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L398)
 
 **Parameters:**
 
@@ -76,7 +76,7 @@ device (`torch.Device`, *optional*) : Returns a pipeline with the specified [`de
 
 silence_dtype_warnings (`str`, *optional*, defaults to `False`) : Whether to omit warnings if the target `dtype` is not compatible with the target `device`.
 
-**Returns:** [DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline)
+**Returns:** [DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline)
 
 The pipeline converted to specified `dtype` and/or `dtype`.
 
@@ -102,7 +102,7 @@ Here are the ways to call `to`:
 components()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1907)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1908)
 
 The `self.components` property can be useful to run different pipelines with the same weights and
 configurations without reallocating additional memory.
@@ -130,20 +130,10 @@ Examples:
 disable_attention_slicing()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L2067)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L2054)
 
 Disable sliced attention computation. If `enable_attention_slicing` was previously called, attention is
 computed in one step.
-
-#### disable_xformers_memory_efficient_attention[[diffusers.DiffusionPipeline.disable_xformers_memory_efficient_attention]]
-
-```python
-disable_xformers_memory_efficient_attention()
-```
-
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L2006)
-
-Disable memory efficient attention from [xFormers](https://facebookresearch.github.io/xformers/).
 
 #### download[[diffusers.DiffusionPipeline.download]]
 
@@ -151,7 +141,7 @@ Disable memory efficient attention from [xFormers](https://facebookresearch.gith
 download(pretrained_model_name, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1483)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1484)
 
 **Parameters:**
 
@@ -200,7 +190,7 @@ with `hf > auth login
 enable_attention_slicing(slice_size: str | int = 'auto')
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L2030)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L2017)
 
 **Parameters:**
 
@@ -238,7 +228,7 @@ Examples:
 enable_group_offload(onload_device: device, offload_device: device = torch.device(), offload_type: str = 'block_level', num_blocks_per_group: int | None = None, non_blocking: bool = False, use_stream: bool = False, record_stream: bool = False, low_cpu_mem_usage = False, offload_to_disk_path: str | None = None, exclude_modules: str | list[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1343)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1344)
 
 **Parameters:**
 
@@ -313,7 +303,7 @@ Example:
 enable_model_cpu_offload(gpu_id: int | None = None, device: typing.Union[torch.device, str] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1152)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1153)
 
 **Parameters:**
 
@@ -333,7 +323,7 @@ of the `unet`.
 enable_sequential_cpu_offload(gpu_id: int | None = None, device: typing.Union[torch.device, str] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1273)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1274)
 
 **Parameters:**
 
@@ -347,46 +337,13 @@ and then moved to `torch.device('meta')` and loaded to accelerator only when the
 `forward` method called. Offloading happens on a submodule basis. Memory savings are higher than with
 `enable_model_cpu_offload`, but performance is lower.
 
-#### enable_xformers_memory_efficient_attention[[diffusers.DiffusionPipeline.enable_xformers_memory_efficient_attention]]
-
-```python
-enable_xformers_memory_efficient_attention(attention_op: typing.Optional[typing.Callable] = None)
-```
-
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1975)
-
-**Parameters:**
-
-attention_op (`Callable`, *optional*) : Override the default `None` operator for use as `op` argument to the [`memory_efficient_attention()`](https://facebookresearch.github.io/xformers/components/ops.html#xformers.ops.memory_efficient_attention) function of xFormers.
-
-Enable memory efficient attention from [xFormers](https://facebookresearch.github.io/xformers/). When this
-option is enabled, you should observe lower GPU memory usage and a potential speed up during inference. Speed
-up during training is not guaranteed.
-
-> [!WARNING] > ⚠️ When memory efficient attention and sliced attention are both enabled, memory efficient
-attention takes > precedent.
-
-Examples:
-
-```py
->>> import torch
->>> from diffusers import DiffusionPipeline
->>> from xformers.ops import MemoryEfficientAttentionFlashAttentionOp
-
->>> pipe = DiffusionPipeline.from_pretrained("stabilityai/stable-diffusion-2-1", dtype=torch.float16)
->>> pipe = pipe.to("cuda")
->>> pipe.enable_xformers_memory_efficient_attention(attention_op=MemoryEfficientAttentionFlashAttentionOp)
->>> # Workaround for not accepting attention shape using VAE for Flash Attention
->>> pipe.vae.enable_xformers_memory_efficient_attention(attention_op=None)
-```
-
 #### from_pipe[[diffusers.DiffusionPipeline.from_pipe]]
 
 ```python
 from_pipe(pipeline, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L2083)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L2070)
 
 **Parameters:**
 
@@ -414,11 +371,11 @@ Examples:
 from_pretrained(pretrained_model_name_or_path: str | os.PathLike, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L638)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L639)
 
 **Parameters:**
 
-pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *repo id* (for example `CompVis/ldm-text2im-large-256`) of a pretrained pipeline hosted on the Hub. - A path to a *directory* (for example `./my_pipeline_directory/`) containing pipeline weights saved using [save_pretrained()](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.save_pretrained).
+pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *repo id* (for example `CompVis/ldm-text2im-large-256`) of a pretrained pipeline hosted on the Hub. - A path to a *directory* (for example `./my_pipeline_directory/`) containing pipeline weights saved using [save_pretrained()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.save_pretrained).
 
 dtype (`torch.dtype` or `dict[str, Union[str, torch.dtype]]`, *optional*) : Override the default `torch.dtype` and load the model with another dtype. To load submodels with different dtype pass a `dict` (for example `{'transformer': torch.bfloat16, 'vae': torch.float16}`). Set the default dtype for unspecified components with `default` (for example `{'transformer': torch.bfloat16, 'default': torch.float16}`). If a component is not specified and no default is set, `torch.float32` is used.
 
@@ -503,7 +460,7 @@ Examples:
 maybe_free_model_hooks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1250)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1251)
 
 Method that performs the following:
 - Offloads all components.
@@ -521,7 +478,7 @@ correctly when applying `enable_model_cpu_offload`.
 numpy_to_pil(images)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1945)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1946)
 
 Convert a NumPy image or a batch of images to a PIL image.
 
@@ -531,7 +488,7 @@ Convert a NumPy image or a batch of images to a PIL image.
 remove_all_hooks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1143)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1144)
 
 Removes all hooks that were added when using `enable_sequential_cpu_offload` or `enable_model_cpu_offload`.
 
@@ -541,7 +498,7 @@ Removes all hooks that were added when using `enable_sequential_cpu_offload` or 
 reset_device_map()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L1470)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L1471)
 
 Resets the device maps (if any) to None.
 
@@ -551,7 +508,7 @@ Resets the device maps (if any) to None.
 save_pretrained(save_directory: str | os.PathLike, safe_serialization: bool = True, variant: str | None = None, max_shard_size: int | str | None = None, push_to_hub: bool = False, use_flashpack: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L254)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L255)
 
 **Parameters:**
 
@@ -565,11 +522,11 @@ max_shard_size (`int` or `str`, defaults to `None`) : The maximum size for a che
 
 push_to_hub (`bool`, *optional*, defaults to `False`) : Whether or not to push your model to the Hugging Face model hub after saving it. You can specify the repository you want to push to with `repo_id` (will default to the name of `save_directory` in your namespace). 
 
-kwargs (`Dict[str, Any]`, *optional*) : Additional keyword arguments passed along to the [push_to_hub()](/docs/diffusers/v0.43.0/en/api/schedulers/overview#diffusers.utils.PushToHubMixin.push_to_hub) method.
+kwargs (`Dict[str, Any]`, *optional*) : Additional keyword arguments passed along to the [push_to_hub()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.utils.PushToHubMixin.push_to_hub) method.
 
 Save all saveable variables of the pipeline to a directory. A pipeline variable can be saved and loaded if its
 class implements both a save and loading method. The pipeline is easily reloaded using the
-[from_pretrained()](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained) class method.
+[from_pretrained()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained) class method.
 
 #### diffusers.StableDiffusionMixin.enable_freeu[[diffusers.StableDiffusionMixin.enable_freeu]]
 
@@ -577,7 +534,7 @@ class implements both a save and loading method. The pipeline is easily reloaded
 diffusers.StableDiffusionMixin.enable_freeu(s1: float, s2: float, b1: float, b2: float)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L2267)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L2254)
 
 **Parameters:**
 
@@ -602,7 +559,7 @@ that are known to work well for different pipelines such as Stable Diffusion v1,
 diffusers.StableDiffusionMixin.disable_freeu()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L2289)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L2276)
 
 Disables the FreeU mechanism if enabled.
 
@@ -614,7 +571,7 @@ Disables the FreeU mechanism if enabled.
 diffusers.utils.PushToHubMixin()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/utils/hub_utils.py#L491)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/utils/hub_utils.py#L498)
 
 A Mixin to push a model, scheduler, or pipeline to the Hugging Face Hub.
 
@@ -624,7 +581,7 @@ A Mixin to push a model, scheduler, or pipeline to the Hugging Face Hub.
 push_to_hub(repo_id: str, commit_message: str | None = None, private: bool | None = None, token: str | None = None, create_pr: bool = False, safe_serialization: bool = True, variant: str | None = None, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/utils/hub_utils.py#L526)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/utils/hub_utils.py#L533)
 
 **Parameters:**
 
@@ -666,7 +623,7 @@ unet.push_to_hub("your-org/my-finetuned-unet")
 diffusers.callbacks.PipelineCallback(cutoff_step_ratio = 1.0, cutoff_step_index = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/callbacks.py#L7)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/callbacks.py#L7)
 
 Base class for all the official callbacks used in a pipeline. This class provides a structure for implementing
 custom callbacks and ensures that all callbacks have a consistent interface.
@@ -683,7 +640,7 @@ variables listed in the `._callback_tensor_inputs` attribute of your pipeline cl
 diffusers.callbacks.SDCFGCutoffCallback(cutoff_step_ratio = 1.0, cutoff_step_index = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/callbacks.py#L69)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/callbacks.py#L69)
 
 Callback function for Stable Diffusion Pipelines. After certain number of steps (set by `cutoff_step_ratio` or
 `cutoff_step_index`), this callback will disable the CFG.
@@ -696,7 +653,7 @@ Note: This callback mutates the pipeline by changing the `_guidance_scale` attri
 diffusers.callbacks.SDXLCFGCutoffCallback(cutoff_step_ratio = 1.0, cutoff_step_index = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/callbacks.py#L98)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/callbacks.py#L98)
 
 Callback function for the base Stable Diffusion XL Pipelines. After certain number of steps (set by
 `cutoff_step_ratio` or `cutoff_step_index`), this callback will disable the CFG.
@@ -709,7 +666,7 @@ Note: This callback mutates the pipeline by changing the `_guidance_scale` attri
 diffusers.callbacks.SDXLControlnetCFGCutoffCallback(cutoff_step_ratio = 1.0, cutoff_step_index = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/callbacks.py#L140)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/callbacks.py#L140)
 
 Callback function for the Controlnet Stable Diffusion XL Pipelines. After certain number of steps (set by
 `cutoff_step_ratio` or `cutoff_step_index`), this callback will disable the CFG.
@@ -722,7 +679,7 @@ Note: This callback mutates the pipeline by changing the `_guidance_scale` attri
 diffusers.callbacks.IPAdapterScaleCutoffCallback(cutoff_step_ratio = 1.0, cutoff_step_index = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/callbacks.py#L188)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/callbacks.py#L188)
 
 Callback function for any pipeline that inherits `IPAdapterMixin`. After certain number of steps (set by
 `cutoff_step_ratio` or `cutoff_step_index`), this callback will set the IP Adapter scale to `0.0`.
@@ -735,12 +692,396 @@ Note: This callback mutates the IP Adapter attention processors by setting the s
 diffusers.callbacks.SD3CFGCutoffCallback(cutoff_step_ratio = 1.0, cutoff_step_index = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/callbacks.py#L212)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/callbacks.py#L212)
 
 Callback function for Stable Diffusion 3 Pipelines. After certain number of steps (set by `cutoff_step_ratio` or
 `cutoff_step_index`), this callback will disable the CFG.
 
 Note: This callback mutates the pipeline by changing the `_guidance_scale` attribute to 0.0 after the cutoff step.
 
-### Latent Diffusion
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/latent_diffusion.md
+### Chronoedit
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/chronoedit.md
+
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License. -->
+
+  
+    
+      
+    
+  
+
+# ChronoEdit
+
+[ChronoEdit: Towards Temporal Reasoning for Image Editing and World Simulation](https://huggingface.co/papers/2510.04290) from NVIDIA and University of Toronto, by Jay Zhangjie Wu, Xuanchi Ren, Tianchang Shen, Tianshi Cao, Kai He, Yifan Lu, Ruiyuan Gao, Enze Xie, Shiyi Lan, Jose M. Alvarez, Jun Gao, Sanja Fidler, Zian Wang, Huan Ling.
+
+> **TL;DR:** ChronoEdit reframes image editing as a video generation task, using input and edited images as start/end frames to leverage pretrained video models with temporal consistency. A temporal reasoning stage introduces reasoning tokens to ensure physically plausible edits and visualize the editing trajectory.
+
+*Recent advances in large generative models have greatly enhanced both image editing and in-context image generation, yet a critical gap remains in ensuring physical consistency, where edited objects must remain coherent. This capability is especially vital for world simulation related tasks. In this paper, we present ChronoEdit, a framework that reframes image editing as a video generation problem. First, ChronoEdit treats the input and edited images as the first and last frames of a video, allowing it to leverage large pretrained video generative models that capture not only object appearance but also the implicit physics of motion and interaction through learned temporal consistency. Second, ChronoEdit introduces a temporal reasoning stage that explicitly performs editing at inference time. Under this setting, target frame is jointly denoised with reasoning tokens to imagine a plausible editing trajectory that constrains the solution space to physically viable transformations. The reasoning tokens are then dropped after a few steps to avoid the high computational cost of rendering a full video. To validate ChronoEdit, we introduce PBench-Edit, a new benchmark of image-prompt pairs for contexts that require physical consistency, and demonstrate that ChronoEdit surpasses state-of-the-art baselines in both visual fidelity and physical plausibility. Project page for code and models: [this https URL](https://research.nvidia.com/labs/toronto-ai/chronoedit).*
+
+The ChronoEdit pipeline is developed by the ChronoEdit Team. The original code is available on [GitHub](https://github.com/nv-tlabs/ChronoEdit), and pretrained models can be found in the [nvidia/ChronoEdit](https://huggingface.co/collections/nvidia/chronoedit) collection on Hugging Face.
+
+Available Models/LoRAs:
+- [nvidia/ChronoEdit-14B-Diffusers](https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers)
+- [nvidia/ChronoEdit-14B-Diffusers-Upscaler-Lora](https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers-Upscaler-Lora)
+- [nvidia/ChronoEdit-14B-Diffusers-Paint-Brush-Lora](https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers-Paint-Brush-Lora)
+
+### Image Editing
+
+```py
+import torch
+import numpy as np
+from diffusers import AutoencoderKLWan, ChronoEditTransformer3DModel, ChronoEditPipeline
+from diffusers.utils import export_to_video, load_image
+from transformers import CLIPVisionModel
+from PIL import Image
+
+model_id = "nvidia/ChronoEdit-14B-Diffusers"
+image_encoder = CLIPVisionModel.from_pretrained(model_id, subfolder="image_encoder", dtype=torch.float32)
+vae = AutoencoderKLWan.from_pretrained(model_id, subfolder="vae", dtype=torch.float32)
+transformer = ChronoEditTransformer3DModel.from_pretrained(model_id, subfolder="transformer", dtype=torch.bfloat16)
+pipe = ChronoEditPipeline.from_pretrained(model_id, image_encoder=image_encoder, transformer=transformer, vae=vae, dtype=torch.bfloat16)
+pipe.to("cuda")  # or "mps", "xpu", "cpu"
+
+image = load_image(
+    "https://huggingface.co/spaces/nvidia/ChronoEdit/resolve/main/examples/3.png"
+)
+max_area = 720 * 1280
+aspect_ratio = image.height / image.width
+mod_value = pipe.vae_scale_factor_spatial * pipe.transformer.config.patch_size[1]
+height = round(np.sqrt(max_area * aspect_ratio)) // mod_value * mod_value
+width = round(np.sqrt(max_area / aspect_ratio)) // mod_value * mod_value
+print("width", width, "height", height)
+image = image.resize((width, height))
+prompt = (
+    "The user wants to transform the image by adding a small, cute mouse sitting inside the floral teacup, enjoying a spa bath. The mouse should appear relaxed and cheerful, with a tiny white bath towel draped over its head like a turban. It should be positioned comfortably in the cup’s liquid, with gentle steam rising around it to blend with the cozy atmosphere. "
+    "The mouse’s pose should be natural—perhaps sitting upright with paws resting lightly on the rim or submerged in the tea. The teacup’s floral design, gold trim, and warm lighting must remain unchanged to preserve the original aesthetic. The steam should softly swirl around the mouse, enhancing the spa-like, whimsical mood."
+)
+
+output = pipe(
+    image=image,
+    prompt=prompt,
+    height=height,
+    width=width,
+    num_frames=5,
+    num_inference_steps=50,
+    guidance_scale=5.0,
+    enable_temporal_reasoning=False,
+    num_temporal_reasoning_steps=0,
+).frames[0]
+Image.fromarray((output[-1] * 255).clip(0, 255).astype("uint8")).save("output.png")
+```
+
+Optionally, enable **temporal reasoning** for improved physical consistency:
+```py
+output = pipe(
+    image=image,
+    prompt=prompt,
+    height=height,
+    width=width,
+    num_frames=29,
+    num_inference_steps=50,
+    guidance_scale=5.0,
+    enable_temporal_reasoning=True,
+    num_temporal_reasoning_steps=50,
+).frames[0]
+export_to_video(output, "output.mp4", fps=16)
+Image.fromarray((output[-1] * 255).clip(0, 255).astype("uint8")).save("output.png")
+```
+
+### Inference with 8-Step Distillation Lora
+
+```py
+import torch
+import numpy as np
+from diffusers import AutoencoderKLWan, ChronoEditTransformer3DModel, ChronoEditPipeline
+from diffusers.schedulers import UniPCMultistepScheduler
+from diffusers.utils import export_to_video, load_image
+from transformers import CLIPVisionModel
+from PIL import Image
+
+model_id = "nvidia/ChronoEdit-14B-Diffusers"
+image_encoder = CLIPVisionModel.from_pretrained(model_id, subfolder="image_encoder", dtype=torch.float32)
+vae = AutoencoderKLWan.from_pretrained(model_id, subfolder="vae", dtype=torch.float32)
+transformer = ChronoEditTransformer3DModel.from_pretrained(model_id, subfolder="transformer", dtype=torch.bfloat16)
+pipe = ChronoEditPipeline.from_pretrained(model_id, image_encoder=image_encoder, transformer=transformer, vae=vae, dtype=torch.bfloat16)
+pipe.load_lora_weights("nvidia/ChronoEdit-14B-Diffusers", weight_name="lora/chronoedit_distill_lora.safetensors", adapter_name="distill")
+pipe.fuse_lora(adapter_names=["distill"], lora_scale=1.0)
+pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config, flow_shift=2.0)
+pipe.to("cuda")  # or "mps", "xpu", "cpu"
+
+image = load_image(
+    "https://huggingface.co/spaces/nvidia/ChronoEdit/resolve/main/examples/3.png"
+)
+max_area = 720 * 1280
+aspect_ratio = image.height / image.width
+mod_value = pipe.vae_scale_factor_spatial * pipe.transformer.config.patch_size[1]
+height = round(np.sqrt(max_area * aspect_ratio)) // mod_value * mod_value
+width = round(np.sqrt(max_area / aspect_ratio)) // mod_value * mod_value
+print("width", width, "height", height)
+image = image.resize((width, height))
+prompt = (
+    "The user wants to transform the image by adding a small, cute mouse sitting inside the floral teacup, enjoying a spa bath. The mouse should appear relaxed and cheerful, with a tiny white bath towel draped over its head like a turban. It should be positioned comfortably in the cup’s liquid, with gentle steam rising around it to blend with the cozy atmosphere. "
+    "The mouse’s pose should be natural—perhaps sitting upright with paws resting lightly on the rim or submerged in the tea. The teacup’s floral design, gold trim, and warm lighting must remain unchanged to preserve the original aesthetic. The steam should softly swirl around the mouse, enhancing the spa-like, whimsical mood."
+)
+
+output = pipe(
+    image=image,
+    prompt=prompt,
+    height=height,
+    width=width,
+    num_frames=5,
+    num_inference_steps=8,
+    guidance_scale=1.0,
+    enable_temporal_reasoning=False,
+    num_temporal_reasoning_steps=0,
+).frames[0]
+export_to_video(output, "output.mp4", fps=16)
+Image.fromarray((output[-1] * 255).clip(0, 255).astype("uint8")).save("output.png")
+```
+
+### Inference with Multiple LoRAs
+
+```py
+import torch
+import numpy as np
+from diffusers import AutoencoderKLWan, ChronoEditTransformer3DModel, ChronoEditPipeline
+from diffusers.schedulers import UniPCMultistepScheduler
+from diffusers.utils import export_to_video, load_image
+from transformers import CLIPVisionModel
+from PIL import Image
+
+model_id = "nvidia/ChronoEdit-14B-Diffusers"
+image_encoder = CLIPVisionModel.from_pretrained(model_id, subfolder="image_encoder", dtype=torch.float32)
+vae = AutoencoderKLWan.from_pretrained(model_id, subfolder="vae", dtype=torch.float32)
+transformer = ChronoEditTransformer3DModel.from_pretrained(model_id, subfolder="transformer", dtype=torch.bfloat16)
+pipe = ChronoEditPipeline.from_pretrained(model_id, image_encoder=image_encoder, transformer=transformer, vae=vae, dtype=torch.bfloat16)
+pipe.load_lora_weights("nvidia/ChronoEdit-14B-Diffusers-Paint-Brush-Lora", weight_name="paintbrush_lora_diffusers.safetensors", adapter_name="paintbrush")
+pipe.load_lora_weights("nvidia/ChronoEdit-14B-Diffusers", weight_name="lora/chronoedit_distill_lora.safetensors", adapter_name="distill")
+pipe.fuse_lora(adapter_names=["paintbrush", "distill"], lora_scale=1.0)
+pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config, flow_shift=2.0)
+pipe.to("cuda")  # or "mps", "xpu", "cpu"
+
+image = load_image(
+    "https://raw.githubusercontent.com/nv-tlabs/ChronoEdit/refs/heads/main/assets/images/input_paintbrush.png"
+)
+max_area = 720 * 1280
+aspect_ratio = image.height / image.width
+mod_value = pipe.vae_scale_factor_spatial * pipe.transformer.config.patch_size[1]
+height = round(np.sqrt(max_area * aspect_ratio)) // mod_value * mod_value
+width = round(np.sqrt(max_area / aspect_ratio)) // mod_value * mod_value
+print("width", width, "height", height)
+image = image.resize((width, height))
+prompt = (
+    "Turn the pencil sketch in the image into an actual object that is consistent with the image’s content. The user wants to change the sketch to a crown and a hat."
+)
+
+output = pipe(
+    image=image,
+    prompt=prompt,
+    height=height,
+    width=width,
+    num_frames=5,
+    num_inference_steps=8,
+    guidance_scale=1.0,
+    enable_temporal_reasoning=False,
+    num_temporal_reasoning_steps=0,
+).frames[0]
+export_to_video(output, "output.mp4", fps=16)
+Image.fromarray((output[-1] * 255).clip(0, 255).astype("uint8")).save("output_1.png")
+```
+
+## ChronoEditPipeline[[diffusers.ChronoEditPipeline]]
+
+#### diffusers.ChronoEditPipeline[[diffusers.ChronoEditPipeline]]
+
+```python
+diffusers.ChronoEditPipeline(tokenizer: AutoTokenizer, text_encoder: UMT5EncoderModel, image_encoder: CLIPVisionModel, image_processor: CLIPImageProcessorPil, transformer: ChronoEditTransformer3DModel, vae: AutoencoderKLWan, scheduler: FlowMatchEulerDiscreteScheduler)
+```
+
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/chronoedit/pipeline_chronoedit.py#L128)
+
+**Parameters:**
+
+tokenizer (`T5Tokenizer`) : Tokenizer from [T5](https://huggingface.co/docs/transformers/en/model_doc/t5#transformers.T5Tokenizer), specifically the [google/umt5-xxl](https://huggingface.co/google/umt5-xxl) variant.
+
+text_encoder (`T5EncoderModel`) : [T5](https://huggingface.co/docs/transformers/en/model_doc/t5#transformers.T5EncoderModel), specifically the [google/umt5-xxl](https://huggingface.co/google/umt5-xxl) variant.
+
+image_encoder (`CLIPVisionModel`) : [CLIP](https://huggingface.co/docs/transformers/model_doc/clip#transformers.CLIPVisionModel), specifically the [clip-vit-huge-patch14](https://github.com/mlfoundations/open_clip/blob/main/docs/PRETRAINED.md#vit-h14-xlm-roberta-large) variant.
+
+transformer ([WanTransformer3DModel](/docs/diffusers/v0.44.0/en/api/models/wan_transformer_3d#diffusers.WanTransformer3DModel)) : Conditional Transformer to denoise the input latents.
+
+scheduler ([UniPCMultistepScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/unipc#diffusers.UniPCMultistepScheduler)) : A scheduler to be used in combination with `transformer` to denoise the encoded image latents.
+
+vae ([AutoencoderKLWan](/docs/diffusers/v0.44.0/en/api/models/autoencoder_kl_wan#diffusers.AutoencoderKLWan)) : Variational Auto-Encoder (VAE) Model to encode and decode videos to and from latent representations.
+
+Pipeline for image-to-video generation using Wan.
+
+This model inherits from [DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline). Check the superclass documentation for the generic methods
+implemented for all pipelines (downloading, saving, running on a particular device, etc.).
+
+#### __call__[[diffusers.ChronoEditPipeline.__call__]]
+
+```python
+__call__(image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, list[PIL.Image.Image], list[numpy.ndarray], list[torch.Tensor]], prompt: str | list[str] = None, negative_prompt: str | list[str] = None, height: int = 480, width: int = 832, num_frames: int = 81, num_inference_steps: int = 50, guidance_scale: float = 5.0, num_videos_per_prompt: int | None = 1, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, latents: typing.Optional[torch.Tensor] = None, prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, image_embeds: typing.Optional[torch.Tensor] = None, output_type: str | None = 'np', return_dict: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, callback_on_step_end: typing.Optional[typing.Callable[[int, int, NoneType], diffusers.callbacks.PipelineCallback | diffusers.callbacks.MultiPipelineCallbacks]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'], max_sequence_length: int = 512, enable_temporal_reasoning: bool = False, num_temporal_reasoning_steps: int = 0)
+```
+
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/chronoedit/pipeline_chronoedit.py#L470)
+
+**Parameters:**
+
+image (`PipelineImageInput`) : The input image to condition the generation on. Must be an image, a list of images or a `torch.Tensor`.
+
+prompt (`str` or `list[str]`, *optional*) : The prompt or prompts to guide the image generation. If not defined, one has to pass `prompt_embeds`. instead.
+
+negative_prompt (`str` or `list[str]`, *optional*) : The prompt or prompts not to guide the image generation. If not defined, one has to pass `negative_prompt_embeds` instead. Ignored when not using guidance (i.e., ignored if `guidance_scale` is less than `1`).
+
+height (`int`, defaults to `480`) : The height of the generated video.
+
+width (`int`, defaults to `832`) : The width of the generated video.
+
+num_frames (`int`, defaults to `81`) : The number of frames in the generated video.
+
+num_inference_steps (`int`, defaults to `50`) : The number of denoising steps. More denoising steps usually lead to a higher quality image at the expense of slower inference.
+
+guidance_scale (`float`, defaults to `5.0`) : Guidance scale as defined in [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598). `guidance_scale` is defined as `w` of equation 2. of [Imagen Paper](https://arxiv.org/pdf/2205.11487.pdf). Guidance scale is enabled by setting `guidance_scale > 1`. Higher guidance scale encourages to generate images that are closely linked to the text `prompt`, usually at the expense of lower image quality.
+
+num_videos_per_prompt (`int`, *optional*, defaults to 1) : The number of images to generate per prompt.
+
+generator (`torch.Generator` or `list[torch.Generator]`, *optional*) : A [`torch.Generator`](https://pytorch.org/docs/stable/generated/torch.Generator.html) to make generation deterministic.
+
+latents (`torch.Tensor`, *optional*) : Pre-generated noisy latents sampled from a Gaussian distribution, to be used as inputs for image generation. Can be used to tweak the same generation with different prompts. If not provided, a latents tensor is generated by sampling using the supplied random `generator`.
+
+prompt_embeds (`torch.Tensor`, *optional*) : Pre-generated text embeddings. Can be used to easily tweak text inputs (prompt weighting). If not provided, text embeddings are generated from the `prompt` input argument.
+
+negative_prompt_embeds (`torch.Tensor`, *optional*) : Pre-generated text embeddings. Can be used to easily tweak text inputs (prompt weighting). If not provided, text embeddings are generated from the `negative_prompt` input argument.
+
+image_embeds (`torch.Tensor`, *optional*) : Pre-generated image embeddings. Can be used to easily tweak image inputs (weighting). If not provided, image embeddings are generated from the `image` input argument.
+
+output_type (`str`, *optional*, defaults to `"np"`) : The output format of the generated image. Choose between `PIL.Image` or `np.array`.
+
+return_dict (`bool`, *optional*, defaults to `True`) : Whether or not to return a `ChronoEditPipelineOutput` instead of a plain tuple.
+
+attention_kwargs (`dict`, *optional*) : A kwargs dictionary that if specified is passed along to the `AttentionProcessor` as defined under `self.processor` in [diffusers.models.attention_processor](https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/attention_processor.py).
+
+callback_on_step_end (`Callable`, `PipelineCallback`, `MultiPipelineCallbacks`, *optional*) : A function or a subclass of `PipelineCallback` or `MultiPipelineCallbacks` that is called at the end of each denoising step during the inference. with the following arguments: `callback_on_step_end(self: DiffusionPipeline, step: int, timestep: int, callback_kwargs: Dict)`. `callback_kwargs` will include a list of all tensors as specified by `callback_on_step_end_tensor_inputs`.
+
+callback_on_step_end_tensor_inputs (`List`, *optional*) : The list of tensor inputs for the `callback_on_step_end` function. The tensors specified in the list will be passed as `callback_kwargs` argument. You will only be able to include variables listed in the `._callback_tensor_inputs` attribute of your pipeline class.
+
+max_sequence_length (`int`, defaults to `512`) : The maximum sequence length of the text encoder. If the prompt is longer than this, it will be truncated. If the prompt is shorter, it will be padded to this length.
+
+enable_temporal_reasoning (`bool`, *optional*, defaults to `False`) : Whether to enable temporal reasoning.
+
+num_temporal_reasoning_steps (`int`, *optional*, defaults to `0`) : The number of steps to enable temporal reasoning.
+
+**Returns:** `~ChronoEditPipelineOutput` or `tuple`
+
+If `return_dict` is `True`, `ChronoEditPipelineOutput` is returned, otherwise a `tuple` is returned
+where the first element is a list with the generated images and the second element is a list of `bool`s
+indicating whether the corresponding generated image contains "not-safe-for-work" (nsfw) content.
+
+The call function to the pipeline for generation.
+
+Examples:
+```python
+>>> import torch
+>>> import numpy as np
+>>> from diffusers import AutoencoderKLWan, ChronoEditTransformer3DModel, ChronoEditPipeline
+>>> from diffusers.utils import export_to_video, load_image
+>>> from transformers import CLIPVisionModel
+
+>>> # Available models: nvidia/ChronoEdit-14B-Diffusers
+>>> model_id = "nvidia/ChronoEdit-14B-Diffusers"
+>>> image_encoder = CLIPVisionModel.from_pretrained(
+...     model_id, subfolder="image_encoder", torch_dtype=torch.float32
+... )
+>>> vae = AutoencoderKLWan.from_pretrained(model_id, subfolder="vae", torch_dtype=torch.float32)
+>>> transformer = ChronoEditTransformer3DModel.from_pretrained(
+...     model_id, subfolder="transformer", torch_dtype=torch.bfloat16
+... )
+>>> pipe = ChronoEditPipeline.from_pretrained(
+...     model_id, vae=vae, image_encoder=image_encoder, transformer=transformer, torch_dtype=torch.bfloat16
+... )
+>>> pipe.to("cuda")
+
+>>> image = load_image("https://huggingface.co/spaces/nvidia/ChronoEdit/resolve/main/examples/3.png")
+>>> max_area = 720 * 1280
+>>> aspect_ratio = image.height / image.width
+>>> mod_value = pipe.vae_scale_factor_spatial * pipe.transformer.config.patch_size[1]
+>>> height = round(np.sqrt(max_area * aspect_ratio)) // mod_value * mod_value
+>>> width = round(np.sqrt(max_area / aspect_ratio)) // mod_value * mod_value
+>>> image = image.resize((width, height))
+>>> prompt = (
+...     "The user wants to transform the image by adding a small, cute mouse sitting inside the floral teacup, enjoying a spa bath. The mouse should appear relaxed and cheerful, with a tiny white bath towel draped over its head like a turban. It should be positioned comfortably in the cup’s liquid, with gentle steam rising around it to blend with the cozy atmosphere. "
+...     "The mouse’s pose should be natural—perhaps sitting upright with paws resting lightly on the rim or submerged in the tea. The teacup’s floral design, gold trim, and warm lighting must remain unchanged to preserve the original aesthetic. The steam should softly swirl around the mouse, enhancing the spa-like, whimsical mood."
+... )
+
+>>> output = pipe(
+...     image=image,
+...     prompt=prompt,
+...     height=height,
+...     width=width,
+...     num_frames=5,
+...     guidance_scale=5.0,
+...     enable_temporal_reasoning=False,
+...     num_temporal_reasoning_steps=0,
+... ).frames[0]
+>>> export_to_video(output, "output.mp4", fps=16)
+```
+
+#### encode_prompt[[diffusers.ChronoEditPipeline.encode_prompt]]
+
+```python
+encode_prompt(prompt: str | list[str], negative_prompt: str | list[str] | None = None, do_classifier_free_guidance: bool = True, num_videos_per_prompt: int = 1, prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, max_sequence_length: int = 226, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None)
+```
+
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/chronoedit/pipeline_chronoedit.py#L242)
+
+**Parameters:**
+
+prompt (`str` or `list[str]`, *optional*) : prompt to be encoded
+
+negative_prompt (`str` or `list[str]`, *optional*) : The prompt or prompts not to guide the image generation. If not defined, one has to pass `negative_prompt_embeds` instead. Ignored when not using guidance (i.e., ignored if `guidance_scale` is less than `1`).
+
+do_classifier_free_guidance (`bool`, *optional*, defaults to `True`) : Whether to use classifier free guidance or not.
+
+num_videos_per_prompt (`int`, *optional*, defaults to 1) : Number of videos that should be generated per prompt. torch device to place the resulting embeddings on
+
+prompt_embeds (`torch.Tensor`, *optional*) : Pre-generated text embeddings. Can be used to easily tweak text inputs, *e.g.* prompt weighting. If not provided, text embeddings will be generated from `prompt` input argument.
+
+negative_prompt_embeds (`torch.Tensor`, *optional*) : Pre-generated negative text embeddings. Can be used to easily tweak text inputs, *e.g.* prompt weighting. If not provided, negative_prompt_embeds will be generated from `negative_prompt` input argument.
+
+device : (`torch.device`, *optional*): torch device
+
+dtype : (`torch.dtype`, *optional*): torch dtype
+
+Encodes the prompt into text encoder hidden states.
+
+## ChronoEditPipelineOutput[[diffusers.pipelines.chronoedit.pipeline_output.ChronoEditPipelineOutput]]
+
+#### diffusers.pipelines.chronoedit.pipeline_output.ChronoEditPipelineOutput[[diffusers.pipelines.chronoedit.pipeline_output.ChronoEditPipelineOutput]]
+
+```python
+diffusers.pipelines.chronoedit.pipeline_output.ChronoEditPipelineOutput(frames: Tensor)
+```
+
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/chronoedit/pipeline_output.py#L9)
+
+**Parameters:**
+
+frames (`torch.Tensor`, `np.ndarray`, or list[list[PIL.Image.Image]]) : List of video outputs - It can be a nested list of length `batch_size,` with each sub-list containing denoised PIL image sequences of length `num_frames.` It can also be a NumPy array or Torch tensor of shape `(batch_size, num_frames, channels, height, width)`.
+
+Output class for ChronoEdit pipelines.
+
+### ACE-Step 1.5
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/ace_step.md

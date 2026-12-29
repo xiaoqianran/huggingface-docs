@@ -10,7 +10,7 @@ Customized activation functions for supporting various models in 🤗 Diffusers.
 diffusers.models.activations.GELU(dim_in: int, dim_out: int, approximate: str = 'none', bias: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/activations.py#L65)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/activations.py#L65)
 
 **Parameters:**
 
@@ -32,7 +32,7 @@ GELU activation function with tanh approximation support with `approximate="tanh
 diffusers.models.activations.GEGLU(dim_in: int, dim_out: int, bias: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/activations.py#L90)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/activations.py#L90)
 
 **Parameters:**
 
@@ -52,7 +52,7 @@ A [variant](https://huggingface.co/papers/2002.05202) of the gated linear unit a
 diffusers.models.activations.ApproximateGELU(dim_in: int, dim_out: int, bias: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/activations.py#L143)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/activations.py#L143)
 
 **Parameters:**
 
@@ -73,7 +73,7 @@ The approximate form of the Gaussian Error Linear Unit (GELU). For more details,
 diffusers.models.activations.SwiGLU(dim_in: int, dim_out: int, bias: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/activations.py#L120)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/activations.py#L120)
 
 **Parameters:**
 
@@ -94,7 +94,7 @@ A [variant](https://huggingface.co/papers/2002.05202) of the gated linear unit a
 diffusers.models.activations.FP32SiLU()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/activations.py#L53)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/activations.py#L53)
 
 SiLU activation function with input upcasted to torch.float32.
 
@@ -106,7 +106,7 @@ SiLU activation function with input upcasted to torch.float32.
 diffusers.models.activations.LinearActivation(dim_in: int, dim_out: int, bias: bool = True, activation: str = 'silu')
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/activations.py#L163)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/activations.py#L163)
 
-### Outputs
-https://huggingface.co/docs/diffusers/v0.43.0/api/outputs.md
+### Overview
+https://huggingface.co/docs/diffusers/v0.44.0/api/internal_classes_overview.md

@@ -1,6 +1,6 @@
 # AutoModel
 
-[AutoModel](/docs/diffusers/v0.43.0/en/api/models/auto_model#diffusers.AutoModel) automatically retrieves the correct model class from the checkpoint `config.json` file.
+[AutoModel](/docs/diffusers/v0.44.0/en/api/models/auto_model#diffusers.AutoModel) automatically retrieves the correct model class from the checkpoint `config.json` file.
 
 ## AutoModel[[diffusers.AutoModel]]
 
@@ -10,7 +10,7 @@
 diffusers.AutoModel(*args, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/auto_model.py#L27)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/auto_model.py#L27)
 
 #### from_pretrained[[diffusers.AutoModel.from_pretrained]]
 
@@ -18,11 +18,11 @@ diffusers.AutoModel(*args, **kwargs)
 from_pretrained(pretrained_model_or_path: str | os.PathLike | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/auto_model.py#L155)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/auto_model.py#L155)
 
 **Parameters:**
 
-pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *model id* (for example `google/ddpm-celebahq-256`) of a pretrained model hosted on the Hub. - A path to a *directory* (for example `./my_model_directory`) containing the model weights saved with [save_pretrained()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.save_pretrained). 
+pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *model id* (for example `google/ddpm-celebahq-256`) of a pretrained model hosted on the Hub. - A path to a *directory* (for example `./my_model_directory`) containing the model weights saved with [save_pretrained()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.save_pretrained). 
 
 cache_dir (`str | os.PathLike`, *optional*) : Path to a directory where a downloaded pretrained model configuration is cached if the standard cache is not used.
 
@@ -44,7 +44,7 @@ subfolder (`str`, *optional*, defaults to `""`) : The subfolder location of a mo
 
 mirror (`str`, *optional*) : Mirror source to resolve accessibility issues if you're downloading a model in China. We do not guarantee the timeliness or safety of the source, and you should refer to the mirror site for more information.
 
-device_map (`str` or `dict[str, int | str | torch.device]`, *optional*) : A map that specifies where each submodule should go. It doesn't need to be defined for each parameter/buffer name; once a given module name is inside, every submodule of it will be sent to the same device. Defaults to `None`, meaning that the model will be loaded on CPU.  Set `device_map="auto"` to have 🤗 Accelerate automatically compute the most optimized `device_map`. For more information about each option see [designing a device map](https://hf.co/docs/accelerate/main/en/usage_guides/big_modeling#designing-a-device-map).
+device_map (`str` or `dict[str, int | str | torch.device]`, *optional*) : A map that specifies where each submodule should go. It doesn't need to be defined for each parameter/buffer name; once a given module name is inside, every submodule of it will be sent to the same device. Defaults to `None`, meaning that the model will be loaded on CPU.  Set `device_map="auto"` to have 🤗 Accelerate automatically compute the most optimized `device_map`. For more information about each option see [designing a device map](https://huggingface.co/docs/accelerate/main/en/concept_guides/big_model_inference#designing-a-device-map).
 
 max_memory (`Dict`, *optional*) : A dictionary device identifier for the maximum memory. Will default to the maximum memory available for each GPU and the available CPU RAM if unset.
 
@@ -69,8 +69,8 @@ train the model, set it back in training mode with `model.train()`.
 
 > [!TIP] > To use private or [gated models](https://huggingface.co/docs/hub/models-gated#gated-models), log-in
 with `hf > auth login`. You can also activate the special >
-["offline-mode"](https://huggingface.co/diffusers/installation.html#offline-mode) to use this method in a >
-firewalled environment.
+["offline-mode"](https://huggingface.co/docs/diffusers/installation#cache) to use this method in a > firewalled
+environment.
 
 Example:
 
@@ -94,7 +94,7 @@ You should probably TRAIN this model on a down-stream task to be able to use it 
 from_config(pretrained_model_name_or_path_or_dict: str | os.PathLike | dict | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/auto_model.py#L38)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/auto_model.py#L38)
 
 **Parameters:**
 
@@ -131,5 +131,5 @@ from diffusers import AutoModel
 model = AutoModel.from_config("stable-diffusion-v1-5/stable-diffusion-v1-5", subfolder="unet")
 ```
 
-### AutoencoderKLWan
-https://huggingface.co/docs/diffusers/v0.43.0/api/models/autoencoder_kl_wan.md
+### AutoencoderKLKVAEAudio
+https://huggingface.co/docs/diffusers/v0.44.0/api/models/autoencoder_kl_kvae_audio.md

@@ -1,6 +1,6 @@
 # LongCat-AudioDiT
 
-LongCat-AudioDiT is a text-to-audio diffusion model from Meituan LongCat. The diffusers integration exposes a standard [DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) interface for text-conditioned audio generation.
+LongCat-AudioDiT is a text-to-audio diffusion model from Meituan LongCat. The diffusers integration exposes a standard [DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) interface for text-conditioned audio generation.
 
 This pipeline was adapted from the LongCat-AudioDiT reference implementation: https://github.com/meituan-longcat/LongCat-AudioDiT
 
@@ -46,7 +46,7 @@ sf.write("longcat.wav", audio, pipeline.sample_rate)
 diffusers.LongCatAudioDiTPipeline(vae: LongCatAudioDiTVae, text_encoder: UMT5EncoderModel, tokenizer: PreTrainedTokenizerBase, transformer: LongCatAudioDiTTransformer, scheduler: diffusers.schedulers.scheduling_flow_match_euler_discrete.FlowMatchEulerDiscreteScheduler | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/longcat_audio_dit/pipeline_longcat_audio_dit.py#L99)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/longcat_audio_dit/pipeline_longcat_audio_dit.py#L99)
 
 #### __call__[[diffusers.LongCatAudioDiTPipeline.__call__]]
 
@@ -54,7 +54,7 @@ diffusers.LongCatAudioDiTPipeline(vae: LongCatAudioDiTVae, text_encoder: UMT5Enc
 __call__(prompt: str | list[str], negative_prompt: str | list[str] | None = None, audio_duration_s: float | None = None, latents: typing.Optional[torch.Tensor] = None, num_inference_steps: int = 16, guidance_scale: float = 4.0, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, output_type: str = 'np', return_dict: bool = True, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'])
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/longcat_audio_dit/pipeline_longcat_audio_dit.py#L219)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/longcat_audio_dit/pipeline_longcat_audio_dit.py#L219)
 
 **Parameters:**
 
@@ -80,9 +80,9 @@ callback_on_step_end (`Callable`, *optional*) : A function called at the end of 
 
 callback_on_step_end_tensor_inputs (`list`, defaults to `["latents"]`) : Tensor inputs passed to `callback_on_step_end`.
 
-**Returns:** [AudioPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/audioldm2#diffusers.AudioPipelineOutput) or `tuple`
+**Returns:** [AudioPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/audioldm2#diffusers.AudioPipelineOutput) or `tuple`
 
-[AudioPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/audioldm2#diffusers.AudioPipelineOutput) if `return_dict` is True,
+[AudioPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/audioldm2#diffusers.AudioPipelineOutput) if `return_dict` is True,
 otherwise a `tuple`. When returning a tuple, the first element is the generated audio waveform.
 
 Function invoked when calling the pipeline for generation.
@@ -113,11 +113,11 @@ Examples:
 from_pretrained(pretrained_model_name_or_path: str | os.PathLike, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/pipeline_utils.py#L638)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/pipeline_utils.py#L639)
 
 **Parameters:**
 
-pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *repo id* (for example `CompVis/ldm-text2im-large-256`) of a pretrained pipeline hosted on the Hub. - A path to a *directory* (for example `./my_pipeline_directory/`) containing pipeline weights saved using [save_pretrained()](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.save_pretrained).
+pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *repo id* (for example `CompVis/ldm-text2im-large-256`) of a pretrained pipeline hosted on the Hub. - A path to a *directory* (for example `./my_pipeline_directory/`) containing pipeline weights saved using [save_pretrained()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.save_pretrained).
 
 dtype (`torch.dtype` or `dict[str, Union[str, torch.dtype]]`, *optional*) : Override the default `torch.dtype` and load the model with another dtype. To load submodels with different dtype pass a `dict` (for example `{'transformer': torch.bfloat16, 'vae': torch.float16}`). Set the default dtype for unspecified components with `default` (for example `{'transformer': torch.bfloat16, 'default': torch.float16}`). If a component is not specified and no default is set, `torch.float32` is used.
 
@@ -197,7 +197,7 @@ Examples:
 ```
 
 ### Ltx2
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/ltx2.md
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/ltx2.md
 
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -876,8 +876,8 @@ The upsample step and the stage 2 call itself are unchanged from the distilled r
 
 LTX-2.5 ships two video decoders over the same latent space, so latents are interchangeable between them:
 
-- `vae/` — the convolutional VAE ([AutoencoderKLLTX2Video](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video)). It is what the pipelines decode with, so every snippet above already uses it, and it is the only one of the two that tiles (`pipe.vae.enable_tiling()`), which is usually what makes a high resolution fit.
-- `diffusion_decoder/` — [LTX2VideoDiffusionDecoderModel](/docs/diffusers/v0.43.0/en/api/models/ltx2_diffusion_decoder#diffusers.LTX2VideoDiffusionDecoderModel). It is a diffusion model in its own right rather than a pipeline component, so it is not passed as a `vae`: run the pipeline with `output_type="latent"` and hand the latents to [LTX2VideoDiffusionDecodePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2VideoDiffusionDecodePipeline).
+- `vae/` — the convolutional VAE ([AutoencoderKLLTX2Video](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video)). It is what the pipelines decode with, so every snippet above already uses it, and it is the only one of the two that tiles (`pipe.vae.enable_tiling()`), which is usually what makes a high resolution fit.
+- `diffusion_decoder/` — [LTX2VideoDiffusionDecoderModel](/docs/diffusers/v0.44.0/en/api/models/ltx2_diffusion_decoder#diffusers.LTX2VideoDiffusionDecoderModel). It is a diffusion model in its own right rather than a pipeline component, so it is not passed as a `vae`: run the pipeline with `output_type="latent"` and hand the latents to [LTX2VideoDiffusionDecodePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2VideoDiffusionDecodePipeline).
 
 Encoding always goes through `vae/`, so image and video conditioning are unaffected by the choice.
 
@@ -952,7 +952,7 @@ To combine this with [two-stage generation](#two-stage-generation-for-ltx-25), a
 
 `decoder.enable_tiling()` is what keeps a high resolution decode in memory, the same way `pipe.vae.enable_tiling()` does for the convolutional VAE. The memory-dominant part of the decode — the last upsampling stage and the diffusion stage — then runs on overlapping tiles that are blended back together, so peak memory is bounded by the tile size instead of the video size. Tiling only kicks in once the latent exceeds one tile, and the tile and overlap sizes can be tuned via the `tile_sample_min_*` / `tile_sample_stride_*` arguments (defaults match the reference implementation). Since the diffusion stage denoises each tile separately, a tiled decode does not reproduce the untiled result exactly.
 
-On a single card it is also worth moving the pipeline out of the way before decoding (`pipe.to("cpu")` and `torch.cuda.empty_cache()`, after capturing `pipe.scheduler` and the vocoder's `output_sampling_rate`), since the decoder needs its own headroom. See [LTX2VideoDiffusionDecoderModel](/docs/diffusers/v0.43.0/en/api/models/ltx2_diffusion_decoder#diffusers.LTX2VideoDiffusionDecoderModel) for the attention backends, the tiling details, and the rest of the decoder's behaviour.
+On a single card it is also worth moving the pipeline out of the way before decoding (`pipe.to("cpu")` and `torch.cuda.empty_cache()`, after capturing `pipe.scheduler` and the vocoder's `output_sampling_rate`), since the decoder needs its own headroom. See [LTX2VideoDiffusionDecoderModel](/docs/diffusers/v0.44.0/en/api/models/ltx2_diffusion_decoder#diffusers.LTX2VideoDiffusionDecoderModel) for the attention backends, the tiling details, and the rest of the decoder's behaviour.
 
 ### Full / SFT transformer
 
@@ -1181,7 +1181,7 @@ Both clips last 121 frames (about 5 seconds at 24 fps) and only the pace of the 
 
 ### LTX-2.5 Modular
 
-LTX-2.5 is also available as a modular pipeline. The default blockset uses the diffusion decoder and predicts the video duration when `num_frames` is omitted. It applies guidance separately to video and audio through the `guider` and `audio_guider` components. See [LTX2Guidance](/docs/diffusers/v0.43.0/en/api/modular_diffusers/guiders#diffusers.LTX2Guidance) for the available guidance parameters. By default, the modular pipeline will download the prompt enhancer and processor from the [google/gemma-4-E2B-it](https://huggingface.co/google/gemma-4-E2B-it) repo. Below is a T2V modular example:
+LTX-2.5 is also available as a modular pipeline. The default blockset uses the diffusion decoder and predicts the video duration when `num_frames` is omitted. It applies guidance separately to video and audio through the `guider` and `audio_guider` components. See [LTX2Guidance](/docs/diffusers/v0.44.0/en/api/modular_diffusers/guiders#diffusers.LTX2Guidance) for the available guidance parameters. By default, the modular pipeline will download the prompt enhancer and processor from the [google/gemma-4-E2B-it](https://huggingface.co/google/gemma-4-E2B-it) repo. Below is a T2V modular example:
 
 ```py
 import torch
@@ -1292,11 +1292,11 @@ encode_video(
 )
 ```
 
-You can see the supported workflows in the docs for each blockset (e.g. [LTX2AutoBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2AutoBlocks), [LTX25AutoBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX25AutoBlocks)).
+You can see the supported workflows in the docs for each blockset (e.g. [LTX2AutoBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2AutoBlocks), [LTX25AutoBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX25AutoBlocks)).
 
 ### Diffusion Fidelity Rendering (DFR) for LTX-2.5
 
-`LTX2DFRPipeline` trades wall-clock time for detail fidelity. Each `__call__` is **one denoise pass** at `height` × `width`: it generates video plus extra single-pixel-frame **keyframe slots**, or re-denoises supplied latents seeded from those slots. Callers compose stages the same way as other LTX two-stage pipelines — this pipeline, [LTX2LatentUpsamplePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2LatentUpsamplePipeline), this pipeline again, then [LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) for each temporal round.
+`LTX2DFRPipeline` trades wall-clock time for detail fidelity. Each `__call__` is **one denoise pass** at `height` × `width`: it generates video plus extra single-pixel-frame **keyframe slots**, or re-denoises supplied latents seeded from those slots. Callers compose stages the same way as other LTX two-stage pipelines — this pipeline, [LTX2LatentUpsamplePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2LatentUpsamplePipeline), this pipeline again, then [LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) for each temporal round.
 
 A slot costs a full latent frame of tokens to buy one pixel frame, which relaxes the effective temporal compression at that position — so the surrounding video is conditioned on genuinely new frames instead of interpolated ones. Slot positions come from a segment grid aligned to the VAE's temporal border (24 or 32 pixel frames, whichever pads the request less). The canvas is padded to a whole number of segments internally; `output_type="latent"` returns that padded grid so a slot on the pad is not dropped. Trim with `trim_canvas` before VAE decode.
 
@@ -1446,11 +1446,11 @@ encode_video(
 
 **Spatial detailing.** Load the 2x spatial detailing IC-LoRA under a named adapter **after stage 1** and activate it for stage 2 only (`set_adapters(["detailing"], adapter_weights=[0.5])`). Stage 2 then attends to the stage-1 half-resolution latent as `reference_latents`. Stage 1 and the temporal rounds run with the adapter off. If you load the LoRA before stage 1, `transformer.disable_adapters()` turns it off, and `set_adapters` does **not** turn it back on — call `transformer.enable_adapters()` before stage 2, or load the weights after stage 1 as in the recipe. `reference_downscale_factor` (default `2`) scales the reference tokens' spatial coordinates into the target's coordinate space.
 
-**Temporal refinement.** [LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) is one round: temporally upsample, tile on keyframe seams, ancestral-denoise with `LTXEulerAncestralRFScheduler` (`eta=0.5`), stitch by dropping the later tile's lead-in, and merge the carry-keyframe bag. Construct that scheduler yourself — the round is refused with anything else, since a deterministic step would run to completion and only return a softer canvas. Call the pipeline once per round; loop for 2x / 4x, passing `round_index`. After a round, `keyframe_positions` cannot be re-derived from the original `num_frames` and must be passed through. Each tile is handed the slice of the frozen stage-1 audio covering its own playback window. `source_seconds` is the *stage-1* duration and stays fixed across rounds, so later rounds must pass it explicitly rather than take the default.
+**Temporal refinement.** [LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) is one round: temporally upsample, tile on keyframe seams, ancestral-denoise with `LTXEulerAncestralRFScheduler` (`eta=0.5`), stitch by dropping the later tile's lead-in, and merge the carry-keyframe bag. Construct that scheduler yourself — the round is refused with anything else, since a deterministic step would run to completion and only return a softer canvas. Call the pipeline once per round; loop for 2x / 4x, passing `round_index`. After a round, `keyframe_positions` cannot be re-derived from the original `num_frames` and must be passed through. Each tile is handed the slice of the frozen stage-1 audio covering its own playback window. `source_seconds` is the *stage-1* duration and stays fixed across rounds, so later rounds must pass it explicitly rather than take the default.
 
 Conditioning fps is 60 whenever playback is above 30, independently of muxing: RoPE time is `pixel_frame / fps`, so a 120 fps time base would halve every token's temporal span versus the trained distribution, and 48 fps would stretch it. Both lie that they are 60 and treat the decoded frames at the playback rate.
 
-**A third spatial stage.** Compose it; there is no fourth pipeline. Spatially upsample the **video only**, rebuild carry keyframes in RGB (`decode` → Lanczos ×2 → `encode` via [rebuild_epilogue_keyframes()](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.rebuild_epilogue_keyframes); never latent-upsample epilogue keyframes), then:
+**A third spatial stage.** Compose it; there is no fourth pipeline. Spatially upsample the **video only**, rebuild carry keyframes in RGB (`decode` → Lanczos ×2 → `encode` via [rebuild_epilogue_keyframes()](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.rebuild_epilogue_keyframes); never latent-upsample epilogue keyframes), then:
 
 ```py
 from diffusers.pipelines.ltx2.dfr_layout import epilogue_tiles, pixel_to_latent_index
@@ -1508,21 +1508,31 @@ pipe.transformer.disable_adapters()
 
 The two axes are seamed differently. Neither side of a spatial border holds a known answer, so those overlaps are blended with trapezoidal weights. Temporal tiles are cut on the last refine round's keyframe seams.
 
-**Decoding with the diffusion decoder.** For maximum detail fidelity, stay on `output_type="latent"` and hand the (already denormalized, possibly `trim_canvas`'d) latents to [LTX2VideoDiffusionDecodePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2VideoDiffusionDecodePipeline).
+**Decoding with the diffusion decoder.** For maximum detail fidelity, stay on `output_type="latent"` and hand the (already denormalized, possibly `trim_canvas`'d) latents to [LTX2VideoDiffusionDecodePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2VideoDiffusionDecodePipeline). When the pass produced keyframe slots, pass those too so the decoder can attend to them:
 
 ```py
 from diffusers import LTX2VideoDiffusionDecodePipeline
 from diffusers.models.autoencoders.ltx2_diffusion_decoder import LTX2VideoDiffusionDecoderModel
 
 decoder = LTX2VideoDiffusionDecoderModel.from_pretrained(
-    "Lightricks/LTX-2.5-Diffusers", subfolder="diffusion_decoder", dtype=torch.bfloat16
+    "Lightricks/LTX-2.5-Diffusers",
+    subfolder="diffusion_decoder",
+    dtype=torch.bfloat16,
+    decoder_keyframe_type_embedding=True,  # keep the trained keyframe tag `decoder.type_emb`
 )
 decode_pipe = LTX2VideoDiffusionDecodePipeline(
     diffusion_decoder=decoder, scheduler=pipe.scheduler, vae=pipe.vae
 )
 decode_pipe.enable_model_cpu_offload()
 # `denormalize=False`: the `output_type="latent"` path already applied the latent statistics.
-video = decode_pipe(latents=out3.frames, denormalize=False, output_type="np", return_dict=False)[0]
+video = decode_pipe(
+    latents=out3.frames,
+    denormalize=False,
+    keyframe_latents=out3.keyframes,
+    keyframe_frame_indices=out3.keyframe_positions,
+    output_type="np",
+    return_dict=False,
+)[0]
 ```
 
 ## LTX2Pipeline[[diffusers.LTX2Pipeline]]
@@ -1530,18 +1540,18 @@ video = decode_pipe(latents=out3.frames, denormalize=False, output_type="np", re
 #### diffusers.LTX2Pipeline[[diffusers.LTX2Pipeline]]
 
 ```python
-diffusers.LTX2Pipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.pipelines.ltx2.vocoder.LTX2Vocoder | diffusers.pipelines.ltx2.vocoder.LTX2VocoderWithBWE, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
+diffusers.LTX2Pipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.models.autoencoders.vocoder_ltx2.LTX2Vocoder | diffusers.models.autoencoders.vocoder_ltx2.LTX2VocoderWithBWE, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L209)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L208)
 
 **Parameters:**
 
-transformer ([LTXVideoTransformer3DModel](/docs/diffusers/v0.43.0/en/api/models/ltx_video_transformer3d#diffusers.LTXVideoTransformer3DModel)) : Conditional Transformer architecture to denoise the encoded video latents.
+transformer ([LTXVideoTransformer3DModel](/docs/diffusers/v0.44.0/en/api/models/ltx_video_transformer3d#diffusers.LTXVideoTransformer3DModel)) : Conditional Transformer architecture to denoise the encoded video latents.
 
-scheduler ([FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler)) : A scheduler to be used in combination with `transformer` to denoise the encoded image latents.
+scheduler ([FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler)) : A scheduler to be used in combination with `transformer` to denoise the encoded image latents.
 
-vae ([AutoencoderKLLTXVideo](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_ltx_video#diffusers.AutoencoderKLLTXVideo)) : Variational Auto-Encoder (VAE) Model to encode and decode images to and from latent representations.
+vae ([AutoencoderKLLTXVideo](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_ltx_video#diffusers.AutoencoderKLLTXVideo)) : Variational Auto-Encoder (VAE) Model to encode and decode images to and from latent representations.
 
 text_encoder (`T5EncoderModel`) : [T5](https://huggingface.co/docs/transformers/en/model_doc/t5#transformers.T5EncoderModel), specifically the [google/t5-v1_1-xxl](https://huggingface.co/google/t5-v1_1-xxl) variant.
 
@@ -1561,7 +1571,7 @@ Reference: https://github.com/Lightricks/LTX-Video
 __call__(prompt: str | list[str] = None, negative_prompt: str | list[str] | None = None, height: int = 512, width: int = 768, num_frames: int | None = None, min_seconds: float = 1.0, max_seconds: float = 20.0, frame_rate: float = 24.0, motion_speed: float = 1.0, num_inference_steps: int = 30, sigmas: list[float] | None = None, timesteps: list[int] = None, guidance_scale: float = 3.0, stg_scale: float = 1.0, modality_scale: float = 3.0, guidance_rescale: float = 0.7, audio_guidance_scale: float | None = 7.0, audio_stg_scale: float | None = 1.0, audio_modality_scale: float | None = 3.0, audio_guidance_rescale: float | None = 0.7, spatio_temporal_guidance_blocks: list[int] | None = [28], noise_scale: float = 0.0, num_videos_per_prompt: int = 1, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, latents: typing.Optional[torch.Tensor] = None, audio_latents: typing.Optional[torch.Tensor] = None, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_attention_mask: typing.Optional[torch.Tensor] = None, decode_timestep: float | list[float] = 0.0, decode_noise_scale: float | list[float] | None = None, use_cross_timestep: bool = True, system_prompt: str | None = None, enable_prompt_enhancement: bool = False, prompt_max_new_tokens: int | None = None, prompt_enhancement_kwargs: dict[str, typing.Any] | None = None, prompt_enhancement_seed: int = 10, output_type: str = 'pil', return_dict: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'], max_sequence_length: int = 1024)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L929)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L931)
 
 **Parameters:**
 
@@ -1593,7 +1603,7 @@ guidance_scale (`float`, *optional*, defaults to `4.0`) : Guidance scale as defi
 
 stg_scale (`float`, *optional*, defaults to `0.0`) : Video guidance scale for Spatio-Temporal Guidance (STG), proposed in [Spatiotemporal Skip Guidance for Enhanced Video Diffusion Sampling](https://arxiv.org/abs/2411.18664). STG uses a CFG-like estimate where we move the sample away from a weak sample from a perturbed version of the denoising model. Enabling STG will result in an additional denoising model forward pass; the default value of `0.0` means that STG is disabled.
 
-modality_scale (`float`, *optional*, defaults to `1.0`) : Video guidance scale for LTX-2.X modality isolation guidance, where we move the sample away from a weaker sample generated by the denoising model withy cross-modality (audio-to-video and video-to-audio) cross attention disabled using a CFG-like estimate. Enabling modality guidance will result in an additional denoising model forward pass; the default value of `1.0` means that modality guidance is disabled.
+modality_scale (`float`, *optional*, defaults to `1.0`) : Video guidance scale for LTX-2.X modality isolation guidance, where we move the sample away from a weaker sample generated by the denoising model with cross-modality (audio-to-video and video-to-audio) cross attention disabled using a CFG-like estimate. Enabling modality guidance will result in an additional denoising model forward pass; the default value of `1.0` means that modality guidance is disabled.
 
 guidance_rescale (`float`, *optional*, defaults to 0.0) : Guidance rescale factor proposed by [Common Diffusion Noise Schedules and Sample Steps are Flawed](https://huggingface.co/papers/2305.08891) `guidance_scale` is defined as `φ` in equation 16. of [Common Diffusion Noise Schedules and Sample Steps are Flawed](https://huggingface.co/papers/2305.08891). Guidance rescale factor should fix overexposure when using zero terminal SNR. Used for the video modality.
 
@@ -1701,7 +1711,7 @@ Examples:
 encode_prompt(prompt: str | list[str], negative_prompt: str | list[str] | None = None, do_classifier_free_guidance: bool = True, num_videos_per_prompt: int = 1, prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, negative_prompt_attention_mask: typing.Optional[torch.Tensor] = None, max_sequence_length: int = 1024, scale_factor: int = 8, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L367)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L369)
 
 **Parameters:**
 
@@ -1729,7 +1739,7 @@ Encodes the prompt into text encoder hidden states.
 enhance_prompt(prompt: str, system_prompt: str, max_new_tokens: int | None = None, seed: int = 10, generator: typing.Optional[torch.Generator] = None, generation_kwargs: dict[str, typing.Any] | None = None, device: typing.Union[str, torch.device, NoneType] = None, image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, list[PIL.Image.Image], list[numpy.ndarray], list[torch.Tensor], NoneType] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L574)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2.py#L576)
 
 Enhances the supplied `prompt` by generating a new prompt using the prompt enhancer (a Gemma
 conditional-generation model) from it and a system prompt. When `image` is supplied, the enhancer is also
@@ -1745,10 +1755,10 @@ Message templates, decoding kwargs, response cleaning, and image long-side prep 
 #### diffusers.LTX2ImageToVideoPipeline[[diffusers.LTX2ImageToVideoPipeline]]
 
 ```python
-diffusers.LTX2ImageToVideoPipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.pipelines.ltx2.vocoder.LTX2Vocoder | diffusers.pipelines.ltx2.vocoder.LTX2VocoderWithBWE, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
+diffusers.LTX2ImageToVideoPipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.models.autoencoders.vocoder_ltx2.LTX2Vocoder | diffusers.models.autoencoders.vocoder_ltx2.LTX2VocoderWithBWE, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L229)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L228)
 
 Pipeline for image-to-video generation.
 
@@ -1762,7 +1772,7 @@ TODO
 __call__(image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, list[PIL.Image.Image], list[numpy.ndarray], list[torch.Tensor]] = None, prompt: str | list[str] = None, negative_prompt: str | list[str] | None = None, height: int = 512, width: int = 768, num_frames: int | None = None, min_seconds: float = 1.0, max_seconds: float = 20.0, frame_rate: float = 24.0, motion_speed: float = 1.0, num_inference_steps: int = 30, sigmas: list[float] | None = None, timesteps: list[int] | None = None, guidance_scale: float = 3.0, stg_scale: float = 1.0, modality_scale: float = 3.0, guidance_rescale: float = 0.7, audio_guidance_scale: float | None = 7.0, audio_stg_scale: float | None = 1.0, audio_modality_scale: float | None = 3.0, audio_guidance_rescale: float | None = 0.7, spatio_temporal_guidance_blocks: list[int] | None = [28], noise_scale: float = 0.0, num_videos_per_prompt: int = 1, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, latents: typing.Optional[torch.Tensor] = None, audio_latents: typing.Optional[torch.Tensor] = None, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_attention_mask: typing.Optional[torch.Tensor] = None, decode_timestep: float | list[float] = 0.0, decode_noise_scale: float | list[float] | None = None, use_cross_timestep: bool = True, system_prompt: str | None = None, enable_prompt_enhancement: bool = False, prompt_max_new_tokens: int | None = None, prompt_enhancement_kwargs: dict[str, typing.Any] | None = None, prompt_enhancement_seed: int = 10, image_crf: int | None = None, output_type: str = 'pil', return_dict: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'], max_sequence_length: int = 1024)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L983)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L985)
 
 **Parameters:**
 
@@ -1796,7 +1806,7 @@ guidance_scale (`float`, *optional*, defaults to `4.0`) : Guidance scale as defi
 
 stg_scale (`float`, *optional*, defaults to `0.0`) : Video guidance scale for Spatio-Temporal Guidance (STG), proposed in [Spatiotemporal Skip Guidance for Enhanced Video Diffusion Sampling](https://arxiv.org/abs/2411.18664). STG uses a CFG-like estimate where we move the sample away from a weak sample from a perturbed version of the denoising model. Enabling STG will result in an additional denoising model forward pass; the default value of `0.0` means that STG is disabled.
 
-modality_scale (`float`, *optional*, defaults to `1.0`) : Video guidance scale for LTX-2.X modality isolation guidance, where we move the sample away from a weaker sample generated by the denoising model withy cross-modality (audio-to-video and video-to-audio) cross attention disabled using a CFG-like estimate. Enabling modality guidance will result in an additional denoising model forward pass; the default value of `1.0` means that modality guidance is disabled.
+modality_scale (`float`, *optional*, defaults to `1.0`) : Video guidance scale for LTX-2.X modality isolation guidance, where we move the sample away from a weaker sample generated by the denoising model with cross-modality (audio-to-video and video-to-audio) cross attention disabled using a CFG-like estimate. Enabling modality guidance will result in an additional denoising model forward pass; the default value of `1.0` means that modality guidance is disabled.
 
 guidance_rescale (`float`, *optional*, defaults to 0.0) : Guidance rescale factor proposed by [Common Diffusion Noise Schedules and Sample Steps are Flawed](https://huggingface.co/papers/2305.08891) `guidance_scale` is defined as `φ` in equation 16. of [Common Diffusion Noise Schedules and Sample Steps are Flawed](https://huggingface.co/papers/2305.08891). Guidance rescale factor should fix overexposure when using zero terminal SNR. Used for the video modality.
 
@@ -1911,7 +1921,7 @@ Examples:
 encode_prompt(prompt: str | list[str], negative_prompt: str | list[str] | None = None, do_classifier_free_guidance: bool = True, num_videos_per_prompt: int = 1, prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, negative_prompt_attention_mask: typing.Optional[torch.Tensor] = None, max_sequence_length: int = 1024, scale_factor: int = 8, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L372)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L374)
 
 **Parameters:**
 
@@ -1939,7 +1949,7 @@ Encodes the prompt into text encoder hidden states.
 enhance_prompt(prompt: str, system_prompt: str, max_new_tokens: int | None = None, seed: int = 10, generator: typing.Optional[torch.Generator] = None, generation_kwargs: dict[str, typing.Any] | None = None, device: typing.Union[str, torch.device, NoneType] = None, image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, list[PIL.Image.Image], list[numpy.ndarray], list[torch.Tensor], NoneType] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L580)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_image2video.py#L582)
 
 Enhances the supplied `prompt` by generating a new prompt using the prompt enhancer (a Gemma
 conditional-generation model) from it and a system prompt. When `image` is supplied, the enhancer is also
@@ -1955,10 +1965,10 @@ Message templates, decoding kwargs, response cleaning, and image long-side prep 
 #### diffusers.LTX2ConditionPipeline[[diffusers.LTX2ConditionPipeline]]
 
 ```python
-diffusers.LTX2ConditionPipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.pipelines.ltx2.vocoder.LTX2Vocoder | diffusers.pipelines.ltx2.vocoder.LTX2VocoderWithBWE, audio_scheduler: diffusers.schedulers.scheduling_flow_match_euler_discrete.FlowMatchEulerDiscreteScheduler | None = None, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
+diffusers.LTX2ConditionPipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.models.autoencoders.vocoder_ltx2.LTX2Vocoder | diffusers.models.autoencoders.vocoder_ltx2.LTX2VocoderWithBWE, audio_scheduler: diffusers.schedulers.scheduling_flow_match_euler_discrete.FlowMatchEulerDiscreteScheduler | None = None, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L266)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L265)
 
 Pipeline for video generation which allows image conditions to be inserted at arbitrary parts of the video.
 
@@ -1972,7 +1982,7 @@ TODO
 __call__(conditions: diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition | list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, prompt: str | list[str] = None, negative_prompt: str | list[str] | None = None, height: int = 512, width: int = 768, num_frames: int | None = None, min_seconds: float = 1.0, max_seconds: float = 20.0, frame_rate: float = 24.0, motion_speed: float = 1.0, num_inference_steps: int = 30, sigmas: list[float] | None = None, timesteps: list[float] | None = None, guidance_scale: float = 3.0, stg_scale: float = 1.0, modality_scale: float = 3.0, guidance_rescale: float = 0.7, audio_guidance_scale: float | None = 7.0, audio_stg_scale: float | None = 1.0, audio_modality_scale: float | None = 3.0, audio_guidance_rescale: float | None = 0.7, spatio_temporal_guidance_blocks: list[int] | None = [28], noise_scale: float | None = None, num_videos_per_prompt: int | None = 1, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, latents: typing.Optional[torch.Tensor] = None, audio_latents: typing.Optional[torch.Tensor] = None, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_attention_mask: typing.Optional[torch.Tensor] = None, decode_timestep: float | list[float] = 0.0, decode_noise_scale: float | list[float] | None = None, use_cross_timestep: bool = True, system_prompt: str | None = None, enable_prompt_enhancement: bool = False, prompt_max_new_tokens: int | None = None, prompt_enhancement_kwargs: dict[str, typing.Any] | None = None, prompt_enhancement_seed: int = 10, output_type: str = 'pil', return_dict: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'], max_sequence_length: int = 1024)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L1348)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L1350)
 
 **Parameters:**
 
@@ -2006,7 +2016,7 @@ guidance_scale (`float`, *optional*, defaults to `4.0`) : Guidance scale as defi
 
 stg_scale (`float`, *optional*, defaults to `0.0`) : Video guidance scale for Spatio-Temporal Guidance (STG), proposed in [Spatiotemporal Skip Guidance for Enhanced Video Diffusion Sampling](https://arxiv.org/abs/2411.18664). STG uses a CFG-like estimate where we move the sample away from a weak sample from a perturbed version of the denoising model. Enabling STG will result in an additional denoising model forward pass; the default value of `0.0` means that STG is disabled.
 
-modality_scale (`float`, *optional*, defaults to `1.0`) : Video guidance scale for LTX-2.X modality isolation guidance, where we move the sample away from a weaker sample generated by the denoising model withy cross-modality (audio-to-video and video-to-audio) cross attention disabled using a CFG-like estimate. Enabling modality guidance will result in an additional denoising model forward pass; the default value of `1.0` means that modality guidance is disabled.
+modality_scale (`float`, *optional*, defaults to `1.0`) : Video guidance scale for LTX-2.X modality isolation guidance, where we move the sample away from a weaker sample generated by the denoising model with cross-modality (audio-to-video and video-to-audio) cross attention disabled using a CFG-like estimate. Enabling modality guidance will result in an additional denoising model forward pass; the default value of `1.0` means that modality guidance is disabled.
 
 guidance_rescale (`float`, *optional*, defaults to 0.0) : Guidance rescale factor proposed by [Common Diffusion Noise Schedules and Sample Steps are Flawed](https://huggingface.co/papers/2305.08891) `guidance_scale` is defined as `φ` in equation 16. of [Common Diffusion Noise Schedules and Sample Steps are Flawed](https://huggingface.co/papers/2305.08891). Guidance rescale factor should fix overexposure when using zero terminal SNR. Used for the video modality.
 
@@ -2128,7 +2138,7 @@ Examples:
 apply_first_frame_conditioning(latents: Tensor, conditioning_mask: Tensor, condition_latents: list[torch.Tensor], condition_strengths: list[float], condition_indices: list[int], latent_height: int, latent_width: int)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L964)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L966)
 
 **Parameters:**
 
@@ -2155,7 +2165,7 @@ reference implementation). Conditions at non-zero latent indices are appended as
 encode_prompt(prompt: str | list[str], negative_prompt: str | list[str] | None = None, do_classifier_free_guidance: bool = True, num_videos_per_prompt: int = 1, prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, negative_prompt_attention_mask: typing.Optional[torch.Tensor] = None, max_sequence_length: int = 1024, scale_factor: int = 8, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L419)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L421)
 
 **Parameters:**
 
@@ -2183,7 +2193,7 @@ Encodes the prompt into text encoder hidden states.
 enhance_prompt(prompt: str, system_prompt: str, max_new_tokens: int | None = None, seed: int = 10, generator: typing.Optional[torch.Generator] = None, generation_kwargs: dict[str, typing.Any] | None = None, device: typing.Union[str, torch.device, NoneType] = None, image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, list[PIL.Image.Image], list[numpy.ndarray], list[torch.Tensor], NoneType] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L627)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L629)
 
 Enhances the supplied `prompt` by generating a new prompt using the prompt enhancer (a Gemma
 conditional-generation model) from it and a system prompt. When `image` is supplied, the enhancer is also
@@ -2200,7 +2210,7 @@ Message templates, decoding kwargs, response cleaning, and image long-side prep 
 prepare_latents(conditions: diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition | list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, batch_size: int = 1, num_channels_latents: int = 128, height: int = 512, width: int = 768, num_frames: int = 121, frame_rate: float = 24.0, noise_scale: float = 1.0, dtype: typing.Optional[torch.dtype] = None, device: typing.Optional[torch.device] = None, generator: typing.Optional[torch.Generator] = None, latents: typing.Optional[torch.Tensor] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L1071)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L1073)
 
 Prepare noisy video latents, applying frame conditions.
 
@@ -2225,7 +2235,7 @@ Returns a 4-tuple:
 preprocess_conditions(conditions: diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition | list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, height: int = 512, width: int = 768, num_frames: int = 121, device: typing.Optional[torch.device] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L846)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L848)
 
 **Parameters:**
 
@@ -2257,7 +2267,7 @@ Preprocesses the condition images/videos to torch tensors.
 trim_conditioning_sequence(start_frame: int, sequence_num_frames: int, target_num_frames: int)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L829)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_condition.py#L831)
 
 **Parameters:**
 
@@ -2278,18 +2288,18 @@ Trim a conditioning sequence to the allowed number of frames.
 #### diffusers.LTX2DFRPipeline[[diffusers.LTX2DFRPipeline]]
 
 ```python
-diffusers.LTX2DFRPipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.pipelines.ltx2.vocoder.LTX2Vocoder | diffusers.pipelines.ltx2.vocoder.LTX2VocoderWithBWE, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
+diffusers.LTX2DFRPipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.models.autoencoders.vocoder_ltx2.LTX2Vocoder | diffusers.models.autoencoders.vocoder_ltx2.LTX2VocoderWithBWE, processor: transformers.processing_utils.ProcessorMixin | None = None, prompt_enhancer: transformers.models.gemma4.modeling_gemma4.Gemma4ForConditionalGeneration | None = None, duration_head: diffusers.pipelines.ltx2.duration_head.LTX2DurationHead | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L122)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L121)
 
 **Parameters:**
 
-scheduler ([FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler)) : A scheduler to be used in combination with `transformer` to denoise the encoded video latents.
+scheduler ([FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler)) : A scheduler to be used in combination with `transformer` to denoise the encoded video latents.
 
-vae ([AutoencoderKLLTX2Video](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video)) : Variational Auto-Encoder (VAE) Model to encode and decode videos to and from latent representations.
+vae ([AutoencoderKLLTX2Video](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video)) : Variational Auto-Encoder (VAE) Model to encode and decode videos to and from latent representations.
 
-audio_vae ([AutoencoderKLLTX2Audio](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_audio_ltx_2#diffusers.AutoencoderKLLTX2Audio)) : Audio VAE to encode and decode audio spectrograms.
+audio_vae ([AutoencoderKLLTX2Audio](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_audio_ltx_2#diffusers.AutoencoderKLLTX2Audio)) : Audio VAE to encode and decode audio spectrograms.
 
 text_encoder (`Gemma3ForConditionalGeneration` or `Gemma4UnifiedForConditionalGeneration`) : Text encoder model.
 
@@ -2297,7 +2307,7 @@ tokenizer (`GemmaTokenizer` or `GemmaTokenizerFast`) : Tokenizer for the text en
 
 connectors (`LTX2TextConnectors`) : Text connector stack used to adapt text encoder hidden states for the video and audio branches.
 
-transformer ([LTX2VideoTransformer3DModel](/docs/diffusers/v0.43.0/en/api/models/ltx2_video_transformer3d#diffusers.LTX2VideoTransformer3DModel)) : Conditional Transformer architecture to denoise the encoded video latents.
+transformer ([LTX2VideoTransformer3DModel](/docs/diffusers/v0.44.0/en/api/models/ltx2_video_transformer3d#diffusers.LTX2VideoTransformer3DModel)) : Conditional Transformer architecture to denoise the encoded video latents.
 
 vocoder (`LTX2Vocoder` or `LTX2VocoderWithBWE`) : Vocoder to convert mel spectrograms to audio waveforms.
 
@@ -2310,9 +2320,9 @@ duration_head (`LTX2DurationHead`, *optional*) : Predicts `num_frames` from the 
 Pipeline for one Diffusion Fidelity Rendering (DFR) denoise pass with LTX-2.5.
 
 A pass generates video *and* extra single-pixel-frame keyframe slots, or re-denoises supplied latents seeded from
-those slots. Callers compose stages: this pipeline at half resolution, [LTX2LatentUpsamplePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2LatentUpsamplePipeline) spatially,
+those slots. Callers compose stages: this pipeline at half resolution, [LTX2LatentUpsamplePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2LatentUpsamplePipeline) spatially,
 this pipeline again at full resolution with the upsampled slots and an IC-LoRA reference, then
-[LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) for each temporal refine round. See the LTX-2 docs for the 1080p recipe.
+[LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) for each temporal refine round. See the LTX-2 docs for the 1080p recipe.
 
 Slot positions come from a segment grid aligned to the VAE's temporal border (`resolve_canvas`). The canvas is
 padded to a whole number of segments; `output_type="latent"` returns that padded grid so a slot on the pad is not
@@ -2329,7 +2339,7 @@ Reference: https://github.com/Lightricks/LTX-2
 __call__(prompt: str | list[str] = None, conditions: diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition | list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, height: int = 704, width: int = 1216, num_frames: int | None = None, frame_rate: float = 24.0, min_seconds: float = 1.0, max_seconds: float = 20.0, latents: typing.Optional[torch.Tensor] = None, audio_latents: typing.Optional[torch.Tensor] = None, keyframes_latents: typing.Optional[torch.Tensor] = None, keyframe_positions: list[int] | None = None, reference_latents: typing.Optional[torch.Tensor] = None, reference_downscale_factor: int = 2, guidance_keyframe_latents: typing.Optional[torch.Tensor] = None, guidance_keyframe_positions: list[int] | None = None, guidance_keyframe_strength: float = 1.0, generate_slots: bool = True, sigmas: list[float] = [1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875], noise_scale: float | None = None, freeze_audio: bool = False, video_tiles: list[diffusers.pipelines.ltx2.dfr_layout.LTX2DFREpilogueTile] | None = None, num_videos_per_prompt: int | None = 1, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, decode_timestep: float | list[float] = 0.0, decode_noise_scale: float | list[float] | None = None, use_cross_timestep: bool = True, system_prompt: str | None = None, enable_prompt_enhancement: bool = False, prompt_max_new_tokens: int | None = None, prompt_enhancement_kwargs: dict[str, typing.Any] | None = None, prompt_enhancement_seed: int = 10, output_type: str = 'pil', return_dict: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'], max_sequence_length: int = 1024)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1522)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1532)
 
 **Parameters:**
 
@@ -2375,7 +2385,7 @@ noise_scale (`float`, *optional*) : Noise level unconditioned tokens start at. D
 
 freeze_audio (`bool`, *optional*, defaults to `False`) : Hold audio at sigma 0 (epilogue / when following a frozen stage-1 waveform).
 
-video_tiles (`list[LTX2DFREpilogueTile]`, *optional*) : Epilogue tiling from `epilogue_tiles()`, so a resolution too large for one forward pass can still step a single canvas: each step runs the transformer once per tile and blends the predictions. Resolved into a token plan against this pass's own RoPE coordinates, which is why the layout is passed rather than the plan — the coordinates only exist once [prepare_latents()](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.prepare_latents) has run.
+video_tiles (`list[LTX2DFREpilogueTile]`, *optional*) : Epilogue tiling from `epilogue_tiles()`, so a resolution too large for one forward pass can still step a single canvas: each step runs the transformer once per tile and blends the predictions. Resolved into a token plan against this pass's own RoPE coordinates, which is why the layout is passed rather than the plan — the coordinates only exist once [prepare_latents()](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.prepare_latents) has run.
 
 num_videos_per_prompt (`int`, *optional*, defaults to 1) : The number of videos to generate per prompt.
 
@@ -2403,7 +2413,7 @@ prompt_enhancement_seed (`int`, *optional*, defaults to `10`) : Random seed for 
 
 output_type (`str`, *optional*, defaults to `"pil"`) : Output format. Choose `"pil"`, `"np"`, `"pt"` or `"latent"`. Latent output is the untrimmed canvas.
 
-return_dict (`bool`, *optional*, defaults to `True`) : Whether to return a [LTX2DFRPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or a plain `(frames, audio, keyframes, keyframe_positions)` tuple.
+return_dict (`bool`, *optional*, defaults to `True`) : Whether to return a [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or a plain `(frames, audio, keyframes, keyframe_positions)` tuple.
 
 attention_kwargs (`dict`, *optional*) : Additional kwargs passed to the attention processor.
 
@@ -2413,16 +2423,16 @@ callback_on_step_end_tensor_inputs (`List`, *optional*, defaults to `["latents"]
 
 max_sequence_length (`int`, *optional*, defaults to `1024`) : Maximum sequence length for the text prompt.
 
-**Returns:** [LTX2DFRPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or `tuple`
+**Returns:** [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or `tuple`
 
-If `return_dict` is `True`, [LTX2DFRPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) is returned, otherwise a `tuple` of `(video,
+If `return_dict` is `True`, [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) is returned, otherwise a `tuple` of `(video,
 audio, keyframes, keyframe_positions)` is returned.
 
 Function invoked when calling the pipeline for generation.
 
 One denoise pass at `height` × `width`. Compose stages in the caller: this pipeline at half-res, spatial
 upsample, this pipeline again with `latents` / `keyframes_latents` / `reference_latents`, then
-[LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) for each temporal round.
+[LTX2DFRTemporalRefinePipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRTemporalRefinePipeline) for each temporal round.
 
 Examples:
 ```py
@@ -2459,7 +2469,7 @@ Examples:
 denoise(latents: Tensor, conditioning_mask: Tensor, clean_latents: Tensor, video_coords: Tensor, keyframes_mask: Tensor, prompt_embeds: Tensor, audio_prompt_embeds: Tensor, prompt_attention_mask: Tensor, sigmas: list[float], frame_rate: float, audio_latents: Tensor, freeze_audio: bool = False, video_tile_plan: list | None = None, generator: typing.Optional[torch.Generator] = None, use_cross_timestep: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, progress_bar = None, step_offset: int = 0, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1225)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1227)
 
 **Parameters:**
 
@@ -2482,7 +2492,7 @@ still cross-attend to it — the temporal refine tiles and the epilogue use this
 each tile re-denoising a different audio realization.
 
 After the x0 conditioning blend, the velocity is `(latents - denoised) / sigma` so an RF step `x0 = x - σ v`
-recovers the blended `denoised`. Stage 1 / 2 / the epilogue keep [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) and take
+recovers the blended `denoised`. Stage 1 / 2 / the epilogue keep [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) and take
 that Euler step as-is. Temporal refine swaps in `LTXEulerAncestralRFScheduler` (`eta=0.5`); that step
 renoises every token, so the conditioning blend is applied again afterwards or strength-0.95 seam anchors
 erode.
@@ -2493,12 +2503,12 @@ erode.
 encode_conditions(conditions: list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None, height: int, width: int, num_frames: int, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None, generator: typing.Optional[torch.Generator] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1189)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1191)
 
 Preprocess and VAE-encode frame conditions, positioned by pixel frame.
 
 Returns `(pixel_frame_index, latent, strength, num_pixel_frames)` per condition, ready for
-[prepare_latents()](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.prepare_latents)'s `condition_latents`. Encoding is kept separate from placement because
+[prepare_latents()](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.prepare_latents)'s `condition_latents`. Encoding is kept separate from placement because
 the temporal refine rounds scale a condition's position by `2 ** round` and re-base it per tile, and should not
 re-encode the same still once per tile to do so.
 
@@ -2510,7 +2520,7 @@ The returned index is on `num_frames`' own pixel grid; carrying it onto a refine
 encode_prompt(prompt: str | list[str], num_videos_per_prompt: int = 1, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, max_sequence_length: int = 1024, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L529)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L531)
 
 **Parameters:**
 
@@ -2537,7 +2547,7 @@ is no negative branch here.
 enhance_prompt(prompt: str, system_prompt: str, max_new_tokens: int | None = None, seed: int = 10, generator: typing.Optional[torch.Generator] = None, generation_kwargs: dict[str, typing.Any] | None = None, device: typing.Union[str, torch.device, NoneType] = None, image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, list[PIL.Image.Image], list[numpy.ndarray], list[torch.Tensor], NoneType] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L389)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L388)
 
 Enhances the supplied `prompt` by generating a new prompt using the prompt enhancer (a Gemma
 conditional-generation model) from it and a system prompt. When `image` is supplied, the enhancer is also
@@ -2554,7 +2564,7 @@ Message templates, decoding kwargs, response cleaning, and image long-side prep 
 prepare_latents(conditions: list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, condition_latents: list[tuple[int, torch.Tensor, float, int]] | None = None, keyframe_latents: list[tuple[int, torch.Tensor, float]] | None = None, slot_frame_indices: list[int] | None = None, slot_initial_latents: typing.Optional[torch.Tensor] = None, reference_latents: typing.Optional[torch.Tensor] = None, reference_downscale_factor: int = 1, batch_size: int = 1, num_channels_latents: int = 128, height: int = 512, width: int = 768, num_frames: int = 121, frame_rate: float = 24.0, noise_scale: float = 1.0, dtype: typing.Optional[torch.dtype] = None, device: typing.Optional[torch.device] = None, generator: typing.Optional[torch.Generator] = None, latents: typing.Optional[torch.Tensor] = None, latents_normalized: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L886)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L888)
 
 **Parameters:**
 
@@ -2608,7 +2618,7 @@ noised mix of the two (see the noising step at the end of this method).
 preprocess_conditions(conditions: diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition | list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, height: int = 512, width: int = 768, num_frames: int = 121, device: typing.Optional[torch.device] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L707)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L709)
 
 **Parameters:**
 
@@ -2640,7 +2650,7 @@ Preprocesses the condition images/videos to torch tensors.
 rebuild_epilogue_keyframes(keyframe_latents: Tensor, decode_timestep: float, decode_noise_scale: float, seed: int, device: device, dtype: dtype)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1454)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L1458)
 
 **Parameters:**
 
@@ -2668,7 +2678,7 @@ planes bleed into each other -- they are independent stills, not a sequence.
 trim_conditioning_sequence(start_frame: int, sequence_num_frames: int, target_num_frames: int)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L689)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr.py#L691)
 
 **Parameters:**
 
@@ -2689,18 +2699,18 @@ Trim a conditioning sequence to the allowed number of frames.
 #### diffusers.LTX2DFRTemporalRefinePipeline[[diffusers.LTX2DFRTemporalRefinePipeline]]
 
 ```python
-diffusers.LTX2DFRTemporalRefinePipeline(scheduler: LTXEulerAncestralRFScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.pipelines.ltx2.vocoder.LTX2Vocoder | diffusers.pipelines.ltx2.vocoder.LTX2VocoderWithBWE, temporal_latent_upsampler: LTX2LatentUpsamplerModel)
+diffusers.LTX2DFRTemporalRefinePipeline(scheduler: LTXEulerAncestralRFScheduler, vae: AutoencoderKLLTX2Video, audio_vae: AutoencoderKLLTX2Audio, text_encoder: transformers.models.gemma3.modeling_gemma3.Gemma3ForConditionalGeneration | transformers.models.gemma4_unified.modeling_gemma4_unified.Gemma4UnifiedForConditionalGeneration, tokenizer: GemmaTokenizer, connectors: LTX2TextConnectors, transformer: LTX2VideoTransformer3DModel, vocoder: diffusers.models.autoencoders.vocoder_ltx2.LTX2Vocoder | diffusers.models.autoencoders.vocoder_ltx2.LTX2VocoderWithBWE, temporal_latent_upsampler: LTX2LatentUpsamplerModel)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L151)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L150)
 
 **Parameters:**
 
 scheduler (`LTXEulerAncestralRFScheduler`) : Ancestral Euler scheduler in the rectified-flow parameterization. Construct with `eta=0.5` to match the DFR temporal recipe.
 
-vae ([AutoencoderKLLTX2Video](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video)) : Variational Auto-Encoder (VAE) Model to encode and decode videos to and from latent representations.
+vae ([AutoencoderKLLTX2Video](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video)) : Variational Auto-Encoder (VAE) Model to encode and decode videos to and from latent representations.
 
-audio_vae ([AutoencoderKLLTX2Audio](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_audio_ltx_2#diffusers.AutoencoderKLLTX2Audio)) : Audio VAE to encode and decode audio spectrograms.
+audio_vae ([AutoencoderKLLTX2Audio](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_audio_ltx_2#diffusers.AutoencoderKLLTX2Audio)) : Audio VAE to encode and decode audio spectrograms.
 
 text_encoder (`Gemma3ForConditionalGeneration` or `Gemma4UnifiedForConditionalGeneration`) : Text encoder model.
 
@@ -2708,7 +2718,7 @@ tokenizer (`GemmaTokenizer` or `GemmaTokenizerFast`) : Tokenizer for the text en
 
 connectors (`LTX2TextConnectors`) : Text connector stack used to adapt text encoder hidden states for the video and audio branches.
 
-transformer ([LTX2VideoTransformer3DModel](/docs/diffusers/v0.43.0/en/api/models/ltx2_video_transformer3d#diffusers.LTX2VideoTransformer3DModel)) : Conditional Transformer architecture to denoise the encoded video latents.
+transformer ([LTX2VideoTransformer3DModel](/docs/diffusers/v0.44.0/en/api/models/ltx2_video_transformer3d#diffusers.LTX2VideoTransformer3DModel)) : Conditional Transformer architecture to denoise the encoded video latents.
 
 vocoder (`LTX2Vocoder` or `LTX2VocoderWithBWE`) : Vocoder to convert mel spectrograms to audio waveforms.
 
@@ -2718,10 +2728,10 @@ One temporal DFR refine round: interpolate the canvas x2 in time, tile on keyfra
 tile, stitch by dropping the later tile's lead-in, and merge the carry-keyframe bag.
 
 The scheduler is `LTXEulerAncestralRFScheduler` (`eta=0.5` by default). Stage 1 / 2 / the spatial epilogue stay
-on [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) via [LTX2DFRPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline). Call this pipeline once per round; the caller loops
+on [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) via [LTX2DFRPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline). Call this pipeline once per round; the caller loops
 for 2x / 4x.
 
-Incoming `latents` / `keyframes_latents` / `audio_latents` are raw (denormalized), matching [LTX2Pipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2Pipeline).
+Incoming `latents` / `keyframes_latents` / `audio_latents` are raw (denormalized), matching [LTX2Pipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2Pipeline).
 `keyframe_positions` must be the positions returned by the previous pass — they cannot be re-derived from the
 original `num_frames` after a round has run.
 
@@ -2731,7 +2741,7 @@ original `num_frames` after a round has run.
 __call__(prompt: str | list[str] = None, latents: Tensor = None, keyframes_latents: Tensor = None, keyframe_positions: list[int] = None, audio_latents: Tensor = None, conditions: diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition | list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, height: int = 704, width: int = 1216, num_frames: int = 121, frame_rate: float = 24.0, source_seconds: float | None = None, condition_num_frames: int | None = None, round_index: int = 1, sigmas: list[float] = [0.975, 0.909375, 0.725, 0.421875], noise_scale: float | None = None, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, decode_timestep: float | list[float] = 0.0, decode_noise_scale: float | list[float] | None = None, use_cross_timestep: bool = True, output_type: str = 'pil', return_dict: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'], max_sequence_length: int = 1024)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1349)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1354)
 
 **Parameters:**
 
@@ -2779,7 +2789,7 @@ use_cross_timestep (`bool`, *optional*, defaults to `True`) : Whether to use cro
 
 output_type (`str`, *optional*, defaults to `"pil"`) : Output format. Choose `"pil"`, `"np"`, `"pt"` or `"latent"`. Latent output is the untrimmed canvas.
 
-return_dict (`bool`, *optional*, defaults to `True`) : Whether to return a [LTX2DFRPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or a plain `(frames, audio, keyframes, keyframe_positions)` tuple.
+return_dict (`bool`, *optional*, defaults to `True`) : Whether to return a [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or a plain `(frames, audio, keyframes, keyframe_positions)` tuple.
 
 attention_kwargs (`dict`, *optional*) : Additional kwargs passed to the attention processor.
 
@@ -2789,9 +2799,9 @@ callback_on_step_end_tensor_inputs (`List`, *optional*, defaults to `["latents"]
 
 max_sequence_length (`int`, *optional*, defaults to `1024`) : Maximum sequence length for the text prompt.
 
-**Returns:** [LTX2DFRPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or `tuple`
+**Returns:** [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) or `tuple`
 
-If `return_dict` is `True`, [LTX2DFRPipelineOutput](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) is returned, otherwise a `tuple` of `(video,
+If `return_dict` is `True`, [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) is returned, otherwise a `tuple` of `(video,
 audio, keyframes, keyframe_positions)` is returned.
 
 Run one temporal refine round.
@@ -2837,7 +2847,7 @@ Examples:
 denoise(latents: Tensor, conditioning_mask: Tensor, clean_latents: Tensor, video_coords: Tensor, keyframes_mask: Tensor, prompt_embeds: Tensor, audio_prompt_embeds: Tensor, prompt_attention_mask: Tensor, sigmas: list[float], frame_rate: float, audio_latents: Tensor, freeze_audio: bool = False, video_tile_plan: list | None = None, generator: typing.Optional[torch.Generator] = None, use_cross_timestep: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, progress_bar = None, step_offset: int = 0, callback_on_step_end: typing.Optional[typing.Callable[[int, int], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1138)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1141)
 
 **Parameters:**
 
@@ -2860,7 +2870,7 @@ still cross-attend to it — the temporal refine tiles and the epilogue use this
 each tile re-denoising a different audio realization.
 
 After the x0 conditioning blend, the velocity is `(latents - denoised) / sigma` so an RF step `x0 = x - σ v`
-recovers the blended `denoised`. Stage 1 / 2 / the epilogue keep [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) and take
+recovers the blended `denoised`. Stage 1 / 2 / the epilogue keep [FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler) and take
 that Euler step as-is. Temporal refine swaps in `LTXEulerAncestralRFScheduler` (`eta=0.5`); that step
 renoises every token, so the conditioning blend is applied again afterwards or strength-0.95 seam anchors
 erode.
@@ -2871,12 +2881,12 @@ erode.
 encode_conditions(conditions: list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None, height: int, width: int, num_frames: int, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None, generator: typing.Optional[torch.Generator] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1101)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1104)
 
 Preprocess and VAE-encode frame conditions, positioned by pixel frame.
 
 Returns `(pixel_frame_index, latent, strength, num_pixel_frames)` per condition, ready for
-[prepare_latents()](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.prepare_latents)'s `condition_latents`. Encoding is kept separate from placement because
+[prepare_latents()](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipeline.prepare_latents)'s `condition_latents`. Encoding is kept separate from placement because
 the temporal refine rounds scale a condition's position by `2 ** round` and re-base it per tile, and should not
 re-encode the same still once per tile to do so.
 
@@ -2888,7 +2898,7 @@ The returned index is on `num_frames`' own pixel grid; carrying it onto a refine
 encode_prompt(prompt: str | list[str], num_videos_per_prompt: int = 1, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_attention_mask: typing.Optional[torch.Tensor] = None, max_sequence_length: int = 1024, device: typing.Optional[torch.device] = None, dtype: typing.Optional[torch.dtype] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L470)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L472)
 
 **Parameters:**
 
@@ -2915,7 +2925,7 @@ is no negative branch here.
 prepare_latents(conditions: list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, condition_latents: list[tuple[int, torch.Tensor, float, int]] | None = None, keyframe_latents: list[tuple[int, torch.Tensor, float]] | None = None, slot_frame_indices: list[int] | None = None, slot_initial_latents: typing.Optional[torch.Tensor] = None, reference_latents: typing.Optional[torch.Tensor] = None, reference_downscale_factor: int = 1, batch_size: int = 1, num_channels_latents: int = 128, height: int = 512, width: int = 768, num_frames: int = 121, frame_rate: float = 24.0, noise_scale: float = 1.0, dtype: typing.Optional[torch.dtype] = None, device: typing.Optional[torch.device] = None, generator: typing.Optional[torch.Generator] = None, latents: typing.Optional[torch.Tensor] = None, latents_normalized: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L828)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L830)
 
 **Parameters:**
 
@@ -2969,7 +2979,7 @@ noised mix of the two (see the noising step at the end of this method).
 preprocess_conditions(conditions: diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition | list[diffusers.pipelines.ltx2.pipeline_ltx2_condition.LTX2VideoCondition] | None = None, height: int = 512, width: int = 768, num_frames: int = 121, device: typing.Optional[torch.device] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L648)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L650)
 
 **Parameters:**
 
@@ -3001,7 +3011,7 @@ Preprocesses the condition images/videos to torch tensors.
 trim_conditioning_sequence(start_frame: int, sequence_num_frames: int, target_num_frames: int)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L630)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L632)
 
 **Parameters:**
 
@@ -3023,7 +3033,7 @@ Trim a conditioning sequence to the allowed number of frames.
 upsample_latents(latents: Tensor, upsampler: LTX2LatentUpsamplerModel)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1090)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_dfr_temporal_refine.py#L1092)
 
 Run `upsampler` on normalized latents, round-tripping through raw VAE latent space as it expects.
 
@@ -3035,7 +3045,7 @@ Run `upsampler` on normalized latents, round-tripping through raw VAE latent spa
 diffusers.LTX2DFRPipelineOutput(frames: Tensor, audio: Tensor, keyframes: typing.Optional[torch.Tensor] = None, keyframe_positions: list[int] | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_output.py#L27)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_output.py#L27)
 
 **Parameters:**
 
@@ -3057,7 +3067,7 @@ Output class for DFR pipelines.
 diffusers.LTX2LatentUpsamplePipeline(vae: AutoencoderKLLTX2Video, latent_upsampler: LTX2LatentUpsamplerModel)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L104)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L104)
 
 #### __call__[[diffusers.LTX2LatentUpsamplePipeline.__call__]]
 
@@ -3065,7 +3075,7 @@ diffusers.LTX2LatentUpsamplePipeline(vae: AutoencoderKLLTX2Video, latent_upsampl
 __call__(video: list[typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor, list[PIL.Image.Image], list[numpy.ndarray], list[torch.Tensor]]] | None = None, height: int = 512, width: int = 768, num_frames: int = 121, spatial_patch_size: int = 1, temporal_patch_size: int = 1, latents: typing.Optional[torch.Tensor] = None, latents_normalized: bool = False, decode_timestep: float | list[float] = 0.0, decode_noise_scale: float | list[float] | None = None, adain_factor: float = 0.0, tone_map_compression_ratio: float = 0.0, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, output_type: str | None = 'pil', return_dict: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L264)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L264)
 
 **Parameters:**
 
@@ -3168,7 +3178,7 @@ Examples:
 adain_filter_latent(latents: Tensor, reference_latents: Tensor, factor: float = 1.0)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L168)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L168)
 
 **Parameters:**
 
@@ -3191,7 +3201,7 @@ tensor.
 tone_map_latents(latents: Tensor, compression: float)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L196)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_latent_upsample.py#L196)
 
 **Parameters:**
 
@@ -3218,15 +3228,15 @@ when controlling dynamic behavior with a `compression` factor.
 diffusers.LTX2VideoDiffusionDecodePipeline(diffusion_decoder: LTX2VideoDiffusionDecoderModel, scheduler, vae: AutoencoderKLLTX2Video = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_diffusion_decode.py#L27)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_diffusion_decode.py#L27)
 
 **Parameters:**
 
-diffusion_decoder ([LTX2VideoDiffusionDecoderModel](/docs/diffusers/v0.43.0/en/api/models/ltx2_diffusion_decoder#diffusers.LTX2VideoDiffusionDecoderModel)) : The diffusion video decoder.
+diffusion_decoder ([LTX2VideoDiffusionDecoderModel](/docs/diffusers/v0.44.0/en/api/models/ltx2_diffusion_decoder#diffusers.LTX2VideoDiffusionDecoderModel)) : The diffusion video decoder.
 
-scheduler ([FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.43.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler)) : Scheduler driving the decoder's denoising steps.
+scheduler ([FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler)) : Scheduler driving the decoder's denoising steps.
 
-vae ([AutoencoderKLLTX2Video](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video), *optional*) : Only consulted for the latent statistics used to denormalize. When omitted the pipeline falls back to the LTX-2 defaults, so a decode-only workflow does not have to load a second autoencoder.
+vae ([AutoencoderKLLTX2Video](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_ltx_2#diffusers.AutoencoderKLLTX2Video), *optional*) : Only consulted for the latent statistics used to denormalize. When omitted the pipeline falls back to the LTX-2 defaults, so a decode-only workflow does not have to load a second autoencoder.
 
 Decode LTX-2 video latents with the diffusion decoder introduced in LTX-2.5.
 
@@ -3237,10 +3247,10 @@ with `output_type="latent"`, passing `denormalize=False` since that path already
 #### __call__[[diffusers.LTX2VideoDiffusionDecodePipeline.__call__]]
 
 ```python
-__call__(latents: Tensor, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, output_type: str = 'pil', return_dict: bool = True, denormalize: bool = True)
+__call__(latents: Tensor, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, output_type: str = 'pil', return_dict: bool = True, denormalize: bool = True, keyframe_latents: typing.Optional[torch.Tensor] = None, keyframe_frame_indices: typing.Union[torch.Tensor, list[int], NoneType] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_diffusion_decode.py#L79)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_ltx2_diffusion_decode.py#L79)
 
 **Parameters:**
 
@@ -3252,7 +3262,11 @@ output_type (`str`, *optional*, defaults to `"pil"`) : The output format of the 
 
 return_dict (`bool`, *optional*, defaults to `True`) : Whether to return a `LTX2VideoDecodeOutput` instead of a plain tuple.
 
-denormalize (`bool`, *optional*, defaults to `True`) : Whether to apply the latent statistics before decoding. Set to `False` if the latents are already denormalized.
+denormalize (`bool`, *optional*, defaults to `True`) : Whether to apply the latent statistics before decoding. Set to `False` if the latents are already denormalized. When `True`, the same statistics are applied to `keyframe_latents`.
+
+keyframe_latents (`torch.Tensor`, *optional*) : Keyframe planes of shape `(B, C, P, H, W)` on the same latent grid as `latents`, one latent frame per plane. Each plane must be the latent of a standalone one-frame clip. Pass the `keyframes` of [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput) together with `denormalize=False`.
+
+keyframe_frame_indices (`torch.Tensor` or `list[int]`, *optional*) : Pixel-frame index of each plane in the decoded video, length `P`. Pass the `keyframe_positions` of [LTX2DFRPipelineOutput](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2DFRPipelineOutput). Required when `keyframe_latents` is set.
 
 **Returns:** `LTX2VideoDecodeOutput` or `tuple`
 
@@ -3264,7 +3278,7 @@ denormalize (`bool`, *optional*, defaults to `True`) : Whether to apply the late
 diffusers.pipelines.ltx2.LTX2DurationHead(video_cross_attention_dim: int = 4096, audio_cross_attention_dim: int = 2048, pooler_hidden_dim: int = 256, num_queries: int = 1, num_pooler_heads: int = 4, mlp_hidden_dim: int = 256)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/duration_head.py#L81)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/duration_head.py#L81)
 
 **Parameters:**
 
@@ -3295,7 +3309,7 @@ Ships from LTX-2.5 checkpoints onward.
 forward(video_tokens: typing.Optional[torch.Tensor] = None, audio_tokens: typing.Optional[torch.Tensor] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/duration_head.py#L134)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/duration_head.py#L134)
 
 **Parameters:**
 
@@ -3313,7 +3327,7 @@ the predicted duration in seconds.
 predict_num_frames(video_tokens: typing.Optional[torch.Tensor] = None, audio_tokens: typing.Optional[torch.Tensor] = None, frame_rate: float, temporal_compression_ratio: int, min_seconds: float = 1.0, max_seconds: float = 20.0)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/duration_head.py#L172)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/duration_head.py#L172)
 
 **Parameters:**
 
@@ -3353,7 +3367,7 @@ grid, but may fall just outside the requested bounds in this case.
 diffusers.pipelines.ltx2.LTX2PipelineOutput(frames: Tensor, audio: Tensor)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/ltx2/pipeline_output.py#L9)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/ltx2/pipeline_output.py#L9)
 
 **Parameters:**
 
@@ -3371,7 +3385,7 @@ Output class for LTX pipelines.
 diffusers.LTX2ModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/ltx2/modular_pipeline.py#L26)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/ltx2/modular_pipeline.py#L26)
 
 A ModularPipeline for LTX-2 (joint video + audio generation).
 
@@ -3383,7 +3397,7 @@ A ModularPipeline for LTX-2 (joint video + audio generation).
 diffusers.LTX2AutoBlocks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/ltx2/modular_blocks_ltx2.py#L1761)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/ltx2/modular_blocks_ltx2.py#L1825)
 
 Auto blocks for LTX-2 supporting text-to-video, image-to-video, condition-to-video and in-context (IC-LoRA)
 generation (joint video + audio).
@@ -3395,11 +3409,20 @@ Supported workflows:
 - `in_context`: requires `reference_conditions`, `num_frames`, `prompt`
 
 Components:
-prompt_enhancer (`PreTrainedModel`) processor (`ProcessorMixin`) text_encoder (`PreTrainedModel`) tokenizer
-(`PreTrainedTokenizerBase`) connectors (`LTX2TextConnectors`) duration_head (`LTX2DurationHead`) vae
-(`AutoencoderKLLTX2Video`) video_processor (`VideoProcessor`) transformer (`LTX2VideoTransformer3DModel`)
-scheduler (`FlowMatchEulerDiscreteScheduler`) audio_vae (`AutoencoderKLLTX2Audio`) guider (`LTX2Guidance`)
-audio_guider (`LTX2Guidance`) vocoder (`LTX2Vocoder`)
+- prompt_enhancer (`PreTrainedModel`)
+- processor (`ProcessorMixin`)
+- text_encoder (`PreTrainedModel`)
+- tokenizer (`PreTrainedTokenizerBase`)
+- connectors (`LTX2TextConnectors`)
+- duration_head (`LTX2DurationHead`)
+- vae (`AutoencoderKLLTX2Video`)
+- video_processor (`VideoProcessor`)
+- transformer (`LTX2VideoTransformer3DModel`)
+- scheduler (`FlowMatchEulerDiscreteScheduler`)
+- audio_vae (`AutoencoderKLLTX2Audio`)
+- guider (`LTX2Guidance`)
+- audio_guider (`LTX2Guidance`)
+- vocoder (`LTX2Vocoder`)
 
 Inputs:
 prompt (`str`, *optional*):
@@ -3524,11 +3547,11 @@ The generated audio waveform.
 diffusers.LTX25ModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/ltx2/modular_pipeline.py#L125)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/ltx2/modular_pipeline.py#L125)
 
 A ModularPipeline for LTX-2.5 (joint video + audio generation).
 
-Identical to [LTX2ModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/ltx2#diffusers.LTX2ModularPipeline) except that its default blocks decode with the diffusion video decoder, which
+Identical to [LTX2ModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/ltx2#diffusers.LTX2ModularPipeline) except that its default blocks decode with the diffusion video decoder, which
 is the native default from LTX-2.5 on. A checkpoint routes here through `modular_model_index.json`.
 
 ## LTX25AutoBlocks[[diffusers.LTX25AutoBlocks]]
@@ -3539,7 +3562,7 @@ is the native default from LTX-2.5 on. A checkpoint routes here through `modular
 diffusers.LTX25AutoBlocks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/ltx2/modular_blocks_ltx25.py#L215)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/ltx2/modular_blocks_ltx25.py#L221)
 
 Auto blocks for LTX-2.5 supporting text-to-video, image-to-video, condition-to-video and in-context (IC-LoRA)
 generation (joint video + audio). Identical to `LTX2AutoBlocks` except that the video decoder is
@@ -3553,11 +3576,21 @@ Supported workflows:
 - `in_context`: requires `reference_conditions`, `num_frames`, `prompt`
 
 Components:
-prompt_enhancer (`PreTrainedModel`) processor (`ProcessorMixin`) text_encoder (`PreTrainedModel`) tokenizer
-(`PreTrainedTokenizerBase`) connectors (`LTX2TextConnectors`) duration_head (`LTX2DurationHead`) vae
-(`AutoencoderKLLTX2Video`) video_processor (`VideoProcessor`) transformer (`LTX2VideoTransformer3DModel`)
-scheduler (`FlowMatchEulerDiscreteScheduler`) audio_vae (`AutoencoderKLLTX2Audio`) guider (`LTX2Guidance`)
-audio_guider (`LTX2Guidance`) diffusion_decoder (`LTX2VideoDiffusionDecoderModel`) vocoder (`LTX2Vocoder`)
+- prompt_enhancer (`PreTrainedModel`)
+- processor (`ProcessorMixin`)
+- text_encoder (`PreTrainedModel`)
+- tokenizer (`PreTrainedTokenizerBase`)
+- connectors (`LTX2TextConnectors`)
+- duration_head (`LTX2DurationHead`)
+- vae (`AutoencoderKLLTX2Video`)
+- video_processor (`VideoProcessor`)
+- transformer (`LTX2VideoTransformer3DModel`)
+- scheduler (`FlowMatchEulerDiscreteScheduler`)
+- audio_vae (`AutoencoderKLLTX2Audio`)
+- guider (`LTX2Guidance`)
+- audio_guider (`LTX2Guidance`)
+- diffusion_decoder (`LTX2VideoDiffusionDecoderModel`)
+- vocoder (`LTX2Vocoder`)
 
 Inputs:
 prompt (`str`, *optional*):
@@ -3670,8 +3703,8 @@ The generated videos.
 audio (`Tensor`):
 The generated audio waveform.
 
-### Cosmos3
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/cosmos3.md
+### Nucleusmoe Image
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/nucleusmoe_image.md
 
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -3686,133 +3719,150 @@ https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/cosmos3.md
 # See the License for the specific language governing permissions and
 # limitations under the License. -->
 
-# Cosmos 3
+# NucleusMoE-Image
 
-NVIDIA Cosmos 3 is a unified world foundation model (WFM) for Physical AI — a single omni-model that combines world generation, physical reasoning, and action generation. It replaces the separate Predict, Reason, and Transfer models from earlier Cosmos releases: whether you're building for robotics, autonomous vehicles, or smart spaces, Cosmos 3 gives you one foundation to simulate and understand the physical world.
-
-What's shipping with this release:
-
-- Models on the Hugging Face Hub with model cards and licensing
-- Cosmos 3 Diffusers integration for generation pipelines (this page)
-- Post-training scripts for fine-tuning Cosmos 3 on your own data
-- Open synthetic data generation (SDG) datasets for Physical AI
-
-## What's new in Cosmos 3
-
-The biggest change from previous Cosmos releases is that Cosmos 3 is an *omni-model*, built on a Mixture-of-Transformers (MoT) architecture. Previously, developers worked with separate models for world generation (Predict), controlled generation (Transfer), scene understanding (Reason), and action-policy generation. Cosmos 3 unifies all of these in one model that reasons and generates across modalities in a single forward pass.
-
-From one model you can:
-
-- Generate physically plausible video worlds from text, images, or action inputs (image-to-video, text-to-video, action-conditioned video generation).
-- Reason about physical properties like motion, causality, and spatial relationships.
-- Predict future video and action sequences from the current state.
-- Transfer scenes across viewpoints and conditions with structural control *(coming soon)*.
-
-Under the hood, a single `Cosmos3OmniTransformer` runs a Qwen-style language model in parallel with a diffusion generation pathway: text tokens flow through a causal "understanding" stream while video and sound latents flow through a bi-directionally-attended "generation" stream, joined by a 3D multimodal RoPE. See the [Cosmos World Foundation Model Platform paper](https://huggingface.co/papers/2501.03575) for the architectural background.
-
-## Available checkpoints
-
-Two checkpoints are released on the Hub — [`nvidia/Cosmos3-Nano`](https://huggingface.co/nvidia/Cosmos3-Nano) (smaller, faster) and [`nvidia/Cosmos3-Super`](https://huggingface.co/nvidia/Cosmos3-Super) (larger, higher quality). The same pipeline class supports text-to-image, text-to-video, image-to-video, and (with a sound-capable checkpoint) text+image-to-video-with-sound — pick a repo and use the per-model tab in each workflow below.
+[NucleusMoE-Image](https://huggingface.co/NucleusAI/NucleusMoE-Image) is a text-to-image model that pairs a single-stream DiT with Mixture-of-Experts feed-forward layers, cross-attention to a Qwen3-VL text encoder, and a flow-matching Euler discrete scheduler.
 
 > [!TIP]
 > Make sure to check out the Schedulers [guide](../../using-diffusers/schedulers) to learn how to explore the tradeoff between scheduler speed and quality, and see the [reuse components across pipelines](../../using-diffusers/loading#reusing-models-in-multiple-pipelines) section to learn how to efficiently load the same components into multiple pipelines.
 
-## FP8 mixed W8A8/W8A16 denoising
+## NucleusMoEImagePipeline[[diffusers.NucleusMoEImagePipeline]]
 
-Official ModelOpt FP8 checkpoints for Nano, Super, and Edge are published as their own Hub repos: [`nvidia/Cosmos3-Nano-FP8`](https://huggingface.co/nvidia/Cosmos3-Nano-FP8), [`nvidia/Cosmos3-Super-FP8`](https://huggingface.co/nvidia/Cosmos3-Super-FP8), and [`nvidia/Cosmos3-Edge-FP8`](https://huggingface.co/nvidia/Cosmos3-Edge-FP8). Load `main` of the FP8 repo. [`nvidia/Cosmos3-Super-Image2Video`](https://huggingface.co/nvidia/Cosmos3-Super-Image2Video) does not have a separate FP8 repo; load it with `revision="fp8"`.
-
-All of these checkpoints are quantized the same way. **W8A8** uses 8-bit weights and 8-bit activations (the restored ModelOpt GEMM). **W8A16** reuses those same 8-bit weights but skips activation quantization: the FP8 weight is dequantized and a standard linear runs on BF16/FP16/FP32 activations.
-
-Running W8A8 on every step can produce visible flickering in multi-step video generation. The video Nano, Super, Super-I2V, and Edge FP8 checkpoints therefore declare a schedule in `transformer/config.json`: **W8A16 on the first 3 and last 3 steps**, **W8A8 in the middle**. Diffusers reads those counts from the checkpoint rather than hardcoding them. Precision is chosen once per scheduler step so classifier-free guidance cond/uncond calls match.
-
-Image generation and few-step distilled checkpoints do not show that flickering, so Super-T2I and the distilled 4-step FP8 repos declare no schedule and stay W8A8 on every step. The schedule is also **ModelOpt FP8 only**: other quantization backends (for example TorchAO) keep their native forwards.
-
-Load an FP8 repo with the same restore path as the [ModelOpt guide](../../quantization/modelopt). The repo already carries the quantization config. Mixed precision then follows the checkpoint automatically:
+#### diffusers.NucleusMoEImagePipeline[[diffusers.NucleusMoEImagePipeline]]
 
 ```python
-import torch
-from diffusers import Cosmos3OmniPipeline
-
-pipe = Cosmos3OmniPipeline.from_pretrained(
-    "nvidia/Cosmos3-Nano-FP8",
-    dtype=torch.bfloat16,
-    device_map="cuda",
-)
-result = pipe(prompt="...", num_inference_steps=35)
+diffusers.NucleusMoEImagePipeline(transformer: NucleusMoEImageTransformer2DModel, scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKLQwenImage, text_encoder: Qwen3VLForConditionalGeneration, processor: Qwen3VLProcessor)
 ```
 
-Two generate-time choices:
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/nucleusmoe_image/pipeline_nucleusmoe_image.py#L132)
 
-- **Default** (`mixed_precision_format=None`): if the checkpoint declares `diffusion_step_policy`, run W8A16 on the first/last N steps and native W8A8 in the middle. That is the intended recipe for multi-step **video** FP8 (less flickering than all-W8A8). Distilled 4-step and Super-T2I FP8 omit the policy, so the default is already all W8A8.
-- **`mixed_precision_format="none"`**: keep every step on native W8A8. Faster, because W8A16 is dequant + `torch.nn.functional.linear` rather than the restored FP8 GEMM, but multi-step video can flicker. Use this to A/B the schedule or to match a fully quantized baseline.
+**Parameters:**
 
-On one Blackwell workstation, Cosmos3-Nano-FP8 at 720×1280 / 35 steps was about **27% slower** (T2I) and **13% slower** (49-frame T2V) with the default mixed schedule than with `"none"`. Those numbers are not a throughput guarantee. Pass `"fp8"` only to force the first/last-N schedule on a ModelOpt FP8 checkpoint that has no policy.
+transformer (`NucleusMoEImageTransformer2DModel`) : Conditional Transformer (MMDiT) architecture to denoise the encoded image latents.
 
-## Prompt upsampling
+scheduler ([FlowMatchEulerDiscreteScheduler](/docs/diffusers/v0.44.0/en/api/schedulers/flow_match_euler_discrete#diffusers.FlowMatchEulerDiscreteScheduler)) : A scheduler to be used in combination with `transformer` to denoise the encoded image latents.
 
-Cosmos 3 was trained on long, highly descriptive captions. For optimal quality, short text prompts should be **upsampled into a specific JSON structure** before they are passed to the pipeline. The upsampler lives in the [cosmos-framework](https://github.com/NVIDIA/cosmos-framework) package.
+vae ([AutoencoderKLQwenImage](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_qwenimage#diffusers.AutoencoderKLQwenImage)) : Variational Auto-Encoder (VAE) Model to encode and decode images to and from latent representations.
 
-Start from a short, plain-text prompt and save it to `assets/prompt.txt`. For the text-to-video example below, the original prompt is *"A robotic arm is cleaning a plate in a kitchen"*:
+text_encoder (`Qwen3VLForConditionalGeneration`) : Text encoder for computing prompt embeddings.
 
-```bash
-mkdir -p assets
-echo "A robotic arm is cleaning a plate in a kitchen" > assets/prompt.txt
-```
+processor (`Qwen3VLProcessor`) : Processor for tokenizing text inputs.
 
-Then install the framework and run the upsampler. The example below upsamples for text-to-video using Opus-4.6:
+Pipeline for text-to-image generation using NucleusMoE.
 
-```bash
-git clone https://github.com/NVIDIA/cosmos-framework.git packages/cosmos-framework
-pip install -e packages/cosmos-framework
+This pipeline uses a single-stream DiT with Mixture-of-Experts feed-forward layers, cross-attention to a Qwen3-VL
+text encoder, and a flow-matching Euler discrete scheduler.
 
-export PROMPT_UPSAMPLER_ENDPOINT_URL="https://api.anthropic.com/v1/"
-export PROMPT_UPSAMPLER_MODEL_NAME="claude-opus-4-6"
-export PROMPT_UPSAMPLER_API_TOKEN="REDACTED"
-
-python -m cosmos_framework.inference.prompt_upsampling \
-    --input assets/prompt.txt \
-    --output assets/example_t2v_prompt.json \
-    --mode text2video \
-    --endpoint-url "${PROMPT_UPSAMPLER_ENDPOINT_URL}" \
-    --model "${PROMPT_UPSAMPLER_MODEL_NAME}" \
-    --api-token "${PROMPT_UPSAMPLER_API_TOKEN}" \
-    --resolution 720 \
-    --aspect-ratio "16,9"
-```
-
-Switch `--mode` to match the workflow you are targeting (`text2image`, `text2video`, `image2video`). The command writes the upsampled prompt(s) to the `--output` file as a JSON array (one object per non-empty line in `--input`); pass a `.jsonl` path instead to get one JSON object per line. For `image2video`, you must also supply the conditioning image via `--image-url` (a URL or local path) or `--image-list` (one image per prompt).
-
-A pre-upsampled positive prompt (`assets/example_t2v_prompt.json`) and negative prompt (`assets/negative_prompt.json`) are provided for convenience, and are used by the generation examples below. The examples load these JSON files and pass them to the pipeline as JSON strings via `json.dumps(...)`.
-
-## Text-to-video
-
-Multi-frame generation conditioned on text alone. Pick `num_frames` based on the target duration — the default `num_frames=189` produces ≈ 7.9 s at 24 FPS. The prompt and negative prompt are read from the JSON-upsampled files described in [Prompt upsampling](#prompt-upsampling).
+#### __call__[[diffusers.NucleusMoEImagePipeline.__call__]]
 
 ```python
-import json
-import torch
-from diffusers import Cosmos3OmniPipeline
-from diffusers.schedulers.scheduling_unipc_multistep import UniPCMultistepScheduler
-from diffusers.utils import export_to_video
+__call__(prompt: str | list[str] = None, negative_prompt: str | list[str] = None, guidance_scale: float = 4.0, height: int | None = None, width: int | None = None, num_inference_steps: int = 50, sigmas: list[float] | None = None, num_images_per_prompt: int = 1, max_sequence_length: int | None = None, return_index: int | None = None, generator: typing.Union[torch.Generator, list[torch.Generator], NoneType] = None, latents: typing.Optional[torch.Tensor] = None, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_embeds_mask: typing.Optional[torch.Tensor] = None, negative_prompt_embeds: typing.Optional[torch.Tensor] = None, negative_prompt_embeds_mask: typing.Optional[torch.Tensor] = None, output_type: str | None = 'pil', return_dict: bool = True, attention_kwargs: dict[str, typing.Any] | None = None, callback_on_step_end: typing.Optional[typing.Callable[[int, int, dict], NoneType]] = None, callback_on_step_end_tensor_inputs: list[str] = ['latents'])
+```
 
-# JSON-upsampled positive and negative prompts (see "Prompt upsampling" above).
-json_prompt = json.load(open("assets/example_t2v_prompt.json"))
-negative_prompt = json.load(open("assets/negative_prompt.json"))
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/nucleusmoe_image/pipeline_nucleusmoe_image.py#L379)
 
-pipe = Cosmos3OmniPipeline.from_pretrained(
-    "nvidia/Cosmos3-Nano", dtype=torch.bfloat16, device_map="cuda"  # or "mps", "xpu", "cpu"
-)
-pipe.scheduler = UniPCMultistepScheduler.from_config(
-    pipe.scheduler.config, flow_shift=10.0, use_karras_sigmas=False
-)
+**Parameters:**
 
-result = pipe(
-    prompt=json.dumps(json_prompt),
-    negative_prompt=json.dumps(negative_prompt),
-    num_frames=189,
-    height=720,
-    width=1280,
-    num_inference_steps=35,
-    guidance_scale=6.0,
-    fps=24.0,
-)
+prompt (`str` or `list[str]`, *optional*) : The prompt or prompts to guide the image generation. If not defined, one has to pass `prompt_embeds`.
+
+negative_prompt (`str` or `list[str]`, *optional*) : The prompt or prompts not to guide the image generation. If not defined, an empty string is used when `true_cfg_scale > 1`.
+
+guidance_scale (`float`, *optional*, defaults to 4.0) : Classifier-free guidance scale. Values greater than 1 enable CFG.
+
+return_index (`int`, *optional*) : Layer index of the text encoder output to use for the prompt embeddings.
+
+height (`int`, *optional*, defaults to `self.default_sample_size * self.vae_scale_factor`) : The height in pixels of the generated image.
+
+width (`int`, *optional*, defaults to `self.default_sample_size * self.vae_scale_factor`) : The width in pixels of the generated image.
+
+num_inference_steps (`int`, *optional*, defaults to 50) : The number of denoising steps.
+
+sigmas (`list[float]`, *optional*) : Custom sigmas for the denoising schedule. If not defined, a linear schedule is used.
+
+num_images_per_prompt (`int`, *optional*, defaults to 1) : The number of images to generate per prompt.
+
+generator (`torch.Generator` or `list[torch.Generator]`, *optional*) : One or a list of torch generators to make generation deterministic.
+
+latents (`torch.Tensor`, *optional*) : Pre-generated noisy latents to be used as inputs for image generation.
+
+prompt_embeds (`torch.Tensor`, *optional*) : Pre-generated text embeddings.
+
+prompt_embeds_mask (`torch.Tensor`, *optional*) : Attention mask for pre-generated text embeddings.
+
+negative_prompt_embeds (`torch.Tensor`, *optional*) : Pre-generated negative text embeddings.
+
+negative_prompt_embeds_mask (`torch.Tensor`, *optional*) : Attention mask for pre-generated negative text embeddings.
+
+output_type (`str`, *optional*, defaults to `"pil"`) : The output format of the generated image. Choose between `"pil"`, `"np"`, or `"latent"`.
+
+return_dict (`bool`, *optional*, defaults to `True`) : Whether or not to return a `NucleusMoEImagePipelineOutput` instead of a plain tuple.
+
+attention_kwargs (`dict`, *optional*) : Kwargs passed to the attention processor.
+
+callback_on_step_end (`Callable`, *optional*) : A function called at the end of each denoising step.
+
+callback_on_step_end_tensor_inputs (`list`, *optional*) : Tensor inputs for the `callback_on_step_end` function.
+
+max_sequence_length (`int`, defaults to 512) : Maximum sequence length for the text prompt.
+
+**Returns:** `NucleusMoEImagePipelineOutput` or `tuple`
+
+`NucleusMoEImagePipelineOutput` if `return_dict` is True, otherwise a `tuple` where the first element
+is a list with the generated images.
+
+Function invoked when calling the pipeline for generation.
+
+Examples:
+```py
+>>> import torch
+>>> from diffusers import NucleusMoEImagePipeline
+
+>>> pipe = NucleusMoEImagePipeline.from_pretrained("NucleusAI/NucleusMoE-Image", torch_dtype=torch.bfloat16)
+>>> pipe.to("cuda")
+>>> prompt = "A cat holding a sign that says hello world"
+>>> image = pipe(prompt, num_inference_steps=50).images[0]
+>>> image.save("nucleus_moe.png")
+```
+
+#### encode_prompt[[diffusers.NucleusMoEImagePipeline.encode_prompt]]
+
+```python
+encode_prompt(prompt: str | list[str] = None, device: typing.Optional[torch.device] = None, num_images_per_prompt: int = 1, prompt_embeds: typing.Optional[torch.Tensor] = None, prompt_embeds_mask: typing.Optional[torch.Tensor] = None, max_sequence_length: int | None = None, return_index: int | None = None)
+```
+
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/nucleusmoe_image/pipeline_nucleusmoe_image.py#L187)
+
+**Parameters:**
+
+prompt (`str` or `list[str]`, *optional*) : The prompt or prompts to encode.
+
+device (`torch.device`, *optional*) : Torch device for the resulting tensors.
+
+num_images_per_prompt (`int`, defaults to 1) : Number of images to generate per prompt.
+
+prompt_embeds (`torch.Tensor`, *optional*) : Pre-generated text embeddings. Skips encoding when provided.
+
+prompt_embeds_mask (`torch.Tensor`, *optional*) : Attention mask for pre-generated embeddings.
+
+max_sequence_length (`int`, defaults to 1024) : Maximum token length for the encoded prompt.
+
+Encode text prompt(s) into embeddings using the Qwen3-VL text encoder.
+
+## NucleusMoEImagePipelineOutput[[diffusers.pipelines.nucleusmoe_image.pipeline_output.NucleusMoEImagePipelineOutput]]
+
+#### diffusers.pipelines.nucleusmoe_image.pipeline_output.NucleusMoEImagePipelineOutput[[diffusers.pipelines.nucleusmoe_image.pipeline_output.NucleusMoEImagePipelineOutput]]
+
+```python
+diffusers.pipelines.nucleusmoe_image.pipeline_output.NucleusMoEImagePipelineOutput(images: list[PIL.Image.Image] | numpy.ndarray)
+```
+
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/nucleusmoe_image/pipeline_output.py#L10)
+
+**Parameters:**
+
+images (`list[PIL.Image.Image]` or `np.ndarray`) : List of denoised PIL images of length `batch_size` or numpy array of shape `(batch_size, height, width, num_channels)`. PIL images or numpy array present the denoised images of the diffusion pipeline.
+
+Output class for NucleusMoE Image pipelines.
+
+### LEDITS++
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/ledits_pp.md

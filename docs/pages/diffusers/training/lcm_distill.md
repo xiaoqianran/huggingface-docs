@@ -2,7 +2,7 @@
 
 [Latent Consistency Models (LCMs)](https://hf.co/papers/2310.04378) are able to generate high-quality images in just a few steps, representing a big leap forward because many pipelines require at least 25+ steps. LCMs are produced by applying the latent consistency distillation method to any Stable Diffusion model. This method works by applying *one-stage guided distillation* to the latent space, and incorporating a *skipping-step* method to consistently skip timesteps to accelerate the distillation process (refer to section 4.1, 4.2, and 4.3 of the paper for more details).
 
-If you're training on a GPU with limited vRAM, try enabling `gradient_checkpointing`, `gradient_accumulation_steps`, and `mixed_precision` to reduce memory-usage and speedup training. You can reduce your memory-usage even more by enabling memory-efficient attention with [xFormers](../optimization/attention_backends) and [bitsandbytes'](https://github.com/TimDettmers/bitsandbytes) 8-bit optimizer.
+If you're training on a GPU with limited vRAM, try enabling `gradient_checkpointing`, `gradient_accumulation_steps`, and `mixed_precision` to reduce memory-usage and speedup training. You can reduce your memory-usage even more with [bitsandbytes'](https://github.com/TimDettmers/bitsandbytes) 8-bit optimizer.
 
 This guide will explore the [train_lcm_distill_sd_wds.py](https://github.com/huggingface/diffusers/blob/main/examples/consistency_distillation/train_lcm_distill_sd_wds.py) script to help you become more familiar with it, and how you can adapt it for your own use-case.
 
@@ -191,7 +191,7 @@ accelerate launch train_lcm_distill_sd_wds.py \
     --validation_steps=200 \
     --checkpointing_steps=200 --checkpoints_total_limit=10 \
     --train_batch_size=12 \
-    --gradient_checkpointing --enable_xformers_memory_efficient_attention \
+    --gradient_checkpointing \
     --gradient_accumulation_steps=1 \
     --use_8bit_adam \
     --resume_from_checkpoint=latest \
@@ -236,5 +236,5 @@ Congratulations on distilling a LCM model! To learn more about LCM, the followin
 - Learn how to use [LCMs for inference](../api/pipelines/latent_consistency_models) for text-to-image, image-to-image, and with LoRA checkpoints.
 - Read the [SDXL in 4 steps with Latent Consistency LoRAs](https://huggingface.co/blog/lcm_lora) blog post to learn more about SDXL LCM-LoRA's for super fast inference, quality comparisons, benchmarks, and more.
 
-### Distributed inference
-https://huggingface.co/docs/diffusers/v0.43.0/training/distributed_inference.md
+### Textual Inversion
+https://huggingface.co/docs/diffusers/v0.44.0/training/text_inversion.md

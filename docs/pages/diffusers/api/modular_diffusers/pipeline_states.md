@@ -8,7 +8,7 @@
 diffusers.modular_pipelines.PipelineState(values: dict[str, typing.Any] = <factory>, kwargs_mapping: dict[str, list[str]] = <factory>)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/modular_pipeline.py#L231)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/modular_pipeline.py#L232)
 
 `PipelineState` stores the state of a pipeline. It is used to pass data between pipeline blocks.
 
@@ -18,7 +18,7 @@ diffusers.modular_pipelines.PipelineState(values: dict[str, typing.Any] = <facto
 get(keys: str | list[str], default: Any = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/modular_pipeline.py#L256)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/modular_pipeline.py#L257)
 
 **Parameters:**
 
@@ -38,7 +38,7 @@ Get one or multiple values from the pipeline state.
 get_by_kwargs(kwargs_type: str)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/modular_pipeline.py#L271)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/modular_pipeline.py#L272)
 
 **Parameters:**
 
@@ -56,7 +56,7 @@ Get all values with matching kwargs_type.
 set(key: str, value: Any, kwargs_type: str = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/modular_pipeline.py#L239)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/modular_pipeline.py#L240)
 
 **Parameters:**
 
@@ -74,7 +74,7 @@ Add a value to the pipeline state.
 to_dict()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/modular_pipeline.py#L284)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/modular_pipeline.py#L285)
 
 Convert PipelineState to a dictionary.
 
@@ -86,7 +86,7 @@ Convert PipelineState to a dictionary.
 diffusers.modular_pipelines.BlockState(**kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/modular_pipeline.py#L321)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/modular_pipeline.py#L322)
 
 Container for block state data with attribute access and formatted representation.
 
@@ -96,7 +96,7 @@ Container for block state data with attribute access and formatted representatio
 as_dict()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/modular_pipeline.py#L338)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/modular_pipeline.py#L339)
 
 **Returns:** dict[str, Any]
 
@@ -104,5 +104,5 @@ Dictionary containing all attributes of the BlockState
 
 Convert BlockState to a dictionary.
 
-### Components and configs
-https://huggingface.co/docs/diffusers/v0.43.0/api/modular_diffusers/pipeline_components.md
+### AutoencoderKLKVAE
+https://huggingface.co/docs/diffusers/v0.44.0/api/models/autoencoder_kl_kvae.md

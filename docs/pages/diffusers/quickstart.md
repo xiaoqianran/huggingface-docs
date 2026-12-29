@@ -20,14 +20,14 @@ Help me get set up with Hugging Face Diffusers for inference.
 
 1. Install Diffusers for my environment with `uv pip install "diffusers[torch]"`.
 2. If I need gated Hub models, help me authenticate to the Hugging Face Hub.
-3. Install Diffusers coding agent skills with `diffusers-cli skills add diffusers-cli`. Pass `--cursor`, `--claude`, or `--codex` if auto-detect fails. Optionally pass `--all` to install every skill in the registry.
-4. Run a first text-to-image with DiffusionPipeline or `diffusers-cli run`, using a small or current Quickstart model and the right `device_map` for my machine.
+3. Install Diffusers coding agent skills with `diffusers skills add diffusers-cli`. Pass `--cursor`, `--claude`, or `--codex` if auto-detect fails. Optionally pass `--all` to install every skill in the registry.
+4. Run a first text-to-image with DiffusionPipeline or `diffusers run`, using a small or current Quickstart model and the right `device_map` for my machine.
 5. Ask what I want next and point me at the matching docs.
 ```
 
 ## DiffusionPipeline
 
-[DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) packages the pieces of a diffusion model (text encoder, scheduler, UNet or DiT, and VAE) into one class for inference. Load with [from_pretrained()](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained), then call the pipeline.
+[DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) packages the pieces of a diffusion model (text encoder, scheduler, UNet or DiT, and VAE) into one class for inference. Load with [from_pretrained()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained), then call the pipeline.
 
 Arguments on `__call__()` such as `num_inference_steps` change quality and speed. For loading details and mix-and-match components, see [Load pipelines](./using-diffusers/loading). To swap the scheduler, see [Schedulers](./using-diffusers/schedulers).
 
@@ -50,7 +50,7 @@ highly detailed, high budget hollywood movie, cinemascope, moody, epic, gorgeous
 pipeline(prompt).images[0]
 ```
 
-Use `.frames[0]` to access the generated video output and [export_to_video()](/docs/diffusers/v0.43.0/en/api/utilities#diffusers.utils.export_to_video) to save the video.
+Use `.frames[0]` to access the generated video output and [export_to_video()](/docs/diffusers/v0.44.0/en/api/utilities#diffusers.utils.export_to_video) to save the video.
 
 ```py
 import torch
@@ -81,7 +81,7 @@ export_to_video(video, "output.mp4", fps=16)
 
 ## LoRA
 
-[LoRA](./tutorials/using_peft_for_inference) adapters add a small style or subject checkpoint on top of a base pipeline. Load one with [load_lora_weights()](/docs/diffusers/v0.43.0/en/api/loaders/lora#diffusers.loaders.QwenImageLoraLoaderMixin.load_lora_weights). Some LoRAs need a trigger phrase. Check the LoRA's model card.
+[LoRA](./tutorials/using_peft_for_inference) adapters add a small style or subject checkpoint on top of a base pipeline. Load one with [load_lora_weights()](/docs/diffusers/v0.44.0/en/api/loaders/lora#diffusers.loaders.QwenImageLoraLoaderMixin.load_lora_weights). Some LoRAs need a trigger phrase. Check the LoRA's model card.
 
 ```py
 import torch
@@ -103,7 +103,7 @@ pipeline(prompt).images[0]
 
 ## Quantization and optimizations
 
-Large models often need less memory or more speed. Use [quantization](./quantization/overview) to shrink weights in memory, and [compile_repeated_blocks()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.compile_repeated_blocks) to speed up later generates. For [model offloading](./optimization/memory#model-offloading) and other options, see [Optimize and scale](./stable_diffusion).
+Large models often need less memory or more speed. Use [quantization](./quantization/overview) to shrink weights in memory, and [compile_repeated_blocks()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.compile_repeated_blocks) to speed up later generates. For [model offloading](./optimization/memory#model-offloading) and other options, see [Optimize and scale](./optimization/overview).
 
 To use less memory, load in 4-bit with bitsandbytes.
 
@@ -152,10 +152,10 @@ pipeline(prompt).images[0]
 ## Next steps
 
 - [Inference](./using-diffusers/loading) — pipelines, prompting, and adapters
-- [Optimize and scale](./stable_diffusion) — memory, speed, quantization, and serving
+- [Optimize and scale](./optimization/overview) — memory, speed, quantization, and serving
 - [Modular Diffusers](./modular_diffusers/overview) — composable blocks and custom pipelines
 - [Train and fine-tune](./training/overview) — training scripts and adapters
 - [CLI](./using-diffusers/cli) — generate from the command line
 
-### Data parallelism
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/data_parallelism.md
+### Installation
+https://huggingface.co/docs/diffusers/v0.44.0/installation.md

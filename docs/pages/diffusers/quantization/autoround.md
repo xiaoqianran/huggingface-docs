@@ -16,9 +16,9 @@ pip install "gptqmodel>=5.8.0"
 
 ## Load a quantized model
 
-Load a pre-quantized AutoRound model by passing `AutoRoundConfig` to [from_pretrained()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained). The method works with any model that loads via [Accelerate](https://hf.co/docs/accelerate/index) and has `torch.nn.Linear` layers.
+Load a pre-quantized AutoRound model by passing `AutoRoundConfig` to [from_pretrained()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained). The method works with any model that loads via [Accelerate](https://hf.co/docs/accelerate/index) and has `torch.nn.Linear` layers.
 
-You can use [PipelineQuantizationConfig](/docs/diffusers/v0.43.0/en/api/quantization#diffusers.PipelineQuantizationConfig) to quantize specific components of a pipeline:
+You can use [PipelineQuantizationConfig](/docs/diffusers/v0.44.0/en/api/quantization#diffusers.PipelineQuantizationConfig) to quantize specific components of a pipeline:
 
 ```python
 import torch
@@ -181,5 +181,5 @@ Besides, you could modify the `group_size`, `bits`, `sym` and many other configs
 
 - [Pre-quantized AutoRound models on the Hub](https://huggingface.co/models?search=autoround)
 
-### SDNQ
-https://huggingface.co/docs/diffusers/v0.43.0/quantization/sdnq.md
+### Quanto
+https://huggingface.co/docs/diffusers/v0.44.0/quantization/quanto.md

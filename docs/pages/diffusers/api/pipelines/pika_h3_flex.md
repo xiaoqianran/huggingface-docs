@@ -8,11 +8,11 @@
 
 The release is the adapters: the FL2VA adapter (`fl2va/adapter.safetensors`) drives the `transformer/` partition for text and endpoint-frame conditioning, the Ref2VA adapter (`ref2va/adapter.safetensors`) drives `transformer_ref/` for multimodal references. The base components are [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)'s, unchanged, and the repository carries a copy of them so that it loads on its own.
 
-Pika H3 Flex is integrated as [Modular Diffusers](../../modular_diffusers/overview) blocks only, like MiniMax-H3: the blocks and their [PikaH3FlexModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/pika_h3_flex#diffusers.PikaH3FlexModularPipeline) are the whole integration, and there is no `DiffusionPipeline` half.
+Pika H3 Flex is integrated as [Modular Diffusers](../../modular_diffusers/overview) blocks only, like MiniMax-H3: the blocks and their [PikaH3FlexModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/pika_h3_flex#diffusers.PikaH3FlexModularPipeline) are the whole integration, and there is no `DiffusionPipeline` half.
 
 ## Loading
 
-A pipeline is assembled in two steps: the components are loaded through a `modular_model_index.json` that names the MiniMax-H3 base components and the two scheduler configs, then the adapter of the selected workflow is loaded on top with [load_lora_weights()](/docs/diffusers/v0.43.0/en/api/loaders/lora#diffusers.loaders.MiniMaxH3LoraLoaderMixin.load_lora_weights). The adapters are plain PEFT dumps of the diffusers module names and load at their trained scale (`alpha == rank`, 1.0).
+A pipeline is assembled in two steps: the components are loaded through a `modular_model_index.json` that names the MiniMax-H3 base components and the two scheduler configs, then the adapter of the selected workflow is loaded on top with [load_lora_weights()](/docs/diffusers/v0.44.0/en/api/loaders/lora#diffusers.loaders.MiniMaxH3LoraLoaderMixin.load_lora_weights). The adapters are plain PEFT dumps of the diffusers module names and load at their trained scale (`alpha == rank`, 1.0).
 
 | Workflow | Inputs | Transformer partition | Adapter |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Passing the workflow prunes the blocks to that task, so only its own transformer
 
 ### Reusing a loaded MiniMax-H3
 
-The base components are MiniMax-H3's, so a MiniMax-H3 pipeline that is already loaded holds everything except the two schedulers and the adapters. This section assembles a Pika H3 Flex pipeline from those loaded components and keeps both pipelines ready side by side: one [ComponentsManager](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline_components#diffusers.ComponentsManager) holds each component once and offloads it for both, the Pika H3 Flex pipeline adds only its two schedulers, and the adapters decide which of the two models the shared transformers run.
+The base components are MiniMax-H3's, so a MiniMax-H3 pipeline that is already loaded holds everything except the two schedulers and the adapters. This section assembles a Pika H3 Flex pipeline from those loaded components and keeps both pipelines ready side by side: one [ComponentsManager](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline_components#diffusers.ComponentsManager) holds each component once and offloads it for both, the Pika H3 Flex pipeline adds only its two schedulers, and the adapters decide which of the two models the shared transformers run.
 
 ```py
 import torch
@@ -104,7 +104,7 @@ The adapters decide which model the shared transformers are. To go back to MiniM
 
 ## What differs from MiniMax-H3
 
-- **Six steps, no `num_inference_steps`.** Both [MiniMaxH3Scheduler](/docs/diffusers/v0.43.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler) instances (`shift=12.0` for video, `shift=3.0` for audio) run with `stochastic_sampling` over the pipeline's `denoising_step_list` config, the released schedule `[1000, 750, 500, 250, 100, 40, 0]`: every step predicts the clean sample, and all but the last re-noise it with fresh noise to the next sigma. The step count is the adapter's contract and is not an input.
+- **Six steps, no `num_inference_steps`.** Both [MiniMaxH3Scheduler](/docs/diffusers/v0.44.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler) instances (`shift=12.0` for video, `shift=3.0` for audio) run with `stochastic_sampling` over the pipeline's `denoising_step_list` config, the released schedule `[1000, 750, 500, 250, 100, 40, 0]`: every step predicts the clean sample, and all but the last re-noise it with fresh noise to the next sigma. The step count is the adapter's contract and is not an input.
 - **Fresh noise at every step.** A request draws from its `generator` in a fixed order: one draw per keyframe or visual reference for the conditioning noise, the video noise, the audio noise, and then the video and audio re-noising draws of each of the first five steps. Passing `latents` or `audio_latents` replaces the two initial draws and leaves the rest in place.
 - **Keyframes are cropped, not stretched.** A `fl2va` keyframe is center-cropped to the canvas' aspect ratio at its own resolution and resized onto the canvas.
 - **References follow the canvas' resolution tier.** Pika H3 Flex generates on a bucket table — a 480p tier and a 768p tier, eleven aspect ratios each — and a `ref2va` request conditions by the tier of its canvas: an image reference is encoded at a 1024 pixel short edge below the 768 tier and 2048 from it upwards, and a video reference is put on the tier's own canvas rule. Every video or standalone audio reference runs 2 to 15 seconds, and the video durations and the standalone audio durations each sum to at most 15 seconds.
@@ -242,7 +242,7 @@ results = pipe(
 diffusers.PikaH3FlexModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/modular_pipeline.py#L211)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/modular_pipeline.py#L211)
 
 A ModularPipeline for joint video + audio generation with Pika H3 Flex, the post-trained six-step MiniMax-H3: the
 `t2va` (text only) and `fl2va` (first and/or last keyframe) workflows against the `transformer/` checkpoint
@@ -252,7 +252,7 @@ partition with the `fl2va` adapter, and the `ref2va` (omni-reference) workflow a
 The base components are MiniMax-H3's, and the Pika H3 Flex release is a pair of rank-128 LoRA adapters on top of
 the two transformer partitions, so a pipeline is assembled in two steps: the components are loaded through a
 `modular_model_index.json` that names the base components and the two schedulers, and the adapter of the selected
-workflow is loaded with [load_lora_weights()](/docs/diffusers/v0.43.0/en/api/loaders/lora#diffusers.loaders.MiniMaxH3LoraLoaderMixin.load_lora_weights).
+workflow is loaded with [load_lora_weights()](/docs/diffusers/v0.44.0/en/api/loaders/lora#diffusers.loaders.MiniMaxH3LoraLoaderMixin.load_lora_weights).
 
 ```py
 import torch
@@ -267,7 +267,7 @@ Like MiniMax-H3, Pika H3 Flex denoises **one packed sequence** that holds the te
 reference conditioning latents, the audio latents and the video latents at once, which is why the blocks pass a row
 layout around rather than per-modality tensors, and why the pipeline carries two schedulers (`shift = 12.0` for
 video, `shift = 3.0` for audio) that are stepped inside a single transformer call. Unlike MiniMax-H3, the two
-schedulers are [MiniMaxH3Scheduler](/docs/diffusers/v0.43.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler) instances with `stochastic_sampling` over the fixed six-step
+schedulers are [MiniMaxH3Scheduler](/docs/diffusers/v0.44.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler) instances with `stochastic_sampling` over the fixed six-step
 `denoising_step_list`: there is no `num_inference_steps`, and every step draws fresh noise from the request's
 generator.
 
@@ -286,7 +286,7 @@ blocks themselves.
 diffusers.PikaH3FlexBlocks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/modular_blocks_pika_h3_flex.py#L668)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/modular_blocks_pika_h3_flex.py#L682)
 
 Auto Modular pipeline blocks for joint video + audio generation with Pika H3 Flex: the `t2va` (text only), `fl2va`
 (first and/or last keyframe) and `ref2va` (omni-reference) workflows, selected on the `references` and keyframe
@@ -301,15 +301,22 @@ Supported workflows:
 - `ref2va`: requires `prompt`, `references`
 
 Components:
-image_processor (`VaeImageProcessor`) text_encoder (`Qwen3VLForConditionalGeneration`) tokenizer
-(`Qwen2Tokenizer`) processor (`Qwen3VLProcessor`) vae (`AutoencoderKLMiniMaxH3`) audio_vae
-(`AutoencoderKLMiniMaxH3Audio`) scheduler (`MiniMaxH3Scheduler`) audio_scheduler (`MiniMaxH3Scheduler`)
-transformer_ref (`MiniMaxH3Transformer3DModel`) transformer (`MiniMaxH3Transformer3DModel`) video_processor
-(`VideoProcessor`)
+- image_processor (`VaeImageProcessor`)
+- text_encoder (`Qwen3VLForConditionalGeneration`)
+- tokenizer (`Qwen2Tokenizer`)
+- processor (`Qwen3VLProcessor`)
+- vae (`AutoencoderKLMiniMaxH3`)
+- audio_vae (`AutoencoderKLMiniMaxH3Audio`)
+- scheduler (`MiniMaxH3Scheduler`)
+- audio_scheduler (`MiniMaxH3Scheduler`)
+- transformer_ref (`MiniMaxH3Transformer3DModel`)
+- transformer (`MiniMaxH3Transformer3DModel`)
+- video_processor (`VideoProcessor`)
 
 Configs:
-canvas_short_edge (default: 768) canvas_max_pixels (default: 1032192) denoising_step_list (default: [1000,
-750, 500, 250, 100, 40, 0])
+- canvas_short_edge (default: 768)
+- canvas_max_pixels (default: 1032192)
+- denoising_step_list (default: [1000, 750, 500, 250, 100, 40, 0])
 
 Inputs:
 references (`list`, *optional*):
@@ -381,7 +388,7 @@ Sample rate of the generated soundtrack in Hz.
 diffusers.modular_pipelines.pika_h3_flex.PikaH3FlexImageReference(image: typing.Union[PIL.Image.Image, numpy.ndarray, torch.Tensor])
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L83)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L83)
 
 **Parameters:**
 
@@ -395,13 +402,13 @@ A subject, style or scene reference: at most 9 per request.
 from_file(media)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L99)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L99)
 
 **Parameters:**
 
 media (`str` or `os.PathLike`) : Path or URL of the image.
 
-Load an image file into a `PikaH3FlexImageReference`, through [load_image()](/docs/diffusers/v0.43.0/en/api/utilities#diffusers.utils.load_image).
+Load an image file into a `PikaH3FlexImageReference`, through [load_image()](/docs/diffusers/v0.44.0/en/api/utilities#diffusers.utils.load_image).
 
 ## PikaH3FlexVideoReference[[diffusers.modular_pipelines.pika_h3_flex.PikaH3FlexVideoReference]]
 
@@ -411,7 +418,7 @@ Load an image file into a `PikaH3FlexImageReference`, through [load_image()](/do
 diffusers.modular_pipelines.pika_h3_flex.PikaH3FlexVideoReference(frames: typing.Union[list[PIL.Image.Image], numpy.ndarray, torch.Tensor], fps: float | None = None, audio: typing.Optional[torch.Tensor] = None, sample_rate: int | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L111)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L111)
 
 **Parameters:**
 
@@ -431,7 +438,7 @@ A motion and camera reference: at most 3 per request, conditioned on together wi
 from_file(media)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L147)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L147)
 
 **Parameters:**
 
@@ -447,7 +454,7 @@ Decode a video file into a `PikaH3FlexVideoReference`, at the resolution, the fr
 it carries.
 
 The rates land on the reference, which is the point of decoding this way rather than with
-[load_video()](/docs/diffusers/v0.43.0/en/api/utilities#diffusers.utils.load_video): MiniMax-H3 resamples a reference onto its own 24 fps, so a frame rate lost on the way in
+[load_video()](/docs/diffusers/v0.44.0/en/api/utilities#diffusers.utils.load_video): MiniMax-H3 resamples a reference onto its own 24 fps, so a frame rate lost on the way in
 is a request conditioned at the wrong speed, with nothing to raise about it. A container whose metadata is
 wrong is corrected by overriding `fps` or `sample_rate` on the returned reference.
 
@@ -461,7 +468,7 @@ Needs [PyAV](https://github.com/PyAV-Org/PyAV).
 diffusers.modular_pipelines.pika_h3_flex.PikaH3FlexAudioReference(audio: Tensor, sample_rate: int | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L174)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L174)
 
 **Parameters:**
 
@@ -478,7 +485,7 @@ at least one image or video reference. It never reaches the conditioner and is e
 from_file(media)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L193)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/pika_h3_flex/references.py#L193)
 
 **Parameters:**
 
@@ -493,5 +500,18 @@ Decode an audio file into a `PikaH3FlexAudioReference`, at the sample rate it ca
 
 Needs [PyAV](https://github.com/PyAV-Org/PyAV).
 
-### Flux
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/flux.md
+### Wan
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/wan.md
+
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License. -->

@@ -1,12 +1,12 @@
 # Quickstart
 
-Modular Diffusers is a framework for quickly building flexible and customizable pipelines. These pipelines can go beyond what standard `DiffusionPipeline`s can do. At the core of Modular Diffusers are [ModularPipelineBlocks](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline_blocks#diffusers.ModularPipelineBlocks) that can be combined with other blocks to adapt to new workflows. The blocks are converted into a [ModularPipeline](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline), a friendly user-facing interface for running generation tasks.
+Modular Diffusers is a framework for quickly building flexible and customizable pipelines. These pipelines can go beyond what standard `DiffusionPipeline`s can do. At the core of Modular Diffusers are [ModularPipelineBlocks](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline_blocks#diffusers.ModularPipelineBlocks) that can be combined with other blocks to adapt to new workflows. The blocks are converted into a [ModularPipeline](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline), a friendly user-facing interface for running generation tasks.
 
-This guide shows you how to run a modular pipeline, understand its structure, and customize it by modifying the blocks that compose it. If you are familiar with [DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline), read [Coming from DiffusionPipeline](./coming_from_diffusion_pipeline) first for what works differently.
+This guide shows you how to run a modular pipeline, understand its structure, and customize it by modifying the blocks that compose it. If you are familiar with [DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline), read [Coming from DiffusionPipeline](./coming_from_diffusion_pipeline) first for what works differently.
 
 ## Run a pipeline
 
-[ModularPipeline](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline) is the main interface for loading, running, and managing modular pipelines.
+[ModularPipeline](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline) is the main interface for loading, running, and managing modular pipelines.
 ```py
 import torch
 from diffusers import ModularPipeline, ComponentsManager
@@ -24,18 +24,18 @@ image = pipe(
 image
 ```
 
-[from_pretrained()](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.from_pretrained) uses lazy loading - it reads the configuration to learn where to load each component from, but doesn't actually load the model weights until you call [load_components()](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.load_components). This gives you control over when and how components are loaded.
+[from_pretrained()](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.from_pretrained) uses lazy loading - it reads the configuration to learn where to load each component from, but doesn't actually load the model weights until you call [load_components()](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.load_components). This gives you control over when and how components are loaded.
 
 > [!TIP]
 > `ComponentsManager` with `enable_auto_cpu_offload` automatically moves models between CPU and GPU as needed, reducing memory usage for large models like Qwen-Image. Learn more in the [ComponentsManager](./components_manager) guide.
 >
 > If you don't need offloading, remove the `components_manager` argument and move the pipeline to your device manually with `to("cuda")`.
 
-Learn more about creating and loading pipelines in the [Creating a pipeline](https://huggingface.co/docs/diffusers/modular_diffusers/modular_pipeline#creating-a-pipeline) and [Loading components](https://huggingface.co/docs/diffusers/modular_diffusers/modular_pipeline#loading-components) guides.
+Learn more about creating and loading pipelines in the [Creating a pipeline](./modular_pipeline#creating-a-pipeline) and [Loading components](./modular_pipeline#loading-components) guides.
 
 ## Understand the structure
 
-A [ModularPipeline](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline) has two parts: a **definition** (the blocks) and a **state** (the loaded components and configs).
+A [ModularPipeline](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline) has two parts: a **definition** (the blocks) and a **state** (the loaded components and configs).
 
 Print the pipeline to see its state — the components and their loading status and configuration.
 ```py
@@ -64,7 +64,7 @@ QwenImageModularPipeline {
 }
 ```
 
-Access the definition through `pipe.blocks` — this is the [ModularPipelineBlocks](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline_blocks#diffusers.ModularPipelineBlocks) that defines the pipeline's workflows, inputs, outputs, and computation logic.
+Access the definition through `pipe.blocks` — this is the [ModularPipelineBlocks](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline_blocks#diffusers.ModularPipelineBlocks) that defines the pipeline's workflows, inputs, outputs, and computation logic.
 ```py
 print(pipe.blocks)
 ```
@@ -102,7 +102,7 @@ The output returns:
 
 ### Workflows
 
-This pipeline supports multiple workflows and adapts its behavior based on the inputs you provide. For example, if you pass `image` to the pipeline, it runs an image-to-image workflow instead of text-to-image. Learn more about how this works under the hood in the [AutoPipelineBlocks](https://huggingface.co/docs/diffusers/modular_diffusers/auto_pipeline_blocks) guide.
+This pipeline supports multiple workflows and adapts its behavior based on the inputs you provide. For example, if you pass `image` to the pipeline, it runs an image-to-image workflow instead of text-to-image. Learn more about how this works under the hood in the [AutoPipelineBlocks](./auto_pipeline_blocks) guide.
 
 ```py
 from diffusers.utils import load_image
@@ -134,7 +134,7 @@ vae_encoder_block = pipe.blocks.sub_blocks["vae_encoder"]
 print(vae_encoder_block.doc)
 ```
 
-This block can be converted to a pipeline so that it can run on its own with [init_pipeline()](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline_blocks#diffusers.ModularPipelineBlocks.init_pipeline).
+This block can be converted to a pipeline so that it can run on its own with [init_pipeline()](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline_blocks#diffusers.ModularPipelineBlocks.init_pipeline).
 ```py
 vae_encoder_pipe = vae_encoder_block.init_pipeline()
 
@@ -146,13 +146,13 @@ image_latents = vae_encoder_pipe(image=input_image).image_latents
 print(image_latents.shape)
 ```
 
-It reuses the VAE from our original pipeline instead of reloading it, keeping memory usage efficient. Learn more in the [Loading components](https://huggingface.co/docs/diffusers/modular_diffusers/modular_pipeline#loading-components) guide.
+It reuses the VAE from our original pipeline instead of reloading it, keeping memory usage efficient. Learn more in the [Loading components](./modular_pipeline#loading-components) guide.
 
 Since blocks are composable, you can modify the pipeline's definition by adding, removing, or swapping blocks to create new workflows. In the next section, we'll add a canny edge detection block to a ControlNet pipeline, so you can pass a regular image instead of a pre-processed canny edge map.
 
 ## Compose new workflows
 
-Let's add a canny edge detection block to a ControlNet pipeline. First, load a pre-built canny block from the Hub (see [Building Custom Blocks](https://huggingface.co/docs/diffusers/modular_diffusers/custom_blocks) to create your own).
+Let's add a canny edge detection block to a ControlNet pipeline. First, load a pre-built canny block from the Hub (see [Building Custom Blocks](./custom_blocks) to create your own).
 ```py
 from diffusers.modular_pipelines import ModularPipelineBlocks
 
@@ -225,7 +225,7 @@ class SequentialPipelineBlocks
 
 Now the pipeline takes `image` as input instead of `control_image`. Because blocks in a sequence share data automatically, the canny block's output (`control_image`) flows to the denoise block that needs it, and the canny block's input (`image`) becomes a pipeline input since no earlier block provides it.
 
-Create a pipeline from the modified blocks and load a ControlNet model. The ControlNet isn't part of the original model repository, so load it separately and add it with [update_components()](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.update_components).
+Create a pipeline from the modified blocks and load a ControlNet model. The ControlNet isn't part of the original model repository, so load it separately and add it with [update_components()](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.update_components).
 ```py
 pipeline = blocks.init_pipeline("Qwen/Qwen-Image", components_manager=manager)
 
@@ -267,5 +267,5 @@ Use [`ComponentsManager`](./components_manager) to share models across multiple 
 
 Connect modular pipelines to [Mellon](https://github.com/cubiq/Mellon), a visual node-based interface for building workflows. Custom blocks built with Modular Diffusers work out of the box with Mellon - no UI code required. Read more in the Mellon guide.
 
-### Coming from DiffusionPipeline
-https://huggingface.co/docs/diffusers/v0.43.0/modular_diffusers/coming_from_diffusion_pipeline.md
+### ModularPipeline
+https://huggingface.co/docs/diffusers/v0.44.0/modular_diffusers/modular_pipeline.md

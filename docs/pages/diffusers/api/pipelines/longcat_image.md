@@ -89,7 +89,7 @@ Available models:
 diffusers.LongCatImagePipeline(scheduler: FlowMatchEulerDiscreteScheduler, vae: AutoencoderKL, text_encoder: Qwen2_5_VLForConditionalGeneration, tokenizer: Qwen2Tokenizer, text_processor: Qwen2VLProcessor, transformer: LongCatImageTransformer2DModel)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/longcat_image/pipeline_longcat_image.py#L205)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/longcat_image/pipeline_longcat_image.py#L205)
 
 The pipeline for text-to-image generation.
 
@@ -104,7 +104,7 @@ The pipeline for text-to-image generation.
 diffusers.pipelines.longcat_image.LongCatImagePipelineOutput(images: list[PIL.Image.Image, numpy.ndarray])
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/longcat_image/pipeline_output.py#L10)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/pipelines/longcat_image/pipeline_output.py#L10)
 
 **Parameters:**
 
@@ -112,5 +112,18 @@ images (`list[PIL.Image.Image]` or `np.ndarray`) : List of denoised PIL images o
 
 Output class for Stable Diffusion pipelines.
 
-### LLaDA2
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/llada2.md
+### Anima
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/anima.md
+
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License. -->

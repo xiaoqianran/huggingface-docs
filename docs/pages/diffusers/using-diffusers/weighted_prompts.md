@@ -106,5 +106,5 @@ Pass the embeddings to `prompt_embeds` and `pooled_prompt_embeds` to generate yo
 image = pipeline(prompt_embeds=prompt_embeds, pooled_prompt_embeds=pooled_prompt_embeds).images[0]
 ```
 
-### Guiders
-https://huggingface.co/docs/diffusers/v0.43.0/using-diffusers/guiders.md
+### Serving
+https://huggingface.co/docs/diffusers/v0.44.0/using-diffusers/serve.md

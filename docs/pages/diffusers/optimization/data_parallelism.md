@@ -14,7 +14,7 @@ Install Accelerate with the following command.
 uv pip install accelerate
 ```
 
-Create a [PartialState](https://huggingface.co/docs/accelerate/v1.15.0/en/package_reference/state#accelerate.PartialState) in a file called `run_distributed.py` to set up the distributed environment. Move the [DiffusionPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) to the `PartialState.device` to assign a GPU to each process.
+Create a [PartialState](https://huggingface.co/docs/accelerate/v1.16.0/en/package_reference/state#accelerate.PartialState) in a file called `run_distributed.py` to set up the distributed environment. Move the [DiffusionPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline) to the `PartialState.device` to assign a GPU to each process.
 
 ```py
 import torch
@@ -28,7 +28,7 @@ distributed_state = PartialState()
 pipeline.to(distributed_state.device)
 ```
 
-In the same file, use [split_between_processes](https://huggingface.co/docs/accelerate/v1.15.0/en/package_reference/state#accelerate.PartialState.split_between_processes) as a context manager to split the prompts between processes.
+In the same file, use [split_between_processes](https://huggingface.co/docs/accelerate/v1.16.0/en/package_reference/state#accelerate.PartialState.split_between_processes) as a context manager to split the prompts between processes.
 
 ```py
 with distributed_state.split_between_processes(["a dog", "a cat"]) as prompt:
@@ -43,7 +43,7 @@ accelerate launch --num_processes=2 run_distributed.py
 ```
 
 > [!TIP]
-> For a complete example, see this [minimal multi-GPU inference script](https://gist.github.com/sayakpaul/cfaebd221820d7b43fae638b4dfa01ba). To learn more, see the [Distributed inference with Accelerate](https://huggingface.co/docs/accelerate/en/usage_guides/distributed_inference#distributed-inference-with-accelerate) guide.
+> For a complete example, see this [minimal multi-GPU inference script](https://gist.github.com/sayakpaul/cfaebd221820d7b43fae638b4dfa01ba). To learn more, see the [Distributed inference with Accelerate](https://huggingface.co/docs/accelerate/en/usage_guides/distributed_inference) guide.
 
 ## PyTorch Distributed
 
@@ -87,5 +87,5 @@ Save the script as `run_distributed.py` and run it with `torchrun`. Set `--nproc
 torchrun --nproc-per-node 2 run_distributed.py
 ```
 
-### Accelerate inference
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/fp16.md
+### OpenVINO
+https://huggingface.co/docs/diffusers/v0.44.0/optimization/open_vino.md

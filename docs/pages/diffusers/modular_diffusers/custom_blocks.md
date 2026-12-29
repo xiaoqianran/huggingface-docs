@@ -1,6 +1,6 @@
 # Building Custom Blocks
 
-[ModularPipelineBlocks](./pipeline_block) are the fundamental building blocks of a [ModularPipeline](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline). You can create custom blocks by defining their inputs, outputs, and computation logic. This guide demonstrates how to create and use a custom block.
+[ModularPipelineBlocks](./pipeline_block) are the fundamental building blocks of a [ModularPipeline](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline). You can create custom blocks by defining their inputs, outputs, and computation logic. This guide demonstrates how to create and use a custom block.
 
 > [!TIP]
 > Explore the [Modular Diffusers Custom Blocks](https://huggingface.co/collections/diffusers/modular-diffusers-custom-blocks) collection for official custom blocks.
@@ -202,7 +202,7 @@ class Florence2ImageAnnotatorBlock(ModularPipelineBlocks):
 
 ## Using Custom Blocks
 
-Load a custom block with [from_pretrained()](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.from_pretrained) and set `trust_remote_code=True`.
+Load a custom block with [from_pretrained()](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.from_pretrained) and set `trust_remote_code=True`.
 
 ```py
 import torch
@@ -313,9 +313,9 @@ Declaring package dependencies in custom blocks prevents runtime import errors l
 Set a `_requirements` attribute in your block class, mapping package names to version specifiers.
 
 ```py
-from diffusers.modular_pipelines import PipelineBlock
+from diffusers.modular_pipelines import ModularPipelineBlocks
 
-class MyCustomBlock(PipelineBlock):
+class MyCustomBlock(ModularPipelineBlocks):
     _requirements = {
         "transformers": ">=4.44.0",
         "sentencepiece": ">=0.2.0"
@@ -325,13 +325,13 @@ class MyCustomBlock(PipelineBlock):
 When there are blocks with different requirements, Diffusers merges their requirements.
 
 ```py
-from diffusers.modular_pipelines import SequentialPipelineBlocks
+from diffusers.modular_pipelines import ModularPipelineBlocks, SequentialPipelineBlocks
 
-class BlockA(PipelineBlock):
+class BlockA(ModularPipelineBlocks):
     _requirements = {"transformers": ">=4.44.0"}
     # ...
 
-class BlockB(PipelineBlock):
+class BlockB(ModularPipelineBlocks):
     _requirements = {"sentencepiece": ">=0.2.0"}
     # ...
 
@@ -341,7 +341,7 @@ pipe = SequentialPipelineBlocks.from_blocks_dict({
 })
 ```
 
-When this block is saved with [save_pretrained()](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.save_pretrained), the requirements are saved to the `modular_config.json` file. When this block is loaded, Diffusers checks each requirement against the current environment. If there is a mismatch or a package isn't found, Diffusers returns the following warning.
+When this block is saved with [save_pretrained()](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline#diffusers.ModularPipeline.save_pretrained), the requirements are saved to the `modular_config.json` file. When this block is loaded, Diffusers checks each requirement against the current environment. If there is a mismatch or a package isn't found, Diffusers returns the following warning.
 
 ```md
 # missing package
@@ -351,5 +351,5 @@ xyz-package was specified in the requirements but wasn't found in the current en
 xyz requirement 'specific-version' is not satisfied by the installed version 'actual-version'. Things might work unexpected.
 ```
 
-### Quickstart
-https://huggingface.co/docs/diffusers/v0.43.0/modular_diffusers/quickstart.md
+### Overview
+https://huggingface.co/docs/diffusers/v0.44.0/modular_diffusers/overview.md

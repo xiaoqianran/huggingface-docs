@@ -2,7 +2,7 @@
 
 A Diffusion Transformer model for image generation and editing, introduced in [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) by MiniMax.
 
-It is the [MiniMaxH3Transformer3DModel](/docs/diffusers/v0.43.0/en/api/models/minimax_h3_transformer3d#diffusers.MiniMaxH3Transformer3DModel) without its audio stream: a single stack of blocks runs over **one packed 1-D sequence** that holds the text conditioning, the rows of the reference images and the rows of the generated image. Building the packed layout is the caller's job, which is why the forward signature takes the layout apart from the latents: the `(t, h, w)` position grid, the per-row modality tags, the per-row timestep indices and the two index tensors that address the image and text rows. [MiniMaxH3ImageBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/minimax_h3_image#diffusers.MiniMaxH3ImageBlocks) builds all of it.
+It is the [MiniMaxH3Transformer3DModel](/docs/diffusers/v0.44.0/en/api/models/minimax_h3_transformer3d#diffusers.MiniMaxH3Transformer3DModel) without its audio stream: a single stack of blocks runs over **one packed 1-D sequence** that holds the text conditioning, the rows of the reference images and the rows of the generated image. Building the packed layout is the caller's job, which is why the forward signature takes the layout apart from the latents: the `(t, h, w)` position grid, the per-row modality tags, the per-row timestep indices and the two index tensors that address the image and text rows. [MiniMaxH3ImageBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/minimax_h3_image#diffusers.MiniMaxH3ImageBlocks) builds all of it.
 
 The checkpoint is distilled to six sampling steps with Parallel Decoding Distillation (PDD), which keeps one output head per step. `forward` therefore takes `pdd_step_index`, the step it is running, and projects with that step's head.
 
@@ -25,7 +25,7 @@ The checkpoint is mixed precision: the input patch projection, the timestep MLP 
 diffusers.MiniMaxH3ImageTransformer2DModel(num_attention_heads: int = 56, attention_head_dim: int = 128, hidden_size: int = 5376, num_layers: int = 50, num_refiner_layers: int = 2, ffn_dim: int = 14336, in_channels: int = 24, patch_size: tuple[int, int, int] = (1, 2, 2), text_dim: int = 5120, freq_dim: int = 256, time_embed_hidden_dim: int = 5376, time_embed_dim: int = 2688, rope_freq_dim: int = 16, rope_theta: float = 10000.0, norm_eps: float = 1e-05, qk_norm_eps: float = 1e-05, final_norm_eps: float = 1e-05, num_pdd_heads: int = 6)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/transformer_minimax_h3_image.py#L365)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/transformers/transformer_minimax_h3_image.py#L365)
 
 **Parameters:**
 
@@ -86,7 +86,7 @@ The batch axis is a pure replication axis: the structural arguments (`timestep`,
 forward(hidden_states: Tensor, encoder_hidden_states: Tensor, timestep: Tensor, timestep_indices: Tensor, token_tags: Tensor, position_ids: Tensor, image_indices: Tensor, text_indices: Tensor, pdd_step_index: int, return_dict: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/transformer_minimax_h3_image.py#L545)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/transformers/transformer_minimax_h3_image.py#L545)
 
 **Parameters:**
 
@@ -108,12 +108,12 @@ text_indices (`torch.Tensor` of shape `(num_text_tokens,)`) : Positions of the t
 
 pdd_step_index (`int`) : The sampling step, which selects the output head.
 
-return_dict (`bool`, defaults to `True`) : Whether to return a [Transformer2DModelOutput](/docs/diffusers/v0.43.0/en/api/models/cogview3plus_transformer2d#diffusers.models.modeling_outputs.Transformer2DModelOutput) instead of a plain tuple.
+return_dict (`bool`, defaults to `True`) : Whether to return a [Transformer2DModelOutput](/docs/diffusers/v0.44.0/en/api/models/consisid_transformer3d#diffusers.models.modeling_outputs.Transformer2DModelOutput) instead of a plain tuple.
 
-**Returns:** [Transformer2DModelOutput](/docs/diffusers/v0.43.0/en/api/models/cogview3plus_transformer2d#diffusers.models.modeling_outputs.Transformer2DModelOutput) or `tuple`
+**Returns:** [Transformer2DModelOutput](/docs/diffusers/v0.44.0/en/api/models/consisid_transformer3d#diffusers.models.modeling_outputs.Transformer2DModelOutput) or `tuple`
 
 The velocity of every image row, of shape `(batch_size, num_image_tokens, in_channels *
 prod(patch_size))`, in the row order of `image_indices`.
 
-### WanAnimate2Transformer3DModel
-https://huggingface.co/docs/diffusers/v0.43.0/api/models/wan_animate_2_transformer_3d.md
+### AutoencoderKLCosmos
+https://huggingface.co/docs/diffusers/v0.44.0/api/models/autoencoderkl_cosmos.md

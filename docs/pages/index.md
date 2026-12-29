@@ -12,7 +12,7 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`cli`](https://huggingface.co/docs/cli) | CLI | 1 | [full](cli/_full.md) |
 | [`dataset-viewer`](https://huggingface.co/docs/dataset-viewer) | Dataset Viewer | 24 | [full](dataset-viewer/_full.md) |
 | [`datasets`](https://huggingface.co/docs/datasets) | Datasets | 62 | [full](datasets/_full.md) |
-| [`diffusers`](https://huggingface.co/docs/diffusers) | Diffusers | 382 | [full](diffusers/_full.md) |
+| [`diffusers`](https://huggingface.co/docs/diffusers) | Diffusers | 385 | [full](diffusers/_full.md) |
 | [`hub`](https://huggingface.co/docs/hub) | Hub | 216 | [full](hub/_full.md) |
 | [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub) | Hub Client | 0 | [full](huggingface_hub/_full.md) |
 | [`inference-endpoints`](https://huggingface.co/docs/inference-endpoints) | Inference Endpoints | 25 | [full](inference-endpoints/_full.md) |
@@ -29,7 +29,7 @@ Unofficial mirror from official `llms.txt` + `llms-full.txt`.
 | [`tokenizers`](https://huggingface.co/docs/tokenizers) | Tokenizers | 1 | [full](tokenizers/_full.md) |
 | [`transformers.js`](https://huggingface.co/docs/transformers.js) | Transformers.js | 39 | [full](transformers.js/_full.md) |
 | [`transformers`](https://huggingface.co/docs/transformers) | Transformers | 701 | [full](transformers/_full.md) |
-| [`trl`](https://huggingface.co/docs/trl) | TRL | 47 | [full](trl/_full.md) |
+| [`trl`](https://huggingface.co/docs/trl) | TRL | 1 | [full](trl/_full.md) |
 | [`xet`](https://huggingface.co/docs/xet) | Xet | 9 | [full](xet/_full.md) |
 
 ## Start here

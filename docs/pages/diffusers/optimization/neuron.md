@@ -95,7 +95,7 @@ device = torch.neuron.current_device()
 parallel_config = TensorParallelConfig(mesh=mesh)
 ```
 
-Pass this `parallel_config` to the transformer's [from_pretrained()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained) and use `device` for the remaining
+Pass this `parallel_config` to the transformer's [from_pretrained()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained) and use `device` for the remaining
 pipeline components.
 
 Launch one process per NeuronCore. Set `--nproc_per_node` to the number of NeuronCores you want to shard across.
@@ -104,5 +104,28 @@ Launch one process per NeuronCore. Set `--nproc_per_node` to the number of Neuro
 torchrun --nproc_per_node=8 tensor_parallel_neuron.py
 ```
 
-### Metal Performance Shaders (MPS)
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/mps.md
+## Serve pipelines with vLLM-Omni
+
+[vllm-omni-neuron](https://github.com/aws-neuron/vllm-omni-neuron) serves Diffusers pipelines on Neuron through
+vLLM-Omni. Diffusers runs the pipeline, and the plugin handles device placement and compilation.
+
+Neuron [compiles static shapes](#compiled-mode), so declare the resolutions to serve up front. The server compiles them at startup and
+rejects any other resolution. If you don't set it, the server compiles only 256x256. The number of inference steps isn't restricted.
+
+```bash
+export VLLM_OMNI_NEURON_DIFFUSERS_RESOLUTIONS=256x256,512x512
+vllm serve black-forest-labs/FLUX.2-klein-4B --omni --diffusion-load-format diffusers --dtype bfloat16
+```
+
+Send a request to the OpenAI-compatible images endpoint. The `size` must be one of the declared resolutions.
+
+```bash
+curl http://localhost:8000/v1/images/generations \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "a photo of a cat", "size": "512x512", "num_inference_steps": 4, "response_format": "b64_json"}'
+```
+
+The server is ready once all declared resolutions have compiled. For installation steps and supported pipelines, see the [vllm-omni-neuron](https://github.com/aws-neuron/vllm-omni-neuron) repository.
+
+### Google TPU
+https://huggingface.co/docs/diffusers/v0.44.0/optimization/tpu.md

@@ -2,7 +2,7 @@
 
 🤗 Diffusers provides pretrained models for popular algorithms and modules to create custom diffusion systems. The primary function of models is to denoise an input sample as modeled by the distribution  \\(p_{\theta}(x_{t-1}|x_{t})\\).
 
-All models are built from the base [ModelMixin](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin) class which is a [`torch.nn.Module`](https://pytorch.org/docs/stable/generated/torch.nn.Module.html) providing basic functionality for saving and loading models, locally and from the Hugging Face Hub.
+All models are built from the base [ModelMixin](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin) class which is a [`torch.nn.Module`](https://pytorch.org/docs/stable/generated/torch.nn.Module.html) providing basic functionality for saving and loading models, locally and from the Hugging Face Hub.
 
 ## ModelMixin[[diffusers.ModelMixin]]
 
@@ -12,14 +12,14 @@ All models are built from the base [ModelMixin](/docs/diffusers/v0.43.0/en/api/m
 diffusers.ModelMixin()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L240)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L241)
 
 Base class for all models.
 
-[ModelMixin](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin) takes care of storing the model configuration and provides methods for loading, downloading and
+[ModelMixin](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin) takes care of storing the model configuration and provides methods for loading, downloading and
 saving models.
 
-- **config_name** (`str`) -- Filename to save a model to when calling [save_pretrained()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.save_pretrained).
+- **config_name** (`str`) -- Filename to save a model to when calling [save_pretrained()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.save_pretrained).
 
 #### compile_repeated_blocks[[diffusers.ModelMixin.compile_repeated_blocks]]
 
@@ -27,7 +27,7 @@ saving models.
 compile_repeated_blocks(*args, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L1646)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L1635)
 
 Compiles *only* the frequently repeated sub-modules of a model (e.g. the Transformer layers) instead of
 compiling the entire model. This technique—often called **regional compilation** (see the PyTorch recipe
@@ -60,7 +60,7 @@ real subclasses keep a normal metaclass and `inspect.signature` reads their real
 dequantize()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L890)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L876)
 
 Potentially dequantize the model in case it has been quantized by a quantization method that support
 dequantization.
@@ -71,7 +71,7 @@ dequantization.
 disable_gradient_checkpointing()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L323)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L324)
 
 Deactivates gradient checkpointing for the current model (may be referred to as *activation checkpointing* or
 *checkpoint activations* in other frameworks).
@@ -82,19 +82,9 @@ Deactivates gradient checkpointing for the current model (may be referred to as 
 disable_npu_flash_attention()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L354)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L355)
 
 disable npu flash attention from torch_npu
-
-#### disable_xformers_memory_efficient_attention[[diffusers.ModelMixin.disable_xformers_memory_efficient_attention]]
-
-```python
-disable_xformers_memory_efficient_attention()
-```
-
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L437)
-
-Disable memory efficient attention from [xFormers](https://facebookresearch.github.io/xformers/).
 
 #### disable_xla_flash_attention[[diffusers.ModelMixin.disable_xla_flash_attention]]
 
@@ -102,7 +92,7 @@ Disable memory efficient attention from [xFormers](https://facebookresearch.gith
 disable_xla_flash_attention()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L384)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L385)
 
 Disable the flash attention pallals kernel for torch_xla.
 
@@ -112,7 +102,7 @@ Disable the flash attention pallals kernel for torch_xla.
 enable_gradient_checkpointing(gradient_checkpointing_func: typing.Optional[typing.Callable] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L294)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L295)
 
 **Parameters:**
 
@@ -127,11 +117,11 @@ Activates gradient checkpointing for the current model (may be referred to as *a
 enable_group_offload(onload_device: device, offload_device: device = torch.device(), offload_type: str = 'block_level', num_blocks_per_group: int | None = None, non_blocking: bool = False, use_stream: bool = False, record_stream: bool = False, low_cpu_mem_usage = False, offload_to_disk_path: str | None = None, block_modules: str | None = None, exclude_kwargs: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L528)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L514)
 
 Activates group offloading for the current model.
 
-See [apply_group_offloading()](/docs/diffusers/v0.43.0/en/api/utilities#diffusers.hooks.apply_group_offloading) for more information.
+See [apply_group_offloading()](/docs/diffusers/v0.44.0/en/api/utilities#diffusers.hooks.apply_group_offloading) for more information.
 
 Example:
 
@@ -156,7 +146,7 @@ Example:
 enable_layerwise_casting(storage_dtype: dtype = torch.float8_e4m3fn, compute_dtype: typing.Optional[torch.dtype] = None, skip_modules_pattern: tuple[str, ...] | None = None, skip_modules_classes: tuple[typing.Type[torch.nn.Module], ...] | None = None, non_blocking: bool = False)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L443)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L429)
 
 **Parameters:**
 
@@ -181,11 +171,11 @@ By default, most models in diffusers set the `_skip_layerwise_casting_patterns` 
 embedding, positional embedding and normalization layers. This is because these layers are most likely
 precision-critical for quality. If you wish to change this behavior, you can set the
 `_skip_layerwise_casting_patterns` attribute to `None`, or call
-[apply_layerwise_casting()](/docs/diffusers/v0.43.0/en/api/utilities#diffusers.hooks.apply_layerwise_casting) with custom arguments.
+[apply_layerwise_casting()](/docs/diffusers/v0.44.0/en/api/utilities#diffusers.hooks.apply_layerwise_casting) with custom arguments.
 
 Example:
 
-Using [enable_layerwise_casting()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.enable_layerwise_casting):
+Using [enable_layerwise_casting()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.enable_layerwise_casting):
 
 ```python
 >>> from diffusers import CogVideoXTransformer3DModel
@@ -204,43 +194,9 @@ Using [enable_layerwise_casting()](/docs/diffusers/v0.43.0/en/api/models/overvie
 enable_npu_flash_attention()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L347)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L348)
 
 Enable npu flash attention from torch_npu
-
-#### enable_xformers_memory_efficient_attention[[diffusers.ModelMixin.enable_xformers_memory_efficient_attention]]
-
-```python
-enable_xformers_memory_efficient_attention(attention_op: typing.Optional[typing.Callable] = None)
-```
-
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L405)
-
-**Parameters:**
-
-attention_op (`Callable`, *optional*) : Override the default `None` operator for use as `op` argument to the [`memory_efficient_attention()`](https://facebookresearch.github.io/xformers/components/ops.html#xformers.ops.memory_efficient_attention) function of xFormers.
-
-Enable memory efficient attention from [xFormers](https://facebookresearch.github.io/xformers/).
-
-When this option is enabled, you should observe lower GPU memory usage and a potential speed up during
-inference. Speed up during training is not guaranteed.
-
-> [!WARNING] > ⚠️ When memory efficient attention and sliced attention are both enabled, memory efficient
-attention takes > precedent.
-
-Examples:
-
-```py
->>> import torch
->>> from diffusers import UNet2DConditionModel
->>> from xformers.ops import MemoryEfficientAttentionFlashAttentionOp
-
->>> model = UNet2DConditionModel.from_pretrained(
-...     "stabilityai/stable-diffusion-2-1", subfolder="unet", torch_dtype=torch.float16
-... )
->>> model = model.to("cuda")
->>> model.enable_xformers_memory_efficient_attention(attention_op=MemoryEfficientAttentionFlashAttentionOp)
-```
 
 #### enable_xla_flash_attention[[diffusers.ModelMixin.enable_xla_flash_attention]]
 
@@ -248,7 +204,7 @@ Examples:
 enable_xla_flash_attention(partition_spec: typing.Optional[typing.Callable] = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L378)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L379)
 
 Enable the flash attention pallals kernel for torch_xla.
 
@@ -258,11 +214,11 @@ Enable the flash attention pallals kernel for torch_xla.
 from_pretrained(pretrained_model_name_or_path: str | os.PathLike | None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L902)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L888)
 
 **Parameters:**
 
-pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *model id* (for example `google/ddpm-celebahq-256`) of a pretrained model hosted on the Hub. - A path to a *directory* (for example `./my_model_directory`) containing the model weights saved with [save_pretrained()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.save_pretrained). 
+pretrained_model_name_or_path (`str` or `os.PathLike`, *optional*) : Can be either:  - A string, the *model id* (for example `google/ddpm-celebahq-256`) of a pretrained model hosted on the Hub. - A path to a *directory* (for example `./my_model_directory`) containing the model weights saved with [save_pretrained()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.save_pretrained). 
 
 cache_dir (`str | os.PathLike`, *optional*) : Path to a directory where a downloaded pretrained model configuration is cached if the standard cache is not used.
 
@@ -311,8 +267,8 @@ train the model, set it back in training mode with `model.train()`.
 
 > [!TIP] > To use private or [gated models](https://huggingface.co/docs/hub/models-gated#gated-models), log-in
 with `hf > auth login`. You can also activate the special >
-["offline-mode"](https://huggingface.co/diffusers/installation.html#offline-mode) to use this method in a >
-firewalled environment.
+["offline-mode"](https://huggingface.co/docs/diffusers/installation#cache) to use this method in a > firewalled
+environment.
 
 Example:
 
@@ -336,7 +292,7 @@ You should probably TRAIN this model on a down-stream task to be able to use it 
 get_memory_footprint(return_buffers = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L2154)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L2180)
 
 **Parameters:**
 
@@ -352,7 +308,7 @@ PyTorch discussions: https://discuss.pytorch.org/t/gpu-memory-that-model-uses/56
 num_parameters(only_trainable: bool = False, exclude_embeddings: bool = False)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L2090)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L2116)
 
 **Parameters:**
 
@@ -383,7 +339,7 @@ unet.num_parameters(only_trainable=True)
 reset_attention_backend()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L663)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L649)
 
 Resets the attention backend for the model. Following calls to `forward` will use the environment default, if
 set, or the torch native scaled dot product attention.
@@ -394,7 +350,7 @@ set, or the torch native scaled dot product attention.
 save_pretrained(save_directory: str | os.PathLike, is_main_process: bool = True, save_function: typing.Optional[typing.Callable] = None, safe_serialization: bool = True, variant: str | None = None, max_shard_size: int | str = '10GB', push_to_hub: bool = False, use_flashpack: bool = False, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L682)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L668)
 
 **Parameters:**
 
@@ -412,10 +368,10 @@ max_shard_size (`int` or `str`, defaults to `"10GB"`) : The maximum size for a c
 
 push_to_hub (`bool`, *optional*, defaults to `False`) : Whether or not to push your model to the Hugging Face Hub after saving it. You can specify the repository you want to push to with `repo_id` (will default to the name of `save_directory` in your namespace).
 
-kwargs (`dict[str, Any]`, *optional*) : Additional keyword arguments passed along to the [push_to_hub()](/docs/diffusers/v0.43.0/en/api/schedulers/overview#diffusers.utils.PushToHubMixin.push_to_hub) method.
+kwargs (`dict[str, Any]`, *optional*) : Additional keyword arguments passed along to the [push_to_hub()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.utils.PushToHubMixin.push_to_hub) method.
 
 Save a model and its configuration file to a directory so that it can be reloaded using the
-[from_pretrained()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained) class method.
+[from_pretrained()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained) class method.
 
 #### set_attention_backend[[diffusers.ModelMixin.set_attention_backend]]
 
@@ -423,7 +379,7 @@ Save a model and its configuration file to a directory so that it can be reloade
 set_attention_backend(backend: str)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L604)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L590)
 
 **Parameters:**
 
@@ -437,7 +393,7 @@ Set the attention backend for the model.
 set_use_npu_flash_attention(valid: bool)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/modeling_utils.py#L331)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/modeling_utils.py#L332)
 
 Set the switch for the npu flash attention.
 
@@ -461,7 +417,7 @@ real subclasses keep a normal metaclass and `inspect.signature` reads their real
 diffusers.utils.PushToHubMixin()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/utils/hub_utils.py#L491)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/utils/hub_utils.py#L498)
 
 A Mixin to push a model, scheduler, or pipeline to the Hugging Face Hub.
 
@@ -471,7 +427,7 @@ A Mixin to push a model, scheduler, or pipeline to the Hugging Face Hub.
 push_to_hub(repo_id: str, commit_message: str | None = None, private: bool | None = None, token: str | None = None, create_pr: bool = False, safe_serialization: bool = True, variant: str | None = None, subfolder: str | None = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/utils/hub_utils.py#L526)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/utils/hub_utils.py#L533)
 
 **Parameters:**
 
@@ -505,5 +461,5 @@ unet.push_to_hub("my-finetuned-unet")
 unet.push_to_hub("your-org/my-finetuned-unet")
 ```
 
-### Krea2Transformer2DModel
-https://huggingface.co/docs/diffusers/v0.43.0/api/models/krea2_transformer2d.md
+### UNet2DConditionModel
+https://huggingface.co/docs/diffusers/v0.44.0/api/models/unet2d-cond.md

@@ -2,9 +2,14 @@
 
 [Context parallelism](https://huggingface.co/spaces/nanotron/ultrascale-playbook?section=context_parallelism) splits the input sequence across GPUs, and each GPU processes its own slice. This lowers memory per GPU, which helps most with long sequences like high-resolution images and video. To compare it with the other strategies, see [Distributed inference](../training/distributed_inference).
 
-Context parallelism runs inside the attention backend, and only some backends support it. If yours doesn't, `enable_parallelism` raises an error that lists the compatible backends. Switch backends with [set_attention_backend()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.set_attention_backend), and see the [available backends](./attention_backends#available-backends) for the full list.
+Context parallelism runs inside the attention backend, and only some backends support it. If yours doesn't, `enable_parallelism` raises an error that lists the compatible backends. Switch backends with [set_attention_backend()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.set_attention_backend), and see the [available backends](./attention_backends#available-backends) for the full list.
 
-Configure every variant below with [ContextParallelConfig](/docs/diffusers/v0.43.0/en/api/parallel#diffusers.ContextParallelConfig).
+> [!NOTE]
+> `enable_parallelism()` only applies to the model you call it on. If a pipeline has more than one transformer, such as `transformer` and `transformer_2`, call it on each one. Otherwise, the denoising steps that use the other transformers aren't split across GPUs.
+
+To combine context parallelism with [tensor parallelism](./tensor_parallelism) when the weights don't fit on one device either, see [Combine with context parallelism](./tensor_parallelism#combine-with-context-parallelism).
+
+Configure every variant below with [ContextParallelConfig](/docs/diffusers/v0.44.0/en/api/parallel#diffusers.ContextParallelConfig).
 
 | Variant | Config | Requirements | Use when |
 |---|---|---|---|
@@ -177,7 +182,7 @@ Ring Anything Attention runs at 1008x1008 and performs about the same as standar
 
 ## Enable context parallelism while loading
 
-Instead of calling `enable_parallelism` after loading, pass the [ContextParallelConfig](/docs/diffusers/v0.43.0/en/api/parallel#diffusers.ContextParallelConfig) to the `parallel_config` argument of [from_pretrained()](/docs/diffusers/v0.43.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained). Initialize the process group first, because `from_pretrained` raises an error if `torch.distributed` isn't initialized. Launch the script with `torchrun`, as in the [Ring Attention](#ring-attention) example.
+Instead of calling `enable_parallelism` after loading, pass the [ContextParallelConfig](/docs/diffusers/v0.44.0/en/api/parallel#diffusers.ContextParallelConfig) to the `parallel_config` argument of [from_pretrained()](/docs/diffusers/v0.44.0/en/api/models/overview#diffusers.ModelMixin.from_pretrained). Initialize the process group first, because `from_pretrained` raises an error if `torch.distributed` isn't initialized. Launch the script with `torchrun`, as in the [Ring Attention](#ring-attention) example.
 
 ```py
 import os
@@ -205,5 +210,5 @@ pipeline = DiffusionPipeline.from_pretrained(
 ).to(device)
 ```
 
-### Google TPU
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/tpu.md
+### Quantize, compile, and offload
+https://huggingface.co/docs/diffusers/v0.44.0/optimization/speed-memory-optims.md

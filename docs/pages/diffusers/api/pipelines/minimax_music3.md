@@ -91,7 +91,7 @@ apply_group_offloading(
 diffusers.MiniMaxMusic3ModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/minimax_music3/modular_pipeline.py#L22)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/minimax_music3/modular_pipeline.py#L22)
 
 A ModularPipeline for lyrics- and caption-conditioned music generation with MiniMax Music 3.
 
@@ -103,7 +103,7 @@ A ModularPipeline for lyrics- and caption-conditioned music generation with Mini
 diffusers.MiniMaxMusic3Blocks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/minimax_music3/modular_blocks_minimax_music3.py#L130)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/minimax_music3/modular_blocks_minimax_music3.py#L133)
 
 Modular pipeline for lyrics- and caption-conditioned music generation using MiniMax Music 3. An autoregressive
 Qwen3 language model generates per-frame semantic codes and hidden states from the lyrics and the music
@@ -111,10 +111,14 @@ description; a flow-matching transformer turns the hidden states into Flow-VAE l
 DAC-style vocoder decodes them into a stereo waveform at 44.1 kHz.
 
 Components:
-tokenizer (`Qwen2Tokenizer`) language_model (`Qwen3ForCausalLM`) rvq_depth_decoder
-(`MiniMaxMusic3RVQDepthDecoder`) condition_encoder (`MiniMaxMusic3ConditionEncoder`) transformer
-(`MiniMaxMusic3Transformer1DModel`) scheduler (`FlowMatchEulerDiscreteScheduler`) guider
-(`ClassifierFreeGuidance`) vocoder (`MiniMaxMusic3Vocoder`)
+- tokenizer (`Qwen2Tokenizer`)
+- language_model (`Qwen3ForCausalLM`)
+- rvq_depth_decoder (`MiniMaxMusic3RVQDepthDecoder`)
+- condition_encoder (`MiniMaxMusic3ConditionEncoder`)
+- transformer (`MiniMaxMusic3Transformer1DModel`)
+- scheduler (`FlowMatchEulerDiscreteScheduler`)
+- guider (`ClassifierFreeGuidance`)
+- vocoder (`MiniMaxMusic3Vocoder`)
 
 Inputs:
 prompt (`str`):
@@ -144,7 +148,7 @@ The generated stereo waveform of shape `(batch, channels, samples)` in `[-1, 1]`
 diffusers.MiniMaxMusic3ConditionEncoder(condition_hidden_dim: int = 4096, num_condition_layers: int = 8, out_dim: int = 2048, input_sampling_rate: int = 24000, input_hop_length: int = 960, output_sampling_rate: int = 44100, output_hop_length: int = 512)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/condition_embedders/condition_embedder_minimax_music3.py#L23)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/condition_embedders/condition_embedder_minimax_music3.py#L23)
 
 Projects the per-frame hidden states of the autoregressive stage onto the Flow-VAE latent timeline.
 
@@ -158,7 +162,7 @@ resampled from the language-model frame rate to the latent frame rate with neare
 forward(hidden_states: Tensor)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/condition_embedders/condition_embedder_minimax_music3.py#L48)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/condition_embedders/condition_embedder_minimax_music3.py#L48)
 
 **Parameters:**
 
@@ -176,7 +180,7 @@ the latent-aligned conditioning sequence.
 diffusers.MiniMaxMusic3RVQDepthDecoder(hidden_size: int = 4096, num_layers: int = 4, num_attention_heads: int = 16, intermediate_size: int = 6144, audio_vocab_size: int = 1024, num_codebooks: int = 8, max_position_embeddings: int = 16)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/minimax_music3_rvq_depth_decoder.py#L91)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/transformers/minimax_music3_rvq_depth_decoder.py#L91)
 
 The local language model of MiniMax Music 3. Within each audio frame it autoregressively predicts the seven
 residual RVQ codebooks (c1..c7) from the global language model's hidden state and the frame's semantic code, and
@@ -191,7 +195,7 @@ the global language model's feedback loop.
 forward(inputs_embeds: Tensor)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/minimax_music3_rvq_depth_decoder.py#L127)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/transformers/minimax_music3_rvq_depth_decoder.py#L127)
 
 **Parameters:**
 
@@ -210,7 +214,7 @@ next codebook head.
 diffusers.MiniMaxMusic3Vocoder(latent_channels: int = 128, decoder_input_dim: int = 1024, decoder_hidden_dim: int = 1536, upsampling_ratios: tuple = (8, 8, 4, 2), sampling_rate: int = 44100)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/autoencoders/minimax_music3_vocoder.py#L71)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/autoencoders/minimax_music3_vocoder.py#L71)
 
 The Flow-VAE waveform decoder of MiniMax Music 3 (a DAC-style decoder). It decodes flow-matched latents of shape
 `(batch, latent_channels, length)` into stereo waveforms at `sampling_rate`; the two audio channels are decoded as
@@ -222,7 +226,7 @@ two folded `latent_channels // 2` streams.
 forward(latents: Tensor)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/autoencoders/minimax_music3_vocoder.py#L100)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/autoencoders/minimax_music3_vocoder.py#L100)
 
 **Parameters:**
 
@@ -232,19 +236,5 @@ latents (`torch.Tensor` of shape `(batch, latent_channels, length)`) : Flow-matc
 
 the stereo waveform in `[-1, 1]`.
 
-### Cogvideox
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/cogvideox.md
-
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
--->
+### DiffusionGemma
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/diffusion_gemma.md

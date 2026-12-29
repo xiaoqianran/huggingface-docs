@@ -1,4 +1,4 @@
-# Compiling and offloading quantized models
+# Quantize, compile, and offload
 
 Optimizing models often involves trade-offs between [inference speed](./fp16) and [memory-usage](./memory). For instance, while [caching](./cache) can boost inference speed, it also increases memory consumption since it needs to store the outputs of intermediate attention layers. A more balanced optimization strategy combines quantizing a model, [torch.compile](./fp16#torchcompile) and various [offloading methods](./memory#offloading).
 
@@ -183,5 +183,5 @@ output = pipeline(
 export_to_video(output, "output.mp4", fps=16)
 ```
 
-### Outpainting
-https://huggingface.co/docs/diffusers/v0.43.0/advanced_inference/outpaint.md
+### Precision and compilation
+https://huggingface.co/docs/diffusers/v0.44.0/optimization/fp16.md

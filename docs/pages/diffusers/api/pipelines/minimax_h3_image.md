@@ -2,7 +2,7 @@
 
 MiniMax-H3-Image is an image model by MiniMax based on [MiniMax-H3](./minimax_h3), for text-to-image generation and reference-image editing. You can find the checkpoint at [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image).
 
-Like MiniMax-H3, it is integrated as [Modular Diffusers](../../modular_diffusers/overview) blocks only: [MiniMaxH3ImageBlocks](/docs/diffusers/v0.43.0/en/api/pipelines/minimax_h3_image#diffusers.MiniMaxH3ImageBlocks) and their [MiniMaxH3ImageModularPipeline](/docs/diffusers/v0.43.0/en/api/pipelines/minimax_h3_image#diffusers.MiniMaxH3ImageModularPipeline) are the whole integration.
+Like MiniMax-H3, it is integrated as [Modular Diffusers](../../modular_diffusers/overview) blocks only: [MiniMaxH3ImageBlocks](/docs/diffusers/v0.44.0/en/api/pipelines/minimax_h3_image#diffusers.MiniMaxH3ImageBlocks) and their [MiniMaxH3ImageModularPipeline](/docs/diffusers/v0.44.0/en/api/pipelines/minimax_h3_image#diffusers.MiniMaxH3ImageModularPipeline) are the whole integration.
 
 ```py
 import torch
@@ -15,7 +15,7 @@ pipe = ModularPipeline.from_pretrained("MiniMaxAI/MiniMax-H3-Image", components_
 pipe.load_components(dtype=torch.bfloat16)
 ```
 
-The transformer and the text encoder are about 62 GB each in bfloat16 and do not fit on an 80 GB GPU together, so the examples use auto offloading: the [ComponentsManager](/docs/diffusers/v0.43.0/en/api/modular_diffusers/pipeline_components#diffusers.ComponentsManager) moves each component onto the accelerator when a block needs it. A 4736x3552 image then peaks at about 65 GB.
+The transformer and the text encoder are about 62 GB each in bfloat16 and do not fit on an 80 GB GPU together, so the examples use auto offloading: the [ComponentsManager](/docs/diffusers/v0.44.0/en/api/modular_diffusers/pipeline_components#diffusers.ComponentsManager) moves each component onto the accelerator when a block needs it. A 4736x3552 image then peaks at about 65 GB.
 
 Text-to-image:
 
@@ -49,11 +49,11 @@ image = pipe(
 
 | Component | Class |
 |---|---|
-| `transformer` | [MiniMaxH3ImageTransformer2DModel](/docs/diffusers/v0.43.0/en/api/models/minimax_h3_image_transformer2d#diffusers.MiniMaxH3ImageTransformer2DModel) |
+| `transformer` | [MiniMaxH3ImageTransformer2DModel](/docs/diffusers/v0.44.0/en/api/models/minimax_h3_image_transformer2d#diffusers.MiniMaxH3ImageTransformer2DModel) |
 | `text_encoder` | `Qwen3VLForConditionalGeneration` |
-| `vae` | [AutoencoderKLMiniMaxH3Image](/docs/diffusers/v0.43.0/en/api/models/autoencoderkl_minimax_h3_image#diffusers.AutoencoderKLMiniMaxH3Image) |
+| `vae` | [AutoencoderKLMiniMaxH3Image](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_minimax_h3_image#diffusers.AutoencoderKLMiniMaxH3Image) |
 | `tokenizer`, `processor` | The text encoder's tokenizer and a `Qwen3VLProcessor` |
-| `scheduler` | [MiniMaxH3Scheduler](/docs/diffusers/v0.43.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler) |
+| `scheduler` | [MiniMaxH3Scheduler](/docs/diffusers/v0.44.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler) |
 
 The text encoder is the same one [MiniMax-H3](./minimax_h3) uses. The checkpoint keeps its own copy so that the repository is self-contained; the Hub deduplicates identical files across repositories, so the copy takes no extra storage there.
 
@@ -68,7 +68,7 @@ The prompt is used verbatim, with no chat template, and long, complete descripti
 
 ## Prompt enhancement
 
-[MiniMax-H3-Image-PE](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE) is MiniMax's prompt expansion model: it rewrites a short request into the kind of detailed description the image model works best with, and recommends an aspect ratio. The [diffusers/minimax-h3-image-pe-blocks](https://huggingface.co/diffusers/minimax-h3-image-pe-blocks) custom blocks run it as a pipeline of its own. They need `xgrammar`, and about 18 GB of GPU memory.
+[MiniMax-H3-Image-PE](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE) is MiniMax's prompt expansion model: it rewrites a short request into the kind of detailed description the image model works best with, and recommends an aspect ratio. The `diffusers/minimax-h3-image-pe-blocks` custom blocks run it as a pipeline of its own. They need `xgrammar`, and about 18 GB of GPU memory.
 
 ```py
 import torch
@@ -94,6 +94,16 @@ MiniMax recommends 4096x4096 for 1:1, 4736x3552 for 4:3, 5024x3360 for 3:2, 5472
 - The checkpoint samples in 6 steps over its `sample_sigmas`, and the transformer has one output head per step, so there is no `num_inference_steps`.
 - The model is guidance-distilled, so there is no guider, `negative_prompt` or `guidance_scale`.
 
+## VAE decoding
+
+The VAE decodes the latents in tiles, and by default the decoder runs once per tile. A 2048x2048 canvas is 121 tiles, so most of the decode time goes to per-tile overhead. [enable_tiling()](/docs/diffusers/v0.44.0/en/api/models/autoencoderkl_minimax_h3_image#diffusers.AutoencoderKLMiniMaxH3Image.enable_tiling) takes a `tile_decode_batch_size` that decodes several tiles in one decoder pass:
+
+```py
+pipe.vae.enable_tiling(tile_decode_batch_size=16)
+```
+
+On a Radeon AI PRO R9700, this brings the bfloat16 decode of a 2048x2048 canvas from 1916 ms down to 836 ms. Larger batches need more memory. Any value other than 1 changes the low-precision rounding, so the image is no longer bitwise identical to the default one-tile-at-a-time decode.
+
 ## MiniMaxH3ImageModularPipeline[[diffusers.MiniMaxH3ImageModularPipeline]]
 
 #### diffusers.MiniMaxH3ImageModularPipeline[[diffusers.MiniMaxH3ImageModularPipeline]]
@@ -102,7 +112,7 @@ MiniMax recommends 4096x4096 for 1:1, 4736x3552 for 4:3, 5024x3360 for 3:2, 5472
 diffusers.MiniMaxH3ImageModularPipeline(blocks: diffusers.modular_pipelines.modular_pipeline.ModularPipelineBlocks | None = None, pretrained_model_name_or_path: str | os.PathLike | None = None, components_manager: diffusers.modular_pipelines.components_manager.ComponentsManager | None = None, collection: str | None = None, workflow: str | None = None, modular_config_dict: dict[str, typing.Any] | None = None, config_dict: dict[str, typing.Any] | None = None, **kwargs)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/minimax_h3_image/modular_pipeline.py#L27)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/minimax_h3_image/modular_pipeline.py#L27)
 
 A ModularPipeline for MiniMax-H3-Image: text-to-image (`text2image`) and reference-image editing
 (`image_conditioned`).
@@ -129,7 +139,7 @@ pipe.load_components(dtype=torch.bfloat16)
 diffusers.MiniMaxH3ImageBlocks()
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/modular_pipelines/minimax_h3_image/modular_blocks_minimax_h3_image.py#L371)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/modular_pipelines/minimax_h3_image/modular_blocks_minimax_h3_image.py#L378)
 
 Modular pipeline blocks for MiniMax-H3-Image: `text2image`, and reference-image editing (`image_conditioned`) when
 `image` is passed.
@@ -139,15 +149,21 @@ Supported workflows:
 - `image_conditioned`: requires `prompt`, `image`
 
 Components:
-image_processor (`VaeImageProcessor`) text_encoder (`Qwen3VLForConditionalGeneration`) tokenizer
-(`Qwen2Tokenizer`) processor (`Qwen3VLProcessor`) vae (`AutoencoderKLMiniMaxH3Image`) scheduler
-(`MiniMaxH3Scheduler`) transformer (`MiniMaxH3ImageTransformer2DModel`)
+- image_processor (`VaeImageProcessor`)
+- text_encoder (`Qwen3VLForConditionalGeneration`)
+- tokenizer (`Qwen2Tokenizer`)
+- processor (`Qwen3VLProcessor`)
+- vae (`AutoencoderKLMiniMaxH3Image`)
+- scheduler (`MiniMaxH3Scheduler`)
+- transformer (`MiniMaxH3ImageTransformer2DModel`)
 
 Configs:
-reference_min_short_edge (default: 1024) reference_max_short_edge (default: 2048) vision_min_short_edge
-(default: 1024) vision_max_short_edge (default: 1024) sample_sigmas (default: [1.0, 0.9675236940383911,
-0.8875485062599182, 0.75, 0.5327739119529724, 0.23200887441635132, 0.0]): The sampling grid the checkpoint's
-per-step output heads were distilled on.
+- reference_min_short_edge (default: 1024)
+- reference_max_short_edge (default: 2048)
+- vision_min_short_edge (default: 1024)
+- vision_max_short_edge (default: 1024)
+- sample_sigmas (default: [1.0, 0.9675236940383911, 0.8875485062599182, 0.75, 0.5327739119529724,
+  0.23200887441635132, 0.0]): The sampling grid the checkpoint's per-step output heads were distilled on.
 
 Inputs:
 image (`Image | list`, *optional*):
@@ -188,5 +204,5 @@ Outputs:
 images (`list`):
 Generated images.
 
-### Kandinsky 6
-https://huggingface.co/docs/diffusers/v0.43.0/api/pipelines/kandinsky6.md
+### JoyAI-Image-Edit
+https://huggingface.co/docs/diffusers/v0.44.0/api/pipelines/joyimage_edit.md

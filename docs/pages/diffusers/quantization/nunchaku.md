@@ -14,11 +14,11 @@ The kernels package supplies the optimized CUDA kernels, which load automaticall
 pip install -U kernels
 ```
 
-Nunchaku Lite loads its kernels from the [`rootonchair/nunchaku-lite-kernels`](https://huggingface.co/rootonchair/nunchaku-lite-kernels) repository, whose publisher is not a trusted kernel publisher on the Hub. Loading it downloads and executes code from the Hub, so Diffusers requires you to explicitly opt in by setting `DIFFUSERS_TRUST_REMOTE_KERNELS=true`. See [Trusting remote kernels](../optimization/attention_backends#trusting-remote-kernels) for details.
+Nunchaku Lite loads its kernels from the [`rootonchair/nunchaku-lite-kernels`](https://huggingface.co/kernels/rootonchair/nunchaku-lite-kernels) repository, whose publisher is not a trusted kernel publisher on the Hub. Loading it downloads and executes code from the Hub, so Diffusers requires you to explicitly opt in by setting `DIFFUSERS_TRUST_REMOTE_KERNELS=true`. See [Trusting remote kernels](../optimization/attention_backends#trusting-remote-kernels) for details.
 
 ## Load a quantized pipeline
 
-Load the prequantized pipeline with [from_pretrained()](/docs/diffusers/v0.43.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained), which reads the quantization
+Load the prequantized pipeline with [from_pretrained()](/docs/diffusers/v0.44.0/en/api/pipelines/overview#diffusers.DiffusionPipeline.from_pretrained), which reads the quantization
 config from `config.json`.
 
 ```python
@@ -76,7 +76,7 @@ The CUDA kernels currently support the following NVIDIA GPU architectures:
 
 ## NunchakuLiteQuantizationConfig
 
-The `config.json` file must include a [NunchakuLiteQuantizationConfig](/docs/diffusers/v0.43.0/en/api/quantization#diffusers.NunchakuLiteQuantizationConfig). It defines the runtime
+The `config.json` file must include a [NunchakuLiteQuantizationConfig](/docs/diffusers/v0.44.0/en/api/quantization#diffusers.NunchakuLiteQuantizationConfig). It defines the runtime
 `compute_dtype` and the target modules for each Nunchaku Lite quantization method.
 
 - `compute_dtype`: runtime dtype for floating-point buffers in quantized modules, typically `torch.bfloat16`.
@@ -140,5 +140,5 @@ The compiled Nunchaku Lite NVFP4 pipeline runs 1.8x faster than the original BF1
 - [diffuse-compressor](https://github.com/rootonchair/diffuse-compressor)
 - [Nunchaku installation requirements](https://nunchaku.tech/docs/nunchaku/installation/installation.html)
 
-### bitsandbytes
-https://huggingface.co/docs/diffusers/v0.43.0/quantization/bitsandbytes.md
+### torchao
+https://huggingface.co/docs/diffusers/v0.44.0/quantization/torchao.md

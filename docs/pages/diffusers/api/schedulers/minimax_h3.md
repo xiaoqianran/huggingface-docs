@@ -12,7 +12,7 @@ The MiniMax-H3 pipelines register **two** of them, because video and audio laten
 diffusers.MiniMaxH3Scheduler(shift: float = 12.0, stochastic_sampling: bool = False, shift_provided_sigmas: bool | None = None, euler_update_form: str = 'blend')
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L73)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L73)
 
 **Parameters:**
 
@@ -20,7 +20,7 @@ shift (`float`, defaults to `12.0`) : Exponential shift applied to the sigma gri
 
 stochastic_sampling (`bool`, defaults to `False`) : Replace the Euler blend with a re-noising update: predict the clean sample, then re-noise it to the next sigma with fresh noise. The few-step Pika H3 Flex adapters were trained for this update; the base checkpoints were not.
 
-shift_provided_sigmas (`bool`, *optional*) : Whether explicit `sigmas` passed to [set_timesteps()](/docs/diffusers/v0.43.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler.set_timesteps) are a base grid the scheduler shifts, like its `linspace` grid, or a finished schedule taken verbatim. Unset means verbatim with a deprecation warning; the default becomes `True` in 0.44.0.
+shift_provided_sigmas (`bool`, *optional*) : Whether explicit `sigmas` passed to [set_timesteps()](/docs/diffusers/v0.44.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler.set_timesteps) are a base grid the scheduler shifts, like its `linspace` grid, or a finished schedule taken verbatim. Unset means verbatim with a deprecation warning; the default becomes `True` in 0.44.0.
 
 euler_update_form (`str`, defaults to `"blend"`) : How the Euler update is evaluated. `"blend"` is the `x_t` / `x0` blend `x_next = r*x_t + (1 - r)*x0`; `"velocity"` is `x_next = x_t + (sigma - sigma_next) * v`, in float32. They are the same update and differ only in float32 rounding; MiniMax-H3-Image was distilled with the velocity form.
 
@@ -32,7 +32,7 @@ Rectified-flow Euler scheduler (`eta = 0`) with an exponential sigma shift, as u
 index_for_timestep(timestep: typing.Union[float, torch.Tensor])
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L225)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L225)
 
 **Parameters:**
 
@@ -50,7 +50,7 @@ Map a timestep value to its index in the schedule.
 scale_noise(sample: FloatTensor, timestep: typing.Union[float, torch.FloatTensor], noise: FloatTensor)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L246)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L246)
 
 **Parameters:**
 
@@ -75,7 +75,7 @@ schedule entry, so `timestep` is taken at face value and is *not* looked up in `
 set_begin_index(begin_index: int = 0)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L138)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L138)
 
 **Parameters:**
 
@@ -89,13 +89,13 @@ Sets the begin index for the scheduler.
 set_shift(shift: float)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L148)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L148)
 
 **Parameters:**
 
 shift (`float`) : The exponential shift to use for the next schedule.
 
-Overrides the configured sigma shift; call before [set_timesteps()](/docs/diffusers/v0.43.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler.set_timesteps).
+Overrides the configured sigma shift; call before [set_timesteps()](/docs/diffusers/v0.44.0/en/api/schedulers/minimax_h3#diffusers.MiniMaxH3Scheduler.set_timesteps).
 
 MiniMax-H3 exposes this per request as `flow_shift` (video) / `audio_flow_shift` (audio).
 
@@ -105,7 +105,7 @@ MiniMax-H3 exposes this per request as `flow_shift` (video) / `audio_flow_shift`
 set_timesteps(num_inference_steps: int | None = None, device: typing.Union[str, torch.device, NoneType] = None, sigmas: typing.Union[list[float], torch.Tensor, NoneType] = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L162)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L162)
 
 **Parameters:**
 
@@ -129,7 +129,7 @@ terminal `0` is already part of the grid â€” the shift maps `0` to exactly `0` â
 step(model_output: FloatTensor, timestep: typing.Union[float, torch.FloatTensor], sample: FloatTensor, generator: typing.Optional[torch.Generator] = None, return_dict: bool = True)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L278)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L278)
 
 **Parameters:**
 
@@ -164,7 +164,7 @@ Euler update is evaluated as `x_next = x_t + (sigma - sigma_next) * v` in float3
 diffusers.schedulers.scheduling_minimax_h3.MiniMaxH3SchedulerOutput(prev_sample: FloatTensor)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L61)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/schedulers/scheduling_minimax_h3.py#L61)
 
 **Parameters:**
 
@@ -172,5 +172,5 @@ prev_sample (`torch.FloatTensor`) : Computed sample `x_{t+1}` for the next step 
 
 Output class for the scheduler's `step` function output.
 
-### DPMSolverMultistepInverse
-https://huggingface.co/docs/diffusers/v0.43.0/api/schedulers/multistep_dpm_solver_inverse.md
+### PNDMScheduler
+https://huggingface.co/docs/diffusers/v0.44.0/api/schedulers/pndm.md

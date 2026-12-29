@@ -10,7 +10,7 @@ Parallelism strategies help speed up diffusion transformers by distributing comp
 diffusers.ParallelConfig(context_parallel_config: diffusers.models._modeling_parallel.ContextParallelConfig | None = None, tensor_parallel_config: diffusers.models._modeling_parallel.TensorParallelConfig | None = None, _rank: int = None, _world_size: int = None, _device: device = None, _mesh: DeviceMesh = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/_modeling_parallel.py#L199)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/_modeling_parallel.py#L233)
 
 **Parameters:**
 
@@ -18,7 +18,8 @@ context_parallel_config (`ContextParallelConfig`, *optional*) : Configuration fo
 
 tensor_parallel_config (`TensorParallelConfig`, *optional*) : Configuration for tensor parallelism.
 
-Configuration for applying different parallelisms.
+Both `enable_parallelism` and `from_pretrained(..., parallel_config=...)` can combine tensor and context
+parallelism. Each uses its own process groups on a shared `("tp", "ring", "ulysses")` device mesh.
 
 ## ContextParallelConfig[[diffusers.ContextParallelConfig]]
 
@@ -28,7 +29,7 @@ Configuration for applying different parallelisms.
 diffusers.ContextParallelConfig(ring_degree: int | None = None, ulysses_degree: int | None = None, convert_to_fp32: bool = True, rotate_method: typing.Literal['allgather', 'alltoall'] = 'allgather', mesh: typing.Optional[torch.distributed.device_mesh.DeviceMesh] = None, ulysses_anything: bool = False, ring_anything: bool = False, _rank: int = None, _world_size: int = None, _device: device = None, _mesh: DeviceMesh = None, _flattened_mesh: DeviceMesh = None, _ring_mesh: DeviceMesh = None, _ulysses_mesh: DeviceMesh = None, _ring_local_rank: int = None, _ulysses_local_rank: int = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/_modeling_parallel.py#L41)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/_modeling_parallel.py#L65)
 
 **Parameters:**
 
@@ -44,17 +45,17 @@ ulysses_anything (`bool`, *optional*, defaults to `False`) : Whether to enable "
 
 ring_anything (`bool`, *optional*, defaults to `False`) : Whether to enable "Ring Anything" mode, which supports arbitrary sequence lengths. When enabled, `ring_degree` must be greater than 1 and `ulysses_degree` must be 1.
 
-mesh (`torch.distributed.device_mesh.DeviceMesh`, *optional*) : A custom device mesh to use for context parallelism. If provided, this mesh will be used instead of creating a new one. This is useful when combining context parallelism with other parallelism strategies (e.g., FSDP, tensor parallelism) that share the same device mesh. The mesh must have both "ring" and "ulysses" dimensions. Use size 1 for dimensions not being used (e.g., `mesh_shape=(2, 1, 4)` with `mesh_dim_names=("ring", "ulysses", "fsdp")` for ring attention only with FSDP).
+mesh (`torch.distributed.device_mesh.DeviceMesh`, *optional*) : A custom device mesh to use for context parallelism. If provided, this mesh will be used instead of creating a new one. This is useful when combining context parallelism with other parallelism strategies (e.g., FSDP, tensor parallelism) that share the same device mesh. The mesh must have both "ring" and "ulysses" dimensions. Use size 1 for dimensions not being used (e.g., `mesh_shape=(2, 1, 4)` with `mesh_dim_names=("ring", "ulysses", "fsdp")` for ring attention only with FSDP). Degrees left at 1 are read from the mesh, and the others must match it.
 
 Configuration for context parallelism.
 
 #### diffusers.hooks.apply_context_parallel[[diffusers.hooks.apply_context_parallel]]
 
 ```python
-diffusers.hooks.apply_context_parallel(module: Module, parallel_config: ContextParallelConfig, plan: dict[str, dict[str, dict[str | int, diffusers.models._modeling_parallel.ContextParallelInput | list[diffusers.models._modeling_parallel.ContextParallelInput] | tuple[diffusers.models._modeling_parallel.ContextParallelInput, ...]] | diffusers.models._modeling_parallel.ContextParallelOutput | list[diffusers.models._modeling_parallel.ContextParallelOutput] | tuple[diffusers.models._modeling_parallel.ContextParallelOutput, ...]]])
+diffusers.hooks.apply_context_parallel(module: Module, parallel_config: ContextParallelConfig, plan: dict[str, dict[str, dict[str | int, diffusers.models._modeling_parallel.ContextParallelInput | list[diffusers.models._modeling_parallel.ContextParallelInput] | tuple[diffusers.models._modeling_parallel.ContextParallelInput, ...]] | diffusers.models._modeling_parallel.ContextParallelOutput | list[diffusers.models._modeling_parallel.ContextParallelOutput] | tuple[diffusers.models._modeling_parallel.ContextParallelOutput, ...] | diffusers.models._modeling_parallel.Conditional]])
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/hooks/context_parallel.py#L80)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/hooks/context_parallel.py#L81)
 
 Apply context parallel on a model.
 
@@ -63,16 +64,16 @@ Apply context parallel on a model.
 #### diffusers.TensorParallelConfig[[diffusers.TensorParallelConfig]]
 
 ```python
-diffusers.TensorParallelConfig(tp_degree: int = 1, mesh: typing.Optional[torch.distributed.device_mesh.DeviceMesh] = None, _rank: int = None, _world_size: int = None, _device: device = None, _mesh: DeviceMesh = None, _tp_degree: int = None)
+diffusers.TensorParallelConfig(tp_degree: int = 1, mesh: typing.Optional[torch.distributed.device_mesh.DeviceMesh] = None, _rank: int = None, _world_size: int = None, _device: device = None, _mesh: DeviceMesh = None)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/_modeling_parallel.py#L157)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/models/_modeling_parallel.py#L185)
 
 **Parameters:**
 
 tp_degree (`int`, defaults to `1`) : Number of devices to shard across. Must be a divisor of the number of attention heads (and FFN hidden dimensions) of the model being parallelised.
 
-mesh (`torch.distributed.device_mesh.DeviceMesh`, *optional*) : A custom device mesh to use. If provided, `tp_degree` is inferred from `mesh.size()` and the argument is ignored. Useful when combining TP with other parallelism strategies (e.g. CP) that share the same mesh.
+mesh (`torch.distributed.device_mesh.DeviceMesh`, *optional*) : A custom device mesh to use. If `tp_degree` is left at 1, it is read from the mesh: the size of a one-dimensional mesh, else the size of its "tp" dimension (e.g. a mesh shared with CP). Otherwise it must match that size.
 
 Configuration for tensor parallelism.
 
@@ -87,7 +88,7 @@ device types are `"cuda"`, `"neuron"` and `"tpu"`.
 diffusers.hooks.apply_tensor_parallel(model: Module, config: TensorParallelConfig, tp_plan: dict, weights_already_sharded: bool = False)
 ```
 
-[Source](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/hooks/tensor_parallel.py#L481)
+[Source](https://github.com/huggingface/diffusers/blob/v0.44.0/src/diffusers/hooks/tensor_parallel.py#L518)
 
 **Parameters:**
 
@@ -101,5 +102,5 @@ weights_already_sharded (`bool`, defaults to `False`) : Whether the planned para
 
 Apply tensor parallel on a model from its flat `_tp_plan`.
 
-### Logging
-https://huggingface.co/docs/diffusers/v0.43.0/api/logging.md
+### Activation functions
+https://huggingface.co/docs/diffusers/v0.44.0/api/activations.md

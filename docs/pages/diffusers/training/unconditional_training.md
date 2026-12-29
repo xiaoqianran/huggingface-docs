@@ -176,5 +176,5 @@ pipeline = DiffusionPipeline.from_pretrained("anton-l/ddpm-butterflies-128").to(
 image = pipeline().images[0]
 ```
 
-### Textual Inversion
-https://huggingface.co/docs/diffusers/v0.43.0/training/text_inversion.md
+### Adapt a model to a new task
+https://huggingface.co/docs/diffusers/v0.44.0/training/adapt_a_model.md

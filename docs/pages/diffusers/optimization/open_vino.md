@@ -47,7 +47,7 @@ image = pipeline(
 
     
 
-You can find more examples in the 🤗 Optimum [documentation](https://huggingface.co/docs/optimum/intel/inference#stable-diffusion), and Stable Diffusion is supported for text-to-image, image-to-image, and inpainting.
+You can find more examples in the 🤗 Optimum [documentation](https://huggingface.co/docs/optimum-intel/openvino/inference#diffusers-models), and Stable Diffusion is supported for text-to-image, image-to-image, and inpainting.
 
 ## Stable Diffusion XL
 
@@ -64,7 +64,7 @@ image = pipeline(prompt).images[0]
 
 To further speed-up inference, [statically reshape](#stable-diffusion) the model as shown in the Stable Diffusion section.
 
-You can find more examples in the 🤗 Optimum [documentation](https://huggingface.co/docs/optimum/intel/inference#stable-diffusion-xl), and running SDXL in OpenVINO is supported for text-to-image and image-to-image.
+You can find more examples in the 🤗 Optimum [documentation](https://huggingface.co/docs/optimum-intel/openvino/inference#diffusers-models), and running SDXL in OpenVINO is supported for text-to-image and image-to-image.
 
-### Intel Gaudi
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/habana.md
+### Pruna
+https://huggingface.co/docs/diffusers/v0.44.0/optimization/pruna.md

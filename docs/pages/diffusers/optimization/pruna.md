@@ -168,5 +168,5 @@ Now that you have seen how to optimize and evaluate your models, you can start u
 - [Pruna evaluation](https://docs.pruna.ai/en/stable/docs_pruna/user_manual/evaluate.html)
 - [Pruna tutorials](https://docs.pruna.ai/en/stable/docs_pruna/tutorials/index.html)
 
-### CacheDiT
-https://huggingface.co/docs/diffusers/v0.43.0/optimization/cache_dit.md
+### xDiT
+https://huggingface.co/docs/diffusers/v0.44.0/optimization/xdit.md

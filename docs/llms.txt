@@ -6,7 +6,7 @@
 - [CLI](https://huggingface.co/docs/cli) — 1 pages
 - [Dataset Viewer](https://huggingface.co/docs/dataset-viewer) — 24 pages
 - [Datasets](https://huggingface.co/docs/datasets) — 62 pages
-- [Diffusers](https://huggingface.co/docs/diffusers) — 382 pages
+- [Diffusers](https://huggingface.co/docs/diffusers) — 385 pages
 - [Hub](https://huggingface.co/docs/hub) — 216 pages
 - [Hub Client](https://huggingface.co/docs/huggingface_hub) — 0 pages
 - [Inference Endpoints](https://huggingface.co/docs/inference-endpoints) — 25 pages
@@ -23,5 +23,5 @@
 - [Tokenizers](https://huggingface.co/docs/tokenizers) — 1 pages
 - [Transformers.js](https://huggingface.co/docs/transformers.js) — 39 pages
 - [Transformers](https://huggingface.co/docs/transformers) — 701 pages
-- [TRL](https://huggingface.co/docs/trl) — 47 pages
+- [TRL](https://huggingface.co/docs/trl) — 1 pages
 - [Xet](https://huggingface.co/docs/xet) — 9 pages
