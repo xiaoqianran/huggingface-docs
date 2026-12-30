@@ -1297,8 +1297,8 @@
       "translatedAt": "2026-11-17T16:49:42.869Z"
     },
     "cli/index.md": {
-      "hash": "c92332d6b7b51d85d5a1ea3d3092a0ed483ae48f",
-      "translatedAt": "2026-12-17T14:08:43.770Z"
+      "hash": "5ded9f6c57f9c06ad2888974ecbc14683f18557e",
+      "translatedAt": "2026-12-30T14:59:30.517Z"
     },
     "accelerate/basic_tutorials/migration.md": {
       "hash": "0d8251cfff5162f59b08fffd615284fc76c1cc3e",
@@ -2381,10 +2381,10 @@
       "translatedAt": "2026-12-29T15:44:48.251Z"
     }
   },
-  "updatedAt": "2026-12-29T15:44:48.251Z",
+  "updatedAt": "2026-12-30T14:59:30.517Z",
   "stats": {
-    "translated": 44,
-    "skipped": 356,
+    "translated": 1,
+    "skipped": 399,
     "failed": 0,
     "total": 400
   }

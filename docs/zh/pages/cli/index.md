@@ -1,6 +1,6 @@
 <!-- huggingface-docs: machine-translated zh-CN from English source -->
 
-> 代理：您记得的页面 URL 可能已过时。首先获取 https://huggingface.co/docs/huggingface_hub/v2.8.0/llms.txt 以找到正确的页面，然后将 `.md` 添加到页面路径（在任何 `#` 之前）以获取 Markdown 而不是 HTML。要搜索这些文档，请使用 Hugging Face MCP 服务器：https://huggingface.co/mcp
+> 代理：您记得的页面 URL 可能已过时。首先获取 https://huggingface.co/docs/huggingface_hub/v2.9.0.rc0/llms.txt 以找到正确的页面，然后将 `.md` 添加到页面路径（在任何 `#` 之前）以获取 Markdown 而不是 HTML。要搜索这些文档，请使用 Hugging Face MCP 服务器：https://huggingface.co/mcp
 
 # 命令行界面 (CLI)
 
@@ -34,7 +34,7 @@
 >>> powershell -ExecutionPolicy ByPass -c "irm https://hf.co/cli/install.ps1 | iex"
 ```
 
-安装程序还会在全球范围内安装 [⟦T220⟧ skill](https://huggingface.co/docs/hub/agents-cli)，供 Claude Code 和任何读取 `~/.agents/skills` 的代理使用。通过 `--exclude-skill` 跳过它：
+安装程序还会在全球范围内安装 [⟦T221⟧ skill](https://huggingface.co/docs/hub/agents-cli)，供 Claude Code 和任何读取 `~/.agents/skills` 的代理使用。通过 `--exclude-skill` 跳过它：
 
 ```bash
 >>> curl -LsSf https://hf.co/cli/install.sh | bash -s -- --exclude-skill
@@ -88,7 +88,7 @@ Help commands:
 
 ### 使用紫外线
 
-使用 `hf` CLI 最简单的方法是使用 [⟦T227⟧](https://docs.astral.sh/uv/concepts/tools/)。它始终在隔离环境中运行最新版本 - 无需安装！
+使用 `hf` CLI 最简单的方法是使用 [⟦T228⟧](https://docs.astral.sh/uv/concepts/tools/)。它始终在隔离环境中运行最新版本 - 无需安装！
 
 确保首先安装`uv`。请参阅 [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) 了解说明。
 
@@ -101,7 +101,7 @@ Help commands:
 ```
 
 > [!提示]
-> `uvx hf` 使用[⟦T230⟧ PyPI package](https://pypi.org/project/hf/)。
+> `uvx hf` 使用[⟦T231⟧ PyPI package](https://pypi.org/project/hf/)。
 
 ### 使用 pip 安装
 
@@ -136,7 +136,7 @@ CLI 还随核心 `huggingface_hub` 包一起提供：
 大多数 `hf` 命令接受同一组全局格式化标志。它们记录在每个 `--help` 页面的专用 `Formatting options` 部分中，并且可以添加到任何命令中，而无需为每个命令声明它们：|旗帜|同等|描述 |
 | ---- | ---------- | ----------- |
 | `--format <value>` | — |明确选择输出格式。接受的值：`auto`（默认）、`human`、`agent`、`json`、`quiet`。 |
-| `--json` | `--format json` |打印结构化 JSON。对于通过管道传输到 `jq` 或其他脚本很有用。 |
+| `--json` | `--format json` |打印结构化 JSON。对于通过管道输送到 `jq` 或其他脚本很有用。 |
 | `-q`、`--quiet` | `--format quiet` |仅打印 ID（每行一个）。对于将 ID 通过管道传输到其他命令中非常有用。 |
 | `--no-truncate` | — |在人类表格中显示完整值，而不是使用 `...` 缩短长值。该表可能会溢出终端宽度。使用 `--format json` 进行列表/字典列的结构化输出。 |
 
@@ -194,7 +194,7 @@ Login successful
 The current active token is: `token_name`
 ```
 
-当由 AI 代理（自动检测或使用`--format agent`）运行时，该命令永远不会提示：它运行浏览器流程并打印代理可以转发给用户的简单指令，然后等待授权：
+当由 AI 代理（自动检测或使用`--format agent`）运行时，该命令永远不会提示：它运行浏览器流程并打印代理可以转发给其用户的简单指令，然后等待授权：
 
 ```bash
 >>> hf auth login --format agent
@@ -215,6 +215,15 @@ Login successful: logged in as wauplin (token saved as 'oauth-wauplin').
 ✓ Logged in
   user: Wauplin
   orgs: huggingface,hf-internal-testing,templates
+```
+
+当以代理身份登录时，也会打印代理名称：
+
+```bash
+>>> hf auth whoami
+✓ Logged in
+  user: Wauplin
+  agent: Wauplin-gentle-shark
 ```
 
 使用 `--raw` 将来自 Hub 的原始 whoami 响应打印为 JSON，包括令牌的角色和细粒度权限 (`auth.accessToken`)（如果适用）：
@@ -238,7 +247,7 @@ Login successful: logged in as wauplin (token saved as 'oauth-wauplin').
 
 如果您没有登录，将会打印一条错误消息。
 
-## hf 身份验证注销该命令将您注销。实际上，它将删除您计算机上存储的所有令牌。如果要删除特定令牌，可以指定令牌名称作为参数。
+## hf 身份验证注销该命令将您注销。实际上，它将删除存储在您计算机上的所有令牌。如果要删除特定令牌，可以指定令牌名称作为参数。通过浏览器登录获得的令牌也会在 Hub 上被撤销。您粘贴的访问令牌只会从您的计算机中删除。
 
 如果您使用 `HF_TOKEN` 环境变量登录（请参阅 [reference](../package_reference/environment_variables#hftoken)），此命令不会让您注销。如果是这种情况，您必须在计算机配置中取消设置环境变量。
 
@@ -252,15 +261,15 @@ Login successful: logged in as wauplin (token saved as 'oauth-wauplin').
   count: 2
 ```
 
-集线器不会说明令牌是否存在：传递给命令的任何有效令牌都会被撤销。 Python 中的 [revoke_tokens()](/docs/huggingface_hub/v2.8.0/en/package_reference/authentication#huggingface_hub.revoke_tokens) 也提供了同样的功能。
+集线器不会说明令牌是否存在：传递给命令的任何有效令牌都会被撤销。 Python 中的 [revoke_tokens()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/authentication#huggingface_hub.revoke_tokens) 也提供了同样的功能。
 
-## 高频下载
-
-使用`hf download`命令直接从Hub下载文件。在内部，它使用 [Download](./download) 指南中描述的相同 [hf_hub_download()](/docs/huggingface_hub/v2.8.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) 和 [snapshot_download()](/docs/huggingface_hub/v2.8.0/en/package_reference/file_download#huggingface_hub.snapshot_download) 帮助程序，并将返回的路径打印到终端。在下面的示例中，我们将介绍最常见的用例。要获得可用选项的完整列表，您可以运行：
+## 高频下载使用`hf download`命令直接从Hub下载文件。在内部，它使用 [Download](./download) 指南中描述的相同 [hf_hub_download()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/file_download#huggingface_hub.hf_hub_download) 和 [snapshot_download()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/file_download#huggingface_hub.snapshot_download) 帮助程序，并将返回的路径打印到终端。在下面的示例中，我们将介绍最常见的用例。要获得可用选项的完整列表，您可以运行：
 
 ```bash
 hf download --help
-```### 下载单个文件
+```
+
+### 下载单个文件
 
 要从存储库下载单个文件，只需提供 repo_id 和文件名，如下所示：
 
@@ -293,7 +302,7 @@ Fetching 23 files:   0%|                                                | 0/23 [
 
 ### 下载多个文件
 
-您还可以使用单个命令从存储库下载文件的子集。这可以通过两种方式完成。如果您已经有了要下载的文件的精确列表，您只需按顺序提供它们即可：
+您还可以使用单个命令从存储库下载文件的子集。这可以通过两种方式完成。如果您已经有要下载的文件的精确列表，您只需按顺序提供它们即可：
 
 ```bash
 >>> hf download gpt2 config.json model.safetensors
@@ -302,9 +311,7 @@ downloading https://huggingface.co/gpt2/resolve/11c5a3d5811f50298f278a7049802809
 (…)8f278a7049802950aedb10/model.safetensors: 100%|██████████████████████████████| 8.09k/8.09k [00:00<00:00, 40.5MB/s]
 Fetching 2 files: 100%|████████████████████████████████████████████████████████████████| 2/2 [00:00<00:00,  3.76it/s]
 /home/wauplin/.cache/huggingface/hub/models--gpt2/snapshots/11c5a3d5811f50298f278a704980280950aedb10
-```
-
-另一种方法是使用 `--include` 和 `--exclude` 提供模式来过滤要下载的文件。例如，如果要下载[stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)中的所有safetensors文件，除了FP16精度的文件：
+```另一种方法是使用 `--include` 和 `--exclude` 提供模式来过滤要下载的文件。例如，如果要下载[stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)中的所有safetensors文件，除了FP16精度的文件：
 
 ```bash
 >>> hf download stabilityai/stable-diffusion-xl-base-1.0 --include "*.safetensors" --exclude "*.fp16.*"*
@@ -317,7 +324,9 @@ Fetching 8 files: 100%|███████████████████
 
 ### 下载数据集、空间或内核
 
-上面的示例展示了如何从模型存储库下载。要下载数据集、空间或内核，请使用 `--repo-type` 选项：```bash
+上面的示例展示了如何从模型存储库下载。要下载数据集、空间或内核，请使用 `--repo-type` 选项：
+
+```bash
 # https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k
 >>> hf download HuggingFaceH4/ultrachat_200k --repo-type dataset
 
@@ -332,7 +341,7 @@ Fetching 8 files: 100%|███████████████████
 上面的示例展示了如何从主分支上的最新提交下载。要从特定修订版（提交哈希、分支名称或标签）下载，请使用 `--revision` 选项：
 
 ```bash
->>> hf download bigcode/the-stack --repo-type dataset --revision v1.1
+>>> hf download lerobot/pusht --repo-type dataset --revision v3.0
 ...
 ```
 
@@ -341,24 +350,24 @@ Fetching 8 files: 100%|███████████████████
 您可以提供单个 `hf://` URI，而不是将存储库类型、修订版和文件路径作为单独的参数和选项传递。 URI 立即对所有内容进行编码，遵循语法 `hf://[<TYPE>/]<ID>[@<REVISION>][/<PATH>]`（有关完整语法，请参阅 [HF URIs reference](../package_reference/hf_uris)）：
 
 ```bash
-# Equivalent to: hf download bigcode/the-stack --repo-type dataset --revision v1.1
->>> hf download hf://datasets/bigcode/the-stack@v1.1
+# Equivalent to: hf download lerobot/pusht --repo-type dataset --revision v3.0
+>>> hf download hf://datasets/lerobot/pusht@v3.0
 
 # Download a single file from a specific revision
->>> hf download hf://datasets/HuggingFaceM4/FineVision@refs/pr/1/data/train.parquet
+>>> hf download hf://datasets/lerobot/pusht@refs/pr/6/README.md
 
 # Download a subfolder (note the trailing slash)
->>> hf download hf://datasets/HuggingFaceM4/FineVision/art/
+>>> hf download hf://datasets/lerobot/pusht/data/
 
 # A bare id still works and defaults to a model repo
 >>> hf download hf://openai-community/gpt2/config.json
-```
-
-当给定 URI 时，也无法设置 `--repo-type` 和 `--revision`，因为它们已经是 URI 的一部分（否则会引发错误），并且嵌入在 URI 中的文件路径无法与位置文件名组合。路径上的尾随 `/` 表示子文件夹（与位置参数一样）。包含 `/` 的分支名称必须进行 URL 编码为 `%2F`（例如 `hf://my-org/my-model@feature%2Ffoo`）。
+```当给定 URI 时，也无法设置 `--repo-type` 和 `--revision`，因为它们已经是 URI 的一部分（否则会引发错误），并且嵌入在 URI 中的文件路径无法与位置文件名组合。路径上的尾随 `/` 表示子文件夹（与位置参数一样）。包含 `/` 的分支名称必须进行 URL 编码为 `%2F`（例如 `hf://my-org/my-model@feature%2Ffoo`）。
 
 ### 下载到本地文件夹
 
-从集线器下载文件的推荐（也是默认）方法是使用缓存系统。但是，在某些情况下，您想要下载文件并将其移动到特定文件夹。这对于使工作流程更接近 git 命令提供的功能很有用。您可以使用 `--local-dir` 选项来做到这一点。将在本地目录的根目录中创建一个 `.cache/huggingface/` 文件夹，其中包含有关下载文件的元数据。如果文件已经是最新的，这可以防止重新下载文件。如果元数据已更改，则下载新的文件版本。这使得`local-dir`针对仅拉动最新更改进行了优化。
+从集线器下载文件的推荐（也是默认）方法是使用缓存系统。但是，在某些情况下，您想要下载文件并将其移动到特定文件夹。这对于使工作流程更接近 git 命令提供的功能很有用。您可以使用 `--local-dir` 选项来做到这一点。
+
+将在本地目录的根目录中创建一个 `.cache/huggingface/` 文件夹，其中包含有关下载文件的元数据。如果文件已经是最新的，这可以防止重新下载文件。如果元数据已更改，则下载新的文件版本。这使得`local-dir`针对仅拉取最新更改进行了优化。
 
 > [!提示]
 > 有关如何下载到本地文件的更多详细信息，请查看 [download](./download#download-files-to-a-local-folder) 指南。
@@ -369,9 +378,7 @@ Fetching 8 files: 100%|███████████████████
 fuyu/model-00001-of-00002.safetensors
 ```
 
-### 试运行模式
-
-在某些情况下，您希望在实际下载之前检查将下载哪些文件。您可以使用 `--dry-run` 参数进行检查。它列出了存储库上要下载的所有文件，并检查它们是否已下载。这可以了解必须下载的文件数量及其大小。
+### 试运行模式在某些情况下，您希望在实际下载之前检查将下载哪些文件。您可以使用 `--dry-run` 参数进行检查。它列出了存储库上要下载的所有文件，并检查它们是否已下载。这可以了解必须下载的文件数量及其大小。
 
 ```sh
 >>> hf download openai-community/gpt2 --dry-run
@@ -419,7 +426,9 @@ vocab.json                        -
 ./path/to/cache/models--adept--fuyu-8b/snapshots/ddcacbcf5fdf9cc59ff01f6be6d6662624d9c745
 ```
 
-### 指定一个令牌要访问私有或封闭的存储库，您必须使用令牌。默认情况下，将使用本地保存的令牌（使用`hf auth login`）。如果您想显式进行身份验证，请使用 `--token` 选项：
+### 指定一个令牌
+
+要访问私有或封闭的存储库，您必须使用令牌。默认情况下，将使用本地保存的令牌（使用`hf auth login`）。如果您想显式进行身份验证，请使用 `--token` 选项：
 
 ```bash
 >>> hf download gpt2 config.json --token=hf_****
@@ -428,14 +437,12 @@ vocab.json                        -
 
 ### 安静模式
 
-默认情况下，`hf download`命令将是详细的。它将打印警告消息、有关下载文件的信息和进度条等详细信息。如果您想消除所有这些，请使用 `--quiet` 选项。仅打印最后一行（即下载文件的路径）。如果您想将输出传递给脚本中的另一个命令，这可能非常有用。
+默认情况下，`hf download`命令将是详细的。它将打印警告消息、有关下载文件的信息和进度条等详细信息。如果您想消除所有这些，请使用 `--quiet` 选项。仅打印最后一行（即下载文件的路径）。如果您想将输出传递给脚本中的另一个命令，这会很有用。
 
 ```bash
 >>> hf download gpt2 --quiet
 /home/wauplin/.cache/huggingface/hub/models--gpt2/snapshots/11c5a3d5811f50298f278a704980280950aedb10
-```
-
-### 下载超时
+```### 下载超时
 
 在连接速度较慢的计算机上，您可能会遇到如下超时问题：
 
@@ -453,11 +460,13 @@ export HF_HUB_DOWNLOAD_TIMEOUT=30
 
 ## 高频上传
 
-使用`hf upload`命令直接将文件上传到Hub。在内部，它使用与 [Upload](./upload) 指南中描述的相同的 [upload_file()](/docs/huggingface_hub/v2.8.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) 和 [upload_folder()](/docs/huggingface_hub/v2.8.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder) 帮助器。在下面的示例中，我们将介绍最常见的用例。要获得可用选项的完整列表，您可以运行：
+使用`hf upload`命令直接将文件上传到Hub。在内部，它使用与 [Upload](./upload) 指南中描述的相同的 [upload_file()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) 和 [upload_folder()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder) 帮助器。在下面的示例中，我们将介绍最常见的用例。要获得可用选项的完整列表，您可以运行：
 
 ```bash
 >>> hf upload --help
-```### 上传整个文件夹
+```
+
+### 上传整个文件夹
 
 该命令的默认用法是：
 
@@ -496,9 +505,7 @@ https://huggingface.co/Wauplin/my-cool-model/tree/main/data/train
 ```bash
 >>> hf upload Wauplin/my-cool-model ./models/model.safetensors
 https://huggingface.co/Wauplin/my-cool-model/blob/main/model.safetensors
-```
-
-如果要上传单个文件到特定目录，请相应设置`path_in_repo`：
+```如果要上传单个文件到特定目录，请相应设置`path_in_repo`：
 
 ```bash
 >>> hf upload Wauplin/my-cool-model ./models/model.safetensors /vae/model.safetensors
@@ -524,7 +531,9 @@ https://huggingface.co/Wauplin/my-cool-model/blob/main/vae/model.safetensors
 ...
 ```
 
-### 上传到组织要将内容上传到组织拥有的存储库而不是个人存储库，您必须在 `repo_id` 中明确指定：
+### 上传到组织
+
+要将内容上传到组织拥有的存储库而不是个人存储库，您必须在 `repo_id` 中明确指定：
 
 ```bash
 >>> hf upload MyCoolOrganization/my-cool-model . .
@@ -543,9 +552,7 @@ https://huggingface.co/MyCoolOrganization/my-cool-model/tree/main/
 
 **注意：**如果`revision`不存在且`--create-pr`未设置，则会从`main`分支自动创建一个分支。
 
-### 使用 hf:// URI
-
-与 `hf download` 一样，目标可以表示为遵循语法 `hf://[<TYPE>/]<ID>[@<REVISION>][/<PATH>]` 的单个 `hf://` URI（有关完整语法，请参阅 [HF URIs reference](../package_reference/hf_uris)）。存储库类型、修订版和 `path_in_repo` 均从 URI 中读取：
+### 使用 hf:// URI与 `hf download` 一样，目标可以表示为遵循语法 `hf://[<TYPE>/]<ID>[@<REVISION>][/<PATH>]` 的单个 `hf://` URI（有关完整语法，请参阅 [HF URIs reference](../package_reference/hf_uris)）。存储库类型、修订版和 `path_in_repo` 均从 URI 中读取：
 
 ```bash
 # Equivalent to: hf upload Wauplin/my-cool-dataset ./train.csv data/train.csv --repo-type dataset --revision my-branch
@@ -567,7 +574,9 @@ https://huggingface.co/MyCoolOrganization/my-cool-model/tree/main/
 https://huggingface.co/datasets/bigcode/the-stack/blob/refs%2Fpr%2F104/
 ```
 
-### 定期上传在某些情况下，您可能希望将定期更新推送到存储库。例如，如果您正在训练模型并且希望每 10 分钟上传一次日志文件夹，则这非常有用。您可以使用 `--every` 选项来执行此操作：
+### 定期上传
+
+在某些情况下，您可能希望将定期更新推送到存储库。例如，如果您正在训练模型并且希望每 10 分钟上传一次日志文件夹，则这非常有用。您可以使用 `--every` 选项来执行此操作：
 
 ```bash
 # Upload new logs every 10 minutes
@@ -584,9 +593,7 @@ hf upload training-model logs/ --every=10
 https://huggingface.co/Wauplin/my-cool-model/tree/main
 ```
 
-### 指定一个令牌
-
-要上传文件，您必须使用令牌。默认情况下，将使用本地保存的令牌（使用`hf auth login`）。如果您想显式进行身份验证，请使用 `--token` 选项：
+### 指定一个令牌要上传文件，您必须使用令牌。默认情况下，将使用本地保存的令牌（使用`hf auth login`）。如果您想显式进行身份验证，请使用 `--token` 选项：
 
 ```bash
 >>> hf upload Wauplin/my-cool-model ./models . --token=hf_****
@@ -596,7 +603,7 @@ https://huggingface.co/Wauplin/my-cool-model/tree/main
 
 ### 安静模式
 
-默认情况下，`hf upload`命令将是详细的。它将打印警告消息、有关上传文件的信息和进度条等详细信息。如果您想消除所有这些，请使用 `--quiet` 选项。仅打印最后一行（即上传文件的 URL）。如果您想将输出传递给脚本中的另一个命令，这可能非常有用。
+默认情况下，`hf upload`命令将是详细的。它将打印警告消息、有关上传文件的信息和进度条等详细信息。如果您想静音所有这些，请使用 `--quiet` 选项。仅打印最后一行（即上传文件的 URL）。如果您想将输出传递给脚本中的另一个命令，这会很有用。
 
 ```bash
 >>> hf upload Wauplin/my-cool-model ./models . --quiet
@@ -699,7 +706,7 @@ username/logs                321.8 MB        2000 2026-02-13
 >>> hf buckets rm username/my-bucket --recursive --include "*.tmp"
 ```
 
-使用 `--dry-run` 预览将要删除的内容，而无需实际删除任何内容：
+使用 `--dry-run` 预览将删除的内容，而无需实际删除任何内容：
 
 ```bash
 >>> hf buckets rm username/my-bucket/checkpoints/ --recursive --dry-run
@@ -811,8 +818,8 @@ username/logs                321.8 MB        2000 2026-02-13
 
 注意事项：
 
-- `hf cp` 当涉及本地路径时复制单个文件。要将整个目录复制到本地/从本地复制整个目录，请使用 `hf upload`/`hf download`（存储库）或 `hf buckets sync`（存储桶）。
-- 尚不支持存储桶到存储库的复制。
+- `hf cp` 当涉及本地路径时复制单个文件。要将整个目录复制到本地/从本地复制整个目录，请使用`hf upload`/`hf download`（存储库）或`hf buckets sync`（存储桶）。
+- 仅 Xet V2 存储库支持存储桶到存储库的复制。
 - 不支持本地到本地复制（使用 shell 的 `cp`）。
 - 两个 Hub 位置之间的副本只能在同一 [storage region](https://huggingface.co/docs/hub/storage-regions) 内使用。
 
@@ -900,7 +907,7 @@ username/logs                321.8 MB        2000 2026-02-13
 >>> hf models ls --sort downloads --limit 10
 ```
 
-当使用模型 ID 调用时，`hf models ls` 会列出该模型存储库中的文件：
+当使用模型 ID 调用时，`hf models ls` 列出该模型存储库中的文件：
 
 ```bash
 # List files in a model repo
@@ -1056,7 +1063,7 @@ Hub 上的数据集会通过数据集查看器服务在后端自动转换为 Par
 >>> hf spaces ls --sort likes --limit 10
 ```
 
-当使用 Space ID 调用时，`hf spaces ls` 会列出该 Space 存储库中的文件：
+当使用空间 ID 调用时，`hf spaces ls` 会列出该空间存储库中的文件：
 
 ```bash
 # List files in a Space repo
@@ -1095,7 +1102,7 @@ Hub 上的数据集会通过数据集查看器服务在后端自动转换为 Par
 
 ### 暂停一个空格
 
-当您不使用空间时，使用`hf spaces pause`暂停该空间（暂停时间不计费）。稍后使用`hf spaces restart`重新启动。
+当您不使用空间时，使用`hf spaces pause`暂停该空间（暂停时间不计费）。稍后使用`hf spaces restart`重新启动它。
 
 ```bash
 >>> hf spaces pause username/my-space
@@ -1132,7 +1139,7 @@ Hub 上的数据集会通过数据集查看器服务在后端自动转换为 Par
 
 ### 检查您的 ZeroGPU 配额
 
-使用 `hf spaces zero-gpu quota` 查看您的 [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu) 配额还剩多少以及何时重置。当从脚本、应用程序或代理调用 ZeroGPU Spaces 时，这对于跟踪您的使用情况非常有用。
+使用`hf spaces zero-gpu quota`查看您的[ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu)配额还剩多少以及何时重置。当从脚本、应用程序或代理调用 ZeroGPU Spaces 时，这对于跟踪您的使用情况非常有用。
 
 ```bash
 >>> hf spaces zero-gpu quota
@@ -1146,7 +1153,7 @@ Hub 上的数据集会通过数据集查看器服务在后端自动转换为 Par
 {"remaining": 1810, "base": 2400, "resets_at": "2026-09-30T18:12:03+00:00", "overquota_used": 0}
 ```
 
-如果您的配额不足，该命令建议从您的 [billing settings](https://huggingface.co/settings/billing?add-credits=true) 购买积分，以在每日配额之外继续使用 ZeroGPU（仅限 PRO、团队和企业用户）。
+如果您的配额不足，该命令建议您从 [billing settings](https://huggingface.co/settings/billing?add-credits=true) 购买积分，以在每日配额之外继续使用 ZeroGPU（仅限 PRO、团队和企业用户）。
 
 ### 更新空间设置
 
@@ -1298,7 +1305,7 @@ Hub 上的数据集会通过数据集查看器服务在后端自动转换为 Par
 
 使用 `--format json` 进行机器可读输出，并设置 `NO_COLOR=1` 在管道到其他工具时剥离 ANSI 颜色。
 
-### 创建讨论或 PR要开启新讨论，请提供带有 `--title` 的标题。您可以选择包含与 `--body` 内联的描述，或从带有 `--body-file` 的文件中加载它：
+### 创建讨论或 PR要开启新讨论，请提供带有 `--title` 的标题。您可以选择包含与 `--body` 内联的描述，或从带有 `--body-file` 的文件加载它：
 
 ```bash
 >>> hf discussions create username/my-model --title "Bug report"
@@ -1413,7 +1420,7 @@ Hint: Showing 30 of 42 repos. Use `--limit 0` to list all.
 >>> hf repos ls --limit 0
 ```
 
-使用 `--format json` 进行脚本编写，或仅使用 `-q` 进行 ID。管道传输时，使用 `--limit 0` 导出所有存储库：
+使用 `--format json` 进行脚本编写或仅使用 `-q` 进行 ID。管道传输时，使用 `--limit 0` 导出所有存储库：
 
 ```bash
 >>> hf repos ls --limit 0 --format json | jq '.[].id'
@@ -1500,7 +1507,7 @@ Files correctly deleted from repo. Commit: https://huggingface.co/Wauplin/my-coo
 Files correctly deleted from repo. Commit: https://huggingface.co/Wauplin/my-cool-mo...
 ```
 
-使用通配符模式删除文件集。模式是标准通配符（通配符模式），如文档[here](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x11655.htm)所述。模式匹配基于[⟦T470⟧](https://docs.python.org/3/library/fnmatch.html)。> [!警告]
+使用通配符模式删除文件集。模式是标准通配符（通配符模式），如文档[here](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x11655.htm)所述。模式匹配基于[⟦T471⟧](https://docs.python.org/3/library/fnmatch.html)。> [!警告]
 > 请注意，`fnmatch` 跨路径边界匹配 `*`，这与传统的 Unix shell 通配不同。例如，`"data/*.json"` 将匹配`data/file.json` **和** `data/subdir/file.json`。要仅匹配直接目录中的文件，您需要显式列出它们或使用更具体的模式。
 
 ```bash
@@ -1530,7 +1537,7 @@ Files correctly deleted from repo. Commit: https://huggingface.co/Wauplin/my-coo
 ```
 
 > [!提示]
-> 如果您需要显式进行身份验证，所有命令都接受 `--repo-type`（`model`、`dataset`、`space` 之一）和 `--token`。在任何命令上使用 `--help` 查看所有选项。
+> 如果您需要显式进行身份验证，所有命令都接受 `--repo-type`（`model`、`dataset`、`space` 之一）和 `--token`。在任何命令上使用 `--help` 即可查看所有选项。
 
 ## hf 资源组
 
@@ -1663,9 +1670,9 @@ About to delete 1 file(s) totalling 16.5G.
 Dry run: no files were deleted.
 ```
 
-修订版本仍然可用，并且下次需要时会再次下载已删除的文件。路径必须完全匹配：不支持文件夹和 glob 模式，并且文件目标不能与同一调用中的存储库或修订版本混合。
+修订版本保持可用，并且下次需要时会再次下载已删除的文件。路径必须完全匹配：不支持文件夹和 glob 模式，并且文件目标不能与同一调用中的存储库或修订版本混合。
 
-在同一个调用中混合存储库和特定修订。使用 `--dry-run` 预览影响，或使用 `--yes` 跳过确认提示 - 在自动化脚本中非常方便：
+在同一个调用中混合存储库和特定修订。使用 `--dry-run` 预览影响，或使用 `--yes` 跳过确认提示——在自动化脚本中非常方便：
 
 ```bash
 >>> hf cache rm model/t5-small 8f3ad1c --dry-run
@@ -1679,7 +1686,7 @@ Dry run: no files were deleted.
 
 ### hf 缓存修剪
 
-`hf cache prune` 是一个方便的快捷方式，可回收缓存垃圾占用的空间：每个分离的（未引用的）修订版（仅保留仍可通过分支或标记访问的修订版）、中断下载中的任何剩余 `.incomplete` 文件以及任何缓存存储库不再引用的共享 blob：
+`hf cache prune` 是一个方便的快捷方式，可以回收缓存垃圾占用的空间：每个分离的（未引用的）修订版（仅保留仍可通过分支或标记访问的修订版）、中断下载中的任何剩余 `.incomplete` 文件以及任何缓存存储库不再引用的共享 blob：
 
 ```bash
 >>> hf cache prune
@@ -1855,7 +1862,7 @@ Copy-and-paste the text below in your GitHub issue.
 
 `hf jobs` 是一个命令行工具，可让您通过简单的命令在 Hugging Face 的基础设施（包括 GPU 和 TPU！）上运行任何内容。想想`docker run`，但在 A100 上运行代码。
 
-**有关作业和定价的一般概述，请参阅 [Hub Jobs documentation](https://huggingface.co/docs/hub/jobs)。** 有关与 CLI 一起使用 Python API 的信息，请参阅 [Run and manage Jobs guide](./jobs)。
+**有关作业和定价的一般概述，请参阅 [Hub Jobs documentation](https://huggingface.co/docs/hub/jobs)。**有关与 CLI 一起使用 Python API 的信息，请参阅 [Run and manage Jobs guide](./jobs)。
 
 ```bash
 # Directly run Python code
@@ -1878,7 +1885,7 @@ Copy-and-paste the text below in your GitHub issue.
 与 `docker run` 一样，`hf jobs run` 选项位于图像之前：图像之后的所有内容都按原样传递到容器，包括 `--format` 或 `-q` 等标志。
 
 > [!提示]
-> **拥抱脸部作业**可供任何拥有 [pre-paid credits](https://huggingface.co/settings/billing) 的用户或组织使用。
+> **拥抱脸部工作**可供任何拥有 [pre-paid credits](https://huggingface.co/settings/billing) 的用户或组织使用。
 
 ### 快速入门
 
@@ -2055,7 +2062,7 @@ This code ran with the following GPU: NVIDIA A10G
 >>> hf jobs rerun <job_id>
 ```
 
-当作业失败时，尝试计数为 3 最多允许重试两次。 `hf jobs rerun` 还重用原始尝试计数。与 `hf jobs run` 一样，它会传输新作业的日志直至完成。使用`--detach`立即返回。
+当作业失败时，尝试计数为 3 最多允许重试两次。 `hf jobs rerun` 还重用原始尝试计数。与 `hf jobs run` 一样，它会流式传输新作业的日志，直到完成。使用`--detach`立即返回。
 
 ### 硬件
 
@@ -2063,7 +2070,7 @@ This code ran with the following GPU: NVIDIA A10G
 - GPU：`t4-small`、`t4-medium`、`l4x1`、`l4x4`、`a10g-small`、`a10g-large`、`a10g-largex2`、`a10g-largex4`、`a100-large`
 - TPU：`v5e-1x1`，`v5e-2x2`，`v5e-2x4`
 
-(07/2025更新于拥抱脸[suggested_hardware docs](https://huggingface.co/docs/hub/en/spaces-config-reference))
+（07/2025更新于拥抱脸[suggested_hardware docs](https://huggingface.co/docs/hub/en/spaces-config-reference)）
 
 ## 卷
 
@@ -2120,7 +2127,7 @@ Hint: Volume '/output' is mounted read-write. Once the job is over, pull back it
 
 my-label 键未指定值，因此其值默认为空字符串 ("")。
 
-创建Job时使用`--name`添加`name`标签。名称使职位更容易在 UI 中查找和识别；它们是可选的并且不必是唯一的。如果您不通过 `--name`，则会从 Docker 映像或脚本自动派生一个名称，加上命令和已解析的运行时设置（风味、超时、环境值等）的简短哈希值，因此相同的配置始终会生成相同的名称（例如 `python:3.12 foo --truc` → `python-3-12-1a2b3c4d`）。即使命令保持不变，更改设置也会更改名称。您还可以重命名现有作业：
+创建Job时使用`--name`添加`name`标签。名称使职位更容易在 UI 中查找和识别；它们是可选的并且不必是唯一的。如果您不通过 `--name`，则会从 Docker 映像或脚本自动派生一个名称，加上命令和解析的运行时设置（风味、超时、环境值等）的简短哈希值，因此相同的配置始终会生成相同的名称（例如 `python:3.12 foo --truc` → `python-3-12-1a2b3c4d`）。即使命令保持不变，更改设置也会更改名称。您还可以重命名现有作业：
 
 ```bash
 >>> hf jobs run --name training-v2 python:3.12 python train.py
@@ -2191,7 +2198,7 @@ my-label 键未指定值，因此其值默认为空字符串 ("")。
 
 仅允许对作业命名空间具有写入权限的用户（作业创建者或所有者组织的成员），并通过在 https://huggingface.co/settings/keys 注册的 SSH 公钥进行身份验证。
 
-### 网络群组将`--network-group <name>`传递给`hf jobs run`（或`hf jobs uv run`），让同一命名空间和资源组中的作业在每个端口上相互访问。在每个成员内部，`$HF_NETWORK_GROUP_HOSTNAME` 解析为组中的每个作业，并将每个别名（作为裸主机名）解析为使用 `--network-alias <alias>` 声明它的成员：
+### 网络群组将`--network-group <name>`传递给`hf jobs run`（或`hf jobs uv run`），让同一命名空间和资源组中的作业在每个端口上相互访问。在每个成员内部，`$HF_NETWORK_GROUP_HOSTNAME` 解析为组中的每个作业，并将每个别名作为裸主机名解析为使用 `--network-alias <alias>` 声明它的成员：
 
 ```bash
 # Start a server, reachable by the other members of the group as "master"
@@ -2352,7 +2359,7 @@ Job configuration:
 
 ## 高频沙箱
 
-`hf sandbox` 启动基于作业构建的隔离云计算机：创建一个、使用实时流输出运行命令，以及将文件复制进出。任何带有 `/bin/sh` 的 Docker 镜像都可以。请参阅 [Sandboxes guide](./sandbox) 了解 Python API，以及 [conceptual guide](../concepts/sandbox) 了解其底层工作原理。
+`hf sandbox` 启动基于作业构建的隔离云计算机：创建一台、使用实时流输出运行命令，以及将文件复制进出。任何带有 `/bin/sh` 的 Docker 镜像都可以。请参阅 [Sandboxes guide](./sandbox) 了解 Python API，以及 [conceptual guide](../concepts/sandbox) 了解其底层工作原理。
 
 > [!注意]
 > 沙箱是实验性的，它们的 API 和行为可能会发生变化，恕不另行通知。共享沙箱的目的是
@@ -2384,8 +2391,8 @@ hi
 
 有两个独立的通道，具有不同的存储属性：|频道 |旗帜|专用沙箱|池化沙箱 (`--pool`) |
 | ----------- | ------------------------------------------------ | -------------------------- | ------------------------------------------------------------------ |
-|环境 | `-e` / `--env`、`--env-file` |存储在作业元数据中|在创建时交付给主机，而不是存储在作业元数据中 |
-|秘密| `-s` / `--secrets`、`--secrets-file` |加密服务器端| **不可用** — 使用 `--env` |
+|环境 | `-e` / `--env`, `--env-file` |存储在作业元数据中|在创建时交付给主机，而不是存储在作业元数据中 |
+|秘密| `-s` / `--secrets`, `--secrets-file` |加密服务器端| **不可用** — 使用 `--env` |
 
 ```bash
 # Plain environment variables
@@ -2418,7 +2425,7 @@ hi
 
 ## 高频网络钩子
 
-`hf webhooks` 可让您直接从终端管理 Hugging Face Hub 上的 Webhook。 Webhooks 允许您监听存储库、用户或组织上的事件（推送、讨论等）并触发操作 - 通过 ping 远程 URL 或在 Hugging Face 基础设施上运行作业。
+`hf webhooks` 可让您直接从终端管理 Hugging Face Hub 上的 Webhooks。 Webhooks 允许您监听存储库、用户或组织上的事件（推送、讨论等）并触发操作 - 通过 ping 远程 URL 或在 Hugging Face 基础设施上运行作业。
 
 ### 列出网络钩子
 
@@ -2494,14 +2501,14 @@ Are you sure you want to delete webhook 'wh-abc123'? [y/N]: y
 Webhook deleted: wh-abc123
 ```
 
-使用`--yes`跳过确认提示：
+使用 `--yes` 跳过确认提示：
 
 ```bash
 >>> hf webhooks delete wh-abc123 --yes
 ```
 
 > [!提示]
-> 所有命令都接受 `--token` 来覆盖身份验证。在任何命令上使用 `--help` 即可查看所有选项。
+> 所有命令都接受 `--token` 来覆盖身份验证。在任何命令上使用 `--help` 查看所有选项。
 
 ## 高频端点
 
@@ -2554,7 +2561,7 @@ gpu         nvidia-t4     x1                   16            0.5 1/30  us, eu
 Hint: Deploy on one of these, e.g.: hf endpoints deploy my-endpoint --repo <repo> --framework <framework> --accelerator cpu --instance-type intel-spr --instance-size x1 --region eu
 ```
 
-过滤器标志是部署标志（`--region`、`--accelerator`、`--instance-type`），因此您过滤的内容都会传递给`deploy`。仅列出您现在可以部署的硬件：在某个区域中可用（`--region` 给出的区域，如果有），未弃用，并且命名空间中为一个副本留有足够的加速器配额。 `MEMORY_GB` 是 CPU 实例的 RAM 和 GPU 或 Neuron 实例的加速器内存。 `(low)` 标记可用性较低的区域。添加 `--all` 还可以查看哪些内容已弃用、暂时不可用或超出配额。 `--format json` 将剩余的每个副本规格（架构、加速器数量和 CPU 实例上的 vCPU）以及每个区域的状态添加到每个条目。> [!提示]
+过滤器标志是部署标志（`--region`、`--accelerator`、`--instance-type`），因此无论您过滤什么，都会传递给`deploy`。仅列出您现在可以部署的硬件：在某个区域中可用（`--region` 给出的区域，如果有），未弃用，并且命名空间中为一个副本留有足够的加速器配额。 `MEMORY_GB` 是 CPU 实例的 RAM 和 GPU 或 Neuron 实例的加速器内存。 `(low)` 标记可用性较低的区域。添加 `--all` 还可查看哪些内容已弃用、暂时不可用或超出配额。 `--format json` 将剩余的每个副本规格（架构、加速器数量和 CPU 实例上的 vCPU）以及每个区域的状态添加到每个条目。> [!提示]
 > 配额是针对每个命名空间的，它决定列出哪些行。如果您要部署到组织中，请传递您将传递给 `deploy` 的相同 `--namespace` — 否则您将查看您的个人配额，这既可以隐藏组织可以部署的硬件，也可以显示组织不能部署的硬件。
 
 #### 部署自定义容器
@@ -2574,14 +2581,14 @@ Hint: Deploy on one of these, e.g.: hf endpoints deploy my-endpoint --repo <repo
       --type authenticated
 ```
 
-`--container-args` 和 `--container-command` 不限于自定义镜像：它们映射到 API 负载中的 `model.args` 和 `model.command`，这也适用于托管镜像。在现有端点上，这两个标志都会替换当前值而不是添加到当前值，因此请传递所需的完整列表并使用空字符串来清除它。从目录部署的端点已经带有调整后的引擎标志，因此在覆盖它们之前检查`hf endpoints describe`：
+`--container-args` 和 `--container-command` 不限于自定义映像：它们映射到 API 负载中的 `model.args` 和 `model.command`，这也适用于托管映像。在现有端点上，这两个标志都会替换当前值而不是添加到当前值，因此请传递所需的完整列表并使用空字符串来清除它。从目录部署的端点已经带有调整后的引擎标志，因此在覆盖它们之前检查`hf endpoints describe`：
 
 ```bash
 >>> hf endpoints update my-endpoint \
       --container-args "--enable-auto-tool-choice --tool-call-parser lfm2"
 ```
 
-#### 部署托管引擎映像`--custom-image`单独部署任意容器。添加 `--engine` 以将其作为 API 管理的引擎之一运行（`vllm`、`sglang`、`tgi`、`tei`、`llamacpp`、`hf-serve`...），这会解锁该引擎的设置，包括`--tensor-parallel-size` 和 `--data-parallel-size`。 vLLM 和 SGLang 默认使用一个加速器，而端点获取其实例的每个加速器，因此如果两者均未设置，则会将模型加载到其中一个加速器上并闲置其余加速器，同时仍报告运行状况良好，这就是 API 现在拒绝该配置的原因：
+#### 部署托管引擎映像`--custom-image`单独部署任意容器。添加 `--engine` 以将其作为 API 管理的引擎之一运行（`vllm`、`sglang`、`tgi`、`tei`、`llamacpp`、`hf-serve`，...），这会解锁该引擎的设置，包括`--tensor-parallel-size` 和 `--data-parallel-size`。 vLLM 和 SGLang 默认使用一个加速器，而端点获取其实例的每个加速器，因此如果两者均未设置，则会将模型加载到其中一个加速器上并闲置其余加速器，同时仍报告运行状况良好，这就是 API 现在拒绝该配置的原因：
 
 ```bash
 >>> hf endpoints deploy gpt-oss-120b-vllm \
