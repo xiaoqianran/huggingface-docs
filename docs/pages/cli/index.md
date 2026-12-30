@@ -1,4 +1,4 @@
-> Agents: page URLs you remember may be outdated. Fetch https://huggingface.co/docs/huggingface_hub/v2.8.0/llms.txt to find the right page first, and add `.md` to a page's path (before any `#`) to get Markdown instead of HTML. To search these docs, use the Hugging Face MCP server: https://huggingface.co/mcp
+> Agents: page URLs you remember may be outdated. Fetch https://huggingface.co/docs/huggingface_hub/v2.9.0.rc0/llms.txt to find the right page first, and add `.md` to a page's path (before any `#`) to get Markdown instead of HTML. To search these docs, use the Hugging Face MCP server: https://huggingface.co/mcp
 
 # Command Line Interface (CLI)
 
@@ -225,6 +225,15 @@ If you want to know if you are logged in, you can use `hf auth whoami`. It print
   orgs: huggingface,hf-internal-testing,templates
 ```
 
+When logged in as an agent, the agent name is printed too:
+
+```bash
+>>> hf auth whoami
+✓ Logged in
+  user: Wauplin
+  agent: Wauplin-gentle-shark
+```
+
 Use `--raw` to print the raw whoami response from the Hub as JSON, including the token's role and fine-grained permissions (`auth.accessToken`) when applicable:
 
 ```bash
@@ -248,7 +257,7 @@ If you are not logged in, an error message will be printed.
 
 ## hf auth logout
 
-This command logs you out. In practice, it will delete all tokens stored on your machine. If you want to remove a specific token, you can specify the token name as an argument.
+This command logs you out. In practice, it will delete all tokens stored on your machine. If you want to remove a specific token, you can specify the token name as an argument. Tokens obtained by logging in with your browser are also revoked on the Hub. Access tokens you pasted are only deleted from your machine.
 
 This command will not log you out if you are logged in using the `HF_TOKEN` environment variable (see [reference](../package_reference/environment_variables#hftoken)). If that is the case, you must unset the environment variable in your machine configuration.
 
@@ -262,11 +271,11 @@ If you come across a leaked token (in a repo, a log, a pasted snippet…), you c
   count: 2
 ```
 
-The Hub doesn't say whether a token existed: any valid token passed to the command is revoked. The same is available in Python with [revoke_tokens()](/docs/huggingface_hub/v2.8.0/en/package_reference/authentication#huggingface_hub.revoke_tokens).
+The Hub doesn't say whether a token existed: any valid token passed to the command is revoked. The same is available in Python with [revoke_tokens()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/authentication#huggingface_hub.revoke_tokens).
 
 ## hf download
 
-Use the `hf download` command to download files from the Hub directly. Internally, it uses the same [hf_hub_download()](/docs/huggingface_hub/v2.8.0/en/package_reference/file_download#huggingface_hub.hf_hub_download) and [snapshot_download()](/docs/huggingface_hub/v2.8.0/en/package_reference/file_download#huggingface_hub.snapshot_download) helpers described in the [Download](./download) guide and prints the returned path to the terminal. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
+Use the `hf download` command to download files from the Hub directly. Internally, it uses the same [hf_hub_download()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/file_download#huggingface_hub.hf_hub_download) and [snapshot_download()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/file_download#huggingface_hub.snapshot_download) helpers described in the [Download](./download) guide and prints the returned path to the terminal. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
 
 ```bash
 hf download --help
@@ -346,7 +355,7 @@ The examples above show how to download from a model repository. To download a d
 The examples above show how to download from the latest commit on the main branch. To download from a specific revision (commit hash, branch name or tag), use the `--revision` option:
 
 ```bash
->>> hf download bigcode/the-stack --repo-type dataset --revision v1.1
+>>> hf download lerobot/pusht --repo-type dataset --revision v3.0
 ...
 ```
 
@@ -355,14 +364,14 @@ The examples above show how to download from the latest commit on the main branc
 Instead of passing the repo type, revision and file path as separate arguments and options, you can provide a single `hf://` URI. The URI encodes everything at once, following the grammar `hf://[<TYPE>/]<ID>[@<REVISION>][/<PATH>]` (see the [HF URIs reference](../package_reference/hf_uris) for the full syntax):
 
 ```bash
-# Equivalent to: hf download bigcode/the-stack --repo-type dataset --revision v1.1
->>> hf download hf://datasets/bigcode/the-stack@v1.1
+# Equivalent to: hf download lerobot/pusht --repo-type dataset --revision v3.0
+>>> hf download hf://datasets/lerobot/pusht@v3.0
 
 # Download a single file from a specific revision
->>> hf download hf://datasets/HuggingFaceM4/FineVision@refs/pr/1/data/train.parquet
+>>> hf download hf://datasets/lerobot/pusht@refs/pr/6/README.md
 
 # Download a subfolder (note the trailing slash)
->>> hf download hf://datasets/HuggingFaceM4/FineVision/art/
+>>> hf download hf://datasets/lerobot/pusht/data/
 
 # A bare id still works and defaults to a model repo
 >>> hf download hf://openai-community/gpt2/config.json
@@ -471,7 +480,7 @@ For more details, check out the [environment variables reference](../package_ref
 
 ## hf upload
 
-Use the `hf upload` command to upload files to the Hub directly. Internally, it uses the same [upload_file()](/docs/huggingface_hub/v2.8.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) and [upload_folder()](/docs/huggingface_hub/v2.8.0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder) helpers described in the [Upload](./upload) guide. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
+Use the `hf upload` command to upload files to the Hub directly. Internally, it uses the same [upload_file()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_file) and [upload_folder()](/docs/huggingface_hub/v2.9.0.rc0/en/package_reference/hf_api#huggingface_hub.HfApi.upload_folder) helpers described in the [Upload](./upload) guide. In the examples below, we will walk through the most common use cases. For a full list of available options, you can run:
 
 ```bash
 >>> hf upload --help
@@ -842,7 +851,7 @@ When copying folders between two Hub locations, a trailing `/` on the source pat
 Notes:
 
 - `hf cp` copies a single file when a local path is involved. To copy whole directories to/from local, use `hf upload`/`hf download` (repos) or `hf buckets sync` (buckets).
-- Bucket-to-repo copy is not yet supported.
+- Bucket-to-repo copy is only supported to Xet V2 repositories.
 - Local-to-local copy is not supported (use your shell's `cp`).
 - Copies between two Hub locations only work within the same [storage region](https://huggingface.co/docs/hub/storage-regions).
 

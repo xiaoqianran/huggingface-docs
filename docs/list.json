@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T15:43:00.294474+00:00",
+  "fetchedAt": "2026-12-30T14:58:25.810976+00:00",
   "method": "llms-full-split",
   "ok": 1973,
   "failed": 0,
@@ -705,7 +705,7 @@
     },
     {
       "rel": "cli/index.md",
-      "bytes": 114881,
+      "bytes": 115173,
       "source": "llms-full",
       "url": "https://huggingface.co/docs/cli",
       "track": "CLI",
@@ -17786,7 +17786,7 @@
       "toc": 0,
       "found": 1,
       "written": 1,
-      "full_bytes": 114335
+      "full_bytes": 114625
     },
     {
       "pkg": "dataset-viewer",
@@ -17821,7 +17821,7 @@
       "toc": 53,
       "found": 0,
       "written": 0,
-      "full_bytes": 3681
+      "full_bytes": 3757
     },
     {
       "pkg": "inference-endpoints",
