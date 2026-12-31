@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T14:58:25.810976+00:00",
+  "fetchedAt": "2026-12-31T15:12:37.243935+00:00",
   "method": "llms-full-split",
   "ok": 1973,
   "failed": 0,
@@ -705,7 +705,7 @@
     },
     {
       "rel": "cli/index.md",
-      "bytes": 115173,
+      "bytes": 115149,
       "source": "llms-full",
       "url": "https://huggingface.co/docs/cli",
       "track": "CLI",
@@ -6663,7 +6663,7 @@
     },
     {
       "rel": "hub/api.md",
-      "bytes": 24710,
+      "bytes": 26165,
       "source": "llms-full-split",
       "url": "https://huggingface.co/docs/hub/api.md",
       "track": "Hub",
@@ -17786,7 +17786,7 @@
       "toc": 0,
       "found": 1,
       "written": 1,
-      "full_bytes": 114625
+      "full_bytes": 114601
     },
     {
       "pkg": "dataset-viewer",
@@ -17814,14 +17814,14 @@
       "toc": 298,
       "found": 216,
       "written": 216,
-      "full_bytes": 1830428
+      "full_bytes": 1831883
     },
     {
       "pkg": "huggingface_hub",
       "toc": 53,
       "found": 0,
       "written": 0,
-      "full_bytes": 3757
+      "full_bytes": 3681
     },
     {
       "pkg": "inference-endpoints",
